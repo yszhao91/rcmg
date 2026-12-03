@@ -1,7 +1,7 @@
 {
   "source_state": "committed",
-  "source_commit": "e2d5b89fd2ecb31b83fb125a5384f12b8d2b0d77",
-  "base_commit": "e2d5b89fd2ecb31b83fb125a5384f12b8d2b0d77",
+  "source_commit": "4e99ae39dabc15df1a9d3a53a58c4f0cba2a3068",
+  "base_commit": "4e99ae39dabc15df1a9d3a53a58c4f0cba2a3068",
   "recipe": {
     "inputs": [
       {
@@ -19424,15 +19424,15 @@
     {
       "source": "rcmg/docs/examples/catalog.json",
       "path": "docs/examples/catalog.json",
-      "source_sha256": "0d81c94befa7223fd14d2bf4a34e92b913ead337f33a019cb6189f7eeeb4e399",
-      "sha256": "0d81c94befa7223fd14d2bf4a34e92b913ead337f33a019cb6189f7eeeb4e399",
+      "source_sha256": "038ff942972273de86ad7d7e9a93bfb7aeb072aea3d8efe553aa61f82cb6484b",
+      "sha256": "038ff942972273de86ad7d7e9a93bfb7aeb072aea3d8efe553aa61f82cb6484b",
       "transformed": false
     },
     {
       "source": "rcmg/docs/examples/README.md",
       "path": "docs/examples/README.md",
-      "source_sha256": "b276f41a9b03051e732d6b26ad4c5fbcba5b62112eaa55116ee35a0c1eff1cad",
-      "sha256": "b276f41a9b03051e732d6b26ad4c5fbcba5b62112eaa55116ee35a0c1eff1cad",
+      "source_sha256": "6184df64a9848ac0cfe741f1a4ef291a1bdf05c8c65c5ab7120adbf5537bbde2",
+      "sha256": "6184df64a9848ac0cfe741f1a4ef291a1bdf05c8c65c5ab7120adbf5537bbde2",
       "transformed": false
     },
     {

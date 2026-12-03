@@ -42,8 +42,8 @@
 - `rcmg-labs-strict-r1`（失败）：历史 strict r1 因 curves/matrix/spatial 三处 chunks_exact_to_as_chunks 失败。主线已作机械风格修正，但原失败保留，后继验收未运行。
 - `rcmg-labs-strict-r2`（阻碍）：主线 2026-12-03 报告 D 盘约 2.79 GiB，未达到原 12 GiB 构建准入，strict r2 未运行；不是检查通过。源码机械修正不能继承 r1 WASM 构建身份。
 - `rcmg-standalone-pages-browser-r1`（通过）：独立local-validation导出的实际Pages站点，在嵌套项目路径下通过桌面实验、390px键盘、桌面目录、390px目录四场景；6个可视化链接均HTTP200并导航到可见锚点。API复用已存12-02产物，WASM为r1，不认证最新源码重编或公网发布。
-- `rcmg-three-preview-local-r2`（通过）：本地 Chrome 八组通过、无控制台/网络错误；原六入口及16预设/复制执行保留，四类三维显示核对旋转/缩放/重置、原回执不变、静止不绘制及切换只留一个Canvas。r2复用历史 e06a9f WASM；不是最新源码重编或公网新版验收。Three.js只是显示，不新增算法/示例计数。
-- `rcmg-three-preview-local-r3`（通过）：本地 Chrome 八组通过、无控制台/网络错误，六入口/16预设及复制执行保持；四类三维视图支持旋转/缩放/重置，原回执不变、静止无绘制、切换仅一活动Canvas。使用38b6076e公开Pages制品的真实e75e0745 WASM；未改算法，无新增案例。本记录不是新版公网验收或本地Rust重编。
+- `rcmg-three-preview-local-r2`（通过）：本地 Chrome 八组通过、无控制台/网络错误；六入口、16预设及1份TypeScript剪贴板内容检查通过，未在本地执行复制代码。四类三维显示核对旋转/缩放/重置、原回执不变、静止不绘制及切换只留一个Canvas。r2复用历史e06a9f WASM，不是最新源码重编或公网新版验收。Three.js仅显示，不新增算法/示例计数。
+- `rcmg-three-preview-local-r3`（通过）：本地 Chrome 八组通过、无控制台/网络错误，六入口/16预设及1份TypeScript剪贴板内容检查通过，未在本地执行复制代码；四类三维视图支持旋转/缩放/重置，原回执不变、静止无绘制、切换仅一活动Canvas。使用38b6076e公开Pages制品的真实e75e0745 WASM；未改算法，无新增案例。不是新版公网验收或本地Rust重编。
 
 ## 按问题查找 / Browse by task
 
