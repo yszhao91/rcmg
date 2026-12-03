@@ -27,7 +27,7 @@
 | WASM 编译 | 34 | 10 | 0 | 0 | 0 |
 | WASM 实际运行 | 33 | 11 | 0 | 0 | 0 |
 | 可视化交互 | 33 | 11 | 0 | 0 | 0 |
-| 线上 | 0 | 44 | 0 | 0 | 0 |
+| 线上 | 33 | 11 | 0 | 0 | 0 |
 
 ## 共享构建与验收边界
 
@@ -48,6 +48,7 @@
   制品 SHA256 `dc1d91575b679d0f563236662826bc18f9b4ba7c3bafd3654f5af3a33e544f12`，718618 字节。
 - `foundation-local-20261203-r1`（通过）：33交互例本地13组，73预设、165随机输入及重放、106复制JS与106TS；消费者28、根6、Core252通过/2原有忽略，strict通过。27消费者例57预设/216随机原生与WASM对照。具体结构展示与根入口接通，不代表全库验收或公网部署。
 - `showcase-online-10dfdb5`（通过）：公开10dfdb5（来源1e6f59a），Pages47079198817与另外两项CI成功；真实公网25例57预设125随机/重放、82复制JS和TS，13组0错误，9项在线文件与CI制品同字节。仅此历史快照，不自动覆盖新33例。
+- `foundation-online-7a5ef76`（通过）：公开7a5ef76（来源283e613，Pages47086022885）实际33例73预设/165随机与重放、106复制JS及106TS通过；13组0错误，9文件与CI同字节。只认证该快照，后续目录状态更新不算新的算法验收；不是全库覆盖或npm新版本。
 
 ## 按问题查找 / Browse by task
 
@@ -82,39 +83,39 @@
 | `polygon_public_profile` · 公开多边形三角化 CPU 测量 | `performance_probe` | rcmg-mesh | 未验 / 未验 / 未验 / 未验 / 未验 / 未验 |
 | `subdivision_profile` · Catmull–Clark 网格细分 CPU 测量 | `performance_probe` | rcmg-mesh | 未验 / 未验 / 未验 / 未验 / 未验 / 未验 |
 | `rust_consumer` · 独立 Rust facade 消费者 | `rust_consumer` | rcmg-geometry, rcmg-mesh | 通过 / 通过 / 通过 / 未验 / 未验 / 未验 |
-| `web_segment_pair` · 三维线段最近点实验室 | `web_lab` | rcmg-geometry, rcmg-ffi | 不适用 / 不适用 / 通过 / 通过 / 通过 / 未验 |
-| `web_polygon` · 带孔多边形三角化实验室 | `web_lab` | rcmg-mesh, rcmg-ffi | 不适用 / 不适用 / 通过 / 通过 / 通过 / 未验 |
-| `web-transform` · 齐次矩阵与点变换 | `web_lab` | rcmg-core, rcmg-ffi | 不适用 / 不适用 / 通过 / 通过 / 通过 / 未验 |
-| `web-bezier` · 三次曲线与控制点 | `web_lab` | rcmg-curve, rcmg-core, rcmg-ffi | 不适用 / 不适用 / 通过 / 通过 / 通过 / 未验 |
-| `web-bvh` · BVH 层次与区域查询 | `web_lab` | rcmg-spatial, rcmg-core, rcmg-ffi | 不适用 / 不适用 / 通过 / 通过 / 通过 / 未验 |
-| `web-roots` · 多项式实根隔离 | `web_lab` | rcmg-scalar, rcmg-ffi | 不适用 / 不适用 / 通过 / 通过 / 通过 / 未验 |
-| `showcase-linear-solve` · 线性方程与LU分解 | `web_lab` | rcmg-linalg | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
-| `showcase-integration` · 数值积分方法与误差 | `web_lab` | rcmg-calculus | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
-| `showcase-normal-distribution` · 正态分布与采样 | `web_lab` | rcmg-stats | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
-| `showcase-tensor-matmul` · 张量矩阵乘法 | `web_lab` | rcmg-tensor | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
-| `showcase-optimization` · 优化轨迹与真实误差 | `web_lab` | rcmg-optim | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
-| `showcase-bounded-lcp` · 有界互补约束求解 | `web_lab` | rcmg-constraints | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
-| `showcase-sat-collision` · 凸体碰撞与最小分离向量 | `web_lab` | rcmg-collision | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
-| `showcase-solid-boolean` · 三维实体集合布尔 | `web_lab` | rcmg-algo | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
-| `showcase-noise-field` · 噪声场与程序生成 | `web_lab` | rcmg-game | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
-| `showcase-graph-path` · 图搜索与路径代价 | `web_lab` | rcmg-game | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
-| `showcase-loop-subdivision` · 网格Loop细分 | `web_lab` | rcmg-mesh | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
-| `showcase-nurbs-surface` · 参数曲面与控制网 | `web_lab` | rcmg-surface | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
-| `showcase-simd-lanes` · SIMD数据与逐Lane计算 | `web_lab` | rcmg-simd | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
-| `showcase-pointcloud-normal` · 点云PCA法线 | `web_lab` | rcmg-ai | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
-| `showcase-robot-forward` · 机器人DH运动学 | `web_lab` | rcmg-robot | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
-| `showcase-gravity-integration` · 物理积分与阻尼 | `web_lab` | rcmg-physics | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
-| `showcase-pid-control` · 反馈控制与原刚体响应 | `web_lab` | rcmg-autonomous, rcmg-physics | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
-| `showcase-cad-extrusion` · CAD轮廓拉伸 | `web_lab` | rcmg-cad | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
-| `showcase-bim-quantities` · BIM构件与工程量 | `web_lab` | rcmg-bim | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
-| `showcase-disjoint-set` · 并查集合并与分量 | `web_lab` | rcmg-core | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
-| `showcase-rollback-set` · 回滚并查集与快照 | `web_lab` | rcmg-core | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
-| `showcase-dependency-graph` · 依赖图排序与真实环 | `web_lab` | rcmg-core | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
-| `showcase-stable-arena` · 稳定句柄与槽复用 | `web_lab` | rcmg-core | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
-| `showcase-segment-schedule` · 时间段树区间与回滚 | `web_lab` | rcmg-core | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
-| `showcase-dynamic-connectivity` · 动态增删边与连通查询 | `web_lab` | rcmg-core | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
-| `showcase-sparse-storage` · COO压缩与CSR/CSC数据 | `web_lab` | rcmg-linalg | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
-| `showcase-interval-arithmetic` · 区间保守计算与拒绝域 | `web_lab` | rcmg-scalar | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
+| `web_segment_pair` · 三维线段最近点实验室 | `web_lab` | rcmg-geometry, rcmg-ffi | 不适用 / 不适用 / 通过 / 通过 / 通过 / 通过 |
+| `web_polygon` · 带孔多边形三角化实验室 | `web_lab` | rcmg-mesh, rcmg-ffi | 不适用 / 不适用 / 通过 / 通过 / 通过 / 通过 |
+| `web-transform` · 齐次矩阵与点变换 | `web_lab` | rcmg-core, rcmg-ffi | 不适用 / 不适用 / 通过 / 通过 / 通过 / 通过 |
+| `web-bezier` · 三次曲线与控制点 | `web_lab` | rcmg-curve, rcmg-core, rcmg-ffi | 不适用 / 不适用 / 通过 / 通过 / 通过 / 通过 |
+| `web-bvh` · BVH 层次与区域查询 | `web_lab` | rcmg-spatial, rcmg-core, rcmg-ffi | 不适用 / 不适用 / 通过 / 通过 / 通过 / 通过 |
+| `web-roots` · 多项式实根隔离 | `web_lab` | rcmg-scalar, rcmg-ffi | 不适用 / 不适用 / 通过 / 通过 / 通过 / 通过 |
+| `showcase-linear-solve` · 线性方程与LU分解 | `web_lab` | rcmg-linalg | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
+| `showcase-integration` · 数值积分方法与误差 | `web_lab` | rcmg-calculus | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
+| `showcase-normal-distribution` · 正态分布与采样 | `web_lab` | rcmg-stats | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
+| `showcase-tensor-matmul` · 张量矩阵乘法 | `web_lab` | rcmg-tensor | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
+| `showcase-optimization` · 优化轨迹与真实误差 | `web_lab` | rcmg-optim | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
+| `showcase-bounded-lcp` · 有界互补约束求解 | `web_lab` | rcmg-constraints | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
+| `showcase-sat-collision` · 凸体碰撞与最小分离向量 | `web_lab` | rcmg-collision | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
+| `showcase-solid-boolean` · 三维实体集合布尔 | `web_lab` | rcmg-algo | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
+| `showcase-noise-field` · 噪声场与程序生成 | `web_lab` | rcmg-game | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
+| `showcase-graph-path` · 图搜索与路径代价 | `web_lab` | rcmg-game | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
+| `showcase-loop-subdivision` · 网格Loop细分 | `web_lab` | rcmg-mesh | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
+| `showcase-nurbs-surface` · 参数曲面与控制网 | `web_lab` | rcmg-surface | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
+| `showcase-simd-lanes` · SIMD数据与逐Lane计算 | `web_lab` | rcmg-simd | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
+| `showcase-pointcloud-normal` · 点云PCA法线 | `web_lab` | rcmg-ai | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
+| `showcase-robot-forward` · 机器人DH运动学 | `web_lab` | rcmg-robot | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
+| `showcase-gravity-integration` · 物理积分与阻尼 | `web_lab` | rcmg-physics | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
+| `showcase-pid-control` · 反馈控制与原刚体响应 | `web_lab` | rcmg-autonomous, rcmg-physics | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
+| `showcase-cad-extrusion` · CAD轮廓拉伸 | `web_lab` | rcmg-cad | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
+| `showcase-bim-quantities` · BIM构件与工程量 | `web_lab` | rcmg-bim | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
+| `showcase-disjoint-set` · 并查集合并与分量 | `web_lab` | rcmg-core | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
+| `showcase-rollback-set` · 回滚并查集与快照 | `web_lab` | rcmg-core | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
+| `showcase-dependency-graph` · 依赖图排序与真实环 | `web_lab` | rcmg-core | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
+| `showcase-stable-arena` · 稳定句柄与槽复用 | `web_lab` | rcmg-core | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
+| `showcase-segment-schedule` · 时间段树区间与回滚 | `web_lab` | rcmg-core | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
+| `showcase-dynamic-connectivity` · 动态增删边与连通查询 | `web_lab` | rcmg-core | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
+| `showcase-sparse-storage` · COO压缩与CSR/CSC数据 | `web_lab` | rcmg-linalg | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
+| `showcase-interval-arithmetic` · 区间保守计算与拒绝域 | `web_lab` | rcmg-scalar | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
 
 ## 数据结构与算法模块
 

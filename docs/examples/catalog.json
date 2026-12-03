@@ -1394,9 +1394,15 @@
           "scope": "web_segment_pair：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
         },
         "pages_online": {
-          "status": "not_verified",
-          "evidence": [],
-          "scope": "新33例快照待公开核验，旧25例在线通过记录保留在showcase-online-10dfdb5。"
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-online-r1/manifest.json"
+            }
+          ],
+          "build_ref": "foundation-online-7a5ef76",
+          "scope": "公开7a5ef76（来源283e613，Pages47086022885）实际33例73预设/165随机与重放、106复制JS及106TS通过；13组0错误，9文件与CI同字节。只认证该快照，后续目录状态更新不算新的算法验收；不是全库覆盖或npm新版本。"
         },
         "rust_compile": {
           "status": "not_applicable",
@@ -1501,9 +1507,15 @@
           "scope": "web_polygon：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
         },
         "pages_online": {
-          "status": "not_verified",
-          "evidence": [],
-          "scope": "新33例快照待公开核验，旧25例在线通过记录保留在showcase-online-10dfdb5。"
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-online-r1/manifest.json"
+            }
+          ],
+          "build_ref": "foundation-online-7a5ef76",
+          "scope": "公开7a5ef76（来源283e613，Pages47086022885）实际33例73预设/165随机与重放、106复制JS及106TS通过；13组0错误，9文件与CI同字节。只认证该快照，后续目录状态更新不算新的算法验收；不是全库覆盖或npm新版本。"
         },
         "rust_compile": {
           "status": "not_applicable",
@@ -1613,9 +1625,15 @@
           "scope": "web-transform：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
         },
         "pages_online": {
-          "status": "not_verified",
-          "evidence": [],
-          "scope": "新33例快照待公开核验，旧25例在线通过记录保留在showcase-online-10dfdb5。"
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-online-r1/manifest.json"
+            }
+          ],
+          "build_ref": "foundation-online-7a5ef76",
+          "scope": "公开7a5ef76（来源283e613，Pages47086022885）实际33例73预设/165随机与重放、106复制JS及106TS通过；13组0错误，9文件与CI同字节。只认证该快照，后续目录状态更新不算新的算法验收；不是全库覆盖或npm新版本。"
         }
       },
       "description": "列主序 Mat4<f64> × XYZW，保留 w，不自动透视除法。",
@@ -1712,9 +1730,15 @@
           "scope": "web-bezier：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
         },
         "pages_online": {
-          "status": "not_verified",
-          "evidence": [],
-          "scope": "新33例快照待公开核验，旧25例在线通过记录保留在showcase-online-10dfdb5。"
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-online-r1/manifest.json"
+            }
+          ],
+          "build_ref": "foundation-online-7a5ef76",
+          "scope": "公开7a5ef76（来源283e613，Pages47086022885）实际33例73预设/165随机与重放、106复制JS及106TS通过；13组0错误，9文件与CI同字节。只认证该快照，后续目录状态更新不算新的算法验收；不是全库覆盖或npm新版本。"
         }
       },
       "description": "NurbsCurve<f64> 三次 clamped 单位权重表示，参数采样复用原核。",
@@ -1813,9 +1837,15 @@
           "scope": "web-bvh：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
         },
         "pages_online": {
-          "status": "not_verified",
-          "evidence": [],
-          "scope": "新33例快照待公开核验，旧25例在线通过记录保留在showcase-online-10dfdb5。"
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-online-r1/manifest.json"
+            }
+          ],
+          "build_ref": "foundation-online-7a5ef76",
+          "scope": "公开7a5ef76（来源283e613，Pages47086022885）实际33例73预设/165随机与重放、106复制JS及106TS通过；13组0错误，9文件与CI同字节。只认证该快照，后续目录状态更新不算新的算法验收；不是全库覆盖或npm新版本。"
         }
       },
       "description": "原 AABB/BvhIndex 的构建和区域查询，数据传输使用 f64，原核为可精确往返的有界 f32；显示 XY 投影，Z 同样参与判定。",
@@ -1918,9 +1948,15 @@
           "scope": "web-roots：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
         },
         "pages_online": {
-          "status": "not_verified",
-          "evidence": [],
-          "scope": "新33例快照待公开核验，旧25例在线通过记录保留在showcase-online-10dfdb5。"
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-online-r1/manifest.json"
+            }
+          ],
+          "build_ref": "foundation-online-7a5ef76",
+          "scope": "公开7a5ef76（来源283e613，Pages47086022885）实际33例73预设/165随机与重放、106复制JS及106TS通过；13组0错误，9文件与CI同字节。只认证该快照，后续目录状态更新不算新的算法验收；不是全库覆盖或npm新版本。"
         }
       },
       "description": "原 Polynomial64/实根隔离；显示区间、残差、重数与受限终止，图样本也由原核返回。",
@@ -2032,9 +2068,15 @@
           "scope": "showcase-linear-solve：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
         },
         "pages_online": {
-          "status": "not_verified",
-          "evidence": [],
-          "scope": "新33例快照待公开核验，旧25例在线通过记录保留在showcase-online-10dfdb5。"
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-online-r1/manifest.json"
+            }
+          ],
+          "build_ref": "foundation-online-7a5ef76",
+          "scope": "公开7a5ef76（来源283e613，Pages47086022885）实际33例73预设/165随机与重放、106复制JS及106TS通过；13组0错误，9文件与CI同字节。只认证该快照，后续目录状态更新不算新的算法验收；不是全库覆盖或npm新版本。"
         }
       },
       "description": "输入3×3列主序矩阵和右端向量，比较绿色Ax与红色b并报告残差；奇异矩阵明确拒绝。 / Column-major 3×3 LU solve; compare Ax with b and inspect the residual. Singular matrices are rejected.",
@@ -2178,9 +2220,15 @@
           "scope": "showcase-integration：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
         },
         "pages_online": {
-          "status": "not_verified",
-          "evidence": [],
-          "scope": "新33例快照待公开核验，旧25例在线通过记录保留在showcase-online-10dfdb5。"
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-online-r1/manifest.json"
+            }
+          ],
+          "build_ref": "foundation-online-7a5ef76",
+          "scope": "公开7a5ef76（来源283e613，Pages47086022885）实际33例73预设/165随机与重放、106复制JS及106TS通过；13组0错误，9文件与CI同字节。只认证该快照，后续目录状态更新不算新的算法验收；不是全库覆盖或npm新版本。"
         }
       },
       "description": "改变区间与分段数，比较梯形、Simpson和五点Gauss积分与x²的解析积分。蓝线为被积函数，绿线为区间。 / Compare three original quadrature kernels against the analytic integral of x².",
@@ -2297,9 +2345,15 @@
           "scope": "showcase-normal-distribution：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
         },
         "pages_online": {
-          "status": "not_verified",
-          "evidence": [],
-          "scope": "新33例快照待公开核验，旧25例在线通过记录保留在showcase-online-10dfdb5。"
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-online-r1/manifest.json"
+            }
+          ],
+          "build_ref": "foundation-online-7a5ef76",
+          "scope": "公开7a5ef76（来源283e613，Pages47086022885）实际33例73预设/165随机与重放、106复制JS及106TS通过；13组0错误，9文件与CI同字节。只认证该快照，后续目录状态更新不算新的算法验收；不是全库覆盖或npm新版本。"
         }
       },
       "description": "修改均值和标准差观察蓝色概率密度曲线，返回原Box–Muller核的固定均匀输入样本；不是随机数发生器或统计质量认证。 / PDF and fixed-input Box–Muller samples, not RNG certification.",
@@ -2413,9 +2467,15 @@
           "scope": "showcase-tensor-matmul：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
         },
         "pages_online": {
-          "status": "not_verified",
-          "evidence": [],
-          "scope": "新33例快照待公开核验，旧25例在线通过记录保留在showcase-online-10dfdb5。"
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-online-r1/manifest.json"
+            }
+          ],
+          "build_ref": "foundation-online-7a5ef76",
+          "scope": "公开7a5ef76（来源283e613，Pages47086022885）实际33例73预设/165随机与重放、106复制JS及106TS通过；13组0错误，9文件与CI同字节。只认证该快照，后续目录状态更新不算新的算法验收；不是全库覆盖或npm新版本。"
         }
       },
       "description": "原Tensor执行2×2矩阵乘法，查看形状、输入和乘积；立柱高度是乘积元素。 / Original Tensor matmul on bounded 2×2 inputs; bars display the actual product entries.",
@@ -2549,9 +2609,15 @@
           "scope": "showcase-optimization：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
         },
         "pages_online": {
-          "status": "not_verified",
-          "evidence": [],
-          "scope": "新33例快照待公开核验，旧25例在线通过记录保留在showcase-online-10dfdb5。"
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-online-r1/manifest.json"
+            }
+          ],
+          "build_ref": "foundation-online-7a5ef76",
+          "scope": "公开7a5ef76（来源283e613，Pages47086022885）实际33例73预设/165随机与重放、106复制JS及106TS通过；13组0错误，9文件与CI同字节。只认证该快照，后续目录状态更新不算新的算法验收；不是全库覆盖或npm新版本。"
         }
       },
       "description": "修改起点、目标、步长和迭代预算，绿线记录原梯度回调实际访问的点；返回误差，不把旧API的返回自动当作收敛。 / Actual gradient-descent trajectory and target error; legacy return values are not convergence reports.",
@@ -2686,9 +2752,15 @@
           "scope": "showcase-bounded-lcp：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
         },
         "pages_online": {
-          "status": "not_verified",
-          "evidence": [],
-          "scope": "新33例快照待公开核验，旧25例在线通过记录保留在showcase-online-10dfdb5。"
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-online-r1/manifest.json"
+            }
+          ],
+          "build_ref": "foundation-online-7a5ef76",
+          "scope": "公开7a5ef76（来源283e613，Pages47086022885）实际33例73预设/165随机与重放、106复制JS及106TS通过；13组0错误，9文件与CI同字节。只认证该快照，后续目录状态更新不算新的算法验收；不是全库覆盖或npm新版本。"
         }
       },
       "description": "修改偏置、上界和迭代预算，绿柱显示真实解变量；保留残差、互补违反量和converged状态，预算耗尽不算成功收敛。 / Inspect real variables, residual, complementarity violation and convergence, including budget exhaustion.",
@@ -2819,9 +2891,15 @@
           "scope": "showcase-sat-collision：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
         },
         "pages_online": {
-          "status": "not_verified",
-          "evidence": [],
-          "scope": "新33例快照待公开核验，旧25例在线通过记录保留在showcase-online-10dfdb5。"
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-online-r1/manifest.json"
+            }
+          ],
+          "build_ref": "foundation-online-7a5ef76",
+          "scope": "公开7a5ef76（来源283e613，Pages47086022885）实际33例73预设/165随机与重放、106复制JS及106TS通过；13组0错误，9文件与CI同字节。只认证该快照，后续目录状态更新不算新的算法验收；不是全库覆盖或npm新版本。"
         }
       },
       "description": "蓝色固定矩形、红色移动矩形、绿色分离后位置；修改偏移和尺寸，查看原SAT的碰撞、穿透深度和最小平移向量。 / Original SAT detection and minimum translation vector for convex rectangles.",
@@ -2942,9 +3020,15 @@
           "scope": "showcase-solid-boolean：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
         },
         "pages_online": {
-          "status": "not_verified",
-          "evidence": [],
-          "scope": "新33例快照待公开核验，旧25例在线通过记录保留在showcase-online-10dfdb5。"
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-online-r1/manifest.json"
+            }
+          ],
+          "build_ref": "foundation-online-7a5ef76",
+          "scope": "公开7a5ef76（来源283e613，Pages47086022885）实际33例73预设/165随机与重放、106复制JS及106TS通过；13组0错误，9文件与CI同字节。只认证该快照，后续目录状态更新不算新的算法验收；不是全库覆盖或npm新版本。"
         }
       },
       "description": "灰线为两个输入闭合盒，彩色实体为原核的并、交、差或异或结果；可旋转查看切口，保留三角数与拓扑重建诊断。仅此闭合网格范围，不代表任意精确曲面布尔。 / Closed mesh union/intersection/difference/XOR; grey inputs, normal-colored output. Not arbitrary B-Rep certification.",
@@ -3088,9 +3172,15 @@
           "scope": "showcase-noise-field：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
         },
         "pages_online": {
-          "status": "not_verified",
-          "evidence": [],
-          "scope": "新33例快照待公开核验，旧25例在线通过记录保留在showcase-online-10dfdb5。"
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-online-r1/manifest.json"
+            }
+          ],
+          "build_ref": "foundation-online-7a5ef76",
+          "scope": "公开7a5ef76（来源283e613，Pages47086022885）实际33例73预设/165随机与重放、106复制JS及106TS通过；13组0错误，9文件与CI同字节。只认证该快照，后续目录状态更新不算新的算法验收；不是全库覆盖或npm新版本。"
         }
       },
       "description": "修改种子、频率和采样尺寸，绿色网格显示原Perlin核实际返回的高度；不宣称无缝周期纹理。 / Actual Perlin field samples; seed, frequency and bounded resolution are editable. Not seamless texture certification.",
@@ -3206,9 +3296,15 @@
           "scope": "showcase-graph-path：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
         },
         "pages_online": {
-          "status": "not_verified",
-          "evidence": [],
-          "scope": "新33例快照待公开核验，旧25例在线通过记录保留在showcase-online-10dfdb5。"
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-online-r1/manifest.json"
+            }
+          ],
+          "build_ref": "foundation-online-7a5ef76",
+          "scope": "公开7a5ef76（来源283e613，Pages47086022885）实际33例73预设/165随机与重放、106复制JS及106TS通过；13组0错误，9文件与CI同字节。只认证该快照，后续目录状态更新不算新的算法验收；不是全库覆盖或npm新版本。"
         }
       },
       "description": "灰线为有向图连接，绿线为原Dijkstra返回路径；修改桥接边费用观察最短路切换和总费用。 / Grey graph connections and the original Dijkstra route in green; change bridge cost to reroute.",
@@ -3320,9 +3416,15 @@
           "scope": "showcase-loop-subdivision：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
         },
         "pages_online": {
-          "status": "not_verified",
-          "evidence": [],
-          "scope": "新33例快照待公开核验，旧25例在线通过记录保留在showcase-online-10dfdb5。"
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-online-r1/manifest.json"
+            }
+          ],
+          "build_ref": "foundation-online-7a5ef76",
+          "scope": "公开7a5ef76（来源283e613，Pages47086022885）实际33例73预设/165随机与重放、106复制JS及106TS通过；13组0错误，9文件与CI同字节。只认证该快照，后续目录状态更新不算新的算法验收；不是全库覆盖或npm新版本。"
         }
       },
       "description": "从开边界两三角形方形出发，修改迭代次数，查看原checked Loop细分返回的网格、顶点和三角数；不是封闭实体建模。 / Checked Loop subdivision of an open indexed square, with actual mesh counts and geometry.",
@@ -3436,9 +3538,15 @@
           "scope": "showcase-nurbs-surface：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
         },
         "pages_online": {
-          "status": "not_verified",
-          "evidence": [],
-          "scope": "新33例快照待公开核验，旧25例在线通过记录保留在showcase-online-10dfdb5。"
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-online-r1/manifest.json"
+            }
+          ],
+          "build_ref": "foundation-online-7a5ef76",
+          "scope": "公开7a5ef76（来源283e613，Pages47086022885）实际33例73预设/165随机与重放、106复制JS及106TS通过；13组0错误，9文件与CI同字节。只认证该快照，后续目录状态更新不算新的算法验收；不是全库覆盖或npm新版本。"
         }
       },
       "description": "修改中心控制点高度与显示采样数，查看原二次NURBS曲面和中心点；显示线网是固定参数采样，不冒充自适应剖分或曲面求交。 / Original quadratic NURBS evaluation, not adaptive tessellation or surface intersection.",
@@ -3553,9 +3661,15 @@
           "scope": "showcase-simd-lanes：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
         },
         "pages_online": {
-          "status": "not_verified",
-          "evidence": [],
-          "scope": "新33例快照待公开核验，旧25例在线通过记录保留在showcase-online-10dfdb5。"
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-online-r1/manifest.json"
+            }
+          ],
+          "build_ref": "foundation-online-7a5ef76",
+          "scope": "公开7a5ef76（来源283e613，Pages47086022885）实际33例73预设/165随机与重放、106复制JS及106TS通过；13组0错误，9文件与CI同字节。只认证该快照，后续目录状态更新不算新的算法验收；不是全库覆盖或npm新版本。"
         }
       },
       "description": "输入两个四通道向量，原F32x4计算加法和乘法，柱高对应乘积。WASM使用原标量后端，不宣称硬件SIMD加速。 / Original F32x4 lane arithmetic; the WASM path uses the library scalar backend.",
@@ -3689,9 +3803,15 @@
           "scope": "showcase-pointcloud-normal：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
         },
         "pages_online": {
-          "status": "not_verified",
-          "evidence": [],
-          "scope": "新33例快照待公开核验，旧25例在线通过记录保留在showcase-online-10dfdb5。"
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-online-r1/manifest.json"
+            }
+          ],
+          "build_ref": "foundation-online-7a5ef76",
+          "scope": "公开7a5ef76（来源283e613，Pages47086022885）实际33例73预设/165随机与重放、106复制JS及106TS通过；13组0错误，9文件与CI同字节。只认证该快照，后续目录状态更新不算新的算法验收；不是全库覆盖或npm新版本。"
         }
       },
       "description": "修改平面坡度，蓝线显示原点集边界，绿线为checked PCA返回的法线；法线正负方向未定。 / Checked PCA normal from actual planar points; the normal sign is undetermined.",
@@ -3805,9 +3925,15 @@
           "scope": "showcase-robot-forward：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
         },
         "pages_online": {
-          "status": "not_verified",
-          "evidence": [],
-          "scope": "新33例快照待公开核验，旧25例在线通过记录保留在showcase-online-10dfdb5。"
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-online-r1/manifest.json"
+            }
+          ],
+          "build_ref": "foundation-online-7a5ef76",
+          "scope": "公开7a5ef76（来源283e613，Pages47086022885）实际33例73预设/165随机与重放、106复制JS及106TS通过；13组0错误，9文件与CI同字节。只认证该快照，后续目录状态更新不算新的算法验收；不是全库覆盖或npm新版本。"
         }
       },
       "description": "修改三节连杆长度和转角，折线显示原DH正运动学求得的关节位置与末端；不把正运动学当作完整IK或碰撞规划。 / Original DH forward kinematics; not a complete IK or collision planner.",
@@ -3938,9 +4064,15 @@
           "scope": "showcase-gravity-integration：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
         },
         "pages_online": {
-          "status": "not_verified",
-          "evidence": [],
-          "scope": "新33例快照待公开核验，旧25例在线通过记录保留在showcase-online-10dfdb5。"
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-online-r1/manifest.json"
+            }
+          ],
+          "build_ref": "foundation-online-7a5ef76",
+          "scope": "公开7a5ef76（来源283e613，Pages47086022885）实际33例73预设/165随机与重放、106复制JS及106TS通过；13组0错误，9文件与CI同字节。只认证该快照，后续目录状态更新不算新的算法验收；不是全库覆盖或npm新版本。"
         }
       },
       "description": "修改重力、步长、阻尼和步数，绿线绘制原刚体积分的高度-时间曲线，并保留速度与最终位置。 / Original rigid-body force integration; height versus time, final position and velocity.",
@@ -4060,9 +4192,15 @@
           "scope": "showcase-pid-control：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
         },
         "pages_online": {
-          "status": "not_verified",
-          "evidence": [],
-          "scope": "新33例快照待公开核验，旧25例在线通过记录保留在showcase-online-10dfdb5。"
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-online-r1/manifest.json"
+            }
+          ],
+          "build_ref": "foundation-online-7a5ef76",
+          "scope": "公开7a5ef76（来源283e613，Pages47086022885）实际33例73预设/165随机与重放、106复制JS及106TS通过；13组0错误，9文件与CI同字节。只认证该快照，后续目录状态更新不算新的算法验收；不是全库覆盖或npm新版本。"
         }
       },
       "description": "修改目标、比例和微分增益，原PID输出力并驱动原刚体；绿线为位置-时间轨迹，红线为目标。积分增益在此案例固定为0。 / Original PID force output drives the original body; green trajectory, red target, fixed zero integral gain.",
@@ -4180,9 +4318,15 @@
           "scope": "showcase-cad-extrusion：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
         },
         "pages_online": {
-          "status": "not_verified",
-          "evidence": [],
-          "scope": "新33例快照待公开核验，旧25例在线通过记录保留在showcase-online-10dfdb5。"
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-online-r1/manifest.json"
+            }
+          ],
+          "build_ref": "foundation-online-7a5ef76",
+          "scope": "公开7a5ef76（来源283e613，Pages47086022885）实际33例73预设/165随机与重放、106复制JS及106TS通过；13组0错误，9文件与CI同字节。只认证该快照，后续目录状态更新不算新的算法验收；不是全库覆盖或npm新版本。"
         }
       },
       "description": "修改矩形宽高和拉伸距离，查看原try_extrude的实际三角网格与体量；此API示例不是完整B-Rep或XDM编辑流程。 / Original profile extrusion mesh, not a full B-Rep or XDM editing workflow.",
@@ -4300,9 +4444,15 @@
           "scope": "showcase-bim-quantities：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
         },
         "pages_online": {
-          "status": "not_verified",
-          "evidence": [],
-          "scope": "新33例快照待公开核验，旧25例在线通过记录保留在showcase-online-10dfdb5。"
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-online-r1/manifest.json"
+            }
+          ],
+          "build_ref": "foundation-online-7a5ef76",
+          "scope": "公开7a5ef76（来源283e613，Pages47086022885）实际33例73预设/165随机与重放、106复制JS及106TS通过；13组0错误，9文件与CI同字节。只认证该快照，后续目录状态更新不算新的算法验收；不是全库覆盖或npm新版本。"
         }
       },
       "description": "修改墙长、高和厚度，原IfcWall/QuantitySummary计算面积、体积并展示墙体；不宣称完整IFC几何导入。 / Original wall quantities and summary with a display extrusion, not complete IFC geometry import.",
@@ -4417,9 +4567,15 @@
           "scope": "showcase-disjoint-set：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
         },
         "pages_online": {
-          "status": "not_verified",
-          "evidence": [],
-          "scope": "新33例快照待公开核验，旧25例在线通过记录保留在showcase-online-10dfdb5。"
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-online-r1/manifest.json"
+            }
+          ],
+          "build_ref": "foundation-online-7a5ef76",
+          "scope": "公开7a5ef76（来源283e613，Pages47086022885）实际33例73预设/165随机与重放、106复制JS及106TS通过；13组0错误，9文件与CI同字节。只认证该快照，后续目录状态更新不算新的算法验收；不是全库覆盖或npm新版本。"
         }
       },
       "description": "原并查集执行路径压缩、按大小合并和分量大小查询；节点同色表示原返回的同一根，灰线为输入连接。 / Original path compression and size-weighted union; returned roots, sizes and successful merges.",
@@ -4560,9 +4716,15 @@
           "scope": "showcase-rollback-set：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
         },
         "pages_online": {
-          "status": "not_verified",
-          "evidence": [],
-          "scope": "新33例快照待公开核验，旧25例在线通过记录保留在showcase-online-10dfdb5。"
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-online-r1/manifest.json"
+            }
+          ],
+          "build_ref": "foundation-online-7a5ef76",
+          "scope": "公开7a5ef76（来源283e613，Pages47086022885）实际33例73预设/165随机与重放、106复制JS及106TS通过；13组0错误，9文件与CI同字节。只认证该快照，后续目录状态更新不算新的算法验收；不是全库覆盖或npm新版本。"
         }
       },
       "description": "原结构创建检查点、继续合并、回滚并查询原根。比较保存、回滚前和回滚后的分量数，预览显示恢复后的连接。 / Original snapshot, union and rollback with before/after component counts.",
@@ -4713,9 +4875,15 @@
           "scope": "showcase-dependency-graph：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
         },
         "pages_online": {
-          "status": "not_verified",
-          "evidence": [],
-          "scope": "新33例快照待公开核验，旧25例在线通过记录保留在showcase-online-10dfdb5。"
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-online-r1/manifest.json"
+            }
+          ],
+          "build_ref": "foundation-online-7a5ef76",
+          "scope": "公开7a5ef76（来源283e613，Pages47086022885）实际33例73预设/165随机与重放、106复制JS及106TS通过；13组0错误，9文件与CI同字节。只认证该快照，后续目录状态更新不算新的算法验收；不是全库覆盖或npm新版本。"
         }
       },
       "description": "输入有向边，原Kahn与SCC返回可执行前缀和真实环；环的下游不误标为环，前缀不冒充完整成功。灰线仅表示连接，方向以输入边和回执为准。 / Original topological prefix and SCC; downstream nodes are not false cycle members.",
@@ -4864,9 +5032,15 @@
           "scope": "showcase-stable-arena：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
         },
         "pages_online": {
-          "status": "not_verified",
-          "evidence": [],
-          "scope": "新33例快照待公开核验，旧25例在线通过记录保留在showcase-online-10dfdb5。"
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-online-r1/manifest.json"
+            }
+          ],
+          "build_ref": "foundation-online-7a5ef76",
+          "scope": "公开7a5ef76（来源283e613，Pages47086022885）实际33例73预设/165随机与重放、106复制JS及106TS通过；13组0错误，9文件与CI同字节。只认证该快照，后续目录状态更新不算新的算法验收；不是全库覆盖或npm新版本。"
         }
       },
       "description": "原Arena插入、读取、删除并复用槽；显示旧/新generation、活动数和槽数。旧句柄不会因槽复用而重新有效。灰色旧值，绿色活动值。 / Original allocation/removal/reuse; stale handles remain invalid.",
@@ -4992,9 +5166,15 @@
           "scope": "showcase-segment-schedule：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
         },
         "pages_online": {
-          "status": "not_verified",
-          "evidence": [],
-          "scope": "新33例快照待公开核验，旧25例在线通过记录保留在showcase-online-10dfdb5。"
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-online-r1/manifest.json"
+            }
+          ],
+          "build_ref": "foundation-online-7a5ef76",
+          "scope": "公开7a5ef76（来源283e613，Pages47086022885）实际33例73预设/165随机与重放、106复制JS及106TS通过；13组0错误，9文件与CI同字节。只认证该快照，后续目录状态更新不算新的算法验收；不是全库覆盖或npm新版本。"
         }
       },
       "description": "原段树登记半开区间[start,end)，通过原DFS和回滚端口产生每个离散位置的活动项；绿线为活动项数量，回执保留完整ID及最终恢复状态。 / Original half-open interval traversal and transactional rollback.",
@@ -5136,9 +5316,15 @@
           "scope": "showcase-dynamic-connectivity：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
         },
         "pages_online": {
-          "status": "not_verified",
-          "evidence": [],
-          "scope": "新33例快照待公开核验，旧25例在线通过记录保留在showcase-online-10dfdb5。"
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-online-r1/manifest.json"
+            }
+          ],
+          "build_ref": "foundation-online-7a5ef76",
+          "scope": "公开7a5ef76（来源283e613，Pages47086022885）实际33例73预设/165随机与重放、106复制JS及106TS通过；13组0错误，9文件与CI同字节。只认证该快照，后续目录状态更新不算新的算法验收；不是全库覆盖或npm新版本。"
         }
       },
       "description": "原离线动态连通组合时间段树与回滚并查集；演示增边、删边、多重边与按操作时刻查询。绿线1=连通/0=不连通；非法删除显式拒绝。 / Original time-sensitive connectivity, removals and multiedges.",
@@ -5312,9 +5498,15 @@
           "scope": "showcase-sparse-storage：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
         },
         "pages_online": {
-          "status": "not_verified",
-          "evidence": [],
-          "scope": "新33例快照待公开核验，旧25例在线通过记录保留在showcase-online-10dfdb5。"
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-online-r1/manifest.json"
+            }
+          ],
+          "build_ref": "foundation-online-7a5ef76",
+          "scope": "公开7a5ef76（来源283e613，Pages47086022885）实际33例73预设/165随机与重放、106复制JS及106TS通过；13组0错误，9文件与CI同字节。只认证该快照，后续目录状态更新不算新的算法验收；不是全库覆盖或npm新版本。"
         }
       },
       "description": "原COO排序/合并重复项并压缩为CSR，再执行原稀疏矩阵向量乘法与CSC转换；查看真实offset/index/value数组和绿线Ax，保留f64输入。 / Original compression, duplicate coalescing, matvec and CSC conversion with exact returned storage.",
@@ -5485,9 +5677,15 @@
           "scope": "showcase-interval-arithmetic：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
         },
         "pages_online": {
-          "status": "not_verified",
-          "evidence": [],
-          "scope": "新33例快照待公开核验，旧25例在线通过记录保留在showcase-online-10dfdb5。"
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-online-r1/manifest.json"
+            }
+          ],
+          "build_ref": "foundation-online-7a5ef76",
+          "scope": "公开7a5ef76（来源283e613，Pages47086022885）实际33例73预设/165随机与重放、106复制JS及106TS通过；13组0错误，9文件与CI同字节。只认证该快照，后续目录状态更新不算新的算法验收；不是全库覆盖或npm新版本。"
         }
       },
       "description": "原Interval64执行向外舍入加减乘除和交集，三条绿线按顺序表示和、差、积区间；除数跨零明确报告该操作拒绝，不能把空值当作成功数值。 / Original outward-rounded interval arithmetic; zero-crossing division remains an explicit domain rejection.",
@@ -5723,6 +5921,17 @@
         }
       ],
       "scope": "公开10dfdb5（来源1e6f59a），Pages47079198817与另外两项CI成功；真实公网25例57预设125随机/重放、82复制JS和TS，13组0错误，9项在线文件与CI制品同字节。仅此历史快照，不自动覆盖新33例。"
+    },
+    {
+      "id": "foundation-online-7a5ef76",
+      "status": "passed",
+      "evidence": [
+        {
+          "root": "xor",
+          "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-online-r1/manifest.json"
+        }
+      ],
+      "scope": "公开7a5ef76（来源283e613，Pages47086022885）实际33例73预设/165随机与重放、106复制JS及106TS通过；13组0错误，9文件与CI同字节。只认证该快照，后续目录状态更新不算新的算法验收；不是全库覆盖或npm新版本。"
     }
   ],
   "problem_groups": [
