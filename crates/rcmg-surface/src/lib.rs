@@ -1,10 +1,11 @@
-//! 曲面数学
+//! 参数曲面、解析微分与有限求交。
 //!
-//! 提供参数曲面与隐式曲面：
-//! - NURBS 曲面
-//! - Coons 曲面
-//! - 隐式曲面（SDF、等值面）
-//! - 曲面操作（求值、法线、曲率、UV 映射）
+//! 提供 NURBS、解析参数曲面、挤出/旋转/放样、三角 Bezier 和裁剪；
+//! `nurbs_differential` 与 `analysis` 复用解析 jet，报告主曲率及方向资格。
+//! `boundary_surface` / `continuity` 构造并验证边界约束；`intersection`
+//! 提供局部精化、分支追踪和有限发现，保留未决与终止边界。
+//! 采样偏移不等于精确等距曲面；本库没有通用 SDF/等值面模块，
+//! 网格细分属于 rcmg-mesh，不能据参数曲面类型推断任意求交完备性。
 
 #![cfg_attr(not(feature = "std"), no_std)]
 #![warn(missing_docs)]

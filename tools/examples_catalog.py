@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 import sys
 import tomllib
+from examples_groups import render_problem_groups, validate_problem_groups
 
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG = ROOT / "docs/examples/catalog.json"
@@ -84,6 +85,7 @@ def validate(data: dict) -> None:
     packages = {manifest(ROOT / p / "Cargo.toml")["package"]["name"]: p
                 for p in workspace["workspace"]["members"]}
     groups = data["capability_groups"]
+    validate_problem_groups(data)
     names = [g["id"] for g in groups]
     if len(set(names)) != len(names) or set(names) != set(packages):
         raise ValueError("模块目录必须与当前 workspace 子包一一对应")
@@ -151,6 +153,8 @@ def validate(data: dict) -> None:
         raise ValueError(f"Rust example 目录遗漏/过时：实际={discovered}；目录={actual}")
     for g in groups:
         existing(g["source"])
+        for ref in g.get("limitation_sources", []):
+            existing(ref)
         existing({"root": "rcmg", "path": g["module_doc"]})
         expected = [e["id"] for e in entries if g["id"] in e["modules"]]
         if g["example_ids"] != expected:
@@ -218,6 +222,7 @@ def render(data: dict) -> str:
         lines.append(f"- `{check['id']}`（{STATUS[check['status']]}）：{check['scope']}")
         if artifact := check.get("artifact"):
             lines.append(f"  制品 SHA256 `{artifact['sha256']}`，{artifact['bytes']} 字节。")
+    lines += render_problem_groups(data)
     lines += ["", "## 示例入口", "", "状态顺序：Rust 编译 / Rust 运行 / WASM 编译 / WASM 运行 / 交互 / 线上。",
               "", "| ID / 标题 | 类型 | 直接模块 | 六阶段状态 |", "| --- | --- | --- | --- |"]
     for e in data["examples"]:

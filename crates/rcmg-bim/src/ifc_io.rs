@@ -1,6 +1,6 @@
 //! IFC STEP 文件 I/O
 //!
-//! 提供 IFC STEP 文件的解析和导出功能。
+//! 简化 IFC 风格元数据读写；不解析完整标准字段、引用图、位姿或几何表示。
 
 use crate::{IfcEntity, IfcEntityType};
 use alloc::format;
@@ -34,7 +34,7 @@ impl From<io::Error> for IfcParseError {
     }
 }
 
-/// IFC STEP 文件解析器
+/// 逐行简化解析器：只转换墙/柱/梁/板的名称和 GUID，忽略其余实体类型。
 pub struct IfcParser {
     entities: Vec<ParsedEntity>,
 }
@@ -54,7 +54,7 @@ impl IfcParser {
         }
     }
 
-    /// 从字符串解析 IFC 文件
+    /// 读取简化实体行；输出位置为零、旋转为单位值，不解析几何/placement 引用。
     pub fn parse_str(&mut self, content: &str) -> Result<Vec<IfcEntity>, IfcParseError> {
         self.entities.clear();
 
@@ -81,7 +81,7 @@ impl IfcParser {
     }
 
     #[cfg(feature = "std")]
-    /// 从文件解析 IFC
+    /// 按 parse_str 的同一简化合同读取文件，不代表任意 IFC 标准文件支持。
     pub fn parse_file(&mut self, path: &str) -> Result<Vec<IfcEntity>, IfcParseError> {
         let file = std::fs::File::open(path)?;
         let reader = io::BufReader::new(file);
@@ -278,7 +278,7 @@ impl Default for IfcParser {
     }
 }
 
-/// IFC STEP 文件导出器
+/// 简化元数据导出器；IFC4 文件头不代表标准 IFC4 实体/几何合规。
 pub struct IfcExporter {
     next_id: usize,
 }
@@ -289,7 +289,7 @@ impl IfcExporter {
         Self { next_id: 1 }
     }
 
-    /// 导出实体列表为 STEP 字符串
+    /// 写出实体类型、GUID、名称和说明；不输出位姿、几何或完整 IFC 引用结构。
     pub fn export_to_string(&mut self, entities: &[IfcEntity]) -> String {
         let mut output = String::new();
 

@@ -1,273 +1,52 @@
 # rcmg-topo
 
-拓扑结构模块 - 提供 B-Rep（边界表示）拓扑数据结构和操作。
+管理顶点、边、环、面、壳和实体的关系，以及 pcurve 参数域、编辑事务、来源映射、拾取索引和离散化。几何求值、三角化和空间查找复用各自公共 Owner。
 
-## 概述
+[设计职责导航](https://github.com/yszhao91/rcmg/blob/HEAD/docs/modules/L3-geometry/rcmg-topo.md) · [源码入口](src/lib.rs) · [RCMG 安装与平台说明](https://yszhao91.github.io/rcmg/guide.html)
 
-rcmg-topo 实现了完整的 B-Rep 拓扑系统，用于表示和操作三维实体的边界表示。该模块提供了拓扑元素（顶点、边、面、壳、实体）、欧拉操作、拓扑验证和修复功能。
-
-## 核心功能
-
-### 1. B-Rep 拓扑元素
+## 最小调用
 
 ```rust
-use rcmg_topo::{BRep, Vertex, Edge, Face};
-use rcmg_core::XYZ;
-
-// 创建 B-Rep 拓扑
-let mut brep = BRep::new();
-
-// 添加顶点
-let v0 = brep.add_vertex(XYZ::new(0.0, 0.0, 0.0));
-let v1 = brep.add_vertex(XYZ::new(1.0, 0.0, 0.0));
-let v2 = brep.add_vertex(XYZ::new(0.0, 1.0, 0.0));
-
-// 添加边
-let e0 = brep.add_edge(v0, v1);
-let e1 = brep.add_edge(v1, v2);
-let e2 = brep.add_edge(v2, v0);
-
-// 添加面
-let face = brep.add_face(vec![e0, e1, e2]);
+use rcmg_topo::{PreparedParameterLoop, ParameterFaceLocation};
+let boundary = [[0.0, 0.0], [2.0, 0.0], [2.0, 2.0], [0.0, 2.0]];
+// u_period=0 表示不做周期对齐；容差是参数域单位。
+let prepared = PreparedParameterLoop::new(&boundary, 0.0, 1e-5);
+assert_eq!(prepared.classify([1.0, 1.0]), ParameterFaceLocation::Inside);
 ```
 
-### 2. 欧拉操作
+片段展示当前公开签名；集成项目还需按 [Cargo.toml](Cargo.toml) 声明直接使用的依赖。完整函数签名以 Rustdoc 为准。
 
-欧拉操作是构造和修改 B-Rep 拓扑的基本操作，保证拓扑的有效性。
+## 数据结构与实际能力
 
-```rust
-use rcmg_topo::BRep;
-use rcmg_core::XYZ;
+本 README 是该模块能力与使用边界的规范入口；完整签名由源码生成的 Rustdoc 维护。
 
-let mut brep = BRep::new();
-let v0 = brep.add_vertex(XYZ::new(0.0, 0.0, 0.0));
+| 用途 | 数据结构 / API | 实现范围 | Owner |
+|---|---|---|---|
+| 精确拓扑 | `BRepTopology`、`BRepVertex/Edge/Loop/Face/Shell/Solid`、类型化 ID | 携带 `CurveGeometry`、`SurfaceGeometry`、pcurve 与定向边关系 | [源码](src/exact_brep.rs) |
+| 原子编辑与检查 | `ExactBRepTransaction`、编辑批次/报告 | 批量修改、验证、压缩、提取和来源 ID 映射 | [源码](src/lib.rs) |
+| 线面组织 | 边投影/分割、面边界锚点、开放链/闭环分割 | 保来源的拓扑拆分与平面材料域装配 | [源码](src/edge_split.rs) |
+| 参数域 | `ExactParameterFaceDomain`、`PreparedParameterLoop` | 修剪边界采样、孔域分类、周期查询与借用式重复查询 | [源码](src/pcurve_domain.rs) |
+| 射线/体选择 | `BRepPickIndex`、`BRepPickSceneIndex` | 源几何拾取候选与场景实例查询；使用空间预算 | [源码](src/brep_picking/mod.rs) |
+| 拓扑重建与显示 | `TopologyBuilder`、`TopologyMesh` | 有向面保留、重建错误、B-Rep 曲线/曲面离散化 | [源码](src/rebuild.rs) |
+| 径向边与旧拓扑 | `RadialEdgeTopology`；旧 `BRep`/`VertexIndex` | 径向邻接；旧半边/Euler 入口仍独立存在 | [源码](src/lib.rs) |
 
-// MEV (Make Edge Vertex): 创建边和顶点
-let (v1, e0) = brep.make_edge_vertex(v0, XYZ::new(1.0, 0.0, 0.0));
+## 输入、结果与能力边界
 
-// MEF (Make Edge Face): 创建边和面
-let v2 = brep.add_vertex(XYZ::new(0.0, 1.0, 0.0));
-let e1 = brep.add_edge(v1, v2);
-let e2 = brep.add_edge(v2, v0);
-let (e3, face) = brep.make_edge_face(v0, v1, vec![e1, e2]);
+- `BRepTopology` 的类型化 ID 属于对应对象存储；重建/压缩后须使用返回的映射，不能仅以旧 `FaceId` 当作跨编辑缓存身份。
+- 源曲线/曲面与显示三角形承担不同职责。拓扑编辑使用来源几何与参数合同，不能把渲染三角对角线自动当作者边。
+- `PreparedParameterLoop` 借用原边界，绑定同一容差和周期；不复制点、不重新采样。索引需要附加 O(N) 存储，大量重叠时仍可能退化扫描，构造没有细粒度取消。
+- 周期分类保原 f32 中心累加与参数单位；短环、非法容差或不适用索引的数值范围沿原扫描合同，不据此宣称输入已通过几何验证。
+- `TopologyBuilder::rebuild` 返回可失败结果，不能在重建丢失合法面时冒充成功空网格。其保面检查不等于任意自交输入都已成为闭合流形。
+- 旧 `BRep`/Euler 接口与 `BRepTopology` 是不同存储合同，不可混用 ID；径向拓扑的存在也不代表全部非流形编辑路径均有生产验收。
 
-// KEV (Kill Edge Vertex): 删除边和顶点
-brep.kill_edge_vertex(e0);
+## 示例与平台
 
-// KEF (Kill Edge Face): 删除边和面
-brep.kill_edge_face(e3);
-```
+当前示例目录未登记本库独立可视化示例。CAD 已实际消费参数域、拓扑编辑、来源映射与离散化；这与“没有独立 Topo 网页”是两件事。完整签名见源码及生成的 Rustdoc。
 
-### 3. 拓扑层次结构
+默认 `std`，该 feature 当前没有附加 feature 项；目标平台能力还须按实际依赖闭包和使用入口判断。
 
-```rust
-use rcmg_topo::{Shell, Solid, Compound};
+[示例目录](https://github.com/yszhao91/rcmg/blob/HEAD/docs/examples/README.md)区分源码、编译、实际运行、交互和公开部署；其 [catalog.json](https://github.com/yszhao91/rcmg/blob/HEAD/docs/examples/catalog.json) 是状态来源。本页不复制完成率或累计测试数量。
 
-// 创建壳（Shell）- 面的集合
-let mut shell = Shell::new();
-shell.add_face(face0);
-shell.add_face(face1);
+## 许可
 
-// 创建实体（Solid）- 壳的集合
-let mut solid = Solid::new();
-solid.add_shell(shell);
-
-// 创建复合体（Compound）- 实体的集合
-let mut compound = Compound::new();
-compound.add_solid(solid);
-```
-
-### 4. 拓扑验证和修复
-
-```rust
-use rcmg_topo::{TopologyValidator, TopologyRepairer};
-
-// 验证拓扑
-let validator = TopologyValidator::new();
-let errors = validator.validate(&brep);
-
-if !errors.is_empty() {
-    println!("发现 {} 个拓扑错误", errors.len());
-    
-    // 自动修复
-    let repairer = TopologyRepairer::new();
-    let suggestions = repairer.suggest_repairs(&brep, &errors);
-    
-    for suggestion in suggestions {
-        println!("修复建议: {:?}", suggestion);
-    }
-}
-```
-
-### 5. 点分类
-
-```rust
-use rcmg_topo::{classify_point, PointLocation};
-use rcmg_core::XYZ;
-
-let point = XYZ::new(0.5, 0.5, 0.5);
-let location = classify_point(&brep, &point);
-
-match location {
-    PointLocation::Inside => println!("点在实体内部"),
-    PointLocation::Outside => println!("点在实体外部"),
-    PointLocation::OnBoundary => println!("点在边界上"),
-}
-```
-
-## API 参考
-
-### 拓扑元素
-
-- `Vertex`: 拓扑顶点，包含几何位置和关联的边
-- `Edge`: 拓扑边，连接两个顶点，关联左右两个面
-- `Face`: 拓扑面，由外环和内环（孔）组成
-- `Shell`: 壳，面的集合
-- `Solid`: 实体，壳的集合
-- `Compound`: 复合体，实体的集合
-
-### 欧拉操作
-
-- `make_edge_vertex(from, position)`: MEV - 创建边和顶点
-- `make_edge_face(v1, v2, edges)`: MEF - 创建边和面
-- `kill_edge_vertex(edge)`: KEV - 删除边和顶点
-- `kill_edge_face(edge)`: KEF - 删除边和面
-
-### 拓扑验证
-
-- `TopologyValidator::validate(&brep)`: 验证拓扑有效性
-- `TopologyRepairer::suggest_repairs(&brep, &errors)`: 生成修复建议
-- `ValidationError`: 拓扑错误类型
-- `RepairSuggestion`: 修复建议类型
-
-### 拓扑构建
-
-- `TopologyBuilder`: 拓扑构建器，提供高级构建接口
-- `TopologyMesh`: 从网格构建拓扑
-- `TopologyValidation`: 拓扑验证工具
-
-### 点分类
-
-- `classify_point(&brep, &point)`: 判断点相对于实体的位置
-- `PointLocation`: 点位置枚举（Inside/Outside/OnBoundary）
-
-## 设计原则
-
-### 1. B-Rep 拓扑表示
-
-B-Rep（Boundary Representation）通过边界表示实体：
-- 顶点（Vertex）：0 维元素，表示几何位置
-- 边（Edge）：1 维元素，连接两个顶点
-- 面（Face）：2 维元素，由边环组成
-- 壳（Shell）：面的集合，形成封闭或开放的表面
-- 实体（Solid）：壳的集合，表示三维实体
-
-### 2. 欧拉操作
-
-欧拉操作保证拓扑的有效性，满足欧拉公式：V - E + F = 2(1 - g)
-- MEV/KEV：修改顶点和边的数量
-- MEF/KEF：修改边和面的数量
-- 所有操作保持拓扑不变量
-
-### 3. 拓扑验证
-
-验证拓扑的有效性：
-- 流形检查：每条边最多关联两个面
-- 方向一致性：相邻面的边方向相反
-- 封闭性检查：壳是否封闭
-- 欧拉公式验证
-
-## 依赖关系
-
-- `rcmg-core`: 核心数学类型（XYZ, Mat3, Quat）
-- `rcmg-traits`: 标量 trait（FloatScalar, SignedScalar）
-- `rcmg-geometry`: 几何图元（Point3, Vec3, Plane）
-- `rcmg-curve`: 曲线类型（用于边的几何表示）
-- `rcmg-surface`: 曲面类型（用于面的几何表示）
-- `rcmg-spatial`: 空间索引（用于加速点分类）
-
-## 特性标志
-
-- `std`（默认启用）：启用标准库支持
-- 禁用 `std` 后，模块可在 `no_std` 环境中使用
-
-## 示例
-
-### 构建立方体拓扑
-
-```rust
-use rcmg_topo::BRep;
-use rcmg_core::XYZ;
-
-fn build_cube() -> BRep {
-    let mut brep = BRep::new();
-    
-    // 添加 8 个顶点
-    let v0 = brep.add_vertex(XYZ::new(0.0, 0.0, 0.0));
-    let v1 = brep.add_vertex(XYZ::new(1.0, 0.0, 0.0));
-    let v2 = brep.add_vertex(XYZ::new(1.0, 1.0, 0.0));
-    let v3 = brep.add_vertex(XYZ::new(0.0, 1.0, 0.0));
-    let v4 = brep.add_vertex(XYZ::new(0.0, 0.0, 1.0));
-    let v5 = brep.add_vertex(XYZ::new(1.0, 0.0, 1.0));
-    let v6 = brep.add_vertex(XYZ::new(1.0, 1.0, 1.0));
-    let v7 = brep.add_vertex(XYZ::new(0.0, 1.0, 1.0));
-    
-    // 添加 12 条边
-    let e0 = brep.add_edge(v0, v1);
-    let e1 = brep.add_edge(v1, v2);
-    let e2 = brep.add_edge(v2, v3);
-    let e3 = brep.add_edge(v3, v0);
-    // ... 其他边
-    
-    // 添加 6 个面
-    let bottom = brep.add_face(vec![e0, e1, e2, e3]);
-    // ... 其他面
-    
-    brep
-}
-```
-
-### 拓扑修复
-
-```rust
-use rcmg_topo::{TopologyValidator, TopologyRepairer};
-
-fn repair_topology(brep: &mut BRep) {
-    let validator = TopologyValidator::new();
-    let errors = validator.validate(brep);
-    
-    if errors.is_empty() {
-        println!("拓扑有效");
-        return;
-    }
-    
-    let repairer = TopologyRepairer::new();
-    let suggestions = repairer.suggest_repairs(brep, &errors);
-    
-    for suggestion in suggestions {
-        match suggestion {
-            RepairSuggestion::RemoveDegenerateEdge(edge) => {
-                brep.remove_edge(edge);
-            }
-            RepairSuggestion::FlipEdgeOrientation(edge) => {
-                brep.flip_edge(edge);
-            }
-            // ... 其他修复操作
-        }
-    }
-}
-```
-
-## 性能考虑
-
-- 使用索引而非指针，避免生命周期问题
-- 拓扑操作的时间复杂度通常为 O(1) 或 O(n)
-- 点分类使用空间索引加速，复杂度为 O(log n)
-- 支持 `no_std` 环境，适用于嵌入式系统
-
-## 参考资料
-
-- Mäntylä, M. (1988). *An Introduction to Solid Modeling*
-- Hoffmann, C. M. (1989). *Geometric and Solid Modeling*
-- OpenCASCADE Technology (OCCT) - TopoDS 模块
-- CGAL - 3D Polyhedral Surface 包
+[MIT](https://github.com/yszhao91/rcmg/blob/HEAD/LICENSE-MIT) 或 [Apache-2.0](https://github.com/yszhao91/rcmg/blob/HEAD/LICENSE-APACHE)；第三方资料保留各自声明。

@@ -5,6 +5,7 @@ import { resolve, dirname, relative } from 'node:path';
 export async function prepareContent(paths) {
   const pages = [
     ['README.md', 'index.md'],
+    ['README.en.md', 'en/index.md'],
     ['docs/WEB_AND_RUST_USAGE.md', 'guide.md'],
     ['docs/modules/README.md', 'modules.md'],
   ];
@@ -15,6 +16,20 @@ export async function prepareContent(paths) {
   names.set(demoReadme, '/web-guide');
   const sources = pages.map(([source, output]) => [resolve(paths.library, source), output]);
   sources.push([demoReadme, 'web-guide.md']);
+  // 源码展示只读取同一 catalog 指定的实际原文件；生成物不是另一份手工示例。
+  const catalog = JSON.parse(await readFile(resolve(paths.docs, 'examples/catalog.json'), 'utf8'));
+  const examples = {};
+  for (const entry of catalog.examples) {
+    const root = entry.source.root === 'rcmg' ? paths.library : resolve(paths.demo, '../..');
+    const source = resolve(root, entry.source.path);
+    const local = relative(root, source);
+    if (local.startsWith('..') || source === root) throw new Error(`示例源码越界：${entry.id}`);
+    const code = await readFile(source, 'utf8');
+    examples[entry.id] = { code, language: source.endsWith('.rs') ? 'rust' : 'js',
+      url: 'https://github.com/yszhao91/rcmg/blob/HEAD/' + (entry.exported_source || entry.source.path) };
+  }
+  await mkdir(paths.generated, { recursive: true });
+  await writeFile(resolve(paths.generated, 'example_sources.json'), JSON.stringify(examples), 'utf8');
   const hashes = [];
   for (const [source, output] of sources) {
     let body = await readFile(source, 'utf8');
@@ -39,7 +54,7 @@ export async function prepareContent(paths) {
   }
   for (const [name, content] of [
     ['catalog.md', '# 示例与验证目录\n\n<ExampleCatalog />\n'],
-    ['labs.md', '---\noutline: false\n---\n# WASM 算法实验\n\n输入、计算和图形共用原 Rust/WASM 结果。运行错误与预算限制保留，修改输入可重试。\n\n<AlgorithmLabs />\n'],
+    ['labs.md', '---\noutline: false\nsidebar: false\npageClass: rcmg-labs-page\n---\n# 案例实验室 / Example explorer\n\n按问题查找原始案例。可运行入口调用真实 Rust/WASM，其他入口展示原源码与逐项状态。\nFind examples by capability. Interactive cases run Rust/WASM; source-only entries retain their verification limits.\n\n<AlgorithmLabs />\n'],
   ]) await writeFile(resolve(paths.generated, name), content, 'utf8');
   return hashes;
 }

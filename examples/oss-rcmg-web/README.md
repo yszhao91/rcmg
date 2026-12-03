@@ -78,7 +78,7 @@ console.log("原顶点三角索引", triangles);
 | `isolatePolynomialRoots` | 升幂系数、闭区间、三容差、最大深度 | 头部 `[终止状态,互异根数,细分数,区间数]`，每区间 `[下界,上界,估计,残差,重数]`；状态 0 收敛、1 深度耗尽 |
 | `samplePolynomial` | 升幂系数、采样参数、工作预算 | 原多项式求值；图形不在 JS 再实现求值 |
 
-单环不重复首点。长度、几何、数值范围和预算错误抛异常，不转换为未相交或空网格。输入使用 f64，不缩成 f32。宿主统一单位，距离平方和面积对应平方单位。
+单环不重复首点。长度、几何、数值范围和预算错误抛异常，不转换为未相交或空网格。绑定以 f64 数组传输；`queryBvh` 的唯一内核仍使用 f32，只接受能精确往返且满足安全范围的坐标，其余接口以各自原核合同为准。宿主统一单位，距离平方和面积对应平方单位。
 
 这些绑定只覆盖全库的一小部分；完整 Rust API 仍可由 Rust/WASM 应用直接调用。实际调用代码由各实验面板按当前输入显示。跨 JS/WASM 的数组有复制，大任务应在宿主 Web Worker 中调用同一模块。工作预算是原算法检查点计数，不是机器指令、毫秒或完整内存预算。
 
@@ -102,6 +102,6 @@ Node 验证数值与异常；浏览器另验证模块加载、页面绘图和 We
 
 ## GitHub Pages
 
-计划首页为 [yszhao91.github.io/rcmg/](https://yszhao91.github.io/rcmg/)，本演示随站点放在 `demos/`。独立仓库先生成上述真实 `pkg`，执行 `cargo doc --no-deps -p rcmg`，再运行 `python scripts/build_site.py --output _site` 和 `python -m http.server 8080 --directory _site`。脚本不构建 WASM/API；需要真实 `target/doc/rcmg/index.html`，输出目录必须尚不存在。
+文档站已公开于 [yszhao91.github.io/rcmg/](https://yszhao91.github.io/rcmg/)，交互入口为 `/rcmg/labs.html`。`demos/` 中的 WASM 是文档组件所用的资源路径，原 HTML 留作独立原始宿主测试。独立仓库先生成上述真实 `pkg`，执行 `cargo doc --no-deps -p rcmg`，再运行 `python scripts/build_site.py --output _site`、`npm ci --prefix docs` 与 `npm --prefix docs run docs:build -- --assets-root _site`。最终站点为 `docs/.vitepress/dist/`，`_site` 是资源阶段。脚本不构建 WASM/API；需要真实 `target/doc/rcmg/index.html`，输出目录必须尚不存在。
 
 默认分支的 `.github/workflows/pages.yml` 先检查独立目录再构建和部署，PR 只构建；Settings → Pages → Source 须选择 GitHub Actions。配置存在或上传制品不证明实际部署/执行；上线后仍需打开页面核对几何、四组数据实验、非法输入后恢复及目录筛选。线上状态只依据统一目录中的真实证据。

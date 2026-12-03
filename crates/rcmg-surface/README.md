@@ -1,187 +1,37 @@
-# rcmg-surface
+# rcmg-surface：参数曲面、解析微分与有限求交
 
-曲面数学模块，提供 NURBS 曲面、细分曲面和隐式曲面的定义与操作。
+更新：2026-12-03。以下是当前源码入口与合同核对，不是全库完成率或本次重新运行测试的声明。
 
-## 模块概述
+本库提供实际参数曲面、NURBS 作者数据、解析微分、曲率、边界构造、裁剪和有限求交。不能继续写成“未实现”，也不能把网格细分、SDF 或全局求交完备性归给本库。
 
-rcmg-surface 实现了 CAD 系统和计算机图形学中常用的参数曲面类型，包括 NURBS 曲面、Coons 曲面和隐式曲面（SDF）。模块提供了曲面求值、法线计算、曲率分析、UV 映射等核心操作。
+## 当前实现与使用入口
 
-**代码规模**: 1,195 行  
-**测试数量**: 1 个  
-**测试密度**: 0.08%  
-**依赖模块**: rcmg-core, rcmg-traits, rcmg-linalg, rcmg-curve
+| 能力 | 公开类型、行为与数据合同 | 唯一实现入口 |
+| --- | --- | --- |
+| 参数曲面 | `NurbsSurface`（当前 f32 作者类型）、平面/圆锥/圆柱/球/环面、旋转/挤出/直纹/放样和三角 Bezier 面。 | [源码](src/lib.rs) |
+| 解析微分 | `evaluate_nurbs_surface_jet` 与 `NurbsSurfaceJet` 返回原生 UV 域的一二阶微分；`nurbs_differential::evaluate_nurbs_surface_point` 是 checked 点求值入口。 | [源码](src/nurbs_differential.rs) |
+| 主曲率与质量 | `SurfaceAnalysis` 使用共享解析 jet 和 Eigen2；返回成对有向主曲率/三维方向、第一/第二基本形式。`evaluate_surface_quality` 给出采样半径统计。 | [源码](src/analysis.rs) |
+| 边界构造/连续性 | `build_boundary_surface` 按四边约束生成 NURBS 控制网并报告实际 G0/G1/G2 验证结果；`analyze_surface_continuity` 保留采样和容差。 | [源码](src/boundary_surface.rs) |
+| 三角有理曲面 | `RationalTriangularBezierSurface`、边界 jet、子三角、平坦度/Jacobian 证书和投影选项。 | [源码](src/triangular_bezier.rs) |
+| 裁剪 | `TrimmedSurface`、`TrimLoop`、`TrimCurve`、`TrimError` 管理参数域裁剪数据；不等价于任意实体布尔。 | [源码](src/trimmed.rs) |
+| 有限求交 | `intersection` 有曲线/射线局部精化、曲面分支追踪和 `discover_surface_intersections`；终止/未决由报告表达。 | [源码](src/intersection.rs) |
 
-## 核心功能
+## 适用边界
 
-### 1. NURBS 曲面
+- 曲率法向为 U×V；曲率单位为长度倒数。脐点或谱间隙不足时 `PrincipalDirectionStatus::Indeterminate` 明确表示方向不唯一。奇异度量、谱失败和范围错误返回 Result。
+- 解析计算保留内部 f64 jet；公开 f32 微分结果窄化不可表示时拒绝。`SurfaceQuality` 是离散采样统计，最紧半径按 1/max(|k1|,|k2|)，不是连续全域曲率界。
+- `offset_surface` 是控制网沿采样法向的近似偏移，仅平面等特例精确等距；不是通用精确偏置曲面或自交修复器。
+- `SurfaceOperations` 旧面积/包围盒/最近点入口仍是采样或局部搜索，部分在 [0,1] 采样；不能把 checked jet 的原生 UV 合同自动扩展给全部旧入口。
+- 有限交线发现/追踪保留未决与参数分辨率边界，不保证任意曲面的所有分支。网格细分属于 rcmg-mesh；本库无旧文档所列通用 SDF/等值面模块。
 
-非均匀有理 B 样条曲面，CAD 系统的标准曲面表示。
+## Rust、FFI 与 Web
 
-```rust
-use rcmg_surface::NurbsSurface;
-use rcmg_core::XYZ;
+Rust：上述接口有真实实现与定向回归；默认 std，可关闭自身 std 声明但全依赖 no_std 须另核。FFI/Web：当前七个 JS 导出没有通用曲面接口；Rust WASM 编译不能替代曲面浏览器编辑/求交演示验收。
 
-// 创建 NURBS 曲面
-let control_points = vec![...];  // m × n 控制点网格
-let weights = vec![...];         // 权重
-let u_knots = vec![...];         // U 方向节点向量
-let v_knots = vec![...];         // V 方向节点向量
-let u_degree = 3;
-let v_degree = 3;
+依赖与 features 以 [Cargo.toml](Cargo.toml) 为准；接入步骤见 [Rust/Web 指南](https://yszhao91.github.io/rcmg/guide.html)。本说明不把版本字段当成 crates.io 已发布证明。
 
-let surface = NurbsSurface::new(
-    control_points,
-    weights,
-    u_knots,
-    v_knots,
-    u_degree,
-    v_degree,
-);
+## 可核验依据
 
-// 曲面求值
-let point = surface.evaluate(0.5, 0.5);
-let normal = surface.normal(0.5, 0.5);
-```
+[曲率解析合同](tests/curvature_contract.rs)、[极端参数域精度](tests/curvature_parameter_precision_contract.rs)、[求交真实残差](tests/surface_published_residual.rs)、[原生偏移边界](tests/native_offset_contract.rs)。这些是实现或测试源码入口，存在测试不等于本次已执行；实际 Native、WASM、Node、浏览器证据按 [示例目录](https://github.com/yszhao91/rcmg/blob/main/docs/examples/catalog.json) 分项记录。没有演示也不等于对应 Rust 能力未实现。
 
-### 2. 曲面操作
-
-```rust
-use rcmg_surface::operations::{offset_surface, project_point_to_surface};
-
-// 曲面偏移
-let offset = offset_surface(&surface, distance, samples_u, samples_v);
-
-// 点到曲面投影
-let point = XYZ::new(1.0, 2.0, 3.0);
-let (u, v, projected, distance) = project_point_to_surface(
-    &surface,
-    point,
-    tolerance,
-    max_iterations,
-);
-```
-
-### 3. 曲面分析
-
-```rust
-use rcmg_surface::analysis::{SurfaceCurvature, evaluate_surface_quality};
-
-// 曲率分析
-let curvature = surface.curvature(u, v);
-println!("高斯曲率: {}", curvature.gaussian);
-println!("平均曲率: {}", curvature.mean);
-
-// 质量评估
-let quality = evaluate_surface_quality(&surface, samples);
-```
-
-## 核心类型
-
-### NurbsSurface
-
-NURBS 曲面的完整实现。
-
-**核心方法**:
-- `evaluate(u, v)`: 曲面求值
-- `normal(u, v)`: 法向量计算
-- `tangent_u(u, v)`: U 方向切向量
-- `tangent_v(u, v)`: V 方向切向量
-- `curvature(u, v)`: 曲率分析
-
-### SurfaceOperations
-
-曲面操作的统一接口。
-
-**核心方法**:
-- `offset_surface()`: 曲面偏移
-- `intersect_surfaces()`: 曲面求交
-- `project_point_to_surface()`: 点投影
-- `trim_surface()`: 曲面裁剪
-
-### SurfaceAnalysis
-
-曲面分析工具。
-
-**核心方法**:
-- `curvature()`: 曲率计算（高斯曲率、平均曲率）
-- `parameterize_points()`: 点集参数化
-- `evaluate_surface_quality()`: 质量评估
-
-## 使用场景
-
-### CAD 建模
-
-```rust
-// 创建自由曲面
-let surface = NurbsSurface::new(...);
-
-// 偏移曲面（壳体）
-let shell = offset_surface(&surface, thickness, 50, 50);
-
-// 曲面求交（布尔运算）
-let intersections = intersect_surfaces(&surface1, &surface2, tolerance);
-```
-
-### 曲面重建
-
-```rust
-// 从点云拟合曲面
-let points = vec![...];
-let (u_params, v_params) = parameterize_points(&points);
-let surface = fit_surface(&points, u_params, v_params, degree_u, degree_v);
-```
-
-### 质量检查
-
-```rust
-// 评估曲面质量
-let quality = evaluate_surface_quality(&surface, 100);
-println!("连续性: {:?}", quality.continuity);
-println!("曲率变化: {}", quality.curvature_variation);
-```
-
-## 性能特性
-
-| 操作 | 时间复杂度 | 说明 |
-|------|-----------|------|
-| NURBS 求值 | O(p²q²) | p, q 为 U, V 方向阶数 |
-| 法向量计算 | O(p²q²) | 基于偏导数 |
-| 曲率计算 | O(p²q²) | 基于二阶导数 |
-| 曲面偏移 | O(mn) | m, n 为采样点数 |
-| 点投影 | O(k·log(1/ε)) | k 为迭代次数 |
-
-## 测试覆盖
-
-当前测试数量: **1 个**  
-测试密度: **0.08%**
-
-**改进建议**: 测试严重不足，需增加 30+ 个测试覆盖：
-- NURBS 曲面求值
-- 法向量和切向量计算
-- 曲率分析
-- 曲面操作（偏移、求交、投影）
-- 边界条件和数值稳定性
-
-## 已知限制
-
-1. **曲面求交**: 仅支持参数曲面，不支持隐式曲面
-2. **曲面偏移**: 使用采样点近似，不保证精确偏移
-3. **曲面拟合**: 缺少从点云拟合曲面的功能
-4. **细分曲面**: 未实现 Catmull-Clark、Loop 等细分算法
-5. **曲面裁剪**: 裁剪功能不完整
-
-## 参考资料
-
-- **The NURBS Book** (Piegl & Tiller) - NURBS 曲面权威教材
-- **Curves and Surfaces for CAGD** (Farin) - 曲面设计基础
-- ISO 10303-42 (STEP) - 曲面几何定义
-
-## 相关模块
-
-- [rcmg-curve](../rcmg-curve/README.md) - 曲线数学（曲面的基础）
-- [rcmg-cad](../rcmg-cad/README.md) - CAD 建模（使用曲面）
-- [rcmg-mesh](../rcmg-mesh/README.md) - 网格处理（曲面细分）
-
-## 许可证
-
-MIT OR Apache-2.0
+许可见根 [MIT](https://github.com/yszhao91/rcmg/blob/main/LICENSE-MIT) / [Apache-2.0](https://github.com/yszhao91/rcmg/blob/main/LICENSE-APACHE)；第三方依赖按发布包所附原许可另核。

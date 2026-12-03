@@ -1,6 +1,6 @@
 //! 控制模块
 //!
-//! 提供 PID、MPC 等控制算法。
+//! 提供 PID、纯跟踪和 Stanley；LqrController 当前为比例反馈，没有 MPC。
 
 use alloc::vec::Vec;
 use rcmg_core::XYZ;
@@ -221,7 +221,7 @@ impl StanleyController {
     }
 }
 
-/// LQR 控制器（简化版）
+/// 保留 LQR 名称的比例反馈配置；当前没有 Riccati 方程/最优增益求解。
 pub struct LqrController {
     /// 状态权重矩阵（对角元素）
     pub q: Vec<f64>,
@@ -235,7 +235,7 @@ impl LqrController {
         Self { q, r }
     }
 
-    /// 计算控制输入（简化版）
+    /// 按 q/r 构造逐分量比例增益并返回负反馈，不求解 LQR。
     pub fn compute(&self, state_error: &[f64]) -> Vec<f64> {
         // 简化实现：比例控制
         let mut control = Vec::new();

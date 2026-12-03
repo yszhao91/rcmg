@@ -1,259 +1,34 @@
-# rcmg-scalar
+# rcmg-scalar：标量、区间与可诊断实根隔离
 
-标量数学函数库 - 提供统一的标量类型接口和丰富的数学函数，支持 no_std 环境。
+更新：2026-12-03。以下是当前源码入口与合同核对，不是全库完成率或本次重新运行测试的声明。
 
-## 功能特性
+本库已实现标量 traits、容差、保守区间、浮点展开式和多项式实根隔离；不是旧规划所写的空壳，也不只包含三角函数。
 
-- **统一标量接口** - `Scalar` trait 组合所有数学函数
-- **三角函数** - sin, cos, tan, asin, acos, atan, atan2
-- **指数对数** - exp, ln, log2, log10, pow
-- **根函数** - sqrt, cbrt
-- **舍入函数** - floor, ceil, round, trunc
-- **符号函数** - abs, signum, copysign
-- **近似比较** - 基于容差的浮点数相等判断
-- **工具函数** - clamp, lerp, remap 等
-- **no_std 支持** - 使用 libm 提供数学函数
+## 当前实现与使用入口
 
-## 快速开始
+| 能力 | 公开类型、行为与数据合同 | 唯一实现入口 |
+| --- | --- | --- |
+| 标量函数 | `Scalar` 组合 `Trig`、`ExpLog`、`Root`、`Round`、`Sign` 等接口；`ApproxEq`、插值和范围映射保留。 | [源码](src/lib.rs) |
+| 统一容差 | `Tolerance`、`ToleranceError`、`Comparison` 明确长度、相对、角度和参数比较合同。 | [源码](src/tolerance.rs) |
+| 区间 | `Interval64`、`IntervalError` 提供区间运算；非有限、无界和 NaN 行为按原入口处理，不能当成普通 f64 点值。 | [源码](src/interval.rs) |
+| 展开式与符号 | `Expansion64`、`expansion_determinant` 为需要精确浮点符号的算法提供公共核。 | [源码](src/expansion.rs) |
+| 实根隔离 | `Polynomial64`、`isolate_real_roots`、`isolate_expansion_roots`、`RootIsolationReport` 与 `RootIsolationTermination` 保留有界区间、预算和终止身份。 | [源码](src/polynomial/mod.rs) |
+| 受认证舍入 | `round_interval_f32_with_cmp` 与 `F32RoundError` 处理区间和比较器共同约束下的 f32 舍入。 | [源码](src/round_certified.rs) |
 
-```rust
-use rcmg_scalar::{Scalar, ApproxEq};
+## 适用边界
 
-// 使用统一的 Scalar trait 编写泛型函数
-fn compute<T: Scalar>(x: T) -> T {
-    x.sin() + x.sqrt()
-}
+- 浮点展开式对其输入的浮点值提供精确符号基础，不是无限精度实数或无预算的大数系统。
+- 根隔离报告中的深度限制/未分离区间必须由调用方处理；不能只读估计根值便宣称全部实根已经隔离。重数诊断也需按原报告解释。
+- 容差包含不同量纲，不能把所有阈值统一解释为模型长度；算法不替宿主转换米/厘米。
 
-let result = compute(2.0_f64);
+## Rust、FFI 与 Web
 
-// 使用近似相等比较避免浮点数精度问题
-let a = 0.1 + 0.2;
-let b = 0.3;
-assert!(a.approx_eq(&b, 1e-10));
-```
+Rust：crate 为 `#![no_std]`，使用 alloc、libm 和 rcmg-traits，并非零依赖。FFI/Web：多项式隔离/采样以及部分几何认证通过原 JS 桥实际使用本库；不代表全部标量方法已有 JS 包装。原生测试、WASM 编译和浏览器用例分别记录。
 
-## 核心 API
+依赖与 features 以 [Cargo.toml](Cargo.toml) 为准；接入步骤见 [Rust/Web 指南](https://yszhao91.github.io/rcmg/guide.html)。本说明不把版本字段当成 crates.io 已发布证明。
 
-### Scalar Trait
+## 可核验依据
 
-统一的标量接口，组合了所有数学函数：
+[闭区间根反例](tests/closed_interval_roots_regression.rs)、[精确运算预算合同](tests/exact_sturm_budget_contract.rs)、[无界区间合同](tests/interval_unbounded_contract.rs)。这些是实现或测试源码入口，存在测试不等于本次已执行；实际 Native、WASM、Node、浏览器证据按 [示例目录](https://github.com/yszhao91/rcmg/blob/main/docs/examples/catalog.json) 分项记录。没有演示也不等于对应 Rust 能力未实现。
 
-```rust
-use rcmg_scalar::Scalar;
-
-fn quadratic_formula<T: Scalar>(a: T, b: T, c: T) -> (T, T) {
-    let discriminant = b * b - T::from_f64(4.0) * a * c;
-    let sqrt_d = discriminant.sqrt();
-    let two_a = T::TWO * a;
-    
-    let x1 = (-b + sqrt_d) / two_a;
-    let x2 = (-b - sqrt_d) / two_a;
-    (x1, x2)
-}
-```
-
-### 近似相等比较
-
-```rust
-use rcmg_scalar::ApproxEq;
-
-let a = 0.1 + 0.2;
-let b = 0.3;
-
-// 绝对容差比较
-assert!(a.approx_eq(&b, 1e-10));
-
-// 相对容差比较
-let x = 1000.0;
-let y = 1000.1;
-assert!(x.approx_eq_relative(&y, 1e-3));
-
-// 使用默认容差（1e-10）
-assert!(a.approx_eq_default(&b));
-```
-
-### 工具函数
-
-```rust
-use rcmg_scalar::{clamp, lerp, inverse_lerp, remap, is_zero};
-
-// 限制值在范围内
-let clamped = clamp(15.0, 0.0, 10.0); // 10.0
-
-// 线性插值
-let mid = lerp(0.0, 10.0, 0.5); // 5.0
-
-// 反向插值
-let t = inverse_lerp(0.0, 10.0, 5.0); // 0.5
-
-// 范围映射
-let mapped = remap(5.0, 0.0, 10.0, 0.0, 100.0); // 50.0
-
-// 判断是否接近零
-assert!(is_zero(1e-11, 1e-10));
-```
-
-## 使用示例
-
-### 示例 1: 向量归一化
-
-```rust
-use rcmg_scalar::Scalar;
-
-fn normalize<T: Scalar>(x: T, y: T, z: T) -> (T, T, T) {
-    let length = (x * x + y * y + z * z).sqrt();
-    
-    if length > T::from_f64(1e-10) {
-        (x / length, y / length, z / length)
-    } else {
-        (T::ZERO, T::ZERO, T::ZERO)
-    }
-}
-
-let (nx, ny, nz) = normalize(3.0, 4.0, 0.0);
-assert!((nx * nx + ny * ny + nz * nz - 1.0).abs() < 1e-10);
-```
-
-### 示例 2: 角度转换
-
-```rust
-use rcmg_scalar::Scalar;
-
-fn degrees_to_radians<T: Scalar>(degrees: T) -> T {
-    degrees * T::PI / T::from_f64(180.0)
-}
-
-fn radians_to_degrees<T: Scalar>(radians: T) -> T {
-    radians * T::from_f64(180.0) / T::PI
-}
-
-let rad = degrees_to_radians(90.0_f64);
-assert!((rad - std::f64::consts::FRAC_PI_2).abs() < 1e-10);
-```
-
-### 示例 3: 平滑插值
-
-```rust
-use rcmg_scalar::Scalar;
-
-// Smoothstep 插值（三次 Hermite 插值）
-fn smoothstep<T: Scalar>(edge0: T, edge1: T, x: T) -> T {
-    let t = ((x - edge0) / (edge1 - edge0)).clamp(T::ZERO, T::ONE);
-    t * t * (T::from_f64(3.0) - T::TWO * t)
-}
-
-let smooth = smoothstep(0.0, 1.0, 0.5);
-```
-
-### 示例 4: 数值稳定的距离计算
-
-```rust
-use rcmg_scalar::{Scalar, ApproxEq};
-
-fn safe_distance<T: Scalar>(x1: T, y1: T, x2: T, y2: T) -> T {
-    let dx = x2 - x1;
-    let dy = y2 - y1;
-    let dist_sq = dx * dx + dy * dy;
-    
-    // 避免对接近零的值开方
-    if dist_sq.to_f64().approx_eq(&0.0, 1e-10) {
-        T::ZERO
-    } else {
-        dist_sq.sqrt()
-    }
-}
-```
-
-## 数学函数模块
-
-### Trig - 三角函数
-
-```rust
-pub trait Trig {
-    fn sin(self) -> Self;
-    fn cos(self) -> Self;
-    fn tan(self) -> Self;
-    fn asin(self) -> Self;
-    fn acos(self) -> Self;
-    fn atan(self) -> Self;
-    fn atan2(self, x: Self) -> Self;
-    fn sinh(self) -> Self;
-    fn cosh(self) -> Self;
-    fn tanh(self) -> Self;
-}
-```
-
-### ExpLog - 指数和对数
-
-```rust
-pub trait ExpLog {
-    fn exp(self) -> Self;
-    fn exp2(self) -> Self;
-    fn ln(self) -> Self;
-    fn log2(self) -> Self;
-    fn log10(self) -> Self;
-    fn pow(self, n: Self) -> Self;
-}
-```
-
-### Root - 根函数
-
-```rust
-pub trait Root {
-    fn sqrt(self) -> Self;
-    fn cbrt(self) -> Self;
-}
-```
-
-### Round - 舍入函数
-
-```rust
-pub trait Round {
-    fn floor(self) -> Self;
-    fn ceil(self) -> Self;
-    fn round(self) -> Self;
-    fn trunc(self) -> Self;
-    fn fract(self) -> Self;
-}
-```
-
-### Sign - 符号函数
-
-```rust
-pub trait Sign {
-    fn abs(self) -> Self;
-    fn signum(self) -> Self;
-    fn copysign(self, sign: Self) -> Self;
-}
-```
-
-## 性能特性
-
-- **零成本抽象** - Trait 方法内联，无运行时开销
-- **SIMD 友好** - 标量操作可向量化
-- **no_std 兼容** - 使用 libm 提供数学函数
-- **时间复杂度** - 所有操作 O(1)
-
-## 依赖关系
-
-### 直接依赖
-- `libm` (0.2) - no_std 环境的数学函数实现
-
-### 被依赖模块
-- `rcmg-core` - 核心数学类型使用标量函数
-- `rcmg-geometry` - 几何计算使用标量函数
-- `rcmg-curve` - 曲线计算使用标量函数
-- 几乎所有需要数学计算的模块
-
-## 设计原则
-
-1. **统一接口** - `Scalar` trait 提供一致的 API
-2. **精度控制** - 提供容差比较避免浮点数陷阱
-3. **类型安全** - 编译时类型检查
-4. **可移植性** - no_std 支持嵌入式环境
-
-## 参考资料
-
-- [libm](https://docs.rs/libm/) - no_std 数学函数库
-- [Comparing Floating Point Numbers](https://randomascii.wordpress.com/2012/02/25/comparing-floating-point-numbers-2012-edition/) - 浮点数比较最佳实践
-- [Fast Inverse Square Root](https://en.wikipedia.org/wiki/Fast_inverse_square_root) - 快速平方根倒数算法
+许可见根 [MIT](https://github.com/yszhao91/rcmg/blob/main/LICENSE-MIT) / [Apache-2.0](https://github.com/yszhao91/rcmg/blob/main/LICENSE-APACHE)；第三方依赖按发布包所附原许可另核。

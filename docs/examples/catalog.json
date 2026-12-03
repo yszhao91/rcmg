@@ -29,7 +29,8 @@
     "xor_algorithm_index": {
       "root": "xor",
       "path": "docs/algorithms/README.md"
-    }
+    },
+    "layer_registry": "src/architecture/boundary.rs"
   },
   "capability_groups": [
     {
@@ -41,7 +42,7 @@
         "root": "rcmg",
         "path": "crates/rcmg-simd/src/lib.rs"
       },
-      "module_doc": "docs/modules/L0-platform/rcmg-simd.md",
+      "module_doc": "crates/rcmg-simd/README.md",
       "data_structures": "F32x4 / F64x2 / I32x4 / U32x4",
       "algorithm_entrypoints": "向量逐分量运算与平台分派",
       "example_ids": [],
@@ -51,29 +52,37 @@
     {
       "id": "rcmg-gpu",
       "title": "可选 GPU 计算接口",
-      "layer": "L0",
+      "layer": "L6",
       "category": "platform",
       "source": {
         "root": "rcmg",
         "path": "crates/rcmg-gpu/src/lib.rs"
       },
-      "module_doc": "docs/modules/L0-platform/rcmg-gpu.md",
+      "module_doc": "crates/rcmg-gpu/README.md",
       "data_structures": "GpuBackend / BufferDescriptor / BufferHandle",
       "algorithm_entrypoints": "compute / batch_ops / kernels；后端须独立验收",
       "example_ids": [],
       "gap": "尚无直接展示该模块公共合同的示例；被依赖不等于已演示",
-      "scope": "代表性公开入口导航，不是逐函数能力认证或完整性声明"
+      "scope": "代表性公开入口导航，不是逐函数能力认证或完整性声明",
+      "limitations": "lib.rs 的 wgpu_backend::WgpuBackend 仍含设备信息占位；不能从 GPU 模块或后端名称推断设备计算、浏览器 WebGPU 和性能已验收。",
+      "limitations_en": "lib.rs still contains placeholder device information in wgpu_backend::WgpuBackend. Module/backend names do not prove device execution, browser WebGPU support or performance.",
+      "limitation_sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-gpu/src/lib.rs"
+        }
+      ]
     },
     {
       "id": "rcmg-ffi",
       "title": "语言绑定",
-      "layer": "L0",
+      "layer": "L6",
       "category": "platform",
       "source": {
         "root": "rcmg",
         "path": "crates/rcmg-ffi/src/lib.rs"
       },
-      "module_doc": "docs/modules/L0-platform/rcmg-ffi.md",
+      "module_doc": "crates/rcmg-ffi/README.md",
       "data_structures": "CVec3 / CVec4 / CQuat / CMat4；JS 平铺数组合同",
       "algorithm_entrypoints": "c_api / python / javascript；只适配原内核",
       "example_ids": [
@@ -96,7 +105,7 @@
         "root": "rcmg",
         "path": "crates/rcmg-core/src/lib.rs"
       },
-      "module_doc": "docs/modules/L1-core/rcmg-core.md",
+      "module_doc": "crates/rcmg-core/README.md",
       "data_structures": "XYZ / XY / XYZW / Mat2 / Mat3 / Mat4 / Quat；structure_catalog",
       "algorithm_entrypoints": "向量矩阵运算、图关系及身份/版本数据结构",
       "example_ids": [
@@ -110,13 +119,13 @@
     {
       "id": "rcmg-scalar",
       "title": "标量与数值合同",
-      "layer": "L1",
+      "layer": "L0",
       "category": "foundation",
       "source": {
         "root": "rcmg",
         "path": "crates/rcmg-scalar/src/lib.rs"
       },
-      "module_doc": "docs/modules/L1-core/rcmg-scalar.md",
+      "module_doc": "crates/rcmg-scalar/README.md",
       "data_structures": "Interval64 / Expansion64 / Tolerance",
       "algorithm_entrypoints": "区间向外算术、polynomial 求根与认证数值",
       "example_ids": [
@@ -128,13 +137,13 @@
     {
       "id": "rcmg-traits",
       "title": "公共能力接口",
-      "layer": "L1",
+      "layer": "L0",
       "category": "foundation",
       "source": {
         "root": "rcmg",
         "path": "crates/rcmg-traits/src/lib.rs"
       },
-      "module_doc": "docs/modules/L1-core/rcmg-traits.md",
+      "module_doc": "crates/rcmg-traits/README.md",
       "data_structures": "VectorSpace / InnerProduct / Matrix / BoundingVolume / Topology",
       "algorithm_entrypoints": "接口与策略合同；不另持有算法实现",
       "example_ids": [],
@@ -150,7 +159,7 @@
         "root": "rcmg",
         "path": "crates/rcmg-linalg/src/lib.rs"
       },
-      "module_doc": "docs/modules/L2-math/rcmg-linalg.md",
+      "module_doc": "crates/rcmg-linalg/README.md",
       "data_structures": "Eigen2 / Eigen3 / LUDecomposition3 / SVD3 / Jacobian3",
       "algorithm_entrypoints": "矩阵分解、线性求解、秩分析与最小二乘",
       "example_ids": [
@@ -168,7 +177,7 @@
         "root": "rcmg",
         "path": "crates/rcmg-calculus/src/lib.rs"
       },
-      "module_doc": "docs/modules/L2-math/rcmg-calculus.md",
+      "module_doc": "crates/rcmg-calculus/README.md",
       "data_structures": "OdeOptions / OdeSample / OdeSolution / OdeEvent",
       "algorithm_entrypoints": "diff / integrate / ode / autodiff / fourier",
       "example_ids": [],
@@ -184,7 +193,7 @@
         "root": "rcmg",
         "path": "crates/rcmg-stats/src/lib.rs"
       },
-      "module_doc": "docs/modules/L2-math/rcmg-stats.md",
+      "module_doc": "crates/rcmg-stats/README.md",
       "data_structures": "Normal / Uniform / Poisson / MonteCarlo / ImportanceSampling",
       "algorithm_entrypoints": "分布、统计量及采样",
       "example_ids": [],
@@ -200,7 +209,7 @@
         "root": "rcmg",
         "path": "crates/rcmg-tensor/src/lib.rs"
       },
-      "module_doc": "docs/modules/L2-math/rcmg-tensor.md",
+      "module_doc": "crates/rcmg-tensor/README.md",
       "data_structures": "Shape / Tensor（数据、形状、步长）",
       "algorithm_entrypoints": "索引、广播与张量运算",
       "example_ids": [],
@@ -216,7 +225,7 @@
         "root": "rcmg",
         "path": "crates/rcmg-geometry/src/lib.rs"
       },
-      "module_doc": "docs/modules/L3-geometry/rcmg-geometry.md",
+      "module_doc": "crates/rcmg-geometry/README.md",
       "data_structures": "Point3 / Segment3 / AABB / Plane / Triangle3",
       "algorithm_entrypoints": "distance / projection / intersection / segment_pair / winding",
       "example_ids": [
@@ -237,7 +246,7 @@
         "root": "rcmg",
         "path": "crates/rcmg-curve/src/lib.rs"
       },
-      "module_doc": "docs/modules/L3-geometry/rcmg-curve.md",
+      "module_doc": "crates/rcmg-curve/README.md",
       "data_structures": "CubicBezier / QuadraticBezier / BSpline / NurbsCurve / CircleArc",
       "algorithm_entrypoints": "原生参数求值、微分、fitting / intersection / offset",
       "example_ids": [
@@ -255,7 +264,7 @@
         "root": "rcmg",
         "path": "crates/rcmg-surface/src/lib.rs"
       },
-      "module_doc": "docs/modules/L3-geometry/rcmg-surface.md",
+      "module_doc": "crates/rcmg-surface/README.md",
       "data_structures": "NurbsSurface / PlaneSurface / TrimmedSurface / TrimLoop",
       "algorithm_entrypoints": "nurbs_differential / analysis / intersection / operations",
       "example_ids": [],
@@ -271,7 +280,7 @@
         "root": "rcmg",
         "path": "crates/rcmg-mesh/src/lib.rs"
       },
-      "module_doc": "docs/modules/L3-geometry/rcmg-mesh.md",
+      "module_doc": "crates/rcmg-mesh/README.md",
       "data_structures": "HalfedgeMesh / HalfEdgeMesh / PlanarPolygonVertex / PolygonTriangulationOptions",
       "algorithm_entrypoints": "triangulation / constrained / subdivision / simplification / neighborhood",
       "example_ids": [
@@ -292,7 +301,7 @@
         "root": "rcmg",
         "path": "crates/rcmg-topo/src/lib.rs"
       },
-      "module_doc": "docs/modules/L3-geometry/rcmg-topo.md",
+      "module_doc": "crates/rcmg-topo/README.md",
       "data_structures": "BRep / TopoMesh / EdgeIndex / FaceIndex / PreparedParameterLoop",
       "algorithm_entrypoints": "exact_brep / pcurve_domain / planar_arrangement / tessellation / validation",
       "example_ids": [],
@@ -308,23 +317,31 @@
         "root": "rcmg",
         "path": "crates/rcmg-algo/src/lib.rs"
       },
-      "module_doc": "docs/modules/L4-algorithms/rcmg-algo.md",
+      "module_doc": "crates/rcmg-algo/README.md",
       "data_structures": "BooleanEngine / BooleanOp / MeshVertex / MeshTriangle",
       "algorithm_entrypoints": "boolean / offset / fillet / mesh_processing",
       "example_ids": [],
       "gap": "尚无直接展示该模块公共合同的示例；被依赖不等于已演示",
-      "scope": "代表性公开入口导航，不是逐函数能力认证或完整性声明"
+      "scope": "代表性公开入口导航，不是逐函数能力认证或完整性声明",
+      "limitations": "offset_curve 沿指定常量法向平移点列；不等价于完整轮廓 offset/stroke。其它偏移接口和布尔、倒角各有独立输入域，须分别验收。",
+      "limitations_en": "offset_curve translates points along one supplied constant normal; it is not a complete contour-offset/stroke implementation. Other offset, boolean and fillet entry points have separate domains and validation.",
+      "limitation_sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-algo/src/offset.rs"
+        }
+      ]
     },
     {
       "id": "rcmg-spatial",
       "title": "空间数据结构",
-      "layer": "L4",
+      "layer": "L3",
       "category": "algorithms",
       "source": {
         "root": "rcmg",
         "path": "crates/rcmg-spatial/src/lib.rs"
       },
-      "module_doc": "docs/modules/L4-algorithms/rcmg-spatial.md",
+      "module_doc": "crates/rcmg-spatial/README.md",
       "data_structures": "BVH / BvhIndex / PackedRTree / KdTree / OctreeIndex / DynamicAabbTree",
       "algorithm_entrypoints": "统一查询端口、构建、更新、遍历及工作预算",
       "example_ids": [
@@ -336,13 +353,13 @@
     {
       "id": "rcmg-optim",
       "title": "数值优化",
-      "layer": "L4",
+      "layer": "L2",
       "category": "numerics",
       "source": {
         "root": "rcmg",
         "path": "crates/rcmg-optim/src/lib.rs"
       },
-      "module_doc": "docs/modules/L4-algorithms/rcmg-optim.md",
+      "module_doc": "crates/rcmg-optim/README.md",
       "data_structures": "BFGS / GradientDescent / NewtonMethod / LevenbergMarquardt",
       "algorithm_entrypoints": "least_squares / constrained / local_refinement / solver_policy",
       "example_ids": [],
@@ -358,7 +375,7 @@
         "root": "rcmg",
         "path": "crates/rcmg-collision/src/lib.rs"
       },
-      "module_doc": "docs/modules/L4-algorithms/rcmg-collision.md",
+      "module_doc": "crates/rcmg-collision/README.md",
       "data_structures": "Polygon2D / SATResult / PenetrationInfo / TimeOfImpact",
       "algorithm_entrypoints": "GJK / SAT / EPA / ccd / broadphase / contact_manifold",
       "example_ids": [
@@ -376,7 +393,7 @@
         "root": "rcmg",
         "path": "crates/rcmg-constraints/src/lib.rs"
       },
-      "module_doc": "docs/modules/L4-algorithms/rcmg-constraints.md",
+      "module_doc": "crates/rcmg-constraints/README.md",
       "data_structures": "GeometricConstraint / Constraint / SolverConfig / RigidBodyState",
       "algorithm_entrypoints": "残差、迭代求解、秩和冲突诊断",
       "example_ids": [
@@ -394,7 +411,7 @@
         "root": "rcmg",
         "path": "crates/rcmg-game/src/lib.rs"
       },
-      "module_doc": "docs/modules/L5-domains/rcmg-game.md",
+      "module_doc": "crates/rcmg-game/README.md",
       "data_structures": "Transform / PerspectiveCamera / OrthographicCamera / Frustum",
       "algorithm_entrypoints": "animation / noise / pcg / sampling / ballistics",
       "example_ids": [],
@@ -410,7 +427,7 @@
         "root": "rcmg",
         "path": "crates/rcmg-physics/src/lib.rs"
       },
-      "module_doc": "docs/modules/L5-domains/rcmg-physics.md",
+      "module_doc": "crates/rcmg-physics/README.md",
       "data_structures": "RigidBody / PhysicsWorld / Island / PhysicsMaterial",
       "algorithm_entrypoints": "Integrator、积分、岛、休眠与物理世界调度",
       "example_ids": [
@@ -428,7 +445,7 @@
         "root": "rcmg",
         "path": "crates/rcmg-cad/src/lib.rs"
       },
-      "module_doc": "docs/modules/L5-domains/rcmg-cad.md",
+      "module_doc": "crates/rcmg-cad/README.md",
       "data_structures": "Profile；api 专业子域与 structure_catalog",
       "algorithm_entrypoints": "api / extrude / 精确特征、布尔、装配与交换格式",
       "example_ids": [
@@ -446,7 +463,7 @@
         "root": "rcmg",
         "path": "crates/rcmg-ai/src/lib.rs"
       },
-      "module_doc": "docs/modules/L5-domains/rcmg-ai.md",
+      "module_doc": "crates/rcmg-ai/README.md",
       "data_structures": "ICPResult / ICPReport / ICPTermination / PointCloudError",
       "algorithm_entrypoints": "pointcloud 配准、法向与采样；可选 differentiable / neural",
       "example_ids": [],
@@ -456,13 +473,13 @@
     {
       "id": "rcmg-robot",
       "title": "机器人计算",
-      "layer": "L6",
+      "layer": "L5",
       "category": "domains",
       "source": {
         "root": "rcmg",
         "path": "crates/rcmg-robot/src/lib.rs"
       },
-      "module_doc": "docs/modules/L6-extensions/rcmg-robot.md",
+      "module_doc": "crates/rcmg-robot/README.md",
       "data_structures": "Joint / JointType / KinematicChain / RobotJacobian",
       "algorithm_entrypoints": "运动学、动力学、RRTPlanner / RRTStarPlanner",
       "example_ids": [
@@ -474,13 +491,13 @@
     {
       "id": "rcmg-bim",
       "title": "BIM 计算",
-      "layer": "L6",
+      "layer": "L5",
       "category": "domains",
       "source": {
         "root": "rcmg",
         "path": "crates/rcmg-bim/src/lib.rs"
       },
-      "module_doc": "docs/modules/L6-extensions/rcmg-bim.md",
+      "module_doc": "crates/rcmg-bim/README.md",
       "data_structures": "IfcEntity / IfcWall / QuantityItem / SpatialRelation",
       "algorithm_entrypoints": "ifc_io / quantity / spatial",
       "example_ids": [],
@@ -490,13 +507,13 @@
     {
       "id": "rcmg-autonomous",
       "title": "自主系统计算",
-      "layer": "L6",
+      "layer": "L5",
       "category": "domains",
       "source": {
         "root": "rcmg",
         "path": "crates/rcmg-autonomous/src/lib.rs"
       },
-      "module_doc": "docs/modules/L6-extensions/rcmg-autonomous.md",
+      "module_doc": "crates/rcmg-autonomous/README.md",
       "data_structures": "GridMap / Waypoint / AStarPlanner / HybridAStarPlanner",
       "algorithm_entrypoints": "planning / control / localization / mapping / perception",
       "example_ids": [],
@@ -2059,6 +2076,127 @@
         "failed": 0
       },
       "build_ref": "rcmg-labs-r1-artifact"
+    }
+  ],
+  "problem_groups": [
+    {
+      "id": "data",
+      "title": "数据类型与变换",
+      "title_en": "Data types and transforms",
+      "description": "向量、矩阵、四元数、标量、张量及公共合同",
+      "description_en": "Vectors, matrices, quaternions, scalars, tensors and common contracts",
+      "module_ids": [
+        "rcmg-core",
+        "rcmg-traits",
+        "rcmg-scalar",
+        "rcmg-linalg",
+        "rcmg-tensor",
+        "rcmg-simd"
+      ]
+    },
+    {
+      "id": "queries",
+      "title": "距离、求交与选取",
+      "title_en": "Distance, intersection and picking",
+      "description": "最近点、射线、投影及容差查询；按具体输入域查接口",
+      "description_en": "Closest points, rays, projections and tolerance-aware queries; inspect each input domain",
+      "module_ids": [
+        "rcmg-geometry",
+        "rcmg-spatial",
+        "rcmg-collision"
+      ]
+    },
+    {
+      "id": "planar",
+      "title": "平面区域与网格生成",
+      "title_en": "Planar regions and mesh generation",
+      "description": "多边形、孔洞、剖分及布尔；偏移与描边须单独核对支持域",
+      "description_en": "Polygons, holes, triangulation and booleans; offset and stroke coverage is explicit",
+      "module_ids": [
+        "rcmg-geometry",
+        "rcmg-mesh",
+        "rcmg-algo"
+      ]
+    },
+    {
+      "id": "curves",
+      "title": "曲线与曲面",
+      "title_en": "Curves and surfaces",
+      "description": "参数曲线、NURBS、曲面求值、导数与几何分析",
+      "description_en": "Parametric curves, NURBS, surface evaluation, derivatives and analysis",
+      "module_ids": [
+        "rcmg-curve",
+        "rcmg-surface"
+      ]
+    },
+    {
+      "id": "modeling",
+      "title": "拓扑与模型修改",
+      "title_en": "Topology and model operations",
+      "description": "边面关系、建模与约束适配；具体操作以前置条件为准",
+      "description_en": "Edge/face relations, modeling and constraints; each operation retains its prerequisites",
+      "module_ids": [
+        "rcmg-topo",
+        "rcmg-cad",
+        "rcmg-mesh",
+        "rcmg-constraints",
+        "rcmg-algo"
+      ]
+    },
+    {
+      "id": "spatial",
+      "title": "空间索引与碰撞",
+      "title_en": "Spatial indexing and collision",
+      "description": "BVH、树结构、邻域、宽相与窄相；不是同一个查询后端",
+      "description_en": "BVH, trees, neighborhoods, broad and narrow phase with distinct query backends",
+      "module_ids": [
+        "rcmg-spatial",
+        "rcmg-collision"
+      ]
+    },
+    {
+      "id": "numerics",
+      "title": "数值计算与求解",
+      "title_en": "Numerical methods and solvers",
+      "description": "线性代数、积分、求根、优化、统计与张量计算",
+      "description_en": "Linear algebra, integration, root finding, optimization, statistics and tensors",
+      "module_ids": [
+        "rcmg-scalar",
+        "rcmg-linalg",
+        "rcmg-calculus",
+        "rcmg-optim",
+        "rcmg-stats",
+        "rcmg-tensor"
+      ]
+    },
+    {
+      "id": "domains",
+      "title": "领域流程",
+      "title_en": "Domain workflows",
+      "description": "游戏、物理、CAD、BIM、机器人及自主系统的原算法适配",
+      "description_en": "Algorithm adapters for games, physics, CAD, BIM, robotics and autonomous systems",
+      "module_ids": [
+        "rcmg-game",
+        "rcmg-physics",
+        "rcmg-cad",
+        "rcmg-bim",
+        "rcmg-robot",
+        "rcmg-ai",
+        "rcmg-autonomous",
+        "rcmg-constraints"
+      ]
+    },
+    {
+      "id": "platform",
+      "title": "平台、加速与绑定",
+      "title_en": "Platforms, acceleration and bindings",
+      "description": "SIMD、可选 GPU 抽象及 C/Python/JS 绑定；设备支持须实测",
+      "description_en": "SIMD, optional GPU abstractions and C/Python/JS bindings; device support needs validation",
+      "module_ids": [
+        "rcmg-simd",
+        "rcmg-gpu",
+        "rcmg-ffi"
+      ]
     }
   ]
 }

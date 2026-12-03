@@ -1,485 +1,125 @@
 # RCMG 贡献指南
 
-感谢您对 RCMG 项目的关注！本文档将帮助您了解如何为项目做出贡献。
+本页说明如何提交可复现、可审核的源码和文档变更。能力入口见 [README](../README.md)，唯一归属与当前依赖规则见 [ARCHITECTURE.md](../ARCHITECTURE.md)及[源码登记](../src/architecture.rs)。历史规划或示例存在不代表本次变更已经通过验收。
 
----
+## 报告问题与讨论方案
 
-## 📋 目录
+在 [GitHub Issues](https://github.com/yszhao91/rcmg/issues) 提供：
 
-1. [行为准则](#行为准则)
-2. [如何贡献](#如何贡献)
-3. [开发环境设置](#开发环境设置)
-4. [代码规范](#代码规范)
-5. [测试要求](#测试要求)
-6. [提交规范](#提交规范)
-7. [Pull Request 流程](#pull-request-流程)
+- 使用的提交或包版本、Rust 版本、操作系统、目标和 feature。
+- 最小可复现输入、单位、坐标/参数范围、容差与预算。
+- 预期结果及依据，例如解析结果、独立参考实现或规范；实际输出、原始错误和复现命令。
+- 若为性能问题，提供真实负载、构建配置、重复测量和波动，不只提供单次耗时。
 
----
+新能力先确认数据结构和算法的原 Owner。领域和绑定只提供必要的数据投影与专有规则，不因换一种宿主语言再实现公共算法。讨论关注问题和证据，尊重不同经验；没有承诺固定审查时限或尚未建立的邮件联系渠道。
 
-## 行为准则
+## 开发环境
 
-我们致力于为所有人提供友好、安全和包容的环境。参与本项目即表示您同意遵守以下准则：
+从公开独立仓库开始：
 
-- 尊重不同的观点和经验
-- 接受建设性的批评
-- 关注对社区最有利的事情
-- 对其他社区成员表示同理心
-
----
-
-## 如何贡献
-
-### 报告 Bug
-
-发现 Bug？请创建 Issue 并包含以下信息：
-
-- **Bug 描述**：清晰简洁的描述
-- **复现步骤**：详细的复现步骤
-- **预期行为**：您期望发生什么
-- **实际行为**：实际发生了什么
-- **环境信息**：
-  - Rust 版本（`rustc --version`）
-  - 操作系统
-  - RCMG 版本
-
-**示例**：
-
-```markdown
-## Bug 描述
-Mat4::inverse() 在矩阵行列式接近 0 时返回错误结果
-
-## 复现步骤
-1. 创建接近奇异的矩阵
-2. 调用 inverse() 方法
-3. 验证结果
-
-## 预期行为
-应返回 None 或正确的逆矩阵
-
-## 实际行为
-返回包含 NaN 的矩阵
-
-## 环境
-- Rust 1.94.0
-- Windows 11
-- RCMG 0.1.0
-```
-
----
-
-### 提出新功能
-
-想要新功能？请先创建 Issue 讨论：
-
-- **功能描述**：清晰描述功能
-- **使用场景**：为什么需要这个功能
-- **API 设计**：建议的 API 接口
-- **替代方案**：是否考虑过其他方案
-
----
-
-### 改进文档
-
-文档改进同样重要！您可以：
-
-- 修正拼写错误
-- 改进示例代码
-- 添加缺失的文档
-- 翻译文档
-
----
-
-## 开发环境设置
-
-### 1. 克隆仓库
-
-```bash
-git clone https://github.com/your-org/rcmg.git
+```sh
+git clone https://github.com/yszhao91/rcmg.git
 cd rcmg
+rustup toolchain install 1.94.0 --component rustfmt --component clippy
 ```
 
-### 2. 安装 Rust
+最低 Rust 版本由 [workspace.package.rust-version](../Cargo.toml) 声明为 **1.94**，edition 为 **2024**。以下命令从这个独立仓库根执行，不需要再次 `cd rcmg`。
 
-```bash
-curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
-rustup update stable
+先检查受影响的包和 feature，例如基础类型：
+
+```sh
+cargo +1.94.0 check -p rcmg-core
+cargo +1.94.0 test -p rcmg-core
+cargo +1.94.0 clippy -p rcmg-core --all-targets -- -D warnings
+cargo +1.94.0 fmt --all -- --check
 ```
 
-### 3. 构建项目
+这是一组可执行的检查命令，不是对当前任意工作树全部通过的保证。根包默认 `full`；仅需要通用算法时可检查 `cargo check --no-default-features --features algorithm --lib`。不要将 `--all-features` 当作每个平台通用的入门命令：GPU、语言扩展和不同宿主需要额外条件及独立验证。
 
-```bash
-cd rcmg
-cargo build --all-features
-```
+在 Xor 开发树工作时，库位于 `rcmg/`。从 Xor 根运行 RCMG Cargo 命令须指定 `--manifest-path rcmg/Cargo.toml`，并使用主线安排的 target、profile 和 feature。遵守原构建空间准入；保持 `CARGO_INCREMENTAL=0`，不要为小任务建立新 target 或并行争用构建目录。独立库的贡献者同样应复用构建产物，避免无必要的全量重复构建。
 
-### 4. 运行测试
+### 可选语言和平台
 
-```bash
-cargo test --all-features
-```
+- JavaScript：在 `rcmg-ffi` 启用 `javascript`，目标为 `wasm32-unknown-unknown`；`wasm-bindgen` CLI 须匹配锁定版本。构建与实际 Node/浏览器验收是不同步骤。
+- Python：`rcmg-ffi` 的 `python` feature 启用 PyO3 和张量适配，`numpy` 再增加 NumPy 接入。需要与清单中 PyO3 版本兼容的 CPython 开发环境；不承诺任意 Python 版本或所有 Rust API 已有 Python 绑定。
+- GPU：`rcmg-gpu` 包含占位后端。编译和类型接口存在不能替代实际设备计算验收。
+- `no_std`/WASM：逐包和 feature 核对传递依赖，主机 `no_std` 检查不代表全部嵌入式目标通过；Rust → WASM 不等于全部能力已经导出给 JS。
 
-### 5. 运行基准测试
+详细边界见 [Rust/Web 接入](WEB_AND_RUST_USAGE.md)和[原 FFI manifest](../crates/rcmg-ffi/Cargo.toml)。
 
-```bash
-cargo bench
-```
+## 实现和文档要求
 
----
+1. 明确唯一 Owner、真实消费者、输入域、单位、容差、所有权及预算。已有公共数据结构直接复用。
+2. 复用原数值、几何、查询或存储内核；修复应保留必要的来源身份和错误语义。
+3. 使用 UTF-8；公共接口和复杂逻辑写清中文合同，面向外部的示例可补英文。不要只写“计算某值”而遗漏退化、非有限输入、终止和返回单位。
+4. 普通源码控制在 300 行以内，复杂核心超过 500 行应拆分；`lib.rs`/`mod.rs` 以声明、导出和轻量装配为主，超过 150 行检查结构职责。
+5. 不引入无依据的泛型包装或第二套算法。架构调整同时核对 [crate 边界](../src/architecture/boundary.rs)、能力 Owner 和实际依赖，不靠文档改名或删测试放行。
 
-## 代码规范
-
-### Rust 风格
-
-遵循 [Rust API Guidelines](https://rust-lang.github.io/api-guidelines/)：
+命名遵守 Rust 的 snake_case 与所属模块惯例；`norm` 与 `normalize` 可能表达不同数学语义，不能仅因名称短就判错误。文档示例使用实际公开 API，例如以下可放在 `rcmg-core` 的集成测试或 API 示例中：
 
 ```rust
-// ✅ 好的命名
-pub fn normalize(&self) -> Self
-pub fn dot(&self, other: Self) -> T
+use rcmg_core::XYZ;
 
-// ❌ 不好的命名
-pub fn norm(&self) -> Self
-pub fn dotProduct(&self, other: Self) -> T
+let v = XYZ::new(3.0_f64, 4.0, 0.0);
+assert_eq!(v.length(), 5.0);
+assert_eq!(v.dot(v), 25.0);
+let unit = v.normalize();
+assert!((unit.length() - 1.0).abs() < 1e-12);
 ```
 
-### 格式化
+这只说明非零有限向量的调用，不扩展为所有输入的归一化合同。方法名、参数所有权和返回类型以当前 Rustdoc/源码为准；不要复制带省略正文、未声明 trait 或不存在方法的“完整代码”。
 
-使用 `rustfmt` 格式化代码：
+### 错误语义
 
-```bash
-cargo fmt --all
+- `Option` 用于接口明确约定的可选结果；输入非法、数值范围、预算耗尽、取消和不支持等原因需要区分时使用原 typed `Result`。
+- 未收敛、未知或数值失败不得伪装为“无交”、空网格或成功；部分结果必须保留其终止状态。
+- 不用无单位的固定 epsilon 代替原容差合同，不把不可表示结果截断成合法零。
+- 避免在正常可恢复输入上使用 `unwrap`/`expect`；若安全不变量确实需要，说明证明及失败边界。
+
+## 验证范围
+
+测试按变更的真实影响面组织，不通过复制实现公式来证明实现正确：
+
+| 变更 | 必须核对的内容 |
+| --- | --- |
+| 数值/几何算法 | 解析或独立 oracle、退化/非有限/极端尺度、容差边界、错误和预算；适用时核对旋转/平移/尺度关系 |
+| 网格/拓扑 | 材料域、绕向、边界和来源身份、原子失败及调用方使用的稳定 ID |
+| 优化 | 同一输入与合同的结果不变、完整阶段成本、工作量/分配和重复实测；不能降低精度或跳过原检查 |
+| 公共接口 | 原消费者编译和真实调用、公开文档示例、受影响 feature/target |
+| FFI/Web | 实际 Rust 内核返回、数组布局、异常与重试、Node/浏览器宿主；编译不替代运行 |
+| 文档 | 本地和独立仓库链接、真实 API、双语含义一致、安装与发布状态准确 |
+
+只在相关修改、失败或疑点需要时扩大测试。保留失败原件、修复结果和未验范围；不要隐藏忽略测试、把不同快照结果相加或写未经测量的加速百分比。
+
+从独立根可使用以下定向入口：
+
+```sh
+cargo test --no-default-features --test architecture_boundaries
+cargo run --manifest-path scripts/check_deps/Cargo.toml --target-dir target
+cargo test --manifest-path examples/oss-rcmg-rust/Cargo.toml
+cargo test -p rcmg-ffi --features javascript --lib
+cargo doc --no-deps -p rcmg
 ```
 
-### Lint 检查
+**FFI 依赖边界：** `rcmg-ffi` 可消费 Geometry 公共核，GPU 不享有这个例外，所有登记层不得反向依赖 FFI；详见 [ARCHITECTURE.md](../ARCHITECTURE.md)。新增正负控已纳入发布前工作流，结果以实际日志为准。这些检查命令不是“当前门禁已通过”的声明，不得通过关闭真实绑定或复制算法使检查变绿。
 
-使用 `clippy` 检查代码质量：
+基准从所属包已有 bench/example 入口选择；不要假定存在 `mat4_bench` 之类未核实目标。操作系统性能工具和额外覆盖率工具按实际平台配置，不作为所有贡献者必装项。
 
-```bash
-cargo clippy --all-features -- -D warnings
-```
+## 示例和文档归属
 
-### 文档注释
+- 精确 API 合同写在原源码 rustdoc；常用调用查 [API 速查](RCMG-API-REFERENCE.md)。
+- 模块范围、源码和设计入口查 [模块目录](modules/README.md)。不要另建同类总表。
+- 真实示例只登记到 [catalog.json](examples/catalog.json)，编译、执行、交互和线上分别填写。
+- 当前中文/英文 README 保持能力与发布边界一致；历史规划中的日期、数字和当时失败保留，不改写成当前通过。
+- 网站复用原 Markdown 与目录；不要再手工维护另一份完成率或同算法的 JavaScript 实现。
 
-所有公开 API 必须有文档注释：
+## 提交与 Pull Request
 
-```rust
-/// 计算向量的长度（模）。
-///
-/// # 示例
-///
-/// ```
-/// use rcmg_core::XYZ;
-///
-/// let v = XYZ::new(3.0, 4.0, 0.0);
-/// assert_eq!(v.length(), 5.0);
-/// ```
-pub fn length(&self) -> T where T: Float {
-    self.length_squared().sqrt()
-}
-```
+外部贡献通过自己的 fork 和目标明确的 PR 提交。一个 PR 围绕一个问题，避免把其他工作树或无关变更一起提交。标题可用 `fix(geometry): …`、`perf(mesh): …`、`docs: …` 等结构，正文说明：
 
-### 错误处理
+- 原问题、触发输入和修改后的行为。
+- 唯一实现 Owner、主要合同及必要取舍。
+- 实际执行的命令、结果、构建身份与仍未验证的范围。
+- 若改变 API、格式、数值或性能合同，说明消费者影响和迁移方式。
 
-- 使用 `Option` 表示可能失败的操作
-- 使用 `Result` 表示可恢复的错误
-- 避免 `unwrap()` 和 `expect()`（除非在测试中）
-
-```rust
-// ✅ 好的错误处理
-pub fn inverse(&self) -> Option<Mat4<T>> {
-    let det = self.determinant();
-    if det.abs() < T::epsilon() {
-        return None;
-    }
-    // ...
-}
-
-// ❌ 不好的错误处理
-pub fn inverse(&self) -> Mat4<T> {
-    let det = self.determinant();
-    assert!(det.abs() > T::epsilon());
-    // ...
-}
-```
-
----
-
-## 测试要求
-
-### 单元测试
-
-每个公开函数都应有单元测试：
-
-```rust
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn test_vector_length() {
-        let v = XYZ::new(3.0, 4.0, 0.0);
-        assert_eq!(v.length(), 5.0);
-    }
-
-    #[test]
-    fn test_vector_normalize() {
-        let v = XYZ::new(3.0, 4.0, 0.0);
-        let n = v.normalize();
-        assert!((n.length() - 1.0).abs() < 1e-6);
-    }
-}
-```
-
-### 文档测试
-
-文档示例会自动作为测试运行：
-
-```rust
-/// 计算两个向量的点积。
-///
-/// # 示例
-///
-/// ```
-/// use rcmg_core::XYZ;
-///
-/// let v1 = XYZ::new(1.0, 0.0, 0.0);
-/// let v2 = XYZ::new(0.0, 1.0, 0.0);
-/// assert_eq!(v1.dot(v2), 0.0);
-/// ```
-pub fn dot(&self, other: Self) -> T {
-    // ...
-}
-```
-
-### 集成测试
-
-在 `tests/` 目录下添加集成测试：
-
-```rust
-// tests/integration_test.rs
-use rcmg_core::{XYZ, Mat4};
-
-#[test]
-fn test_transform_pipeline() {
-    let translation = Mat4::from_translation(XYZ::new(1.0, 2.0, 3.0));
-    let rotation = Mat4::from_rotation_z(std::f32::consts::PI / 2.0);
-    let transform = translation.mul(&rotation);
-    
-    // 验证变换结果
-    // ...
-}
-```
-
-### 基准测试
-
-性能关键代码需要基准测试：
-
-```rust
-// benches/mat4_bench.rs
-use criterion::{black_box, criterion_group, criterion_main, Criterion};
-use rcmg_core::Mat4;
-
-fn bench_mat4_mul(c: &mut Criterion) {
-    let m1 = Mat4::<f32>::identity();
-    let m2 = Mat4::<f32>::identity();
-    
-    c.bench_function("mat4_mul", |b| {
-        b.iter(|| black_box(&m1).mul(black_box(&m2)))
-    });
-}
-
-criterion_group!(benches, bench_mat4_mul);
-criterion_main!(benches);
-```
-
----
-
-## 提交规范
-
-使用 [Conventional Commits](https://www.conventionalcommits.org/) 规范：
-
-### 提交类型
-
-- `feat`: 新功能
-- `fix`: Bug 修复
-- `docs`: 文档更新
-- `style`: 代码格式（不影响功能）
-- `refactor`: 重构（不改变功能）
-- `perf`: 性能优化
-- `test`: 测试相关
-- `chore`: 构建/工具相关
-
-### 提交格式
-
-```
-<type>(<scope>): <subject>
-
-<body>
-
-<footer>
-```
-
-### 示例
-
-```bash
-# 新功能
-git commit -m "feat(linalg): 添加 SVD 分解算法"
-
-# Bug 修复
-git commit -m "fix(core): 修复 Mat4::inverse 在奇异矩阵时的 NaN 问题"
-
-# 文档更新
-git commit -m "docs(readme): 更新快速开始示例"
-
-# 性能优化
-git commit -m "perf(core): 优化 Mat4 乘法 SIMD 实现
-
-- 使用 _mm_loadu_ps 直接加载内存
-- 减少数据转换开销
-- 性能提升 30%"
-```
-
----
-
-## Pull Request 流程
-
-### 1. Fork 仓库
-
-点击 GitHub 页面右上角的 "Fork" 按钮。
-
-### 2. 创建分支
-
-```bash
-git checkout -b feature/my-new-feature
-```
-
-分支命名规范：
-- `feature/xxx` - 新功能
-- `fix/xxx` - Bug 修复
-- `docs/xxx` - 文档更新
-- `perf/xxx` - 性能优化
-
-### 3. 开发与测试
-
-```bash
-# 编写代码
-vim crates/rcmg-core/src/mat4.rs
-
-# 运行测试
-cargo test --all-features
-
-# 运行 lint
-cargo clippy --all-features -- -D warnings
-
-# 格式化代码
-cargo fmt --all
-```
-
-### 4. 提交代码
-
-```bash
-git add .
-git commit -m "feat(core): 添加 Mat4::from_look_at 方法"
-```
-
-### 5. 推送分支
-
-```bash
-git push origin feature/my-new-feature
-```
-
-### 6. 创建 Pull Request
-
-在 GitHub 上创建 PR，并填写以下信息：
-
-**PR 标题**：
-```
-feat(core): 添加 Mat4::from_look_at 方法
-```
-
-**PR 描述**：
-```markdown
-## 变更说明
-添加 Mat4::from_look_at 方法，用于创建视图矩阵。
-
-## 动机
-游戏引擎和 3D 应用需要相机视图矩阵。
-
-## 测试
-- [x] 单元测试通过
-- [x] 文档测试通过
-- [x] 基准测试通过
-
-## 相关 Issue
-Closes #123
-```
-
-### 7. 代码审查
-
-维护者会审查您的代码并提供反馈。请及时响应评论并进行必要的修改。
-
-### 8. 合并
-
-审查通过后，维护者会合并您的 PR。恭喜您成为贡献者！
-
----
-
-## 开发技巧
-
-### 快速测试单个模块
-
-```bash
-cargo test -p rcmg-core
-```
-
-### 查看测试覆盖率
-
-```bash
-cargo install cargo-tarpaulin
-cargo tarpaulin --all-features
-```
-
-### 生成文档
-
-```bash
-cargo doc --all-features --open
-```
-
-### 性能分析
-
-```bash
-cargo install flamegraph
-cargo flamegraph --bench mat4_bench
-```
-
----
-
-## 常见问题
-
-### Q: 我应该从哪里开始？
-
-**A**: 查看标记为 `good first issue` 的 Issue，这些通常适合新贡献者。
-
-### Q: 我的 PR 需要多久才能被审查？
-
-**A**: 通常在 1-3 个工作日内。如果超过一周没有响应，请在 PR 中留言提醒。
-
-### Q: 我可以同时提交多个 PR 吗？
-
-**A**: 可以，但建议每个 PR 只关注一个功能或修复，这样更容易审查。
-
-### Q: 测试失败了怎么办？
-
-**A**: 检查错误信息，修复问题后重新提交。如果需要帮助，请在 PR 中说明。
-
----
-
-## 联系方式
-
-- **GitHub Issues**: 报告 Bug 和功能请求
-- **GitHub Discussions**: 一般性讨论和问题
-- **Email**: rcmg-dev@example.com
-
----
-
-**感谢您的贡献！** 🎉
+只暂存本次审查的文件或改动块。不要以虚构性能、默认勾选“全部通过”或承诺审查时限充实说明。源码、测试、示例与必要许可一起核对；第三方来源及原授权声明必须保留。

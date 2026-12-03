@@ -1,300 +1,54 @@
 # rcmg-cad
 
-CAD 建模适配层，提供工程建模工具和文件 IO。
+组合通用曲线、曲面、拓扑、三角化和求解库，提供参数化与直接建模、精确 B-Rep 操作、装配、测量、制造数据和交换入口。公开 API 已远超二维草图，具体操作仍有明确几何族与输入域。
 
-## 模块概述
+[设计职责导航](https://github.com/yszhao91/rcmg/blob/HEAD/docs/modules/L5-domains/rcmg-cad.md) · [源码入口](src/lib.rs) · [RCMG 安装与平台说明](https://yszhao91.github.io/rcmg/guide.html)
 
-rcmg-cad 为 CAD 软件提供工程建模工具，包括特征操作（拉伸、旋转、扫掠、放样、圆角、倒角）、工程测量（体积、面积、质心、惯性矩）、几何约束求解器和文件 IO（STEP、IGES、OBJ）。
-
-**代码规模**: 6,865 行  
-**测试数量**: 181 个  
-**测试密度**: 2.64%  
-**依赖模块**: rcmg-core, rcmg-geometry, rcmg-curve, rcmg-surface, rcmg-algo
-
-## 核心功能
-
-### 1. 特征操作
-
-#### 拉伸 (Extrude)
+## 最小调用
 
 ```rust
-use rcmg_cad::features::extrude;
-use rcmg_core::XYZ;
-
-// 拉伸轮廓
-let profile = vec![...];  // 2D 轮廓点
-let direction = XYZ::new(0.0, 0.0, 10.0);
-let result = extrude(&profile, direction);
+use rcmg_cad::{Profile, extrude};
+let profile = Profile::rectangle(2.0, 1.0);
+let mesh = extrude(&profile, 3.0);
+assert!(!mesh.vertices.is_empty());
 ```
 
-#### 旋转 (Revolve)
+这是轮廓拉伸的网格入口；需要精确源曲面和稳定子形引用时，请从 `api::modeling` 与 `api::kernel` 选择对应接口。
 
-```rust
-use rcmg_cad::features::revolve;
+片段展示当前公开签名；集成项目还需按 [Cargo.toml](Cargo.toml) 声明直接使用的依赖。完整函数签名以 Rustdoc 为准。
 
-// 旋转轮廓
-let axis = XYZ::new(0.0, 1.0, 0.0);
-let angle = std::f32::consts::PI * 2.0;
-let result = revolve(&profile, axis, angle);
-```
+## 数据结构与实际能力
 
-#### 扫掠 (Sweep)
+本 README 是该模块能力与使用边界的规范入口；完整签名由源码生成的 Rustdoc 维护。
 
-```rust
-use rcmg_cad::sweep::{sweep, SweepParams};
+| 用途 | 数据结构 / API | 实现范围 | Owner |
+|---|---|---|---|
+| 直接/参数化作者 | `api::modeling::{direct,parametric}` | 原生直接来源、参数/表达式、特征树与重建状态 | [源码](src/api/modeling.rs) |
+| 实体与生成几何 | `api::modeling::{solid,primitives,generated,edit}` | 拉伸、旋转、扫掠、放样、基本实体、阵列、镜像与编辑入口 | [源码](src/api/modeling.rs) |
+| 精确内核 | `api::kernel::{topology,boolean,intersection,surface}` | B-Rep 布尔、交线图、修剪、反求、微分、缝合与诊断 | [源码](src/api/kernel.rs) |
+| 稳定引用 | `api::kernel::reference` | 子形引用、命名、来源谱系与拓扑文档 | [源码](src/api/kernel.rs) |
+| 装配 | `Assembly`、`ComponentInstance`、`AssemblyTree`、`MateConstraint`、`AssemblySolver` | 零件实例、配合、自由度/求解、干涉/间隙和装配分析 | [源码](src/api/assembly.rs) |
+| 工程数据 | `api::analysis`、`api::documentation` | 面积/体积/质心/惯性、工程图和 PMI 语义/诊断 | [源码](src/api/analysis.rs) |
+| 制造 | `api::manufacturing::{sheet_metal,frame}` | 钣金折弯/法兰/展开与框架接头、斜接和制造数据 | [源码](src/api/manufacturing.rs) |
+| 交换 | `api::exchange::{step,iges,mesh,native}` | STEP、IGES、OBJ/STL 与原生文档入口；具体实体支持见各解析器 | [源码](src/api/exchange.rs) |
 
-// 沿路径扫掠
-let profile = vec![...];
-let path = vec![...];
-let params = SweepParams::default();
-let result = sweep(&profile, &path, &params);
-```
+## 输入、结果与能力边界
 
-#### 放样 (Loft)
+- 推荐按 `api` 语义门面接入；根导出保留原公共类型。三角网格特征与精确 B-Rep 作者源不是同一个结果合同，不能拿网格预览替代源几何成功。
+- 几何容差、曲线原生参数域、周期、环方向、材料孔域和来源 ID 都参与操作。缩放/重建后应按相应映射和版本重新确认缓存，不能仅按临时面编号复用。
+- 精确布尔/SSI/推拉/倒角等按各接口支持的曲面族、开放/闭合壳条件和数值报告执行；未知、未支持和预算耗尽不能当作没有相交。`exact` 名称不表示任意曲面均能解析求解。
+- 装配具有真实层级、实例、配合与求解 API；不能再写成“三维装配未实现”。另一方面，接口存在不代表所有机械配合、制造路线或完整 XDM 用户交互均已生产验收。
+- 文件交换入口不意味着覆盖 STEP/IGES/IFC 的全部标准实体；请检查解析/导出报告和未支持内容。BIM 的简化 IFC 元数据入口不能替代这里的几何交换。
+- CAD 持有领域规则；基本数值、求交、空间索引和三角化继续使用原公共 Owner，不能由客户端复制一套布尔/选中算法。
 
-```rust
-use rcmg_cad::loft::{loft, LoftParams};
+## 示例与平台
 
-// 多截面放样
-let sections = vec![section1, section2, section3];
-let params = LoftParams::default();
-let result = loft(&sections, &params);
-```
+[cad_features.rs](https://github.com/yszhao91/rcmg/blob/HEAD/examples/cad_features.rs) 是轮廓拉伸/网格输出示例，目录登记了编译检查；它不涵盖所有精确布尔、装配或编辑工作流。本库尚无覆盖这些领域的独立 Web 实验室。
 
-#### 圆角 (Fillet)
+默认 `std` 接通 serde_json、serde_yaml、bincode 和 DXF 依赖；现有 `step`、`iges`、`pgs-solver` feature 项本身为空列表，不能将开关名字当作独立后端或完整标准支持证明。
 
-```rust
-use rcmg_cad::fillet::{fillet_edge, FilletParams};
+[示例目录](https://github.com/yszhao91/rcmg/blob/HEAD/docs/examples/README.md)区分源码、编译、实际运行、交互和公开部署；其 [catalog.json](https://github.com/yszhao91/rcmg/blob/HEAD/docs/examples/catalog.json) 是状态来源。本页不复制完成率或累计测试数量。
 
-// 边圆角
-let params = FilletParams {
-    radius: 0.5,
-    fillet_type: FilletType::ConstantRadius,
-    segments: 8,
-};
-let result = fillet_edge(p0, p1, p2, &params);
-```
+## 许可
 
-#### 倒角 (Chamfer)
-
-```rust
-use rcmg_cad::chamfer::{chamfer_edge, ChamferParams, ChamferMode};
-
-// 边倒角
-let params = ChamferParams {
-    distance: 0.5,
-    mode: ChamferMode::Symmetric,
-    segments: 1,
-};
-let result = chamfer_edge(v0, v1, v2, &params);
-```
-
-### 2. 工程测量
-
-```rust
-use rcmg_cad::measurement::{
-    compute_volume,
-    compute_surface_area,
-    compute_centroid,
-    compute_inertia,
-};
-
-// 体积计算
-let volume = compute_volume(&vertices, &faces);
-
-// 表面积计算
-let area = compute_surface_area(&vertices, &faces);
-
-// 质心计算
-let centroid = compute_centroid(&vertices, &faces);
-
-// 惯性矩计算
-let inertia = compute_inertia(&vertices, &faces);
-```
-
-### 3. 几何约束求解器
-
-```rust
-use rcmg_cad::constraints::{ConstraintSolver, Constraint};
-
-// 创建约束求解器
-let mut solver = ConstraintSolver::new();
-
-// 添加约束
-solver.add_constraint(Constraint::Distance { p1, p2, distance: 10.0 });
-solver.add_constraint(Constraint::Parallel { l1, l2 });
-solver.add_constraint(Constraint::Perpendicular { l1, l2 });
-
-// 求解
-let result = solver.solve(tolerance, max_iterations);
-```
-
-### 4. 文件 IO
-
-#### STEP 文件
-
-```rust
-use rcmg_cad::step::{StepFile, StepEntity};
-
-// 读取 STEP 文件
-let step = StepFile::read("model.step")?;
-
-// 写入 STEP 文件
-let mut step = StepFile::new();
-step.add_entity(StepEntity::Point(p));
-step.write("output.step")?;
-```
-
-#### IGES 文件
-
-```rust
-use rcmg_cad::iges::{IgesFile, IgesEntity};
-
-// 读取 IGES 文件
-let iges = IgesFile::read("model.iges")?;
-
-// 写入 IGES 文件
-let mut iges = IgesFile::new();
-iges.add_entity(IgesEntity::Line(start, end));
-iges.write("output.iges")?;
-```
-
-#### OBJ 文件
-
-```rust
-use rcmg_cad::obj::ObjFile;
-
-// 读取 OBJ 文件
-let obj = ObjFile::read("model.obj")?;
-
-// 写入 OBJ 文件
-let mut obj = ObjFile::new();
-obj.add_vertex(v);
-obj.add_face(face);
-obj.write("output.obj")?;
-```
-
-#### STL 文件
-
-```rust
-use rcmg_cad::stl::StlFile;
-
-// 读取 STL 文件
-let stl = StlFile::read("model.stl")?;
-
-// 写入 STL 文件（二进制）
-let mut stl = StlFile::new();
-stl.add_triangle(tri);
-stl.write_binary("output.stl")?;
-```
-
-## 核心类型
-
-### 特征操作
-
-- `ExtrudeResult`: 拉伸结果
-- `RevolveResult`: 旋转结果
-- `SweepResult`: 扫掠结果
-- `LoftResult`: 放样结果
-- `FilletParams`: 圆角参数
-- `ChamferParams`: 倒角参数
-
-### 测量结果
-
-- `MeasurementResult`: 测量结果（体积、面积、质心、惯性矩）
-
-### 约束类型
-
-- `Constraint`: 几何约束（距离、平行、垂直、同心等）
-- `ConstraintSolver`: 约束求解器
-
-### 文件格式
-
-- `StepFile`: STEP 文件（ISO 10303）
-- `IgesFile`: IGES 文件
-- `ObjFile`: Wavefront OBJ 文件
-- `StlFile`: STL 文件（ASCII/Binary）
-
-## 使用场景
-
-### 参数化建模
-
-```rust
-// 创建参数化零件
-let base = extrude(&profile, XYZ::new(0.0, 0.0, height));
-let hole = revolve(&circle, axis, 2.0 * PI);
-let filleted = fillet_edges(&base, &edges, radius);
-```
-
-### 工程分析
-
-```rust
-// 计算零件属性
-let volume = compute_volume(&vertices, &faces);
-let mass = volume * density;
-let centroid = compute_centroid(&vertices, &faces);
-let inertia = compute_inertia(&vertices, &faces);
-```
-
-### CAD 数据交换
-
-```rust
-// STEP 导入导出
-let step = StepFile::read("input.step")?;
-let geometry = step.extract_geometry();
-// ... 处理几何 ...
-let output = StepFile::from_geometry(&geometry);
-output.write("output.step")?;
-```
-
-## 性能特性
-
-| 操作 | 时间复杂度 | 说明 |
-|------|-----------|------|
-| 拉伸 | O(n) | n 为轮廓点数 |
-| 旋转 | O(n·m) | n 为轮廓点数，m 为旋转细分数 |
-| 扫掠 | O(n·m) | n 为轮廓点数，m 为路径点数 |
-| 放样 | O(n·m) | n 为截面数，m 为每截面点数 |
-| 圆角 | O(n·s) | n 为边数，s 为细分数 |
-| 体积计算 | O(f) | f 为面数 |
-| 约束求解 | O(k·c) | k 为迭代次数，c 为约束数 |
-
-## 测试覆盖
-
-当前测试数量: **181 个**  
-测试密度: **2.64%**
-
-### 测试分布
-
-- 特征操作: 60+ 个测试
-- 工程测量: 30+ 个测试
-- 约束求解: 40+ 个测试
-- 文件 IO: 50+ 个测试
-
-**测试质量**: 良好，接近目标 3%
-
-## 已知限制
-
-1. **布尔运算**: 仅支持 BSP 树方法，不支持边界表示（B-Rep）
-2. **约束求解**: 仅支持 2D 草图约束，3D 装配约束未实现
-3. **文件格式**: STEP/IGES 仅支持基本几何实体，不支持完整 B-Rep
-4. **特征历史**: 不支持特征树和参数化历史记录
-5. **装配**: 缺少装配约束和运动仿真
-
-## 参考资料
-
-- ISO 10303 (STEP) - 产品数据表示与交换标准
-- IGES 5.3 Specification - 初始图形交换规范
-- **Geometric Modeling** (Mortenson) - 几何建模理论
-- **CAD/CAM Theory and Practice** (Zeid) - CAD/CAM 实践
-
-## 相关模块
-
-- [rcmg-geometry](../rcmg-geometry/README.md) - 几何基础
-- [rcmg-curve](../rcmg-curve/README.md) - 曲线数学
-- [rcmg-surface](../rcmg-surface/README.md) - 曲面数学
-- [rcmg-algo](../rcmg-algo/README.md) - 几何算法（布尔运算）
-
-## 许可证
-
-MIT OR Apache-2.0
+[MIT](https://github.com/yszhao91/rcmg/blob/HEAD/LICENSE-MIT) 或 [Apache-2.0](https://github.com/yszhao91/rcmg/blob/HEAD/LICENSE-APACHE)；第三方资料保留各自声明。

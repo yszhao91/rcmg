@@ -1,22 +1,13 @@
-//! GPU 计算抽象层
+//! GPU 计算入口、资源描述与 CPU 批处理。
 //!
-//! 提供跨平台 GPU 计算能力，支持多种后端：
-//! - **CUDA**（优先，NVIDIA GPU）
-//! - **CANN**（华为昇腾 NPU/GPU）
-//! - **WGPU**（跨平台回退，Vulkan/Metal/DX12/WebGPU）
-//!
-//! # 后端选择策略
-//!
-//! 1. 检测 NVIDIA GPU → 使用 CUDA
-//! 2. 检测华为昇腾 → 使用 CANN
-//! 3. 其他情况 → 使用 WGPU
-//!
-//! # 功能
-//!
-//! - 缓冲区管理（设备内存分配、主机-设备传输）
-//! - 计算着色器调度（内核启动、工作组配置）
-//! - 同步原语（事件、栅栏、流）
-//! - 批处理优化（批量矩阵乘法、向量运算）
+//! `wgpu-backend` 启用真实的 `wgpu_impl::WgpuDevice`（wgpu 0.19），
+//! 提供设备、缓冲区读写、WGSL 与计算提交。构造阻塞等待，读回包含
+//! `device.poll(Maintain::Wait)`，不能据此宣称浏览器异步运行已就绪。
+//! `cuda`、`cann` 目前为模拟后端；其成功返回不表示执行了设备计算。
+//! `wgpu_backend::WgpuBackend` 是另一占位类型，不能替代真实设备入口。
+//! 自动选择尚未接通 CUDA/CANN 检测，仅可尝试已启用的真实 WGPU 后端。
+//! `buffer` / `compute` 的描述记录不自动提交；`batch_ops::batch_matmul_cpu`
+//! 在 CPU 执行。具体设备运行、读回正确性和性能须分别验收。
 
 #![cfg_attr(not(feature = "std"), no_std)]
 #![warn(missing_docs)]
@@ -55,10 +46,10 @@ pub trait GpuBackend {
     fn global_memory_size(&self) -> usize;
 }
 
-/// CUDA 后端（NVIDIA GPU）
+/// CUDA 模拟后端；尚未接通 NVIDIA 设备计算。
 pub mod cuda;
 
-/// CANN 后端（华为昇腾）
+/// CANN 模拟后端；尚未接通昇腾设备计算。
 pub mod cann;
 
 /// WGPU 后端（跨平台回退）
@@ -93,13 +84,8 @@ pub mod wgpu_backend {
     }
 }
 
-/// 自动选择最佳 GPU 后端
-///
-/// # 选择策略
-///
-/// 1. 检测 NVIDIA GPU → CUDA
-/// 2. 检测华为昇腾 → CANN
-/// 3. 其他 → WGPU
+/// 尝试创建已启用的真实 WGPU 后端，否则返回无可用后端错误。
+/// CUDA/CANN 检测尚未接通；此入口不是已经实现的硬件优选策略。
 #[cfg(feature = "std")]
 pub fn auto_select_backend() -> Result<Box<dyn GpuBackend>, &'static str> {
     #[cfg(feature = "cuda")]

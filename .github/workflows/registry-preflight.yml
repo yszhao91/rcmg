@@ -1,0 +1,117 @@
+{
+  "name": "RCMG registry preflight (no upload)",
+  "on": {
+    "workflow_dispatch": {}
+  },
+  "permissions": {
+    "contents": "read"
+  },
+  "env": {
+    "RUSTUP_TOOLCHAIN": "1.94.0",
+    "CARGO_INCREMENTAL": "0",
+    "CARGO_TERM_COLOR": "never",
+    "CARGO_TARGET_DIR": "${{ github.workspace }}/target",
+    "EVIDENCE_DIR": "${{ github.workspace }}/target/registry-preflight",
+    "CARGO_PROFILE_DEV_DEBUG": "0",
+    "CARGO_PROFILE_TEST_DEBUG": "0",
+    "CARGO_PROFILE_RELEASE_DEBUG": "0"
+  },
+  "concurrency": {
+    "group": "registry-preflight-${{ github.ref }}",
+    "cancel-in-progress": false
+  },
+  "jobs": {
+    "preflight": {
+      "runs-on": "ubuntu-24.04",
+      "timeout-minutes": 60,
+      "permissions": {
+        "contents": "read"
+      },
+      "defaults": {
+        "run": {
+          "shell": "bash"
+        }
+      },
+      "steps": [
+        {
+          "uses": "actions/checkout@v6",
+          "with": {
+            "persist-credentials": false
+          }
+        },
+        {
+          "uses": "actions/setup-python@v6",
+          "with": {
+            "python-version": "3.12"
+          }
+        },
+        {
+          "name": "Install fixed Rust toolchain",
+          "id": "toolchain",
+          "run": "set -euo pipefail\nmkdir -p \"$EVIDENCE_DIR\"\n{\nrustup toolchain install \"$RUSTUP_TOOLCHAIN\" --profile minimal\nrustc --version\ncargo --version\n} 2>&1 | tee \"$EVIDENCE_DIR/toolchain.log\""
+        },
+        {
+          "name": "Resolve official metadata for this checkout",
+          "id": "metadata",
+          "run": "set -euo pipefail\nmkdir -p \"$EVIDENCE_DIR\"\n{\ncargo generate-lockfile\ncargo generate-lockfile --manifest-path vendor/cadcraft-dxf/Cargo.toml\ncargo metadata --locked --no-deps --format-version 1 > \"$EVIDENCE_DIR/metadata-root.json\"\ncargo metadata --locked --no-deps --format-version 1 --manifest-path vendor/cadcraft-dxf/Cargo.toml > \"$EVIDENCE_DIR/metadata-dxf.json\"\ncp Cargo.lock \"$EVIDENCE_DIR/root-Cargo.lock\"\ncp vendor/cadcraft-dxf/Cargo.lock \"$EVIDENCE_DIR/dxf-Cargo.lock\"\n} 2>&1 | tee \"$EVIDENCE_DIR/metadata.log\""
+        },
+        {
+          "name": "Static audit of 29 declarations; not package verification",
+          "id": "audit",
+          "run": "set -euo pipefail\nmkdir -p \"$EVIDENCE_DIR\"\n{\npython scripts/registry_package_audit.py --metadata \"$EVIDENCE_DIR/metadata-root.json\" --metadata \"$EVIDENCE_DIR/metadata-dxf.json\" --check > \"$EVIDENCE_DIR/audit.json\"\npython - <<'PY'\nfrom pathlib import Path\nimport hashlib, json, os, re, subprocess\nevidence = Path(os.environ[\"EVIDENCE_DIR\"])\nsource = json.loads(Path(\"SOURCES.json\").read_text(encoding=\"utf-8\"))\naudit = json.loads((evidence / \"audit.json\").read_text(encoding=\"utf-8\"))\ncommit = os.environ[\"GITHUB_SHA\"]\nactual = subprocess.check_output([\"git\", \"rev-parse\", \"HEAD\"], text=True).strip()\nif actual != commit or not re.fullmatch(r\"[0-9a-f]{40}\", commit):\n    raise SystemExit(\"checkout does not match workflow revision\")\nif (source.get(\"source_state\") != \"committed\" or source.get(\"repository\") != \"rcmg\"\n        or source.get(\"distribution\") != \"crates-io\" or source.get(\"errors\") != []\n        or not re.fullmatch(r\"[0-9a-f]{40}\", source.get(\"source_commit\", \"\"))):\n    raise SystemExit(\"unreviewed export identity\")\nif (not audit.get(\"static_ready\") or audit.get(\"ready\") is not False or len(audit[\"packages\"]) != 29\n        or not {\"rcmg-dxf\", \"rcmg-simd\", \"rcmg-traits\"}.issubset(audit[\"publish_layers\"][0])):\n    raise SystemExit(\"first-wave prerequisites no longer match the reviewed contract\")\ntools = {name: subprocess.check_output([name, \"--version\"], text=True).strip() for name in (\"rustc\", \"cargo\")}\nif not tools[\"rustc\"].startswith(\"rustc 1.94.0 \") or not tools[\"cargo\"].startswith(\"cargo 1.94.0 \"):\n    raise SystemExit(\"unexpected Rust toolchain\")\npaths = [\"SOURCES.json\", \"Cargo.lock\", \"vendor/cadcraft-dxf/Cargo.lock\"]\npaths += [str(evidence / name) for name in (\"metadata-root.json\", \"metadata-dxf.json\", \"audit.json\")]\nreport = {\"git_commit\": commit, \"source_commit\": source[\"source_commit\"], \"tools\": tools,\n          \"run_id\": os.environ[\"GITHUB_RUN_ID\"], \"run_attempt\": os.environ[\"GITHUB_RUN_ATTEMPT\"],\n          \"publication_ready\": False, \"inputs\": {p: hashlib.sha256(Path(p).read_bytes()).hexdigest() for p in paths}}\n(evidence / \"identity.json\").write_text(json.dumps(report, indent=2) + \"\\n\", encoding=\"utf-8\")\nPY\n} 2>&1 | tee \"$EVIDENCE_DIR/audit.log\""
+        },
+        {
+          "name": "Native Mat4 SIMD moved-test regression (exactly 10 tests)",
+          "id": "core_tests",
+          "run": "set -euo pipefail\nmkdir -p \"$EVIDENCE_DIR\"\n{\ncargo test --locked -p rcmg-core --lib mat4_simd::tests:: > \"$EVIDENCE_DIR/core-tests-raw.log\" 2>&1\ncat \"$EVIDENCE_DIR/core-tests-raw.log\"\npython - <<'PY'\nimport os, re\nfrom pathlib import Path\ntext = (Path(os.environ['EVIDENCE_DIR']) / 'core-tests-raw.log').read_text(encoding='utf-8')\nif not re.search(r'test result: ok\\. 10 passed; 0 failed; 0 ignored;', text):\n    raise SystemExit('expected ten native Mat4 SIMD tests did not execute')\nPY\n} 2>&1 | tee \"$EVIDENCE_DIR/core_tests.log\""
+        },
+        {
+          "name": "Registered dependency boundaries and FFI direction",
+          "id": "architecture_tests",
+          "run": "set -euo pipefail\nmkdir -p \"$EVIDENCE_DIR\"\n{\ncargo test --locked -p rcmg --test architecture_boundaries --no-default-features\n} 2>&1 | tee \"$EVIDENCE_DIR/architecture_tests.log\""
+        },
+        {
+          "name": "Actual package and dry-run: rcmg-dxf",
+          "id": "rcmg_dxf",
+          "if": "${{ !cancelled() && steps.audit.outcome == 'success' }}",
+          "env": {
+            "RCMG_PACKAGE": "rcmg-dxf",
+            "RCMG_MANIFEST": "vendor/cadcraft-dxf/Cargo.toml"
+          },
+          "run": "set -euo pipefail\nmkdir -p \"$EVIDENCE_DIR\"\n{\ncargo package --locked --manifest-path vendor/cadcraft-dxf/Cargo.toml -p rcmg-dxf --list > \"$EVIDENCE_DIR/rcmg-dxf-package-list.txt\"\ncargo publish --locked --manifest-path vendor/cadcraft-dxf/Cargo.toml -p rcmg-dxf --registry crates-io --dry-run\npython - <<'PY'\nfrom pathlib import Path, PurePosixPath\nimport hashlib, json, os, tarfile, tomllib\nroot = Path.cwd().resolve()\nevidence = Path(os.environ[\"EVIDENCE_DIR\"])\nmanifest = Path(os.environ[\"RCMG_MANIFEST\"])\nname = os.environ[\"RCMG_PACKAGE\"]\nsource = json.loads(Path(\"SOURCES.json\").read_text(encoding=\"utf-8\"))\nledger = {p[\"path\"]: p for p in source[\"sources\"]}\ndata = tomllib.loads(manifest.read_text(encoding=\"utf-8\"))[\"package\"]\nif data[\"name\"] != name or data[\"license\"] != \"MIT OR Apache-2.0\":\n    raise SystemExit(\"package identity changed\")\nprefix = f\"{name}-{data['version']}\"\narchive = Path(os.environ[\"CARGO_TARGET_DIR\"]) / \"package\" / (prefix + \".crate\")\nsha = lambda content: hashlib.sha256(content).hexdigest()\npayloads = {}\nwith tarfile.open(archive, \"r:gz\") as tar:\n    for member in tar:\n        path = PurePosixPath(member.name)\n        if path.is_absolute() or \"..\" in path.parts or not path.parts or path.parts[0] != prefix:\n            raise SystemExit(\"unsafe tar member\")\n        if member.isdir():\n            continue\n        relative = PurePosixPath(*path.parts[1:]).as_posix()\n        if not member.isfile() or relative in payloads:\n            raise SystemExit(\"linked or duplicate tar member\")\n        payloads[relative] = tar.extractfile(member).read()\nexpected = {Path(p).relative_to(manifest.parent).as_posix(): p for p in ledger\n            if Path(p).is_relative_to(manifest.parent)}\nexpected[\"Cargo.toml.orig\"] = expected.pop(\"Cargo.toml\")\nfor relative, path in expected.items():\n    if relative not in payloads or sha(payloads[relative]) != ledger[path][\"sha256\"]:\n        raise SystemExit(f\"package omitted or changed reviewed source: {relative}\")\n    if sha(Path(path).read_bytes()) != ledger[path][\"sha256\"]:\n        raise SystemExit(f\"checkout changed after audit: {path}\")\nfor required in (\"LICENSE-MIT\", \"LICENSE-APACHE\", \"Cargo.toml\", \"Cargo.toml.orig\", \"Cargo.lock\", \".cargo_vcs_info.json\"):\n    if not payloads.get(required):\n        raise SystemExit(f\"missing package material: {required}\")\nif set(payloads) - set(expected) - {\"Cargo.toml\", \"Cargo.lock\", \".cargo_vcs_info.json\"}:\n    raise SystemExit(\"unrecorded file entered tarball\")\nlisted = set((evidence / (name + \"-package-list.txt\")).read_text(encoding=\"utf-8\").splitlines())\nif listed != set(payloads):\n    raise SystemExit(\"actual tarball and cargo package --list disagree\")\nnormalized = tomllib.loads(payloads[\"Cargo.toml\"].decode(\"utf-8\"))\nif any(normalized[\"package\"].get(k) != data.get(k) for k in (\"name\", \"version\", \"license\")):\n    raise SystemExit(\"Cargo normalized package identity changed\")\nfor table in [normalized, *normalized.get(\"target\", {}).values()]:\n    for kind in (\"dependencies\", \"build-dependencies\"):\n        if any(\"path\" in d or \"git\" in d for d in table.get(kind, {}).values() if isinstance(d, dict)):\n            raise SystemExit(\"normalized package retains non-registry dependency\")\nvcs = json.loads(payloads[\".cargo_vcs_info.json\"])\nif (vcs[\"git\"][\"sha1\"] != os.environ[\"GITHUB_SHA\"] or vcs[\"git\"].get(\"dirty\", False)\n        or vcs[\"path_in_vcs\"] != manifest.parent.as_posix()):\n    raise SystemExit(\"tarball VCS identity differs from the clean checkout\")\nif name == \"rcmg-dxf\":\n    upstream = json.loads(payloads[\"UPSTREAM.json\"])\n    if upstream.get(\"modified_source\") is not False or len(upstream[\"files\"]) != 6:\n        raise SystemExit(\"DXF upstream contract changed\")\n    for entry in upstream[\"files\"]:\n        if entry[\"path\"] not in payloads or sha(payloads[entry[\"path\"]]) != entry[\"sha256\"]:\n            raise SystemExit(\"DXF original source byte mismatch\")\nrecords = [{\"path\": p, \"bytes\": len(b), \"sha256\": sha(b), \"source\": ledger[expected[p]].get(\"source\") if p in expected else None,\n            \"source_sha256\": ledger[expected[p]].get(\"source_sha256\") if p in expected else None,\n            \"cargo_generated\": p not in expected} for p, b in sorted(payloads.items())]\nreport = {\"package\": name, \"version\": data[\"version\"], \"git_commit\": os.environ[\"GITHUB_SHA\"],\n          \"source_commit\": source[\"source_commit\"], \"archive_sha256\": sha(archive.read_bytes()), \"files\": records,\n          \"checks\": {\"package_list\": \"passed\", \"publish_dry_run\": \"passed\", \"archive_bytes\": \"passed\"},\n          \"publication_ready\": False, \"remaining\": [\"crates.io identity/permissions\", \"upload\", \"registry-only consumer\"]}\n(evidence / (name + \"-archive.json\")).write_text(json.dumps(report, indent=2) + \"\\n\", encoding=\"utf-8\")\nprint(json.dumps({\"package\": name, \"files\": len(records), \"publication_ready\": False}))\nPY\n} 2>&1 | tee \"$EVIDENCE_DIR/rcmg_dxf.log\""
+        },
+        {
+          "name": "Actual package and dry-run: rcmg-simd",
+          "id": "rcmg_simd",
+          "if": "${{ !cancelled() && steps.audit.outcome == 'success' }}",
+          "env": {
+            "RCMG_PACKAGE": "rcmg-simd",
+            "RCMG_MANIFEST": "crates/rcmg-simd/Cargo.toml"
+          },
+          "run": "set -euo pipefail\nmkdir -p \"$EVIDENCE_DIR\"\n{\ncargo package --locked --manifest-path crates/rcmg-simd/Cargo.toml -p rcmg-simd --list > \"$EVIDENCE_DIR/rcmg-simd-package-list.txt\"\ncargo publish --locked --manifest-path crates/rcmg-simd/Cargo.toml -p rcmg-simd --registry crates-io --dry-run\npython - <<'PY'\nfrom pathlib import Path, PurePosixPath\nimport hashlib, json, os, tarfile, tomllib\nroot = Path.cwd().resolve()\nevidence = Path(os.environ[\"EVIDENCE_DIR\"])\nmanifest = Path(os.environ[\"RCMG_MANIFEST\"])\nname = os.environ[\"RCMG_PACKAGE\"]\nsource = json.loads(Path(\"SOURCES.json\").read_text(encoding=\"utf-8\"))\nledger = {p[\"path\"]: p for p in source[\"sources\"]}\ndata = tomllib.loads(manifest.read_text(encoding=\"utf-8\"))[\"package\"]\nif data[\"name\"] != name or data[\"license\"] != \"MIT OR Apache-2.0\":\n    raise SystemExit(\"package identity changed\")\nprefix = f\"{name}-{data['version']}\"\narchive = Path(os.environ[\"CARGO_TARGET_DIR\"]) / \"package\" / (prefix + \".crate\")\nsha = lambda content: hashlib.sha256(content).hexdigest()\npayloads = {}\nwith tarfile.open(archive, \"r:gz\") as tar:\n    for member in tar:\n        path = PurePosixPath(member.name)\n        if path.is_absolute() or \"..\" in path.parts or not path.parts or path.parts[0] != prefix:\n            raise SystemExit(\"unsafe tar member\")\n        if member.isdir():\n            continue\n        relative = PurePosixPath(*path.parts[1:]).as_posix()\n        if not member.isfile() or relative in payloads:\n            raise SystemExit(\"linked or duplicate tar member\")\n        payloads[relative] = tar.extractfile(member).read()\nexpected = {Path(p).relative_to(manifest.parent).as_posix(): p for p in ledger\n            if Path(p).is_relative_to(manifest.parent)}\nexpected[\"Cargo.toml.orig\"] = expected.pop(\"Cargo.toml\")\nfor relative, path in expected.items():\n    if relative not in payloads or sha(payloads[relative]) != ledger[path][\"sha256\"]:\n        raise SystemExit(f\"package omitted or changed reviewed source: {relative}\")\n    if sha(Path(path).read_bytes()) != ledger[path][\"sha256\"]:\n        raise SystemExit(f\"checkout changed after audit: {path}\")\nfor required in (\"LICENSE-MIT\", \"LICENSE-APACHE\", \"Cargo.toml\", \"Cargo.toml.orig\", \"Cargo.lock\", \".cargo_vcs_info.json\"):\n    if not payloads.get(required):\n        raise SystemExit(f\"missing package material: {required}\")\nif set(payloads) - set(expected) - {\"Cargo.toml\", \"Cargo.lock\", \".cargo_vcs_info.json\"}:\n    raise SystemExit(\"unrecorded file entered tarball\")\nlisted = set((evidence / (name + \"-package-list.txt\")).read_text(encoding=\"utf-8\").splitlines())\nif listed != set(payloads):\n    raise SystemExit(\"actual tarball and cargo package --list disagree\")\nnormalized = tomllib.loads(payloads[\"Cargo.toml\"].decode(\"utf-8\"))\nif any(normalized[\"package\"].get(k) != data.get(k) for k in (\"name\", \"version\", \"license\")):\n    raise SystemExit(\"Cargo normalized package identity changed\")\nfor table in [normalized, *normalized.get(\"target\", {}).values()]:\n    for kind in (\"dependencies\", \"build-dependencies\"):\n        if any(\"path\" in d or \"git\" in d for d in table.get(kind, {}).values() if isinstance(d, dict)):\n            raise SystemExit(\"normalized package retains non-registry dependency\")\nvcs = json.loads(payloads[\".cargo_vcs_info.json\"])\nif (vcs[\"git\"][\"sha1\"] != os.environ[\"GITHUB_SHA\"] or vcs[\"git\"].get(\"dirty\", False)\n        or vcs[\"path_in_vcs\"] != manifest.parent.as_posix()):\n    raise SystemExit(\"tarball VCS identity differs from the clean checkout\")\nif name == \"rcmg-dxf\":\n    upstream = json.loads(payloads[\"UPSTREAM.json\"])\n    if upstream.get(\"modified_source\") is not False or len(upstream[\"files\"]) != 6:\n        raise SystemExit(\"DXF upstream contract changed\")\n    for entry in upstream[\"files\"]:\n        if entry[\"path\"] not in payloads or sha(payloads[entry[\"path\"]]) != entry[\"sha256\"]:\n            raise SystemExit(\"DXF original source byte mismatch\")\nrecords = [{\"path\": p, \"bytes\": len(b), \"sha256\": sha(b), \"source\": ledger[expected[p]].get(\"source\") if p in expected else None,\n            \"source_sha256\": ledger[expected[p]].get(\"source_sha256\") if p in expected else None,\n            \"cargo_generated\": p not in expected} for p, b in sorted(payloads.items())]\nreport = {\"package\": name, \"version\": data[\"version\"], \"git_commit\": os.environ[\"GITHUB_SHA\"],\n          \"source_commit\": source[\"source_commit\"], \"archive_sha256\": sha(archive.read_bytes()), \"files\": records,\n          \"checks\": {\"package_list\": \"passed\", \"publish_dry_run\": \"passed\", \"archive_bytes\": \"passed\"},\n          \"publication_ready\": False, \"remaining\": [\"crates.io identity/permissions\", \"upload\", \"registry-only consumer\"]}\n(evidence / (name + \"-archive.json\")).write_text(json.dumps(report, indent=2) + \"\\n\", encoding=\"utf-8\")\nprint(json.dumps({\"package\": name, \"files\": len(records), \"publication_ready\": False}))\nPY\n} 2>&1 | tee \"$EVIDENCE_DIR/rcmg_simd.log\""
+        },
+        {
+          "name": "Actual package and dry-run: rcmg-traits",
+          "id": "rcmg_traits",
+          "if": "${{ !cancelled() && steps.audit.outcome == 'success' }}",
+          "env": {
+            "RCMG_PACKAGE": "rcmg-traits",
+            "RCMG_MANIFEST": "crates/rcmg-traits/Cargo.toml"
+          },
+          "run": "set -euo pipefail\nmkdir -p \"$EVIDENCE_DIR\"\n{\ncargo package --locked --manifest-path crates/rcmg-traits/Cargo.toml -p rcmg-traits --list > \"$EVIDENCE_DIR/rcmg-traits-package-list.txt\"\ncargo publish --locked --manifest-path crates/rcmg-traits/Cargo.toml -p rcmg-traits --registry crates-io --dry-run\npython - <<'PY'\nfrom pathlib import Path, PurePosixPath\nimport hashlib, json, os, tarfile, tomllib\nroot = Path.cwd().resolve()\nevidence = Path(os.environ[\"EVIDENCE_DIR\"])\nmanifest = Path(os.environ[\"RCMG_MANIFEST\"])\nname = os.environ[\"RCMG_PACKAGE\"]\nsource = json.loads(Path(\"SOURCES.json\").read_text(encoding=\"utf-8\"))\nledger = {p[\"path\"]: p for p in source[\"sources\"]}\ndata = tomllib.loads(manifest.read_text(encoding=\"utf-8\"))[\"package\"]\nif data[\"name\"] != name or data[\"license\"] != \"MIT OR Apache-2.0\":\n    raise SystemExit(\"package identity changed\")\nprefix = f\"{name}-{data['version']}\"\narchive = Path(os.environ[\"CARGO_TARGET_DIR\"]) / \"package\" / (prefix + \".crate\")\nsha = lambda content: hashlib.sha256(content).hexdigest()\npayloads = {}\nwith tarfile.open(archive, \"r:gz\") as tar:\n    for member in tar:\n        path = PurePosixPath(member.name)\n        if path.is_absolute() or \"..\" in path.parts or not path.parts or path.parts[0] != prefix:\n            raise SystemExit(\"unsafe tar member\")\n        if member.isdir():\n            continue\n        relative = PurePosixPath(*path.parts[1:]).as_posix()\n        if not member.isfile() or relative in payloads:\n            raise SystemExit(\"linked or duplicate tar member\")\n        payloads[relative] = tar.extractfile(member).read()\nexpected = {Path(p).relative_to(manifest.parent).as_posix(): p for p in ledger\n            if Path(p).is_relative_to(manifest.parent)}\nexpected[\"Cargo.toml.orig\"] = expected.pop(\"Cargo.toml\")\nfor relative, path in expected.items():\n    if relative not in payloads or sha(payloads[relative]) != ledger[path][\"sha256\"]:\n        raise SystemExit(f\"package omitted or changed reviewed source: {relative}\")\n    if sha(Path(path).read_bytes()) != ledger[path][\"sha256\"]:\n        raise SystemExit(f\"checkout changed after audit: {path}\")\nfor required in (\"LICENSE-MIT\", \"LICENSE-APACHE\", \"Cargo.toml\", \"Cargo.toml.orig\", \"Cargo.lock\", \".cargo_vcs_info.json\"):\n    if not payloads.get(required):\n        raise SystemExit(f\"missing package material: {required}\")\nif set(payloads) - set(expected) - {\"Cargo.toml\", \"Cargo.lock\", \".cargo_vcs_info.json\"}:\n    raise SystemExit(\"unrecorded file entered tarball\")\nlisted = set((evidence / (name + \"-package-list.txt\")).read_text(encoding=\"utf-8\").splitlines())\nif listed != set(payloads):\n    raise SystemExit(\"actual tarball and cargo package --list disagree\")\nnormalized = tomllib.loads(payloads[\"Cargo.toml\"].decode(\"utf-8\"))\nif any(normalized[\"package\"].get(k) != data.get(k) for k in (\"name\", \"version\", \"license\")):\n    raise SystemExit(\"Cargo normalized package identity changed\")\nfor table in [normalized, *normalized.get(\"target\", {}).values()]:\n    for kind in (\"dependencies\", \"build-dependencies\"):\n        if any(\"path\" in d or \"git\" in d for d in table.get(kind, {}).values() if isinstance(d, dict)):\n            raise SystemExit(\"normalized package retains non-registry dependency\")\nvcs = json.loads(payloads[\".cargo_vcs_info.json\"])\nif (vcs[\"git\"][\"sha1\"] != os.environ[\"GITHUB_SHA\"] or vcs[\"git\"].get(\"dirty\", False)\n        or vcs[\"path_in_vcs\"] != manifest.parent.as_posix()):\n    raise SystemExit(\"tarball VCS identity differs from the clean checkout\")\nif name == \"rcmg-dxf\":\n    upstream = json.loads(payloads[\"UPSTREAM.json\"])\n    if upstream.get(\"modified_source\") is not False or len(upstream[\"files\"]) != 6:\n        raise SystemExit(\"DXF upstream contract changed\")\n    for entry in upstream[\"files\"]:\n        if entry[\"path\"] not in payloads or sha(payloads[entry[\"path\"]]) != entry[\"sha256\"]:\n            raise SystemExit(\"DXF original source byte mismatch\")\nrecords = [{\"path\": p, \"bytes\": len(b), \"sha256\": sha(b), \"source\": ledger[expected[p]].get(\"source\") if p in expected else None,\n            \"source_sha256\": ledger[expected[p]].get(\"source_sha256\") if p in expected else None,\n            \"cargo_generated\": p not in expected} for p, b in sorted(payloads.items())]\nreport = {\"package\": name, \"version\": data[\"version\"], \"git_commit\": os.environ[\"GITHUB_SHA\"],\n          \"source_commit\": source[\"source_commit\"], \"archive_sha256\": sha(archive.read_bytes()), \"files\": records,\n          \"checks\": {\"package_list\": \"passed\", \"publish_dry_run\": \"passed\", \"archive_bytes\": \"passed\"},\n          \"publication_ready\": False, \"remaining\": [\"crates.io identity/permissions\", \"upload\", \"registry-only consumer\"]}\n(evidence / (name + \"-archive.json\")).write_text(json.dumps(report, indent=2) + \"\\n\", encoding=\"utf-8\")\nprint(json.dumps({\"package\": name, \"files\": len(records), \"publication_ready\": False}))\nPY\n} 2>&1 | tee \"$EVIDENCE_DIR/rcmg_traits.log\""
+        },
+        {
+          "name": "Preserve evidence including failures; never a publication claim",
+          "if": "${{ always() }}",
+          "uses": "actions/upload-artifact@v4",
+          "with": {
+            "name": "rcmg-registry-preflight-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}",
+            "path": "target/registry-preflight/\nSOURCES.json\ntarget/package/rcmg-dxf-*.crate\ntarget/package/rcmg-simd-*.crate\ntarget/package/rcmg-traits-*.crate",
+            "if-no-files-found": "warn",
+            "retention-days": 30
+          }
+        }
+      ]
+    }
+  }
+}

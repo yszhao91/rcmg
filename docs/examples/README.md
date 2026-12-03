@@ -43,6 +43,22 @@
 - `rcmg-labs-strict-r2`（阻碍）：主线 2026-12-03 报告 D 盘约 2.79 GiB，未达到原 12 GiB 构建准入，strict r2 未运行；不是检查通过。源码机械修正不能继承 r1 WASM 构建身份。
 - `rcmg-standalone-pages-browser-r1`（通过）：独立local-validation导出的实际Pages站点，在嵌套项目路径下通过桌面实验、390px键盘、桌面目录、390px目录四场景；6个可视化链接均HTTP200并导航到可见锚点。API复用已存12-02产物，WASM为r1，不认证最新源码重编或公网发布。
 
+## 按问题查找 / Browse by task
+
+同一模块可以服务多个问题；下表不累加示例或算法覆盖率。分类关联已有入口，不表示这些入口已经完成 Web 适配。
+
+| 问题 / Task | 范围 / Scope | 原模块 / Owners | 直接示例 / Examples |
+| --- | --- | --- | --- |
+| 数据类型与变换 / Data types and transforms | 向量、矩阵、四元数、标量、张量及公共合同 | `rcmg-core`, `rcmg-traits`, `rcmg-scalar`, `rcmg-linalg`, `rcmg-tensor`, `rcmg-simd` | `math_advanced`, `web-transform`, `web-bezier`, `web-bvh`, `web-roots` |
+| 距离、求交与选取 / Distance, intersection and picking | 最近点、射线、投影及容差查询；按具体输入域查接口 | `rcmg-geometry`, `rcmg-spatial`, `rcmg-collision` | `collision_detection`, `segment_pair_checked_measure`, `segment_pair_measure`, `rust_consumer`, `web_segment_pair`, `web-bvh` |
+| 平面区域与网格生成 / Planar regions and mesh generation | 多边形、孔洞、剖分及布尔；偏移与描边须单独核对支持域 | `rcmg-geometry`, `rcmg-mesh`, `rcmg-algo` | `segment_pair_checked_measure`, `segment_pair_measure`, `polygon_public_profile`, `subdivision_profile`, `rust_consumer`, `web_segment_pair`, `web_polygon` |
+| 曲线与曲面 / Curves and surfaces | 参数曲线、NURBS、曲面求值、导数与几何分析 | `rcmg-curve`, `rcmg-surface` | `web-bezier` |
+| 拓扑与模型修改 / Topology and model operations | 边面关系、建模与约束适配；具体操作以前置条件为准 | `rcmg-topo`, `rcmg-cad`, `rcmg-mesh`, `rcmg-constraints`, `rcmg-algo` | `cad_features`, `geometric_constraints`, `polygon_public_profile`, `subdivision_profile`, `rust_consumer`, `web_polygon` |
+| 空间索引与碰撞 / Spatial indexing and collision | BVH、树结构、邻域、宽相与窄相；不是同一个查询后端 | `rcmg-spatial`, `rcmg-collision` | `collision_detection`, `web-bvh` |
+| 数值计算与求解 / Numerical methods and solvers | 线性代数、积分、求根、优化、统计与张量计算 | `rcmg-scalar`, `rcmg-linalg`, `rcmg-calculus`, `rcmg-optim`, `rcmg-stats`, `rcmg-tensor` | `math_advanced`, `web-roots` |
+| 领域流程 / Domain workflows | 游戏、物理、CAD、BIM、机器人及自主系统的原算法适配 | `rcmg-game`, `rcmg-physics`, `rcmg-cad`, `rcmg-bim`, `rcmg-robot`, `rcmg-ai`, `rcmg-autonomous`, `rcmg-constraints` | `cad_features`, `geometric_constraints`, `physics_simple`, `robot_ik` |
+| 平台、加速与绑定 / Platforms, acceleration and bindings | SIMD、可选 GPU 抽象及 C/Python/JS 绑定；设备支持须实测 | `rcmg-simd`, `rcmg-gpu`, `rcmg-ffi` | `web_segment_pair`, `web_polygon`, `web-transform`, `web-bezier`, `web-bvh`, `web-roots` |
+
 ## 示例入口
 
 状态顺序：Rust 编译 / Rust 运行 / WASM 编译 / WASM 运行 / 交互 / 线上。
@@ -73,33 +89,33 @@
 
 | 模块 / 层 | 公共数据合同 | 算法入口 | 直接示例 / 缺口 |
 | --- | --- | --- | --- |
-| [rcmg-simd](../../docs/modules/L0-platform/rcmg-simd.md) / L0 | F32x4 / F64x2 / I32x4 / U32x4 | 向量逐分量运算与平台分派 | **缺少直接示例** |
-| [rcmg-gpu](../../docs/modules/L0-platform/rcmg-gpu.md) / L0 | GpuBackend / BufferDescriptor / BufferHandle | compute / batch_ops / kernels；后端须独立验收 | **缺少直接示例** |
-| [rcmg-ffi](../../docs/modules/L0-platform/rcmg-ffi.md) / L0 | CVec3 / CVec4 / CQuat / CMat4；JS 平铺数组合同 | c_api / python / javascript；只适配原内核 | `web_segment_pair`, `web_polygon`, `web-transform`, `web-bezier`, `web-bvh`, `web-roots` |
-| [rcmg-core](../../docs/modules/L1-core/rcmg-core.md) / L1 | XYZ / XY / XYZW / Mat2 / Mat3 / Mat4 / Quat；structure_catalog | 向量矩阵运算、图关系及身份/版本数据结构 | `web-transform`, `web-bezier`, `web-bvh` |
-| [rcmg-scalar](../../docs/modules/L1-core/rcmg-scalar.md) / L1 | Interval64 / Expansion64 / Tolerance | 区间向外算术、polynomial 求根与认证数值 | `web-roots` |
-| [rcmg-traits](../../docs/modules/L1-core/rcmg-traits.md) / L1 | VectorSpace / InnerProduct / Matrix / BoundingVolume / Topology | 接口与策略合同；不另持有算法实现 | **缺少直接示例** |
-| [rcmg-linalg](../../docs/modules/L2-math/rcmg-linalg.md) / L2 | Eigen2 / Eigen3 / LUDecomposition3 / SVD3 / Jacobian3 | 矩阵分解、线性求解、秩分析与最小二乘 | `math_advanced` |
-| [rcmg-calculus](../../docs/modules/L2-math/rcmg-calculus.md) / L2 | OdeOptions / OdeSample / OdeSolution / OdeEvent | diff / integrate / ode / autodiff / fourier | **缺少直接示例** |
-| [rcmg-stats](../../docs/modules/L2-math/rcmg-stats.md) / L2 | Normal / Uniform / Poisson / MonteCarlo / ImportanceSampling | 分布、统计量及采样 | **缺少直接示例** |
-| [rcmg-tensor](../../docs/modules/L2-math/rcmg-tensor.md) / L2 | Shape / Tensor（数据、形状、步长） | 索引、广播与张量运算 | **缺少直接示例** |
-| [rcmg-geometry](../../docs/modules/L3-geometry/rcmg-geometry.md) / L3 | Point3 / Segment3 / AABB / Plane / Triangle3 | distance / projection / intersection / segment_pair / winding | `segment_pair_checked_measure`, `segment_pair_measure`, `rust_consumer`, `web_segment_pair` |
-| [rcmg-curve](../../docs/modules/L3-geometry/rcmg-curve.md) / L3 | CubicBezier / QuadraticBezier / BSpline / NurbsCurve / CircleArc | 原生参数求值、微分、fitting / intersection / offset | `web-bezier` |
-| [rcmg-surface](../../docs/modules/L3-geometry/rcmg-surface.md) / L3 | NurbsSurface / PlaneSurface / TrimmedSurface / TrimLoop | nurbs_differential / analysis / intersection / operations | **缺少直接示例** |
-| [rcmg-mesh](../../docs/modules/L3-geometry/rcmg-mesh.md) / L3 | HalfedgeMesh / HalfEdgeMesh / PlanarPolygonVertex / PolygonTriangulationOptions | triangulation / constrained / subdivision / simplification / neighborhood | `polygon_public_profile`, `subdivision_profile`, `rust_consumer`, `web_polygon` |
-| [rcmg-topo](../../docs/modules/L3-geometry/rcmg-topo.md) / L3 | BRep / TopoMesh / EdgeIndex / FaceIndex / PreparedParameterLoop | exact_brep / pcurve_domain / planar_arrangement / tessellation / validation | **缺少直接示例** |
-| [rcmg-algo](../../docs/modules/L4-algorithms/rcmg-algo.md) / L4 | BooleanEngine / BooleanOp / MeshVertex / MeshTriangle | boolean / offset / fillet / mesh_processing | **缺少直接示例** |
-| [rcmg-spatial](../../docs/modules/L4-algorithms/rcmg-spatial.md) / L4 | BVH / BvhIndex / PackedRTree / KdTree / OctreeIndex / DynamicAabbTree | 统一查询端口、构建、更新、遍历及工作预算 | `web-bvh` |
-| [rcmg-optim](../../docs/modules/L4-algorithms/rcmg-optim.md) / L4 | BFGS / GradientDescent / NewtonMethod / LevenbergMarquardt | least_squares / constrained / local_refinement / solver_policy | **缺少直接示例** |
-| [rcmg-collision](../../docs/modules/L4-algorithms/rcmg-collision.md) / L4 | Polygon2D / SATResult / PenetrationInfo / TimeOfImpact | GJK / SAT / EPA / ccd / broadphase / contact_manifold | `collision_detection` |
-| [rcmg-constraints](../../docs/modules/L4-algorithms/rcmg-constraints.md) / L4 | GeometricConstraint / Constraint / SolverConfig / RigidBodyState | 残差、迭代求解、秩和冲突诊断 | `geometric_constraints` |
-| [rcmg-game](../../docs/modules/L5-domains/rcmg-game.md) / L5 | Transform / PerspectiveCamera / OrthographicCamera / Frustum | animation / noise / pcg / sampling / ballistics | **缺少直接示例** |
-| [rcmg-physics](../../docs/modules/L5-domains/rcmg-physics.md) / L5 | RigidBody / PhysicsWorld / Island / PhysicsMaterial | Integrator、积分、岛、休眠与物理世界调度 | `physics_simple` |
-| [rcmg-cad](../../docs/modules/L5-domains/rcmg-cad.md) / L5 | Profile；api 专业子域与 structure_catalog | api / extrude / 精确特征、布尔、装配与交换格式 | `cad_features` |
-| [rcmg-ai](../../docs/modules/L5-domains/rcmg-ai.md) / L5 | ICPResult / ICPReport / ICPTermination / PointCloudError | pointcloud 配准、法向与采样；可选 differentiable / neural | **缺少直接示例** |
-| [rcmg-robot](../../docs/modules/L6-extensions/rcmg-robot.md) / L6 | Joint / JointType / KinematicChain / RobotJacobian | 运动学、动力学、RRTPlanner / RRTStarPlanner | `robot_ik` |
-| [rcmg-bim](../../docs/modules/L6-extensions/rcmg-bim.md) / L6 | IfcEntity / IfcWall / QuantityItem / SpatialRelation | ifc_io / quantity / spatial | **缺少直接示例** |
-| [rcmg-autonomous](../../docs/modules/L6-extensions/rcmg-autonomous.md) / L6 | GridMap / Waypoint / AStarPlanner / HybridAStarPlanner | planning / control / localization / mapping / perception | **缺少直接示例** |
+| [rcmg-simd](../../crates/rcmg-simd/README.md) / L0 | F32x4 / F64x2 / I32x4 / U32x4 | 向量逐分量运算与平台分派 | **缺少直接示例** |
+| [rcmg-gpu](../../crates/rcmg-gpu/README.md) / L6 | GpuBackend / BufferDescriptor / BufferHandle | compute / batch_ops / kernels；后端须独立验收 | **缺少直接示例** |
+| [rcmg-ffi](../../crates/rcmg-ffi/README.md) / L6 | CVec3 / CVec4 / CQuat / CMat4；JS 平铺数组合同 | c_api / python / javascript；只适配原内核 | `web_segment_pair`, `web_polygon`, `web-transform`, `web-bezier`, `web-bvh`, `web-roots` |
+| [rcmg-core](../../crates/rcmg-core/README.md) / L1 | XYZ / XY / XYZW / Mat2 / Mat3 / Mat4 / Quat；structure_catalog | 向量矩阵运算、图关系及身份/版本数据结构 | `web-transform`, `web-bezier`, `web-bvh` |
+| [rcmg-scalar](../../crates/rcmg-scalar/README.md) / L0 | Interval64 / Expansion64 / Tolerance | 区间向外算术、polynomial 求根与认证数值 | `web-roots` |
+| [rcmg-traits](../../crates/rcmg-traits/README.md) / L0 | VectorSpace / InnerProduct / Matrix / BoundingVolume / Topology | 接口与策略合同；不另持有算法实现 | **缺少直接示例** |
+| [rcmg-linalg](../../crates/rcmg-linalg/README.md) / L2 | Eigen2 / Eigen3 / LUDecomposition3 / SVD3 / Jacobian3 | 矩阵分解、线性求解、秩分析与最小二乘 | `math_advanced` |
+| [rcmg-calculus](../../crates/rcmg-calculus/README.md) / L2 | OdeOptions / OdeSample / OdeSolution / OdeEvent | diff / integrate / ode / autodiff / fourier | **缺少直接示例** |
+| [rcmg-stats](../../crates/rcmg-stats/README.md) / L2 | Normal / Uniform / Poisson / MonteCarlo / ImportanceSampling | 分布、统计量及采样 | **缺少直接示例** |
+| [rcmg-tensor](../../crates/rcmg-tensor/README.md) / L2 | Shape / Tensor（数据、形状、步长） | 索引、广播与张量运算 | **缺少直接示例** |
+| [rcmg-geometry](../../crates/rcmg-geometry/README.md) / L3 | Point3 / Segment3 / AABB / Plane / Triangle3 | distance / projection / intersection / segment_pair / winding | `segment_pair_checked_measure`, `segment_pair_measure`, `rust_consumer`, `web_segment_pair` |
+| [rcmg-curve](../../crates/rcmg-curve/README.md) / L3 | CubicBezier / QuadraticBezier / BSpline / NurbsCurve / CircleArc | 原生参数求值、微分、fitting / intersection / offset | `web-bezier` |
+| [rcmg-surface](../../crates/rcmg-surface/README.md) / L3 | NurbsSurface / PlaneSurface / TrimmedSurface / TrimLoop | nurbs_differential / analysis / intersection / operations | **缺少直接示例** |
+| [rcmg-mesh](../../crates/rcmg-mesh/README.md) / L3 | HalfedgeMesh / HalfEdgeMesh / PlanarPolygonVertex / PolygonTriangulationOptions | triangulation / constrained / subdivision / simplification / neighborhood | `polygon_public_profile`, `subdivision_profile`, `rust_consumer`, `web_polygon` |
+| [rcmg-topo](../../crates/rcmg-topo/README.md) / L3 | BRep / TopoMesh / EdgeIndex / FaceIndex / PreparedParameterLoop | exact_brep / pcurve_domain / planar_arrangement / tessellation / validation | **缺少直接示例** |
+| [rcmg-algo](../../crates/rcmg-algo/README.md) / L4 | BooleanEngine / BooleanOp / MeshVertex / MeshTriangle | boolean / offset / fillet / mesh_processing | **缺少直接示例** |
+| [rcmg-spatial](../../crates/rcmg-spatial/README.md) / L3 | BVH / BvhIndex / PackedRTree / KdTree / OctreeIndex / DynamicAabbTree | 统一查询端口、构建、更新、遍历及工作预算 | `web-bvh` |
+| [rcmg-optim](../../crates/rcmg-optim/README.md) / L2 | BFGS / GradientDescent / NewtonMethod / LevenbergMarquardt | least_squares / constrained / local_refinement / solver_policy | **缺少直接示例** |
+| [rcmg-collision](../../crates/rcmg-collision/README.md) / L4 | Polygon2D / SATResult / PenetrationInfo / TimeOfImpact | GJK / SAT / EPA / ccd / broadphase / contact_manifold | `collision_detection` |
+| [rcmg-constraints](../../crates/rcmg-constraints/README.md) / L4 | GeometricConstraint / Constraint / SolverConfig / RigidBodyState | 残差、迭代求解、秩和冲突诊断 | `geometric_constraints` |
+| [rcmg-game](../../crates/rcmg-game/README.md) / L5 | Transform / PerspectiveCamera / OrthographicCamera / Frustum | animation / noise / pcg / sampling / ballistics | **缺少直接示例** |
+| [rcmg-physics](../../crates/rcmg-physics/README.md) / L5 | RigidBody / PhysicsWorld / Island / PhysicsMaterial | Integrator、积分、岛、休眠与物理世界调度 | `physics_simple` |
+| [rcmg-cad](../../crates/rcmg-cad/README.md) / L5 | Profile；api 专业子域与 structure_catalog | api / extrude / 精确特征、布尔、装配与交换格式 | `cad_features` |
+| [rcmg-ai](../../crates/rcmg-ai/README.md) / L5 | ICPResult / ICPReport / ICPTermination / PointCloudError | pointcloud 配准、法向与采样；可选 differentiable / neural | **缺少直接示例** |
+| [rcmg-robot](../../crates/rcmg-robot/README.md) / L5 | Joint / JointType / KinematicChain / RobotJacobian | 运动学、动力学、RRTPlanner / RRTStarPlanner | `robot_ik` |
+| [rcmg-bim](../../crates/rcmg-bim/README.md) / L5 | IfcEntity / IfcWall / QuantityItem / SpatialRelation | ifc_io / quantity / spatial | **缺少直接示例** |
+| [rcmg-autonomous](../../crates/rcmg-autonomous/README.md) / L5 | GridMap / Waypoint / AStarPlanner / HybridAStarPlanner | planning / control / localization / mapping / perception | **缺少直接示例** |
 
 ## 路径与维护
 

@@ -1,6 +1,6 @@
 //! 占用网络（Occupancy Network）
 //!
-//! 使用神经网络预测 3D 空间中的占用概率
+//! MLP 与 sigmoid 的 CPU 前向查询；零权重初始化，不提供训练或预训练形状。
 
 use rcmg_core::XYZ;
 
@@ -13,7 +13,7 @@ use super::implicit::{MLPLayer, relu, sigmoid};
 
 /// 占用网络
 ///
-/// 预测给定 3D 坐标是否在物体内部（占用概率）
+/// 输出占用分数；只有配置适当权重后才具有形状分类意义，未提供训练过程。
 #[derive(Clone, Debug)]
 pub struct OccupancyNetwork {
     /// MLP 层
@@ -102,7 +102,7 @@ impl OccupancyNetwork {
 
 /// 条件占用网络
 ///
-/// 支持条件输入（如形状编码）的占用网络
+/// 支持条件向量的前向网络；默认零权重，条件编码/解码器均需调用方赋值。
 #[derive(Clone, Debug)]
 pub struct ConditionalOccupancyNetwork {
     /// 编码器层（将条件向量编码）

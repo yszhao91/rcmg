@@ -21,6 +21,7 @@ const server = createServer(async (request, response) => {
     let path = decodeURIComponent(new URL(request.url, 'http://localhost').pathname);
     if (!path.startsWith('/rcmg/')) { response.writeHead(404).end(); return; }
     path = path.slice('/rcmg/'.length) || 'index.html';
+    if (path.endsWith('/')) path += 'index.html';
     const file = resolve(directory, path);
     if (!file.startsWith(directory + sep)) { response.writeHead(403).end(); return; }
     const content = await readFile(file);
@@ -33,6 +34,8 @@ const url = `http://127.0.0.1:${server.address().port}/rcmg/`;
 const { chromium } = createRequire(import.meta.url)(resolve(args.playwright));
 const browser = await chromium.launch({ executablePath: resolve(args.browser), headless: true });
 const page = await browser.newPage({ viewport: { width: 1400, height: 1000 } });
+await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
+const entryIds={segments:'web_segment_pair',polygons:'web_polygon',transform:'web-transform',bezier:'web-bezier',bvh:'web-bvh',roots:'web-roots'};
 const report = { url, framework: 'vitepress@1.6.4', runtime: 'real_browser_wasm', status: 'running', cases: [], errors: [],
   request_failures: requestFailures,
   limitations: ['仅本机 Chrome；不代表公网或全部算法覆盖', '输入非法/预算负控使用页面错误状态，不吞正常错误'] };
@@ -71,6 +74,7 @@ try {
     const ids = ['segments', 'polygons', 'transform', 'bezier', 'bvh', 'roots'];
     item.labs = [];
     for (const id of ids) {
+      await page.locator(`[data-select-example="${entryIds[id]}"]`).click();
       const lab = page.locator(`[data-lab="${id}"]`);
       await returned(lab);
       const record = { id, presets: [], first: JSON.parse(await lab.locator('.rcmg-result').textContent()) };
@@ -92,23 +96,27 @@ try {
     assert.equal(first.roots.roots[1], 3);
   });
   await run('编辑矩阵改变真实输出；预算拒绝后可恢复', async item => {
+    await page.locator('[data-select-example="web-transform"]').click();
     const matrix = page.locator('[data-lab=transform]');
+    await matrix.locator('.rcmg-input summary').click();
     const input = JSON.parse(await matrix.locator('textarea').inputValue());
     const previous = JSON.parse(await matrix.locator('.rcmg-result').textContent()).output;
     input.matrix[12] += 9;
     await matrix.locator('textarea').fill(JSON.stringify(input));
-    await matrix.getByRole('button', { name: '运行 WASM', exact: true }).click(); await returned(matrix);
+    await matrix.getByRole('button', { name: '运行 WASM / Run', exact: true }).click(); await returned(matrix);
     item.changed = JSON.parse(await matrix.locator('.rcmg-result').textContent()).output;
     assert.notDeepEqual(item.changed, previous);
+    await page.locator('[data-select-example=web_polygon]').click();
     const polygon = page.locator('[data-lab=polygons]');
+    await polygon.locator('.rcmg-input summary').click();
     const original = await polygon.locator('textarea').inputValue();
     const rejected = JSON.parse(original); rejected.budget = 0;
     await polygon.locator('textarea').fill(JSON.stringify(rejected));
-    await polygon.getByRole('button', { name: '运行 WASM', exact: true }).click();
+    await polygon.getByRole('button', { name: '运行 WASM / Run', exact: true }).click();
     assert.equal(await polygon.getAttribute('data-state'), 'error');
     item.expected_rejection = await polygon.locator('.rcmg-result').textContent();
     await polygon.locator('textarea').fill(original);
-    await polygon.getByRole('button', { name: '运行 WASM', exact: true }).click(); await returned(polygon);
+    await polygon.getByRole('button', { name: '运行 WASM / Run', exact: true }).click(); await returned(polygon);
   });
   await run('目录原JSON、筛选与实验链接', async item => {
     await page.goto(url + 'catalog.html');
@@ -132,6 +140,57 @@ try {
     item.focus = await page.evaluate(() => document.activeElement.tagName);
     assert.notEqual(item.focus, 'BODY');
     await page.screenshot({ path: resolve(output, 'labs-mobile.png'), fullPage: true });
+  });
+  await run('分类、原源码与默认可见代码；复制和键盘视图',async item=>{
+    await page.setViewportSize({width:1400,height:1000});await page.goto(url+'labs.html');
+    const sidebar=page.locator('.rcmg-example-sidebar');
+    assert.equal(await sidebar.locator('[data-select-example]').count(),17);
+    const group=sidebar.locator('select').nth(0),mode=sidebar.locator('select').nth(1);
+    assert.equal(await group.locator('option').count(),10);
+    await group.selectOption('queries');
+    assert.equal(await sidebar.locator('[data-select-example=web_segment_pair]').count(),1);
+    assert.equal(await sidebar.locator('[data-select-example="web-bvh"]').count(),1);
+    assert.equal(await sidebar.locator('[data-select-example=robot_ik]').count(),0);
+    await group.selectOption('');await mode.selectOption('web');
+    assert.equal(await sidebar.locator('[data-select-example]').count(),6);
+    await mode.selectOption('source');assert.equal(await sidebar.locator('[data-select-example]').count(),11);
+    await sidebar.locator('[data-select-example=cad_features]').click();
+    const rust=page.locator('[data-source-example=cad_features]');
+    await rust.locator('.rcmg-code-highlight .shiki').waitFor();
+    assert.ok((await rust.locator('.rcmg-code pre').textContent()).includes('fn main('));
+    assert.ok(await rust.getByRole('link',{name:'GitHub 原文件 / Source ↗'}).isVisible());
+    await mode.selectOption('');await sidebar.getByRole('searchbox').fill('web-transform');
+    assert.equal(await sidebar.locator('[data-select-example]').count(),1);
+    await sidebar.locator('[data-select-example="web-transform"]').click();
+    await sidebar.getByRole('searchbox').fill('');
+    const lab=page.locator('[data-lab=transform]');await returned(lab);
+    await lab.locator('.rcmg-code-highlight .shiki').waitFor();
+    assert.ok(await lab.locator('canvas').isVisible());assert.ok(await lab.locator('.rcmg-code').isVisible());
+    assert.equal(await lab.locator('details .rcmg-code').count(),0);
+    await lab.getByRole('button',{name:'复制 / Copy',exact:true}).click();
+    const copied=await page.evaluate(()=>navigator.clipboard.readText());
+    assert.ok(copied.includes('await init();')&&copied.includes('ReturnType<typeof rcmg.transformPoints4>'));
+    item.copied_typescript=copied;
+    await lab.locator('.rcmg-code-language select').selectOption('js');
+    await lab.getByRole('button',{name:'复制 / Copy',exact:true}).click();
+    const js=await page.evaluate(()=>navigator.clipboard.readText());assert.ok(!js.includes('ReturnType<'));assert.ok(js.includes('new Float64Array'));
+    await lab.getByRole('tab',{name:'代码 / Code',exact:true}).click();assert.equal(await lab.locator('canvas').isVisible(),false);
+    await lab.getByRole('tab',{name:'结果 / Result',exact:true}).click();assert.ok(await lab.locator('.rcmg-result').isVisible());
+    await lab.getByRole('tab',{name:'对照 / Compare',exact:true}).focus();await page.keyboard.press('ArrowRight');
+    assert.equal(await lab.getByRole('tab',{name:'预览 / Preview',exact:true}).getAttribute('aria-selected'),'true');
+    await page.keyboard.press('Home');assert.equal(await lab.getByRole('tab',{name:'对照 / Compare',exact:true}).getAttribute('aria-selected'),'true');
+    await page.screenshot({path:resolve(output,'explorer-desktop.png'),fullPage:true});
+    await page.locator('.VPSwitchAppearance:visible').click();
+    assert.ok((await page.locator('html').getAttribute('class')).split(' ').includes('dark'));
+    await page.screenshot({path:resolve(output,'explorer-dark.png'),fullPage:true});
+    item.source_links=await lab.locator('.rcmg-source-links a').evaluateAll(links=>links.map(a=>a.href));
+  });
+  await run('英文入口与共享原文档导航',async item=>{
+    assert.equal((await page.goto(url+'en/index.html')).status(),200);
+    assert.equal(await page.locator('html').getAttribute('lang'),'en');
+    item.heading=await page.locator('h1').textContent();assert.ok(item.heading.includes('RCMG'));
+    assert.equal(await page.getByRole('link',{name:'Rust API',exact:true}).first().getAttribute('href'),'/rcmg/api/rcmg/index.html');
+    assert.ok(await page.getByRole('link',{name:'Examples · 双语',exact:true}).isVisible());
   });
   assert.deepEqual(report.errors, []); report.status = 'passed';
 } catch (error) { report.status = 'failed'; report.error = String(error.stack || error); process.exitCode = 1; }

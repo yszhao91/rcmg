@@ -34,4 +34,21 @@ export default defineConfig({
     docFooter: { prev: '上一页', next: '下一页' },
     footer: { message: '正文与状态读取原文档及 catalog.json；示例不代表全库能力认证。' },
   },
+  locales: {
+    root: { label: '简体中文', lang: 'zh-CN', themeConfig: { langMenuLabel: '语言 / Language' } },
+    en: { label: 'English', lang: 'en', link: '/en/', title: 'RCMG',
+      description: 'Composable Rust data structures, mathematics and geometry',
+      themeConfig: {
+        nav: [{ text: 'Getting started', link: '/en/' }, { text: 'Examples · 双语', link: '/labs' },
+          { text: 'Verification catalog · 原始记录', link: '/catalog' }, { text: 'Rust API', link: '/api/rcmg/index.html', target: '_self' }],
+        sidebar: [{ text: 'English introduction / Shared references', items: [
+          { text: 'Overview and integration', link: '/en/' }, { text: 'Example explorer · bilingual', link: '/labs' },
+          { text: 'Modules · original Chinese reference', link: '/modules' },
+          { text: 'WASM contract · original Chinese reference', link: '/web-guide' },
+        ] }],
+        outline: { label: 'On this page', level: [2, 3] }, langMenuLabel: 'Language',
+        docFooter: { prev: 'Previous', next: 'Next' },
+        footer: { message: 'The English introduction shares the original API, catalog and bilingual examples. Not all reference documents are translated.' },
+      } },
+  },
 });

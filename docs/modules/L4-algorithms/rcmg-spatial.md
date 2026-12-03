@@ -1,81 +1,12 @@
-# rcmg-spatial 模块规格
+# rcmg-spatial — 空间与时空索引 / Spatial and temporal indexes
 
-> 层级：L4 高级算法层。更新：2026-10-19。
-> 当前已有空间索引、能力端口和负载选择实现；真实生产规模、全部精度与性能仍须分别验收。
-> 本文更新原2026-04-26草案，不再以旧的“未实现/只做静态索引”描述当前代码。
+管理索引组织、构建、更新和遍历；具体几何判定由消费者完成。
 
-## 统一原则：业务投影，能力合同，后端实现
+Owns index storage, construction, updates and traversal; consumers own exact geometric decisions.
 
-新增游戏、CAD、BIM、图像画布等消费者，优先提供稳定ID、空间定义和领域精确判定，复用原算法族。
-业务类型不进入索引内部；不为每个App复制空间树、排序、邻接或更新算法。
-这类似 `sort(items, compare)` 的泛型适配，但空间索引还需明确维度、查询语义、更新方式、精度和寿命。
-一个比较函数不能让任意后端支持所有查询，不把后端差异隐藏成无条件成功的万能接口。
+- [能力、数据结构、调用示例与限制 / Capabilities, data structures, examples and limits](../../../crates/rcmg-spatial/README.md)
+- [公共源码入口 / Public source entry](../../../crates/rcmg-spatial/src/lib.rs)
+- [依赖与 features / Dependencies and features](../../../crates/rcmg-spatial/Cargo.toml)
+- [模块分类 / Module categories](../README.md)
 
-| 边界 | 归属 | 消费者提供/使用 |
-|---|---|---|
-| 业务投影 | 各领域适配器 | 稳定ID；位置、范围或已有度量定义；单位及修订寿命 |
-| 输入与能力合同 | 原类型和ports系列 | `(ID, Box2/AABB/点)`等类型化条目；按查询语义使用trait |
-| 空间组织与遍历 | 具体后端 | 分区、邻接、节点存储、检索与增量维护的唯一实现 |
-| 后端选择与调度 | 原policy/adaptive | 负载画像、能力、更新策略、预算及明确的重建要求 |
-| 领域精确处理 | 原几何/领域库 | 对候选做曲线、实体、可见性、业务规则等精确判定 |
-
-包围盒相交候选不能当成实体精确相交结果。CAD精度、BIM单位/语义、游戏碰撞响应与图像编辑事务仍归原所有者。
-领域可组合已有算子；缺少通用算法时补入RCMG，不在多个领域添加私有副本。
-该原则遵循[全局规则法条第42-1至42-3条](../../../../全局规则法条.md)；规则落文不等于全部后端已迁移或达标。
-
-## 已有接口与实际落点
-
-- `ports.rs`：`SpatialStructureView`、`SpatialIndexView`，范围/点邻域/候选对/时间等能力合同。
-- `ports_2d.rs`：`RangeQueryIndex2D`；草图、工程图、画布共享二维范围/点查询语义。
-- `ports_domain.rs`：一维区间、曲线参数、曲面参数域合同，保留不同数值域。
-- `adaptive`和`policy`：负载计划、能力描述、工厂和可扩展后端端口。静态重建、refit与动态更新分别声明。
-- `quadtree`：二维松散范围索引；同一ID/范围条目用于插入、更新、删除、查询和根维护。
-- BVH、Octree、动态AABB树、网格、KD/度量邻域及时间索引按各自能力接入原目录；
-  以实际描述符/执行器为准，不把二维新增能力直接宣称为所有后端已实现。
-
-二维当前实际后端是Quadtree；尚没有凭空新增一个“自动选择最佳二维结构”的第二套调度器。
-现有三维adaptive合同可指导后续二维扩展，但维度/精度及更新能力必须真实实现后再登记。
-
-## 与sort式适配相同的数据入口
-
-原 `QuadtreeIndex::build` 已接收 `IntoIterator<Item = (I, Box2)>`。
-业务侧可通过 `Iterator::map` 提取字段，无需索引持有场景对象或回调整个业务数据库：
-
-```rust,ignore
-// 对不同业务类型只替换字段提取；建树与查询算法不复制。
-let entries = objects.iter().map(|object| (object.stable_id, object.bounds));
-let index = QuadtreeIndex::build(root_bounds, entries, options)?;
-let candidates = index.query_range_2d(&query_bounds); // RangeQueryIndex2D
-```
-
-ID/范围在构建或明确更新时投影；查询不重新扫描业务集合来取得每个候选的范围。
-适配优先使用泛型/迭代器；运行时后端选择放在计划/装配边界，热路径不逐对象穿Python FFI。
-需要可失败的范围提取时，由调用方先完成输入验证或使用原失败型适配，不静默丢弃失败条目。
-`quadtree_growth`公共合同已以不同业务载荷和提取规则构建等价索引，经同一二维端口与线性oracle核对。
-CAD吸附查询也消费原二维能力端口；后端构造与维护仍由该派生缓存的明确所有者负责。
-
-## 生命周期与数值合同
-
-- 空间索引只拥有规范条目和派生状态；作者数据、文件、历史与修订资格归原消费者。
-- 有限范围验证、错误类型和各后端资源限制以实际公开合同为准；不能用统一接口伪装缺少的能力。
-- Quadtree `cover_root` 包裹旧根，不重建旧条目或位置；`rebuild_root`仍是明确的全树重新组织。
-  `clear`清空规范条目并重置根；克隆保持独立后端状态。
-- `new`保留精确输入根；`new_covering`显式选择覆盖输入的平衡根，降低狭长初始范围的父级滞留。
-  此策略只改变派生索引范围，不修改作者几何或吸附容差；有限域边缘裁剪后可能为矩形。
-- Quadtree `max_depth`是初始/最近重建根的局部细分层预算，cover保留层号并添加祖先。
-  因而包裹后完整路径可更深；有限域规划最多512步，不把这项策略外推给其他后端。
-- 包裹分界使用原边界，普通中点使用Rust稳定的f32 midpoint；不可再细分的浮点区间直接保留条目。
-  大范围松散盒用f64中间量并限制在f32有限域；不声称替代完整的CAD数值精度认证。
-- 根节点Vec扩容仍可能移动节点存储；没有“任意规模、任意输入都固定毫秒”的承诺。
-
-## 验收与未完成范围
-
-算法合同、实际消费者、设备性能和GUI验收分开记录。公共API测试使用独立线性oracle、失败保旧及生命周期；
-有界克隆计数验证维护工作量，不使用脆弱的机器耗时阈值作为CI正确性条件。
-根扩张CPU证据沿原OSS-02回执维护；实际窗口/GPU、冷加载、稠密交点、长期内存和全部领域生产流程仍开放。
-原 `CandidatePairIndex` 的三维AABB全配对输出不能直接当成二维最近交点算法；全重叠时仍有平方输出。
-原topo的泛型曲线排列也需全部交点证据，查询语义不同；后续复用必须分清范围候选、几何判定、排列与领域排名，
-沿[原任务的共享求交边界](../../../../process/tasks/TASK-FOUNDATION-STORYTOLD-2026-10-14.md)推进，不新建相互冲突的调度/算法目录。
-
-依赖以Cargo.toml为准：rcmg-core、rcmg-traits、rcmg-geometry、rcmg-scalar。
-模块不依赖App、UI、MCP、Python或领域文档；各消费者沿原门面、调度和作者接口接入。
+本页仅作职责导航；能力正文由 crate README 单一维护，示例进度由[统一目录 / Example catalog](../../examples/README.md)维护。

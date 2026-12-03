@@ -14,7 +14,7 @@
 | `algorithm` | 原几何依赖、通用算法、空间查询、碰撞和约束；独立 Rust 示例选择此项 |
 | `cad` / 其他领域 | 领域适配层仍公开；Rust WASM 编译与每项 API 的浏览器可运行性分别检查 |
 | `platform-*` | GPU、SIMD、外部语言扩展，按 feature 选入；不由 Web 示例自动启用 |
-| `rcmg-ffi/javascript` | 显式 JavaScript 接口；基础用例包括线段最近点证书和多孔平面三角化，不是全库自动绑定 |
+| `rcmg-ffi/javascript` | 7 个显式 JavaScript 接口，覆盖最近点、三角化、矩阵、Bezier、BVH 和多项式；不是全库自动绑定 |
 
 原数学公开类型、边界检查、来源身份、数值错误、取消与预算合同不因平台变化而放宽。宿主负责把业务单位统一后传入，算法和 JS 桥不偷偷把米、厘米互换。
 
@@ -28,18 +28,23 @@ Xor 源码树中的 `examples/oss-rcmg-rust` 是独立 workspace，不继承 Xor
 rcmg = { path = "../../rcmg", default-features = false, features = ["algorithm"] }
 ```
 
-目标远端为 `https://github.com/yszhao91/rcmg`；远端创建并完成验证后可把 `path` 替换为 `git` 和固定 `rev`。若示例导出到独立 RCMG 仓库 `examples/oss-rcmg-rust`，本地路径改为 `../..`。Git 可使用 workspace path 依赖；crates.io 发布仍需逐依赖发布、校验许可与版本，不由 repository 元数据自动完成。
+独立源码仓库为 [yszhao91/rcmg](https://github.com/yszhao91/rcmg)。使用 Git 依赖时，将 `path` 替换为该仓库的 `git` 地址，并固定经过验收的 `rev`；具体提交和发布状态由发布记录维护。若示例导出到独立 RCMG 仓库 `examples/oss-rcmg-rust`，本地路径改为 `../..`。Git 可使用 workspace path 依赖；crates.io 发布仍需逐依赖发布、校验许可与版本，不由 repository 元数据自动完成。
 
 ## JavaScript 入口
 
-`rcmg-ffi` 使用可选 `wasm-bindgen = 0.2.118`，由 `javascript` feature 选入；具体计算依赖以该 crate 的 manifest 为准，Python 与 NumPy feature 不被连带启用。绑定只把数组变成原公共类型，调用原内核，再把结果或错误交回 JavaScript。下列是基础接入用例，新增接口的实际覆盖与验收仍查统一目录。
+`rcmg-ffi` 使用可选 `wasm-bindgen = 0.2.118`，由 `javascript` feature 选入；具体计算依赖以该 crate 的 manifest 为准，Python 与 NumPy feature 不被连带启用。绑定只把数组变成原公共类型，调用原内核，再把结果或错误交回 JavaScript。当前全部 7 个命名导出如下；参数顺序、输出布局和异常准入的权威入口是 [javascript.rs](../crates/rcmg-ffi/src/javascript.rs)。
 
 - `segmentClosestPair`：12 个 f64 端点分量和 4 个容差分量，返回两个参数、两个原坐标最近点、真实平方距离保守区间及坐标误差界。数值域/精度拒绝会抛异常，不能按未相交处理。
 - `triangulatePolygon`：平铺 f64 XY、累计环末索引、长度容差和工作预算。外环在先，后续为孔；返回原点索引三元组。原内核的错误和停止继续传出，不返回空网格伪装成功。
+- `transformPoints4`：列主序 4×4 矩阵与平铺 XYZW，返回同布局；不自动执行透视除法。
+- `sampleBezier3`：四个 XYZ 控制点和 [0,1] 参数，复用原 f64 NURBS 求值并输出平铺 XYZ；不是通用 NURBS 作者或编辑接口。
+- `queryBvh`：平铺包围盒及查询盒，输出原树节点、命中原输入 id 和查询统计。原 BVH 是 f32；f64 传输坐标须精确往返 f32 且绝对值不超过 f32::MAX/4，最多 4096 盒，不能宣传为 f64 BVH。
+- `isolatePolynomialRoots`：升幂系数、闭区间、容差和深度，返回原实根隔离报告；深度限制不能当成已收敛，受限区间仍可能含多个根。
+- `samplePolynomial`：复用原多项式求值；与根隔离共同限制为最多八次。采样和矩阵/Bezier 批次最多 65536 点，工作预算仍必须满足。
 
-`examples/oss-rcmg-web` 是不依赖 npm 的消费者，分别提供浏览器模块加载、可视化结果和 Node WASM 验收。页面执行真实距离/带孔三角化，核对面积、孔空域、所有边界点身份和预期拒绝。生成的 `pkg` 与 `pkg-node` 不作为源码提交。
+`examples/oss-rcmg-web` 是可不依赖 npm 运行的消费者，提供浏览器模块加载、6 类可视化实验和 Node WASM 验收。基础页覆盖真实距离/带孔三角化，labs 覆盖矩阵、Bezier、BVH 和多项式；根隔离与多项式采样共用一个实验，不能把 7 API 和 6 实验混作同一覆盖分母。生成的 `pkg` 与 `pkg-node` 不作为源码提交。npm 包与静态 Pages 的验收/发布状态分别维护，不能从本页命令推断已经上线。
 
-数组传输会复制到 WASM，结果也会跨边界复制；不宣称零拷贝。三角化同步执行，预算是高层工作项，不是毫秒、机器指令或完整内存上限；后端一次插点/约束操作不可细粒度中断。大任务由宿主放入 Web Worker，并管理任务与资源寿命。
+数组传输会复制到 WASM，结果也会跨边界复制；不宣称零拷贝。算法同步执行，预算是高层工作项，不是毫秒、机器指令或完整内存上限；三角化后端一次插点/约束操作和 BVH 构造不可细粒度中断。大任务由宿主放入 Web Worker，并管理任务与资源寿命。Python 的 NumPy/PyTorch 路径也不能称端到端零拷贝：当前 PyTensor 转换使用 from_slice/to_vec。
 
 ## 平台边界与待验项
 
@@ -50,9 +55,21 @@ rcmg = { path = "../../rcmg", default-features = false, features = ["algorithm"]
 | CAD 序列化/网格路径读取 | 路径 IO 属宿主；参数计算、内存格式与路径 API 分开验收 |
 | CAD DXF | Xor 中依赖 `vendor/cadcraft-dxf`；独立导出必须带原许可闭包并调整该唯一依赖路径，不能缺库发布 |
 | Python/NumPy/C ABI | 与 JavaScript 为不同调用面；Python 依赖宿主 Python，不是浏览器能力 |
-| `rcmg-gpu` | 可选旧 wgpu 0.19 后端及其他后端声明；本轮不升级/认证 GPU，名称不证明实际 GPU 功能完整 |
+| Python 张量适配（已知不可用） | [旧 PyTensor](../crates/rcmg-ffi/src/python/tensor.rs) 仍使用 `Tensor<f32>`、`Tensor::new` 和 Result 式 `zeros`，与[当前非泛型 Tensor](../crates/rcmg-tensor/src/lib.rs) 不一致。这是源码已确认的接线缺口，须先修适配再编译验收；不属于此次已验 Rust/WASM/TS 合同，不能仅标成“尚未复验” |
+| `rcmg-gpu` | `wgpu_impl::WgpuDevice` 是真实可选 wgpu 0.19 入口；CUDA/CANN 是模拟，另有占位 WgpuBackend。同步构造/阻塞读回未形成已验浏览器入口，详见[GPU 说明](../crates/rcmg-gpu/README.md) |
+| `rcmg-simd` | x86/x86_64 使用原 SSE 路径；其它目标含 WASM 是标量回退，不宣称 NEON 或 wasm simd128 指令加速 |
 | 全库 JS API | 不自动绑定；按 `rcmg-ffi` 实际导出与示例目录检查每项覆盖。新增桥接仍调用原 Owner，未验接口不计入已可运行示例 |
 | `no_std` | 某些子库支持不等于根 facade 全功能支持；本轮目标是 Rust native 与 Rust/WASM，不替代 no_std 专项 |
+
+## 如何判断能力是否已经存在
+
+| 维度 | 可用依据 | 不能据此推导 |
+| --- | --- | --- |
+| 源码/API | 模块真实公共导出、类型和实现正文 | 类型名或占位成功返回不证明算法有效 |
+| Rust Native | 对应输入、数值 oracle 与原始运行结果 | 本地测试通过不等于 Web 已运行 |
+| FFI | 明确导出的 C/Python/JS 接口及数据布局 | Rust 方法不会自动全部暴露给 JS |
+| Web | 真实 WASM 加载、调用、浏览器交互与失败恢复 | 可编译、Node 通过或借用 JS 算法不替代浏览器证据 |
+| 现有证据 | [示例目录](examples/catalog.json)的每项检查和日志 | 无演示不等于 Rust 未实现；目录不是全算法符号清单 |
 
 ## 验证矩阵
 

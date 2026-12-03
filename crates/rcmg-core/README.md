@@ -1,78 +1,36 @@
-# rcmg-core
+# rcmg-core：数学类型与通用结构基础
 
-**RCMG 核心数学类型库** - 零依赖、高性能的泛型数学数据结构
+更新：2026-12-03。以下是当前源码入口与合同核对，不是全库完成率或本次重新运行测试的声明。
 
-[![Crates.io](https://img.shields.io/crates/v/rcmg-core.svg)](https://crates.io/crates/rcmg-core)
-[![Documentation](https://docs.rs/rcmg-core/badge.svg)](https://docs.rs/rcmg-core)
-[![License](https://img.shields.io/crates/l/rcmg-core.svg)](../LICENSE)
+本库不仅包含向量、矩阵与四元数，还维护通用图、并查集、带代句柄、修订及派生缓存和结构工厂。它依赖 rcmg-simd、rcmg-traits，不是零依赖库。
 
-## 概述
+## 当前实现与使用入口
 
-`rcmg-core` 是 RCMG 项目的核心数学类型库，提供零依赖、高性能的泛型向量、矩阵和四元数类型，适用于游戏引擎、物理仿真、CAD 建模、机器人学等多种领域。
+| 能力 | 公开类型、行为与数据合同 | 唯一实现入口 |
+| --- | --- | --- |
+| 坐标与代数 | `XY/XYZ/XYZW/XYA/XYZA`、`Vec2/Vec3`、`Mat2/3/4`、`Quat`；坐标字段与向量包装访问方法要区分。 | [源码](src/lib.rs) |
+| 变换与分解 | `ScaleRotationTranslation`、`TrsDecompositionError` 和 checked TRS/逆变换路径保留非法、奇异及范围错误。 | [源码](src/mat4_checked_trs.rs) |
+| 图和连通性 | `DirectedGraph` / `DirectedGraphAnalysis`、`DisjointSet`、`RollbackDisjointSet`、`solve_offline_dynamic_connectivity`、`SegmentTreeSchedule`。 | [源码](src/directed_graph.rs) |
+| 有身份的存储 | `GenerationalArena`、`ScopedGenerationalArena` 及句柄类型；删除后陈旧句柄按原错误合同处理。 | [源码](src/generational_arena.rs) |
+| 修订与派生缓存 | `RevisionDag`、分支/修订元数据和 `RevisionDerivedCache`；缓存地址、晋升和失效有明确身份模型。 | [源码](src/revision/mod.rs) |
+| 结构策略与工厂 | `StructureBackendFactory`、`StructureFactoryRegistry` 和后端注册复用 traits 中的能力/兼容性合同。 | [源码](src/structure_factory.rs) |
+| 公共数值归约 | `reduction::norm` 先缩放再平方，`reduction::sum` 补偿累加；复用同一数值正文。 | [源码](src/reduction.rs) |
 
-### 核心特性
+## 适用边界
 
-- **泛型设计** - 一套代码支持 `f32`/`f64`/`i32`/`u32` 等多种标量类型
-- **零依赖** - 核心不依赖外部库，可选 `serde` 序列化
-- **高性能** - 内联函数、编译期优化、SIMD 友好布局
-- **ABI 稳定** - `#[repr(C)]` 保证内存布局，可用于 FFI
-- **no_std 支持** - 可用于嵌入式和 WebAssembly
-- **类型安全** - 编译期检查，零成本抽象
+- Mat3/Mat4 以列组织；XYZ 的 .x 字段与 Vec3 的 .x() 方法不同。归一化便捷方法和 checked 查询不是同一数值准入级别。
+- `Mat4Simd` 在 x86 使用原 SSE 路径，其余目标使用标量实现；存在该类型不表示所有矩阵默认启用 SIMD。
+- 缩放范数避免可表示范数的中间平方溢出，但非有限输入或最终结果超域仍需调用方处理。
+- 结构目录描述的是家族/后端合同，不是自动发现所有 Rust 公共符号，也不构成全部算法完成率。
 
-## 快速开始
+## Rust、FFI 与 Web
 
-### 安装
+Rust：默认 std，支持配置 bytemuck/serde/libm，准确组合见 manifest。关闭自身 std 不替代全部依赖闭包的 no_std 验证。FFI/Web：基础矩阵/坐标被七个 JS 桥复用；图、修订、工厂不因此自动拥有 JS API。
 
-\`\`\`toml
-[dependencies]
-rcmg-core = "0.1.0"
-\`\`\`
+依赖与 features 以 [Cargo.toml](Cargo.toml) 为准；接入步骤见 [Rust/Web 指南](https://yszhao91.github.io/rcmg/guide.html)。本说明不把版本字段当成 crates.io 已发布证明。
 
-### 基础示例
+## 可核验依据
 
-\`\`\`rust
-use rcmg_core::{Vec3, Mat4, Quat, XYZ};
+[TRS 合同](tests/checked_affine_trs.rs)、[图顺序策略](tests/graph_order_strategies.rs)、[分配结构合同](tests/allocated_structures.rs)、[具体类型速查](https://github.com/yszhao91/rcmg/blob/main/docs/RCMG-API-REFERENCE.md)。这些是实现或测试源码入口，存在测试不等于本次已执行；实际 Native、WASM、Node、浏览器证据按 [示例目录](https://github.com/yszhao91/rcmg/blob/main/docs/examples/catalog.json) 分项记录。没有演示也不等于对应 Rust 能力未实现。
 
-// 向量运算
-let v1 = Vec3::new(1.0, 2.0, 3.0);
-let v2 = Vec3::new(4.0, 5.0, 6.0);
-let v3 = v1 + v2;
-let dot = v1.dot(v2);
-let cross = v1.cross(v2);
-
-// 矩阵变换
-let translation = Mat4::from_translation(XYZ::new(10.0, 0.0, 0.0));
-let scale = Mat4::from_scale(XYZ::new(2.0, 2.0, 2.0));
-
-// 四元数旋转
-let quat = Quat::from_axis_angle(XYZ::new(0.0, 1.0, 0.0), std::f32::consts::PI / 2.0);
-\`\`\`
-
-## 核心类型
-
-### 向量类型
-- `Vec2<T>` / `Vec3<T>` - 语义向量（推荐）
-- `XY<T>` / `XYZ<T>` / `XYZW<T>` - 原始坐标
-- `XYA<T>` / `XYZA<T>` - SIMD 对齐坐标
-
-### 矩阵类型
-- `Mat2<T>` / `Mat3<T>` / `Mat4<T>` - 列主序矩阵
-
-### 旋转类型
-- `Quat<T>` - 四元数
-
-## 性能特性
-
-- Vec3 加法: 0.5 ns
-- Vec3 点积: 1.0 ns
-- Mat4 乘法: 15 ns
-- Quat 乘法: 10 ns
-
-## 测试覆盖
-
-- 单元测试: 132 个
-- 测试密度: 2.6%
-
-## 许可证
-
-MIT OR Apache-2.0
+许可见根 [MIT](https://github.com/yszhao91/rcmg/blob/main/LICENSE-MIT) / [Apache-2.0](https://github.com/yszhao91/rcmg/blob/main/LICENSE-APACHE)；第三方依赖按发布包所附原许可另核。

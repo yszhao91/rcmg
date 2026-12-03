@@ -1,6 +1,6 @@
 //! 定位模块
 //!
-//! 提供 NDT 配准、位姿估计等定位算法。
+//! 位姿与有限定位数据；NDT/ICP align 保留原位姿，尚不执行配准更新。
 
 #![allow(clippy::assign_op_pattern)]
 #![allow(clippy::never_loop)]
@@ -34,7 +34,7 @@ impl Pose {
         }
     }
 
-    /// 变换点
+    /// 仅将点加上 position；当前忽略 orientation，不是完整刚体变换。
     pub fn transform_point(&self, point: &XYZ<f64>) -> XYZ<f64> {
         // 简化版：仅应用位移
         // 完整实现需要四元数旋转
@@ -80,7 +80,7 @@ impl NdtVoxel {
     }
 }
 
-/// NDT 配准器（Normal Distributions Transform）
+/// NDT 配置与评分入口；align 当前只返回初始位姿，不执行 NDT 优化。
 pub struct NdtMatcher {
     /// 体素大小
     pub voxel_size: f64,
@@ -100,9 +100,9 @@ impl NdtMatcher {
         }
     }
 
-    /// 配准两个点云
+    /// 保留 NDT 调用形状的占位入口，不读取两个点云。
     ///
-    /// 返回从 source 到 target 的变换
+    /// 原样返回 initial_guess；返回值不能证明 source 已配准到 target。
     pub fn align(&self, _source: &[XYZ<f64>], _target: &[XYZ<f64>], initial_guess: Pose) -> Pose {
         // 简化版：返回初始猜测
         // 完整实现需要迭代优化
@@ -147,7 +147,7 @@ impl NdtMatcher {
     }
 }
 
-/// ICP 配准器（Iterative Closest Point）
+/// ICP 对应点查询入口；align 尚未求解并应用刚体变换。
 pub struct IcpMatcher {
     /// 最大迭代次数
     pub max_iterations: usize,
@@ -171,7 +171,7 @@ impl IcpMatcher {
         }
     }
 
-    /// 配准两个点云
+    /// 查询对应点后返回原 initial_guess；当前没有迭代位姿更新。
     pub fn align(&self, source: &[XYZ<f64>], target: &[XYZ<f64>], initial_guess: Pose) -> Pose {
         let current_pose = initial_guess;
 
@@ -247,7 +247,7 @@ impl Odometry {
         }
     }
 
-    /// 更新位姿
+    /// 只累加 delta_pose.position 并记录历史；当前不复合旋转。
     pub fn update(&mut self, delta_pose: Pose) {
         // 简化版：直接累加位移
         self.current_pose.position = self.current_pose.position + delta_pose.position;

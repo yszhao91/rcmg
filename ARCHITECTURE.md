@@ -5,19 +5,27 @@
 RCMG 采用“实现唯一归属、稳定门面访问、领域只做适配、边界自动检查”的深模块架构。
 模块化不等于把代码切成大量小文件。每项通用能力必须有唯一 owner crate，其他模块只能依赖或适配，禁止复制实现。
 
-机器可读的唯一事实来源是 `src/architecture.rs`，依赖门禁是 `tests/architecture_boundaries.rs`。
+本页说明现行模块规则与后续结构规划，不是“全部依赖和实现已通过”的验收清单。机器规则由 [architecture 入口](src/architecture.rs)、[crate 分层规则](src/architecture/boundary.rs)和[能力 Owner 登记](src/architecture/capability.rs)维护；具体 API 查源码与 Rustdoc。示例/平台验收见[统一目录](docs/examples/catalog.json)，历史路线见[专业规划](RCMG_PROFESSIONAL_MATH_ARCHITECTURE.md)。
 
-## 分层
+## 现行依赖门禁规则
 
 | 层 | 职责 | 依赖规则 |
 |---|---|---|
 | Foundation | 标量、trait、SIMD 原语 | 只能依赖 Foundation |
 | Core | 稳定值类型、错误、基础数据结构 | 只能依赖 Foundation/Core |
-| Mathematics | 线代、微积分、统计、张量、通用优化 | 不得依赖几何和领域 |
-| Geometry | 图元、曲线、曲面、网格、拓扑、空间索引 | 不得依赖算法和领域 |
-| Algorithm | 约束、碰撞、通用几何算法 | 不得依赖领域 |
-| Domain | CAD、物理、机器人、BIM 等语义适配 | 禁止领域 crate 相互直接依赖 |
-| Integration | GPU、FFI 外围后端 | 不得反向依赖几何、算法或领域 |
+| Mathematics | 线代、微积分、统计、张量、通用优化 | 仅 Foundation/Core/Mathematics |
+| Geometry | 图元、曲线、曲面、网格、拓扑、空间索引 | 仅 Foundation 至 Geometry |
+| Algorithm | 约束、碰撞、通用几何算法 | 仅 Foundation 至 Algorithm |
+| Domain | CAD、物理、机器人、BIM 等语义适配 | 仅 Foundation 至 Algorithm，禁止领域之间直接依赖 |
+| Integration | GPU、FFI 外围集成 | 默认仅 Foundation/Core/Mathematics/Integration；仅 FFI 可额外消费 Geometry。任何登记层均不可依赖 FFI |
+
+### FFI 是出站绑定，GPU 保持原依赖限制
+
+`rcmg-ffi` 仍登记为 Integration，其 [Cargo 清单](crates/rcmg-ffi/Cargo.toml) 的 `javascript` feature 实际启用 `rcmg-geometry`、`rcmg-mesh`、`rcmg-curve`、`rcmg-spatial`，转换外部数组后调用原 Geometry 内核。为表达这一职责，`dependency_allowed` 仅对来源为 `rcmg-ffi` 的 Geometry 消费开放；它不允许 FFI 依赖 Algorithm、Domain 或未登记的 App/编辑器包。
+
+`rcmg-gpu` 和其他 Integration 包没有该例外，仍不能依赖 Geometry/Algorithm/Domain。所有已登记 crate 都禁止反向依赖 `rcmg-ffi`；根 facade 的可选装配不属于这里的子 crate 层级。规则防止算法内核反过来依赖绑定，不要求删掉真实绑定、复制算法或新增无意义适配层。
+
+[依赖集成测试](tests/architecture_boundaries.rs)既扫描 manifest 声明，也核对 FFI→四个实际 Geometry 依赖、GPU→相同依赖的拒绝、FFI→Algorithm/Domain 的拒绝及所有登记层→FFI 的拒绝。manifest 扫描包含可选依赖，不因 feature 未启用而忽略。[check_deps 工具](scripts/check_deps/src/main.rs)复用同一规则。该有限修复的测试已纳入发布前工作流，实际执行结果须查对应日志；写入规则和加入测试不代表全库门禁、算法迁移或产品消费者已经全部通过。
 
 ## 唯一能力归属
 
@@ -42,9 +50,9 @@ RCMG 采用“实现唯一归属、稳定门面访问、领域只做适配、边
 交换、装配和制造等细粒度能力。多个细粒度能力可以属于同一个深模块 owner，但同一能力
 绝不能出现第二个 owner。
 
-### 核心结构能力矩阵
+### 核心结构能力规划矩阵
 
-| 能力族 | 必须覆盖的结构 | 唯一 owner | 当前状态 | 典型调用方 |
+| 能力族 | 目标结构范围 | 唯一 owner | 规划记录状态 | 典型调用方 |
 |---|---|---|---|---|
 | 稳定身份 | 代际句柄、稳定键、版本迁移、名称映射 | `rcmg-core` | 部分具备 | 文档引用、持久命名、撤销重做 |
 | 包围体层次 | Median/SAH/Spatial-split/LBVH/Wide BVH、BIH、OBB/k-DOP、TLAS/BLAS | `rcmg-spatial` | 部分具备 | 拾取、射线、网格距离、碰撞候选 |
@@ -56,7 +64,7 @@ RCMG 采用“实现唯一归属、稳定门面访问、领域只做适配、边
 | 参数域加速 | Interval/span、Bezier clipping、NURBS patch hierarchy、双域包围 | `rcmg-spatial` | 部分具备 | 曲线曲面求交、投影、细分、误差界 |
 | 空间排序 | Morton/Hilbert/Peano、Linear Octree、LBVH radix build | `rcmg-spatial` | 规划 | GPU 构建、缓存局部性、批处理、磁盘布局 |
 | 时空加速 | Swept/Temporal BVH、时间区间树、4D BVH、kinetic certificates | `rcmg-spatial` | 规划 | 连续碰撞、机构扫掠、运动包络、时序事件 |
-| 邻近剖分 | Delaunay/Voronoi、受限剖分、中轴、最近特征图 | `rcmg-algo` | 规划 | 网格生成、净空、偏置、采样 |
+| 邻近剖分与约束三角化 | Delaunay/Voronoi、中轴、最近特征图；原子 PSLG 的约束三角化另归 Mesh | `rcmg-algo`（邻近构造）、`rcmg-mesh`（三角化） | 族覆盖待补；严格 PSLG 已有公开实现，不能统称尚未实现 | 网格生成、净空、偏置、采样 |
 | 网格拓扑 | Half/Winged/Radial-edge、Corner table | `rcmg-mesh` | 部分具备 | 流形/非流形网格、邻接、局部编辑 |
 | 实体拓扑 | DCEL、Euler B-Rep、cell complex、拓扑关联图 | `rcmg-topo` | 部分具备 | 区域、孔洞、实体、布尔与修复 |
 | 通用图结构 | CSR adjacency、DAG、Union-Find、SCC、动态连通 | `rcmg-core` | 部分具备 | 依赖图、历史图、装配树、任务图 |
@@ -64,7 +72,7 @@ RCMG 采用“实现唯一归属、稳定门面访问、领域只做适配、边
 | 稀疏数值结构 | COO/CSR/CSC/BSR、消元树、超节点、AMD/ND | `rcmg-linalg` | 部分具备 | 草图、装配、机构、优化 |
 | 超大模型层次 | 分页 B-Tree/R-Tree、chunk hierarchy、HLOD DAG、分块索引、预算缓存 | `rcmg-spatial` | 规划 | 超大装配、BIM、按需加载、远程协作 |
 
-矩阵描述能力完整性，不要求所有场景使用同一种后端。调用方提交 primitive 类型、数据分布、
+本矩阵保留结构族的规划范围，记录中的“规划/部分具备”不能覆盖源码的最新叶级状态，也不是全部后端的验收结果。已有实现须按原目录/API确认，不能因为缺少演示而判为未实现；列入目标也不代表已实现。不要求所有场景使用同一种后端。调用方提交 primitive 类型、数据分布、
 查询组合、更新模式、内存预算和质量目标，由策略器选择实现；返回报告必须记录实际后端、
 构建策略、维护动作和降级原因。
 
@@ -72,7 +80,7 @@ RCMG 采用“实现唯一归属、稳定门面访问、领域只做适配、边
 规划后端并明确成熟度，不能因为当前适配器只自动选择 BVH、KD-Tree 等少数后端，就把其余
 结构遗漏在架构之外；也不能把目录中的 `Planned` 条目当作已完成实现。
 
-源码中的 `architecture::CORE_STRUCTURE_CATALOG` 是结构族、唯一 owner、权威性、更新模型和
+源码中的 `architecture::RCMG_STRUCTURE_CATALOG` 是结构族、唯一 owner、权威性、更新模型和
 成熟度的单一事实来源。`Authoritative` 结构参与文档事务与版本迁移，`Derived` 结构必须带
 source revision 并可重建，`Workspace` 结构不得泄漏为持久 CAD 身份。
 
@@ -120,10 +128,14 @@ QR、SVD 或有限差分。统一报告必须给出实际策略、终止原因�
 
 ## 门禁
 
-```bash
-cd rcmg/scripts/check_deps
-cargo run
+从独立 RCMG 仓库根执行（下列是检查命令，不是本页声明已通过）：
+
+```sh
+cargo test --no-default-features --test architecture_boundaries
+cargo run --manifest-path scripts/check_deps/Cargo.toml --target-dir target
 ```
+
+在 Xor 根执行时，前者增加 `--manifest-path rcmg/Cargo.toml`，后者路径增加 `rcmg/`；复用已指定的主线 target，并先遵守 Xor 的构建空间准入。
 
 门禁直接读取 `rcmg::architecture`，不得维护第二份层级或 owner 表。
 
@@ -153,11 +165,11 @@ RCMG 以“能力端口、策略描述、可替换后端、单一实现所有权
 | 区域与地理索引 | R-Tree、R*-Tree、R+-Tree、Hilbert R-Tree、Quadtree、Octree、Loose Tree、BSP | rcmg-spatial | 视口区域、二维布置、三维分区、BIM |
 | 栅格与哈希 | Uniform Grid、Hashed Grid、Hierarchical Grid、Multilevel Grid、Sparse Voxel Octree、Voxel DAG、SDF/TSDF Block Index | rcmg-spatial | 动态宽相、体素、距离场、流体和粒子 |
 | 区间与扫描 | Sweep-and-Prune、Interval Tree、Segment Tree、Range Tree、Fenwick Range Adapter、Event Queue | rcmg-spatial | 轴向宽相、参数区间、时间窗口、轮廓扫描 |
-| 点定位与剖分 | Delaunay/Voronoi 邻接、Trapezoidal Map、Planar Subdivision Index、Arrangement Point Location | rcmg-spatial 与 rcmg-topo 分层协作 | 草图区域、平面布尔、网格定位 |
+| 点定位与剖分 | Delaunay/Voronoi 邻接、Trapezoidal Map、Planar Subdivision Index、Arrangement Point Location | rcmg-spatial 管查询，rcmg-topo 管排列，rcmg-algo 管邻近构造；三角化归 rcmg-mesh | 草图区域、平面布尔、网格定位 |
 | 参数域索引 | 曲线弧长表、NURBS Knot Span Index、曲面 UV Patch Tree、Trim Loop Index、参数域 BVH | rcmg-curve、rcmg-surface，索引后端来自 rcmg-spatial | 投影、求交、拾取、细分 |
 | 拓扑关联 | Half-Edge、DCEL、Winged-Edge、Radial-Edge、Cell-Tuple、Generalized Map、Incidence Graph、B-Rep Adjacency | rcmg-topo | B-Rep、非流形、欧拉操作、区域识别 |
 | 网格关联 | Vertex-Face/Edge-Face Adjacency、Corner Table、CSR Mesh Graph、Boundary Loop Table、Subdivision Stencil | rcmg-mesh | 修复、重拓扑、细分、有限元前处理 |
-| 图与连通性 | CSR/CSC Graph、DAG、Union-Find、Dynamic Connectivity、SCC/Block-Cut Tree、Dependency Graph | rcmg-algo | 特征历史、装配图、拓扑岛、任务依赖 |
+| 图与连通性 | CSR/CSC Graph、DAG、Union-Find、Dynamic Connectivity、SCC/Block-Cut Tree、Dependency Graph | rcmg-core（`GenericGraphStructures`） | 特征历史、装配图、拓扑岛、任务依赖 |
 | 数值稀疏结构 | COO、CSR、CSC、BSR、Skyline、Profile Matrix、Symmetric Packed、Elimination Tree、Schur/KKT Block Layout | rcmg-linalg | 约束、优化、有限元、装配求解 |
 | 约束结构 | Constraint Graph、Variable-Constraint Bipartite Graph、Jacobian Sparsity Pattern、Cluster/Decomposition Graph | rcmg-constraints | 2D/3D 几何约束、机构与装配 |
 | 时间与运动 | Temporal BVH、Kinetic Tree、Trajectory Index、Time Interval Index、Event Calendar | rcmg-spatial 与 rcmg-physics 分层协作 | CCD、机构仿真、轨迹规划 |
@@ -166,7 +178,7 @@ RCMG 以“能力端口、策略描述、可替换后端、单一实现所有权
 
 ### 统一能力端口
 
-公共 API 应按查询语义拆分，禁止形成一个包含所有方法的巨型 SpatialIndex：
+以下为接口隔离的设计示意，不是可直接复制导入的现有 Rust API 清单。实际 trait、泛型参数及能力状态以原 Owner 导出为准。公共 API 应按查询语义拆分，禁止形成一个包含所有方法的巨型 SpatialIndex：
 
 ~~~rust
 pub trait BoundsQuery<D> {
@@ -231,6 +243,8 @@ selector 至少使用以下输入，而不是只根据数据量在 BVH 和 KD-Tr
 
 ### 场景 profile
 
+以下是工作负载分类与目标要求，不代表每个同名 Rust 类型、自动选择策略或后端组合已经实现/实测。
+
 - CadInteractiveProfile：稳定拾取顺序、像素容差映射、增量 refit、对象/子实体两级索引、拓扑稳定句柄。
 - CadRebuildProfile：批量构建、确定性排序、精确包围盒、曲面参数域索引、可复现结果。
 - CollisionDynamicProfile：动态 AABB Tree 或 SAP，优先更新成本和相交对吞吐。
@@ -266,7 +280,7 @@ profile 只声明工作负载和质量目标；selector 返回后端计划；fac
 
 专业几何内核不存在一个可以替代全部结构的“总索引”。一次 CAD 操作通常同时依赖多种正交结构：对象级 TLAS/BLAS 或动态 BVH 管候选范围，曲线参数区间和 UV patch tree 管局部参数域，DCEL/B-Rep 关联管权威拓扑，约束二部图与 DM 分解管求解区域，CSR/BSR 与消元树管数值系统，revision DAG 与稳定句柄管增量失效和持久引用。
 
-统一 selector 的输出因此必须是 `StructurePlan`，而不只是单个后端名称。计划由多个带角色的后端组成，并记录：
+统一 selector 应返回组合计划，而不只是单个后端名称；当前公共计划类型为 `StructureSelectionPlan`。计划由多个带角色的后端组成，并记录：
 
 - 权威结构、派生索引和临时 workspace 的所有权与 revision 关系。
 - 每个查询阶段的候选生成、精确过滤、稳定排序和退化回退。

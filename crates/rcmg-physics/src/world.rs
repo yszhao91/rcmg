@@ -1,6 +1,6 @@
 //! 物理世界管理器
 //!
-//! 管理多个刚体、约束和碰撞检测。
+//! 管理刚体与约束；自动碰撞只用单位球及索引 0 静态体的简化地面。
 
 use crate::island::{Island, IslandBuilder};
 use crate::rigidbody::RigidBody;
@@ -13,7 +13,7 @@ use rcmg_core::XYZ;
 
 /// 物理世界
 ///
-/// 管理所有刚体、约束和物理仿真。
+/// 管理刚体与约束；自动接触仅按半径 1 球体处理，不支持任意形状世界。
 ///
 /// # 示例
 ///
@@ -299,7 +299,7 @@ impl PhysicsWorld {
         }
     }
 
-    /// 执行一步物理仿真
+    /// 执行一步基础仿真；若索引 0 是静态体，还将其作为简化地面。
     pub fn step(&mut self, dt: f32) {
         self.dt = dt;
 

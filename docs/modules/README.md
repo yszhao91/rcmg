@@ -1,72 +1,103 @@
-# RCMG 模块与数据结构分类
+# RCMG 模块目录 / Module directory
 
-根 `rcmg` 是组合入口；下表覆盖当前 workspace 的 **27 个子 crate**，按使用问题分组，每个只列一次。分组是检索方式，不更改依赖层级或算法归属；具体边界以[专业架构规范](../../RCMG_PROFESSIONAL_MATH_ARCHITECTURE.md)和各 manifest 为准。
+按使用问题查找 **27 个子 crate**，每个模块只列一次。根 `rcmg` 是组合入口；分组不改变依赖层级或算法归属。维护层级见[当前架构](../../ARCHITECTURE.md)与[源码能力登记](../../src/architecture.rs)，示例状态只维护在[统一目录](../examples/catalog.json)。
 
-源码入口说明实际公开的类型和模块，设计链接解释方向与约束。后者可能包含待实现目标，不能据此断言算法完整；示例及验证状态统一查[目录](../examples/catalog.json)。
+Find **27 child crates** by the problem you need to solve. Each appears once. The root `rcmg` is a facade; these groups do not change ownership or dependencies. Design pages may include future goals. Source, target compilation, runtime and acceptance are separate evidence; consult the [example catalog](../examples/catalog.json).
 
-## 基础数据与数值合同
+## 数据与变换 / Data and transforms
 
-| 子 crate / 源码 | 主要职责 | 设计说明 |
+| Crate / source | 数据结构与算法 / Data structures and algorithms | 设计 / Design |
 | --- | --- | --- |
-| [rcmg-core](../../crates/rcmg-core/src/lib.rs) | 向量、矩阵、四元数、标量 trait；既有集合、图关系及身份/版本数据结构 | [原语](L1-core/rcmg-core.md) |
-| [rcmg-scalar](../../crates/rcmg-scalar/src/lib.rs) | 标量函数、容差、区间、浮点展开式及单变量求根 | [数值合同](L1-core/rcmg-scalar.md) |
-| [rcmg-traits](../../crates/rcmg-traits/src/lib.rs) | 数值、向量、矩阵、几何、拓扑和优化能力接口 | [接口](L1-core/rcmg-traits.md) |
+| [rcmg-core](../../crates/rcmg-core/src/lib.rs) | `XYZ`/`XYZW`、向量/矩阵/四元数，图、并查集、代际句柄和版本关系 / vectors, matrices, quaternions, graphs, disjoint sets, generational handles, revisions | [Core](../../crates/rcmg-core/README.md) |
+| [rcmg-traits](../../crates/rcmg-traits/src/lib.rs) | 数值、向量、矩阵、几何、拓扑及优化能力接口 / numerical, vector, matrix, geometry, topology and optimization traits | [Traits](../../crates/rcmg-traits/README.md) |
 
-## 数值计算
+## 几何查询 / Geometric queries
 
-| 子 crate / 源码 | 主要职责 | 设计说明 |
+| Crate / source | 数据结构与算法 / Data structures and algorithms | 设计 / Design |
 | --- | --- | --- |
-| [rcmg-linalg](../../crates/rcmg-linalg/src/lib.rs) | 矩阵分解、线性求解、秩与数值诊断 | [线性代数](L2-math/rcmg-linalg.md) |
-| [rcmg-calculus](../../crates/rcmg-calculus/src/lib.rs) | 微分、积分、自动微分、微分方程与事件计算 | [微积分](L2-math/rcmg-calculus.md) |
-| [rcmg-stats](../../crates/rcmg-stats/src/lib.rs) | 概率分布、统计量、采样和统计检验 | [统计](L2-math/rcmg-stats.md) |
-| [rcmg-tensor](../../crates/rcmg-tensor/src/lib.rs) | 多维数组存储、索引、广播及张量运算 | [张量](L2-math/rcmg-tensor.md) |
-| [rcmg-optim](../../crates/rcmg-optim/src/lib.rs) | 优化与非线性最小二乘、局部精化和求解策略 | [优化](L4-algorithms/rcmg-optim.md) |
+| [rcmg-geometry](../../crates/rcmg-geometry/src/lib.rs) | 图元、认证方向谓词、checked 距离区间、投影和求交 / primitives, certified orientation, checked distance intervals, projection and intersections | [Geometry](../../crates/rcmg-geometry/README.md) |
 
-## 几何表示与拓扑
+## 平面与网格 / Planar regions and meshes
 
-| 子 crate / 源码 | 主要职责 | 设计说明 |
+| Crate / source | 数据结构与算法 / Data structures and algorithms | 设计 / Design |
 | --- | --- | --- |
-| [rcmg-geometry](../../crates/rcmg-geometry/src/lib.rs) | 图元、坐标系、几何谓词、距离、投影和基础求交 | [几何](L3-geometry/rcmg-geometry.md) |
-| [rcmg-curve](../../crates/rcmg-curve/src/lib.rs) | Bézier、B 样条、NURBS 与圆弧的表示、求值和曲线操作 | [曲线](L3-geometry/rcmg-curve.md) |
-| [rcmg-surface](../../crates/rcmg-surface/src/lib.rs) | 解析/参数曲面的表示、微分、曲率、连续性和求交 | [曲面](L3-geometry/rcmg-surface.md) |
-| [rcmg-mesh](../../crates/rcmg-mesh/src/lib.rs) | 索引/半边网格、邻接、三角化及离散网格处理 | [网格](L3-geometry/rcmg-mesh.md) |
-| [rcmg-topo](../../crates/rcmg-topo/src/lib.rs) | B-Rep、边面壳体关系、参数边界、分割与拓扑验证 | [拓扑](L3-geometry/rcmg-topo.md) |
+| [rcmg-mesh](../../crates/rcmg-mesh/src/lib.rs) | 索引/半边网格、严格原子 PSLG/带孔三角化、来源/材料域、带预算 Loop/Catmull–Clark 细分与属性 / indexed/half-edge meshes, strict atomic PSLGs, holes, provenance/regions, budgeted subdivision and attributes | [Mesh](../../crates/rcmg-mesh/README.md) |
 
-## 查询、组合算法与约束
+## 曲线与曲面 / Curves and surfaces
 
-| 子 crate / 源码 | 主要职责 | 设计说明 |
+| Crate / source | 数据结构与算法 / Data structures and algorithms | 设计 / Design |
 | --- | --- | --- |
-| [rcmg-spatial](../../crates/rcmg-spatial/src/lib.rs) | BVH、KD/Octree 等索引的组织、更新、遍历与统一查询接口 | [空间结构](L4-algorithms/rcmg-spatial.md) |
-| [rcmg-algo](../../crates/rcmg-algo/src/lib.rs) | 跨领域几何组合算法，如布尔、偏置、圆角与网格处理 | [几何算法](L4-algorithms/rcmg-algo.md) |
-| [rcmg-collision](../../crates/rcmg-collision/src/lib.rs) | 宽/窄相碰撞、连续碰撞、接触与干涉查询 | [碰撞](L4-algorithms/rcmg-collision.md) |
-| [rcmg-constraints](../../crates/rcmg-constraints/src/lib.rs) | 几何、运动及接触约束的数据、求解与诊断 | [约束](L4-algorithms/rcmg-constraints.md) |
+| [rcmg-curve](../../crates/rcmg-curve/src/lib.rs) | Bézier、B 样条、NURBS、圆弧的表示、求值和操作 / Bézier, B-splines, NURBS, arcs, evaluation and curve operations | [Curve](../../crates/rcmg-curve/README.md) |
+| [rcmg-surface](../../crates/rcmg-surface/src/lib.rs) | 解析/参数曲面、二阶 NurbsSurfaceJet、主曲率/方向、连续性和有限求交 / analytic/parametric surfaces, second-order jets, principal curvature/directions, continuity and bounded intersections | [Surface](../../crates/rcmg-surface/README.md) |
 
-空间索引负责组织候选，几何核负责实际判定，领域层负责业务适配。求交、距离、线性求解等已有内核必须复用；不能因不同消费者再复制一套算法。
+存在求交接口不代表一般曲面求交已完备。原生参数域、返回的部分结果、预算和未解决状态须按接口处理。
 
-## 领域计算与适配
+Intersection APIs do not establish completeness for arbitrary surfaces. Respect native parameter domains, partial results, budgets and unresolved states.
 
-| 子 crate / 源码 | 主要职责 | 设计说明 |
+## 几何修改与拓扑 / Modification and topology
+
+| Crate / source | 数据结构与算法 / Data structures and algorithms | 设计 / Design |
 | --- | --- | --- |
-| [rcmg-game](../../crates/rcmg-game/src/lib.rs) | 变换、相机、视锥、采样与程序生成等游戏计算适配 | [游戏](L5-domains/rcmg-game.md) |
-| [rcmg-physics](../../crates/rcmg-physics/src/lib.rs) | 刚体数据、积分、岛、休眠及物理世界计算 | [物理](L5-domains/rcmg-physics.md) |
-| [rcmg-cad](../../crates/rcmg-cad/src/lib.rs) | 精确几何、特征、装配、制造与交换格式的领域组合 | [CAD](L5-domains/rcmg-cad.md) |
-| [rcmg-ai](../../crates/rcmg-ai/src/lib.rs) | 点云处理与可选的可微分/神经几何计算接口 | [AI 几何](L5-domains/rcmg-ai.md) |
-| [rcmg-robot](../../crates/rcmg-robot/src/lib.rs) | 运动学、动力学、机器人规划与控制 | [机器人](L6-extensions/rcmg-robot.md) |
-| [rcmg-bim](../../crates/rcmg-bim/src/lib.rs) | IFC 数据、空间关系、工程量及文件适配 | [BIM](L6-extensions/rcmg-bim.md) |
-| [rcmg-autonomous](../../crates/rcmg-autonomous/src/lib.rs) | 感知、定位、规划、控制与地图相关计算 | [自主系统](L6-extensions/rcmg-autonomous.md) |
+| [rcmg-topo](../../crates/rcmg-topo/src/lib.rs) | B-Rep、边面壳体关系、参数边界、分割和拓扑验证 / B-Rep, edge/face/shell relationships, parameter boundaries, splitting and validation | [Topology](../../crates/rcmg-topo/README.md) |
+| [rcmg-algo](../../crates/rcmg-algo/src/lib.rs) | 布尔及几何组合操作、网格处理；偏置/圆角能力须逐接口审查 / Boolean/composite operations and mesh processing; inspect each offset/fillet contract | [Algorithms](../../crates/rcmg-algo/README.md) |
 
-这些是计算库边界，不代表完整 CAD、BIM、游戏或机器人产品。文件 IO、宿主交互、实时调度和各 API 的适用域须分别检查。
+`offset_curve` 目前只将点列沿给定常量法向平移，不是通用轮廓 offset/stroke；不能据此声称已处理连接、端帽、自交及拓扑修复。
 
-## 平台与语言
+`offset_curve` currently translates points along a supplied constant normal. It is not a general contour offset/stroke implementation with joins, caps, self-intersection handling or topology repair.
 
-| 子 crate / 源码 | 主要职责 | 设计说明 |
+## 空间与碰撞 / Spatial queries and collision
+
+| Crate / source | 数据结构与算法 / Data structures and algorithms | 设计 / Design |
 | --- | --- | --- |
-| [rcmg-simd](../../crates/rcmg-simd/src/lib.rs) | SIMD 类型和平台分派；未具备指令实现的平台使用已定义的标量回退 | [SIMD](L0-platform/rcmg-simd.md) |
-| [rcmg-gpu](../../crates/rcmg-gpu/src/lib.rs) | 可选设备、缓冲区与计算后端接口；后端支持需单独验证 | [GPU](L0-platform/rcmg-gpu.md) |
-| [rcmg-ffi](../../crates/rcmg-ffi/src/lib.rs) | C、Python 与显式 JavaScript 绑定，转换数据后调用原内核 | [语言绑定](L0-platform/rcmg-ffi.md) |
+| [rcmg-spatial](../../crates/rcmg-spatial/src/lib.rs) | BVH、KD/Octree 的组织、更新，射线/盒候选和预算遍历 / BVH, KD/Octree construction/updates, ray/box candidates and budgeted traversal | [Spatial](../../crates/rcmg-spatial/README.md) |
+| [rcmg-collision](../../crates/rcmg-collision/src/lib.rs) | 宽/窄相、连续碰撞、接触和干涉 / broad/narrow phase, continuous collision, contacts and interference | [Collision](../../crates/rcmg-collision/README.md) |
 
-## 维护
+空间索引组织候选，几何核完成实际判定，领域提供数据投影及专有规则。候选查询成功不能代替精确命中、全部接触或完整 CCD 验收。
 
-先更新原架构中对应职责，再修改该子库接口与设计。根 facade 只装配，不承载算法；绑定与领域代码只做必要投影。新增示例记录到单一 `docs/examples/catalog.json`，以实际输出及独立参考结果验收，不通过设计页的勾选计数推断完成。
+Spatial indexes organize candidates, geometry kernels decide actual relations, and domains supply projections/rules. Successful candidate queries do not certify exact hits, all contacts or complete CCD.
 
-历史资料入口见[文档索引](../README.md)。本页不恢复已淘汰的 `MODULE-INDEX.md` 或从历史总稿生成另一份模块规范。
+## 数值与约束 / Numerics and constraints
+
+| Crate / source | 数据结构与算法 / Data structures and algorithms | 设计 / Design |
+| --- | --- | --- |
+| [rcmg-scalar](../../crates/rcmg-scalar/src/lib.rs) | 标量函数、容差、向外舍入 Interval64、Expansion64 和有界精确符号求根 / scalar functions, tolerances, outward intervals, expansions and bounded exact-sign root isolation | [Scalar](../../crates/rcmg-scalar/README.md) |
+| [rcmg-linalg](../../crates/rcmg-linalg/src/lib.rs) | checked SVD/对称特征分解、线性求解、秩和收敛诊断 / checked SVD/symmetric eigensolvers, linear solving, rank and convergence diagnostics | [Linear algebra](../../crates/rcmg-linalg/README.md) |
+| [rcmg-calculus](../../crates/rcmg-calculus/src/lib.rs) | 微分、积分、自动微分、ODE 和事件 / differentiation, integration, automatic differentiation, ODEs and events | [Calculus](../../crates/rcmg-calculus/README.md) |
+| [rcmg-stats](../../crates/rcmg-stats/src/lib.rs) | 分布、统计量、采样和统计检验 / distributions, statistics, sampling and tests | [Statistics](../../crates/rcmg-stats/README.md) |
+| [rcmg-tensor](../../crates/rcmg-tensor/src/lib.rs) | 多维数组、索引、广播和张量运算 / multidimensional arrays, indexing, broadcasting and tensor operations | [Tensor](../../crates/rcmg-tensor/README.md) |
+| [rcmg-optim](../../crates/rcmg-optim/src/lib.rs) | 优化、非线性最小二乘、局部精化和求解策略 / optimization, nonlinear least squares, local refinement and solver strategies | [Optimization](../../crates/rcmg-optim/README.md) |
+| [rcmg-constraints](../../crates/rcmg-constraints/src/lib.rs) | 几何/运动/接触约束数据、求解和诊断 / geometric, motion and contact constraints, solving and diagnostics | [Constraints](../../crates/rcmg-constraints/README.md) |
+
+## 领域适配 / Domain adapters
+
+| Crate / source | 数据结构与算法 / Data structures and algorithms | 设计 / Design |
+| --- | --- | --- |
+| [rcmg-game](../../crates/rcmg-game/src/lib.rs) | 变换、相机、视锥、采样和程序生成适配 / transforms, cameras, frusta, sampling and procedural generation | [Game](../../crates/rcmg-game/README.md) |
+| [rcmg-physics](../../crates/rcmg-physics/src/lib.rs) | 刚体、积分、岛、休眠和物理世界 / rigid bodies, integration, islands, sleeping and physics worlds | [Physics](../../crates/rcmg-physics/README.md) |
+| [rcmg-cad](../../crates/rcmg-cad/src/lib.rs) | 精确几何、特征、装配、制造和交换格式 / exact geometry, features, assembly, manufacturing and exchange formats | [CAD](../../crates/rcmg-cad/README.md) |
+| [rcmg-ai](../../crates/rcmg-ai/src/lib.rs) | 点云和可选可微分/神经几何接口 / point clouds and optional differentiable/neural geometry interfaces | [AI geometry](../../crates/rcmg-ai/README.md) |
+| [rcmg-robot](../../crates/rcmg-robot/src/lib.rs) | 运动学、动力学、规划和控制 / kinematics, dynamics, planning and control | [Robotics](../../crates/rcmg-robot/README.md) |
+| [rcmg-bim](../../crates/rcmg-bim/src/lib.rs) | IFC、空间关系、工程量和文件适配 / IFC, spatial relationships, quantity calculations and file adapters | [BIM](../../crates/rcmg-bim/README.md) |
+| [rcmg-autonomous](../../crates/rcmg-autonomous/src/lib.rs) | 感知、定位、规划、控制和地图相关计算 / perception, localization, planning, control and map computations | [Autonomous systems](../../crates/rcmg-autonomous/README.md) |
+
+以上是计算库边界，不是完整 CAD、BIM、游戏或机器人产品。文件 IO、宿主交互、实时调度和生产精度/性能须分别验证。
+
+These are computational-library boundaries, not complete CAD/BIM/game/robotics products. File IO, host interaction, realtime scheduling, production accuracy and performance require separate validation.
+
+## 平台与绑定 / Platforms and bindings
+
+| Crate / source | 数据结构与算法 / Data structures and algorithms | 设计 / Design |
+| --- | --- | --- |
+| [rcmg-simd](../../crates/rcmg-simd/src/lib.rs) | SIMD 类型与平台分派；未实现指令路径的平台采用原标量回退 / SIMD types and dispatch, with defined scalar fallbacks | [SIMD](../../crates/rcmg-simd/README.md) |
+| [rcmg-gpu](../../crates/rcmg-gpu/src/lib.rs) | 设备、缓冲区和计算接口；含占位后端，非已验 GPU 加速 / device, buffer and compute interfaces; includes placeholder backends, not validated GPU acceleration | [GPU](../../crates/rcmg-gpu/README.md) |
+| [rcmg-ffi](../../crates/rcmg-ffi/src/lib.rs) | C、Python 和显式 JavaScript 绑定；仅适配数据后调用原核 / C, Python and explicit JavaScript bindings over the original kernels | [FFI](../../crates/rcmg-ffi/README.md) |
+
+Rust 原生、Rust 编译到 WASM、7 个 JS API 和 6 类 Web 示例是不同覆盖范围，不从一个推导另一个。平台支持见[接入说明](../WEB_AND_RUST_USAGE.md)。
+
+Native Rust, Rust targeting WASM, seven JS APIs and six Web labs have different coverage. One does not establish the others. See the [integration guide](../WEB_AND_RUST_USAGE.md).
+
+## 维护 / Maintenance
+
+变更先确定唯一模块归属、数据合同、单位、容差、预算和错误语义，再补独立参考结果与实际消费者。新增示例只登记到原 `docs/examples/catalog.json`，不在设计页复建完成率。历史资料见[文档索引](../README.md)。
+
+For changes, establish ownership, data contracts, units, tolerances, budgets and error semantics, then verify independent references and real consumers. Register examples in the existing catalog; do not duplicate progress ledgers in design pages. See the [documentation index](../README.md) for historical material.

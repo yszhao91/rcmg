@@ -1,89 +1,54 @@
 # rcmg-physics
 
-物理仿真适配层 - 提供刚体动力学、约束求解、碰撞响应等物理仿真功能。
+提供刚体状态、积分、约束岛、材质混合、休眠与一个基础 PhysicsWorld；另外提供有明确 SI 单位的光伏直射功率计算。当前世界调度有具体形状限制。
 
-## 功能特性
+[设计职责导航](https://github.com/yszhao91/rcmg/blob/HEAD/docs/modules/L5-domains/rcmg-physics.md) · [源码入口](src/lib.rs) · [RCMG 安装与平台说明](https://yszhao91.github.io/rcmg/guide.html)
 
-- **刚体动力学** - 质量属性、惯性张量、运动状态
-- **物理世界管理** - 多刚体系统、碰撞检测、约束求解
-- **数值积分器** - 欧拉法、RK4、Verlet、辛算法
-- **约束系统** - 关节约束、接触约束、PGS/TGS 求解器
-- **材质系统** - 摩擦系数、恢复系数、密度
-- **休眠系统** - 自动休眠和唤醒优化性能
-- **岛屿分组** - Union-Find 算法实现并行求解
-
-## 快速开始
+## 最小调用
 
 ```rust
-use rcmg_physics::{PhysicsWorld, RigidBody, Integrator, IntegratorType};
-
-// 创建物理世界
-let mut world = PhysicsWorld::new();
-
-// 创建刚体
-let mut body = RigidBody::new();
-body.set_mass(1.0);
-body.set_position([0.0, 10.0, 0.0]);
-
-// 添加到世界
-let body_id = world.add_body(body);
-
-// 设置积分器
-world.set_integrator(IntegratorType::RK4);
-
-// 仿真步进
-let dt = 1.0 / 60.0; // 60 FPS
-world.step(dt);
+use rcmg_physics::photovoltaic::direct_panel_power_w;
+use rcmg_core::XYZ;
+let watts = direct_panel_power_w(
+    XYZ::new(0.0, -1.0, 0.0), XYZ::new(0.0, 1.0, 0.0),
+    1000.0, 2.0, 0.2, 0.25,
+).expect("有效直射输入");
+assert_eq!(watts, 300.0);
 ```
 
-## 核心 API
+输入依次为光传播方向、外法线、W/m²、m²、效率与遮挡比例；返回 W。
 
-### 刚体 (RigidBody)
+片段展示当前公开签名；集成项目还需按 [Cargo.toml](Cargo.toml) 声明直接使用的依赖。完整函数签名以 Rustdoc 为准。
 
-```rust
-use rcmg_physics::RigidBody;
+## 数据结构与实际能力
 
-let mut body = RigidBody::new();
-body.set_mass(10.0);
-body.set_position([0.0, 5.0, 0.0]);
-body.set_velocity([1.0, 0.0, 0.0]);
-body.apply_force([0.0, -9.8, 0.0]); // 重力
-```
+本 README 是该模块能力与使用边界的规范入口；完整签名由源码生成的 Rustdoc 维护。
 
-### 物理世界 (PhysicsWorld)
+| 用途 | 数据结构 / API | 实现范围 | Owner |
+|---|---|---|---|
+| 刚体状态 | `RigidBody` | 位置、旋转、速度、力/力矩、质量和惯性 | [源码](src/rigidbody.rs) |
+| 积分与世界 | `Integrator`、`IntegratorType`、`PhysicsWorld` | 积分、重力、接触约束生成、求解与休眠更新 | [源码](src/world.rs) |
+| 约束组织 | `IslandBuilder`、`Island` | 按连接关系组织约束岛，调用 Constraints 顺序冲量求解 | [源码](src/island.rs) |
+| 材质与休眠 | `PhysicsMaterial`、`MaterialCombineMode`、`SleepConfig/State/Tracker` | 接触参数混合与睡眠状态管理 | [源码](src/lib.rs) |
+| 直射光伏 | `direct_panel_power_w`、`PanelPowerError` | 单面板直流功率、背光/掠射、输入域和范围错误 | [源码](src/photovoltaic.rs) |
 
-```rust
-use rcmg_physics::PhysicsWorld;
+## 输入、结果与能力边界
 
-let mut world = PhysicsWorld::new();
-world.set_gravity([0.0, -9.8, 0.0]);
-world.add_body(body);
-world.step(0.016); // 仿真一帧
-```
+- `PhysicsWorld::detect_collisions` 当前将所有刚体按半径 1 的球处理；若索引 0 为静态体，还将其作为简化地面。不能用于任意网格/胶囊/凸体的自动碰撞世界。
+- 当前岛内求解仍是顺序遍历；存在岛数据结构不等于已有并行调度器。默认世界也不是连续碰撞、软体或流体求解系统。
+- 世界使用 `Vec` 索引关联约束；删除刚体后的引用维护需要调用者谨慎处理，不能将索引当稳定全局 ID。
+- `step(dt)` 接受时间步，调用者应使用与力、质量、长度一致的单位与有效步长；它没有自动把任意调用变成固定步长/稳定性保证。
+- 光伏入口明确使用 SI：直射辐照度 W/m²、面积 m²、功率 W，方向有限非零、效率与遮挡比例在 `[0,1]`。接入其他长度单位时仅在边界换算面积。
+- 光伏函数不建模散射、反照、温度或局部遮挡串联失配；这些是外部环境/电路模型的职责。
 
-### 材质系统
+## 示例与平台
 
-```rust
-use rcmg_physics::{PhysicsMaterial, MaterialCombineMode};
+[physics_simple.rs](https://github.com/yszhao91/rcmg/blob/HEAD/examples/physics_simple.rs) 是基础刚体示例。目录登记过编译检查，尚无该例的独立运行或网页验收；不能将其当作复杂形状世界的覆盖。
 
-let material = PhysicsMaterial {
-    friction: 0.5,
-    restitution: 0.3,
-    density: 1000.0,
-    combine_mode: MaterialCombineMode::Average,
-};
-```
+默认 `std`；约束和数值能力依赖现有 Constraints、Spatial、Calculus 等库。此包不等于 Xor 产品中所有物理后端。
 
-## 依赖关系
+[示例目录](https://github.com/yszhao91/rcmg/blob/HEAD/docs/examples/README.md)区分源码、编译、实际运行、交互和公开部署；其 [catalog.json](https://github.com/yszhao91/rcmg/blob/HEAD/docs/examples/catalog.json) 是状态来源。本页不复制完成率或累计测试数量。
 
-- `rcmg-core` - 核心数学类型
-- `rcmg-linalg` - 线性代数
-- `rcmg-calculus` - 数值积分
-- `rcmg-spatial` - 空间数据结构
-- `rcmg-constraints` - 约束求解
+## 许可
 
-## 参考资料
-
-- [Game Physics Engine Development](https://www.crcpress.com/Game-Physics-Engine-Development/Millington/p/book/9780123819765)
-- [Rapier Physics Engine](https://rapier.rs/)
-- [Box2D Documentation](https://box2d.org/documentation/)
+[MIT](https://github.com/yszhao91/rcmg/blob/HEAD/LICENSE-MIT) 或 [Apache-2.0](https://github.com/yszhao91/rcmg/blob/HEAD/LICENSE-APACHE)；第三方资料保留各自声明。

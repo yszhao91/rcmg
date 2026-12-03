@@ -1,6 +1,7 @@
 //! PyTorch 互操作
 //!
-//! 提供 RCMG Tensor 与 PyTorch Tensor 之间的零拷贝转换
+//! 提供 RCMG Tensor 与 PyTorch 的转换接线；当前 RCMG/NumPy 边界包含复制。
+//! NumPy 与 PyTorch 可能共享中间数组，不代表原 RCMG 存储端到端零拷贝。
 
 use crate::python::PyTensor;
 use pyo3::prelude::*;
@@ -10,7 +11,7 @@ use pyo3::types::{PyDict, PyModule};
 pub struct PyTorchInterop;
 
 impl PyTorchInterop {
-    /// 将 RCMG Tensor 转换为 PyTorch Tensor（零拷贝）
+    /// 将 RCMG Tensor 转换为 PyTorch Tensor（包含 RCMG 数据复制）
     ///
     /// # 参数
     /// - `py`: Python 解释器
@@ -28,7 +29,7 @@ impl PyTorchInterop {
     /// # 创建 RCMG Tensor
     /// rcmg_tensor = rcmg.Tensor([2, 3], [1.0, 2.0, 3.0, 4.0, 5.0, 6.0])
     ///
-    /// # 转换为 PyTorch Tensor（零拷贝）
+    /// # 转换为 PyTorch Tensor（包含 RCMG 数据复制）
     /// torch_tensor = rcmg_tensor.to_torch()
     /// ```
     pub fn to_torch<'py>(py: Python<'py>, tensor: &PyTensor) -> PyResult<&'py PyAny> {
@@ -40,7 +41,7 @@ impl PyTorchInterop {
         let data = tensor.to_list();
 
         // 创建 PyTorch Tensor
-        // 注意：这里使用 from_numpy 实现零拷贝
+        // from_numpy 可共享中间 NumPy 数组，但 to_numpy 已复制原 RCMG 数据。
         #[cfg(feature = "numpy")]
         {
             let numpy_array = tensor.to_numpy(py)?;
@@ -57,7 +58,7 @@ impl PyTorchInterop {
         }
     }
 
-    /// 从 PyTorch Tensor 创建 RCMG Tensor（零拷贝）
+    /// 从 PyTorch Tensor 创建 RCMG Tensor（包含 RCMG 数据复制）
     ///
     /// # 参数
     /// - `torch_tensor`: PyTorch Tensor
@@ -74,13 +75,13 @@ impl PyTorchInterop {
     /// # 创建 PyTorch Tensor
     /// torch_tensor = torch.tensor([[1.0, 2.0, 3.0], [4.0, 5.0, 6.0]])
     ///
-    /// # 转换为 RCMG Tensor（零拷贝）
+    /// # 转换为 RCMG Tensor（包含 RCMG 数据复制）
     /// rcmg_tensor = rcmg.Tensor.from_torch(torch_tensor)
     /// ```
     pub fn from_torch(torch_tensor: &PyAny) -> PyResult<PyTensor> {
         #[cfg(feature = "numpy")]
         {
-            // 使用 numpy() 方法实现零拷贝
+            // numpy() 可暴露 PyTorch 的数组；from_numpy 随后复制到 RCMG 存储。
             let numpy_array = torch_tensor.call_method0("numpy")?;
             PyTensor::from_numpy(numpy_array)
         }
@@ -97,7 +98,7 @@ impl PyTorchInterop {
         }
     }
 
-    /// 检查是否支持零拷贝
+    /// 查询 numpy feature 是否启用；历史函数名不证明端到端零拷贝。
     ///
     /// # 返回
     /// 如果启用了 numpy 特性，返回 true
@@ -109,7 +110,7 @@ impl PyTorchInterop {
 /// 为 PyTensor 添加 PyTorch 互操作方法
 #[pymethods]
 impl PyTensor {
-    /// 转换为 PyTorch Tensor（零拷贝）
+    /// 转换为 PyTorch Tensor（包含 RCMG 数据复制）
     ///
     /// # 示例
     ///
@@ -124,7 +125,7 @@ impl PyTensor {
         PyTorchInterop::to_torch(py, self)
     }
 
-    /// 从 PyTorch Tensor 创建 RCMG Tensor（零拷贝）
+    /// 从 PyTorch Tensor 创建 RCMG Tensor（包含 RCMG 数据复制）
     ///
     /// # 示例
     ///
@@ -156,7 +157,7 @@ pub fn torch_available(py: Python) -> bool {
     PyModule::import(py, "torch").is_ok()
 }
 
-/// 检查是否支持零拷贝
+/// 查询 numpy feature 是否启用；历史函数名不证明端到端零拷贝。
 ///
 /// # 示例
 ///
@@ -164,7 +165,7 @@ pub fn torch_available(py: Python) -> bool {
 /// import rcmg
 ///
 /// if rcmg.supports_zero_copy():
-///     print("Zero-copy is supported")
+///     print("NumPy interop feature is enabled; RCMG conversion copies data")
 /// ```
 #[pyfunction]
 pub fn supports_zero_copy() -> bool {

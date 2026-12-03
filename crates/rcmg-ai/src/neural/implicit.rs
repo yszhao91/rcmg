@@ -1,13 +1,13 @@
 //! 隐式几何表示
 //!
-//! 使用神经网络表示 3D 几何（SDF、占用场、密度场）
+//! 简单 MLP 的 CPU 前向查询及位置编码；默认零权重，无训练器或预训练几何。
 
 use rcmg_core::XYZ;
 
 #[cfg(not(feature = "std"))]
 use alloc::{vec, vec::Vec};
 
-/// 多层感知机（MLP）层
+/// 可手动设置权重的 MLP 前向层；构造时权重/偏置为零，不含训练过程。
 #[derive(Clone, Debug)]
 pub struct MLPLayer {
     /// 权重矩阵（输出维度 × 输入维度）
@@ -68,7 +68,7 @@ pub fn tanh(x: f32) -> f32 {
 
 /// 隐式 SDF 网络
 ///
-/// 使用 MLP 表示有向距离场
+/// 将坐标映射为一个标量；SDF 含义依赖调用方提供的权重，不自动保证距离性质。
 #[derive(Clone, Debug)]
 pub struct ImplicitSDFNetwork {
     /// MLP 层

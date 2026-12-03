@@ -1,175 +1,37 @@
-# rcmg-ffi
+# rcmg-ffi：C、Python 与有限 JavaScript 绑定
 
-外部语言绑定 - C/Python/JavaScript FFI
+更新：2026-12-03。以下是当前源码入口与合同核对，不是全库完成率或本次重新运行测试的声明。
 
-## 功能特性
+语言绑定仅负责数组/对象合同、调用原 RCMG 内核和传递错误，不是全库自动绑定。C、Python 和 JavaScript 是三个分别验收的调用面。
 
-- **C ABI**: 稳定的 C 语言接口
-- **Python 绑定**: 通过 PyO3 提供 Python 接口
-- **PyTorch 互操作**: 零拷贝转换（需要 numpy 特性）
-- **JavaScript 绑定**: `javascript` feature 通过 wasm-bindgen 暴露线段最近点证书、平面多孔三角化。其余 Rust API 尚未绑定；详见 [Rust/Web 使用边界](../../docs/WEB_AND_RUST_USAGE.md)。
+## 当前实现与使用入口
 
-## Python 绑定
+| 能力 | 公开类型、行为与数据合同 | 唯一实现入口 |
+| --- | --- | --- |
+| C ABI | `c_api` 暴露 `CVec3`、`CVec4`、`CMat4`、`CQuat` 及对应函数。跨语言布局以该模块的 `repr(C)` 和导出签名为准。 | [源码](src/c_api.rs) |
+| Python | `python` feature 启用 PyO3 0.20；模块注册 `PyVec3`、`PyMat4`、`PyQuat`、`PyTensor` 和互操作查询函数。 | [源码](src/python/mod.rs) |
+| 线段最近点 | `segmentClosestPair(endpoints, tolerance)`：12 个 f64 坐标、4 个容差，返回 11 个数（参数、最近点、平方距离上下界、坐标误差界）。 | [源码](src/javascript.rs) |
+| 带孔三角化 | `triangulatePolygon(coordinates, ringEnds, distanceTolerance, maxWork)`：f64 XY、u32 累计环末索引；外环在前，返回原点索引三元组。 | [源码](src/javascript/geometry.rs) |
+| 矩阵与曲线 | `transformPoints4(matrix, points, maxWork)` 使用列主序 4×4 与 XYZW，不自动透视除法；`sampleBezier3(controls, parameters, maxWork)` 采样四点三次 Bezier，参数在 [0,1]。 | [源码](src/javascript/matrix.rs) |
+| 空间索引 | `queryBvh(bounds, query, maxNodes, maxCandidates)` 构造并查询原 f32 BVH；f64 是传输类型，坐标必须无损往返 f32 且绝对值 ≤ f32::MAX/4。最多 4096 盒。 | [源码](src/javascript/spatial.rs) |
+| 多项式 | `isolatePolynomialRoots(coefficients, interval, tolerances, maxDepth)` 和 `samplePolynomial(coefficients, parameters, maxWork)` 使用升幂系数，最多八次。隔离报告保留收敛/深度限制身份。 | [源码](src/javascript/polynomial.rs) |
 
-### 安装
+## 适用边界
 
-#### 从源码安装
+- JavaScript 当前共 7 个显式导出，覆盖 6 类演示；不包含通用 NURBS 编辑、曲面/CAD/装配/约束全量 JS API。精确数组布局、数量上限和错误入口见 `src/javascript.rs`。
+- JS 输入输出经过数组复制；同步计算预算是原核的工作项，不是毫秒或所有内部分配上限。BVH 构造是有输入上限的原子步骤，大任务宜由宿主放入 Web Worker。
+- NumPy/PyTorch 互操作并非 RCMG 存储端到端零拷贝：`to_numpy` 使用 `PyArray::from_slice`，`from_numpy` 使用 `to_vec`。`supports_zero_copy()` 当前只查询 numpy feature，不能证明共享同一 RCMG 内存。
+- C ABI、Python、NumPy 的编译/运行结果须单列；JavaScript 浏览器通过不能替代这些平台验收。
+- Python 张量适配当前不可作为可用入口：`python/tensor.rs` 使用 `Tensor<f32>`、`Tensor::new` 并把 `zeros` 当作 Result，当前 rcmg-tensor 是非泛型 Tensor 且这些签名不同。这是已确认的源码接口不一致，须先修正适配并独立验收，不属于此次已验 Rust/WASM/TS 消费合同；本次没有运行 Python 构建。
 
-```bash
-# 安装 maturin（Python 包构建工具）
-pip install maturin
+## Rust、FFI 与 Web
 
-# 开发模式安装（推荐）
-cd crates/rcmg-ffi
-maturin develop --features python,numpy
+Rust：默认 features 为空，C ABI 仍可见。Python/NumPy：依赖宿主 Python，与浏览器分离。JS/Web：`javascript` 使用锁定 wasm-bindgen 0.2.118，七接口均复用原核；可运行演示和对应证据见统一示例目录。WASM 编译成功不等于其余 Rust API 自动成为 JS API。
 
-# 生产模式安装
-maturin build --release --features python,numpy
-pip install target/wheels/rcmg-*.whl
-```
+依赖与 features 以 [Cargo.toml](Cargo.toml) 为准；接入步骤见 [Rust/Web 指南](https://yszhao91.github.io/rcmg/guide.html)。本说明不把版本字段当成 crates.io 已发布证明。
 
-### 基础使用
+## 可核验依据
 
-```python
-import rcmg
+[JS 布局与准入](src/javascript.rs)、[NumPy 数据复制](src/python/tensor.rs)、[JS 独立解析测试](src/javascript/labs_tests.rs)、[绑定依赖](Cargo.toml)。这些是实现或测试源码入口，存在测试不等于本次已执行；实际 Native、WASM、Node、浏览器证据按 [示例目录](https://github.com/yszhao91/rcmg/blob/main/docs/examples/catalog.json) 分项记录。没有演示也不等于对应 Rust 能力未实现。
 
-# 创建 3D 向量
-v1 = rcmg.Vec3(1.0, 2.0, 3.0)
-v2 = rcmg.Vec3(4.0, 5.0, 6.0)
-v3 = v1 + v2
-print(f"v1 + v2 = {v3}")  # Vec3(5.0, 7.0, 9.0)
-
-# 创建 4x4 矩阵
-mat = rcmg.Mat4.identity()
-mat = mat.translate(rcmg.Vec3(1.0, 2.0, 3.0))
-
-# 创建四元数
-q = rcmg.Quat.from_axis_angle(rcmg.Vec3(0.0, 1.0, 0.0), 1.57)
-
-# 创建张量
-tensor = rcmg.Tensor([2, 3], [1.0, 2.0, 3.0, 4.0, 5.0, 6.0])
-print(f"shape: {tensor.shape}")  # [2, 3]
-print(f"sum: {tensor.sum()}")    # 21.0
-```
-
-### PyTorch 互操作
-
-```python
-import rcmg
-import torch
-
-# RCMG Tensor → PyTorch Tensor（零拷贝）
-rcmg_tensor = rcmg.Tensor([2, 3], [1.0, 2.0, 3.0, 4.0, 5.0, 6.0])
-torch_tensor = rcmg_tensor.to_torch()
-print(torch_tensor)  # tensor([[1., 2., 3.], [4., 5., 6.]])
-
-# PyTorch Tensor → RCMG Tensor（零拷贝）
-torch_tensor = torch.tensor([[1.0, 2.0, 3.0], [4.0, 5.0, 6.0]])
-rcmg_tensor = rcmg.Tensor.from_torch(torch_tensor)
-print(rcmg_tensor.shape)  # [2, 3]
-
-# 检查 PyTorch 是否可用
-if rcmg.torch_available():
-    print("PyTorch is available")
-
-# 检查是否支持零拷贝
-if rcmg.supports_zero_copy():
-    print("Zero-copy is supported")
-```
-
-### NumPy 互操作
-
-```python
-import rcmg
-import numpy as np
-
-# RCMG Tensor → NumPy Array
-rcmg_tensor = rcmg.Tensor([2, 3], [1.0, 2.0, 3.0, 4.0, 5.0, 6.0])
-numpy_array = rcmg_tensor.to_numpy()
-print(numpy_array)  # [[1. 2. 3.] [4. 5. 6.]]
-
-# NumPy Array → RCMG Tensor
-numpy_array = np.array([[1.0, 2.0, 3.0], [4.0, 5.0, 6.0]])
-rcmg_tensor = rcmg.Tensor.from_numpy(numpy_array)
-print(rcmg_tensor.shape)  # [2, 3]
-```
-
-## 测试
-
-### 运行 Python 测试
-
-```bash
-# PyTorch 互操作测试
-python crates/rcmg-ffi/tests/test_pytorch.py
-```
-
-### 运行 Rust 测试
-
-```bash
-cargo test -p rcmg-ffi --features python,numpy
-```
-
-## 性能
-
-### 零拷贝优化
-
-启用 `numpy` 特性后，RCMG Tensor 与 PyTorch/NumPy 之间的转换使用零拷贝优化：
-
-- **RCMG → PyTorch**: 通过 NumPy 数组共享内存
-- **PyTorch → RCMG**: 通过 NumPy 数组共享内存
-- **性能验证**: 需在实际 Python/NumPy/PyTorch 版本与目标负载上测量，不承诺固定倍数。
-
-### 基准测试
-
-```python
-import rcmg
-import torch
-import time
-
-# 创建大张量 (1000x1000)
-size = 1000
-data = [float(x) for x in range(size * size)]
-rcmg_tensor = rcmg.Tensor([size, size], data)
-
-# 测试转换性能
-start = time.time()
-torch_tensor = rcmg_tensor.to_torch()
-elapsed = time.time() - start
-
-print(f"转换 {size}x{size} 张量耗时: {elapsed*1000:.2f} ms")
-```
-
-## 特性标志
-
-- `python`: 启用 Python 绑定（需要 PyO3）
-- `numpy`: 启用 NumPy 互操作（需要 numpy 包）
-- `javascript`: 启用当前两项 JavaScript 几何绑定，不引入 Python/NumPy
-
-## 状态
-
-各语言分别验收；已有源码不等于当前环境已编译或执行通过。
-
-- [x] Vec3 绑定
-- [x] Mat4 绑定
-- [x] Quat 绑定
-- [x] Tensor 绑定
-- [x] NumPy 互操作（零拷贝）
-- [x] PyTorch 互操作（零拷贝）
-- [ ] 完整文档
-- [ ] 完整测试
-- [ ] 示例代码
-
-## 依赖
-
-- **pyo3**: Python 绑定框架
-- **numpy**: NumPy 互操作（可选）
-- **rcmg-core**: RCMG 核心类型
-- **rcmg-tensor**: RCMG 张量库
-
-## 注意
-
-只有启用 `python` / `numpy` 特性才需要对应 Python 环境；C ABI 默认构建与 `javascript` 特性不要求安装 Python。JavaScript 的 WASM 编译、Node 执行和浏览器执行分别核验。
-
-## 许可证
-
-MIT OR Apache-2.0
+许可见根 [MIT](https://github.com/yszhao91/rcmg/blob/main/LICENSE-MIT) / [Apache-2.0](https://github.com/yszhao91/rcmg/blob/main/LICENSE-APACHE)；第三方依赖按发布包所附原许可另核。

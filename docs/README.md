@@ -4,7 +4,7 @@ RCMG 提供数据结构和计算算法。查找接口先看源码与 Rustdoc；�
 
 | 需要什么 | 当前入口 | 内容边界 |
 | --- | --- | --- |
-| 快速接入 | [根 README](../README.md) | 定位、feature、Rust / WASM 最小调用 |
+| 快速接入 / Getting started | [中文 README](../README.md) · [English README](../README.en.md) | 定位、feature、Rust / WASM / TypeScript 调用 |
 | 按问题选模块 | [27 个子库分类](modules/README.md) | 每个子库的职责、源码入口及设计说明 |
 | 示例及完成度 | [统一示例目录](examples/catalog.json) | 唯一当前状态：用例、调用面、覆盖、待验项及证据引用 |
 | 平台与调用合同 | [Rust / Web 接入边界](WEB_AND_RUST_USAGE.md) | Rust/WASM 与显式 JS 绑定、宿主职责、复验方法 |
@@ -27,6 +27,8 @@ VitePress 已接入原正文、目录和六类真实 WASM 实验，替换自建�
 
 ## 历史材料
 
-[模块健康检查](MODULE-HEALTH-CHECK.md)及带 `REPORT`、`SUMMARY`、`COMPLETION`、`STAGE`、`AUDIT` 或 `需求书` 名称的旧文档用于追溯。当时的测试数、完成率和预测不得直接当作当前状态；以具体日期和原输入理解其结论。
+Xor 研发源树中具名的旧状态表、阶段报告和旧格式草案保留原件供追溯，不随独立 RCMG 发布。筛选规则由发布工具的 `documentation.py` 明确列举，不按泛化关键词删除新文档。旧表中既有把标量、trait 写成空壳的低估，也有把 GPU 后端或少量测试概括为完整能力的高估，均不能用于判断当前实现。
+
+Current public documentation describes source interfaces and their limits. Internal historical status snapshots are retained upstream, but are not distributed as current capability documentation. Missing examples or fresh validation do not mean a Rust implementation is absent.
 
 旧报告引用而现已不存在的临时比较稿不再补造。当前使用入口集中在本页、根 README、模块索引与统一示例目录；历史架构论证仍留在原文档中。

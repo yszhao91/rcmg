@@ -120,6 +120,26 @@ assert_eq!(frame.to_global(XYZ::ZERO), frame.origin);
 
 不要访问不存在的 `frame.axes` 或 `frame.translation`。二维 `CoordinateSystem2::rotated(angle)` 与三维坐标系是不同接口，不能按名称互相套用。装配领域操作查 [CAD 公共门面](../crates/rcmg-cad/src/api/mod.rs)，不在调用处复制装配求解或变换链。
 
+## checked 查询与报告入口
+
+下列是已经存在、旧概览容易漏列的公共入口。它们有各自的数据和终止合同，不与前面的便捷类型混用，也不构成全库符号清单。
+
+| 问题 | 当前入口 | 需要消费的合同 |
+| --- | --- | --- |
+| 线段到线段最近点 | [segment_pair::closest_segment_pair_checked](../crates/rcmg-geometry/src/segment_pair.rs) | 原端点/参数、平方距离保守区间、坐标误差；不是拓扑相交判据 |
+| f64 射线基础查询 | [ray_query::Ray3](../crates/rcmg-geometry/src/ray_query/ray.rs) 与 [查询导出](../crates/rcmg-geometry/src/ray_query/mod.rs) | `Ray3::new` 返回 Result，稳定归一化；坐标绝对值限 1e100，命中 distance 为长度，错误与 `Ok(None)` 未命中区分 |
+| 三角网格射线 | [ray_triangle_mesh](../crates/rcmg-geometry/src/ray_query/mesh.rs) | 查询预算、命中源三角身份与真实距离，不能丢弃停止/数值错误 |
+| 区间与多项式实根 | [Interval64](../crates/rcmg-scalar/src/interval.rs)、[Polynomial64 / isolate_real_roots](../crates/rcmg-scalar/src/polynomial/mod.rs) | 区间边界、误差、容量、深度限制和终止身份；估计值不替代隔离证书 |
+| 对称特征分解 | [Eigen2::try_new_symmetric](../crates/rcmg-linalg/src/eigen/fixed2.rs)、[Eigen3](../crates/rcmg-linalg/src/eigen/fixed3.rs) | 对称输入、迭代上限、容差、`SpectralDiagnostics` / `SpectralError` |
+| 稀疏求解 | [solve_sparse_system 与迭代入口](../crates/rcmg-linalg/src/sparse/mod.rs) | 矩阵结构/预条件器资格、终止报告、数值范围和工作区复用身份 |
+| 曲线拟合 | [fitting 三入口](../crates/rcmg-curve/src/fitting.rs) | `Result<FitResult<T>,FitError<T>>`；error 为 RMS，max_error 为最大样本距离，并非连续 Hausdorff 界 |
+| 曲线求交 | [CurveIntersectionReport](../crates/rcmg-curve/src/intersection/types.rs) | 已复验交点和未决参数区域分开；未决不等于无交点 |
+| NURBS 解析微分 | [evaluate_nurbs_surface_jet](../crates/rcmg-surface/src/nurbs_differential.rs) | 当前作者 `NurbsSurface` 为 f32；原生 UV、有限正权重、范围与退化错误。点求值的 checked 函数在同模块内 |
+| 主曲率及方向 | [SurfaceAnalysis](../crates/rcmg-surface/src/analysis/curvature.rs) | Result、U×V 法向、成对的 k1/k2 与三维方向；脐点方向状态为 Indeterminate |
+| 自动微分与 ODE | [calculus 导出](../crates/rcmg-calculus/src/lib.rs) | 稀疏前向一/二阶微分、checked 差分、RK45 事件和 BDF DAE 各自的错误/终止报告 |
+
+通用容差由 [Tolerance](../crates/rcmg-scalar/src/tolerance.rs) 明确量纲；不能只传一个未说明单位的 epsilon 给所有算法。公开方法存在、数值边界已定义、特定测试通过和完整领域可投产须分别判断。所有 JS 导出及 f64 传输/f32 BVH 的区别见 [FFI 说明](../crates/rcmg-ffi/README.md)。
+
 ## 查询签名与生成 Rustdoc
 
 优先查对应 crate 的 `src/lib.rs` 导出，再进入上面的原实现链接核对签名。`rg` 可用于定位；不要依据“可能是包装类型”一类猜测访问私有字段。

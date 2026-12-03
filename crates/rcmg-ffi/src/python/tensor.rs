@@ -142,7 +142,7 @@ impl PyTensor {
         format!("Tensor(shape={:?}, data=[...])", self.inner.shape())
     }
 
-    /// Convert to NumPy array (zero-copy if possible)
+    /// 复制 RCMG 数据到 NumPy 数组；不是原存储的零拷贝视图。
     #[cfg(feature = "numpy")]
     pub fn to_numpy<'py>(&self, py: Python<'py>) -> PyResult<&'py PyAny> {
         use numpy::{PyArray, ToPyArray};
@@ -158,7 +158,7 @@ impl PyTensor {
         Ok(reshaped.into_py(py).into_ref(py))
     }
 
-    /// Create from NumPy array (zero-copy if possible)
+    /// 从 NumPy 数组复制数据创建 RCMG 张量，不共享原数组存储。
     #[cfg(feature = "numpy")]
     #[staticmethod]
     pub fn from_numpy(array: &PyAny) -> PyResult<Self> {

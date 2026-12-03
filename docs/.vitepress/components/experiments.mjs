@@ -3,10 +3,11 @@ import { experiments as original } from '@rcmg-demo/labs_cases.mjs';
 import { drawExperiment, resetCanvas } from '@rcmg-demo/labs_draw.mjs';
 import { segmentPresets, polygonPresets, defaultTolerance, segmentInput, polygonInput } from '@rcmg-demo/demo_inputs.mjs';
 import { drawSegments, drawPolygon } from '@rcmg-demo/demo_draw.mjs';
+import catalog from '../../examples/catalog.json';
 
 const geometry = [
   {
-    id: 'segments', title: '线段最近点与距离证书',
+    id: 'segments', api: 'segmentClosestPair', title: '线段最近点与距离证书',
     description: '四个 XYZ 端点；计算原空间最近点。固定斜投影中的重叠不代表三维相交。',
     presets: Object.fromEntries(Object.values(segmentPresets).map(p => [p.label, { points: p.points, tolerances: defaultTolerance }])),
     run(api, input) {
@@ -17,7 +18,7 @@ const geometry = [
     call: input => `rcmg.segmentClosestPair(new Float64Array(${JSON.stringify(input.points.flat())}), new Float64Array(${JSON.stringify(input.tolerances)}))`,
   },
   {
-    id: 'polygons', title: '带孔多边形三角化',
+    id: 'polygons', api: 'triangulatePolygon', title: '带孔多边形三角化',
     description: '原顶点索引与实际网格；孔不会因图示被填补。可编辑环、容差与工作预算。',
     presets: Object.fromEntries(Object.values(polygonPresets).map(p => [p.label, { rings: p.rings, epsilon: 1e-9, budget: 100000 }])),
     run(api, input) {
@@ -34,7 +35,16 @@ const geometry = [
     },
   },
 ];
-export const experiments = [...geometry, ...original.map(experiment => ({ ...experiment,
+const definitions = [...geometry, ...original.map(experiment => ({ ...experiment,
   draw: (canvas, input, output) => drawExperiment(canvas, experiment.id, input, output),
 }))];
+export const experiments = definitions.map(experiment => ({ ...experiment,
+  entry: catalog.examples.find(entry => entry.visual_url?.endsWith(`#${experiment.id}`)),
+}));
+export const categories = { foundation: '基础数值 / Foundation', numerics: '数值计算 / Numerics',
+  geometry: '几何与网格 / Geometry', algorithms: '空间与求解 / Algorithms', domains: '领域应用 / Domains',
+  platform: '平台接口 / Platform' };
+export function sourceUrl(source) {
+  return 'https://github.com/yszhao91/rcmg/blob/HEAD/' + source.path;
+}
 export { resetCanvas };

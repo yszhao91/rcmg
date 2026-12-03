@@ -1,162 +1,49 @@
 # rcmg-game
 
-专业游戏数学库 - 为游戏开发提供完整的数学工具集。
+面向游戏数据提供 TRS、相机/视锥、几何查询、插值、弹道、动画数学、噪声、散布与程序生成。复用 Core/Geometry/Mesh，不是独立渲染器或完整游戏引擎。
 
-## 功能特性
+[设计职责导航](https://github.com/yszhao91/rcmg/blob/HEAD/docs/modules/L5-domains/rcmg-game.md) · [源码入口](src/lib.rs) · [RCMG 安装与平台说明](https://yszhao91.github.io/rcmg/guide.html)
 
-### 核心系统
-- **Transform 系统** - TRS 变换、层级变换
-- **相机系统** - 透视相机、正交相机、视锥体裁剪
-- **插值系统** - 线性/球面/三次插值、缓动函数、SmoothDamp
-
-### 程序化内容生成 (PCG)
-- **地形生成** - 高度图、侵蚀模拟、分形地形
-- **迷宫生成** - 递归回溯算法
-- **洞穴生成** - 细胞自动机、Drunk Walk
-- **房间生成** - BSP 分割算法
-
-### 散布系统 (Scatter)
-- **密度场控制** - 基于纹理/噪声/规则的密度控制
-- **地形过滤** - 坡度/高度过滤
-- **避让系统** - 避开道路/建筑/水体
-- **聚类散布** - 自然聚类分布
-- **GPU 实例化** - 高性能渲染数据生成
-
-### 高级噪声
-- **Simplex 噪声** - 比 Perlin 更快，无方向性
-- **Worley/Cellular 噪声** - 细胞、裂纹效果
-- **Domain Warping** - 扭曲噪声域
-- **Ridged/Billow/Turbulence** - 山脊/云朵/湍流噪声
-- **噪声组合器** - 加法/乘法/混合
-
-### 图算法
-- **A* 寻路** - 启发式最短路径
-- **Dijkstra** - 最短路径算法
-- **Flow Field** - RTS 游戏寻路
-
-### 体积数据
-- **体素系统** - 3D 网格数据结构
-- **SDF (有向距离场)** - 隐式几何表示
-- **Marching Cubes** - 体素转网格算法
-
-### 采样算法
-- **分层采样** - Stratified Sampling
-- **蓝噪声采样** - Blue Noise
-- **Halton/Hammersley 序列** - 低差异序列
-- **Mitchell's Best Candidate** - 泊松盘采样
-
-### 物理数学
-- **弹道计算** - 抛物线、击中目标、飞行时间
-- **转向行为** - Seek/Flee/Pursue/Evade/Wander/PathFollow
-- **群体行为** - Separation/Cohesion/Alignment
-- **碰撞响应** - 反弹/滑动/摩擦/刚体碰撞
-- **弹簧-阻尼系统** - 物理模拟
-
-### 坐标系统
-- **坐标转换** - 世界↔屏幕、笛卡尔↔球坐标/柱坐标/极坐标
-- **投影变换** - 透视/正交投影
-
-### 三角形数学
-- **几何计算** - 面积、法线、重心、外心、内心
-- **重心坐标** - 纹理映射、插值必需
-- **点测试** - 点是否在三角形内
-- **最近点投影** - 点到三角形的最近点
-
-### 颜色空间
-- **颜色转换** - RGB ↔ HSV/HSL、线性 ↔ sRGB
-- **色调映射** - Reinhard/ACES/Uncharted 2（HDR 渲染）
-- **色温转换** - 色温转 RGB（6500K 标准白）
-
-### 动画系统
-- **动画曲线** - 关键帧动画、Hermite 插值
-- **双四元数** - 骨骼动画蒙皮（避免糖果包装问题）
-- **DLB (Dual Quaternion Linear Blending)** - 高质量蒙皮
-
-### 高级相交测试
-- **射线-三角形** - Möller-Trumbore 算法
-- **射线-圆柱** - 无限圆柱相交
-- **射线-胶囊体** - 角色碰撞常用
-- **射线-圆环** - Torus 相交
-- **射线-椭球** - 椭圆体相交
-- **射线-圆锥** - 锥体相交
-- **线段-线段最近点** - 最近点对计算
-
-## 快速开始
+## 最小调用
 
 ```rust
-use rcmg_game::*;
-
-// 程序化地形生成
-let mut terrain = TerrainGenerator::new(256, 256, 42);
-terrain.generate_height_map(4, 0.5, 2.0);
-terrain.apply_erosion(100, 0.3);
-
-// 植被散布
-let mut scatter = ScatterSystem::new(100, 100);
-scatter.set_density_noise(0.5, 4, 0.5);
-scatter.set_slope_filter(0.0, 30.0);
-let positions = scatter.generate_points(1000, 42);
-
-// 骨骼动画蒙皮
-let bone1 = DualQuat::from_rotation_translation(rotation1, translation1);
-let bone2 = DualQuat::from_rotation_translation(rotation2, translation2);
-let skinned = skin_vertex(vertex, &[bone1, bone2], &[0, 1], &[0.7, 0.3]);
-
-// 射线-三角形相交
-let ray = Ray::new(origin, direction);
-if let Some(t) = ray_triangle_intersection(&ray, v0, v1, v2) {
-    let hit_point = ray.origin + ray.direction * t;
-}
-
-// 颜色空间转换
-let hsv = rgb_to_hsv(Vec3::new(1.0, 0.5, 0.0));
-let tone_mapped = aces_tone_map(hdr_color);
+use rcmg_game::{Transform, Vec3};
+let transform = Transform::from_translation(Vec3::new(1.0, 2.0, 3.0));
+let matrix = transform.to_matrix();
+let _ = matrix;
 ```
 
-## 测试覆盖
+片段展示当前公开签名；集成项目还需按 [Cargo.toml](Cargo.toml) 声明直接使用的依赖。完整函数签名以 Rustdoc 为准。
 
-- **115 个测试全部通过**
-- **零警告编译**
-- **完整的功能覆盖**
+## 数据结构与实际能力
 
-## 性能特性
+本 README 是该模块能力与使用边界的规范入口；完整签名由源码生成的 Rustdoc 维护。
 
-- **零依赖** - 纯 Rust 实现
-- **SIMD 就绪** - 为 SIMD 优化预留接口
-- **内存高效** - 精心设计的数据结构
+| 用途 | 数据结构 / API | 实现范围 | Owner |
+|---|---|---|---|
+| 变换/相机 | `Transform`、`PerspectiveCamera`、`OrthographicCamera`、`Frustum` | TRS、矩阵与视锥构造；区分 clip depth 约定 | [源码](src/lib.rs) |
+| 几何查询 | 射线-三角形/胶囊/圆锥/圆柱/椭球/环面；线段最近点 | 游戏友好的入口；环面等复用公共几何求根核 | [源码](src/intersection.rs) |
+| 动画与运动 | 插值、Dual Quaternion、spring-damper、ballistics、steering | 姿态、平滑与运动计算 | [源码](src/lib.rs) |
+| PCG 与噪声 | `Maze`、`HeightMap`、洞穴/房间生成、noise/sampling | 确定种子的有限程序化数据生成与采样 | [源码](src/pcg.rs) |
+| 散布 | `DensityField`、`Scatterer`、`InstanceDataGenerator` | 密度/坡度/高度/避让过滤及实例数据生成 | [源码](src/scatter.rs) |
+| 体数据与基础图 | volume、graph、triangle、coordinate、color | 领域数据与计算；公共实现迁移按各 Owner 记录继续核对 | [源码](src/lib.rs) |
 
-## 依赖关系
+## 输入、结果与能力边界
 
-- `rcmg-core` - 核心数学类型（Vec3/Mat4/Quat）
-- `rcmg-geometry` - 几何类型（AABB/Ray/Plane）
+- `Transform` 存 TRS；空间位置、尺度、方向与相机坐标约定由同一消费者链保持一致。视锥构造必须选择正确的深度范围，不能把所有 API 的裁剪约定混用。
+- 射线环面入口是返回 `Result` 的六参数合同；调用者要传播无解与数值失败的区别，不能把所有错误转换成未命中。
+- `Scatterer` 与 `InstanceDataGenerator` 产生 CPU 数据，不代表已实现 GPU 实例绘制、材质、资源流式或完整 PCG 编辑工作流。
+- 高度图侵蚀、洞穴自动机和噪声是各自的有限模型，不是可直接替代所有地形系统的物理或精度保证。
+- 当前显式依赖 Core、Geometry 和 Mesh，不是“零依赖”；算法名称的覆盖不代表所有调用已完成统一 Owner 迁移。
 
-## 完整度评估
+## 示例与平台
 
-当前完整度：**95%**（对标 Unity.Mathematics、GLM、DirectXMath、Unreal FMath）
+当前统一目录没有 Game 独立 Rust example 或 JS 实验室。库中实现和测试可直接查阅；Core 的变换网页演示不应重复登记为 Game 全部能力的验收。
 
-已覆盖：
-- ✅ Transform 系统
-- ✅ 相机与视锥体
-- ✅ 插值与缓动
-- ✅ PCG（地形/迷宫/洞穴/房间）
-- ✅ 散布系统
-- ✅ 高级噪声
-- ✅ 图算法（A*/Dijkstra/Flow Field）
-- ✅ 体积数据（体素/SDF/Marching Cubes）
-- ✅ 采样算法
-- ✅ 物理数学
-- ✅ 坐标转换
-- ✅ 三角形数学
-- ✅ 颜色空间
-- ✅ 动画曲线
-- ✅ 双四元数
-- ✅ 高级相交测试
+当前没有自定义 Cargo feature。Web 使用时应区分 Rust 编译目标和额外 JS 绑定；这些游戏 API 尚未全部导出到 JS。
 
-## 参考资料
+[示例目录](https://github.com/yszhao91/rcmg/blob/HEAD/docs/examples/README.md)区分源码、编译、实际运行、交互和公开部署；其 [catalog.json](https://github.com/yszhao91/rcmg/blob/HEAD/docs/examples/catalog.json) 是状态来源。本页不复制完成率或累计测试数量。
 
-- [Unity Mathematics](https://docs.unity3d.com/Packages/com.unity.mathematics@1.2/manual/index.html)
-- [GLM (OpenGL Mathematics)](https://github.com/g-truc/glm)
-- [DirectXMath](https://docs.microsoft.com/en-us/windows/win32/dxmath/directxmath-portal)
-- [Unreal Engine Math](https://docs.unrealengine.com/5.0/en-US/API/Runtime/Core/Math/)
-- [Game Programming Patterns](https://gameprogrammingpatterns.com/)
-- [Real-Time Rendering](https://www.realtimerendering.com/)
+## 许可
+
+[MIT](https://github.com/yszhao91/rcmg/blob/HEAD/LICENSE-MIT) 或 [Apache-2.0](https://github.com/yszhao91/rcmg/blob/HEAD/LICENSE-APACHE)；第三方资料保留各自声明。
