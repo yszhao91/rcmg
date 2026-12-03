@@ -5,15 +5,16 @@ import { createHash } from 'node:crypto';
 import { regularFile } from './paths.mjs';
 
 export const maxBytes = 512 * 1024 * 1024;
-export async function resourceFiles(root) {
+export async function resourceFiles(root, packageRoot = null) {
   const required = ['api/rcmg/index.html', 'demos/pkg/rcmg_ffi.js', 'demos/pkg/rcmg_ffi_bg.wasm',
     'licenses/LICENSE-MIT', 'licenses/LICENSE-APACHE', 'build.json'];
   for (const path of required) await regularFile(root, path);
-  const wasm = await readFile(resolve(root, 'demos/pkg/rcmg_ffi_bg.wasm'));
+  const packagePath = name => packageRoot ? regularFile(packageRoot, name) : regularFile(root, `demos/pkg/${name}`);
+  const wasm = await readFile(await packagePath('rcmg_ffi_bg.wasm'));
   if (!WebAssembly.validate(wasm)) throw new Error('缺少有效 WASM 产物');
   const wasmExports = new Set(WebAssembly.Module.exports(new WebAssembly.Module(wasm))
     .filter(entry => entry.kind === 'function').map(entry => entry.name));
-  const binding = await readFile(resolve(root, 'demos/pkg/rcmg_ffi.js'), 'utf8');
+  const binding = await readFile(await packagePath('rcmg_ffi.js'), 'utf8');
   const paired = new Map([
     ['demos/pkg/rcmg_ffi_bg.wasm', createHash('sha256').update(wasm).digest('hex')],
     ['demos/pkg/rcmg_ffi.js', createHash('sha256').update(binding).digest('hex')],
@@ -38,7 +39,12 @@ export async function resourceFiles(root) {
       }
     }
   }
-  for (const folder of ['api', 'demos/pkg', 'licenses']) await walk(folder);
+  for (const folder of ['api', 'licenses', ...(!packageRoot ? ['demos/pkg'] : [])]) await walk(folder);
+  if (packageRoot) for (const name of ['rcmg_ffi.js', 'rcmg_ffi_bg.wasm', 'rcmg_ffi.d.ts', 'rcmg_ffi_bg.wasm.d.ts']) {
+    const source = await packagePath(name), path = `demos/pkg/${name}`;
+    const content = await readFile(source);
+    files.push({ source, path, bytes: content.length, sha256: paired.get(path) || createHash('sha256').update(content).digest('hex') });
+  }
   const bytes = files.reduce((sum, file) => sum + file.bytes, 0);
   if (bytes > maxBytes) throw new Error(`资源超过 512 MiB：${bytes}`);
   return files;

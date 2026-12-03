@@ -5,6 +5,15 @@ function chunks(values, width) {
   return Array.from({ length: values.length / width }, (_, i) => values.slice(i * width, i * width + 3));
 }
 export function spatialData(id, input, output) {
+  if (output?.scene) {
+    const lines = output.scene.lines.map(line => ({ ...line, dots: line.points.length < 16 }));
+    const triangles = output.scene.triangles;
+    const points = [...lines.flatMap(line => line.points), ...triangles.flat()];
+    if (!points.length || points.some(p => p.length !== 3 || p.some(x => !Number.isFinite(x)))) {
+      throw new Error('Invalid Rust example scene');
+    }
+    return { lines, triangles, boxes: [], points, dimension: output.scene.dimension };
+  }
   const lines = [], boxes = [];
   if (id === 'segments') {
     lines.push({ points: input.points.slice(0, 2), color: blue },

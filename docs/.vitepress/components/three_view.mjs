@@ -1,6 +1,7 @@
 // 临时文档显示后端。Three.js 只消费 Rust/WASM 回执，不进入 RCMG 的计算依赖。
 import { Scene, Color, PerspectiveCamera, WebGLRenderer, BufferGeometry, Float32BufferAttribute,
-  Line, LineBasicMaterial, Points, PointsMaterial, Box3, Box3Helper, Vector3, AxesHelper } from 'three';
+  Line, LineBasicMaterial, Points, PointsMaterial, Box3, Box3Helper, Vector3, AxesHelper,
+  Mesh, MeshNormalMaterial, DoubleSide, MOUSE } from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { spatialData, displayCoordinates } from './view_data.mjs';
 
@@ -15,6 +16,7 @@ export function createThreeView(canvas, host) {
   controls.minDistance = 0.1; controls.maxDistance = 30;
   let disposed = false;
   let center = new Vector3(), radius = 1;
+  let dimension = 3;
   const draw = () => {
     if (disposed) return;
     renderer.render(scene, camera);
@@ -37,7 +39,7 @@ export function createThreeView(canvas, host) {
     const halfVertical = camera.fov * Math.PI / 360;
     const halfHorizontal = Math.atan(Math.tan(halfVertical) * camera.aspect);
     const distance = radius * 1.15 / Math.sin(Math.min(halfVertical, halfHorizontal));
-    camera.position.copy(center).addScaledVector(new Vector3(1, 0.8, 1.4).normalize(), distance);
+    camera.position.copy(center).addScaledVector((dimension === 2 ? new Vector3(0, 0, 1) : new Vector3(1, 0.8, 1.4).normalize()), distance);
     controls.target.copy(center);
     controls.update(); draw();
   };
@@ -49,6 +51,8 @@ export function createThreeView(canvas, host) {
     update(id, input, output) {
       const data = spatialData(id, input, output), position = displayCoordinates(data.points);
       clear();
+      dimension = data.dimension || 3; controls.enableRotate = dimension !== 2;
+      controls.mouseButtons.LEFT = dimension === 2 ? MOUSE.PAN : MOUSE.ROTATE;
       const extent = new Box3().setFromPoints(data.points.map(p => new Vector3(...position(p))));
       center = extent.getCenter(new Vector3());
       radius = Math.max(extent.getSize(new Vector3()).length() * 0.5, 0.15);
@@ -65,6 +69,12 @@ export function createThreeView(canvas, host) {
       for (const box of data.boxes) {
         scene.add(new Box3Helper(new Box3(new Vector3(...position(box.points[0])),
           new Vector3(...position(box.points[1]))), box.color));
+      }
+      if (data.triangles?.length) {
+        const geometry = new BufferGeometry();
+        geometry.setAttribute('position', new Float32BufferAttribute(data.triangles.flatMap(t => t.flatMap(position)), 3));
+        geometry.computeVertexNormals();
+        scene.add(new Mesh(geometry, new MeshNormalMaterial({ side: DoubleSide, flatShading: true })));
       }
       scene.add(new AxesHelper(0.35));
       canvas.dataset.objects = String(scene.children.length);

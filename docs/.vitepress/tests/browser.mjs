@@ -6,13 +6,15 @@ import { createRequire } from 'node:module';
 import { createHash } from 'node:crypto';
 import assert from 'node:assert/strict';
 import { here } from '../paths.mjs';
+import { checkShowcase } from './browser_showcase.mjs';
 
 const args = {};
 for (let i = 2; i < process.argv.length; i += 2) args[process.argv[i].replace(/^--/, '')] = process.argv[i + 1];
 for (const key of ['playwright', 'browser', 'evidence']) if (!args[key]) throw new Error(`必须提供 --${key}`);
 const output = resolve(args.evidence);
 await mkdir(output, { recursive: true });
-const directory = resolve(here, 'dist');
+const directory = args['site-directory'] ? resolve(args['site-directory']) : resolve(here, 'dist');
+const catalog = JSON.parse(await readFile(resolve(directory, 'docs/examples/catalog.json'), 'utf8'));
 const requestFailures = [];
 const mime = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.json': 'application/json',
   '.css': 'text/css', '.wasm': 'application/wasm', '.svg': 'image/svg+xml', '.woff2': 'font/woff2' };
@@ -29,8 +31,8 @@ const server = createServer(async (request, response) => {
     response.end(content);
   } catch (error) { requestFailures.push({ path: request.url, error: String(error) }); response.writeHead(404).end(); }
 });
-await new Promise(accept => server.listen(0, '127.0.0.1', accept));
-const url = `http://127.0.0.1:${server.address().port}/rcmg/`;
+if (!args.url) await new Promise(accept => server.listen(0, '127.0.0.1', accept));
+const url = args.url || `http://127.0.0.1:${server.address().port}/rcmg/`;
 const { chromium } = createRequire(import.meta.url)(resolve(args.playwright));
 const browser = await chromium.launch({ executablePath: resolve(args.browser), headless: true });
 const page = await browser.newPage({ viewport: { width: 1400, height: 1000 } });
@@ -41,9 +43,16 @@ const report = { url, framework: 'vitepress@1.6.4', runtime: 'real_browser_wasm'
   limitations: ['仅本机 Chrome；不代表公网或全部算法覆盖', '输入非法/预算负控使用页面错误状态，不吞正常错误'] };
 report.artifacts = [];
 for (const path of ['index.html', 'labs.html', 'catalog.html', 'docs/examples/catalog.json',
-  'demos/pkg/rcmg_ffi.js', 'demos/pkg/rcmg_ffi_bg.wasm', 'build.json']) {
+  'demos/pkg/rcmg_ffi.js', 'demos/pkg/rcmg_ffi_bg.wasm',
+  'demos/showcase/rcmg_showcase.js', 'demos/showcase/rcmg_showcase_bg.wasm', 'build.json']) {
   const bytes = await readFile(resolve(directory, path));
-  report.artifacts.push({ path, bytes: bytes.length, sha256: createHash('sha256').update(bytes).digest('hex') });
+  const sha256 = createHash('sha256').update(bytes).digest('hex');
+  if (args.url) {
+    const response = await page.request.get(url + path + `?verify=${Date.now()}`);
+    assert.equal(response.status(), 200, path);
+    assert.equal(createHash('sha256').update(await response.body()).digest('hex'), sha256, `Published bytes differ: ${path}`);
+  }
+  report.artifacts.push({ path, bytes: bytes.length, sha256, online_matches: Boolean(args.url) });
 }
 page.on('pageerror', error => report.errors.push(String(error)));
 page.on('console', message => { if (message.type() === 'error') report.errors.push({ message: message.text(), location: message.location() }); });
@@ -78,7 +87,7 @@ try {
       const lab = page.locator(`[data-lab="${id}"]`);
       await returned(lab);
       const record = { id, presets: [], first: JSON.parse(await lab.locator('.rcmg-result').textContent()) };
-      for (const button of await lab.locator('.rcmg-actions button[type=button]').all()) {
+      for (const button of await lab.locator('.rcmg-presets button[type=button]').all()) {
         await button.click(); await returned(lab);
         record.presets.push({ name: await button.textContent(), image_sha256: await pixels(lab),
           result: JSON.parse(await lab.locator('.rcmg-result').textContent()) });
@@ -144,7 +153,7 @@ try {
   await run('分类、原源码与默认可见代码；复制和键盘视图',async item=>{
     await page.setViewportSize({width:1400,height:1000});await page.goto(url+'labs.html');
     const sidebar=page.locator('.rcmg-example-sidebar');
-    assert.equal(await sidebar.locator('[data-select-example]').count(),17);
+    assert.equal(await sidebar.locator('[data-select-example]').count(),catalog.examples.length);
     const group=sidebar.locator('select').nth(0),mode=sidebar.locator('select').nth(1);
     assert.equal(await group.locator('option').count(),10);
     await group.selectOption('queries');
@@ -152,8 +161,8 @@ try {
     assert.equal(await sidebar.locator('[data-select-example="web-bvh"]').count(),1);
     assert.equal(await sidebar.locator('[data-select-example=robot_ik]').count(),0);
     await group.selectOption('');await mode.selectOption('web');
-    assert.equal(await sidebar.locator('[data-select-example]').count(),6);
-    await mode.selectOption('source');assert.equal(await sidebar.locator('[data-select-example]').count(),11);
+    assert.equal(await sidebar.locator('[data-select-example]').count(),catalog.examples.filter(e=>e.kind==='web_lab').length);
+    await mode.selectOption('source');assert.equal(await sidebar.locator('[data-select-example]').count(),catalog.examples.filter(e=>e.kind!=='web_lab').length);
     await sidebar.locator('[data-select-example=cad_features]').click();
     const rust=page.locator('[data-source-example=cad_features]');
     await rust.locator('.rcmg-code-highlight .shiki').waitFor();
@@ -222,10 +231,11 @@ try {
     assert.equal(await lab.locator('.rcmg-result').textContent(), receipt, '恢复案例不应重复计算或丢失输入');
     await page.screenshot({ path: resolve(output, 'spatial-3d.png'), fullPage: true });
   });
+  await checkShowcase({ page, url, catalog, run, returned, pixels, output, directory });
   assert.deepEqual(report.errors, []); report.status = 'passed';
 } catch (error) { report.status = 'failed'; report.error = String(error.stack || error); process.exitCode = 1; }
 finally {
   await writeFile(resolve(output, 'browser.json'), JSON.stringify(report, null, 2) + '\n', 'utf8');
-  await browser.close(); await new Promise(accept => server.close(accept));
+  await browser.close(); if (server.listening) await new Promise(accept => server.close(accept));
   console.log(JSON.stringify({ status: report.status, cases: report.cases.map(x => [x.name, x.status]), errors: report.errors }));
 }

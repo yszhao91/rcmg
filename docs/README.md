@@ -23,7 +23,7 @@ GitHub Pages 应消费同一目录，展示真实 WASM 调用及结果；没有�
 
 选择依据是现有 Markdown 可以复用，内置[本地全文搜索](https://vuejs.github.io/vitepress/v1/reference/default-theme-search)，并可在 Markdown 中使用 [Vue 组件](https://vuejs.github.io/vitepress/v1/guide/using-vue)承载浏览器端 WASM/Canvas 演示。WASM 仍调用原 Rust 内核；部署按官方 [GitHub Pages 合同](https://vuejs.github.io/vitepress/v1/guide/deploy#github-pages)设置项目路径。
 
-VitePress 已接入原正文、目录和六类真实 WASM 实验，替换自建首页与导航。[构建说明](.vitepress/README.md)定义独立仓库布局、资源阶段与项目子路径；本地构建和交互验证不代表 Pages 已公开部署。历史材料不作为当前说明加入默认导航。
+VitePress 已接入原正文、目录和真实 WASM 案例，替换自建首页与导航；数量和逐项状态只读原目录。实验室直接读取 Rust 能力登记，显示全库的示例关系与缺口。[构建说明](.vitepress/README.md)定义独立仓库布局、资源阶段与项目子路径；本地构建和交互验证不代表 Pages 已公开部署。历史材料不作为当前说明加入默认导航。
 
 ## 历史材料
 

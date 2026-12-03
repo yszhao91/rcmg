@@ -5,7 +5,7 @@ const props = defineProps({ experiment: Object, value: Object });
 const emit = defineEmits(['error']);
 const host = ref(), failure = ref('');
 let view, canvas, active = false, generation = 0;
-const spatial = spatialCases.has(props.experiment.id);
+const spatial = spatialCases.has(props.experiment.id) || props.experiment.renderer === 'three';
 function dispose() {
   generation++; view?.dispose(); view = undefined;
   canvas?.remove(); canvas = undefined;
@@ -41,9 +41,9 @@ watch(() => props.value, render, { flush: 'post' });
     <div ref="host" class="rcmg-visual-host" />
     <p v-if="failure" role="alert">预览失败 / Preview failed: {{ failure }}</p>
     <div v-if="spatial" class="rcmg-visual-help">
-      <span>拖动旋转 · 滚轮缩放 · 右键平移 / Orbit · Zoom · Pan</span>
+      <span>三维拖动旋转 · 二维拖动平移 · 滚轮缩放 / 3D orbit · 2D pan · Zoom</span>
       <button type="button" :disabled="!value" @click="view?.reset()">重置视角 / Reset view</button>
-      <small>Three.js 仅显示；XYZ 平移归一后送 GPU，原始结果不变。蓝=输入，绿=结果/查询，红=第二线段/BVH命中。<br />Display normalization only. Transform view retains raw XYZ without dividing by W.</small>
+      <small>Three.js 仅显示；XYZ 平移归一后送 GPU，原始结果不变。实体颜色表示面朝向，线色含义见示例源码。<br />Display normalization only. Mesh colors show normals; line roles are defined by each example. Transform retains raw XYZ without dividing by W.</small>
     </div>
   </div>
 </template>

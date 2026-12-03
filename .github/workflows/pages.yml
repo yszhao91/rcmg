@@ -83,6 +83,10 @@
           "run": "set -euo pipefail\nmkdir -p pages-logs\n{\nwasm-bindgen \"$CARGO_TARGET_DIR/wasm32-unknown-unknown/release/rcmg_ffi.wasm\" --target web --out-dir examples/oss-rcmg-web/pkg --out-name rcmg_ffi\ntest -s examples/oss-rcmg-web/pkg/rcmg_ffi.js\ntest -s examples/oss-rcmg-web/pkg/rcmg_ffi_bg.wasm\n} 2>&1 | tee pages-logs/browser-package.log"
         },
         {
+          "name": "Verify and build all Rust example consumer presets",
+          "run": "set -euo pipefail\nmkdir -p pages-logs\n{\ncargo test --manifest-path examples/showcase/Cargo.toml --tests\ncargo build --locked --manifest-path examples/showcase/Cargo.toml --bin rcmg-showcase-cli\ncargo build --locked --manifest-path examples/showcase/Cargo.toml --lib --release --target wasm32-unknown-unknown\nwasm-bindgen \"$CARGO_TARGET_DIR/wasm32-unknown-unknown/release/rcmg_showcase.wasm\" --target web --out-dir examples/showcase/pkg --out-name rcmg_showcase\nnode examples/showcase/check-wasm.mjs --native \"$CARGO_TARGET_DIR/debug/rcmg-showcase-cli\" --report pages-logs/showcase-native-wasm.json\nnode examples/showcase/check-random.mjs --native \"$CARGO_TARGET_DIR/debug/rcmg-showcase-cli\" --report pages-logs/showcase-random.json\ncargo metadata --locked --manifest-path examples/showcase/Cargo.toml --format-version 1 --filter-platform wasm32-unknown-unknown > pages-logs/showcase-metadata.json\npython - <<'PY'\nimport sys\nfrom pathlib import Path\nsys.path.insert(0, 'scripts')\nfrom registry_licenses import prepare\nreport = prepare(Path('pages-logs/showcase-metadata.json'), Path('examples/showcase/Cargo.lock'), Path('examples/showcase/pkg/licenses'), target='wasm32-unknown-unknown', features=(), package='rcmg-showcase')\nif report['unresolved']: raise SystemExit(report['unresolved'])\nPY\n} 2>&1 | tee pages-logs/showcase.log"
+        },
+        {
           "name": "Generate this library Rust API documentation",
           "run": "set -euo pipefail\nmkdir -p pages-logs\n{\ncargo doc --locked --no-deps -p rcmg\n} 2>&1 | tee pages-logs/rustdoc.log"
         },
@@ -92,7 +96,7 @@
         },
         {
           "name": "Build VitePress documentation from verified resources",
-          "run": "set -euo pipefail\nmkdir -p pages-logs\n{\nnpm --prefix docs run docs:build -- --layout standalone --assets-root _site\ntest -s docs/.vitepress/dist/index.html\ntest -s docs/.vitepress/dist/demos/pkg/rcmg_ffi_bg.wasm\ntest -s docs/.vitepress/dist/api/rcmg/index.html\n} 2>&1 | tee pages-logs/vitepress.log"
+          "run": "set -euo pipefail\nmkdir -p pages-logs\n{\nnpm --prefix docs run docs:build -- --layout standalone --assets-root _site --showcase-root examples/showcase/pkg --ffi-root examples/oss-rcmg-web/pkg\ntest -s docs/.vitepress/dist/index.html\ntest -s docs/.vitepress/dist/demos/pkg/rcmg_ffi_bg.wasm\ntest -s docs/.vitepress/dist/demos/showcase/rcmg_showcase_bg.wasm\ntest -s docs/.vitepress/dist/api/rcmg/index.html\n} 2>&1 | tee pages-logs/vitepress.log"
         },
         {
           "name": "Upload completed Pages site",

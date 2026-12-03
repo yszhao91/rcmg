@@ -8,6 +8,7 @@ from pathlib import Path
 import sys
 import tomllib
 from examples_groups import render_problem_groups, validate_problem_groups
+from examples_runtime import validate_runtime
 
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG = ROOT / "docs/examples/catalog.json"
@@ -86,6 +87,7 @@ def validate(data: dict) -> None:
                 for p in workspace["workspace"]["members"]}
     groups = data["capability_groups"]
     validate_problem_groups(data)
+    validate_runtime(data, ROOT)
     names = [g["id"] for g in groups]
     if len(set(names)) != len(names) or set(names) != set(packages):
         raise ValueError("模块目录必须与当前 workspace 子包一一对应")

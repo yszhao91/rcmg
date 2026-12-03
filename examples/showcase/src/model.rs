@@ -1,0 +1,127 @@
+//! 示例输入预算及显示回执；没有求交、求解或几何修改实现。
+use serde::Serialize;
+use serde_json::{Value, json};
+pub type Point = [f64; 3];
+#[derive(Serialize)]
+pub struct Path {
+    pub points: Vec<Point>,
+    pub color: &'static str,
+}
+#[derive(Serialize)]
+pub struct Scene {
+    pub dimension: u8,
+    pub lines: Vec<Path>,
+    pub triangles: Vec<[Point; 3]>,
+}
+#[derive(Serialize)]
+pub struct Output {
+    pub summary: Value,
+    pub scene: Scene,
+}
+impl Output {
+    pub fn plot(summary: Value, lines: Vec<Path>) -> Self {
+        Self {
+            summary,
+            scene: Scene {
+                dimension: 2,
+                lines,
+                triangles: vec![],
+            },
+        }
+    }
+    pub fn mesh(summary: Value, triangles: Vec<[Point; 3]>, lines: Vec<Path>) -> Self {
+        Self {
+            summary,
+            scene: Scene {
+                dimension: 3,
+                lines,
+                triangles,
+            },
+        }
+    }
+}
+pub fn line(points: Vec<Point>, color: &'static str) -> Path {
+    Path { points, color }
+}
+pub fn number(v: &Value, name: &str, low: f64, high: f64) -> Result<f64, String> {
+    let x = v
+        .get(name)
+        .and_then(Value::as_f64)
+        .ok_or_else(|| format!("Missing numeric input: {name}"))?;
+    if !x.is_finite() || x < low || x > high {
+        return Err(format!("{name} outside [{low},{high}]"));
+    }
+    Ok(x)
+}
+pub fn count(v: &Value, name: &str, low: usize, high: usize) -> Result<usize, String> {
+    let n = v
+        .get(name)
+        .and_then(Value::as_u64)
+        .and_then(|n| usize::try_from(n).ok())
+        .ok_or_else(|| format!("Missing integer input: {name}"))?;
+    if n < low || n > high {
+        return Err(format!("{name} outside [{low},{high}]"));
+    }
+    Ok(n)
+}
+pub fn array(v: &Value, name: &str, len: usize) -> Result<Vec<f32>, String> {
+    let a = v
+        .get(name)
+        .and_then(Value::as_array)
+        .ok_or_else(|| format!("Missing array: {name}"))?;
+    if a.len() != len {
+        return Err(format!("{name} requires {len} numbers"));
+    }
+    a.iter()
+        .map(|x| {
+            x.as_f64()
+                .filter(|x| x.is_finite() && x.abs() <= 1e6)
+                .map(|x| x as f32)
+                .ok_or_else(|| format!("Invalid value in {name}"))
+        })
+        .collect()
+}
+pub fn xyz(p: rcmg_core::XYZ<f32>) -> Point {
+    [f64::from(p.x), f64::from(p.y), f64::from(p.z)]
+}
+pub fn matrix_grid(values: &[f32], columns: usize, shift: f64) -> Vec<Path> {
+    values
+        .iter()
+        .enumerate()
+        .map(|(i, x)| {
+            line(
+                vec![
+                    [shift + (i % columns) as f64, 0., 0.],
+                    [
+                        shift + (i % columns) as f64,
+                        f64::from(*x),
+                        (i / columns) as f64,
+                    ],
+                ],
+                "#285ed0",
+            )
+        })
+        .collect()
+}
+pub fn finite_output(output: &Output) -> Result<(), String> {
+    let all = output
+        .scene
+        .lines
+        .iter()
+        .flat_map(|l| l.points.iter())
+        .chain(output.scene.triangles.iter().flat_map(|t| t.iter()));
+    if all.flatten().any(|x| !x.is_finite()) {
+        return Err("Kernel returned non-finite display coordinates".into());
+    }
+    Ok(())
+}
+pub fn catalog() -> Value {
+    json!(
+        rcmg::architecture::CAPABILITY_BOUNDARIES
+            .iter()
+            .map(|b| json!({
+                "id":format!("{:?}", b.capability), "owner":b.owner, "path":b.canonical_path
+            }))
+            .collect::<Vec<_>>()
+    )
+}

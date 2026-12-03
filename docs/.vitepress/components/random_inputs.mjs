@@ -1,0 +1,76 @@
+// 仅生成调试输入；不求解、不计算几何结果。种子展开使用平台 WebCrypto，避免自建随机算法内核。
+export async function randomInput(id, seed, template) {
+  if (!Number.isInteger(seed) || seed < 0 || seed > 0xffffffff) throw new Error('种子须为0–4294967295整数 / Seed must be a u32');
+  const pool = [];
+  for (let block = 0; block < 8; block++) {
+    const digest = await globalThis.crypto.subtle.digest('SHA-256', new TextEncoder().encode(`rcmg-example-input-v1:${id}:${seed}:${block}`));
+    const words = new DataView(digest);
+    for (let offset = 0; offset < 32; offset += 4) pool.push(words.getUint32(offset, true) / 4294967296);
+  }
+  let cursor = 0;
+  const real = (low, high) => {
+    if (cursor === pool.length) throw new Error('Input generation budget exceeded');
+    return low + pool[cursor++] * (high - low);
+  };
+  const integer = (low, high) => Math.floor(real(low, high + 1));
+  const vector = (count, low, high) => Array.from({ length: count }, () => Math.round(real(low, high) * 1000) / 1000);
+  const value = structuredClone(template), xyz = () => vector(3, -5, 5);
+  switch (id) {
+    case 'segments': value.points = Array.from({ length: 4 }, xyz); break;
+    case 'polygons': {
+      const w = integer(6, 14), h = integer(6, 12), holes = integer(0, 2);
+      value.rings = [[[0, 0], [w, 0], [w, h], [0, h]]];
+      // 参数化构造互不相交且严格位于外环内的输入孔，不在宿主求交或修复多边形。
+      for (let i = 0; i < holes; i++) {
+        const x = w * (i === 0 ? .125 : .625), y = h * real(.125, .35);
+        const width = w * real(.125, .2), height = h * real(.2, .35);
+        value.rings.push([[x,y],[x,y+height],[x+width,y+height],[x+width,y]]);
+      }
+      break;
+    }
+    case 'transform': {
+      const scale = vector(3, .25, 3), shift = xyz();
+      value.matrix = [scale[0],0,0,0,0,scale[1],0,0,0,0,scale[2],0,...shift,1];
+      value.points = Array.from({ length: 5 }, () => [...xyz(),1]).flat(); break;
+    }
+    case 'bezier': value.controls = Array.from({ length: 4 }, xyz).flat(); value.samples = integer(17, 129); break;
+    case 'bvh': {
+      value.bounds = Array.from({ length: integer(3, 8) }, () => {
+        const origin = Array.from({ length: 3 }, () => integer(-6, 3));
+        return [...origin, ...origin.map(x => x + integer(1, 3))];
+      }).flat();
+      const origin = Array.from({ length: 3 }, () => integer(-5, 2));
+      value.query = [...origin, ...origin.map(x => x + integer(2, 6))]; break;
+    }
+    case 'roots': value.coefficients = [integer(-3,3), integer(-3,3), integer(-3,3), 1]; value.interval = [-5,5]; break;
+    case 'linear-solve': {
+      // 严格对角占优保证此自动生成域非奇异；列主序，与原计算入口一致。
+      value.matrix = [real(4,8),real(-.5,.5),real(-.5,.5),real(-.5,.5),real(4,8),real(-.5,.5),real(-.5,.5),real(-.5,.5),real(4,8)];
+      value.rhs = xyz(); break;
+    }
+    case 'integration': value.a = real(-4,1); value.b = value.a + real(.25,6); value.intervals = integer(2,64)*2; break;
+    case 'normal-distribution': value.mean = real(-5,5); value.sigma = real(.2,3); break;
+    case 'tensor-matmul': value.a = vector(4,-5,5); value.b = vector(4,-5,5); break;
+    case 'optimization': value.start = xyz(); value.target = xyz(); value.rate = real(.05,.4); value.iterations = integer(40,160); break;
+    case 'bounded-lcp': value.bias = vector(2,-5,3); value.upper = real(.5,5); value.iterations = integer(20,120); break;
+    case 'sat-collision': value.offset = vector(2,-3,3); value.size = real(.5,3); break;
+    case 'solid-boolean': {
+      value.side = integer(2,8)/4;
+      value.offset = Array.from({length:3}, () => integer(1,6)*value.side/8);
+      value.operation = ['union','intersection','difference','xor'][integer(0,3)]; break;
+    }
+    case 'noise-field': value.seed = integer(0,1000000); value.frequency = real(.2,8); value.size = integer(6,24); break;
+    case 'graph-path': value.bridge_cost = real(.2,12); break;
+    case 'loop-subdivision': value.iterations = integer(1,3); break;
+    case 'nurbs-surface': value.height = real(-3,3); value.resolution = integer(5,18); break;
+    case 'simd-lanes': value.a = vector(4,-5,5); value.b = vector(4,-5,5); break;
+    case 'pointcloud-normal': value.slope_x = real(-2,2); value.slope_y = real(-2,2); break;
+    case 'robot-forward': value.angles = vector(3,-3,3); value.lengths = vector(3,.25,3); break;
+    case 'gravity-integration': value.gravity = real(0,12); value.dt = real(.005,.025); value.steps = integer(40,180); value.damping = real(0,.5); break;
+    case 'pid-control': value.target = real(-6,6); value.kp = real(.5,6); value.kd = real(.5,5); break;
+    case 'cad-extrusion': value.width = real(.25,5); value.height = real(.25,5); value.distance = real(.25,5); break;
+    case 'bim-quantities': value.length = real(.5,12); value.height = real(2,6); value.thickness = real(.1,.6); break;
+    default: throw new Error(`缺少随机输入适配 / Missing random input adapter: ${id}`);
+  }
+  return value;
+}

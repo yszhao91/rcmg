@@ -45,8 +45,10 @@
       "module_doc": "crates/rcmg-simd/README.md",
       "data_structures": "F32x4 / F64x2 / I32x4 / U32x4",
       "algorithm_entrypoints": "向量逐分量运算与平台分派",
-      "example_ids": [],
-      "gap": "尚无直接展示该模块公共合同的示例；被依赖不等于已演示",
+      "example_ids": [
+        "showcase-simd-lanes"
+      ],
+      "gap": "仅所列入口的有限合同；源码/原生/WASM/网页验收分别记录，不表示该库全部算法已展示。",
       "scope": "代表性公开入口导航，不是逐函数能力认证或完整性声明"
     },
     {
@@ -93,7 +95,7 @@
         "web-bvh",
         "web-roots"
       ],
-      "gap": "仅所列示例的有限合同；候选仍待各阶段验收，其余公共能力未形成演示",
+      "gap": "仅所列入口的有限合同；源码/原生/WASM/网页验收分别记录，不表示该库全部算法已展示。",
       "scope": "代表性公开入口导航，不是逐函数能力认证或完整性声明"
     },
     {
@@ -113,7 +115,7 @@
         "web-bezier",
         "web-bvh"
       ],
-      "gap": "仅所列示例的有限合同；候选仍待各阶段验收，其余公共能力未形成演示",
+      "gap": "仅所列入口的有限合同；源码/原生/WASM/网页验收分别记录，不表示该库全部算法已展示。",
       "scope": "代表性公开入口导航，不是逐函数能力认证或完整性声明"
     },
     {
@@ -131,7 +133,7 @@
       "example_ids": [
         "web-roots"
       ],
-      "gap": "仅所列示例的有限合同；候选仍待各阶段验收，其余公共能力未形成演示",
+      "gap": "仅所列入口的有限合同；源码/原生/WASM/网页验收分别记录，不表示该库全部算法已展示。",
       "scope": "代表性公开入口导航，不是逐函数能力认证或完整性声明"
     },
     {
@@ -163,9 +165,10 @@
       "data_structures": "Eigen2 / Eigen3 / LUDecomposition3 / SVD3 / Jacobian3",
       "algorithm_entrypoints": "矩阵分解、线性求解、秩分析与最小二乘",
       "example_ids": [
-        "math_advanced"
+        "math_advanced",
+        "showcase-linear-solve"
       ],
-      "gap": "仅所列示例的有限合同；候选仍待各阶段验收，其余公共能力未形成演示",
+      "gap": "仅所列入口的有限合同；源码/原生/WASM/网页验收分别记录，不表示该库全部算法已展示。",
       "scope": "代表性公开入口导航，不是逐函数能力认证或完整性声明"
     },
     {
@@ -180,8 +183,10 @@
       "module_doc": "crates/rcmg-calculus/README.md",
       "data_structures": "OdeOptions / OdeSample / OdeSolution / OdeEvent",
       "algorithm_entrypoints": "finite_difference / integrate / ode / dae / autodiff",
-      "example_ids": [],
-      "gap": "尚无直接展示该模块公共合同的示例；被依赖不等于已演示",
+      "example_ids": [
+        "showcase-integration"
+      ],
+      "gap": "仅所列入口的有限合同；源码/原生/WASM/网页验收分别记录，不表示该库全部算法已展示。",
       "scope": "代表性公开入口导航，不是逐函数能力认证或完整性声明",
       "limitations": "Fourier/FFT 仍是 Xor 工作树未验收候选，不属于当前独立发行的已交付接口；反向自动微分 tape 尚无公开实现。",
       "limitations_en": "Fourier/FFT remains an unaccepted Xor working-tree candidate, outside the current independent release. No public reverse-mode autodiff tape is implemented."
@@ -198,8 +203,10 @@
       "module_doc": "crates/rcmg-stats/README.md",
       "data_structures": "Normal / Uniform / Poisson / MonteCarlo / ImportanceSampling",
       "algorithm_entrypoints": "分布、统计量及采样",
-      "example_ids": [],
-      "gap": "尚无直接展示该模块公共合同的示例；被依赖不等于已演示",
+      "example_ids": [
+        "showcase-normal-distribution"
+      ],
+      "gap": "仅所列入口的有限合同；源码/原生/WASM/网页验收分别记录，不表示该库全部算法已展示。",
       "scope": "代表性公开入口导航，不是逐函数能力认证或完整性声明"
     },
     {
@@ -214,8 +221,10 @@
       "module_doc": "crates/rcmg-tensor/README.md",
       "data_structures": "Shape / Tensor（数据、形状、步长）",
       "algorithm_entrypoints": "索引、广播与张量运算",
-      "example_ids": [],
-      "gap": "尚无直接展示该模块公共合同的示例；被依赖不等于已演示",
+      "example_ids": [
+        "showcase-tensor-matmul"
+      ],
+      "gap": "仅所列入口的有限合同；源码/原生/WASM/网页验收分别记录，不表示该库全部算法已展示。",
       "scope": "代表性公开入口导航，不是逐函数能力认证或完整性声明"
     },
     {
@@ -236,7 +245,7 @@
         "rust_consumer",
         "web_segment_pair"
       ],
-      "gap": "仅所列示例的有限合同；候选仍待各阶段验收，其余公共能力未形成演示",
+      "gap": "仅所列入口的有限合同；源码/原生/WASM/网页验收分别记录，不表示该库全部算法已展示。",
       "scope": "代表性公开入口导航，不是逐函数能力认证或完整性声明"
     },
     {
@@ -254,7 +263,7 @@
       "example_ids": [
         "web-bezier"
       ],
-      "gap": "仅所列示例的有限合同；候选仍待各阶段验收，其余公共能力未形成演示",
+      "gap": "仅所列入口的有限合同；源码/原生/WASM/网页验收分别记录，不表示该库全部算法已展示。",
       "scope": "代表性公开入口导航，不是逐函数能力认证或完整性声明"
     },
     {
@@ -269,8 +278,10 @@
       "module_doc": "crates/rcmg-surface/README.md",
       "data_structures": "NurbsSurface / PlaneSurface / TrimmedSurface / TrimLoop",
       "algorithm_entrypoints": "nurbs_differential / analysis / intersection / operations",
-      "example_ids": [],
-      "gap": "尚无直接展示该模块公共合同的示例；被依赖不等于已演示",
+      "example_ids": [
+        "showcase-nurbs-surface"
+      ],
+      "gap": "仅所列入口的有限合同；源码/原生/WASM/网页验收分别记录，不表示该库全部算法已展示。",
       "scope": "代表性公开入口导航，不是逐函数能力认证或完整性声明"
     },
     {
@@ -289,9 +300,10 @@
         "polygon_public_profile",
         "subdivision_profile",
         "rust_consumer",
-        "web_polygon"
+        "web_polygon",
+        "showcase-loop-subdivision"
       ],
-      "gap": "仅所列示例的有限合同；候选仍待各阶段验收，其余公共能力未形成演示",
+      "gap": "仅所列入口的有限合同；源码/原生/WASM/网页验收分别记录，不表示该库全部算法已展示。",
       "scope": "代表性公开入口导航，不是逐函数能力认证或完整性声明"
     },
     {
@@ -322,8 +334,10 @@
       "module_doc": "crates/rcmg-algo/README.md",
       "data_structures": "BooleanEngine / BooleanOp / MeshVertex / MeshTriangle",
       "algorithm_entrypoints": "boolean / offset / fillet / mesh_processing",
-      "example_ids": [],
-      "gap": "尚无直接展示该模块公共合同的示例；被依赖不等于已演示",
+      "example_ids": [
+        "showcase-solid-boolean"
+      ],
+      "gap": "仅所列入口的有限合同；源码/原生/WASM/网页验收分别记录，不表示该库全部算法已展示。",
       "scope": "代表性公开入口导航，不是逐函数能力认证或完整性声明",
       "limitations": "offset_curve 沿指定常量法向平移点列；不等价于完整轮廓 offset/stroke。其它偏移接口和布尔、倒角各有独立输入域，须分别验收。",
       "limitations_en": "offset_curve translates points along one supplied constant normal; it is not a complete contour-offset/stroke implementation. Other offset, boolean and fillet entry points have separate domains and validation.",
@@ -349,7 +363,7 @@
       "example_ids": [
         "web-bvh"
       ],
-      "gap": "仅所列示例的有限合同；候选仍待各阶段验收，其余公共能力未形成演示",
+      "gap": "仅所列入口的有限合同；源码/原生/WASM/网页验收分别记录，不表示该库全部算法已展示。",
       "scope": "代表性公开入口导航，不是逐函数能力认证或完整性声明"
     },
     {
@@ -364,8 +378,10 @@
       "module_doc": "crates/rcmg-optim/README.md",
       "data_structures": "BFGS / GradientDescent / NewtonMethod / LevenbergMarquardt",
       "algorithm_entrypoints": "least_squares / constrained / local_refinement / solver_policy",
-      "example_ids": [],
-      "gap": "尚无直接展示该模块公共合同的示例；被依赖不等于已演示",
+      "example_ids": [
+        "showcase-optimization"
+      ],
+      "gap": "仅所列入口的有限合同；源码/原生/WASM/网页验收分别记录，不表示该库全部算法已展示。",
       "scope": "代表性公开入口导航，不是逐函数能力认证或完整性声明"
     },
     {
@@ -381,9 +397,10 @@
       "data_structures": "Polygon2D / SATResult / PenetrationInfo / TimeOfImpact",
       "algorithm_entrypoints": "GJK / SAT / EPA / ccd / broadphase / contact_manifold",
       "example_ids": [
-        "collision_detection"
+        "collision_detection",
+        "showcase-sat-collision"
       ],
-      "gap": "仅所列示例的有限合同；候选仍待各阶段验收，其余公共能力未形成演示",
+      "gap": "仅所列入口的有限合同；源码/原生/WASM/网页验收分别记录，不表示该库全部算法已展示。",
       "scope": "代表性公开入口导航，不是逐函数能力认证或完整性声明"
     },
     {
@@ -399,9 +416,10 @@
       "data_structures": "GeometricConstraint / Constraint / SolverConfig / RigidBodyState",
       "algorithm_entrypoints": "残差、迭代求解、秩和冲突诊断",
       "example_ids": [
-        "geometric_constraints"
+        "geometric_constraints",
+        "showcase-bounded-lcp"
       ],
-      "gap": "仅所列示例的有限合同；候选仍待各阶段验收，其余公共能力未形成演示",
+      "gap": "仅所列入口的有限合同；源码/原生/WASM/网页验收分别记录，不表示该库全部算法已展示。",
       "scope": "代表性公开入口导航，不是逐函数能力认证或完整性声明"
     },
     {
@@ -416,8 +434,11 @@
       "module_doc": "crates/rcmg-game/README.md",
       "data_structures": "Transform / PerspectiveCamera / OrthographicCamera / Frustum",
       "algorithm_entrypoints": "animation / noise / pcg / sampling / ballistics",
-      "example_ids": [],
-      "gap": "尚无直接展示该模块公共合同的示例；被依赖不等于已演示",
+      "example_ids": [
+        "showcase-noise-field",
+        "showcase-graph-path"
+      ],
+      "gap": "仅所列入口的有限合同；源码/原生/WASM/网页验收分别记录，不表示该库全部算法已展示。",
       "scope": "代表性公开入口导航，不是逐函数能力认证或完整性声明"
     },
     {
@@ -433,9 +454,11 @@
       "data_structures": "RigidBody / PhysicsWorld / Island / PhysicsMaterial",
       "algorithm_entrypoints": "Integrator、积分、岛、休眠与物理世界调度",
       "example_ids": [
-        "physics_simple"
+        "physics_simple",
+        "showcase-gravity-integration",
+        "showcase-pid-control"
       ],
-      "gap": "仅所列示例的有限合同；候选仍待各阶段验收，其余公共能力未形成演示",
+      "gap": "仅所列入口的有限合同；源码/原生/WASM/网页验收分别记录，不表示该库全部算法已展示。",
       "scope": "代表性公开入口导航，不是逐函数能力认证或完整性声明"
     },
     {
@@ -451,9 +474,10 @@
       "data_structures": "Profile；api 专业子域与 structure_catalog",
       "algorithm_entrypoints": "api / extrude / 精确特征、布尔、装配与交换格式",
       "example_ids": [
-        "cad_features"
+        "cad_features",
+        "showcase-cad-extrusion"
       ],
-      "gap": "仅所列示例的有限合同；候选仍待各阶段验收，其余公共能力未形成演示",
+      "gap": "仅所列入口的有限合同；源码/原生/WASM/网页验收分别记录，不表示该库全部算法已展示。",
       "scope": "代表性公开入口导航，不是逐函数能力认证或完整性声明"
     },
     {
@@ -468,8 +492,10 @@
       "module_doc": "crates/rcmg-ai/README.md",
       "data_structures": "ICPResult / ICPReport / ICPTermination / PointCloudError",
       "algorithm_entrypoints": "pointcloud 配准、法向与采样；可选 differentiable / neural",
-      "example_ids": [],
-      "gap": "尚无直接展示该模块公共合同的示例；被依赖不等于已演示",
+      "example_ids": [
+        "showcase-pointcloud-normal"
+      ],
+      "gap": "仅所列入口的有限合同；源码/原生/WASM/网页验收分别记录，不表示该库全部算法已展示。",
       "scope": "代表性公开入口导航，不是逐函数能力认证或完整性声明"
     },
     {
@@ -485,9 +511,10 @@
       "data_structures": "Joint / JointType / KinematicChain / RobotJacobian",
       "algorithm_entrypoints": "运动学、动力学、RRTPlanner / RRTStarPlanner",
       "example_ids": [
-        "robot_ik"
+        "robot_ik",
+        "showcase-robot-forward"
       ],
-      "gap": "仅所列示例的有限合同；候选仍待各阶段验收，其余公共能力未形成演示",
+      "gap": "仅所列入口的有限合同；源码/原生/WASM/网页验收分别记录，不表示该库全部算法已展示。",
       "scope": "代表性公开入口导航，不是逐函数能力认证或完整性声明"
     },
     {
@@ -502,8 +529,10 @@
       "module_doc": "crates/rcmg-bim/README.md",
       "data_structures": "IfcEntity / IfcWall / QuantityItem / SpatialRelation",
       "algorithm_entrypoints": "ifc_io / quantity / spatial",
-      "example_ids": [],
-      "gap": "尚无直接展示该模块公共合同的示例；被依赖不等于已演示",
+      "example_ids": [
+        "showcase-bim-quantities"
+      ],
+      "gap": "仅所列入口的有限合同；源码/原生/WASM/网页验收分别记录，不表示该库全部算法已展示。",
       "scope": "代表性公开入口导航，不是逐函数能力认证或完整性声明"
     },
     {
@@ -518,8 +547,10 @@
       "module_doc": "crates/rcmg-autonomous/README.md",
       "data_structures": "GridMap / Waypoint / AStarPlanner / HybridAStarPlanner",
       "algorithm_entrypoints": "planning / control / localization / mapping / perception",
-      "example_ids": [],
-      "gap": "尚无直接展示该模块公共合同的示例；被依赖不等于已演示",
+      "example_ids": [
+        "showcase-pid-control"
+      ],
+      "gap": "仅所列入口的有限合同；源码/原生/WASM/网页验收分别记录，不表示该库全部算法已展示。",
       "scope": "代表性公开入口导航，不是逐函数能力认证或完整性声明"
     }
   ],
@@ -736,7 +767,10 @@
         ],
         "default_features": false
       },
-      "rust_command": "cargo run --manifest-path Cargo.toml -p rcmg --example geometric_constraints --no-default-features --features algorithm"
+      "rust_command": "cargo run --manifest-path Cargo.toml -p rcmg --example geometric_constraints --no-default-features --features algorithm",
+      "capability_ids": [
+        "ConstraintModeling"
+      ]
     },
     {
       "id": "math_advanced",
@@ -1323,52 +1357,38 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/open-source-2026-12-02/rcmg-wasm-r5.log"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/showcase-r1/manifest.json"
             }
           ],
-          "scope": "javascript 绑定真实 WASM 产物；不等于 27 子 crate 全部功能可从 JS 调用。",
-          "identity": "记录日志所测快照；不自动认证后续源码变更或独立 Git 分发"
+          "build_ref": "showcase-local-20261203-r1",
+          "scope": "本地有限合同：web_segment_pair的目录预设与随机输入；详见共享验收，不重复累计测试或算法数量。"
         },
         "wasm_run": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/open-source-2026-12-02/rcmg-node.log"
-            },
-            {
-              "root": "xor",
-              "path": "process/reviews/evidence/open-source-2026-12-02/rcmg-lab-browser-r1/browser-check.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/showcase-r1/manifest.json"
             }
           ],
-          "scope": "实际 Node/Chrome 调用原 WASM；八个预设分属两个入口，不拆成八项。",
-          "identity": "记录日志所测快照；不自动认证后续源码变更或独立 Git 分发"
+          "build_ref": "showcase-local-20261203-r1",
+          "scope": "本地有限合同：web_segment_pair的目录预设与随机输入；详见共享验收，不重复累计测试或算法数量。"
         },
         "visual_interaction": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/open-source-2026-12-02/rcmg-lab-browser-r1/browser-check.json"
-            },
-            {
-              "root": "xor",
-              "path": "process/reviews/evidence/open-source-2026-12-02/rcmg-pages-browser-r1/browser-check.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/showcase-r1/manifest.json"
             }
           ],
-          "scope": "Chrome 修改输入、错误后恢复、预设、390px 布局；本地 Pages 子路径重验，非公网。",
-          "identity": "记录日志所测快照；不自动认证后续源码变更或独立 Git 分发"
+          "build_ref": "showcase-local-20261203-r1",
+          "scope": "本地有限合同：web_segment_pair的目录预设与随机输入；详见共享验收，不重复累计测试或算法数量。"
         },
         "pages_online": {
-          "status": "passed",
-          "evidence": [
-            {
-              "root": "xor",
-              "path": "process/reviews/evidence/open-source-2026-12-03/rcmg-pages-online-r2/browser.json"
-            }
-          ],
-          "scope": "公网 VitePress 页面挂载后的有限交互；不代表全部算法或首次挂载前输入体验。",
-          "identity": "GitHub 8e9bb50b; WASM e75e0745affb6c40ddee345b9656c0c55992634eece0d996157493e1eb80b211; https://yszhao91.github.io/rcmg/labs.html#segments"
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "本节点的新源码/界面/包尚待公开部署核验；既有线上版本证据保留在历史库级验收。"
         },
         "rust_compile": {
           "status": "not_applicable",
@@ -1409,7 +1429,10 @@
       "host_source": {
         "root": "xor",
         "path": "examples/oss-rcmg-web/index.html"
-      }
+      },
+      "capability_ids": [
+        "GeometryPrimitives"
+      ]
     },
     {
       "id": "web_polygon",
@@ -1441,52 +1464,38 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/open-source-2026-12-02/rcmg-wasm-r5.log"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/showcase-r1/manifest.json"
             }
           ],
-          "scope": "javascript 绑定真实 WASM 产物；不等于 27 子 crate 全部功能可从 JS 调用。",
-          "identity": "记录日志所测快照；不自动认证后续源码变更或独立 Git 分发"
+          "build_ref": "showcase-local-20261203-r1",
+          "scope": "本地有限合同：web_polygon的目录预设与随机输入；详见共享验收，不重复累计测试或算法数量。"
         },
         "wasm_run": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/open-source-2026-12-02/rcmg-node.log"
-            },
-            {
-              "root": "xor",
-              "path": "process/reviews/evidence/open-source-2026-12-02/rcmg-lab-browser-r1/browser-check.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/showcase-r1/manifest.json"
             }
           ],
-          "scope": "实际 Node/Chrome 调用原 WASM；八个预设分属两个入口，不拆成八项。",
-          "identity": "记录日志所测快照；不自动认证后续源码变更或独立 Git 分发"
+          "build_ref": "showcase-local-20261203-r1",
+          "scope": "本地有限合同：web_polygon的目录预设与随机输入；详见共享验收，不重复累计测试或算法数量。"
         },
         "visual_interaction": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/open-source-2026-12-02/rcmg-lab-browser-r1/browser-check.json"
-            },
-            {
-              "root": "xor",
-              "path": "process/reviews/evidence/open-source-2026-12-02/rcmg-pages-browser-r1/browser-check.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/showcase-r1/manifest.json"
             }
           ],
-          "scope": "Chrome 修改输入、错误后恢复、预设、390px 布局；本地 Pages 子路径重验，非公网。",
-          "identity": "记录日志所测快照；不自动认证后续源码变更或独立 Git 分发"
+          "build_ref": "showcase-local-20261203-r1",
+          "scope": "本地有限合同：web_polygon的目录预设与随机输入；详见共享验收，不重复累计测试或算法数量。"
         },
         "pages_online": {
-          "status": "passed",
-          "evidence": [
-            {
-              "root": "xor",
-              "path": "process/reviews/evidence/open-source-2026-12-03/rcmg-pages-online-r2/browser.json"
-            }
-          ],
-          "scope": "公网 VitePress 页面挂载后的有限交互；不代表全部算法或首次挂载前输入体验。",
-          "identity": "GitHub 8e9bb50b; WASM e75e0745affb6c40ddee345b9656c0c55992634eece0d996157493e1eb80b211; https://yszhao91.github.io/rcmg/labs.html#polygons"
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "本节点的新源码/界面/包尚待公开部署核验；既有线上版本证据保留在历史库级验收。"
         },
         "rust_compile": {
           "status": "not_applicable",
@@ -1527,7 +1536,10 @@
       "host_source": {
         "root": "xor",
         "path": "examples/oss-rcmg-web/index.html"
-      }
+      },
+      "capability_ids": [
+        "MeshTriangulation"
+      ]
     },
     {
       "id": "web-transform",
@@ -1564,48 +1576,38 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/open-source-2026-12-02/rcmg-labs-web-r1.log"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/showcase-r1/manifest.json"
             }
           ],
-          "scope": "rcmg-ffi javascript 特性 r1 WASM 构建成功，产物身份与后续源码限制见 library_checks。",
-          "build_ref": "rcmg-labs-r1-artifact"
+          "build_ref": "showcase-local-20261203-r1",
+          "scope": "本地有限合同：web-transform的目录预设与随机输入；详见共享验收，不重复累计测试或算法数量。"
         },
         "wasm_run": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/open-source-2026-12-03/rcmg-labs-node-r1.log"
-            },
-            {
-              "root": "xor",
-              "path": "process/reviews/evidence/open-source-2026-12-03/rcmg-labs-browser-r2/browser-labs.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/showcase-r1/manifest.json"
             }
           ],
-          "scope": "矩阵列布局、位置与方向、修改输入、非法 JSON/预算拒绝后恢复；f64 TypedArray 调用原核。Node/Chrome 实际调用；共享测试组只统计一次。",
-          "build_ref": "rcmg-labs-r1-artifact"
+          "build_ref": "showcase-local-20261203-r1",
+          "scope": "本地有限合同：web-transform的目录预设与随机输入；详见共享验收，不重复累计测试或算法数量。"
         },
         "visual_interaction": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/open-source-2026-12-03/rcmg-labs-browser-r2/browser-labs.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/showcase-r1/manifest.json"
             }
           ],
-          "scope": "矩阵列布局、位置与方向、修改输入、非法 JSON/预算拒绝后恢复；f64 TypedArray 调用原核。真实 Chrome 桌面交互；另有共享 390px 键盘路径和目录筛选验收。",
-          "build_ref": "rcmg-labs-r1-artifact"
+          "build_ref": "showcase-local-20261203-r1",
+          "scope": "本地有限合同：web-transform的目录预设与随机输入；详见共享验收，不重复累计测试或算法数量。"
         },
         "pages_online": {
-          "status": "passed",
-          "evidence": [
-            {
-              "root": "xor",
-              "path": "process/reviews/evidence/open-source-2026-12-03/rcmg-pages-online-r2/browser.json"
-            }
-          ],
-          "scope": "公网 VitePress 页面挂载后的有限交互；不代表全部算法或首次挂载前输入体验。",
-          "identity": "GitHub 8e9bb50b; WASM e75e0745affb6c40ddee345b9656c0c55992634eece0d996157493e1eb80b211; https://yszhao91.github.io/rcmg/labs.html#transform"
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "本节点的新源码/界面/包尚待公开部署核验；既有线上版本证据保留在历史库级验收。"
         }
       },
       "description": "列主序 Mat4<f64> × XYZW，保留 w，不自动透视除法。",
@@ -1632,7 +1634,10 @@
       "host_source": {
         "root": "xor",
         "path": "examples/oss-rcmg-web/labs.html"
-      }
+      },
+      "capability_ids": [
+        "CoreValueTypes"
+      ]
     },
     {
       "id": "web-bezier",
@@ -1670,48 +1675,38 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/open-source-2026-12-02/rcmg-labs-web-r1.log"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/showcase-r1/manifest.json"
             }
           ],
-          "scope": "rcmg-ffi javascript 特性 r1 WASM 构建成功，产物身份与后续源码限制见 library_checks。",
-          "build_ref": "rcmg-labs-r1-artifact"
+          "build_ref": "showcase-local-20261203-r1",
+          "scope": "本地有限合同：web-bezier的目录预设与随机输入；详见共享验收，不重复累计测试或算法数量。"
         },
         "wasm_run": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/open-source-2026-12-03/rcmg-labs-node-r1.log"
-            },
-            {
-              "root": "xor",
-              "path": "process/reviews/evidence/open-source-2026-12-03/rcmg-labs-browser-r2/browser-labs.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/showcase-r1/manifest.json"
             }
           ],
-          "scope": "三次曲线控制点与参数编辑、端点/解析点/反向与 f64 大坐标、非法域/预算拒绝后恢复。Node/Chrome 实际调用；共享测试组只统计一次。",
-          "build_ref": "rcmg-labs-r1-artifact"
+          "build_ref": "showcase-local-20261203-r1",
+          "scope": "本地有限合同：web-bezier的目录预设与随机输入；详见共享验收，不重复累计测试或算法数量。"
         },
         "visual_interaction": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/open-source-2026-12-03/rcmg-labs-browser-r2/browser-labs.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/showcase-r1/manifest.json"
             }
           ],
-          "scope": "三次曲线控制点与参数编辑、端点/解析点/反向与 f64 大坐标、非法域/预算拒绝后恢复。真实 Chrome 桌面交互；另有共享 390px 键盘路径和目录筛选验收。",
-          "build_ref": "rcmg-labs-r1-artifact"
+          "build_ref": "showcase-local-20261203-r1",
+          "scope": "本地有限合同：web-bezier的目录预设与随机输入；详见共享验收，不重复累计测试或算法数量。"
         },
         "pages_online": {
-          "status": "passed",
-          "evidence": [
-            {
-              "root": "xor",
-              "path": "process/reviews/evidence/open-source-2026-12-03/rcmg-pages-online-r2/browser.json"
-            }
-          ],
-          "scope": "公网 VitePress 页面挂载后的有限交互；不代表全部算法或首次挂载前输入体验。",
-          "identity": "GitHub 8e9bb50b; WASM e75e0745affb6c40ddee345b9656c0c55992634eece0d996157493e1eb80b211; https://yszhao91.github.io/rcmg/labs.html#bezier"
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "本节点的新源码/界面/包尚待公开部署核验；既有线上版本证据保留在历史库级验收。"
         }
       },
       "description": "NurbsCurve<f64> 三次 clamped 单位权重表示，参数采样复用原核。",
@@ -1738,7 +1733,10 @@
       "host_source": {
         "root": "xor",
         "path": "examples/oss-rcmg-web/labs.html"
-      }
+      },
+      "capability_ids": [
+        "Curves"
+      ]
     },
     {
       "id": "web-bvh",
@@ -1778,48 +1776,38 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/open-source-2026-12-02/rcmg-labs-web-r1.log"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/showcase-r1/manifest.json"
             }
           ],
-          "scope": "rcmg-ffi javascript 特性 r1 WASM 构建成功，产物身份与后续源码限制见 library_checks。",
-          "build_ref": "rcmg-labs-r1-artifact"
+          "build_ref": "showcase-local-20261203-r1",
+          "scope": "本地有限合同：web-bvh的目录预设与随机输入；详见共享验收，不重复累计测试或算法数量。"
         },
         "wasm_run": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/open-source-2026-12-03/rcmg-labs-node-r1.log"
-            },
-            {
-              "root": "xor",
-              "path": "process/reviews/evidence/open-source-2026-12-03/rcmg-labs-browser-r2/browser-labs.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/showcase-r1/manifest.json"
             }
           ],
-          "scope": "原节点边界和输入 ID、含接触的区域查询、修改查询、非法/窄化/预算拒绝及空索引恢复。Node/Chrome 实际调用；共享测试组只统计一次。",
-          "build_ref": "rcmg-labs-r1-artifact"
+          "build_ref": "showcase-local-20261203-r1",
+          "scope": "本地有限合同：web-bvh的目录预设与随机输入；详见共享验收，不重复累计测试或算法数量。"
         },
         "visual_interaction": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/open-source-2026-12-03/rcmg-labs-browser-r2/browser-labs.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/showcase-r1/manifest.json"
             }
           ],
-          "scope": "原节点边界和输入 ID、含接触的区域查询、修改查询、非法/窄化/预算拒绝及空索引恢复。真实 Chrome 桌面交互；另有共享 390px 键盘路径和目录筛选验收。",
-          "build_ref": "rcmg-labs-r1-artifact"
+          "build_ref": "showcase-local-20261203-r1",
+          "scope": "本地有限合同：web-bvh的目录预设与随机输入；详见共享验收，不重复累计测试或算法数量。"
         },
         "pages_online": {
-          "status": "passed",
-          "evidence": [
-            {
-              "root": "xor",
-              "path": "process/reviews/evidence/open-source-2026-12-03/rcmg-pages-online-r2/browser.json"
-            }
-          ],
-          "scope": "公网 VitePress 页面挂载后的有限交互；不代表全部算法或首次挂载前输入体验。",
-          "identity": "GitHub 8e9bb50b; WASM e75e0745affb6c40ddee345b9656c0c55992634eece0d996157493e1eb80b211; https://yszhao91.github.io/rcmg/labs.html#bvh"
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "本节点的新源码/界面/包尚待公开部署核验；既有线上版本证据保留在历史库级验收。"
         }
       },
       "description": "原 AABB/BvhIndex 的构建和区域查询，数据传输使用 f64，原核为可精确往返的有界 f32；显示 XY 投影，Z 同样参与判定。",
@@ -1850,7 +1838,13 @@
       "host_source": {
         "root": "xor",
         "path": "examples/oss-rcmg-web/labs.html"
-      }
+      },
+      "capability_ids": [
+        "SpatialBoundsHierarchy"
+      ],
+      "structure_ids": [
+        "bounds.bvh"
+      ]
     },
     {
       "id": "web-roots",
@@ -1887,48 +1881,38 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/open-source-2026-12-02/rcmg-labs-web-r1.log"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/showcase-r1/manifest.json"
             }
           ],
-          "scope": "rcmg-ffi javascript 特性 r1 WASM 构建成功，产物身份与后续源码限制见 library_checks。",
-          "build_ref": "rcmg-labs-r1-artifact"
+          "build_ref": "showcase-local-20261203-r1",
+          "scope": "本地有限合同：web-roots的目录预设与随机输入；详见共享验收，不重复累计测试或算法数量。"
         },
         "wasm_run": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/open-source-2026-12-03/rcmg-labs-node-r1.log"
-            },
-            {
-              "root": "xor",
-              "path": "process/reviews/evidence/open-source-2026-12-03/rcmg-labs-browser-r2/browser-labs.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/showcase-r1/manifest.json"
             }
           ],
-          "scope": "原多项式采样与三个已知根、重复根/无根输入、深度限制非收敛及提高深度恢复、非法/预算拒绝。Node/Chrome 实际调用；共享测试组只统计一次。",
-          "build_ref": "rcmg-labs-r1-artifact"
+          "build_ref": "showcase-local-20261203-r1",
+          "scope": "本地有限合同：web-roots的目录预设与随机输入；详见共享验收，不重复累计测试或算法数量。"
         },
         "visual_interaction": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/open-source-2026-12-03/rcmg-labs-browser-r2/browser-labs.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/showcase-r1/manifest.json"
             }
           ],
-          "scope": "原多项式采样与三个已知根、重复根/无根输入、深度限制非收敛及提高深度恢复、非法/预算拒绝。真实 Chrome 桌面交互；另有共享 390px 键盘路径和目录筛选验收。",
-          "build_ref": "rcmg-labs-r1-artifact"
+          "build_ref": "showcase-local-20261203-r1",
+          "scope": "本地有限合同：web-roots的目录预设与随机输入；详见共享验收，不重复累计测试或算法数量。"
         },
         "pages_online": {
-          "status": "passed",
-          "evidence": [
-            {
-              "root": "xor",
-              "path": "process/reviews/evidence/open-source-2026-12-03/rcmg-pages-online-r2/browser.json"
-            }
-          ],
-          "scope": "公网 VitePress 页面挂载后的有限交互；不代表全部算法或首次挂载前输入体验。",
-          "identity": "GitHub 8e9bb50b; WASM e75e0745affb6c40ddee345b9656c0c55992634eece0d996157493e1eb80b211; https://yszhao91.github.io/rcmg/labs.html#roots"
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "本节点的新源码/界面/包尚待公开部署核验；既有线上版本证据保留在历史库级验收。"
         }
       },
       "description": "原 Polynomial64/实根隔离；显示区间、残差、重数与受限终止，图样本也由原核返回。",
@@ -1960,7 +1944,2397 @@
       "host_source": {
         "root": "xor",
         "path": "examples/oss-rcmg-web/labs.html"
-      }
+      },
+      "capability_ids": [
+        "PolynomialRoots"
+      ]
+    },
+    {
+      "id": "showcase-linear-solve",
+      "title": "线性方程与LU分解",
+      "category": "numerics",
+      "kind": "web_lab",
+      "source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/cases/numerics/linear_solve.rs"
+      },
+      "source_present": true,
+      "entry_selector": "linear-solve",
+      "modules": [
+        "rcmg-linalg"
+      ],
+      "support_modules": [
+        "rcmg-core"
+      ],
+      "visual_url": "labs.html#showcase-linear-solve",
+      "checks": {
+        "rust_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/showcase-r1/manifest.json"
+            }
+          ],
+          "build_ref": "showcase-local-20261203-r1",
+          "scope": "本地有限合同：showcase-linear-solve的目录预设与随机输入；详见共享验收，不重复累计测试或算法数量。"
+        },
+        "rust_native": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/showcase-r1/manifest.json"
+            }
+          ],
+          "build_ref": "showcase-local-20261203-r1",
+          "scope": "本地有限合同：showcase-linear-solve的目录预设与随机输入；详见共享验收，不重复累计测试或算法数量。"
+        },
+        "wasm_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/showcase-r1/manifest.json"
+            }
+          ],
+          "build_ref": "showcase-local-20261203-r1",
+          "scope": "本地有限合同：showcase-linear-solve的目录预设与随机输入；详见共享验收，不重复累计测试或算法数量。"
+        },
+        "wasm_run": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/showcase-r1/manifest.json"
+            }
+          ],
+          "build_ref": "showcase-local-20261203-r1",
+          "scope": "本地有限合同：showcase-linear-solve的目录预设与随机输入；详见共享验收，不重复累计测试或算法数量。"
+        },
+        "visual_interaction": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/showcase-r1/manifest.json"
+            }
+          ],
+          "build_ref": "showcase-local-20261203-r1",
+          "scope": "本地有限合同：showcase-linear-solve的目录预设与随机输入；详见共享验收，不重复累计测试或算法数量。"
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "本节点的新源码/界面/包尚待公开部署核验；既有线上版本证据保留在历史库级验收。"
+        }
+      },
+      "description": "输入3×3列主序矩阵和右端向量，比较绿色Ax与红色b并报告残差；奇异矩阵明确拒绝。 / Column-major 3×3 LU solve; compare Ax with b and inspect the residual. Singular matrices are rejected.",
+      "units": "一致的数值单位 / consistent numerical units",
+      "web_adaptation": "原算法在WASM计算；Three.js只消费显示回执。",
+      "capability_ids": [
+        "DenseLinearSolve",
+        "DenseFactorization"
+      ],
+      "runtime": {
+        "kind": "showcase",
+        "case_id": "linear-solve",
+        "presets": {
+          "SPD": {
+            "matrix": [
+              4,
+              1,
+              0,
+              1,
+              3,
+              1,
+              0,
+              1,
+              2
+            ],
+            "rhs": [
+              6,
+              10,
+              8
+            ]
+          },
+          "Diagonal": {
+            "matrix": [
+              2,
+              0,
+              0,
+              0,
+              4,
+              0,
+              0,
+              0,
+              5
+            ],
+            "rhs": [
+              2,
+              8,
+              15
+            ]
+          }
+        }
+      },
+      "rust_command": "cargo run --manifest-path examples/showcase/Cargo.toml --bin rcmg-showcase-cli -- linear-solve '<JSON>'",
+      "title_en": "Dense linear solve and residual",
+      "binding_source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/runtime.rs"
+      },
+      "kernel_sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-linalg/src/lu.rs"
+        }
+      ],
+      "rustdoc_paths": [
+        "numerics/linalg/struct.LUDecomposition3.html",
+        "numerics/linalg/lu/struct.LUDecomposition3.html"
+      ]
+    },
+    {
+      "id": "showcase-integration",
+      "title": "数值积分方法与误差",
+      "category": "numerics",
+      "kind": "web_lab",
+      "source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/cases/numerics/integration.rs"
+      },
+      "source_present": true,
+      "entry_selector": "integration",
+      "modules": [
+        "rcmg-calculus"
+      ],
+      "support_modules": [
+        "rcmg-core"
+      ],
+      "visual_url": "labs.html#showcase-integration",
+      "checks": {
+        "rust_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/showcase-r1/manifest.json"
+            }
+          ],
+          "build_ref": "showcase-local-20261203-r1",
+          "scope": "本地有限合同：showcase-integration的目录预设与随机输入；详见共享验收，不重复累计测试或算法数量。"
+        },
+        "rust_native": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/showcase-r1/manifest.json"
+            }
+          ],
+          "build_ref": "showcase-local-20261203-r1",
+          "scope": "本地有限合同：showcase-integration的目录预设与随机输入；详见共享验收，不重复累计测试或算法数量。"
+        },
+        "wasm_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/showcase-r1/manifest.json"
+            }
+          ],
+          "build_ref": "showcase-local-20261203-r1",
+          "scope": "本地有限合同：showcase-integration的目录预设与随机输入；详见共享验收，不重复累计测试或算法数量。"
+        },
+        "wasm_run": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/showcase-r1/manifest.json"
+            }
+          ],
+          "build_ref": "showcase-local-20261203-r1",
+          "scope": "本地有限合同：showcase-integration的目录预设与随机输入；详见共享验收，不重复累计测试或算法数量。"
+        },
+        "visual_interaction": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/showcase-r1/manifest.json"
+            }
+          ],
+          "build_ref": "showcase-local-20261203-r1",
+          "scope": "本地有限合同：showcase-integration的目录预设与随机输入；详见共享验收，不重复累计测试或算法数量。"
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "本节点的新源码/界面/包尚待公开部署核验；既有线上版本证据保留在历史库级验收。"
+        }
+      },
+      "description": "改变区间与分段数，比较梯形、Simpson和五点Gauss积分与x²的解析积分。蓝线为被积函数，绿线为区间。 / Compare three original quadrature kernels against the analytic integral of x².",
+      "units": "x使用一致单位，积分为x³ / consistent x; integral in x³",
+      "web_adaptation": "原算法在WASM计算；Three.js只消费显示回执。",
+      "capability_ids": [
+        "NumericalIntegration"
+      ],
+      "runtime": {
+        "kind": "showcase",
+        "case_id": "integration",
+        "presets": {
+          "Unit interval": {
+            "a": 0,
+            "b": 1,
+            "intervals": 16
+          },
+          "Across zero": {
+            "a": -1,
+            "b": 2,
+            "intervals": 32
+          }
+        }
+      },
+      "rust_command": "cargo run --manifest-path examples/showcase/Cargo.toml --bin rcmg-showcase-cli -- integration '<JSON>'",
+      "title_en": "Numerical integration and analytic reference",
+      "binding_source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/runtime.rs"
+      },
+      "kernel_sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-calculus/src/integrate.rs"
+        }
+      ],
+      "rustdoc_paths": [
+        "numerics/calculus/integrate/fn.trapezoidal.html",
+        "numerics/calculus/fn.trapezoidal.html"
+      ]
+    },
+    {
+      "id": "showcase-normal-distribution",
+      "title": "正态分布与采样",
+      "category": "numerics",
+      "kind": "web_lab",
+      "source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/cases/numerics/normal.rs"
+      },
+      "source_present": true,
+      "entry_selector": "normal-distribution",
+      "modules": [
+        "rcmg-stats"
+      ],
+      "support_modules": [
+        "rcmg-core"
+      ],
+      "visual_url": "labs.html#showcase-normal-distribution",
+      "checks": {
+        "rust_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/showcase-r1/manifest.json"
+            }
+          ],
+          "build_ref": "showcase-local-20261203-r1",
+          "scope": "本地有限合同：showcase-normal-distribution的目录预设与随机输入；详见共享验收，不重复累计测试或算法数量。"
+        },
+        "rust_native": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/showcase-r1/manifest.json"
+            }
+          ],
+          "build_ref": "showcase-local-20261203-r1",
+          "scope": "本地有限合同：showcase-normal-distribution的目录预设与随机输入；详见共享验收，不重复累计测试或算法数量。"
+        },
+        "wasm_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/showcase-r1/manifest.json"
+            }
+          ],
+          "build_ref": "showcase-local-20261203-r1",
+          "scope": "本地有限合同：showcase-normal-distribution的目录预设与随机输入；详见共享验收，不重复累计测试或算法数量。"
+        },
+        "wasm_run": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/showcase-r1/manifest.json"
+            }
+          ],
+          "build_ref": "showcase-local-20261203-r1",
+          "scope": "本地有限合同：showcase-normal-distribution的目录预设与随机输入；详见共享验收，不重复累计测试或算法数量。"
+        },
+        "visual_interaction": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/showcase-r1/manifest.json"
+            }
+          ],
+          "build_ref": "showcase-local-20261203-r1",
+          "scope": "本地有限合同：showcase-normal-distribution的目录预设与随机输入；详见共享验收，不重复累计测试或算法数量。"
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "本节点的新源码/界面/包尚待公开部署核验；既有线上版本证据保留在历史库级验收。"
+        }
+      },
+      "description": "修改均值和标准差观察蓝色概率密度曲线，返回原Box–Muller核的固定均匀输入样本；不是随机数发生器或统计质量认证。 / PDF and fixed-input Box–Muller samples, not RNG certification.",
+      "units": "均值与标准差同单位，PDF为倒数单位 / PDF has inverse units",
+      "web_adaptation": "原算法在WASM计算；Three.js只消费显示回执。",
+      "capability_ids": [
+        "Statistics"
+      ],
+      "runtime": {
+        "kind": "showcase",
+        "case_id": "normal-distribution",
+        "presets": {
+          "Standard": {
+            "mean": 0,
+            "sigma": 1
+          },
+          "Shifted": {
+            "mean": 2,
+            "sigma": 0.5
+          }
+        }
+      },
+      "rust_command": "cargo run --manifest-path examples/showcase/Cargo.toml --bin rcmg-showcase-cli -- normal-distribution '<JSON>'",
+      "title_en": "Normal distribution PDF and samples",
+      "binding_source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/runtime.rs"
+      },
+      "kernel_sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-stats/src/lib.rs"
+        }
+      ],
+      "rustdoc_paths": [
+        "numerics/stats/struct.Normal.html"
+      ]
+    },
+    {
+      "id": "showcase-tensor-matmul",
+      "title": "张量矩阵乘法",
+      "category": "numerics",
+      "kind": "web_lab",
+      "source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/cases/numerics/tensor.rs"
+      },
+      "source_present": true,
+      "entry_selector": "tensor-matmul",
+      "modules": [
+        "rcmg-tensor"
+      ],
+      "support_modules": [
+        "rcmg-core"
+      ],
+      "visual_url": "labs.html#showcase-tensor-matmul",
+      "checks": {
+        "rust_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/showcase-r1/manifest.json"
+            }
+          ],
+          "build_ref": "showcase-local-20261203-r1",
+          "scope": "本地有限合同：showcase-tensor-matmul的目录预设与随机输入；详见共享验收，不重复累计测试或算法数量。"
+        },
+        "rust_native": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/showcase-r1/manifest.json"
+            }
+          ],
+          "build_ref": "showcase-local-20261203-r1",
+          "scope": "本地有限合同：showcase-tensor-matmul的目录预设与随机输入；详见共享验收，不重复累计测试或算法数量。"
+        },
+        "wasm_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/showcase-r1/manifest.json"
+            }
+          ],
+          "build_ref": "showcase-local-20261203-r1",
+          "scope": "本地有限合同：showcase-tensor-matmul的目录预设与随机输入；详见共享验收，不重复累计测试或算法数量。"
+        },
+        "wasm_run": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/showcase-r1/manifest.json"
+            }
+          ],
+          "build_ref": "showcase-local-20261203-r1",
+          "scope": "本地有限合同：showcase-tensor-matmul的目录预设与随机输入；详见共享验收，不重复累计测试或算法数量。"
+        },
+        "visual_interaction": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/showcase-r1/manifest.json"
+            }
+          ],
+          "build_ref": "showcase-local-20261203-r1",
+          "scope": "本地有限合同：showcase-tensor-matmul的目录预设与随机输入；详见共享验收，不重复累计测试或算法数量。"
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "本节点的新源码/界面/包尚待公开部署核验；既有线上版本证据保留在历史库级验收。"
+        }
+      },
+      "description": "原Tensor执行2×2矩阵乘法，查看形状、输入和乘积；立柱高度是乘积元素。 / Original Tensor matmul on bounded 2×2 inputs; bars display the actual product entries.",
+      "units": "无量纲 / dimensionless",
+      "web_adaptation": "原算法在WASM计算；Three.js只消费显示回执。",
+      "capability_ids": [
+        "Tensor"
+      ],
+      "runtime": {
+        "kind": "showcase",
+        "case_id": "tensor-matmul",
+        "presets": {
+          "Matrix product": {
+            "a": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "b": [
+              5,
+              6,
+              7,
+              8
+            ]
+          },
+          "Identity": {
+            "a": [
+              1,
+              0,
+              0,
+              1
+            ],
+            "b": [
+              2,
+              -1,
+              3,
+              4
+            ]
+          }
+        }
+      },
+      "rust_command": "cargo run --manifest-path examples/showcase/Cargo.toml --bin rcmg-showcase-cli -- tensor-matmul '<JSON>'",
+      "title_en": "Tensor shape and matrix multiplication",
+      "binding_source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/runtime.rs"
+      },
+      "kernel_sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-tensor/src/lib.rs"
+        }
+      ],
+      "rustdoc_paths": [
+        "numerics/tensor/struct.Tensor.html"
+      ]
+    },
+    {
+      "id": "showcase-optimization",
+      "title": "优化轨迹与真实误差",
+      "category": "numerics",
+      "kind": "web_lab",
+      "source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/cases/numerics/optimization.rs"
+      },
+      "source_present": true,
+      "entry_selector": "optimization",
+      "modules": [
+        "rcmg-optim"
+      ],
+      "support_modules": [
+        "rcmg-core"
+      ],
+      "visual_url": "labs.html#showcase-optimization",
+      "checks": {
+        "rust_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/showcase-r1/manifest.json"
+            }
+          ],
+          "build_ref": "showcase-local-20261203-r1",
+          "scope": "本地有限合同：showcase-optimization的目录预设与随机输入；详见共享验收，不重复累计测试或算法数量。"
+        },
+        "rust_native": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/showcase-r1/manifest.json"
+            }
+          ],
+          "build_ref": "showcase-local-20261203-r1",
+          "scope": "本地有限合同：showcase-optimization的目录预设与随机输入；详见共享验收，不重复累计测试或算法数量。"
+        },
+        "wasm_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/showcase-r1/manifest.json"
+            }
+          ],
+          "build_ref": "showcase-local-20261203-r1",
+          "scope": "本地有限合同：showcase-optimization的目录预设与随机输入；详见共享验收，不重复累计测试或算法数量。"
+        },
+        "wasm_run": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/showcase-r1/manifest.json"
+            }
+          ],
+          "build_ref": "showcase-local-20261203-r1",
+          "scope": "本地有限合同：showcase-optimization的目录预设与随机输入；详见共享验收，不重复累计测试或算法数量。"
+        },
+        "visual_interaction": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/showcase-r1/manifest.json"
+            }
+          ],
+          "build_ref": "showcase-local-20261203-r1",
+          "scope": "本地有限合同：showcase-optimization的目录预设与随机输入；详见共享验收，不重复累计测试或算法数量。"
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "本节点的新源码/界面/包尚待公开部署核验；既有线上版本证据保留在历史库级验收。"
+        }
+      },
+      "description": "修改起点、目标、步长和迭代预算，绿线记录原梯度回调实际访问的点；返回误差，不把旧API的返回自动当作收敛。 / Actual gradient-descent trajectory and target error; legacy return values are not convergence reports.",
+      "units": "一致的向量单位 / consistent vector units",
+      "web_adaptation": "原算法在WASM计算；Three.js只消费显示回执。",
+      "capability_ids": [
+        "NonlinearOptimization"
+      ],
+      "runtime": {
+        "kind": "showcase",
+        "case_id": "optimization",
+        "presets": {
+          "Origin": {
+            "start": [
+              4,
+              -3,
+              2
+            ],
+            "target": [
+              0,
+              0,
+              0
+            ],
+            "rate": 0.1,
+            "iterations": 128
+          },
+          "Moved target": {
+            "start": [
+              -2,
+              3,
+              0
+            ],
+            "target": [
+              1,
+              1,
+              2
+            ],
+            "rate": 0.08,
+            "iterations": 128
+          }
+        }
+      },
+      "rust_command": "cargo run --manifest-path examples/showcase/Cargo.toml --bin rcmg-showcase-cli -- optimization '<JSON>'",
+      "title_en": "Optimization trajectory and target error",
+      "binding_source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/runtime.rs"
+      },
+      "kernel_sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-optim/src/gradient_descent.rs"
+        }
+      ],
+      "rustdoc_paths": [
+        "numerics/optimization/struct.GradientDescent.html",
+        "numerics/optimization/gradient_descent/struct.GradientDescent.html"
+      ]
+    },
+    {
+      "id": "showcase-bounded-lcp",
+      "title": "有界互补约束求解",
+      "category": "algorithms",
+      "kind": "web_lab",
+      "source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/cases/constraints.rs"
+      },
+      "source_present": true,
+      "entry_selector": "bounded-lcp",
+      "modules": [
+        "rcmg-constraints"
+      ],
+      "support_modules": [
+        "rcmg-core"
+      ],
+      "visual_url": "labs.html#showcase-bounded-lcp",
+      "checks": {
+        "rust_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/showcase-r1/manifest.json"
+            }
+          ],
+          "build_ref": "showcase-local-20261203-r1",
+          "scope": "本地有限合同：showcase-bounded-lcp的目录预设与随机输入；详见共享验收，不重复累计测试或算法数量。"
+        },
+        "rust_native": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/showcase-r1/manifest.json"
+            }
+          ],
+          "build_ref": "showcase-local-20261203-r1",
+          "scope": "本地有限合同：showcase-bounded-lcp的目录预设与随机输入；详见共享验收，不重复累计测试或算法数量。"
+        },
+        "wasm_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/showcase-r1/manifest.json"
+            }
+          ],
+          "build_ref": "showcase-local-20261203-r1",
+          "scope": "本地有限合同：showcase-bounded-lcp的目录预设与随机输入；详见共享验收，不重复累计测试或算法数量。"
+        },
+        "wasm_run": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/showcase-r1/manifest.json"
+            }
+          ],
+          "build_ref": "showcase-local-20261203-r1",
+          "scope": "本地有限合同：showcase-bounded-lcp的目录预设与随机输入；详见共享验收，不重复累计测试或算法数量。"
+        },
+        "visual_interaction": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/showcase-r1/manifest.json"
+            }
+          ],
+          "build_ref": "showcase-local-20261203-r1",
+          "scope": "本地有限合同：showcase-bounded-lcp的目录预设与随机输入；详见共享验收，不重复累计测试或算法数量。"
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "本节点的新源码/界面/包尚待公开部署核验；既有线上版本证据保留在历史库级验收。"
+        }
+      },
+      "description": "修改偏置、上界和迭代预算，绿柱显示真实解变量；保留残差、互补违反量和converged状态，预算耗尽不算成功收敛。 / Inspect real variables, residual, complementarity violation and convergence, including budget exhaustion.",
+      "units": "无量纲示例 / dimensionless example",
+      "web_adaptation": "原算法在WASM计算；Three.js只消费显示回执。",
+      "capability_ids": [
+        "ComplementarityProblems"
+      ],
+      "runtime": {
+        "kind": "showcase",
+        "case_id": "bounded-lcp",
+        "presets": {
+          "Converged": {
+            "bias": [
+              -1,
+              -1
+            ],
+            "upper": 10,
+            "iterations": 128
+          },
+          "Active limits": {
+            "bias": [
+              -1,
+              -1
+            ],
+            "upper": 0.5,
+            "iterations": 128
+          },
+          "Iteration limit": {
+            "bias": [
+              -1,
+              -1
+            ],
+            "upper": 10,
+            "iterations": 1
+          }
+        }
+      },
+      "rust_command": "cargo run --manifest-path examples/showcase/Cargo.toml --bin rcmg-showcase-cli -- bounded-lcp '<JSON>'",
+      "title_en": "Bounded complementarity solver diagnostics",
+      "binding_source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/runtime.rs"
+      },
+      "kernel_sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-constraints/src/complementarity/pgs.rs"
+        }
+      ],
+      "rustdoc_paths": [
+        "algorithmic/constraints/complementarity/fn.solve_bounded_lcp.html",
+        "algorithmic/constraints/fn.solve_bounded_lcp.html"
+      ]
+    },
+    {
+      "id": "showcase-sat-collision",
+      "title": "凸体碰撞与最小分离向量",
+      "category": "algorithms",
+      "kind": "web_lab",
+      "source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/cases/constraints.rs"
+      },
+      "source_present": true,
+      "entry_selector": "sat-collision",
+      "modules": [
+        "rcmg-collision"
+      ],
+      "support_modules": [
+        "rcmg-core"
+      ],
+      "visual_url": "labs.html#showcase-sat-collision",
+      "checks": {
+        "rust_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/showcase-r1/manifest.json"
+            }
+          ],
+          "build_ref": "showcase-local-20261203-r1",
+          "scope": "本地有限合同：showcase-sat-collision的目录预设与随机输入；详见共享验收，不重复累计测试或算法数量。"
+        },
+        "rust_native": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/showcase-r1/manifest.json"
+            }
+          ],
+          "build_ref": "showcase-local-20261203-r1",
+          "scope": "本地有限合同：showcase-sat-collision的目录预设与随机输入；详见共享验收，不重复累计测试或算法数量。"
+        },
+        "wasm_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/showcase-r1/manifest.json"
+            }
+          ],
+          "build_ref": "showcase-local-20261203-r1",
+          "scope": "本地有限合同：showcase-sat-collision的目录预设与随机输入；详见共享验收，不重复累计测试或算法数量。"
+        },
+        "wasm_run": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/showcase-r1/manifest.json"
+            }
+          ],
+          "build_ref": "showcase-local-20261203-r1",
+          "scope": "本地有限合同：showcase-sat-collision的目录预设与随机输入；详见共享验收，不重复累计测试或算法数量。"
+        },
+        "visual_interaction": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/showcase-r1/manifest.json"
+            }
+          ],
+          "build_ref": "showcase-local-20261203-r1",
+          "scope": "本地有限合同：showcase-sat-collision的目录预设与随机输入；详见共享验收，不重复累计测试或算法数量。"
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "本节点的新源码/界面/包尚待公开部署核验；既有线上版本证据保留在历史库级验收。"
+        }
+      },
+      "description": "蓝色固定矩形、红色移动矩形、绿色分离后位置；修改偏移和尺寸，查看原SAT的碰撞、穿透深度和最小平移向量。 / Original SAT detection and minimum translation vector for convex rectangles.",
+      "units": "一致的几何长度单位 / consistent geometry length",
+      "web_adaptation": "原算法在WASM计算；Three.js只消费显示回执。",
+      "capability_ids": [
+        "Collision"
+      ],
+      "runtime": {
+        "kind": "showcase",
+        "case_id": "sat-collision",
+        "presets": {
+          "Overlap": {
+            "offset": [
+              1,
+              0.5
+            ],
+            "size": 2
+          },
+          "Separated": {
+            "offset": [
+              3,
+              0
+            ],
+            "size": 2
+          }
+        }
+      },
+      "rust_command": "cargo run --manifest-path examples/showcase/Cargo.toml --bin rcmg-showcase-cli -- sat-collision '<JSON>'",
+      "title_en": "Convex collision and separation vector",
+      "binding_source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/runtime.rs"
+      },
+      "kernel_sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-collision/src/sat.rs"
+        }
+      ],
+      "rustdoc_paths": [
+        "algorithmic/collision/struct.SAT.html",
+        "algorithmic/collision/sat/struct.SAT.html"
+      ]
+    },
+    {
+      "id": "showcase-solid-boolean",
+      "title": "三维实体集合布尔",
+      "category": "algorithms",
+      "kind": "web_lab",
+      "source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/cases/solids.rs"
+      },
+      "source_present": true,
+      "entry_selector": "solid-boolean",
+      "modules": [
+        "rcmg-algo"
+      ],
+      "support_modules": [
+        "rcmg-core"
+      ],
+      "visual_url": "labs.html#showcase-solid-boolean",
+      "checks": {
+        "rust_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/showcase-r1/manifest.json"
+            }
+          ],
+          "build_ref": "showcase-local-20261203-r1",
+          "scope": "本地有限合同：showcase-solid-boolean的目录预设与随机输入；详见共享验收，不重复累计测试或算法数量。"
+        },
+        "rust_native": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/showcase-r1/manifest.json"
+            }
+          ],
+          "build_ref": "showcase-local-20261203-r1",
+          "scope": "本地有限合同：showcase-solid-boolean的目录预设与随机输入；详见共享验收，不重复累计测试或算法数量。"
+        },
+        "wasm_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/showcase-r1/manifest.json"
+            }
+          ],
+          "build_ref": "showcase-local-20261203-r1",
+          "scope": "本地有限合同：showcase-solid-boolean的目录预设与随机输入；详见共享验收，不重复累计测试或算法数量。"
+        },
+        "wasm_run": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/showcase-r1/manifest.json"
+            }
+          ],
+          "build_ref": "showcase-local-20261203-r1",
+          "scope": "本地有限合同：showcase-solid-boolean的目录预设与随机输入；详见共享验收，不重复累计测试或算法数量。"
+        },
+        "visual_interaction": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/showcase-r1/manifest.json"
+            }
+          ],
+          "build_ref": "showcase-local-20261203-r1",
+          "scope": "本地有限合同：showcase-solid-boolean的目录预设与随机输入；详见共享验收，不重复累计测试或算法数量。"
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "本节点的新源码/界面/包尚待公开部署核验；既有线上版本证据保留在历史库级验收。"
+        }
+      },
+      "description": "灰线为两个输入闭合盒，彩色实体为原核的并、交、差或异或结果；可旋转查看切口，保留三角数与拓扑重建诊断。仅此闭合网格范围，不代表任意精确曲面布尔。 / Closed mesh union/intersection/difference/XOR; grey inputs, normal-colored output. Not arbitrary B-Rep certification.",
+      "units": "一致的几何长度单位 / consistent geometry length",
+      "web_adaptation": "原算法在WASM计算；Three.js只消费显示回执。",
+      "capability_ids": [
+        "GeometryAlgorithms",
+        "TopologyAlgorithms"
+      ],
+      "runtime": {
+        "kind": "showcase",
+        "case_id": "solid-boolean",
+        "presets": {
+          "union": {
+            "operation": "union",
+            "offset": [
+              0.5,
+              0.25,
+              0.125
+            ],
+            "side": 1
+          },
+          "intersection": {
+            "operation": "intersection",
+            "offset": [
+              0.5,
+              0.25,
+              0.125
+            ],
+            "side": 1
+          },
+          "difference": {
+            "operation": "difference",
+            "offset": [
+              0.5,
+              0.25,
+              0.125
+            ],
+            "side": 1
+          },
+          "xor": {
+            "operation": "xor",
+            "offset": [
+              0.5,
+              0.25,
+              0.125
+            ],
+            "side": 1
+          }
+        }
+      },
+      "rust_command": "cargo run --manifest-path examples/showcase/Cargo.toml --bin rcmg-showcase-cli -- solid-boolean '<JSON>'",
+      "title_en": "3D Boolean set operations",
+      "binding_source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/runtime.rs"
+      },
+      "kernel_sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-algo/src/boolean/engine.rs"
+        }
+      ],
+      "rustdoc_paths": [
+        "algorithmic/generic/boolean/struct.BooleanEngine.html",
+        "algorithmic/generic/boolean/engine/struct.BooleanEngine.html"
+      ]
+    },
+    {
+      "id": "showcase-noise-field",
+      "title": "噪声场与程序生成",
+      "category": "domains",
+      "kind": "web_lab",
+      "source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/cases/procedural.rs"
+      },
+      "source_present": true,
+      "entry_selector": "noise-field",
+      "modules": [
+        "rcmg-game"
+      ],
+      "support_modules": [
+        "rcmg-core"
+      ],
+      "visual_url": "labs.html#showcase-noise-field",
+      "checks": {
+        "rust_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/showcase-r1/manifest.json"
+            }
+          ],
+          "build_ref": "showcase-local-20261203-r1",
+          "scope": "本地有限合同：showcase-noise-field的目录预设与随机输入；详见共享验收，不重复累计测试或算法数量。"
+        },
+        "rust_native": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/showcase-r1/manifest.json"
+            }
+          ],
+          "build_ref": "showcase-local-20261203-r1",
+          "scope": "本地有限合同：showcase-noise-field的目录预设与随机输入；详见共享验收，不重复累计测试或算法数量。"
+        },
+        "wasm_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/showcase-r1/manifest.json"
+            }
+          ],
+          "build_ref": "showcase-local-20261203-r1",
+          "scope": "本地有限合同：showcase-noise-field的目录预设与随机输入；详见共享验收，不重复累计测试或算法数量。"
+        },
+        "wasm_run": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/showcase-r1/manifest.json"
+            }
+          ],
+          "build_ref": "showcase-local-20261203-r1",
+          "scope": "本地有限合同：showcase-noise-field的目录预设与随机输入；详见共享验收，不重复累计测试或算法数量。"
+        },
+        "visual_interaction": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/showcase-r1/manifest.json"
+            }
+          ],
+          "build_ref": "showcase-local-20261203-r1",
+          "scope": "本地有限合同：showcase-noise-field的目录预设与随机输入；详见共享验收，不重复累计测试或算法数量。"
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "本节点的新源码/界面/包尚待公开部署核验；既有线上版本证据保留在历史库级验收。"
+        }
+      },
+      "description": "修改种子、频率和采样尺寸，绿色网格显示原Perlin核实际返回的高度；不宣称无缝周期纹理。 / Actual Perlin field samples; seed, frequency and bounded resolution are editable. Not seamless texture certification.",
+      "units": "归一化参数和无量纲高度 / normalized coordinates and height",
+      "web_adaptation": "原算法在WASM计算；Three.js只消费显示回执。",
+      "capability_ids": [
+        "GameDomain"
+      ],
+      "runtime": {
+        "kind": "showcase",
+        "case_id": "noise-field",
+        "presets": {
+          "Broad features": {
+            "seed": 42,
+            "frequency": 2,
+            "size": 24
+          },
+          "Fine features": {
+            "seed": 72,
+            "frequency": 7,
+            "size": 24
+          }
+        }
+      },
+      "rust_command": "cargo run --manifest-path examples/showcase/Cargo.toml --bin rcmg-showcase-cli -- noise-field '<JSON>'",
+      "title_en": "Procedural noise field",
+      "binding_source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/runtime.rs"
+      },
+      "kernel_sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-game/src/procgen.rs"
+        }
+      ],
+      "rustdoc_paths": [
+        "domain/game/procgen/struct.PerlinNoise.html"
+      ]
+    },
+    {
+      "id": "showcase-graph-path",
+      "title": "图搜索与路径代价",
+      "category": "domains",
+      "kind": "web_lab",
+      "source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/cases/procedural.rs"
+      },
+      "source_present": true,
+      "entry_selector": "graph-path",
+      "modules": [
+        "rcmg-game"
+      ],
+      "support_modules": [
+        "rcmg-core"
+      ],
+      "visual_url": "labs.html#showcase-graph-path",
+      "checks": {
+        "rust_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/showcase-r1/manifest.json"
+            }
+          ],
+          "build_ref": "showcase-local-20261203-r1",
+          "scope": "本地有限合同：showcase-graph-path的目录预设与随机输入；详见共享验收，不重复累计测试或算法数量。"
+        },
+        "rust_native": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/showcase-r1/manifest.json"
+            }
+          ],
+          "build_ref": "showcase-local-20261203-r1",
+          "scope": "本地有限合同：showcase-graph-path的目录预设与随机输入；详见共享验收，不重复累计测试或算法数量。"
+        },
+        "wasm_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/showcase-r1/manifest.json"
+            }
+          ],
+          "build_ref": "showcase-local-20261203-r1",
+          "scope": "本地有限合同：showcase-graph-path的目录预设与随机输入；详见共享验收，不重复累计测试或算法数量。"
+        },
+        "wasm_run": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/showcase-r1/manifest.json"
+            }
+          ],
+          "build_ref": "showcase-local-20261203-r1",
+          "scope": "本地有限合同：showcase-graph-path的目录预设与随机输入；详见共享验收，不重复累计测试或算法数量。"
+        },
+        "visual_interaction": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/showcase-r1/manifest.json"
+            }
+          ],
+          "build_ref": "showcase-local-20261203-r1",
+          "scope": "本地有限合同：showcase-graph-path的目录预设与随机输入；详见共享验收，不重复累计测试或算法数量。"
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "本节点的新源码/界面/包尚待公开部署核验；既有线上版本证据保留在历史库级验收。"
+        }
+      },
+      "description": "灰线为有向图连接，绿线为原Dijkstra返回路径；修改桥接边费用观察最短路切换和总费用。 / Grey graph connections and the original Dijkstra route in green; change bridge cost to reroute.",
+      "units": "非负费用，不是几何距离 / nonnegative cost, not spatial distance",
+      "web_adaptation": "原算法在WASM计算；Three.js只消费显示回执。",
+      "capability_ids": [
+        "GameDomain"
+      ],
+      "runtime": {
+        "kind": "showcase",
+        "case_id": "graph-path",
+        "presets": {
+          "Upper route": {
+            "bridge_cost": 0.5
+          },
+          "Lower route": {
+            "bridge_cost": 4
+          }
+        }
+      },
+      "rust_command": "cargo run --manifest-path examples/showcase/Cargo.toml --bin rcmg-showcase-cli -- graph-path '<JSON>'",
+      "title_en": "Shortest path and edge cost",
+      "binding_source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/runtime.rs"
+      },
+      "kernel_sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-game/src/graph.rs"
+        }
+      ],
+      "rustdoc_paths": [
+        "domain/game/graph/dijkstra/fn.shortest_paths.html"
+      ]
+    },
+    {
+      "id": "showcase-loop-subdivision",
+      "title": "网格Loop细分",
+      "category": "geometry",
+      "kind": "web_lab",
+      "source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/cases/geometry.rs"
+      },
+      "source_present": true,
+      "entry_selector": "loop-subdivision",
+      "modules": [
+        "rcmg-mesh"
+      ],
+      "support_modules": [
+        "rcmg-core"
+      ],
+      "visual_url": "labs.html#showcase-loop-subdivision",
+      "checks": {
+        "rust_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/showcase-r1/manifest.json"
+            }
+          ],
+          "build_ref": "showcase-local-20261203-r1",
+          "scope": "本地有限合同：showcase-loop-subdivision的目录预设与随机输入；详见共享验收，不重复累计测试或算法数量。"
+        },
+        "rust_native": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/showcase-r1/manifest.json"
+            }
+          ],
+          "build_ref": "showcase-local-20261203-r1",
+          "scope": "本地有限合同：showcase-loop-subdivision的目录预设与随机输入；详见共享验收，不重复累计测试或算法数量。"
+        },
+        "wasm_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/showcase-r1/manifest.json"
+            }
+          ],
+          "build_ref": "showcase-local-20261203-r1",
+          "scope": "本地有限合同：showcase-loop-subdivision的目录预设与随机输入；详见共享验收，不重复累计测试或算法数量。"
+        },
+        "wasm_run": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/showcase-r1/manifest.json"
+            }
+          ],
+          "build_ref": "showcase-local-20261203-r1",
+          "scope": "本地有限合同：showcase-loop-subdivision的目录预设与随机输入；详见共享验收，不重复累计测试或算法数量。"
+        },
+        "visual_interaction": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/showcase-r1/manifest.json"
+            }
+          ],
+          "build_ref": "showcase-local-20261203-r1",
+          "scope": "本地有限合同：showcase-loop-subdivision的目录预设与随机输入；详见共享验收，不重复累计测试或算法数量。"
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "本节点的新源码/界面/包尚待公开部署核验；既有线上版本证据保留在历史库级验收。"
+        }
+      },
+      "description": "从开边界两三角形方形出发，修改迭代次数，查看原checked Loop细分返回的网格、顶点和三角数；不是封闭实体建模。 / Checked Loop subdivision of an open indexed square, with actual mesh counts and geometry.",
+      "units": "一致的几何长度单位 / consistent geometry length",
+      "web_adaptation": "原算法在WASM计算；Three.js只消费显示回执。",
+      "capability_ids": [
+        "MeshProcessing",
+        "MeshStructures"
+      ],
+      "runtime": {
+        "kind": "showcase",
+        "case_id": "loop-subdivision",
+        "presets": {
+          "One iteration": {
+            "iterations": 1
+          },
+          "Three iterations": {
+            "iterations": 3
+          }
+        }
+      },
+      "rust_command": "cargo run --manifest-path examples/showcase/Cargo.toml --bin rcmg-showcase-cli -- loop-subdivision '<JSON>'",
+      "title_en": "Loop mesh subdivision",
+      "binding_source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/runtime.rs"
+      },
+      "kernel_sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-mesh/src/subdivision/checked_loop.rs"
+        }
+      ],
+      "rustdoc_paths": [
+        "geometry/mesh/fn.subdivide_loop_triangles.html",
+        "geometry/mesh/subdivision/fn.subdivide_loop_triangles.html"
+      ]
+    },
+    {
+      "id": "showcase-nurbs-surface",
+      "title": "参数曲面与控制网",
+      "category": "geometry",
+      "kind": "web_lab",
+      "source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/cases/geometry.rs"
+      },
+      "source_present": true,
+      "entry_selector": "nurbs-surface",
+      "modules": [
+        "rcmg-surface"
+      ],
+      "support_modules": [
+        "rcmg-core"
+      ],
+      "visual_url": "labs.html#showcase-nurbs-surface",
+      "checks": {
+        "rust_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/showcase-r1/manifest.json"
+            }
+          ],
+          "build_ref": "showcase-local-20261203-r1",
+          "scope": "本地有限合同：showcase-nurbs-surface的目录预设与随机输入；详见共享验收，不重复累计测试或算法数量。"
+        },
+        "rust_native": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/showcase-r1/manifest.json"
+            }
+          ],
+          "build_ref": "showcase-local-20261203-r1",
+          "scope": "本地有限合同：showcase-nurbs-surface的目录预设与随机输入；详见共享验收，不重复累计测试或算法数量。"
+        },
+        "wasm_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/showcase-r1/manifest.json"
+            }
+          ],
+          "build_ref": "showcase-local-20261203-r1",
+          "scope": "本地有限合同：showcase-nurbs-surface的目录预设与随机输入；详见共享验收，不重复累计测试或算法数量。"
+        },
+        "wasm_run": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/showcase-r1/manifest.json"
+            }
+          ],
+          "build_ref": "showcase-local-20261203-r1",
+          "scope": "本地有限合同：showcase-nurbs-surface的目录预设与随机输入；详见共享验收，不重复累计测试或算法数量。"
+        },
+        "visual_interaction": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/showcase-r1/manifest.json"
+            }
+          ],
+          "build_ref": "showcase-local-20261203-r1",
+          "scope": "本地有限合同：showcase-nurbs-surface的目录预设与随机输入；详见共享验收，不重复累计测试或算法数量。"
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "本节点的新源码/界面/包尚待公开部署核验；既有线上版本证据保留在历史库级验收。"
+        }
+      },
+      "description": "修改中心控制点高度与显示采样数，查看原二次NURBS曲面和中心点；显示线网是固定参数采样，不冒充自适应剖分或曲面求交。 / Original quadratic NURBS evaluation, not adaptive tessellation or surface intersection.",
+      "units": "一致的几何长度单位；UV无量纲 / length coordinates; dimensionless UV",
+      "web_adaptation": "原算法在WASM计算；Three.js只消费显示回执。",
+      "capability_ids": [
+        "Surfaces"
+      ],
+      "runtime": {
+        "kind": "showcase",
+        "case_id": "nurbs-surface",
+        "presets": {
+          "Plane": {
+            "height": 0,
+            "resolution": 16
+          },
+          "Curved patch": {
+            "height": 2,
+            "resolution": 16
+          }
+        }
+      },
+      "rust_command": "cargo run --manifest-path examples/showcase/Cargo.toml --bin rcmg-showcase-cli -- nurbs-surface '<JSON>'",
+      "title_en": "NURBS surface and parameter sampling",
+      "binding_source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/runtime.rs"
+      },
+      "kernel_sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-surface/src/nurbs.rs"
+        }
+      ],
+      "rustdoc_paths": [
+        "geometry/surface/struct.NurbsSurface.html",
+        "geometry/surface/nurbs/struct.NurbsSurface.html"
+      ]
+    },
+    {
+      "id": "showcase-simd-lanes",
+      "title": "SIMD数据与逐Lane计算",
+      "category": "foundation",
+      "kind": "web_lab",
+      "source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/cases/geometry.rs"
+      },
+      "source_present": true,
+      "entry_selector": "simd-lanes",
+      "modules": [
+        "rcmg-simd"
+      ],
+      "support_modules": [
+        "rcmg-core"
+      ],
+      "visual_url": "labs.html#showcase-simd-lanes",
+      "checks": {
+        "rust_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/showcase-r1/manifest.json"
+            }
+          ],
+          "build_ref": "showcase-local-20261203-r1",
+          "scope": "本地有限合同：showcase-simd-lanes的目录预设与随机输入；详见共享验收，不重复累计测试或算法数量。"
+        },
+        "rust_native": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/showcase-r1/manifest.json"
+            }
+          ],
+          "build_ref": "showcase-local-20261203-r1",
+          "scope": "本地有限合同：showcase-simd-lanes的目录预设与随机输入；详见共享验收，不重复累计测试或算法数量。"
+        },
+        "wasm_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/showcase-r1/manifest.json"
+            }
+          ],
+          "build_ref": "showcase-local-20261203-r1",
+          "scope": "本地有限合同：showcase-simd-lanes的目录预设与随机输入；详见共享验收，不重复累计测试或算法数量。"
+        },
+        "wasm_run": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/showcase-r1/manifest.json"
+            }
+          ],
+          "build_ref": "showcase-local-20261203-r1",
+          "scope": "本地有限合同：showcase-simd-lanes的目录预设与随机输入；详见共享验收，不重复累计测试或算法数量。"
+        },
+        "visual_interaction": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/showcase-r1/manifest.json"
+            }
+          ],
+          "build_ref": "showcase-local-20261203-r1",
+          "scope": "本地有限合同：showcase-simd-lanes的目录预设与随机输入；详见共享验收，不重复累计测试或算法数量。"
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "本节点的新源码/界面/包尚待公开部署核验；既有线上版本证据保留在历史库级验收。"
+        }
+      },
+      "description": "输入两个四通道向量，原F32x4计算加法和乘法，柱高对应乘积。WASM使用原标量后端，不宣称硬件SIMD加速。 / Original F32x4 lane arithmetic; the WASM path uses the library scalar backend.",
+      "units": "无量纲 / dimensionless",
+      "web_adaptation": "原算法在WASM计算；Three.js只消费显示回执。",
+      "capability_ids": [
+        "Simd"
+      ],
+      "runtime": {
+        "kind": "showcase",
+        "case_id": "simd-lanes",
+        "presets": {
+          "Positive": {
+            "a": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "b": [
+              4,
+              3,
+              2,
+              1
+            ]
+          },
+          "Signed": {
+            "a": [
+              -1,
+              2,
+              -3,
+              4
+            ],
+            "b": [
+              2,
+              -2,
+              2,
+              -2
+            ]
+          }
+        }
+      },
+      "rust_command": "cargo run --manifest-path examples/showcase/Cargo.toml --bin rcmg-showcase-cli -- simd-lanes '<JSON>'",
+      "title_en": "SIMD contract and scalar fallback",
+      "binding_source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/runtime.rs"
+      },
+      "kernel_sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-simd/src/f32x4.rs"
+        }
+      ],
+      "rustdoc_paths": [
+        "platform/simd/struct.F32x4.html"
+      ]
+    },
+    {
+      "id": "showcase-pointcloud-normal",
+      "title": "点云PCA法线",
+      "category": "domains",
+      "kind": "web_lab",
+      "source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/cases/domains/normal.rs"
+      },
+      "source_present": true,
+      "entry_selector": "pointcloud-normal",
+      "modules": [
+        "rcmg-ai"
+      ],
+      "support_modules": [
+        "rcmg-core"
+      ],
+      "visual_url": "labs.html#showcase-pointcloud-normal",
+      "checks": {
+        "rust_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/showcase-r1/manifest.json"
+            }
+          ],
+          "build_ref": "showcase-local-20261203-r1",
+          "scope": "本地有限合同：showcase-pointcloud-normal的目录预设与随机输入；详见共享验收，不重复累计测试或算法数量。"
+        },
+        "rust_native": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/showcase-r1/manifest.json"
+            }
+          ],
+          "build_ref": "showcase-local-20261203-r1",
+          "scope": "本地有限合同：showcase-pointcloud-normal的目录预设与随机输入；详见共享验收，不重复累计测试或算法数量。"
+        },
+        "wasm_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/showcase-r1/manifest.json"
+            }
+          ],
+          "build_ref": "showcase-local-20261203-r1",
+          "scope": "本地有限合同：showcase-pointcloud-normal的目录预设与随机输入；详见共享验收，不重复累计测试或算法数量。"
+        },
+        "wasm_run": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/showcase-r1/manifest.json"
+            }
+          ],
+          "build_ref": "showcase-local-20261203-r1",
+          "scope": "本地有限合同：showcase-pointcloud-normal的目录预设与随机输入；详见共享验收，不重复累计测试或算法数量。"
+        },
+        "visual_interaction": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/showcase-r1/manifest.json"
+            }
+          ],
+          "build_ref": "showcase-local-20261203-r1",
+          "scope": "本地有限合同：showcase-pointcloud-normal的目录预设与随机输入；详见共享验收，不重复累计测试或算法数量。"
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "本节点的新源码/界面/包尚待公开部署核验；既有线上版本证据保留在历史库级验收。"
+        }
+      },
+      "description": "修改平面坡度，蓝线显示原点集边界，绿线为checked PCA返回的法线；法线正负方向未定。 / Checked PCA normal from actual planar points; the normal sign is undetermined.",
+      "units": "坡度无量纲，坐标为一致长度 / dimensionless slopes; consistent length",
+      "web_adaptation": "原算法在WASM计算；Three.js只消费显示回执。",
+      "capability_ids": [
+        "AiDomain"
+      ],
+      "runtime": {
+        "kind": "showcase",
+        "case_id": "pointcloud-normal",
+        "presets": {
+          "Horizontal": {
+            "slope_x": 0,
+            "slope_y": 0
+          },
+          "Tilted": {
+            "slope_x": 2,
+            "slope_y": -1
+          }
+        }
+      },
+      "rust_command": "cargo run --manifest-path examples/showcase/Cargo.toml --bin rcmg-showcase-cli -- pointcloud-normal '<JSON>'",
+      "title_en": "Point-cloud PCA normal",
+      "binding_source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/runtime.rs"
+      },
+      "kernel_sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-ai/src/pointcloud/normal/pca.rs"
+        }
+      ],
+      "rustdoc_paths": [
+        "domain/ai/pointcloud/normal/fn.try_estimate_normal_pca.html"
+      ]
+    },
+    {
+      "id": "showcase-robot-forward",
+      "title": "机器人DH运动学",
+      "category": "domains",
+      "kind": "web_lab",
+      "source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/cases/domains/robot.rs"
+      },
+      "source_present": true,
+      "entry_selector": "robot-forward",
+      "modules": [
+        "rcmg-robot"
+      ],
+      "support_modules": [
+        "rcmg-core"
+      ],
+      "visual_url": "labs.html#showcase-robot-forward",
+      "checks": {
+        "rust_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/showcase-r1/manifest.json"
+            }
+          ],
+          "build_ref": "showcase-local-20261203-r1",
+          "scope": "本地有限合同：showcase-robot-forward的目录预设与随机输入；详见共享验收，不重复累计测试或算法数量。"
+        },
+        "rust_native": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/showcase-r1/manifest.json"
+            }
+          ],
+          "build_ref": "showcase-local-20261203-r1",
+          "scope": "本地有限合同：showcase-robot-forward的目录预设与随机输入；详见共享验收，不重复累计测试或算法数量。"
+        },
+        "wasm_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/showcase-r1/manifest.json"
+            }
+          ],
+          "build_ref": "showcase-local-20261203-r1",
+          "scope": "本地有限合同：showcase-robot-forward的目录预设与随机输入；详见共享验收，不重复累计测试或算法数量。"
+        },
+        "wasm_run": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/showcase-r1/manifest.json"
+            }
+          ],
+          "build_ref": "showcase-local-20261203-r1",
+          "scope": "本地有限合同：showcase-robot-forward的目录预设与随机输入；详见共享验收，不重复累计测试或算法数量。"
+        },
+        "visual_interaction": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/showcase-r1/manifest.json"
+            }
+          ],
+          "build_ref": "showcase-local-20261203-r1",
+          "scope": "本地有限合同：showcase-robot-forward的目录预设与随机输入；详见共享验收，不重复累计测试或算法数量。"
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "本节点的新源码/界面/包尚待公开部署核验；既有线上版本证据保留在历史库级验收。"
+        }
+      },
+      "description": "修改三节连杆长度和转角，折线显示原DH正运动学求得的关节位置与末端；不把正运动学当作完整IK或碰撞规划。 / Original DH forward kinematics; not a complete IK or collision planner.",
+      "units": "长度m，角度rad / metres and radians",
+      "web_adaptation": "原算法在WASM计算；Three.js只消费显示回执。",
+      "capability_ids": [
+        "RobotDomain"
+      ],
+      "runtime": {
+        "kind": "showcase",
+        "case_id": "robot-forward",
+        "presets": {
+          "Straight": {
+            "angles": [
+              0,
+              0,
+              0
+            ],
+            "lengths": [
+              1,
+              1,
+              0.5
+            ]
+          },
+          "Bent": {
+            "angles": [
+              1.5707963,
+              -0.5,
+              0.5
+            ],
+            "lengths": [
+              1,
+              1,
+              0.5
+            ]
+          }
+        }
+      },
+      "rust_command": "cargo run --manifest-path examples/showcase/Cargo.toml --bin rcmg-showcase-cli -- robot-forward '<JSON>'",
+      "title_en": "Robot forward kinematics",
+      "binding_source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/runtime.rs"
+      },
+      "kernel_sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-robot/src/kinematics.rs"
+        }
+      ],
+      "rustdoc_paths": [
+        "domain/robot/struct.KinematicChain.html",
+        "domain/robot/kinematics/struct.KinematicChain.html"
+      ]
+    },
+    {
+      "id": "showcase-gravity-integration",
+      "title": "物理积分与阻尼",
+      "category": "domains",
+      "kind": "web_lab",
+      "source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/cases/domains/gravity.rs"
+      },
+      "source_present": true,
+      "entry_selector": "gravity-integration",
+      "modules": [
+        "rcmg-physics"
+      ],
+      "support_modules": [
+        "rcmg-core"
+      ],
+      "visual_url": "labs.html#showcase-gravity-integration",
+      "checks": {
+        "rust_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/showcase-r1/manifest.json"
+            }
+          ],
+          "build_ref": "showcase-local-20261203-r1",
+          "scope": "本地有限合同：showcase-gravity-integration的目录预设与随机输入；详见共享验收，不重复累计测试或算法数量。"
+        },
+        "rust_native": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/showcase-r1/manifest.json"
+            }
+          ],
+          "build_ref": "showcase-local-20261203-r1",
+          "scope": "本地有限合同：showcase-gravity-integration的目录预设与随机输入；详见共享验收，不重复累计测试或算法数量。"
+        },
+        "wasm_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/showcase-r1/manifest.json"
+            }
+          ],
+          "build_ref": "showcase-local-20261203-r1",
+          "scope": "本地有限合同：showcase-gravity-integration的目录预设与随机输入；详见共享验收，不重复累计测试或算法数量。"
+        },
+        "wasm_run": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/showcase-r1/manifest.json"
+            }
+          ],
+          "build_ref": "showcase-local-20261203-r1",
+          "scope": "本地有限合同：showcase-gravity-integration的目录预设与随机输入；详见共享验收，不重复累计测试或算法数量。"
+        },
+        "visual_interaction": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/showcase-r1/manifest.json"
+            }
+          ],
+          "build_ref": "showcase-local-20261203-r1",
+          "scope": "本地有限合同：showcase-gravity-integration的目录预设与随机输入；详见共享验收，不重复累计测试或算法数量。"
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "本节点的新源码/界面/包尚待公开部署核验；既有线上版本证据保留在历史库级验收。"
+        }
+      },
+      "description": "修改重力、步长、阻尼和步数，绿线绘制原刚体积分的高度-时间曲线，并保留速度与最终位置。 / Original rigid-body force integration; height versus time, final position and velocity.",
+      "units": "位置m、时间s、重力m/s² / metres, seconds, m/s²",
+      "web_adaptation": "原算法在WASM计算；Three.js只消费显示回执。",
+      "capability_ids": [
+        "PhysicsDomain"
+      ],
+      "runtime": {
+        "kind": "showcase",
+        "case_id": "gravity-integration",
+        "presets": {
+          "Earth gravity": {
+            "steps": 100,
+            "dt": 0.01,
+            "gravity": 9.81,
+            "damping": 0
+          },
+          "Moon gravity": {
+            "steps": 100,
+            "dt": 0.01,
+            "gravity": 1.62,
+            "damping": 0
+          }
+        }
+      },
+      "rust_command": "cargo run --manifest-path examples/showcase/Cargo.toml --bin rcmg-showcase-cli -- gravity-integration '<JSON>'",
+      "title_en": "Rigid-body force integration",
+      "binding_source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/runtime.rs"
+      },
+      "kernel_sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-physics/src/rigidbody.rs"
+        }
+      ],
+      "rustdoc_paths": [
+        "domain/physics/struct.RigidBody.html",
+        "domain/physics/rigidbody/struct.RigidBody.html"
+      ]
+    },
+    {
+      "id": "showcase-pid-control",
+      "title": "反馈控制与原刚体响应",
+      "category": "domains",
+      "kind": "web_lab",
+      "source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/cases/domains/pid.rs"
+      },
+      "source_present": true,
+      "entry_selector": "pid-control",
+      "modules": [
+        "rcmg-autonomous",
+        "rcmg-physics"
+      ],
+      "support_modules": [
+        "rcmg-core"
+      ],
+      "visual_url": "labs.html#showcase-pid-control",
+      "checks": {
+        "rust_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/showcase-r1/manifest.json"
+            }
+          ],
+          "build_ref": "showcase-local-20261203-r1",
+          "scope": "本地有限合同：showcase-pid-control的目录预设与随机输入；详见共享验收，不重复累计测试或算法数量。"
+        },
+        "rust_native": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/showcase-r1/manifest.json"
+            }
+          ],
+          "build_ref": "showcase-local-20261203-r1",
+          "scope": "本地有限合同：showcase-pid-control的目录预设与随机输入；详见共享验收，不重复累计测试或算法数量。"
+        },
+        "wasm_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/showcase-r1/manifest.json"
+            }
+          ],
+          "build_ref": "showcase-local-20261203-r1",
+          "scope": "本地有限合同：showcase-pid-control的目录预设与随机输入；详见共享验收，不重复累计测试或算法数量。"
+        },
+        "wasm_run": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/showcase-r1/manifest.json"
+            }
+          ],
+          "build_ref": "showcase-local-20261203-r1",
+          "scope": "本地有限合同：showcase-pid-control的目录预设与随机输入；详见共享验收，不重复累计测试或算法数量。"
+        },
+        "visual_interaction": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/showcase-r1/manifest.json"
+            }
+          ],
+          "build_ref": "showcase-local-20261203-r1",
+          "scope": "本地有限合同：showcase-pid-control的目录预设与随机输入；详见共享验收，不重复累计测试或算法数量。"
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "本节点的新源码/界面/包尚待公开部署核验；既有线上版本证据保留在历史库级验收。"
+        }
+      },
+      "description": "修改目标、比例和微分增益，原PID输出力并驱动原刚体；绿线为位置-时间轨迹，红线为目标。积分增益在此案例固定为0。 / Original PID force output drives the original body; green trajectory, red target, fixed zero integral gain.",
+      "units": "位置m、时间s、输出力N / metres, seconds, newtons",
+      "web_adaptation": "原算法在WASM计算；Three.js只消费显示回执。",
+      "capability_ids": [
+        "AutonomousDomain",
+        "PhysicsDomain"
+      ],
+      "runtime": {
+        "kind": "showcase",
+        "case_id": "pid-control",
+        "presets": {
+          "Damped": {
+            "target": 3,
+            "kp": 4,
+            "kd": 3.5
+          },
+          "Oscillating": {
+            "target": 3,
+            "kp": 4,
+            "kd": 0.3
+          }
+        }
+      },
+      "rust_command": "cargo run --manifest-path examples/showcase/Cargo.toml --bin rcmg-showcase-cli -- pid-control '<JSON>'",
+      "title_en": "PID closed-loop body control",
+      "binding_source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/runtime.rs"
+      },
+      "kernel_sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-autonomous/src/control.rs"
+        }
+      ],
+      "rustdoc_paths": [
+        "domain/autonomous/struct.PidController.html",
+        "domain/autonomous/control/struct.PidController.html"
+      ]
+    },
+    {
+      "id": "showcase-cad-extrusion",
+      "title": "CAD轮廓拉伸",
+      "category": "domains",
+      "kind": "web_lab",
+      "source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/cases/domains/extrusion.rs"
+      },
+      "source_present": true,
+      "entry_selector": "cad-extrusion",
+      "modules": [
+        "rcmg-cad"
+      ],
+      "support_modules": [
+        "rcmg-core"
+      ],
+      "visual_url": "labs.html#showcase-cad-extrusion",
+      "checks": {
+        "rust_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/showcase-r1/manifest.json"
+            }
+          ],
+          "build_ref": "showcase-local-20261203-r1",
+          "scope": "本地有限合同：showcase-cad-extrusion的目录预设与随机输入；详见共享验收，不重复累计测试或算法数量。"
+        },
+        "rust_native": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/showcase-r1/manifest.json"
+            }
+          ],
+          "build_ref": "showcase-local-20261203-r1",
+          "scope": "本地有限合同：showcase-cad-extrusion的目录预设与随机输入；详见共享验收，不重复累计测试或算法数量。"
+        },
+        "wasm_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/showcase-r1/manifest.json"
+            }
+          ],
+          "build_ref": "showcase-local-20261203-r1",
+          "scope": "本地有限合同：showcase-cad-extrusion的目录预设与随机输入；详见共享验收，不重复累计测试或算法数量。"
+        },
+        "wasm_run": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/showcase-r1/manifest.json"
+            }
+          ],
+          "build_ref": "showcase-local-20261203-r1",
+          "scope": "本地有限合同：showcase-cad-extrusion的目录预设与随机输入；详见共享验收，不重复累计测试或算法数量。"
+        },
+        "visual_interaction": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/showcase-r1/manifest.json"
+            }
+          ],
+          "build_ref": "showcase-local-20261203-r1",
+          "scope": "本地有限合同：showcase-cad-extrusion的目录预设与随机输入；详见共享验收，不重复累计测试或算法数量。"
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "本节点的新源码/界面/包尚待公开部署核验；既有线上版本证据保留在历史库级验收。"
+        }
+      },
+      "description": "修改矩形宽高和拉伸距离，查看原try_extrude的实际三角网格与体量；此API示例不是完整B-Rep或XDM编辑流程。 / Original profile extrusion mesh, not a full B-Rep or XDM editing workflow.",
+      "units": "长度m，体积m³ / metres and m³",
+      "web_adaptation": "原算法在WASM计算；Three.js只消费显示回执。",
+      "capability_ids": [
+        "CadFeatureModeling"
+      ],
+      "runtime": {
+        "kind": "showcase",
+        "case_id": "cad-extrusion",
+        "presets": {
+          "Positive": {
+            "width": 2,
+            "height": 1,
+            "distance": 3
+          },
+          "Negative": {
+            "width": 2,
+            "height": 1,
+            "distance": -2
+          }
+        }
+      },
+      "rust_command": "cargo run --manifest-path examples/showcase/Cargo.toml --bin rcmg-showcase-cli -- cad-extrusion '<JSON>'",
+      "title_en": "CAD profile extrusion",
+      "binding_source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/runtime.rs"
+      },
+      "kernel_sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-cad/src/features/extrude.rs"
+        }
+      ],
+      "rustdoc_paths": [
+        "domain/cad/api/modeling/solid/fn.try_extrude.html",
+        "domain/cad/features/fn.try_extrude.html",
+        "domain/cad/fn.try_extrude.html"
+      ]
+    },
+    {
+      "id": "showcase-bim-quantities",
+      "title": "BIM构件与工程量",
+      "category": "domains",
+      "kind": "web_lab",
+      "source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/cases/domains/bim.rs"
+      },
+      "source_present": true,
+      "entry_selector": "bim-quantities",
+      "modules": [
+        "rcmg-bim"
+      ],
+      "support_modules": [
+        "rcmg-core"
+      ],
+      "visual_url": "labs.html#showcase-bim-quantities",
+      "checks": {
+        "rust_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/showcase-r1/manifest.json"
+            }
+          ],
+          "build_ref": "showcase-local-20261203-r1",
+          "scope": "本地有限合同：showcase-bim-quantities的目录预设与随机输入；详见共享验收，不重复累计测试或算法数量。"
+        },
+        "rust_native": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/showcase-r1/manifest.json"
+            }
+          ],
+          "build_ref": "showcase-local-20261203-r1",
+          "scope": "本地有限合同：showcase-bim-quantities的目录预设与随机输入；详见共享验收，不重复累计测试或算法数量。"
+        },
+        "wasm_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/showcase-r1/manifest.json"
+            }
+          ],
+          "build_ref": "showcase-local-20261203-r1",
+          "scope": "本地有限合同：showcase-bim-quantities的目录预设与随机输入；详见共享验收，不重复累计测试或算法数量。"
+        },
+        "wasm_run": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/showcase-r1/manifest.json"
+            }
+          ],
+          "build_ref": "showcase-local-20261203-r1",
+          "scope": "本地有限合同：showcase-bim-quantities的目录预设与随机输入；详见共享验收，不重复累计测试或算法数量。"
+        },
+        "visual_interaction": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/showcase-r1/manifest.json"
+            }
+          ],
+          "build_ref": "showcase-local-20261203-r1",
+          "scope": "本地有限合同：showcase-bim-quantities的目录预设与随机输入；详见共享验收，不重复累计测试或算法数量。"
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "本节点的新源码/界面/包尚待公开部署核验；既有线上版本证据保留在历史库级验收。"
+        }
+      },
+      "description": "修改墙长、高和厚度，原IfcWall/QuantitySummary计算面积、体积并展示墙体；不宣称完整IFC几何导入。 / Original wall quantities and summary with a display extrusion, not complete IFC geometry import.",
+      "units": "长度m、面积m²、体积m³ / metres, m², m³",
+      "web_adaptation": "原算法在WASM计算；Three.js只消费显示回执。",
+      "capability_ids": [
+        "BimDomain"
+      ],
+      "runtime": {
+        "kind": "showcase",
+        "case_id": "bim-quantities",
+        "presets": {
+          "Wall": {
+            "length": 4,
+            "height": 3,
+            "thickness": 0.2
+          },
+          "Long wall": {
+            "length": 8,
+            "height": 3,
+            "thickness": 0.3
+          }
+        }
+      },
+      "rust_command": "cargo run --manifest-path examples/showcase/Cargo.toml --bin rcmg-showcase-cli -- bim-quantities '<JSON>'",
+      "title_en": "BIM wall quantities",
+      "binding_source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/runtime.rs"
+      },
+      "kernel_sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-bim/src/ifc.rs"
+        }
+      ],
+      "rustdoc_paths": [
+        "domain/bim/struct.IfcWall.html",
+        "domain/bim/ifc/struct.IfcWall.html"
+      ]
     }
   ],
   "library_checks": [
@@ -2110,6 +4484,21 @@
         "failed": 0
       },
       "build_ref": "public-38b6076e-pages-47052367183"
+    },
+    {
+      "id": "showcase-local-20261203-r1",
+      "status": "passed",
+      "scope": "有限示例消费者：21项Rust契约/目录测试、根5项架构测试及strict；19案例41预设与152随机输入原生/WASM对照；25交互57预设、125随机输入及种子重放；82份复制JS执行与82份TS严格检查；13组浏览器无错误。不代表全部算法、性能认证或公开部署。",
+      "evidence": [
+        {
+          "root": "xor",
+          "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/showcase-r1/manifest.json"
+        }
+      ],
+      "artifact": {
+        "sha256": "dc1d91575b679d0f563236662826bc18f9b4ba7c3bafd3654f5af3a33e544f12",
+        "bytes": 718618
+      }
     }
   ],
   "problem_groups": [

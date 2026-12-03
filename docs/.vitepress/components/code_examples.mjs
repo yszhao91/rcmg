@@ -1,5 +1,13 @@
 // 只生成原 WASM 接口的调用代码，不在示例中实现第二份算法。
 export function exampleCode(experiment, input, language = 'ts') {
+  if (experiment.kind === 'showcase') return [
+    '// Browser ES module: use the matching examples/showcase WASM package.',
+    'import init, { runExample } from "./showcase/rcmg_showcase.js";',
+    'await init();',
+    `const input = ${JSON.stringify(input, null, 2)};`,
+    `const result = JSON.parse(runExample(${JSON.stringify(experiment.entry.runtime.case_id)}, JSON.stringify(input)));`,
+    'console.log(result);', '',
+  ].join('\n');
   // JSON.stringify 会把 Infinity 改写为 null；拒绝这类输入，不展示与原输入不同的调用。
   const pending = [input];
   while (pending.length) {

@@ -4,16 +4,17 @@ import { readFile, writeFile, mkdir, readdir, stat } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
-import { docs, here, library, layoutPaths } from './paths.mjs';
+import { docs, here, library, layoutPaths, generated } from './paths.mjs';
 import { resourceFiles, copyResources, maxBytes } from './assets.mjs';
 import { npmNotices } from './npm_notices.mjs';
+import { showcaseFiles } from './showcase_assets.mjs';
 
 export function options(args) {
   const values = { layout: 'standalone' };
   for (let i = 0; i < args.length; i += 2) {
     const key = args[i];
-    if (!['--layout', '--assets-root'].includes(key) || !args[i + 1] || args[i + 1].startsWith('--')) {
-      throw new Error('用法：docs:build -- [--layout standalone|xor] --assets-root <资源阶段目录>');
+    if (!['--layout', '--assets-root', '--showcase-root', '--ffi-root'].includes(key) || !args[i + 1] || args[i + 1].startsWith('--')) {
+      throw new Error('用法：docs:build -- [--layout standalone|xor] --assets-root <资源阶段目录> --showcase-root <示例 WASM 包>');
     }
     values[key.slice(2)] = args[i + 1];
   }
@@ -25,7 +26,20 @@ async function main() {
   const args = options(process.argv.slice(2));
   await layoutPaths(args.layout);
   const root = resolve(library, args['assets-root']);
-  const files = await resourceFiles(root);
+  await new Promise((accept, reject) => {
+    const child = spawn(process.env.RCMG_DOCS_PYTHON || 'python', [resolve(library, 'tools/public_api_index.py'),
+      '--source', resolve(root, 'api/rcmg/all.html'), '--output', resolve(generated, 'public_api.json'),
+      '--catalog', resolve(docs, 'examples/catalog.json')], { stdio: 'inherit' });
+    child.on('error', reject);
+    child.on('exit', code => code === 0 ? accept() : reject(new Error(`Public API map failed: ${code}`)));
+  });
+  const ffiRoot = args['ffi-root'] ? resolve(library, args['ffi-root']) : null;
+  const files = await resourceFiles(root, ffiRoot);
+  const catalog = await readFile(resolve(docs, 'examples/catalog.json'));
+  const needsShowcase = JSON.parse(catalog).examples.some(entry => entry.runtime?.kind === 'showcase');
+  if (needsShowcase && !args['showcase-root']) throw new Error('新增示例必须提供真实的 --showcase-root');
+  const showcaseRoot = args['showcase-root'] ? resolve(library, args['showcase-root']) : null;
+  if (showcaseRoot) files.push(...await showcaseFiles(showcaseRoot));
   const output = resolve(here, 'dist');
   const command = resolve(docs, 'node_modules/vitepress/bin/vitepress.js');
   await new Promise((accept, reject) => {
@@ -36,7 +50,6 @@ async function main() {
   });
   const artifacts = await copyResources(files, output);
   const dependencies = await npmNotices(docs, output);
-  const catalog = await readFile(resolve(docs, 'examples/catalog.json'));
   await mkdir(resolve(output, 'docs/examples'), { recursive: true });
   await writeFile(resolve(output, 'docs/examples/catalog.json'), catalog);
   const framework = JSON.parse(await readFile(resolve(docs, 'node_modules/vitepress/package.json'), 'utf8'));
@@ -52,7 +65,7 @@ async function main() {
   const bytes = await count(output);
   if (bytes > maxBytes) throw new Error('站点资源超出预算');
   const report = { repository: 'rcmg', framework: `vitepress@${framework.version}`, base: '/rcmg/',
-    runtime_status: 'not_verified_by_static_build', layout: args.layout, assets_root: root,
+    runtime_status: 'not_verified_by_static_build', layout: args.layout, assets_root: root, ffi_root: ffiRoot, showcase_root: showcaseRoot,
     catalog_sha256: createHash('sha256').update(catalog).digest('hex'), artifacts,
     npm_packages: dependencies.length,
     npm_missing_root_notices: dependencies.filter(item => item.included_notices.length === 0).map(item => item.name) };

@@ -16,7 +16,7 @@ This is a **0.1 development release**. Source, GitHub Pages and the npm WASM pre
 | Measure distance, project and intersect | Primitives, checked closest points/distance intervals, certified orientation predicates with explicit numerical-range errors | [`geometry`](crates/rcmg-geometry/src/lib.rs) | [Closest segment pair](https://yszhao91.github.io/rcmg/labs.html#segments) |
 | Process planar regions and meshes | Polygons with holes, strict atomic PSLGs, provenance/material regions, budgeted Loop/Catmull–Clark subdivision and attributes | [`mesh`](crates/rcmg-mesh/src/lib.rs) | [Polygon triangulation](https://yszhao91.github.io/rcmg/labs.html#polygons) |
 | Represent and evaluate curves/surfaces | Bézier/B-splines/NURBS, analytic second-order surface jets, normals and principal curvature in native parameter domains | [`curve`](crates/rcmg-curve/src/lib.rs), [`surface`](crates/rcmg-surface/src/lib.rs) | [Cubic curve](https://yszhao91.github.io/rcmg/labs.html#bezier) |
-| Modify geometry and preserve topology | B-Rep edges/faces/shells, parameter boundaries, Boolean operations and topology validation | `topo`, `algo` | [Sources and limits](docs/modules/README.md); direct Web demos remain to be added |
+| Modify geometry and preserve topology | B-Rep edges/faces/shells, parameter boundaries, Boolean operations and topology validation | `topo`, `algo` | [3D Boolean](https://yszhao91.github.io/rcmg/labs.html#showcase-solid-boolean); arbitrary surfaces and full topology workflows require separate acceptance |
 | Accelerate spatial and collision queries | BVH, KD/Octree, ray/box candidates, budgeted traversal, collision and contact; candidates are not exact hits | [`spatial`](crates/rcmg-spatial/src/lib.rs), `collision` | [BVH](https://yszhao91.github.io/rcmg/labs.html#bvh), [collision](examples/collision_detection.rs) |
 | Solve numerical and constraint problems | Outward intervals, expansion signs/root isolation, checked SVD/eigensolvers with convergence diagnostics, integration, statistics, tensors and constraints | `scalar`, `linalg`, `calculus`, `stats`, `tensor`, `optim`, `constraints` | [Polynomial roots](https://yszhao91.github.io/rcmg/labs.html#roots), [linear algebra](examples/math_advanced.rs) |
 | Compose domain calculations | CAD features/exchange, rigid bodies, robotics, BIM, games and autonomous-system adapters | `cad`, `physics`, `robot`, `bim`, `game`, `ai`, `autonomous` | [CAD](examples/cad_features.rs), [rigid body](examples/physics_simple.rs), [robotics](examples/robot_ik.rs) |
@@ -82,7 +82,7 @@ In the Xor source tree, the library lives in `rcmg/` and consumers in Xor's root
 | Native Rust | Public data structures and algorithms selected by crate/feature | Certification of all input domains, platforms or performance |
 | Rust → WASM | The original Rust API; checked `geometry`, `algorithm` and `cad` combinations are recorded in the catalog | Browser runtime support for every `full` feature |
 | JavaScript / TypeScript | **7 explicit array APIs** in `rcmg-ffi`, with generated type declarations | JS exports for every type in all 27 Rust crates |
-| Web labs | **6 interactive demos** using actual WASM kernels | Visualization of every Rust example |
+| Web labs | **25 interactive cases**: 6 production FFI cases and 19 independent example-consumer cases | Bindings or visualization for every algorithm and Rust type |
 
 | JS API | Input/output contract | Live demo |
 | --- | --- | --- |
@@ -125,15 +125,20 @@ Arrays are copied across the WASM boundary. Budgets count algorithm work items, 
 
 ## Example coverage and remaining work
 
-The [single catalog](docs/examples/catalog.json) currently records **17 entry points**: 10 Cargo examples (6 domain examples and 4 measurement programs), one independent Rust consumer, and 6 Web labs. It tracks source, compilation, execution, interaction and online availability separately. Tests are not counted as examples.
+The [single catalog](docs/examples/catalog.json) currently records **36 entry points**: 10 Cargo examples (6 domain examples and 4 measurement programs), one independent Rust consumer, and 25 Web cases. It tracks source, compilation, execution, interaction and online availability separately. Tests are not counted as examples.
 
 | Scope | Evidence / remaining work |
 | --- | --- |
-| Six Web labs | Segments, polygons, transforms, curves, BVH and roots have WASM execution, browser interaction and online checks, limited to the catalog's inputs and artifact identities |
+| Six production FFI Web cases | Segments, polygons, transforms, curves, BVH and roots use the seven production bindings; consult the catalog for verification inputs and artifact identities |
+| Independent example consumer | Linear solve, integration, statistics, tensor, optimization, LCP, SAT, 3D Boolean, noise, shortest path, subdivision, NURBS surface, SIMD, point-cloud normals, robotics, physics, PID, CAD extrusion and BIM quantities; [source and integration](examples/showcase/README.md) |
 | Independent Rust consumer | Native calls and WASM target checks; not a substitute for consumers of every module |
 | Six domain Rust examples | Compilation checked; execution and interactive Web adaptations are not complete |
 | Four measurement programs | Source registered; compilation/execution remain unverified as recorded in the catalog |
-| Modules without direct examples | `simd`, `gpu`, `traits`, `calculus`, `stats`, `tensor`, `surface`, `topo`, `algo`, `optim`, `game`, `ai`, `bim`, `autonomous`; missing examples and missing implementations are different issues |
+| Modules without direct examples | `gpu`, `traits` and `topo`. Topology used inside a Boolean operation is not counted as a direct topology example. Missing examples and missing implementations are different issues |
+
+The [explorer](https://yszhao91.github.io/rcmg/labs.html) shows results beside copyable JS/TS and original Rust example source. The new cases use the independent consumer's `runExample` ABI; they do not add APIs to the published npm package. The capability table reads all 73 ownership families from Rust and shows example gaps. Registration is not implementation certification, and one example does not demonstrate every algorithm in its family.
+
+The 25 cases are representative usage; **examples for all algorithms and structures are not complete**. The explorer also provides searchable concrete structure backends and compiler-documented public types/functions, with implementation bindings, registry states and related-usage gaps. Public paths include aliases, errors and helpers and are not an algorithm count. Every interactive case supports fresh random inputs, seed replay and editable JSON; replay requires the same case, seed and generator version.
 
 Priorities are real visual consumers of existing public data structures/algorithms, followed by broader bindings. General offsets/fillets, complex surface intersections, Boolean topology completeness, GPU backends and large workloads need their own acceptance evidence. A successful case does not establish general completeness.
 
@@ -151,7 +156,7 @@ The standalone repository builds/deploys Pages through `.github/workflows/pages.
 cargo doc --no-deps -p rcmg
 python scripts/build_site.py --output _site
 npm ci --prefix docs
-npm --prefix docs run docs:build -- --assets-root _site
+npm --prefix docs run docs:build -- --assets-root _site --ffi-root examples/oss-rcmg-web/pkg --showcase-root examples/showcase/pkg
 node docs/node_modules/vitepress/bin/vitepress.js preview docs
 ```
 

@@ -1,0 +1,154 @@
+// 全部交互入口的真实预设、剪贴板 JS 执行及 TS 类型检查输入；不复制算法。
+import assert from 'node:assert/strict';
+import { writeFile, mkdir, copyFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
+async function executeCopiedJS(page, lab) {
+  await lab.locator('.rcmg-code-language select').selectOption('js');
+  await lab.getByRole('button', { name: '复制 / Copy', exact: true }).click();
+  const js = await page.evaluate(() => navigator.clipboard.readText());
+  const actual = await page.evaluate(async code => {
+    const source = code.replace(/(["'])\.\/(pkg|showcase)\//g, (_, quote, folder) => `${quote}${location.origin}/rcmg/demos/${folder}/`);
+    const blob = URL.createObjectURL(new Blob([source + '\nexport { result as copiedResult };'], { type: 'text/javascript' }));
+    try {
+      const result = (await import(blob)).copiedResult;
+      // 与页面 JSON 回执同样规范化负零；不改变计算精度。
+      return JSON.parse(JSON.stringify(ArrayBuffer.isView(result) ? Array.from(result) : result));
+    } finally { URL.revokeObjectURL(blob); }
+  }, js);
+  return { js, actual };
+}
+export async function checkShowcase({ page, url, catalog, run, returned, pixels, output, directory }) {
+  const samples = [], jsRecords = [];
+  await run('全部交互入口的预设、实际复制代码和 WASM 回执一致', async item => {
+    await page.goto(url + 'labs.html');
+    const entries = catalog.examples.filter(entry => entry.kind === 'web_lab');
+    for (const entry of entries) {
+      await page.locator(`[data-select-example="${entry.id}"]`).click();
+      const id = entry.visual_url.split('#')[1], lab = page.locator(`[data-lab="${id}"]`);
+      await returned(lab);
+      for (const button of await lab.locator('.rcmg-presets button[type=button]').all()) {
+        await button.click(); await returned(lab);
+        const receipt = JSON.parse(await lab.locator('.rcmg-result').textContent());
+        const { js, actual } = await executeCopiedJS(page,lab);
+        assert.deepEqual(actual, receipt.output, `${entry.id}: copied JS must match the page result`);
+        await lab.locator('.rcmg-code-language select').selectOption('ts');
+        await lab.getByRole('button', { name: '复制 / Copy', exact: true }).click();
+        const ts = await page.evaluate(() => navigator.clipboard.readText());
+        samples.push({ id: entry.id, preset: await button.textContent(), code: ts });
+        jsRecords.push({ id: entry.id, preset: await button.textContent(), input: receipt.input, result: actual, copied_js: js });
+      }
+      if (entry.runtime?.kind === 'showcase') {
+        assert.ok(await lab.locator('.rcmg-metrics').isVisible());
+        assert.ok((await lab.locator('.rcmg-code-pane').textContent()).includes('--manifest-path'));
+        await lab.locator('.rcmg-code-language select').selectOption('rust');
+        await page.waitForFunction(id => document.querySelector(`[data-lab="${id}"] .rcmg-code pre`)?.textContent.includes('pub fn '), id);
+      }
+    }
+    item.cases = entries.length; item.presets = jsRecords.length; item.actual_copied_js_executions = jsRecords.length;
+    await writeFile(resolve(output, 'copied-code-results.json'), JSON.stringify(jsRecords, null, 2) + '\n', 'utf8');
+    const copied = resolve(output, 'copied-typescript'); await mkdir(copied, { recursive: true });
+    for (const folder of ['pkg', 'showcase']) {
+      await mkdir(resolve(copied, folder), { recursive: true });
+      const file = folder === 'pkg' ? 'rcmg_ffi.d.ts' : 'rcmg_showcase.d.ts';
+      await copyFile(resolve(directory, 'demos', folder, file), resolve(copied, folder, file));
+    }
+    for (const [index, sample] of samples.entries()) await writeFile(resolve(copied, `sample-${index}.ts`), sample.code, 'utf8');
+    await writeFile(resolve(output, 'copied-typescript.json'), JSON.stringify(samples, null, 2) + '\n', 'utf8');
+  });
+  await run('Rust 注册能力全表、示例缺口和链接可检索', async item => {
+    const details = page.locator('[data-capabilities]'); await details.locator('summary').click();
+    await page.waitForFunction(() => Number(document.querySelector('[data-capabilities]')?.dataset.capabilities) > 0);
+    item.registered = Number(await details.getAttribute('data-capabilities'));
+    item.demonstrated = Number(await details.getAttribute('data-demonstrated'));
+    assert.equal(await details.locator('[data-capability]').count(), item.registered);
+    await details.getByRole('checkbox').check();
+    item.without_interactive = await details.locator('[data-capability]').count();
+    assert.equal(item.without_interactive, item.registered - item.demonstrated);
+    await details.getByRole('checkbox').uncheck();
+    await details.getByRole('searchbox').fill('ComplementarityProblems');
+    assert.equal(await details.locator('[data-capability]').count(), 1);
+    assert.ok((await details.locator('[data-capability]').textContent()).includes('rcmg-constraints'));
+    const link = details.locator('a[href="#showcase-bounded-lcp"]'); await link.click();
+    await returned(page.locator('[data-lab=showcase-bounded-lcp]'));
+    await details.locator('summary').click();
+  });
+  await run('具体结构和编译器公开路径逐项可检索', async item => {
+    const structures=page.locator('.rcmg-structure-map'); await structures.locator('summary').click();
+    await page.waitForFunction(()=>Number(document.querySelector('.rcmg-structure-map')?.dataset.structures)>0);
+    item.backends=Number(await structures.getAttribute('data-structures'));
+    assert.equal(await structures.locator('[data-structure]').count(),item.backends);
+    await structures.getByRole('searchbox').fill('time.segment_tree_schedule');
+    assert.equal(await structures.locator('[data-structure]').count(),1);
+    assert.ok((await structures.locator('[data-structure]').textContent()).includes('rcmg_core::SegmentTreeSchedule'));
+    await structures.locator('summary').click();
+    const api=page.locator('.rcmg-api-map'); await api.locator('summary').click();
+    await page.waitForFunction(()=>Number(document.querySelector('.rcmg-api-map')?.dataset.publicPaths)>0);
+    item.documented_public_paths=Number(await api.getAttribute('data-public-paths'));
+    assert.ok(item.documented_public_paths>100);
+    assert.equal(await api.locator('[data-public-item]').count(),50);
+    await api.getByRole('searchbox').fill('numerics::calculus::integrate::trapezoidal');
+    assert.equal(await api.locator('[data-public-item]').count(),1);
+    const link=api.locator('[data-public-item] td').first().locator('a');
+    assert.equal((await page.request.get(new URL(await link.getAttribute('href'),url).href)).status(),200);
+    assert.ok((await api.locator('[data-public-item]').textContent()).includes('积分'));
+    await api.locator('summary').click();
+  });
+  await run('全部交互案例的随机参数、种子复现和变化', async item => {
+    const records = [], randomSamples = [];
+    for (const entry of catalog.examples.filter(entry => entry.kind === 'web_lab')) {
+      await page.locator(`[data-select-example="${entry.id}"]`).click();
+      const lab = page.locator(`[data-lab="${entry.visual_url.split('#')[1]}"]`); await returned(lab);
+      const generated = new Set();
+      for (const seed of ['0','42','137','4294967295']) {
+        item.active_case = entry.id; item.active_seed = seed;
+        await lab.getByRole('textbox', { name: '随机种子 / Random seed', exact: true }).fill(seed);
+        await lab.getByRole('button', { name: '按种子生成 / Replay seed', exact: true }).click(); await returned(lab);
+        const first = JSON.parse(await lab.locator('.rcmg-result').textContent());
+        await lab.getByRole('button', { name: '按种子生成 / Replay seed', exact: true }).click(); await returned(lab);
+        const replay = JSON.parse(await lab.locator('.rcmg-result').textContent());
+        assert.deepEqual(first.input,replay.input,`${entry.id}/${seed}: input replay`);
+        assert.deepEqual(first.output,replay.output,`${entry.id}/${seed}: output replay`);
+        generated.add(JSON.stringify(first.input)); records.push({id:entry.id,seed,input:first.input,output:first.output});
+      }
+      assert.ok(generated.size > 1,`${entry.id}: generated inputs must vary`);
+      await lab.getByRole('button', {name:'随机参数 / Randomize',exact:true}).click(); await returned(lab);
+      const seed = await lab.getByRole('textbox',{name:'随机种子 / Random seed',exact:true}).inputValue();
+      const fresh = JSON.parse(await lab.locator('.rcmg-result').textContent());
+      await lab.getByRole('button',{name:'按种子生成 / Replay seed',exact:true}).click(); await returned(lab);
+      const replay = JSON.parse(await lab.locator('.rcmg-result').textContent());
+      assert.deepEqual(replay.input,fresh.input); assert.deepEqual(replay.output,fresh.output);
+      const {js,actual} = await executeCopiedJS(page,lab);
+      assert.deepEqual(actual,fresh.output,`${entry.id}: random input copied JS`);
+      await lab.locator('.rcmg-code-language select').selectOption('ts');
+      await lab.getByRole('button',{name:'复制 / Copy',exact:true}).click();
+      const ts = await page.evaluate(()=>navigator.clipboard.readText());
+      await writeFile(resolve(output,'copied-typescript',`sample-random-${randomSamples.length}.ts`),ts,'utf8');
+      randomSamples.push({id:entry.id,seed,code:ts});
+      records.push({id:entry.id,seed,input:fresh.input,output:fresh.output,copied_js:js});
+    }
+    item.cases = new Set(records.map(record=>record.id)).size; item.generated_inputs = records.length;
+    item.actual_copied_js_executions = randomSamples.length; delete item.active_case; delete item.active_seed;
+    await writeFile(resolve(output,'random-inputs.json'),JSON.stringify(records,null,2)+'\n','utf8');
+    await writeFile(resolve(output,'random-typescript.json'),JSON.stringify(randomSamples,null,2)+'\n','utf8');
+  });
+  await run('新增消费者二维拖动、错误恢复与三维绘制', async item => {
+    await page.locator('[data-select-example=showcase-integration]').click();
+    const lab = page.locator('[data-lab=showcase-integration]'); await returned(lab);
+    const receipt = await lab.locator('.rcmg-result').textContent();
+    const canvas = lab.locator('canvas'); const bounds = await canvas.boundingBox(), before = await pixels(lab);
+    await page.mouse.move(bounds.x + bounds.width * .4, bounds.y + bounds.height * .5);
+    await page.mouse.down(); await page.mouse.move(bounds.x + bounds.width * .6, bounds.y + bounds.height * .6, { steps: 6 }); await page.mouse.up();
+    assert.notEqual(await pixels(lab), before);
+    assert.equal(await lab.locator('.rcmg-result').textContent(), receipt);
+    await lab.locator('.rcmg-input summary').click(); const valid = await lab.locator('textarea').inputValue();
+    await lab.locator('textarea').fill('{invalid'); await lab.getByRole('button', { name: '运行 WASM / Run', exact: true }).click();
+    assert.equal(await lab.getAttribute('data-state'), 'error');
+    await lab.locator('textarea').fill(valid); await lab.getByRole('button', { name: '运行 WASM / Run', exact: true }).click(); await returned(lab);
+    await page.locator('[data-select-example=showcase-solid-boolean]').click();
+    const solid = page.locator('[data-lab=showcase-solid-boolean]'); await returned(solid);
+    await solid.locator('canvas[data-renderer="three@0.187.0"]').waitFor();
+    assert.equal(await page.locator('canvas').count(), 1);
+    item.summary = JSON.parse(await solid.locator('.rcmg-result').textContent()).output.summary;
+    await page.screenshot({ path: resolve(output, 'boolean-3d.png'), fullPage: true });
+  });
+}

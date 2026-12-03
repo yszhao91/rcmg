@@ -18,7 +18,7 @@ RCMG 是 Rust 数据结构、数学与计算几何库：从向量、矩阵和空
 | 计算距离、投影和相交 | 图元、checked 最近点/距离区间、认证方向谓词；数值域拒绝显式返回 | [`geometry`](crates/rcmg-geometry/src/lib.rs) | [线段最近点](https://yszhao91.github.io/rcmg/labs.html#segments) |
 | 处理平面区域和网格 | 带孔三角化、严格原子 PSLG、来源/材料域，带预算 Loop/Catmull–Clark 细分及属性传递 | [`mesh`](crates/rcmg-mesh/src/lib.rs) | [带孔三角化](https://yszhao91.github.io/rcmg/labs.html#polygons) |
 | 表示和求值曲线、曲面 | Bézier/B 样条/NURBS、解析二阶曲面 jet、法向与主曲率；保原生参数域 | [`curve`](crates/rcmg-curve/src/lib.rs)、[`surface`](crates/rcmg-surface/src/lib.rs) | [三次曲线](https://yszhao91.github.io/rcmg/labs.html#bezier) |
-| 修改几何与维护拓扑 | B-Rep 边/面/壳、参数边界、布尔与拓扑验证 | `topo`、`algo` | [源码与边界](docs/modules/README.md)；直接 Web 示例待补 |
+| 修改几何与维护拓扑 | B-Rep 边/面/壳、参数边界、布尔与拓扑验证 | `topo`、`algo` | [三维布尔](https://yszhao91.github.io/rcmg/labs.html#showcase-solid-boolean)；任意曲面和完整拓扑流程仍需各自验收 |
 | 加速空间查询和碰撞 | BVH、KD/Octree、射线/盒候选、预算遍历、碰撞与接触；候选不冒充精确命中 | [`spatial`](crates/rcmg-spatial/src/lib.rs)、`collision` | [BVH](https://yszhao91.github.io/rcmg/labs.html#bvh)、[碰撞](examples/collision_detection.rs) |
 | 求解数值与约束问题 | 向外舍入区间、展开式判号/求根，checked SVD/特征分解与收敛诊断，积分、统计、张量和约束 | `scalar`、`linalg`、`calculus`、`stats`、`tensor`、`optim`、`constraints` | [求根](https://yszhao91.github.io/rcmg/labs.html#roots)、[线性代数](examples/math_advanced.rs) |
 | 组合领域计算 | CAD 特征/交换、刚体、机器人、BIM、游戏与自主系统适配 | `cad`、`physics`、`robot`、`bim`、`game`、`ai`、`autonomous` | [CAD](examples/cad_features.rs)、[刚体](examples/physics_simple.rs)、[机器人](examples/robot_ik.rs) |
@@ -84,7 +84,7 @@ cargo check --no-default-features --features algorithm --lib
 | 原生 Rust | 按 crate/feature 调用公开结构和算法 | 所有输入域、平台、性能都已认证 |
 | Rust → WASM | 原 Rust API；已检查的 `geometry`、`algorithm`、`cad` 组合见目录证据 | 全部 `full` 功能都能在浏览器运行 |
 | JavaScript / TypeScript | `rcmg-ffi` 的 **7 个显式数组 API**，带生成的类型声明 | 27 个 Rust 子库的全部类型已导出到 JS |
-| Web 实验室 | **6 类交互示例**调用真实 WASM 内核 | 所有 Rust 示例已可视化 |
+| Web 实验室 | **25 个交互案例**：6 个正式 FFI 案例与 19 个独立示例消费者案例 | 所有算法、Rust 类型已绑定或可视化 |
 
 | JS API | 输入和输出要点 | 在线示例 |
 | --- | --- | --- |
@@ -127,15 +127,20 @@ npm 预览版 [`@xort/rcmg@0.1.0-preview.1`](https://www.npmjs.com/package/@xort
 
 ## 示例覆盖与待补范围
 
-[统一目录](docs/examples/catalog.json)是状态唯一来源：当前记录 **17 个入口**，包括 10 个 Cargo 示例（6 个领域示例、4 个测量程序）、1 个独立 Rust 消费者和 6 个 Web 实验。目录分别记录源码、编译、运行、交互与线上状态，不把测试数量当示例数量。
+[统一目录](docs/examples/catalog.json)是状态唯一来源：当前记录 **36 个入口**，包括 10 个 Cargo 示例（6 个领域示例、4 个测量程序）、1 个独立 Rust 消费者和 25 个 Web 案例。目录分别记录源码、编译、运行、交互与线上状态，不把测试数量当示例数量。
 
 | 范围 | 已有证据 / 仍需补齐 |
 | --- | --- |
-| 六类 Web 实验 | 线段、多边形、变换、曲线、BVH、求根已做 WASM 运行、浏览器交互与线上验证；限目录中的输入和构建身份 |
+| 正式 FFI 的六类 Web 实验 | 线段、多边形、变换、曲线、BVH、求根；沿正式七接口绑定，输入和构建身份见目录 |
+| 新增独立消费者案例 | 线性求解、积分、统计、张量、优化、LCP、SAT、三维布尔、噪声、最短路、细分、NURBS 曲面、SIMD、点云法线、机器人、物理、PID、CAD 挤出和 BIM 工程量；[源码与接入](examples/showcase/README.md) |
 | 独立 Rust 消费者 | 原生调用和 WASM 目标检查；不替代所有模块的消费测试 |
 | 六个领域 Rust 示例 | 目标编译已检查；尚未全部运行、改造成 Web 交互 |
 | 四个测量程序 | 源码入口已登记，编译/执行状态按目录保留待验 |
-| 无直接示例的模块 | `simd`、`gpu`、`traits`、`calculus`、`stats`、`tensor`、`surface`、`topo`、`algo`、`optim`、`game`、`ai`、`bim`、`autonomous`；已有实现和缺少示例分别评价 |
+| 无直接示例的模块 | `gpu`、`traits`、`topo`；其中 `topo` 被布尔调用不计为直接拓扑示例。已有实现和缺少示例分别评价 |
+
+[实验室](https://yszhao91.github.io/rcmg/labs.html)按问题查找，默认并排展示结果和可复制代码；可切换 JS、TS 或原 Rust 示例源码。新增案例使用独立消费者的 `runExample`，不冒充 npm 包已经增加这些 API。全库能力表直接读取原 Rust 的 73 类所有权登记，逐类显示示例和缺口；注册不等于实现完成，一个例子也不代表同类全部算法已覆盖。
+
+25 个案例只是代表用法，**全部算法和结构的示例仍未完成**。实验室还提供具体结构后端及编译器公开类型/函数的检索，显示原状态、实现类型、相关用法与缺口。公开路径含别名、错误及辅助类型，不能算成算法数量。每例支持随机参数、种子重放和完整 JSON 编辑；重复同一案例、种子及生成器版本可以复现调试输入。
 
 优先补充现有公开数据结构和算法的真实可视化消费者，再扩大绑定。通用偏置/倒角、复杂曲面求交、布尔拓扑完备性、GPU 后端与大规模性能仍需各自验收，不能由一个成功案例推断全面完成。
 
@@ -153,7 +158,7 @@ npm 预览版 [`@xort/rcmg@0.1.0-preview.1`](https://www.npmjs.com/package/@xort
 cargo doc --no-deps -p rcmg
 python scripts/build_site.py --output _site
 npm ci --prefix docs
-npm --prefix docs run docs:build -- --assets-root _site
+npm --prefix docs run docs:build -- --assets-root _site --ffi-root examples/oss-rcmg-web/pkg --showcase-root examples/showcase/pkg
 node docs/node_modules/vitepress/bin/vitepress.js preview docs
 ```
 
