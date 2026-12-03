@@ -19,7 +19,7 @@
     "共享 Web 宿主的独立算法入口各一条；同入口预设不重复计数",
     "直接模块示例与依赖模块分列；示例存在不等于算法完整或性能达标",
     "构建、运行、交互与线上分别记录；页面生成和 Rustdoc 不作为交互证据",
-    "27 项只收原 Owner 代表性公共数据结构和算法入口，不复制全局算法符号目录"
+    "27个Owner分组不是算法数量；所有真实算法与结构须逐项关联示例，未覆盖保持可检索；别名、错误与辅助接口不计作算法。"
   ],
   "references": {
     "modules": "docs/modules/README.md",
@@ -369,7 +369,19 @@
       "data_structures": "BVH / BvhIndex / PackedRTree / KdTree / OctreeIndex / DynamicAabbTree",
       "algorithm_entrypoints": "统一查询端口、构建、更新、遍历及工作预算",
       "example_ids": [
-        "web-bvh"
+        "web-bvh",
+        "showcase-spatial-kd",
+        "showcase-spatial-vp",
+        "showcase-spatial-packed",
+        "showcase-spatial-lbvh",
+        "showcase-spatial-dynamic",
+        "showcase-spatial-rstar",
+        "showcase-spatial-octree",
+        "showcase-spatial-grid",
+        "showcase-spatial-sweep",
+        "showcase-spatial-morton",
+        "showcase-spatial-interval",
+        "showcase-spatial-events"
       ],
       "gap": "仅所列入口的有限合同；源码/原生/WASM/网页验收分别记录，不表示该库全部算法已展示。",
       "scope": "代表性公开入口导航，不是逐函数能力认证或完整性声明"
@@ -1365,33 +1377,33 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "web_segment_pair：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "web_segment_pair：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "wasm_run": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "web_segment_pair：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "web_segment_pair：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "visual_interaction": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "web_segment_pair：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "web_segment_pair：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "pages_online": {
           "status": "passed",
@@ -1478,33 +1490,33 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "web_polygon：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "web_polygon：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "wasm_run": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "web_polygon：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "web_polygon：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "visual_interaction": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "web_polygon：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "web_polygon：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "pages_online": {
           "status": "passed",
@@ -1596,33 +1608,33 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "web-transform：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "web-transform：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "wasm_run": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "web-transform：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "web-transform：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "visual_interaction": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "web-transform：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "web-transform：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "pages_online": {
           "status": "passed",
@@ -1701,33 +1713,33 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "web-bezier：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "web-bezier：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "wasm_run": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "web-bezier：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "web-bezier：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "visual_interaction": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "web-bezier：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "web-bezier：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "pages_online": {
           "status": "passed",
@@ -1808,33 +1820,33 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "web-bvh：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "web-bvh：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "wasm_run": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "web-bvh：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "web-bvh：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "visual_interaction": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "web-bvh：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "web-bvh：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "pages_online": {
           "status": "passed",
@@ -1919,33 +1931,33 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "web-roots：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "web-roots：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "wasm_run": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "web-roots：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "web-roots：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "visual_interaction": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "web-roots：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "web-roots：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "pages_online": {
           "status": "passed",
@@ -2017,55 +2029,55 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-linear-solve：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-linear-solve：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "rust_native": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-linear-solve：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-linear-solve：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "wasm_compile": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-linear-solve：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-linear-solve：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "wasm_run": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-linear-solve：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-linear-solve：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "visual_interaction": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-linear-solve：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-linear-solve：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "pages_online": {
           "status": "passed",
@@ -2169,55 +2181,55 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-integration：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-integration：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "rust_native": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-integration：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-integration：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "wasm_compile": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-integration：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-integration：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "wasm_run": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-integration：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-integration：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "visual_interaction": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-integration：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-integration：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "pages_online": {
           "status": "passed",
@@ -2294,55 +2306,55 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-normal-distribution：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-normal-distribution：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "rust_native": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-normal-distribution：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-normal-distribution：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "wasm_compile": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-normal-distribution：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-normal-distribution：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "wasm_run": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-normal-distribution：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-normal-distribution：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "visual_interaction": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-normal-distribution：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-normal-distribution：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "pages_online": {
           "status": "passed",
@@ -2416,55 +2428,55 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-tensor-matmul：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-tensor-matmul：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "rust_native": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-tensor-matmul：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-tensor-matmul：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "wasm_compile": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-tensor-matmul：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-tensor-matmul：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "wasm_run": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-tensor-matmul：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-tensor-matmul：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "visual_interaction": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-tensor-matmul：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-tensor-matmul：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "pages_online": {
           "status": "passed",
@@ -2558,55 +2570,55 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-optimization：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-optimization：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "rust_native": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-optimization：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-optimization：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "wasm_compile": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-optimization：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-optimization：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "wasm_run": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-optimization：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-optimization：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "visual_interaction": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-optimization：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-optimization：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "pages_online": {
           "status": "passed",
@@ -2701,55 +2713,55 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-bounded-lcp：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-bounded-lcp：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "rust_native": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-bounded-lcp：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-bounded-lcp：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "wasm_compile": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-bounded-lcp：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-bounded-lcp：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "wasm_run": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-bounded-lcp：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-bounded-lcp：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "visual_interaction": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-bounded-lcp：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-bounded-lcp：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "pages_online": {
           "status": "passed",
@@ -2840,55 +2852,55 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-sat-collision：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-sat-collision：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "rust_native": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-sat-collision：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-sat-collision：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "wasm_compile": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-sat-collision：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-sat-collision：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "wasm_run": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-sat-collision：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-sat-collision：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "visual_interaction": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-sat-collision：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-sat-collision：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "pages_online": {
           "status": "passed",
@@ -2969,55 +2981,55 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-solid-boolean：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-solid-boolean：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "rust_native": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-solid-boolean：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-solid-boolean：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "wasm_compile": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-solid-boolean：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-solid-boolean：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "wasm_run": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-solid-boolean：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-solid-boolean：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "visual_interaction": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-solid-boolean：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-solid-boolean：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "pages_online": {
           "status": "passed",
@@ -3121,55 +3133,55 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-noise-field：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-noise-field：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "rust_native": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-noise-field：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-noise-field：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "wasm_compile": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-noise-field：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-noise-field：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "wasm_run": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-noise-field：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-noise-field：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "visual_interaction": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-noise-field：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-noise-field：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "pages_online": {
           "status": "passed",
@@ -3245,55 +3257,55 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-graph-path：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-graph-path：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "rust_native": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-graph-path：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-graph-path：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "wasm_compile": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-graph-path：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-graph-path：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "wasm_run": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-graph-path：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-graph-path：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "visual_interaction": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-graph-path：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-graph-path：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "pages_online": {
           "status": "passed",
@@ -3365,55 +3377,55 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-loop-subdivision：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-loop-subdivision：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "rust_native": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-loop-subdivision：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-loop-subdivision：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "wasm_compile": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-loop-subdivision：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-loop-subdivision：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "wasm_run": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-loop-subdivision：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-loop-subdivision：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "visual_interaction": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-loop-subdivision：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-loop-subdivision：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "pages_online": {
           "status": "passed",
@@ -3487,55 +3499,55 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-nurbs-surface：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-nurbs-surface：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "rust_native": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-nurbs-surface：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-nurbs-surface：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "wasm_compile": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-nurbs-surface：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-nurbs-surface：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "wasm_run": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-nurbs-surface：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-nurbs-surface：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "visual_interaction": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-nurbs-surface：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-nurbs-surface：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "pages_online": {
           "status": "passed",
@@ -3610,55 +3622,55 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-simd-lanes：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-simd-lanes：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "rust_native": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-simd-lanes：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-simd-lanes：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "wasm_compile": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-simd-lanes：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-simd-lanes：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "wasm_run": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-simd-lanes：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-simd-lanes：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "visual_interaction": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-simd-lanes：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-simd-lanes：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "pages_online": {
           "status": "passed",
@@ -3752,55 +3764,55 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-pointcloud-normal：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-pointcloud-normal：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "rust_native": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-pointcloud-normal：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-pointcloud-normal：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "wasm_compile": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-pointcloud-normal：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-pointcloud-normal：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "wasm_run": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-pointcloud-normal：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-pointcloud-normal：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "visual_interaction": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-pointcloud-normal：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-pointcloud-normal：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "pages_online": {
           "status": "passed",
@@ -3874,55 +3886,55 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-robot-forward：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-robot-forward：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "rust_native": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-robot-forward：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-robot-forward：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "wasm_compile": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-robot-forward：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-robot-forward：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "wasm_run": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-robot-forward：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-robot-forward：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "visual_interaction": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-robot-forward：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-robot-forward：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "pages_online": {
           "status": "passed",
@@ -4013,55 +4025,55 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-gravity-integration：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-gravity-integration：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "rust_native": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-gravity-integration：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-gravity-integration：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "wasm_compile": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-gravity-integration：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-gravity-integration：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "wasm_run": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-gravity-integration：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-gravity-integration：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "visual_interaction": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-gravity-integration：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-gravity-integration：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "pages_online": {
           "status": "passed",
@@ -4141,55 +4153,55 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-pid-control：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-pid-control：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "rust_native": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-pid-control：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-pid-control：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "wasm_compile": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-pid-control：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-pid-control：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "wasm_run": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-pid-control：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-pid-control：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "visual_interaction": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-pid-control：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-pid-control：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "pages_online": {
           "status": "passed",
@@ -4267,55 +4279,55 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-cad-extrusion：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-cad-extrusion：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "rust_native": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-cad-extrusion：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-cad-extrusion：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "wasm_compile": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-cad-extrusion：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-cad-extrusion：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "wasm_run": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-cad-extrusion：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-cad-extrusion：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "visual_interaction": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-cad-extrusion：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-cad-extrusion：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "pages_online": {
           "status": "passed",
@@ -4393,55 +4405,55 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-bim-quantities：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-bim-quantities：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "rust_native": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-bim-quantities：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-bim-quantities：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "wasm_compile": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-bim-quantities：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-bim-quantities：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "wasm_run": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-bim-quantities：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-bim-quantities：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "visual_interaction": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-bim-quantities：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-bim-quantities：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "pages_online": {
           "status": "passed",
@@ -4516,55 +4528,55 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-disjoint-set：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-disjoint-set：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "rust_native": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-disjoint-set：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-disjoint-set：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "wasm_compile": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-disjoint-set：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-disjoint-set：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "wasm_run": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-disjoint-set：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-disjoint-set：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "visual_interaction": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-disjoint-set：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-disjoint-set：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "pages_online": {
           "status": "passed",
@@ -4665,55 +4677,55 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-rollback-set：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-rollback-set：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "rust_native": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-rollback-set：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-rollback-set：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "wasm_compile": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-rollback-set：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-rollback-set：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "wasm_run": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-rollback-set：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-rollback-set：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "visual_interaction": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-rollback-set：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-rollback-set：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "pages_online": {
           "status": "passed",
@@ -4824,55 +4836,55 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-dependency-graph：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-dependency-graph：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "rust_native": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-dependency-graph：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-dependency-graph：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "wasm_compile": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-dependency-graph：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-dependency-graph：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "wasm_run": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-dependency-graph：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-dependency-graph：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "visual_interaction": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-dependency-graph：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-dependency-graph：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "pages_online": {
           "status": "passed",
@@ -4981,55 +4993,55 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-stable-arena：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-stable-arena：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "rust_native": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-stable-arena：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-stable-arena：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "wasm_compile": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-stable-arena：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-stable-arena：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "wasm_run": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-stable-arena：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-stable-arena：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "visual_interaction": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-stable-arena：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-stable-arena：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "pages_online": {
           "status": "passed",
@@ -5115,55 +5127,55 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-segment-schedule：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-segment-schedule：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "rust_native": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-segment-schedule：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-segment-schedule：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "wasm_compile": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-segment-schedule：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-segment-schedule：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "wasm_run": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-segment-schedule：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-segment-schedule：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "visual_interaction": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-segment-schedule：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-segment-schedule：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "pages_online": {
           "status": "passed",
@@ -5265,55 +5277,55 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-dynamic-connectivity：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-dynamic-connectivity：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "rust_native": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-dynamic-connectivity：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-dynamic-connectivity：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "wasm_compile": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-dynamic-connectivity：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-dynamic-connectivity：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "wasm_run": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-dynamic-connectivity：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-dynamic-connectivity：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "visual_interaction": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-dynamic-connectivity：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-dynamic-connectivity：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "pages_online": {
           "status": "passed",
@@ -5447,55 +5459,55 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-sparse-storage：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-sparse-storage：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "rust_native": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-sparse-storage：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-sparse-storage：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "wasm_compile": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-sparse-storage：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-sparse-storage：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "wasm_run": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-sparse-storage：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-sparse-storage：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "visual_interaction": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-sparse-storage：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-sparse-storage：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "pages_online": {
           "status": "passed",
@@ -5626,55 +5638,55 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-interval-arithmetic：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-interval-arithmetic：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "rust_native": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-interval-arithmetic：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-interval-arithmetic：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "wasm_compile": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-interval-arithmetic：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-interval-arithmetic：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "wasm_run": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-interval-arithmetic：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-interval-arithmetic：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "visual_interaction": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/foundation-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
             }
           ],
-          "build_ref": "foundation-local-20261203-r1",
-          "scope": "showcase-interval-arithmetic：本地目录预设/随机输入与共享有限契约；不重复累计测试和算法数量。"
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-interval-arithmetic：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
         },
         "pages_online": {
           "status": "passed",
@@ -5734,6 +5746,1838 @@
       ],
       "structure_ids": [
         "numeric.interval64"
+      ]
+    },
+    {
+      "id": "showcase-spatial-kd",
+      "title": "KD树近邻与重平衡",
+      "category": "spatial",
+      "kind": "web_lab",
+      "source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/cases/spatial/points.rs"
+      },
+      "source_present": true,
+      "entry_selector": "spatial-kd",
+      "modules": [
+        "rcmg-spatial"
+      ],
+      "support_modules": [
+        "rcmg-core",
+        "rcmg-geometry"
+      ],
+      "visual_url": "labs.html#showcase-spatial-kd",
+      "checks": {
+        "rust_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
+            }
+          ],
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-spatial-kd：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
+        },
+        "rust_native": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
+            }
+          ],
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-spatial-kd：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
+        },
+        "wasm_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
+            }
+          ],
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-spatial-kd：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
+        },
+        "wasm_run": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
+            }
+          ],
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-spatial-kd：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
+        },
+        "visual_interaction": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
+            }
+          ],
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-spatial-kd：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "新具体空间示例待本片实际验收；不继承33例历史快照。"
+        }
+      },
+      "description": "KD树近邻与重平衡：原索引实际执行，橙色为查询，绿色为返回命中；数值保留原返回类型。 / KD-tree neighbours and rebalance: original backend results, original IDs and coordinate type; display only, no JS query kernel.",
+      "units": "位置、距离与包围盒均为m；域参数无量纲，事件时间为s。无隐式单位换算 / positions and distances in m; domain parameters dimensionless; event times in s",
+      "web_adaptation": "原算法在WASM计算；Three.js只消费显示回执。",
+      "capability_ids": [
+        "SpatialPointNeighborhood"
+      ],
+      "runtime": {
+        "kind": "showcase",
+        "case_id": "spatial-kd",
+        "presets": {
+          "原合同 / Contract": {
+            "points": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                2,
+                0,
+                0
+              ],
+              [
+                5,
+                0,
+                0
+              ],
+              [
+                0,
+                3,
+                0
+              ]
+            ],
+            "target": [
+              1.75,
+              0,
+              0
+            ],
+            "radius": 1,
+            "k": 2
+          }
+        }
+      },
+      "rust_command": "cargo run --manifest-path examples/showcase/Cargo.toml --bin rcmg-showcase-cli -- spatial-kd '<JSON>'",
+      "title_en": "KD-tree neighbours and rebalance",
+      "binding_source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/runtime.rs"
+      },
+      "kernel_sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-spatial/src/kdtree/mod.rs"
+        }
+      ],
+      "rustdoc_paths": [
+        "algorithmic/spatial/struct.KDTree.html"
+      ],
+      "structure_ids": [
+        "metric.kd_tree"
+      ]
+    },
+    {
+      "id": "showcase-spatial-vp",
+      "title": "VP树精确度量近邻",
+      "category": "spatial",
+      "kind": "web_lab",
+      "source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/cases/spatial/points.rs"
+      },
+      "source_present": true,
+      "entry_selector": "spatial-vp",
+      "modules": [
+        "rcmg-spatial"
+      ],
+      "support_modules": [
+        "rcmg-core",
+        "rcmg-geometry"
+      ],
+      "visual_url": "labs.html#showcase-spatial-vp",
+      "checks": {
+        "rust_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
+            }
+          ],
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-spatial-vp：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
+        },
+        "rust_native": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
+            }
+          ],
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-spatial-vp：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
+        },
+        "wasm_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
+            }
+          ],
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-spatial-vp：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
+        },
+        "wasm_run": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
+            }
+          ],
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-spatial-vp：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
+        },
+        "visual_interaction": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
+            }
+          ],
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-spatial-vp：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "新具体空间示例待本片实际验收；不继承33例历史快照。"
+        }
+      },
+      "description": "VP树精确度量近邻：原索引实际执行，橙色为查询，绿色为返回命中；数值保留原返回类型。 / VP-tree exact metric neighbours: original backend results, original IDs and coordinate type; display only, no JS query kernel.",
+      "units": "位置、距离与包围盒均为m；域参数无量纲，事件时间为s。无隐式单位换算 / positions and distances in m; domain parameters dimensionless; event times in s",
+      "web_adaptation": "原算法在WASM计算；Three.js只消费显示回执。",
+      "capability_ids": [
+        "SpatialPointNeighborhood"
+      ],
+      "runtime": {
+        "kind": "showcase",
+        "case_id": "spatial-vp",
+        "presets": {
+          "原合同 / Contract": {
+            "points": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                2,
+                0,
+                0
+              ],
+              [
+                5,
+                0,
+                0
+              ],
+              [
+                0,
+                3,
+                0
+              ]
+            ],
+            "target": [
+              1.75,
+              0,
+              0
+            ],
+            "radius": 1,
+            "k": 2
+          }
+        }
+      },
+      "rust_command": "cargo run --manifest-path examples/showcase/Cargo.toml --bin rcmg-showcase-cli -- spatial-vp '<JSON>'",
+      "title_en": "VP-tree exact metric neighbours",
+      "binding_source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/runtime.rs"
+      },
+      "kernel_sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-spatial/src/vp_tree.rs"
+        }
+      ],
+      "rustdoc_paths": [
+        "algorithmic/spatial/struct.VpTree.html"
+      ],
+      "structure_ids": [
+        "metric.vp_tree"
+      ]
+    },
+    {
+      "id": "showcase-spatial-packed",
+      "title": "Packed R树静态范围",
+      "category": "spatial",
+      "kind": "web_lab",
+      "source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/cases/spatial/bounds.rs"
+      },
+      "source_present": true,
+      "entry_selector": "spatial-packed",
+      "modules": [
+        "rcmg-spatial"
+      ],
+      "support_modules": [
+        "rcmg-core",
+        "rcmg-geometry"
+      ],
+      "visual_url": "labs.html#showcase-spatial-packed",
+      "checks": {
+        "rust_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
+            }
+          ],
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-spatial-packed：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
+        },
+        "rust_native": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
+            }
+          ],
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-spatial-packed：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
+        },
+        "wasm_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
+            }
+          ],
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-spatial-packed：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
+        },
+        "wasm_run": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
+            }
+          ],
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-spatial-packed：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
+        },
+        "visual_interaction": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
+            }
+          ],
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-spatial-packed：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "新具体空间示例待本片实际验收；不继承33例历史快照。"
+        }
+      },
+      "description": "Packed R树静态范围：原索引实际执行，橙色为查询，绿色为返回命中；数值保留原返回类型。 / Packed R-tree static range: original backend results, original IDs and coordinate type; display only, no JS query kernel.",
+      "units": "位置、距离与包围盒均为m；域参数无量纲，事件时间为s。无隐式单位换算 / positions and distances in m; domain parameters dimensionless; event times in s",
+      "web_adaptation": "原算法在WASM计算；Three.js只消费显示回执。",
+      "capability_ids": [
+        "SpatialOrthogonalRange"
+      ],
+      "runtime": {
+        "kind": "showcase",
+        "case_id": "spatial-packed",
+        "presets": {
+          "原合同 / Contract": {
+            "boxes": [
+              [
+                0,
+                0,
+                0,
+                2,
+                2,
+                2
+              ],
+              [
+                3,
+                0,
+                0,
+                4,
+                1,
+                1
+              ],
+              [
+                1,
+                1,
+                1,
+                3,
+                3,
+                3
+              ],
+              [
+                6,
+                6,
+                6,
+                7,
+                7,
+                7
+              ]
+            ],
+            "query": [
+              1.5,
+              0.5,
+              0.5,
+              2.5,
+              2.5,
+              2.5
+            ]
+          }
+        }
+      },
+      "rust_command": "cargo run --manifest-path examples/showcase/Cargo.toml --bin rcmg-showcase-cli -- spatial-packed '<JSON>'",
+      "title_en": "Packed R-tree static range",
+      "binding_source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/runtime.rs"
+      },
+      "kernel_sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-spatial/src/packed_rtree/mod.rs"
+        }
+      ],
+      "rustdoc_paths": [
+        "algorithmic/spatial/struct.PackedRTree.html"
+      ],
+      "structure_ids": [
+        "range.packed_rtree"
+      ]
+    },
+    {
+      "id": "showcase-spatial-lbvh",
+      "title": "Morton LBVH建树查询",
+      "category": "spatial",
+      "kind": "web_lab",
+      "source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/cases/spatial/bounds.rs"
+      },
+      "source_present": true,
+      "entry_selector": "spatial-lbvh",
+      "modules": [
+        "rcmg-spatial"
+      ],
+      "support_modules": [
+        "rcmg-core",
+        "rcmg-geometry"
+      ],
+      "visual_url": "labs.html#showcase-spatial-lbvh",
+      "checks": {
+        "rust_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
+            }
+          ],
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-spatial-lbvh：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
+        },
+        "rust_native": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
+            }
+          ],
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-spatial-lbvh：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
+        },
+        "wasm_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
+            }
+          ],
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-spatial-lbvh：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
+        },
+        "wasm_run": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
+            }
+          ],
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-spatial-lbvh：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
+        },
+        "visual_interaction": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
+            }
+          ],
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-spatial-lbvh：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "新具体空间示例待本片实际验收；不继承33例历史快照。"
+        }
+      },
+      "description": "原LBVH保留叶候选，再由原AABB相交核完成此例窄相；分别显示原候选和确认的重叠。 / Original LBVH leaf candidates stay visible; original AABB intersection refines overlaps. A broad-phase candidate is not an exact shape hit.",
+      "units": "位置、距离与包围盒均为m；域参数无量纲，事件时间为s。无隐式单位换算 / positions and distances in m; domain parameters dimensionless; event times in s",
+      "web_adaptation": "原算法在WASM计算；Three.js只消费显示回执。",
+      "capability_ids": [
+        "SpatialBoundsHierarchy"
+      ],
+      "runtime": {
+        "kind": "showcase",
+        "case_id": "spatial-lbvh",
+        "presets": {
+          "原合同 / Contract": {
+            "boxes": [
+              [
+                0,
+                0,
+                0,
+                2,
+                2,
+                2
+              ],
+              [
+                3,
+                0,
+                0,
+                4,
+                1,
+                1
+              ],
+              [
+                1,
+                1,
+                1,
+                3,
+                3,
+                3
+              ],
+              [
+                6,
+                6,
+                6,
+                7,
+                7,
+                7
+              ]
+            ],
+            "query": [
+              1.5,
+              0.5,
+              0.5,
+              2.5,
+              2.5,
+              2.5
+            ]
+          }
+        }
+      },
+      "rust_command": "cargo run --manifest-path examples/showcase/Cargo.toml --bin rcmg-showcase-cli -- spatial-lbvh '<JSON>'",
+      "title_en": "Morton LBVH construction and queries",
+      "binding_source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/runtime.rs"
+      },
+      "kernel_sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-spatial/src/bvh/index.rs"
+        }
+      ],
+      "rustdoc_paths": [
+        "algorithmic/spatial/struct.BvhIndex.html"
+      ],
+      "structure_ids": [
+        "bounds.lbvh"
+      ]
+    },
+    {
+      "id": "showcase-spatial-dynamic",
+      "title": "动态AABB树移动与删除",
+      "category": "spatial",
+      "kind": "web_lab",
+      "source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/cases/spatial/bounds.rs"
+      },
+      "source_present": true,
+      "entry_selector": "spatial-dynamic",
+      "modules": [
+        "rcmg-spatial"
+      ],
+      "support_modules": [
+        "rcmg-core",
+        "rcmg-geometry"
+      ],
+      "visual_url": "labs.html#showcase-spatial-dynamic",
+      "checks": {
+        "rust_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
+            }
+          ],
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-spatial-dynamic：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
+        },
+        "rust_native": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
+            }
+          ],
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-spatial-dynamic：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
+        },
+        "wasm_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
+            }
+          ],
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-spatial-dynamic：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
+        },
+        "wasm_run": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
+            }
+          ],
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-spatial-dynamic：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
+        },
+        "visual_interaction": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
+            }
+          ],
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-spatial-dynamic：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "新具体空间示例待本片实际验收；不继承33例历史快照。"
+        }
+      },
+      "description": "动态AABB树移动与删除：原索引实际执行，橙色为查询，绿色为返回命中；数值保留原返回类型。 / Dynamic AABB tree move and delete: original backend results, original IDs and coordinate type; display only, no JS query kernel.",
+      "units": "位置、距离与包围盒均为m；域参数无量纲，事件时间为s。无隐式单位换算 / positions and distances in m; domain parameters dimensionless; event times in s",
+      "web_adaptation": "原算法在WASM计算；Three.js只消费显示回执。",
+      "capability_ids": [
+        "SpatialDynamicBroadPhase"
+      ],
+      "runtime": {
+        "kind": "showcase",
+        "case_id": "spatial-dynamic",
+        "presets": {
+          "原合同 / Contract": {
+            "boxes": [
+              [
+                0,
+                0,
+                0,
+                2,
+                2,
+                2
+              ],
+              [
+                3,
+                0,
+                0,
+                4,
+                1,
+                1
+              ],
+              [
+                1,
+                1,
+                1,
+                3,
+                3,
+                3
+              ],
+              [
+                6,
+                6,
+                6,
+                7,
+                7,
+                7
+              ]
+            ],
+            "query": [
+              1.5,
+              0.5,
+              0.5,
+              2.5,
+              2.5,
+              2.5
+            ],
+            "move_first": [
+              8,
+              8,
+              8,
+              9,
+              9,
+              9
+            ]
+          }
+        }
+      },
+      "rust_command": "cargo run --manifest-path examples/showcase/Cargo.toml --bin rcmg-showcase-cli -- spatial-dynamic '<JSON>'",
+      "title_en": "Dynamic AABB tree move and delete",
+      "binding_source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/runtime.rs"
+      },
+      "kernel_sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-spatial/src/dynamic_aabb_tree/mod.rs"
+        }
+      ],
+      "rustdoc_paths": [
+        "algorithmic/spatial/struct.DynamicAabbTree.html"
+      ],
+      "structure_ids": [
+        "broad_phase.dynamic_aabb_tree"
+      ]
+    },
+    {
+      "id": "showcase-spatial-rstar",
+      "title": "R星树增量范围",
+      "category": "spatial",
+      "kind": "web_lab",
+      "source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/cases/spatial/bounds.rs"
+      },
+      "source_present": true,
+      "entry_selector": "spatial-rstar",
+      "modules": [
+        "rcmg-spatial"
+      ],
+      "support_modules": [
+        "rcmg-core",
+        "rcmg-geometry"
+      ],
+      "visual_url": "labs.html#showcase-spatial-rstar",
+      "checks": {
+        "rust_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
+            }
+          ],
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-spatial-rstar：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
+        },
+        "rust_native": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
+            }
+          ],
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-spatial-rstar：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
+        },
+        "wasm_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
+            }
+          ],
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-spatial-rstar：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
+        },
+        "wasm_run": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
+            }
+          ],
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-spatial-rstar：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
+        },
+        "visual_interaction": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
+            }
+          ],
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-spatial-rstar：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "新具体空间示例待本片实际验收；不继承33例历史快照。"
+        }
+      },
+      "description": "R星树增量范围：原索引实际执行，橙色为查询，绿色为返回命中；数值保留原返回类型。 / R-star tree incremental range: original backend results, original IDs and coordinate type; display only, no JS query kernel.",
+      "units": "位置、距离与包围盒均为m；域参数无量纲，事件时间为s。无隐式单位换算 / positions and distances in m; domain parameters dimensionless; event times in s",
+      "web_adaptation": "原算法在WASM计算；Three.js只消费显示回执。",
+      "capability_ids": [
+        "SpatialOrthogonalRange"
+      ],
+      "runtime": {
+        "kind": "showcase",
+        "case_id": "spatial-rstar",
+        "presets": {
+          "原合同 / Contract": {
+            "boxes": [
+              [
+                0,
+                0,
+                0,
+                2,
+                2,
+                2
+              ],
+              [
+                3,
+                0,
+                0,
+                4,
+                1,
+                1
+              ],
+              [
+                1,
+                1,
+                1,
+                3,
+                3,
+                3
+              ],
+              [
+                6,
+                6,
+                6,
+                7,
+                7,
+                7
+              ]
+            ],
+            "query": [
+              1.5,
+              0.5,
+              0.5,
+              2.5,
+              2.5,
+              2.5
+            ],
+            "move_first": [
+              8,
+              8,
+              8,
+              9,
+              9,
+              9
+            ]
+          }
+        }
+      },
+      "rust_command": "cargo run --manifest-path examples/showcase/Cargo.toml --bin rcmg-showcase-cli -- spatial-rstar '<JSON>'",
+      "title_en": "R-star tree incremental range",
+      "binding_source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/runtime.rs"
+      },
+      "kernel_sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-spatial/src/rstar_tree/mod.rs"
+        }
+      ],
+      "rustdoc_paths": [
+        "algorithmic/spatial/struct.RStarTree.html"
+      ],
+      "structure_ids": [
+        "range.rstar_tree"
+      ]
+    },
+    {
+      "id": "showcase-spatial-octree",
+      "title": "松散八叉树范围与更新",
+      "category": "spatial",
+      "kind": "web_lab",
+      "source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/cases/spatial/bounds.rs"
+      },
+      "source_present": true,
+      "entry_selector": "spatial-octree",
+      "modules": [
+        "rcmg-spatial"
+      ],
+      "support_modules": [
+        "rcmg-core",
+        "rcmg-geometry"
+      ],
+      "visual_url": "labs.html#showcase-spatial-octree",
+      "checks": {
+        "rust_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
+            }
+          ],
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-spatial-octree：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
+        },
+        "rust_native": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
+            }
+          ],
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-spatial-octree：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
+        },
+        "wasm_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
+            }
+          ],
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-spatial-octree：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
+        },
+        "wasm_run": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
+            }
+          ],
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-spatial-octree：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
+        },
+        "visual_interaction": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
+            }
+          ],
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-spatial-octree：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "新具体空间示例待本片实际验收；不继承33例历史快照。"
+        }
+      },
+      "description": "松散八叉树范围与更新：原索引实际执行，橙色为查询，绿色为返回命中；数值保留原返回类型。 / Loose octree range and updates: original backend results, original IDs and coordinate type; display only, no JS query kernel.",
+      "units": "位置、距离与包围盒均为m；域参数无量纲，事件时间为s。无隐式单位换算 / positions and distances in m; domain parameters dimensionless; event times in s",
+      "web_adaptation": "原算法在WASM计算；Three.js只消费显示回执。",
+      "capability_ids": [
+        "SpatialOrthogonalRange"
+      ],
+      "runtime": {
+        "kind": "showcase",
+        "case_id": "spatial-octree",
+        "presets": {
+          "原合同 / Contract": {
+            "boxes": [
+              [
+                0,
+                0,
+                0,
+                2,
+                2,
+                2
+              ],
+              [
+                3,
+                0,
+                0,
+                4,
+                1,
+                1
+              ],
+              [
+                1,
+                1,
+                1,
+                3,
+                3,
+                3
+              ],
+              [
+                6,
+                6,
+                6,
+                7,
+                7,
+                7
+              ]
+            ],
+            "query": [
+              1.5,
+              0.5,
+              0.5,
+              2.5,
+              2.5,
+              2.5
+            ],
+            "move_first": [
+              8,
+              8,
+              8,
+              9,
+              9,
+              9
+            ]
+          }
+        }
+      },
+      "rust_command": "cargo run --manifest-path examples/showcase/Cargo.toml --bin rcmg-showcase-cli -- spatial-octree '<JSON>'",
+      "title_en": "Loose octree range and updates",
+      "binding_source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/runtime.rs"
+      },
+      "kernel_sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-spatial/src/octree/mod.rs"
+        }
+      ],
+      "rustdoc_paths": [
+        "algorithmic/spatial/struct.OctreeIndex.html"
+      ],
+      "structure_ids": [
+        "range.loose_octree"
+      ]
+    },
+    {
+      "id": "showcase-spatial-grid",
+      "title": "均匀网格移动与删除",
+      "category": "spatial",
+      "kind": "web_lab",
+      "source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/cases/spatial/bounds.rs"
+      },
+      "source_present": true,
+      "entry_selector": "spatial-grid",
+      "modules": [
+        "rcmg-spatial"
+      ],
+      "support_modules": [
+        "rcmg-core",
+        "rcmg-geometry"
+      ],
+      "visual_url": "labs.html#showcase-spatial-grid",
+      "checks": {
+        "rust_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
+            }
+          ],
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-spatial-grid：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
+        },
+        "rust_native": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
+            }
+          ],
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-spatial-grid：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
+        },
+        "wasm_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
+            }
+          ],
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-spatial-grid：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
+        },
+        "wasm_run": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
+            }
+          ],
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-spatial-grid：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
+        },
+        "visual_interaction": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
+            }
+          ],
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-spatial-grid：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "新具体空间示例待本片实际验收；不继承33例历史快照。"
+        }
+      },
+      "description": "均匀网格移动与删除：原索引实际执行，橙色为查询，绿色为返回命中；数值保留原返回类型。 / Uniform grid move and delete: original backend results, original IDs and coordinate type; display only, no JS query kernel.",
+      "units": "位置、距离与包围盒均为m；域参数无量纲，事件时间为s。无隐式单位换算 / positions and distances in m; domain parameters dimensionless; event times in s",
+      "web_adaptation": "原算法在WASM计算；Three.js只消费显示回执。",
+      "capability_ids": [
+        "SpatialDynamicBroadPhase"
+      ],
+      "runtime": {
+        "kind": "showcase",
+        "case_id": "spatial-grid",
+        "presets": {
+          "原合同 / Contract": {
+            "boxes": [
+              [
+                0,
+                0,
+                0,
+                2,
+                2,
+                2
+              ],
+              [
+                3,
+                0,
+                0,
+                4,
+                1,
+                1
+              ],
+              [
+                1,
+                1,
+                1,
+                3,
+                3,
+                3
+              ],
+              [
+                6,
+                6,
+                6,
+                7,
+                7,
+                7
+              ]
+            ],
+            "query": [
+              1.5,
+              0.5,
+              0.5,
+              2.5,
+              2.5,
+              2.5
+            ],
+            "move_first": [
+              8,
+              8,
+              8,
+              9,
+              9,
+              9
+            ]
+          }
+        }
+      },
+      "rust_command": "cargo run --manifest-path examples/showcase/Cargo.toml --bin rcmg-showcase-cli -- spatial-grid '<JSON>'",
+      "title_en": "Uniform grid move and delete",
+      "binding_source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/runtime.rs"
+      },
+      "kernel_sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-spatial/src/uniform_grid/mod.rs"
+        }
+      ],
+      "rustdoc_paths": [
+        "algorithmic/spatial/struct.UniformGridIndex.html"
+      ],
+      "structure_ids": [
+        "broad_phase.uniform_grid"
+      ]
+    },
+    {
+      "id": "showcase-spatial-sweep",
+      "title": "扫描裁剪碰撞宽相",
+      "category": "spatial",
+      "kind": "web_lab",
+      "source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/cases/spatial/discrete.rs"
+      },
+      "source_present": true,
+      "entry_selector": "spatial-sweep",
+      "modules": [
+        "rcmg-spatial"
+      ],
+      "support_modules": [
+        "rcmg-core",
+        "rcmg-geometry"
+      ],
+      "visual_url": "labs.html#showcase-spatial-sweep",
+      "checks": {
+        "rust_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
+            }
+          ],
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-spatial-sweep：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
+        },
+        "rust_native": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
+            }
+          ],
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-spatial-sweep：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
+        },
+        "wasm_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
+            }
+          ],
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-spatial-sweep：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
+        },
+        "wasm_run": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
+            }
+          ],
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-spatial-sweep：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
+        },
+        "visual_interaction": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
+            }
+          ],
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-spatial-sweep：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "新具体空间示例待本片实际验收；不继承33例历史快照。"
+        }
+      },
+      "description": "扫描裁剪碰撞宽相：原索引实际执行，橙色为查询，绿色为返回命中；数值保留原返回类型。 / Sweep-and-prune broad phase: original backend results, original IDs and coordinate type; display only, no JS query kernel.",
+      "units": "位置、距离与包围盒均为m；域参数无量纲，事件时间为s。无隐式单位换算 / positions and distances in m; domain parameters dimensionless; event times in s",
+      "web_adaptation": "原算法在WASM计算；Three.js只消费显示回执。",
+      "capability_ids": [
+        "SpatialDynamicBroadPhase"
+      ],
+      "runtime": {
+        "kind": "showcase",
+        "case_id": "spatial-sweep",
+        "presets": {
+          "原合同 / Contract": {
+            "boxes": [
+              [
+                0,
+                0,
+                0,
+                2,
+                2,
+                2
+              ],
+              [
+                3,
+                0,
+                0,
+                4,
+                1,
+                1
+              ],
+              [
+                1,
+                1,
+                1,
+                3,
+                3,
+                3
+              ],
+              [
+                6,
+                6,
+                6,
+                7,
+                7,
+                7
+              ]
+            ],
+            "query": [
+              1.5,
+              0.5,
+              0.5,
+              2.5,
+              2.5,
+              2.5
+            ],
+            "move_first": [
+              8,
+              8,
+              8,
+              9,
+              9,
+              9
+            ]
+          }
+        }
+      },
+      "rust_command": "cargo run --manifest-path examples/showcase/Cargo.toml --bin rcmg-showcase-cli -- spatial-sweep '<JSON>'",
+      "title_en": "Sweep-and-prune broad phase",
+      "binding_source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/runtime.rs"
+      },
+      "kernel_sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-spatial/src/sweep_and_prune/mod.rs"
+        }
+      ],
+      "rustdoc_paths": [
+        "algorithmic/spatial/struct.SweepAndPruneIndex.html"
+      ],
+      "structure_ids": [
+        "broad_phase.sweep_and_prune"
+      ]
+    },
+    {
+      "id": "showcase-spatial-morton",
+      "title": "Morton量化与空间排序",
+      "category": "spatial",
+      "kind": "web_lab",
+      "source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/cases/spatial/discrete.rs"
+      },
+      "source_present": true,
+      "entry_selector": "spatial-morton",
+      "modules": [
+        "rcmg-spatial"
+      ],
+      "support_modules": [
+        "rcmg-core",
+        "rcmg-geometry"
+      ],
+      "visual_url": "labs.html#showcase-spatial-morton",
+      "checks": {
+        "rust_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
+            }
+          ],
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-spatial-morton：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
+        },
+        "rust_native": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
+            }
+          ],
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-spatial-morton：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
+        },
+        "wasm_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
+            }
+          ],
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-spatial-morton：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
+        },
+        "wasm_run": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
+            }
+          ],
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-spatial-morton：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
+        },
+        "visual_interaction": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
+            }
+          ],
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-spatial-morton：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "新具体空间示例待本片实际验收；不继承33例历史快照。"
+        }
+      },
+      "description": "Morton量化与空间排序：原索引实际执行，橙色为查询，绿色为返回命中；数值保留原返回类型。 / Morton quantization and spatial ordering: original backend results, original IDs and coordinate type; display only, no JS query kernel.",
+      "units": "位置、距离与包围盒均为m；域参数无量纲，事件时间为s。无隐式单位换算 / positions and distances in m; domain parameters dimensionless; event times in s",
+      "web_adaptation": "原算法在WASM计算；Three.js只消费显示回执。",
+      "capability_ids": [
+        "SpatialOrdering"
+      ],
+      "runtime": {
+        "kind": "showcase",
+        "case_id": "spatial-morton",
+        "presets": {
+          "原合同 / Contract": {
+            "points": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                1
+              ]
+            ],
+            "bounds": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ],
+            "depth": 1
+          }
+        }
+      },
+      "rust_command": "cargo run --manifest-path examples/showcase/Cargo.toml --bin rcmg-showcase-cli -- spatial-morton '<JSON>'",
+      "title_en": "Morton quantization and spatial ordering",
+      "binding_source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/runtime.rs"
+      },
+      "kernel_sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-spatial/src/spatial_ordering/morton.rs"
+        }
+      ],
+      "rustdoc_paths": [
+        "algorithmic/spatial/struct.MortonQuantizer3.html"
+      ],
+      "structure_ids": [
+        "ordering.morton"
+      ]
+    },
+    {
+      "id": "showcase-spatial-interval",
+      "title": "闭区间树点刺与重叠",
+      "category": "spatial",
+      "kind": "web_lab",
+      "source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/cases/spatial/discrete.rs"
+      },
+      "source_present": true,
+      "entry_selector": "spatial-interval",
+      "modules": [
+        "rcmg-spatial"
+      ],
+      "support_modules": [
+        "rcmg-core",
+        "rcmg-geometry"
+      ],
+      "visual_url": "labs.html#showcase-spatial-interval",
+      "checks": {
+        "rust_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
+            }
+          ],
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-spatial-interval：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
+        },
+        "rust_native": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
+            }
+          ],
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-spatial-interval：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
+        },
+        "wasm_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
+            }
+          ],
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-spatial-interval：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
+        },
+        "wasm_run": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
+            }
+          ],
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-spatial-interval：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
+        },
+        "visual_interaction": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
+            }
+          ],
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-spatial-interval：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "新具体空间示例待本片实际验收；不继承33例历史快照。"
+        }
+      },
+      "description": "闭区间树点刺与重叠：原索引实际执行，橙色为查询，绿色为返回命中；数值保留原返回类型。 / Closed interval tree stabbing and overlap: original backend results, original IDs and coordinate type; display only, no JS query kernel.",
+      "units": "位置、距离与包围盒均为m；域参数无量纲，事件时间为s。无隐式单位换算 / positions and distances in m; domain parameters dimensionless; event times in s",
+      "web_adaptation": "原算法在WASM计算；Three.js只消费显示回执。",
+      "capability_ids": [
+        "SpatialPointLocation"
+      ],
+      "runtime": {
+        "kind": "showcase",
+        "case_id": "spatial-interval",
+        "presets": {
+          "原合同 / Contract": {
+            "intervals": [
+              [
+                0,
+                2
+              ],
+              [
+                2,
+                4
+              ],
+              [
+                5,
+                6
+              ]
+            ],
+            "parameter": 2,
+            "query": [
+              2,
+              5
+            ]
+          }
+        }
+      },
+      "rust_command": "cargo run --manifest-path examples/showcase/Cargo.toml --bin rcmg-showcase-cli -- spatial-interval '<JSON>'",
+      "title_en": "Closed interval tree stabbing and overlap",
+      "binding_source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/runtime.rs"
+      },
+      "kernel_sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-spatial/src/interval_tree/mod.rs"
+        }
+      ],
+      "rustdoc_paths": [
+        "algorithmic/spatial/struct.IntervalTree.html"
+      ],
+      "structure_ids": [
+        "location.interval_tree"
+      ]
+    },
+    {
+      "id": "showcase-spatial-events",
+      "title": "事件日历取消与重排",
+      "category": "spatial",
+      "kind": "web_lab",
+      "source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/cases/spatial/discrete.rs"
+      },
+      "source_present": true,
+      "entry_selector": "spatial-events",
+      "modules": [
+        "rcmg-spatial"
+      ],
+      "support_modules": [
+        "rcmg-core",
+        "rcmg-geometry"
+      ],
+      "visual_url": "labs.html#showcase-spatial-events",
+      "checks": {
+        "rust_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
+            }
+          ],
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-spatial-events：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
+        },
+        "rust_native": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
+            }
+          ],
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-spatial-events：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
+        },
+        "wasm_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
+            }
+          ],
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-spatial-events：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
+        },
+        "wasm_run": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
+            }
+          ],
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-spatial-events：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
+        },
+        "visual_interaction": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
+            }
+          ],
+          "build_ref": "spatial-local-20261203-r1",
+          "scope": "showcase-spatial-events：本片目录原预设/种子与共享有限合同，不算整个算法族完成。"
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "新具体空间示例待本片实际验收；不继承33例历史快照。"
+        }
+      },
+      "description": "事件日历取消与重排：原索引实际执行，橙色为查询，绿色为返回命中；数值保留原返回类型。 / Event calendar cancellation and rescheduling: original backend results, original IDs and coordinate type; display only, no JS query kernel.",
+      "units": "位置、距离与包围盒均为m；域参数无量纲，事件时间为s。无隐式单位换算 / positions and distances in m; domain parameters dimensionless; event times in s",
+      "web_adaptation": "原算法在WASM计算；Three.js只消费显示回执。",
+      "capability_ids": [
+        "SpatiotemporalAcceleration"
+      ],
+      "runtime": {
+        "kind": "showcase",
+        "case_id": "spatial-events",
+        "presets": {
+          "原合同 / Contract": {
+            "events": [
+              [
+                2,
+                20
+              ],
+              [
+                1,
+                10
+              ],
+              [
+                1,
+                11
+              ],
+              [
+                4,
+                40
+              ]
+            ],
+            "reschedule_id": 0,
+            "new_time": 1,
+            "cancel_id": 2,
+            "cutoff": 1
+          }
+        }
+      },
+      "rust_command": "cargo run --manifest-path examples/showcase/Cargo.toml --bin rcmg-showcase-cli -- spatial-events '<JSON>'",
+      "title_en": "Event calendar cancellation and rescheduling",
+      "binding_source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/runtime.rs"
+      },
+      "kernel_sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-spatial/src/event_calendar.rs"
+        }
+      ],
+      "rustdoc_paths": [
+        "algorithmic/spatial/struct.KineticEventCalendar.html"
+      ],
+      "structure_ids": [
+        "time.event_calendar"
       ]
     }
   ],
@@ -5932,6 +7776,17 @@
         }
       ],
       "scope": "公开7a5ef76（来源283e613，Pages47086022885）实际33例73预设/165随机与重放、106复制JS及106TS通过；13组0错误，9文件与CI同字节。只认证该快照，后续目录状态更新不算新的算法验收；不是全库覆盖或npm新版本。"
+    },
+    {
+      "id": "spatial-local-20261203-r1",
+      "status": "passed",
+      "evidence": [
+        {
+          "root": "xor",
+          "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/spatial-r1/manifest.json"
+        }
+      ],
+      "scope": "45例本地13组、85预设/225随机重放、130复制JS和TS；消费者34和Spatial55通过，两个strict零警告。39消费者69预设/312随机原生-WASM对照。仅有限输入本地结果，尚无本片公网认证。"
     }
   ],
   "problem_groups": [

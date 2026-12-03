@@ -5,6 +5,7 @@ mod geometry;
 mod numerics;
 mod procedural;
 mod solids;
+mod spatial;
 mod structures;
 use crate::model::Output;
 use serde_json::Value;
@@ -37,6 +38,18 @@ pub fn run(id: &str, input: &Value) -> Result<Output, String> {
         "dynamic-connectivity" => structures::dynamic(input),
         "sparse-storage" => structures::sparse(input),
         "interval-arithmetic" => structures::interval(input),
+        "spatial-kd" => spatial::points(id, input),
+        "spatial-vp" => spatial::points(id, input),
+        "spatial-packed" => spatial::bounds(id, input),
+        "spatial-lbvh" => spatial::bounds(id, input),
+        "spatial-dynamic" => spatial::bounds(id, input),
+        "spatial-rstar" => spatial::bounds(id, input),
+        "spatial-octree" => spatial::bounds(id, input),
+        "spatial-grid" => spatial::bounds(id, input),
+        "spatial-sweep" => spatial::sweep(input),
+        "spatial-morton" => spatial::morton(input),
+        "spatial-interval" => spatial::interval(input),
+        "spatial-events" => spatial::events(input),
         _ => Err(format!("Unknown example: {id}")),
     }
 }

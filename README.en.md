@@ -82,7 +82,7 @@ In the Xor source tree, the library lives in `rcmg/` and consumers in Xor's root
 | Native Rust | Public data structures and algorithms selected by crate/feature | Certification of all input domains, platforms or performance |
 | Rust → WASM | The original Rust API; checked `geometry`, `algorithm` and `cad` combinations are recorded in the catalog | Browser runtime support for every `full` feature |
 | JavaScript / TypeScript | **7 explicit array APIs** in `rcmg-ffi`, with generated type declarations | JS exports for every type in all 27 Rust crates |
-| Web labs | **33 interactive cases**: 6 production FFI cases and 27 independent example-consumer cases | Bindings or visualization for every algorithm and Rust type |
+| Web labs | **45 interactive cases**: 6 production FFI cases and 39 independent example-consumer cases | Bindings or visualization for every algorithm and Rust type |
 
 | JS API | Input/output contract | Live demo |
 | --- | --- | --- |
@@ -125,7 +125,7 @@ Arrays are copied across the WASM boundary. Budgets count algorithm work items, 
 
 ## Example coverage and remaining work
 
-The [single catalog](docs/examples/catalog.json) currently records **44 entry points**: 10 Cargo examples (6 domain examples and 4 measurement programs), one independent Rust consumer, and 33 Web cases. It tracks source, compilation, execution, interaction and online availability separately. Tests are not counted as examples.
+The [single catalog](docs/examples/catalog.json) currently records **56 entry points**: 10 Cargo examples (6 domain examples and 4 measurement programs), one independent Rust consumer, and 45 Web cases. It tracks source, compilation, execution, interaction and online availability separately. Tests are not counted as examples.
 
 | Scope | Evidence / remaining work |
 | --- | --- |
@@ -138,7 +138,7 @@ The [single catalog](docs/examples/catalog.json) currently records **44 entry po
 
 The [explorer](https://yszhao91.github.io/rcmg/labs.html) shows results beside copyable JS/TS and original Rust example source. The new cases use the independent consumer's `runExample` ABI; they do not add APIs to the published npm package. The capability table reads all 73 ownership families from Rust and shows example gaps. Registration is not implementation certification, and one example does not demonstrate every algorithm in its family.
 
-The 33 cases are representative usage; **examples for all algorithms and structures are not complete**. The explorer also provides searchable concrete structure backends and compiler-documented public types/functions, with implementation bindings, registry states and related-usage gaps. Public paths include aliases, errors and helpers and are not an algorithm count. Every interactive case supports fresh random inputs, seed replay and editable JSON; replay requires the same case, seed and generator version.
+The 45 cases are representative usage; **examples for all algorithms and structures are not complete**. The explorer also provides searchable concrete structure backends and compiler-documented public types/functions, with implementation bindings, registry states and related-usage gaps. Public paths include aliases, errors and helpers and are not an algorithm count. Every interactive case supports fresh random inputs, seed replay and editable JSON; replay requires the same case, seed and generator version.
 
 Priorities are real visual consumers of existing public data structures/algorithms, followed by broader bindings. General offsets/fillets, complex surface intersections, Boolean topology completeness, GPU backends and large workloads need their own acceptance evidence. A successful case does not establish general completeness.
 

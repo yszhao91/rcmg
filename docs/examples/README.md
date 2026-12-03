@@ -2,7 +2,7 @@
 
 <!-- 由 tools/examples_catalog.py render 生成；只编辑 catalog.json。 -->
 
-本目录覆盖真实示例入口、数据结构及算法的原模块归属。状态由原始证据登记，不是算法覆盖率、生产成熟度或每个公共函数的演示承诺。
+本目录覆盖真实示例入口、数据结构及算法的原模块归属。状态由原始证据登记，入口数不是具体算法覆盖率或生产成熟度；真实算法与结构须逐项关联示例，未覆盖不计完成。别名、错误和辅助接口不充当算法数量。
 
 唯一机器源是 [catalog.json](catalog.json)。[模块说明](../modules/README.md)、[架构](../../RCMG_PROFESSIONAL_MATH_ARCHITECTURE.md)及 [Rust/WASM 合同](../WEB_AND_RUST_USAGE.md) 继续各自管理原职责。
 
@@ -12,9 +12,9 @@
 - 共享 Web 宿主的独立算法入口各一条；同入口预设不重复计数。
 - 直接模块示例与依赖模块分列；示例存在不等于算法完整或性能达标。
 - 构建、运行、交互与线上分别记录；页面生成和 Rustdoc 不作为交互证据。
-- 27 项只收原 Owner 代表性公共数据结构和算法入口，不复制全局算法符号目录。
+- 27个Owner分组不是算法数量；所有真实算法与结构须逐项关联示例，未覆盖保持可检索；别名、错误与辅助接口不计作算法。。
 
-当前 44 条入口：10 个 Cargo Rust 示例（其中 4 个性能测量程序）、1 个独立 Rust 消费者、33 个 Web 算法实验室。27 个子库中 3 个尚无直接示例；已有例子也只覆盖所列合同。
+当前 56 条入口：10 个 Cargo Rust 示例（其中 4 个性能测量程序）、1 个独立 Rust 消费者、45 个 Web 算法实验室。27 个子库中 3 个尚无直接示例；已有例子也只覆盖所列合同。
 
 ## 分阶段进度
 
@@ -22,12 +22,12 @@
 
 | 阶段 | 通过 | 未验 | 失败 | 阻碍 | 不适用 |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Rust 编译 | 34 | 4 | 0 | 0 | 6 |
-| Rust 运行 | 28 | 10 | 0 | 0 | 6 |
-| WASM 编译 | 34 | 10 | 0 | 0 | 0 |
-| WASM 实际运行 | 33 | 11 | 0 | 0 | 0 |
-| 可视化交互 | 33 | 11 | 0 | 0 | 0 |
-| 线上 | 33 | 11 | 0 | 0 | 0 |
+| Rust 编译 | 46 | 4 | 0 | 0 | 6 |
+| Rust 运行 | 40 | 10 | 0 | 0 | 6 |
+| WASM 编译 | 46 | 10 | 0 | 0 | 0 |
+| WASM 实际运行 | 45 | 11 | 0 | 0 | 0 |
+| 可视化交互 | 45 | 11 | 0 | 0 | 0 |
+| 线上 | 33 | 23 | 0 | 0 | 0 |
 
 ## 共享构建与验收边界
 
@@ -49,6 +49,7 @@
 - `foundation-local-20261203-r1`（通过）：33交互例本地13组，73预设、165随机输入及重放、106复制JS与106TS；消费者28、根6、Core252通过/2原有忽略，strict通过。27消费者例57预设/216随机原生与WASM对照。具体结构展示与根入口接通，不代表全库验收或公网部署。
 - `showcase-online-10dfdb5`（通过）：公开10dfdb5（来源1e6f59a），Pages47079198817与另外两项CI成功；真实公网25例57预设125随机/重放、82复制JS和TS，13组0错误，9项在线文件与CI制品同字节。仅此历史快照，不自动覆盖新33例。
 - `foundation-online-7a5ef76`（通过）：公开7a5ef76（来源283e613，Pages47086022885）实际33例73预设/165随机与重放、106复制JS及106TS通过；13组0错误，9文件与CI同字节。只认证该快照，后续目录状态更新不算新的算法验收；不是全库覆盖或npm新版本。
+- `spatial-local-20261203-r1`（通过）：45例本地13组、85预设/225随机重放、130复制JS和TS；消费者34和Spatial55通过，两个strict零警告。39消费者69预设/312随机原生-WASM对照。仅有限输入本地结果，尚无本片公网认证。
 
 ## 按问题查找 / Browse by task
 
@@ -57,11 +58,11 @@
 | 问题 / Task | 范围 / Scope | 原模块 / Owners | 直接示例 / Examples |
 | --- | --- | --- | --- |
 | 数据类型与变换 / Data types and transforms | 向量、矩阵、四元数、标量、张量及公共合同 | `rcmg-core`, `rcmg-traits`, `rcmg-scalar`, `rcmg-linalg`, `rcmg-tensor`, `rcmg-simd` | `math_advanced`, `web-transform`, `web-bezier`, `web-bvh`, `web-roots`, `showcase-linear-solve`, `showcase-tensor-matmul`, `showcase-simd-lanes`, `showcase-disjoint-set`, `showcase-rollback-set`, `showcase-dependency-graph`, `showcase-stable-arena`, `showcase-segment-schedule`, `showcase-dynamic-connectivity`, `showcase-sparse-storage`, `showcase-interval-arithmetic` |
-| 距离、求交与选取 / Distance, intersection and picking | 最近点、射线、投影及容差查询；按具体输入域查接口 | `rcmg-geometry`, `rcmg-spatial`, `rcmg-collision` | `collision_detection`, `segment_pair_checked_measure`, `segment_pair_measure`, `rust_consumer`, `web_segment_pair`, `web-bvh`, `showcase-sat-collision` |
+| 距离、求交与选取 / Distance, intersection and picking | 最近点、射线、投影及容差查询；按具体输入域查接口 | `rcmg-geometry`, `rcmg-spatial`, `rcmg-collision` | `collision_detection`, `segment_pair_checked_measure`, `segment_pair_measure`, `rust_consumer`, `web_segment_pair`, `web-bvh`, `showcase-sat-collision`, `showcase-spatial-kd`, `showcase-spatial-vp`, `showcase-spatial-packed`, `showcase-spatial-lbvh`, `showcase-spatial-dynamic`, `showcase-spatial-rstar`, `showcase-spatial-octree`, `showcase-spatial-grid`, `showcase-spatial-sweep`, `showcase-spatial-morton`, `showcase-spatial-interval`, `showcase-spatial-events` |
 | 平面区域与网格生成 / Planar regions and mesh generation | 多边形、孔洞、剖分及布尔；偏移与描边须单独核对支持域 | `rcmg-geometry`, `rcmg-mesh`, `rcmg-algo` | `segment_pair_checked_measure`, `segment_pair_measure`, `polygon_public_profile`, `subdivision_profile`, `rust_consumer`, `web_segment_pair`, `web_polygon`, `showcase-solid-boolean`, `showcase-loop-subdivision` |
 | 曲线与曲面 / Curves and surfaces | 参数曲线、NURBS、曲面求值、导数与几何分析 | `rcmg-curve`, `rcmg-surface` | `web-bezier`, `showcase-nurbs-surface` |
 | 拓扑与模型修改 / Topology and model operations | 边面关系、建模与约束适配；具体操作以前置条件为准 | `rcmg-topo`, `rcmg-cad`, `rcmg-mesh`, `rcmg-constraints`, `rcmg-algo` | `cad_features`, `geometric_constraints`, `polygon_public_profile`, `subdivision_profile`, `rust_consumer`, `web_polygon`, `showcase-bounded-lcp`, `showcase-solid-boolean`, `showcase-loop-subdivision`, `showcase-cad-extrusion` |
-| 空间索引与碰撞 / Spatial indexing and collision | BVH、树结构、邻域、宽相与窄相；不是同一个查询后端 | `rcmg-spatial`, `rcmg-collision` | `collision_detection`, `web-bvh`, `showcase-sat-collision` |
+| 空间索引与碰撞 / Spatial indexing and collision | BVH、树结构、邻域、宽相与窄相；不是同一个查询后端 | `rcmg-spatial`, `rcmg-collision` | `collision_detection`, `web-bvh`, `showcase-sat-collision`, `showcase-spatial-kd`, `showcase-spatial-vp`, `showcase-spatial-packed`, `showcase-spatial-lbvh`, `showcase-spatial-dynamic`, `showcase-spatial-rstar`, `showcase-spatial-octree`, `showcase-spatial-grid`, `showcase-spatial-sweep`, `showcase-spatial-morton`, `showcase-spatial-interval`, `showcase-spatial-events` |
 | 数值计算与求解 / Numerical methods and solvers | 线性代数、积分、求根、优化、统计与张量计算 | `rcmg-scalar`, `rcmg-linalg`, `rcmg-calculus`, `rcmg-optim`, `rcmg-stats`, `rcmg-tensor` | `math_advanced`, `web-roots`, `showcase-linear-solve`, `showcase-integration`, `showcase-normal-distribution`, `showcase-tensor-matmul`, `showcase-optimization`, `showcase-sparse-storage`, `showcase-interval-arithmetic` |
 | 领域流程 / Domain workflows | 游戏、物理、CAD、BIM、机器人及自主系统的原算法适配 | `rcmg-game`, `rcmg-physics`, `rcmg-cad`, `rcmg-bim`, `rcmg-robot`, `rcmg-ai`, `rcmg-autonomous`, `rcmg-constraints` | `cad_features`, `geometric_constraints`, `physics_simple`, `robot_ik`, `showcase-bounded-lcp`, `showcase-noise-field`, `showcase-graph-path`, `showcase-pointcloud-normal`, `showcase-robot-forward`, `showcase-gravity-integration`, `showcase-pid-control`, `showcase-cad-extrusion`, `showcase-bim-quantities` |
 | 平台、加速与绑定 / Platforms, acceleration and bindings | SIMD、可选 GPU 抽象及 C/Python/JS 绑定；设备支持须实测 | `rcmg-simd`, `rcmg-gpu`, `rcmg-ffi` | `web_segment_pair`, `web_polygon`, `web-transform`, `web-bezier`, `web-bvh`, `web-roots`, `showcase-simd-lanes` |
@@ -116,6 +117,18 @@
 | `showcase-dynamic-connectivity` · 动态增删边与连通查询 | `web_lab` | rcmg-core | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
 | `showcase-sparse-storage` · COO压缩与CSR/CSC数据 | `web_lab` | rcmg-linalg | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
 | `showcase-interval-arithmetic` · 区间保守计算与拒绝域 | `web_lab` | rcmg-scalar | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
+| `showcase-spatial-kd` · KD树近邻与重平衡 | `web_lab` | rcmg-spatial | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
+| `showcase-spatial-vp` · VP树精确度量近邻 | `web_lab` | rcmg-spatial | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
+| `showcase-spatial-packed` · Packed R树静态范围 | `web_lab` | rcmg-spatial | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
+| `showcase-spatial-lbvh` · Morton LBVH建树查询 | `web_lab` | rcmg-spatial | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
+| `showcase-spatial-dynamic` · 动态AABB树移动与删除 | `web_lab` | rcmg-spatial | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
+| `showcase-spatial-rstar` · R星树增量范围 | `web_lab` | rcmg-spatial | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
+| `showcase-spatial-octree` · 松散八叉树范围与更新 | `web_lab` | rcmg-spatial | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
+| `showcase-spatial-grid` · 均匀网格移动与删除 | `web_lab` | rcmg-spatial | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
+| `showcase-spatial-sweep` · 扫描裁剪碰撞宽相 | `web_lab` | rcmg-spatial | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
+| `showcase-spatial-morton` · Morton量化与空间排序 | `web_lab` | rcmg-spatial | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
+| `showcase-spatial-interval` · 闭区间树点刺与重叠 | `web_lab` | rcmg-spatial | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
+| `showcase-spatial-events` · 事件日历取消与重排 | `web_lab` | rcmg-spatial | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
 
 ## 数据结构与算法模块
 
@@ -139,7 +152,7 @@
 | [rcmg-mesh](../../crates/rcmg-mesh/README.md) / L3 | HalfedgeMesh / HalfEdgeMesh / PlanarPolygonVertex / PolygonTriangulationOptions | triangulation / constrained / subdivision / simplification / neighborhood | `polygon_public_profile`, `subdivision_profile`, `rust_consumer`, `web_polygon`, `showcase-loop-subdivision` |
 | [rcmg-topo](../../crates/rcmg-topo/README.md) / L3 | BRep / TopoMesh / EdgeIndex / FaceIndex / PreparedParameterLoop | exact_brep / pcurve_domain / planar_arrangement / tessellation / validation | **缺少直接示例** |
 | [rcmg-algo](../../crates/rcmg-algo/README.md) / L4 | BooleanEngine / BooleanOp / MeshVertex / MeshTriangle | boolean / offset / fillet / mesh_processing | `showcase-solid-boolean` |
-| [rcmg-spatial](../../crates/rcmg-spatial/README.md) / L3 | BVH / BvhIndex / PackedRTree / KdTree / OctreeIndex / DynamicAabbTree | 统一查询端口、构建、更新、遍历及工作预算 | `web-bvh` |
+| [rcmg-spatial](../../crates/rcmg-spatial/README.md) / L3 | BVH / BvhIndex / PackedRTree / KdTree / OctreeIndex / DynamicAabbTree | 统一查询端口、构建、更新、遍历及工作预算 | `web-bvh`, `showcase-spatial-kd`, `showcase-spatial-vp`, `showcase-spatial-packed`, `showcase-spatial-lbvh`, `showcase-spatial-dynamic`, `showcase-spatial-rstar`, `showcase-spatial-octree`, `showcase-spatial-grid`, `showcase-spatial-sweep`, `showcase-spatial-morton`, `showcase-spatial-interval`, `showcase-spatial-events` |
 | [rcmg-optim](../../crates/rcmg-optim/README.md) / L2 | BFGS / GradientDescent / NewtonMethod / LevenbergMarquardt | least_squares / constrained / local_refinement / solver_policy | `showcase-optimization` |
 | [rcmg-collision](../../crates/rcmg-collision/README.md) / L4 | Polygon2D / SATResult / PenetrationInfo / TimeOfImpact | GJK / SAT / EPA / ccd / broadphase / contact_manifold | `collision_detection`, `showcase-sat-collision` |
 | [rcmg-constraints](../../crates/rcmg-constraints/README.md) / L4 | GeometricConstraint / Constraint / SolverConfig / RigidBodyState | 残差、迭代求解、秩和冲突诊断 | `geometric_constraints`, `showcase-bounded-lcp` |

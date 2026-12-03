@@ -199,7 +199,8 @@ def render(data: dict) -> str:
     lines = ["# RCMG 示例与验收目录", "",
              "<!-- 由 tools/examples_catalog.py render 生成；只编辑 catalog.json。 -->", "",
              "本目录覆盖真实示例入口、数据结构及算法的原模块归属。状态由原始证据登记，"
-             "不是算法覆盖率、生产成熟度或每个公共函数的演示承诺。", "",
+             "入口数不是具体算法覆盖率或生产成熟度；真实算法与结构须逐项关联示例，未覆盖不计完成。"
+             "别名、错误和辅助接口不充当算法数量。", "",
              "唯一机器源是 [catalog.json](catalog.json)。"
              "[模块说明](../modules/README.md)、[架构](../../RCMG_PROFESSIONAL_MATH_ARCHITECTURE.md)"
              "及 [Rust/WASM 合同](../WEB_AND_RUST_USAGE.md) 继续各自管理原职责。", "",

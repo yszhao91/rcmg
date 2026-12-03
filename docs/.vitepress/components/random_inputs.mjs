@@ -100,6 +100,36 @@ export async function randomInput(id, seed, template) {
     case 'interval-arithmetic': {
       const a=real(-5,2),b=real(-4,2);value.bounds=[a,a+real(.1,6),b,b+real(.1,6)];break;
     }
+    case 'spatial-kd':
+    case 'spatial-vp':
+    case 'spatial-morton': {
+      value.points=Array.from({length:integer(4,10)},xyz);
+      if(id==='spatial-morton') {value.bounds=[-8,-8,-8,8,8,8];value.depth=integer(1,21);}
+      else {value.target=xyz();value.radius=real(.25,8);value.k=integer(1,value.points.length);}
+      break;
+    }
+    case 'spatial-packed':
+    case 'spatial-lbvh':
+    case 'spatial-dynamic':
+    case 'spatial-rstar':
+    case 'spatial-octree':
+    case 'spatial-grid':
+    case 'spatial-sweep': {
+      const box=()=>{const lo=Array.from({length:3},()=>integer(-5,3));return [...lo,...lo.map(x=>x+integer(1,3))];};
+      value.boxes=Array.from({length:integer(3,7)},box);
+      if(id!=='spatial-sweep')value.query=box();
+      if(!['spatial-packed','spatial-lbvh'].includes(id))value.move_first=box();
+      break;
+    }
+    case 'spatial-interval': {
+      value.intervals=Array.from({length:integer(3,8)},()=>{const lo=real(-5,3);return [lo,lo+real(.1,4)];});
+      value.parameter=real(-4,5);const lo=real(-5,1);value.query=[lo,lo+real(.1,6)];break;
+    }
+    case 'spatial-events': {
+      value.events=Array.from({length:integer(3,8)},()=>[real(0,10),real(-3,3)]);
+      value.reschedule_id=integer(0,value.events.length-1);value.new_time=real(0,10);
+      value.cancel_id=integer(0,value.events.length-1);value.cutoff=real(0,10);break;
+    }
     default: throw new Error(`缺少随机输入适配 / Missing random input adapter: ${id}`);
   }
   return value;
