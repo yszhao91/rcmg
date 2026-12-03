@@ -39,7 +39,8 @@ const server = createServer(async (request, response) => {
 if (!args.url) await new Promise(accept => server.listen(0, '127.0.0.1', accept));
 const url = args.url || `http://127.0.0.1:${server.address().port}/rcmg/`;
 const { chromium } = createRequire(import.meta.url)(resolve(args.playwright));
-const browser = await chromium.launch({ executablePath: resolve(args.browser), headless: true });
+const browser = await chromium.launch({ executablePath: resolve(args.browser), headless: true,
+  ...(args.proxy ? {proxy:{server:args.proxy}} : {}) });
 const page = await browser.newPage({ viewport: { width: 1400, height: 1000 } });
 await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
 const entryIds={segments:'web_segment_pair',polygons:'web_polygon',transform:'web-transform',bezier:'web-bezier',bvh:'web-bvh',roots:'web-roots'};

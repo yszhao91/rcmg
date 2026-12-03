@@ -19,6 +19,8 @@ Xor 源树加 `--layout xor`；`assets-root` 相对路径始终按 RCMG 库根�
 
 `npm --prefix docs test` 检查参数与路径；浏览器验收脚本在 `tests/browser.mjs`，要求显式提供 `--playwright`、`--browser`、`--evidence` 路径，使用现有浏览器工具，不为文档依赖自动安装浏览器。静态构建不把目录状态改成通过，也不证明公网部署。
 
+公网验收另传 `--url` 和对应CI制品的 `--site-directory`；逐文件核对原字节后访问实际站点。网络需要代理时可显式传 `--proxy <代理地址>`，默认不指定代理；首次网络失败的报告保留，再用同一提交复验，不把下载失败当成算法失败，也不计作通过。
+
 配置依据 [VitePress 1.6.4 配置](https://vuejs.github.io/vitepress/v1/reference/site-config)、[Vue 文档组件](https://vuejs.github.io/vitepress/v1/guide/using-vue)与[项目子路径部署](https://vuejs.github.io/vitepress/v1/guide/deploy)。
 
 ## 具体条目与示例缺口

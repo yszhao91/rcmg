@@ -1,7 +1,7 @@
 {
   "source_state": "committed",
-  "source_commit": "4df43d72a2d907c01bb12dd1369440d91b499a63",
-  "base_commit": "4df43d72a2d907c01bb12dd1369440d91b499a63",
+  "source_commit": "da81369f638882b90b921eb9c008c0947c187645",
+  "base_commit": "da81369f638882b90b921eb9c008c0947c187645",
   "recipe": {
     "inputs": [
       {
@@ -19607,8 +19607,8 @@
     {
       "source": "rcmg/docs/.vitepress/README.md",
       "path": "docs/.vitepress/README.md",
-      "source_sha256": "167ebcaf5743eba670a96897f3212e76f3d0b5c9cf612c37317113e45d73300e",
-      "sha256": "167ebcaf5743eba670a96897f3212e76f3d0b5c9cf612c37317113e45d73300e",
+      "source_sha256": "3bc85b2482be0d17c373fe85bd133af62fccf6a010e50d30c4a4601deef48319",
+      "sha256": "3bc85b2482be0d17c373fe85bd133af62fccf6a010e50d30c4a4601deef48319",
       "transformed": false
     },
     {
@@ -19621,8 +19621,8 @@
     {
       "source": "rcmg/docs/.vitepress/tests/browser.mjs",
       "path": "docs/.vitepress/tests/browser.mjs",
-      "source_sha256": "716b8376c753468437fabc366a39529006fd6d1efd4bf26172fea6411cb4187c",
-      "sha256": "716b8376c753468437fabc366a39529006fd6d1efd4bf26172fea6411cb4187c",
+      "source_sha256": "73ce2a806cec219ef99f43d387ec5d77f343ee20325b79905df434c95ceb4a42",
+      "sha256": "73ce2a806cec219ef99f43d387ec5d77f343ee20325b79905df434c95ceb4a42",
       "transformed": false
     },
     {
@@ -19684,15 +19684,15 @@
     {
       "source": "rcmg/docs/examples/catalog.json",
       "path": "docs/examples/catalog.json",
-      "source_sha256": "b129891dfa88ec8650ee9a518ef35959528a61fca3b90a63f0892854a3ee5276",
-      "sha256": "b129891dfa88ec8650ee9a518ef35959528a61fca3b90a63f0892854a3ee5276",
+      "source_sha256": "69d31e75da246112f42ba8e86e90efa12bcd07a6cc131440eeb24bb0f22b0da8",
+      "sha256": "69d31e75da246112f42ba8e86e90efa12bcd07a6cc131440eeb24bb0f22b0da8",
       "transformed": false
     },
     {
       "source": "rcmg/docs/examples/README.md",
       "path": "docs/examples/README.md",
-      "source_sha256": "3b69ae9da1f5950a079c28965260d8f80b41faadca8ff0dd1fee6fd8e19bbd0b",
-      "sha256": "3b69ae9da1f5950a079c28965260d8f80b41faadca8ff0dd1fee6fd8e19bbd0b",
+      "source_sha256": "ae9ccabe33ab1502fd4d56e1b92d15c683e595aa9e98c80453d064895b3ea143",
+      "sha256": "ae9ccabe33ab1502fd4d56e1b92d15c683e595aa9e98c80453d064895b3ea143",
       "transformed": false
     },
     {
