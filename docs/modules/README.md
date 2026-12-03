@@ -4,6 +4,8 @@
 
 Find **27 child crates** by the problem you need to solve. Each appears once. The root `rcmg` is a facade; these groups do not change ownership or dependencies. Design pages may include future goals. Source, target compilation, runtime and acceptance are separate evidence; consult the [example catalog](../examples/catalog.json).
 
+数据结构与算法分开查找：表示/存储回答“数据是什么”，操作回答“对数据做什么”，领域适配回答“谁提供业务规则”。详细分类与审核合同见[架构双轴分类](../../ARCHITECTURE.md#按表示和操作分别分类--representations-and-operations)。各节只列代表性入口，不以条目数量换算覆盖率。
+
 ## 数据与变换 / Data and transforms
 
 | Crate / source | 数据结构与算法 / Data structures and algorithms | 设计 / Design |

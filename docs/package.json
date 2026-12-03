@@ -8,6 +8,7 @@
     "test": "node --test .vitepress/tests/*.test.mjs"
   },
   "devDependencies": {
+    "three": "0.187.0",
     "vitepress": "1.6.4"
   }
 }

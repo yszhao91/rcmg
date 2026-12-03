@@ -1,0 +1,53 @@
+// 只拆读输入/原核回执并平移缩放显示坐标；不在 JS 重新计算任何算法结果。
+export const spatialCases = new Set(['segments', 'transform', 'bezier', 'bvh']);
+const blue = '#285ed0', green = '#148563', pink = '#bd3657';
+function chunks(values, width) {
+  return Array.from({ length: values.length / width }, (_, i) => values.slice(i * width, i * width + 3));
+}
+export function spatialData(id, input, output) {
+  const lines = [], boxes = [];
+  if (id === 'segments') {
+    lines.push({ points: input.points.slice(0, 2), color: blue },
+      { points: input.points.slice(2, 4), color: pink },
+      { points: [output.slice(2, 5), output.slice(5, 8)], color: green });
+  } else if (id === 'transform') {
+    // 原 ABI 保留 XYZW；显示原 XYZ，绝不偷偷做透视除法。
+    lines.push({ points: chunks(input.points, 4), color: blue },
+      { points: chunks(output, 4), color: green });
+  } else if (id === 'bezier') {
+    lines.push({ points: chunks(input.controls, 3), color: blue },
+      { points: chunks(output, 3), color: green, dots: false });
+  } else if (id === 'bvh') {
+    const count = output[0], hits = output.slice(4 + count * 9);
+    if (!Number.isInteger(count) || count < 0 || output.length !== 4 + count * 9 + output[1]) {
+      throw new Error('BVH 返回布局错误 / Invalid BVH receipt');
+    }
+    for (let i = 0; i < count; i++) {
+      const node = output.slice(4 + i * 9, 4 + (i + 1) * 9);
+      if (node[8] === -1) boxes.push({ points: [node.slice(0, 3), node.slice(3, 6)], color: '#a2afc5' });
+    }
+    for (let i = 0; i < input.bounds.length / 6; i++) {
+      const box = input.bounds.slice(i * 6, (i + 1) * 6);
+      boxes.push({ points: [box.slice(0, 3), box.slice(3, 6)], color: hits.includes(i) ? pink : blue });
+    }
+    boxes.push({ points: [input.query.slice(0, 3), input.query.slice(3, 6)], color: green });
+  } else throw new Error('未知三维案例 / Unknown spatial case');
+  const points = [...lines, ...boxes].flatMap(item => item.points);
+  if (!points.length || points.some(p => p.length !== 3 || p.some(x => !Number.isFinite(x)))) {
+    throw new Error('三维预览要求有限 XYZ / Preview requires finite XYZ');
+  }
+  return { lines, boxes, points };
+}
+
+export function displayCoordinates(points) {
+  // 优先先减基点，保留大平移下仍可表示的小差值；相减溢出才先缩放。
+  const origin = points[0];
+  let relative = points.map(p => p.map((x, i) => x - origin[i]));
+  if (relative.some(p => p.some(x => !Number.isFinite(x)))) {
+    const magnitude = Math.max(...points.flat().map(Math.abs));
+    relative = points.map(p => p.map((x, i) => x / magnitude - origin[i] / magnitude));
+  }
+  const span = Math.max(...relative.flat().map(Math.abs)) || 1;
+  const coordinates = new Map(points.map((p, i) => [p, relative[i].map(x => x / span)]));
+  return point => coordinates.get(point);
+}

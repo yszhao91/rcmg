@@ -1,0 +1,79 @@
+// 临时文档显示后端。Three.js 只消费 Rust/WASM 回执，不进入 RCMG 的计算依赖。
+import { Scene, Color, PerspectiveCamera, WebGLRenderer, BufferGeometry, Float32BufferAttribute,
+  Line, LineBasicMaterial, Points, PointsMaterial, Box3, Box3Helper, Vector3, AxesHelper } from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { spatialData, displayCoordinates } from './view_data.mjs';
+
+export function createThreeView(canvas, host) {
+  const scene = new Scene();
+  scene.background = new Color('#f8faff');
+  const camera = new PerspectiveCamera(42, 1, 0.01, 100);
+  const renderer = new WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+  const controls = new OrbitControls(camera, canvas);
+  controls.enableDamping = false;
+  controls.minDistance = 0.1; controls.maxDistance = 30;
+  let disposed = false;
+  let center = new Vector3(), radius = 1;
+  const draw = () => {
+    if (disposed) return;
+    renderer.render(scene, camera);
+    canvas.dataset.frames = String(Number(canvas.dataset.frames || 0) + 1);
+  };
+  const resize = () => {
+    const width = host.clientWidth, height = host.clientHeight;
+    if (!width || !height || disposed) return;
+    renderer.setSize(width, height, false); camera.aspect = width / height;
+    camera.updateProjectionMatrix(); draw();
+  };
+  const clear = () => {
+    scene.traverse(object => {
+      object.geometry?.dispose();
+      for (const material of [object.material].flat().filter(Boolean)) material.dispose();
+    });
+    scene.clear();
+  };
+  const reset = () => {
+    const halfVertical = camera.fov * Math.PI / 360;
+    const halfHorizontal = Math.atan(Math.tan(halfVertical) * camera.aspect);
+    const distance = radius * 1.15 / Math.sin(Math.min(halfVertical, halfHorizontal));
+    camera.position.copy(center).addScaledVector(new Vector3(1, 0.8, 1.4).normalize(), distance);
+    controls.target.copy(center);
+    controls.update(); draw();
+  };
+  controls.addEventListener('change', draw);
+  const observer = new ResizeObserver(resize); observer.observe(host);
+  canvas.dataset.renderer = 'three@0.187.0';
+  canvas.dataset.frames = '0';
+  return {
+    update(id, input, output) {
+      const data = spatialData(id, input, output), position = displayCoordinates(data.points);
+      clear();
+      const extent = new Box3().setFromPoints(data.points.map(p => new Vector3(...position(p))));
+      center = extent.getCenter(new Vector3());
+      radius = Math.max(extent.getSize(new Vector3()).length() * 0.5, 0.15);
+      controls.minDistance = radius * 0.15; controls.maxDistance = radius * 100;
+      for (const item of data.lines) {
+        const geometry = new BufferGeometry();
+        geometry.setAttribute('position', new Float32BufferAttribute(item.points.flatMap(position), 3));
+        scene.add(new Line(geometry, new LineBasicMaterial({ color: item.color })));
+        if (item.dots !== false) {
+          // 单独几何体避免两个对象共同拥有 GPU 资源。
+          scene.add(new Points(geometry.clone(), new PointsMaterial({ color: item.color, size: 7, sizeAttenuation: false })));
+        }
+      }
+      for (const box of data.boxes) {
+        scene.add(new Box3Helper(new Box3(new Vector3(...position(box.points[0])),
+          new Vector3(...position(box.points[1]))), box.color));
+      }
+      scene.add(new AxesHelper(0.35));
+      canvas.dataset.objects = String(scene.children.length);
+      resize(); reset();
+    },
+    reset,
+    dispose() {
+      disposed = true; observer.disconnect(); controls.removeEventListener('change', draw);
+      controls.dispose(); clear(); renderer.dispose(); renderer.forceContextLoss();
+    },
+  };
+}

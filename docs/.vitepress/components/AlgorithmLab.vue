@@ -1,12 +1,13 @@
 <script setup>
-import { computed, onMounted, ref } from 'vue';
+import { computed, onMounted, ref, shallowRef } from 'vue';
 import { loadWasm } from './wasm.mjs';
-import { resetCanvas, sourceUrl } from './experiments.mjs';
+import { sourceUrl } from './experiments.mjs';
 import { exampleCode } from './code_examples.mjs';
 import SourceCode from './SourceCode.vue';
+import AlgorithmPreview from './AlgorithmPreview.vue';
 
 const props = defineProps({ experiment: { type: Object, required: true } });
-const canvas = ref(), ready = ref(false), busy = ref(false), view = ref('compare'), language = ref('ts');
+const visual = shallowRef(null), ready = ref(false), busy = ref(false), view = ref('compare'), language = ref('ts');
 const input = ref(JSON.stringify(Object.values(props.experiment.presets)[0], null, 2));
 const submitted = ref(''), output = ref(''), state = ref('loading');
 const status = ref('准备加载 / Loading WASM…');
@@ -34,7 +35,7 @@ async function run() {
     const returned = props.experiment.run(api, value);
     const result = ArrayBuffer.isView(returned) ? [...returned] : returned;
     const elapsedMs = performance.now() - start;
-    props.experiment.draw(canvas.value, value, result);
+    visual.value = { input: value, output: result };
     output.value = JSON.stringify({ input: value, output: result, elapsedMs }, null, 2);
     status.value = `原核返回 / Returned · ${elapsedMs.toFixed(3)} ms · 单次调用，不是性能认证 / not a benchmark`;
     submitted.value = input.value;
@@ -43,7 +44,7 @@ async function run() {
     state.value = 'error';
     status.value = `本次失败，可修改重试 / Failed, edit and retry: ${error}`;
     output.value = JSON.stringify({ error: String(error) }, null, 2);
-    if (canvas.value) resetCanvas(canvas.value);
+    visual.value = null;
   } finally { busy.value = false; }
 }
 function preset(value) { input.value = JSON.stringify(value, null, 2); run(); }
@@ -83,7 +84,7 @@ onMounted(() => { ready.value = true; run(); });
     <div :id="`panel-${experiment.id}`" class="rcmg-lab-grid" :data-view="view" role="tabpanel"
       :aria-labelledby="`tab-${experiment.id}-${view}`">
       <div v-show="view === 'preview' || view === 'compare'" class="rcmg-preview">
-        <canvas ref="canvas" width="720" height="400" role="img" :aria-label="experiment.title" /></div>
+        <AlgorithmPreview :experiment="experiment" :value="visual" /></div>
       <div v-show="view === 'code' || view === 'compare'" class="rcmg-code-pane">
         <label class="rcmg-code-language">调用语言 / Language <select v-model="language" :disabled="!ready"><option value="ts">TypeScript</option><option value="js">JavaScript</option></select></label>
         <SourceCode :code="code" :language="language" />

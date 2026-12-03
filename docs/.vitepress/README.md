@@ -18,3 +18,11 @@ Xor 源树加 `--layout xor`；`assets-root` 相对路径始终按 RCMG 库根�
 `npm --prefix docs test` 检查参数与路径；浏览器验收脚本在 `tests/browser.mjs`，要求显式提供 `--playwright`、`--browser`、`--evidence` 路径，使用现有浏览器工具，不为文档依赖自动安装浏览器。静态构建不把目录状态改成通过，也不证明公网部署。
 
 配置依据 [VitePress 1.6.4 配置](https://vuejs.github.io/vitepress/v1/reference/site-config)、[Vue 文档组件](https://vuejs.github.io/vitepress/v1/guide/using-vue)与[项目子路径部署](https://vuejs.github.io/vitepress/v1/guide/deploy)。
+
+## 三维示例显示
+
+线段距离、矩阵变换、Bézier 与 BVH 使用固定版本 Three.js 0.187.0；多边形和多项式继续二维显示。Three.js 仅为本文档的开发依赖，不加入 RCMG 的 Rust/WASM/npm 计算依赖。全部运算沿原 WASM，显示层只拆读回执和处理相机；GPU 显示坐标的平移/归一化不改写原始输入、f64 输出或 XYZW 的 W 分量。
+
+每次只为当前案例创建一个 WebGL 视图。输入或视角变化时绘制，静止无动画循环；切换案例释放 controls、observer、geometry、material 和 context，保留 Vue 缓存的原输入/结果。错误显示在预览区；WebGL2 不可用不伪造成功或补一套 JS 算法。
+
+渲染与释放依据 Three.js 官方 [WebGLRenderer](https://threejs.org/docs/pages/WebGLRenderer) 和 [OrbitControls](https://threejs.org/docs/pages/OrbitControls)。浏览器验收同时保留原数值断言、复制执行、输入失败恢复，并核对三维交互、静止帧计数及切换资源；不将显示能力计成新的算法案例。

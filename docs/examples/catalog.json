@@ -179,10 +179,12 @@
       },
       "module_doc": "crates/rcmg-calculus/README.md",
       "data_structures": "OdeOptions / OdeSample / OdeSolution / OdeEvent",
-      "algorithm_entrypoints": "diff / integrate / ode / autodiff / fourier",
+      "algorithm_entrypoints": "finite_difference / integrate / ode / dae / autodiff",
       "example_ids": [],
       "gap": "尚无直接展示该模块公共合同的示例；被依赖不等于已演示",
-      "scope": "代表性公开入口导航，不是逐函数能力认证或完整性声明"
+      "scope": "代表性公开入口导航，不是逐函数能力认证或完整性声明",
+      "limitations": "Fourier/FFT 仍是 Xor 工作树未验收候选，不属于当前独立发行的已交付接口；反向自动微分 tape 尚无公开实现。",
+      "limitations_en": "Fourier/FFT remains an unaccepted Xor working-tree candidate, outside the current independent release. No public reverse-mode autodiff tape is implemented."
     },
     {
       "id": "rcmg-stats",
@@ -2076,6 +2078,38 @@
         "failed": 0
       },
       "build_ref": "rcmg-labs-r1-artifact"
+    },
+    {
+      "id": "rcmg-three-preview-local-r2",
+      "status": "passed",
+      "evidence": [
+        {
+          "root": "xor",
+          "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/three-browser-r2/browser.json"
+        }
+      ],
+      "scope": "本地 Chrome 八组通过、无控制台/网络错误；原六入口及16预设/复制执行保留，四类三维显示核对旋转/缩放/重置、原回执不变、静止不绘制及切换只留一个Canvas。r2复用历史 e06a9f WASM；不是最新源码重编或公网新版验收。Three.js只是显示，不新增算法/示例计数。",
+      "case_counts": {
+        "passed": 8,
+        "failed": 0
+      },
+      "build_ref": "rcmg-labs-r1-artifact"
+    },
+    {
+      "id": "rcmg-three-preview-local-r3",
+      "status": "passed",
+      "evidence": [
+        {
+          "root": "xor",
+          "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/three-browser-r3/browser.json"
+        }
+      ],
+      "scope": "本地 Chrome 八组通过、无控制台/网络错误，六入口/16预设及复制执行保持；四类三维视图支持旋转/缩放/重置，原回执不变、静止无绘制、切换仅一活动Canvas。使用38b6076e公开Pages制品的真实e75e0745 WASM；未改算法，无新增案例。本记录不是新版公网验收或本地Rust重编。",
+      "case_counts": {
+        "passed": 8,
+        "failed": 0
+      },
+      "build_ref": "public-38b6076e-pages-47052367183"
     }
   ],
   "problem_groups": [

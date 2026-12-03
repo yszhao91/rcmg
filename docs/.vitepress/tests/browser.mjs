@@ -192,6 +192,36 @@ try {
     assert.equal(await page.getByRole('link',{name:'Rust API',exact:true}).first().getAttribute('href'),'/rcmg/api/rcmg/index.html');
     assert.ok(await page.getByRole('link',{name:'Examples · 双语',exact:true}).isVisible());
   });
+  await run('Three.js 三维交互、原始回执不变、按需绘制与切换释放', async item => {
+    await page.setViewportSize({ width: 1400, height: 1000 });
+    await page.goto(url + 'labs.html#bezier');
+    const lab = page.locator('[data-lab=bezier]'); await returned(lab);
+    const canvas = lab.locator('canvas[data-renderer="three@0.187.0"]'); await canvas.waitFor();
+    const original = await lab.locator('.rcmg-result').textContent();
+    await lab.getByRole('button', { name: /空间曲线/ }).click(); await returned(lab);
+    const receipt = await lab.locator('.rcmg-result').textContent();
+    const before = await pixels(lab), bounds = await canvas.boundingBox();
+    await page.mouse.move(bounds.x + bounds.width * 0.45, bounds.y + bounds.height * 0.5);
+    await page.mouse.down(); await page.mouse.move(bounds.x + bounds.width * 0.7, bounds.y + bounds.height * 0.65, { steps: 8 });
+    await page.mouse.up();
+    item.orbit_changes_pixels = before !== await pixels(lab); assert.ok(item.orbit_changes_pixels);
+    assert.equal(await lab.locator('.rcmg-result').textContent(), receipt);
+    const rotated = await pixels(lab); await page.mouse.wheel(0, -160); await page.waitForTimeout(150);
+    assert.notEqual(await pixels(lab), rotated);
+    await lab.getByRole('button', { name: '重置视角 / Reset view', exact: true }).click();
+    assert.equal(await pixels(lab), before);
+    const frames = await canvas.getAttribute('data-frames'); await page.waitForTimeout(200);
+    assert.equal(await canvas.getAttribute('data-frames'), frames, '静止时不应持续渲染');
+    item.idle_frames = frames; item.original_result_preserved = receipt !== original;
+    for (const id of ['segments', 'transform', 'bvh', 'bezier', 'segments', 'bezier']) {
+      await page.locator(`[data-select-example="${entryIds[id]}"]`).click();
+      const current = page.locator(`[data-lab="${id}"]`); await returned(current);
+      await current.locator('canvas[data-renderer="three@0.187.0"]').waitFor();
+      assert.equal(await page.locator('canvas').count(), 1, '缓存案例不得保留多个活动 WebGL Canvas');
+    }
+    assert.equal(await lab.locator('.rcmg-result').textContent(), receipt, '恢复案例不应重复计算或丢失输入');
+    await page.screenshot({ path: resolve(output, 'spatial-3d.png'), fullPage: true });
+  });
   assert.deepEqual(report.errors, []); report.status = 'passed';
 } catch (error) { report.status = 'failed'; report.error = String(error.stack || error); process.exitCode = 1; }
 finally {

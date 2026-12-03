@@ -39,11 +39,32 @@ RCMG 采用“实现唯一归属、稳定门面访问、领域只做适配、边
 - 三角化只能由 `rcmg-mesh` 提供，CAD 和拓扑只允许调用适配。
 - 包围体层次、点邻域、正交范围、空间分割、动态宽相和参数域加速只属于
   `rcmg-spatial`；碰撞、CAD、BIM、物理和编辑器不得复制树结构。
-- 半边、DCEL、平面排列和 B-Rep 关联只属于 `rcmg-topo`；空间索引只能引用稳定 ID，
-  不能成为权威拓扑。
+- 离散网格的半边/邻接结构属于 `rcmg-mesh`；精确边界的 DCEL、平面排列和 B-Rep 关联属于 `rcmg-topo`。
+  两者的几何表示及身份合同不同，不能因为都使用“半边”一词就合成一种存储，也不能据此允许复制同一通用操作。
+  空间索引只能引用稳定 ID，不能成为权威拓扑。
 - CSR/CSC/BSR、消元树、重排序和稀疏分解只属于 `rcmg-linalg`；约束模块只负责装配。
-- 约束二部图、连通分量、SCC、DM 分解和冲突超图只属于 `rcmg-constraints`。
+- 通用图存储与通用连通性内核归 `rcmg-core`；约束二部投影、DM 分解、DOF 和冲突解释归 `rcmg-constraints`。
+  后者复用通用图能力，只增加约束语义。归属规则不证明旧实现已经全部完成归并。
 - CAD 特征、B-Rep 文档、装配和制造语义只属于 `rcmg-cad`。
+
+### 按“表示”和“操作”分别分类 / Representations and operations
+
+用户查找能力时要区分存什么、算什么和由谁维护。下表是现行 Owner 的查找方式，不是新增模块、完整 API 清单或能力通过证明；具体接口与限制以[子库说明](docs/modules/README.md)、源码和 Rustdoc 为准。
+
+| 数据表示 / Representation | 典型内容 / Contents | 原 Owner / Existing owner |
+| --- | --- | --- |
+| 数值与值类型 / Numerical values | 标量区间、向量、矩阵、四元数；张量形状/步长和稀疏矩阵分别保留专用存储 | scalar、core、linalg、tensor；traits 只定义合同，simd 提供执行原语 |
+| 几何 / Geometry | 点线面图元、参数曲线/曲面、离散网格 | geometry、curve、surface、mesh |
+| 拓扑与身份 / Topology and identity | 环/区域/B-Rep、稳定句柄、图、快照和修订关系 | topo 管边界关联；core 管通用身份/图/版本 |
+| 查询加速 / Query acceleration | 包围层次、点邻域、空间分块和动态宽相索引 | spatial；只索引外部对象，不接管作者数据 |
+| 求解状态 / Solver state | 分解、残差、迭代、终止、误差/工作预算和约束投影 | linalg、calculus、optim、constraints；stats 管分布与统计采样 |
+| 领域与绑定 / Domains and bindings | 碰撞查询；游戏、物理、CAD、AI、机器人、BIM、自动系统；GPU/语言边界 | collision 与各领域 Owner；gpu/ffi 只承担各自集成合同 |
+
+操作另按 **构造/更新、求值/变换、距离/投影/包含/相交、分割/三角化/布尔/偏置、索引查询/遍历、数值求解、模拟/领域协调** 查找。一个操作可以消费多种表示；调用域只投影输入与专有规则，不复制公共算法。`push/pull` 等产品命令也必须沿此依赖关系追到真实公共内核，不能只在 CAD/UI 名下登记就停止审查。
+
+审核每个入口时分别核对：可见 API 与 feature、数据所有权及单位/容差、输入域和退化、结果/错误/预算、独立参考结果、实际消费者、性能规模和分配、Rust/WASM/语言绑定、示例与线上状态。目录中的 `Available` 或实现类型字符串是登记声明，不代替这些验收。没有绑定或示例也不等于原 Rust 算法不存在。
+
+Representations, operations, ownership, bindings and verification are separate axes. A catalog declaration is not a correctness or performance certificate. The existing source registries and example catalog remain authoritative; do not create parallel capability totals.
 
 登记不是宽泛的 crate 标签。`CAPABILITY_BOUNDARIES` 必须分别登记矩阵分解、直接与迭代
 线性求解、自动与数值微分、最小二乘、约束优化、网格三角化、B-Rep、CAD 精确建模、

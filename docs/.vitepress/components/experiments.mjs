@@ -8,7 +8,7 @@ import catalog from '../../examples/catalog.json';
 const geometry = [
   {
     id: 'segments', api: 'segmentClosestPair', title: '线段最近点与距离证书',
-    description: '四个 XYZ 端点；计算原空间最近点。固定斜投影中的重叠不代表三维相交。',
+    description: '四个 XYZ 端点；原核计算三维最近点及距离证书。旋转视角可区分投影重叠与真实相交。',
     presets: Object.fromEntries(Object.values(segmentPresets).map(p => [p.label, { points: p.points, tolerances: defaultTolerance }])),
     run(api, input) {
       const prepared = segmentInput(input.points, input.tolerances);
@@ -36,6 +36,7 @@ const geometry = [
   },
 ];
 const definitions = [...geometry, ...original.map(experiment => ({ ...experiment,
+  description: experiment.id === 'bvh' ? '原 Bounds3 / BVH 的三维查询与层次回执。蓝框=输入，红框=命中，绿框=查询，灰框=内部节点；坐标须精确往返 f32。' : experiment.description,
   draw: (canvas, input, output) => drawExperiment(canvas, experiment.id, input, output),
 }))];
 export const experiments = definitions.map(experiment => ({ ...experiment,

@@ -60,7 +60,7 @@ pub struct LeafStructureCatalogIssue {
 pub struct LeafStructureCatalogSummary {
     /// 后端总数。
     pub total: usize,
-    /// 可生产使用的后端数。
+    /// 目录声明为 Available 的后端数；不是正确性、性能或生产验收数量。
     pub available: usize,
     /// 实验后端数。
     pub experimental: usize,
