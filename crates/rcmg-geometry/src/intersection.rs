@@ -76,7 +76,7 @@ pub fn ray_triangle(ray: &Ray, triangle: &Triangle3) -> Option<f32> {
     let s = ray.origin - a;
     let u = inv_det * s.dot(h);
 
-    if u < 0.0 || u > 1.0 {
+    if !(0.0..=1.0).contains(&u) {
         return None;
     }
 
