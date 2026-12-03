@@ -4,7 +4,7 @@ RCMG 是以 Rust 实现的**数据结构与数学、几何算法库**。向量�
 
 [模块分类](docs/modules/README.md) · [示例与验证目录](docs/examples/catalog.json) · [Rust / Web 接入边界](docs/WEB_AND_RUST_USAGE.md) · [贡献指南](docs/CONTRIBUTING.md)
 
-当前为 **0.1 开发阶段**。模块存在、目标编译、示例运行和数值合同验收是不同状态；每项示例的入口、覆盖范围、待验项及证据统一查阅 `docs/examples/catalog.json`。本页不维护完成百分比或逐轮测试计数，也不宣称已发布 crates.io 或已完成 GitHub 公网部署。
+当前为 **0.1 开发阶段**。源码和 GitHub Pages 已公开，crates.io 与 npm 注册包仍在准备。模块存在、目标编译、示例运行和数值合同验收是不同状态；每项示例的入口、覆盖范围、待验项及证据统一查阅 `docs/examples/catalog.json`。本页不维护完成百分比或逐轮测试计数。
 
 ## 能力分类
 

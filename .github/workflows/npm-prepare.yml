@@ -1,0 +1,128 @@
+{
+  "name": "Prepare verified RCMG npm inputs",
+  "on": {
+    "push": {},
+    "workflow_dispatch": {
+      "inputs": {
+        "npm_name": {
+          "description": "Scoped npm identity recorded in the preparation manifest; does not publish",
+          "type": "string",
+          "default": "@xort/rcmg",
+          "required": false
+        }
+      }
+    }
+  },
+  "permissions": {
+    "contents": "read"
+  },
+  "env": {
+    "RUSTUP_TOOLCHAIN": "1.94.0",
+    "CARGO_INCREMENTAL": "0",
+    "CARGO_TERM_COLOR": "never",
+    "CARGO_TARGET_DIR": "${{ github.workspace }}/target",
+    "CARGO_PROFILE_RELEASE_DEBUG": "0",
+    "RCMG_NPM_NAME": "${{ inputs.npm_name || '@xort/rcmg' }}"
+  },
+  "concurrency": {
+    "group": "npm-prepare-${{ github.ref }}",
+    "cancel-in-progress": false
+  },
+  "jobs": {
+    "prepare": {
+      "if": "${{ (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == format('refs/heads/{0}', github.event.repository.default_branch) }}",
+      "runs-on": "ubuntu-24.04",
+      "timeout-minutes": 90,
+      "permissions": {
+        "contents": "read"
+      },
+      "defaults": {
+        "run": {
+          "shell": "bash"
+        }
+      },
+      "steps": [
+        {
+          "uses": "actions/checkout@v6",
+          "with": {
+            "persist-credentials": false
+          }
+        },
+        {
+          "uses": "actions/setup-python@v6",
+          "with": {
+            "python-version": "3.12"
+          }
+        },
+        {
+          "uses": "actions/setup-node@v6",
+          "with": {
+            "node-version": "22.16.0",
+            "package-manager-cache": false
+          }
+        },
+        {
+          "name": "Install pinned Rust and strict checker",
+          "run": "set -euo pipefail\nmkdir -p npm-prepare-logs\n{\nrustup toolchain install \"$RUSTUP_TOOLCHAIN\" --profile minimal --component clippy --target wasm32-unknown-unknown\nrustc --version\ncargo --version\nnode --version\n} 2>&1 | tee npm-prepare-logs/toolchain.log"
+        },
+        {
+          "name": "Validate committed sources and matching lockfile",
+          "run": "set -euo pipefail\nmkdir -p npm-prepare-logs\n{\nif [ ! -f Cargo.lock ]; then cargo generate-lockfile; fi\npython - <<'PY'\nfrom pathlib import Path\nimport json, os, re, sys, tomllib\nsys.path.insert(0, \"scripts\")\nfrom npm_package import identity\nsource = json.loads(Path(\"SOURCES.json\").read_text(encoding=\"utf-8\"))\nif source.get(\"repository\") != \"rcmg\" or source.get(\"source_state\") != \"committed\":\n    raise SystemExit(\"npm preparation requires committed RCMG sources\")\nif not re.fullmatch(r\"[0-9a-f]{40}\", source.get(\"source_commit\", \"\")) or source.get(\"errors\") != []:\n    raise SystemExit(\"invalid or unresolved source provenance\")\nname = os.environ[\"RCMG_NPM_NAME\"]\nversion = tomllib.loads(Path(\"crates/rcmg-ffi/Cargo.toml\").read_text(encoding=\"utf-8\"))[\"package\"][\"version\"]\nidentity(name, version)\nif not name.startswith(\"@\"):\n    raise SystemExit(\"an explicit npm account scope is required\")\nlock = tomllib.loads(Path(\"Cargo.lock\").read_text(encoding=\"utf-8\"))\nversions = {p[\"version\"] for p in lock[\"package\"] if p[\"name\"] == \"wasm-bindgen\"}\nif versions != {\"0.2.118\"}:\n    raise SystemExit(f\"wasm-bindgen dependency/CLI mismatch: {sorted(versions)}\")\nprint(json.dumps({\"source_commit\": source[\"source_commit\"], \"npm_name\": name, \"ffi_version\": version}))\nPY\n} 2>&1 | tee npm-prepare-logs/source-lock.log"
+        },
+        {
+          "name": "Strict lint for the exact FFI target",
+          "run": "set -euo pipefail\nmkdir -p npm-prepare-logs\n{\ncargo clippy --locked --release -p rcmg-ffi --lib --no-default-features --features javascript --target wasm32-unknown-unknown -- -D warnings\n} 2>&1 | tee npm-prepare-logs/ffi-clippy.log"
+        },
+        {
+          "name": "Build the release WebAssembly once",
+          "run": "set -euo pipefail\nmkdir -p npm-prepare-logs\n{\ncargo build --locked --release -p rcmg-ffi --lib --no-default-features --features javascript --target wasm32-unknown-unknown\n} 2>&1 | tee npm-prepare-logs/wasm-build.log"
+        },
+        {
+          "name": "Generate both bindings from this release artifact",
+          "run": "set -euo pipefail\nmkdir -p npm-prepare-logs\n{\ncargo install wasm-bindgen-cli --version '=0.2.118' --locked\nwasm-bindgen --version\ntest ! -e examples/oss-rcmg-web/pkg\ntest ! -e examples/oss-rcmg-web/pkg-node\nwasm-bindgen \"$CARGO_TARGET_DIR/wasm32-unknown-unknown/release/rcmg_ffi.wasm\" --target web --out-dir examples/oss-rcmg-web/pkg --out-name rcmg_ffi\nwasm-bindgen \"$CARGO_TARGET_DIR/wasm32-unknown-unknown/release/rcmg_ffi.wasm\" --target nodejs --out-dir examples/oss-rcmg-web/pkg-node --out-name rcmg_ffi\n} 2>&1 | tee npm-prepare-logs/bindings.log"
+        },
+        {
+          "name": "Run real WASM check-node",
+          "run": "set -euo pipefail\nmkdir -p npm-prepare-logs\n{\nnode examples/oss-rcmg-web/check-node.mjs\n} 2>&1 | tee npm-prepare-logs/check-node.log"
+        },
+        {
+          "name": "Run real WASM check-demo",
+          "run": "set -euo pipefail\nmkdir -p npm-prepare-logs\n{\nnode examples/oss-rcmg-web/check-demo.mjs\n} 2>&1 | tee npm-prepare-logs/check-demo.log"
+        },
+        {
+          "name": "Run real WASM check-labs",
+          "run": "set -euo pipefail\nmkdir -p npm-prepare-logs\n{\nnode examples/oss-rcmg-web/check-labs.mjs\n} 2>&1 | tee npm-prepare-logs/check-labs.log"
+        },
+        {
+          "name": "Collect original licenses for this exact Cargo resolution",
+          "run": "set -euo pipefail\nmkdir -p npm-prepare-logs\n{\nsha256sum Cargo.lock > npm-prepare-logs/lock-before-metadata.sha256\ncargo metadata --locked --manifest-path crates/rcmg-ffi/Cargo.toml --format-version 1 --filter-platform wasm32-unknown-unknown --no-default-features --features javascript > npm-prepare-logs/metadata.json\nsha256sum --check npm-prepare-logs/lock-before-metadata.sha256\npython scripts/registry_licenses.py --metadata npm-prepare-logs/metadata.json --lock Cargo.lock --output registry-licenses --target wasm32-unknown-unknown\n} 2>&1 | tee npm-prepare-logs/licenses.log"
+        },
+        {
+          "name": "Seal exact artifacts and build identity",
+          "run": "set -euo pipefail\nmkdir -p npm-prepare-logs\n{\npython - <<'PY'\nfrom pathlib import Path\nimport hashlib, json, os, re, subprocess, tomllib\nrequired = [\"target/wasm32-unknown-unknown/release/rcmg_ffi.wasm\", \"Cargo.lock\", \"SOURCES.json\",\n            \"crates/rcmg-ffi/Cargo.toml\", \"LICENSE-MIT\", \"LICENSE-APACHE\", \"site.json\",\n            \"npm-prepare-logs/metadata.json\", \"registry-licenses/registry-licenses.json\"]\nlicenses = json.loads(Path(\"registry-licenses/registry-licenses.json\").read_text(encoding=\"utf-8\"))\nif (licenses.get(\"unresolved\") or licenses.get(\"package\") != \"rcmg-ffi\"\n        or licenses.get(\"requested_features\") != [\"javascript\"]\n        or licenses.get(\"target_filter_asserted_by_caller\") != \"wasm32-unknown-unknown\"):\n    raise SystemExit(\"license report does not match the actual build contract\")\nsha = lambda path: hashlib.sha256(Path(path).read_bytes()).hexdigest()\nif (licenses.get(\"cargo_lock_sha256\") != sha(\"Cargo.lock\")\n        or licenses.get(\"metadata_sha256\") != sha(\"npm-prepare-logs/metadata.json\")):\n    raise SystemExit(\"license inputs do not match this workflow lock/metadata\")\nfor package in licenses[\"packages\"]:\n    for entry in package.get(\"files\", []):\n        path = Path(\"registry-licenses\") / entry[\"path\"]\n        if (not path.resolve().is_relative_to(Path(\"registry-licenses\").resolve())\n                or sha(path) != entry[\"sha256\"] or path.stat().st_size != entry[\"bytes\"]):\n            raise SystemExit(\"license material bytes do not match their report\")\n        required.append(path.as_posix())\nfor target in (\"pkg\", \"pkg-node\"):\n    for suffix in (\".js\", \".d.ts\", \"_bg.wasm\", \"_bg.wasm.d.ts\"):\n        required.append(f\"examples/oss-rcmg-web/{target}/rcmg_ffi{suffix}\")\nversions = {}\nfor name, command in {\"rustc\": [\"rustc\", \"--version\"], \"cargo\": [\"cargo\", \"--version\"],\n                      \"wasm_bindgen\": [\"wasm-bindgen\", \"--version\"], \"node\": [\"node\", \"--version\"],\n                      \"python\": [\"python\", \"--version\"]}.items():\n    versions[name] = subprocess.check_output(command, text=True, encoding=\"utf-8\").strip()\nif not versions[\"rustc\"].startswith(\"rustc 1.94.0 \") or versions[\"wasm_bindgen\"] != \"wasm-bindgen 0.2.118\":\n    raise SystemExit(\"actual compiler or binding CLI does not match the pinned recipe\")\nPath(\"npm-prepare-logs/tool-versions.json\").write_text(json.dumps(versions, indent=2) + \"\\n\", encoding=\"utf-8\")\nrequired.append(\"npm-prepare-logs/tool-versions.json\")\nrecords = []\nroot = Path.cwd().resolve()\nfor name in required:\n    path = Path(name)\n    if path.is_symlink() or path.resolve() != root / path or not path.is_file():\n        raise SystemExit(f\"missing or redirected artifact: {name}\")\n    data = path.read_bytes()\n    if not data or (path.suffix == \".wasm\" and not data.startswith(b\"\\0asm\\1\\0\\0\\0\")):\n        raise SystemExit(f\"empty or invalid artifact: {name}\")\n    records.append({\"path\": name, \"bytes\": len(data), \"sha256\": hashlib.sha256(data).hexdigest()})\ncommit = os.environ[\"GITHUB_SHA\"]\nactual = subprocess.check_output([\"git\", \"rev-parse\", \"HEAD\"], text=True, encoding=\"utf-8\").strip()\nif not re.fullmatch(r\"[0-9a-f]{40}\", commit) or actual != commit:\n    raise SystemExit(\"checked-out revision does not match the workflow revision\")\nsource = json.loads(Path(\"SOURCES.json\").read_text(encoding=\"utf-8\"))\nreport = {\"schema_version\": 1, \"repository\": os.environ[\"GITHUB_REPOSITORY\"], \"git_commit\": commit,\n          \"run_id\": os.environ[\"GITHUB_RUN_ID\"], \"run_attempt\": os.environ[\"GITHUB_RUN_ATTEMPT\"],\n          \"event\": os.environ[\"GITHUB_EVENT_NAME\"], \"ref\": os.environ[\"GITHUB_REF\"],\n          \"source_commit\": source[\"source_commit\"], \"source_state\": source[\"source_state\"],\n          \"npm_name\": os.environ[\"RCMG_NPM_NAME\"], \"publication_ready\": False,\n          \"build\": {\"profile\": \"release\", \"target\": \"wasm32-unknown-unknown\", \"package\": \"rcmg-ffi\",\n                    \"default_features\": False, \"features\": [\"javascript\"], \"raw_wasm\": required[0]},\n          \"checks\": [\"ffi-strict-clippy\", \"check-node\", \"check-demo\", \"check-labs\"],\n          \"tools\": versions, \"artifacts\": records,\n          \"remaining\": [\"final npm identity/version and scope\", \"linked dependency license review\",\n                        \"npm package and consumer validation\", \"browser validation of this exact artifact\"]}\nPath(\"npm-preparation.json\").write_text(json.dumps(report, indent=2) + \"\\n\", encoding=\"utf-8\")\nprint(json.dumps({\"artifacts\": len(records), \"git_commit\": commit, \"publication_ready\": False}))\nPY\n} 2>&1 | tee npm-prepare-logs/manifest.log"
+        },
+        {
+          "name": "Upload successful npm preparation inputs",
+          "uses": "actions/upload-artifact@v4",
+          "with": {
+            "name": "rcmg-npm-prepare-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}",
+            "path": "target/wasm32-unknown-unknown/release/rcmg_ffi.wasm\nexamples/oss-rcmg-web/pkg/\nexamples/oss-rcmg-web/pkg-node/\nCargo.lock\nSOURCES.json\ncrates/rcmg-ffi/Cargo.toml\nLICENSE-MIT\nLICENSE-APACHE\nsite.json\nregistry-licenses/\nnpm-preparation.json\nnpm-prepare-logs/",
+            "if-no-files-found": "error",
+            "retention-days": 30
+          }
+        },
+        {
+          "name": "Preserve failures without marking them releasable",
+          "if": "${{ always() }}",
+          "uses": "actions/upload-artifact@v4",
+          "with": {
+            "name": "rcmg-npm-evidence-${{ github.run_id }}-${{ github.run_attempt }}",
+            "path": "npm-prepare-logs/\nCargo.lock\nSOURCES.json",
+            "if-no-files-found": "warn",
+            "retention-days": 14
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1341,9 +1341,15 @@
           "identity": "记录日志所测快照；不自动认证后续源码变更或独立 Git 分发"
         },
         "pages_online": {
-          "status": "not_verified",
-          "evidence": [],
-          "scope": "本目录尚未登记该示例在此阶段的真实验收"
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/open-source-2026-12-03/rcmg-pages-online-r2/browser.json"
+            }
+          ],
+          "scope": "公网 VitePress 页面挂载后的有限交互；不代表全部算法或首次挂载前输入体验。",
+          "identity": "GitHub 8e9bb50b; WASM e75e0745affb6c40ddee345b9656c0c55992634eece0d996157493e1eb80b211; https://yszhao91.github.io/rcmg/labs.html#segments"
         },
         "rust_compile": {
           "status": "not_applicable",
@@ -1353,7 +1359,7 @@
       },
       "description": "真实 JavaScript → WASM → 原 Rust 内核；允许修改输入、查看数值与 Canvas2D 结果。",
       "units": "调用方统一的无量纲/示例长度单位",
-      "web_adaptation": "原有浏览器入口已验收；尚未完成公网 Pages 部署。",
+      "web_adaptation": "显式 WASM 接口已在公网验证；范围以 checks 为准，全库浏览器覆盖仍开放。",
       "host_id": "oss-rcmg-web",
       "entry_selector": "#segments",
       "presets": [
@@ -1453,9 +1459,15 @@
           "identity": "记录日志所测快照；不自动认证后续源码变更或独立 Git 分发"
         },
         "pages_online": {
-          "status": "not_verified",
-          "evidence": [],
-          "scope": "本目录尚未登记该示例在此阶段的真实验收"
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/open-source-2026-12-03/rcmg-pages-online-r2/browser.json"
+            }
+          ],
+          "scope": "公网 VitePress 页面挂载后的有限交互；不代表全部算法或首次挂载前输入体验。",
+          "identity": "GitHub 8e9bb50b; WASM e75e0745affb6c40ddee345b9656c0c55992634eece0d996157493e1eb80b211; https://yszhao91.github.io/rcmg/labs.html#polygons"
         },
         "rust_compile": {
           "status": "not_applicable",
@@ -1465,7 +1477,7 @@
       },
       "description": "真实 JavaScript → WASM → 原 Rust 内核；允许修改输入、查看数值与 Canvas2D 结果。",
       "units": "调用方统一的无量纲/示例长度单位",
-      "web_adaptation": "原有浏览器入口已验收；尚未完成公网 Pages 部署。",
+      "web_adaptation": "显式 WASM 接口已在公网验证；范围以 checks 为准，全库浏览器覆盖仍开放。",
       "host_id": "oss-rcmg-web",
       "entry_selector": "#polygons",
       "presets": [
@@ -1566,14 +1578,20 @@
           "build_ref": "rcmg-labs-r1-artifact"
         },
         "pages_online": {
-          "status": "not_verified",
-          "evidence": [],
-          "scope": "新前端/绑定候选，尚未登记真实目标编译或浏览器验收"
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/open-source-2026-12-03/rcmg-pages-online-r2/browser.json"
+            }
+          ],
+          "scope": "公网 VitePress 页面挂载后的有限交互；不代表全部算法或首次挂载前输入体验。",
+          "identity": "GitHub 8e9bb50b; WASM e75e0745affb6c40ddee345b9656c0c55992634eece0d996157493e1eb80b211; https://yszhao91.github.io/rcmg/labs.html#transform"
         }
       },
       "description": "列主序 Mat4<f64> × XYZW，保留 w，不自动透视除法。",
       "units": "调用方保持输入量纲一致；具体参数合同见原绑定 API",
-      "web_adaptation": "r1 WASM 制品已通过本地 Node/Chrome 交互；新增源码修正与 strict r2 未验，构建身份限制见 library_checks；公网未部署验收。",
+      "web_adaptation": "显式 WASM 接口已在公网验证；范围以 checks 为准，全库浏览器覆盖仍开放。",
       "javascript_api": "transformPoints4",
       "binding_source": {
         "root": "rcmg",
@@ -1666,14 +1684,20 @@
           "build_ref": "rcmg-labs-r1-artifact"
         },
         "pages_online": {
-          "status": "not_verified",
-          "evidence": [],
-          "scope": "新前端/绑定候选，尚未登记真实目标编译或浏览器验收"
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/open-source-2026-12-03/rcmg-pages-online-r2/browser.json"
+            }
+          ],
+          "scope": "公网 VitePress 页面挂载后的有限交互；不代表全部算法或首次挂载前输入体验。",
+          "identity": "GitHub 8e9bb50b; WASM e75e0745affb6c40ddee345b9656c0c55992634eece0d996157493e1eb80b211; https://yszhao91.github.io/rcmg/labs.html#bezier"
         }
       },
       "description": "NurbsCurve<f64> 三次 clamped 单位权重表示，参数采样复用原核。",
       "units": "调用方保持输入量纲一致；具体参数合同见原绑定 API",
-      "web_adaptation": "r1 WASM 制品已通过本地 Node/Chrome 交互；新增源码修正与 strict r2 未验，构建身份限制见 library_checks；公网未部署验收。",
+      "web_adaptation": "显式 WASM 接口已在公网验证；范围以 checks 为准，全库浏览器覆盖仍开放。",
       "javascript_api": "sampleBezier3",
       "binding_source": {
         "root": "rcmg",
@@ -1768,14 +1792,20 @@
           "build_ref": "rcmg-labs-r1-artifact"
         },
         "pages_online": {
-          "status": "not_verified",
-          "evidence": [],
-          "scope": "新前端/绑定候选，尚未登记真实目标编译或浏览器验收"
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/open-source-2026-12-03/rcmg-pages-online-r2/browser.json"
+            }
+          ],
+          "scope": "公网 VitePress 页面挂载后的有限交互；不代表全部算法或首次挂载前输入体验。",
+          "identity": "GitHub 8e9bb50b; WASM e75e0745affb6c40ddee345b9656c0c55992634eece0d996157493e1eb80b211; https://yszhao91.github.io/rcmg/labs.html#bvh"
         }
       },
       "description": "原 AABB/BvhIndex 的构建和区域查询，数据传输使用 f64，原核为可精确往返的有界 f32；显示 XY 投影，Z 同样参与判定。",
       "units": "调用方保持输入量纲一致；具体参数合同见原绑定 API",
-      "web_adaptation": "r1 WASM 制品已通过本地 Node/Chrome 交互；新增源码修正与 strict r2 未验，构建身份限制见 library_checks；公网未部署验收。",
+      "web_adaptation": "显式 WASM 接口已在公网验证；范围以 checks 为准，全库浏览器覆盖仍开放。",
       "javascript_api": "queryBvh",
       "binding_source": {
         "root": "rcmg",
@@ -1871,14 +1901,20 @@
           "build_ref": "rcmg-labs-r1-artifact"
         },
         "pages_online": {
-          "status": "not_verified",
-          "evidence": [],
-          "scope": "新前端/绑定候选，尚未登记真实目标编译或浏览器验收"
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/open-source-2026-12-03/rcmg-pages-online-r2/browser.json"
+            }
+          ],
+          "scope": "公网 VitePress 页面挂载后的有限交互；不代表全部算法或首次挂载前输入体验。",
+          "identity": "GitHub 8e9bb50b; WASM e75e0745affb6c40ddee345b9656c0c55992634eece0d996157493e1eb80b211; https://yszhao91.github.io/rcmg/labs.html#roots"
         }
       },
       "description": "原 Polynomial64/实根隔离；显示区间、残差、重数与受限终止，图样本也由原核返回。",
       "units": "调用方保持输入量纲一致；具体参数合同见原绑定 API",
-      "web_adaptation": "r1 WASM 制品已通过本地 Node/Chrome 交互；新增源码修正与 strict r2 未验，构建身份限制见 library_checks；公网未部署验收。",
+      "web_adaptation": "显式 WASM 接口已在公网验证；范围以 checks 为准，全库浏览器覆盖仍开放。",
       "javascript_api": "isolatePolynomialRoots / samplePolynomial",
       "binding_source": {
         "root": "rcmg",

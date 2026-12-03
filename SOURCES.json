@@ -1,7 +1,7 @@
 {
   "source_state": "committed",
-  "source_commit": "08f970836a1eed958b001fcadd80a3a1decee546",
-  "base_commit": "08f970836a1eed958b001fcadd80a3a1decee546",
+  "source_commit": "e1f94eb4ab8c4c3f23f80092ee2bbd666dbb20d0",
+  "base_commit": "e1f94eb4ab8c4c3f23f80092ee2bbd666dbb20d0",
   "recipe": {
     "inputs": [
       {
@@ -172,7 +172,7 @@
       {
         "path": "scripts/oss_release/export.py",
         "kind": "generator",
-        "sha256": "6bf941b0e42b3b190e5fea530f832e6964d7e004edb40e11af3801d172a0e51c"
+        "sha256": "38327ad79b6cbc518e82697f4414df48e0aabb3de2cace5c2ad04fd36ce510b6"
       },
       {
         "path": "scripts/oss_release/graph.py",
@@ -183,6 +183,11 @@
         "path": "scripts/oss_release/inventory.py",
         "kind": "generator",
         "sha256": "3301582a0b63ca4aef0d01cb0a47d364e2c808eb22140cb4195703a50a2e2531"
+      },
+      {
+        "path": "scripts/oss_release/legal.py",
+        "kind": "generator",
+        "sha256": "896e183f696f8f7f2b1babf7014dfb700ecad9611934319649a67f52a2827886"
       },
       {
         "path": "scripts/oss_release/macro_resources.py",
@@ -202,7 +207,7 @@
       {
         "path": "scripts/oss_release/npm_package.py",
         "kind": "generator",
-        "sha256": "95afb6313b05523735f3d92b9514a9241430afc3cf057680b357748537ea516e"
+        "sha256": "fbf455fc77838f49670de3ef5a28edd5afb9c2a40d6b120e286abb2bbcff7a1c"
       },
       {
         "path": "scripts/oss_release/npm_templates/browser.mts",
@@ -250,6 +255,16 @@
         "sha256": "31655ef355d557f32ec7670b26f5a65ff44f51bd0329ab3a868c58e48b741915"
       },
       {
+        "path": "scripts/oss_release/npm_workflow.py",
+        "kind": "generator",
+        "sha256": "3124122870e12ccba44b650398aa9c747f90ed1ff22014d79a7992000fe899b1"
+      },
+      {
+        "path": "scripts/oss_release/package_licenses.py",
+        "kind": "generator",
+        "sha256": "3498fce80e6a8c05864cf53bddcc3e2cea981f6dfd8df7b97057815d5d16a5c2"
+      },
+      {
         "path": "scripts/oss_release/pages_workflow.py",
         "kind": "generator",
         "sha256": "e7742e15686d293973a0b493a1c0aae9dc85fbba86b9e792c302116a7ab980ce"
@@ -262,7 +277,7 @@
       {
         "path": "scripts/oss_release/publishing.py",
         "kind": "generator",
-        "sha256": "7e85ceda9d08c796334dda9c720e7ce947b760acbd5ab8d6b363b4f648034e5f"
+        "sha256": "04c4671fd7c4438018e847c9a16b12709a9e07cb44879c81a5f152c105be4391"
       },
       {
         "path": "scripts/oss_release/registry.py",
@@ -272,12 +287,17 @@
       {
         "path": "scripts/oss_release/registry_licenses.py",
         "kind": "generator",
-        "sha256": "d4aaac39cf6c326e7d10b7d5a1872375e23385629bdd9d5e659497f4ba42f602"
+        "sha256": "234a9120b3f1761302931ec48eb51c302eff1bb6165dcb8faf02284f9262272d"
       },
       {
         "path": "scripts/oss_release/registry_manifest.py",
         "kind": "generator",
         "sha256": "7ce99a6c82c4d805c45a85624c7b92c6736631a78796c51622ebb68218af0447"
+      },
+      {
+        "path": "scripts/oss_release/registry_package_audit.py",
+        "kind": "generator",
+        "sha256": "c64e99d67d736fd71e7f393a527660a9a2f71ba13fdadd68b1080e0892d6b5f5"
       },
       {
         "path": "scripts/oss_release/resources.py",
@@ -287,7 +307,7 @@
       {
         "path": "scripts/oss_release/site.py",
         "kind": "generator",
-        "sha256": "f8c14fb57fdf3a4d19c58dc6cc3b9078ef985ab8165fc876cf3339e311abe778"
+        "sha256": "b12b080c40652ed37b2cb95c32087582d9a47f3e8e69fe0de4a6a47467ee8a3a"
       },
       {
         "path": "scripts/oss_release/site_builder.py",
@@ -316,7 +336,7 @@
       "dependency_revisions": {},
       "distribution": "crates-io"
     },
-    "sha256": "015fba6fa50200d067949aea5e656dfc72d14142cd9dca1dd9855e815b4be1a6"
+    "sha256": "3a65668dea959c3bdeb765ed2379f5db89f513234bae4fbe52d6b46d95bcddb4"
   },
   "repository": "rcmg",
   "mode": "release",
@@ -1288,7 +1308,62 @@
   "errors": [],
   "dependency_revisions": {},
   "consumer_patches": [],
-  "source_aliases": {},
+  "source_aliases": {
+    "crates/rcmg-autonomous/LICENSE-MIT": "rcmg/LICENSE-MIT",
+    "crates/rcmg-autonomous/LICENSE-APACHE": "rcmg/LICENSE-APACHE",
+    "crates/rcmg-optim/LICENSE-MIT": "rcmg/LICENSE-MIT",
+    "crates/rcmg-optim/LICENSE-APACHE": "rcmg/LICENSE-APACHE",
+    "crates/rcmg-calculus/LICENSE-MIT": "rcmg/LICENSE-MIT",
+    "crates/rcmg-calculus/LICENSE-APACHE": "rcmg/LICENSE-APACHE",
+    "crates/rcmg-linalg/LICENSE-MIT": "rcmg/LICENSE-MIT",
+    "crates/rcmg-linalg/LICENSE-APACHE": "rcmg/LICENSE-APACHE",
+    "crates/rcmg-traits/LICENSE-MIT": "rcmg/LICENSE-MIT",
+    "crates/rcmg-traits/LICENSE-APACHE": "rcmg/LICENSE-APACHE",
+    "crates/rcmg-core/LICENSE-MIT": "rcmg/LICENSE-MIT",
+    "crates/rcmg-core/LICENSE-APACHE": "rcmg/LICENSE-APACHE",
+    "crates/rcmg-simd/LICENSE-MIT": "rcmg/LICENSE-MIT",
+    "crates/rcmg-simd/LICENSE-APACHE": "rcmg/LICENSE-APACHE",
+    "crates/rcmg-spatial/LICENSE-MIT": "rcmg/LICENSE-MIT",
+    "crates/rcmg-spatial/LICENSE-APACHE": "rcmg/LICENSE-APACHE",
+    "crates/rcmg-scalar/LICENSE-MIT": "rcmg/LICENSE-MIT",
+    "crates/rcmg-scalar/LICENSE-APACHE": "rcmg/LICENSE-APACHE",
+    "crates/rcmg-geometry/LICENSE-MIT": "rcmg/LICENSE-MIT",
+    "crates/rcmg-geometry/LICENSE-APACHE": "rcmg/LICENSE-APACHE",
+    "crates/rcmg-bim/LICENSE-MIT": "rcmg/LICENSE-MIT",
+    "crates/rcmg-bim/LICENSE-APACHE": "rcmg/LICENSE-APACHE",
+    "crates/rcmg-mesh/LICENSE-MIT": "rcmg/LICENSE-MIT",
+    "crates/rcmg-mesh/LICENSE-APACHE": "rcmg/LICENSE-APACHE",
+    "crates/rcmg-robot/LICENSE-MIT": "rcmg/LICENSE-MIT",
+    "crates/rcmg-robot/LICENSE-APACHE": "rcmg/LICENSE-APACHE",
+    "crates/rcmg-ai/LICENSE-MIT": "rcmg/LICENSE-MIT",
+    "crates/rcmg-ai/LICENSE-APACHE": "rcmg/LICENSE-APACHE",
+    "crates/rcmg-tensor/LICENSE-MIT": "rcmg/LICENSE-MIT",
+    "crates/rcmg-tensor/LICENSE-APACHE": "rcmg/LICENSE-APACHE",
+    "crates/rcmg-cad/LICENSE-MIT": "rcmg/LICENSE-MIT",
+    "crates/rcmg-cad/LICENSE-APACHE": "rcmg/LICENSE-APACHE",
+    "crates/rcmg-constraints/LICENSE-MIT": "rcmg/LICENSE-MIT",
+    "crates/rcmg-constraints/LICENSE-APACHE": "rcmg/LICENSE-APACHE",
+    "crates/rcmg-collision/LICENSE-MIT": "rcmg/LICENSE-MIT",
+    "crates/rcmg-collision/LICENSE-APACHE": "rcmg/LICENSE-APACHE",
+    "crates/rcmg-topo/LICENSE-MIT": "rcmg/LICENSE-MIT",
+    "crates/rcmg-topo/LICENSE-APACHE": "rcmg/LICENSE-APACHE",
+    "crates/rcmg-surface/LICENSE-MIT": "rcmg/LICENSE-MIT",
+    "crates/rcmg-surface/LICENSE-APACHE": "rcmg/LICENSE-APACHE",
+    "crates/rcmg-curve/LICENSE-MIT": "rcmg/LICENSE-MIT",
+    "crates/rcmg-curve/LICENSE-APACHE": "rcmg/LICENSE-APACHE",
+    "crates/rcmg-physics/LICENSE-MIT": "rcmg/LICENSE-MIT",
+    "crates/rcmg-physics/LICENSE-APACHE": "rcmg/LICENSE-APACHE",
+    "crates/rcmg-game/LICENSE-MIT": "rcmg/LICENSE-MIT",
+    "crates/rcmg-game/LICENSE-APACHE": "rcmg/LICENSE-APACHE",
+    "crates/rcmg-algo/LICENSE-MIT": "rcmg/LICENSE-MIT",
+    "crates/rcmg-algo/LICENSE-APACHE": "rcmg/LICENSE-APACHE",
+    "crates/rcmg-stats/LICENSE-MIT": "rcmg/LICENSE-MIT",
+    "crates/rcmg-stats/LICENSE-APACHE": "rcmg/LICENSE-APACHE",
+    "crates/rcmg-ffi/LICENSE-MIT": "rcmg/LICENSE-MIT",
+    "crates/rcmg-ffi/LICENSE-APACHE": "rcmg/LICENSE-APACHE",
+    "crates/rcmg-gpu/LICENSE-MIT": "rcmg/LICENSE-MIT",
+    "crates/rcmg-gpu/LICENSE-APACHE": "rcmg/LICENSE-APACHE"
+  },
   "sources": [
     {
       "source": "examples/oss-rcmg-rust/.gitignore",
@@ -19178,8 +19253,8 @@
     {
       "source": "rcmg/docs/.vitepress/components/ExampleCatalog.vue",
       "path": "docs/.vitepress/components/ExampleCatalog.vue",
-      "source_sha256": "4b21df6280039f793d15dfb923191082e862d7019748c48fc0c69bde1972125f",
-      "sha256": "4b21df6280039f793d15dfb923191082e862d7019748c48fc0c69bde1972125f",
+      "source_sha256": "6069596627fb2e459e013f803e5faff5ab3538bfa3a40b0923016aa319ddec76",
+      "sha256": "6069596627fb2e459e013f803e5faff5ab3538bfa3a40b0923016aa319ddec76",
       "transformed": false
     },
     {
@@ -19318,15 +19393,15 @@
     {
       "source": "rcmg/docs/examples/catalog.json",
       "path": "docs/examples/catalog.json",
-      "source_sha256": "a88db7cc728c5f13cc81d0506a3fade0c68db37d51274df30e7d7e47b58c44f8",
-      "sha256": "a88db7cc728c5f13cc81d0506a3fade0c68db37d51274df30e7d7e47b58c44f8",
+      "source_sha256": "e14c202853915d7a3cb9251dc3978b9ccb8c670eede680b4aca0444d6d8f2493",
+      "sha256": "e14c202853915d7a3cb9251dc3978b9ccb8c670eede680b4aca0444d6d8f2493",
       "transformed": false
     },
     {
       "source": "rcmg/docs/examples/README.md",
       "path": "docs/examples/README.md",
-      "source_sha256": "b024f70b17dfa88437c3ae4f2594a348d134c179903a238798b3a4ba955bcc09",
-      "sha256": "b024f70b17dfa88437c3ae4f2594a348d134c179903a238798b3a4ba955bcc09",
+      "source_sha256": "334fb04bd24bd59bd609b6f51178d26922d1d396dcb9b20a40dc95b73d1c3920",
+      "sha256": "334fb04bd24bd59bd609b6f51178d26922d1d396dcb9b20a40dc95b73d1c3920",
       "transformed": false
     },
     {
@@ -19808,8 +19883,8 @@
     {
       "source": "rcmg/README.md",
       "path": "README.md",
-      "source_sha256": "c51238fe2856e0c41d554bc73405d9f1ccb963c6c544c12ac6c8b99eb66c2745",
-      "sha256": "c7ba8ab86d2ae165b125640544913fab4c7972f8bfc0a027d9b53051cb3b7600",
+      "source_sha256": "e08700b086510b3f29bc4bea8f46c33c4db1cce1f808ca3cccf161b793ea5ad0",
+      "sha256": "084d700a78df6de8fbb6f4f324b113a5abde7e6c85fabefa4792b972ff4284f4",
       "transformed": true
     },
     {
@@ -20230,7 +20305,25 @@
     {
       "source": null,
       "path": "scripts/npm_package.py",
-      "sha256": "95afb6313b05523735f3d92b9514a9241430afc3cf057680b357748537ea516e",
+      "sha256": "fbf455fc77838f49670de3ef5a28edd5afb9c2a40d6b120e286abb2bbcff7a1c",
+      "transformed": true
+    },
+    {
+      "source": null,
+      "path": "scripts/legal.py",
+      "sha256": "896e183f696f8f7f2b1babf7014dfb700ecad9611934319649a67f52a2827886",
+      "transformed": true
+    },
+    {
+      "source": null,
+      "path": "scripts/registry_licenses.py",
+      "sha256": "234a9120b3f1761302931ec48eb51c302eff1bb6165dcb8faf02284f9262272d",
+      "transformed": true
+    },
+    {
+      "source": null,
+      "path": "scripts/registry_package_audit.py",
+      "sha256": "c64e99d67d736fd71e7f393a527660a9a2f71ba13fdadd68b1080e0892d6b5f5",
       "transformed": true
     },
     {
@@ -20286,6 +20379,390 @@
       "path": "scripts/npm_templates/verify_package.py",
       "sha256": "31655ef355d557f32ec7670b26f5a65ff44f51bd0329ab3a868c58e48b741915",
       "transformed": true
+    },
+    {
+      "source": null,
+      "path": ".github/workflows/npm-prepare.yml",
+      "sha256": "1063bf20fe387e93dccee403d3a682454eb28fa975abe9cb83f0a6ade55659ab",
+      "transformed": true
+    },
+    {
+      "source": "rcmg/LICENSE-MIT",
+      "path": "crates/rcmg-autonomous/LICENSE-MIT",
+      "sha256": "e415c0a66f62d6940fbfe8b539bcb9504fae8955fe6861c963bf2577a80e72b3",
+      "transformed": false,
+      "source_sha256": "e415c0a66f62d6940fbfe8b539bcb9504fae8955fe6861c963bf2577a80e72b3"
+    },
+    {
+      "source": "rcmg/LICENSE-APACHE",
+      "path": "crates/rcmg-autonomous/LICENSE-APACHE",
+      "sha256": "a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9",
+      "transformed": false,
+      "source_sha256": "a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9"
+    },
+    {
+      "source": "rcmg/LICENSE-MIT",
+      "path": "crates/rcmg-optim/LICENSE-MIT",
+      "sha256": "e415c0a66f62d6940fbfe8b539bcb9504fae8955fe6861c963bf2577a80e72b3",
+      "transformed": false,
+      "source_sha256": "e415c0a66f62d6940fbfe8b539bcb9504fae8955fe6861c963bf2577a80e72b3"
+    },
+    {
+      "source": "rcmg/LICENSE-APACHE",
+      "path": "crates/rcmg-optim/LICENSE-APACHE",
+      "sha256": "a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9",
+      "transformed": false,
+      "source_sha256": "a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9"
+    },
+    {
+      "source": "rcmg/LICENSE-MIT",
+      "path": "crates/rcmg-calculus/LICENSE-MIT",
+      "sha256": "e415c0a66f62d6940fbfe8b539bcb9504fae8955fe6861c963bf2577a80e72b3",
+      "transformed": false,
+      "source_sha256": "e415c0a66f62d6940fbfe8b539bcb9504fae8955fe6861c963bf2577a80e72b3"
+    },
+    {
+      "source": "rcmg/LICENSE-APACHE",
+      "path": "crates/rcmg-calculus/LICENSE-APACHE",
+      "sha256": "a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9",
+      "transformed": false,
+      "source_sha256": "a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9"
+    },
+    {
+      "source": "rcmg/LICENSE-MIT",
+      "path": "crates/rcmg-linalg/LICENSE-MIT",
+      "sha256": "e415c0a66f62d6940fbfe8b539bcb9504fae8955fe6861c963bf2577a80e72b3",
+      "transformed": false,
+      "source_sha256": "e415c0a66f62d6940fbfe8b539bcb9504fae8955fe6861c963bf2577a80e72b3"
+    },
+    {
+      "source": "rcmg/LICENSE-APACHE",
+      "path": "crates/rcmg-linalg/LICENSE-APACHE",
+      "sha256": "a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9",
+      "transformed": false,
+      "source_sha256": "a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9"
+    },
+    {
+      "source": "rcmg/LICENSE-MIT",
+      "path": "crates/rcmg-traits/LICENSE-MIT",
+      "sha256": "e415c0a66f62d6940fbfe8b539bcb9504fae8955fe6861c963bf2577a80e72b3",
+      "transformed": false,
+      "source_sha256": "e415c0a66f62d6940fbfe8b539bcb9504fae8955fe6861c963bf2577a80e72b3"
+    },
+    {
+      "source": "rcmg/LICENSE-APACHE",
+      "path": "crates/rcmg-traits/LICENSE-APACHE",
+      "sha256": "a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9",
+      "transformed": false,
+      "source_sha256": "a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9"
+    },
+    {
+      "source": "rcmg/LICENSE-MIT",
+      "path": "crates/rcmg-core/LICENSE-MIT",
+      "sha256": "e415c0a66f62d6940fbfe8b539bcb9504fae8955fe6861c963bf2577a80e72b3",
+      "transformed": false,
+      "source_sha256": "e415c0a66f62d6940fbfe8b539bcb9504fae8955fe6861c963bf2577a80e72b3"
+    },
+    {
+      "source": "rcmg/LICENSE-APACHE",
+      "path": "crates/rcmg-core/LICENSE-APACHE",
+      "sha256": "a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9",
+      "transformed": false,
+      "source_sha256": "a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9"
+    },
+    {
+      "source": "rcmg/LICENSE-MIT",
+      "path": "crates/rcmg-simd/LICENSE-MIT",
+      "sha256": "e415c0a66f62d6940fbfe8b539bcb9504fae8955fe6861c963bf2577a80e72b3",
+      "transformed": false,
+      "source_sha256": "e415c0a66f62d6940fbfe8b539bcb9504fae8955fe6861c963bf2577a80e72b3"
+    },
+    {
+      "source": "rcmg/LICENSE-APACHE",
+      "path": "crates/rcmg-simd/LICENSE-APACHE",
+      "sha256": "a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9",
+      "transformed": false,
+      "source_sha256": "a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9"
+    },
+    {
+      "source": "rcmg/LICENSE-MIT",
+      "path": "crates/rcmg-spatial/LICENSE-MIT",
+      "sha256": "e415c0a66f62d6940fbfe8b539bcb9504fae8955fe6861c963bf2577a80e72b3",
+      "transformed": false,
+      "source_sha256": "e415c0a66f62d6940fbfe8b539bcb9504fae8955fe6861c963bf2577a80e72b3"
+    },
+    {
+      "source": "rcmg/LICENSE-APACHE",
+      "path": "crates/rcmg-spatial/LICENSE-APACHE",
+      "sha256": "a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9",
+      "transformed": false,
+      "source_sha256": "a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9"
+    },
+    {
+      "source": "rcmg/LICENSE-MIT",
+      "path": "crates/rcmg-scalar/LICENSE-MIT",
+      "sha256": "e415c0a66f62d6940fbfe8b539bcb9504fae8955fe6861c963bf2577a80e72b3",
+      "transformed": false,
+      "source_sha256": "e415c0a66f62d6940fbfe8b539bcb9504fae8955fe6861c963bf2577a80e72b3"
+    },
+    {
+      "source": "rcmg/LICENSE-APACHE",
+      "path": "crates/rcmg-scalar/LICENSE-APACHE",
+      "sha256": "a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9",
+      "transformed": false,
+      "source_sha256": "a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9"
+    },
+    {
+      "source": "rcmg/LICENSE-MIT",
+      "path": "crates/rcmg-geometry/LICENSE-MIT",
+      "sha256": "e415c0a66f62d6940fbfe8b539bcb9504fae8955fe6861c963bf2577a80e72b3",
+      "transformed": false,
+      "source_sha256": "e415c0a66f62d6940fbfe8b539bcb9504fae8955fe6861c963bf2577a80e72b3"
+    },
+    {
+      "source": "rcmg/LICENSE-APACHE",
+      "path": "crates/rcmg-geometry/LICENSE-APACHE",
+      "sha256": "a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9",
+      "transformed": false,
+      "source_sha256": "a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9"
+    },
+    {
+      "source": "rcmg/LICENSE-MIT",
+      "path": "crates/rcmg-bim/LICENSE-MIT",
+      "sha256": "e415c0a66f62d6940fbfe8b539bcb9504fae8955fe6861c963bf2577a80e72b3",
+      "transformed": false,
+      "source_sha256": "e415c0a66f62d6940fbfe8b539bcb9504fae8955fe6861c963bf2577a80e72b3"
+    },
+    {
+      "source": "rcmg/LICENSE-APACHE",
+      "path": "crates/rcmg-bim/LICENSE-APACHE",
+      "sha256": "a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9",
+      "transformed": false,
+      "source_sha256": "a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9"
+    },
+    {
+      "source": "rcmg/LICENSE-MIT",
+      "path": "crates/rcmg-mesh/LICENSE-MIT",
+      "sha256": "e415c0a66f62d6940fbfe8b539bcb9504fae8955fe6861c963bf2577a80e72b3",
+      "transformed": false,
+      "source_sha256": "e415c0a66f62d6940fbfe8b539bcb9504fae8955fe6861c963bf2577a80e72b3"
+    },
+    {
+      "source": "rcmg/LICENSE-APACHE",
+      "path": "crates/rcmg-mesh/LICENSE-APACHE",
+      "sha256": "a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9",
+      "transformed": false,
+      "source_sha256": "a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9"
+    },
+    {
+      "source": "rcmg/LICENSE-MIT",
+      "path": "crates/rcmg-robot/LICENSE-MIT",
+      "sha256": "e415c0a66f62d6940fbfe8b539bcb9504fae8955fe6861c963bf2577a80e72b3",
+      "transformed": false,
+      "source_sha256": "e415c0a66f62d6940fbfe8b539bcb9504fae8955fe6861c963bf2577a80e72b3"
+    },
+    {
+      "source": "rcmg/LICENSE-APACHE",
+      "path": "crates/rcmg-robot/LICENSE-APACHE",
+      "sha256": "a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9",
+      "transformed": false,
+      "source_sha256": "a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9"
+    },
+    {
+      "source": "rcmg/LICENSE-MIT",
+      "path": "crates/rcmg-ai/LICENSE-MIT",
+      "sha256": "e415c0a66f62d6940fbfe8b539bcb9504fae8955fe6861c963bf2577a80e72b3",
+      "transformed": false,
+      "source_sha256": "e415c0a66f62d6940fbfe8b539bcb9504fae8955fe6861c963bf2577a80e72b3"
+    },
+    {
+      "source": "rcmg/LICENSE-APACHE",
+      "path": "crates/rcmg-ai/LICENSE-APACHE",
+      "sha256": "a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9",
+      "transformed": false,
+      "source_sha256": "a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9"
+    },
+    {
+      "source": "rcmg/LICENSE-MIT",
+      "path": "crates/rcmg-tensor/LICENSE-MIT",
+      "sha256": "e415c0a66f62d6940fbfe8b539bcb9504fae8955fe6861c963bf2577a80e72b3",
+      "transformed": false,
+      "source_sha256": "e415c0a66f62d6940fbfe8b539bcb9504fae8955fe6861c963bf2577a80e72b3"
+    },
+    {
+      "source": "rcmg/LICENSE-APACHE",
+      "path": "crates/rcmg-tensor/LICENSE-APACHE",
+      "sha256": "a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9",
+      "transformed": false,
+      "source_sha256": "a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9"
+    },
+    {
+      "source": "rcmg/LICENSE-MIT",
+      "path": "crates/rcmg-cad/LICENSE-MIT",
+      "sha256": "e415c0a66f62d6940fbfe8b539bcb9504fae8955fe6861c963bf2577a80e72b3",
+      "transformed": false,
+      "source_sha256": "e415c0a66f62d6940fbfe8b539bcb9504fae8955fe6861c963bf2577a80e72b3"
+    },
+    {
+      "source": "rcmg/LICENSE-APACHE",
+      "path": "crates/rcmg-cad/LICENSE-APACHE",
+      "sha256": "a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9",
+      "transformed": false,
+      "source_sha256": "a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9"
+    },
+    {
+      "source": "rcmg/LICENSE-MIT",
+      "path": "crates/rcmg-constraints/LICENSE-MIT",
+      "sha256": "e415c0a66f62d6940fbfe8b539bcb9504fae8955fe6861c963bf2577a80e72b3",
+      "transformed": false,
+      "source_sha256": "e415c0a66f62d6940fbfe8b539bcb9504fae8955fe6861c963bf2577a80e72b3"
+    },
+    {
+      "source": "rcmg/LICENSE-APACHE",
+      "path": "crates/rcmg-constraints/LICENSE-APACHE",
+      "sha256": "a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9",
+      "transformed": false,
+      "source_sha256": "a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9"
+    },
+    {
+      "source": "rcmg/LICENSE-MIT",
+      "path": "crates/rcmg-collision/LICENSE-MIT",
+      "sha256": "e415c0a66f62d6940fbfe8b539bcb9504fae8955fe6861c963bf2577a80e72b3",
+      "transformed": false,
+      "source_sha256": "e415c0a66f62d6940fbfe8b539bcb9504fae8955fe6861c963bf2577a80e72b3"
+    },
+    {
+      "source": "rcmg/LICENSE-APACHE",
+      "path": "crates/rcmg-collision/LICENSE-APACHE",
+      "sha256": "a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9",
+      "transformed": false,
+      "source_sha256": "a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9"
+    },
+    {
+      "source": "rcmg/LICENSE-MIT",
+      "path": "crates/rcmg-topo/LICENSE-MIT",
+      "sha256": "e415c0a66f62d6940fbfe8b539bcb9504fae8955fe6861c963bf2577a80e72b3",
+      "transformed": false,
+      "source_sha256": "e415c0a66f62d6940fbfe8b539bcb9504fae8955fe6861c963bf2577a80e72b3"
+    },
+    {
+      "source": "rcmg/LICENSE-APACHE",
+      "path": "crates/rcmg-topo/LICENSE-APACHE",
+      "sha256": "a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9",
+      "transformed": false,
+      "source_sha256": "a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9"
+    },
+    {
+      "source": "rcmg/LICENSE-MIT",
+      "path": "crates/rcmg-surface/LICENSE-MIT",
+      "sha256": "e415c0a66f62d6940fbfe8b539bcb9504fae8955fe6861c963bf2577a80e72b3",
+      "transformed": false,
+      "source_sha256": "e415c0a66f62d6940fbfe8b539bcb9504fae8955fe6861c963bf2577a80e72b3"
+    },
+    {
+      "source": "rcmg/LICENSE-APACHE",
+      "path": "crates/rcmg-surface/LICENSE-APACHE",
+      "sha256": "a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9",
+      "transformed": false,
+      "source_sha256": "a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9"
+    },
+    {
+      "source": "rcmg/LICENSE-MIT",
+      "path": "crates/rcmg-curve/LICENSE-MIT",
+      "sha256": "e415c0a66f62d6940fbfe8b539bcb9504fae8955fe6861c963bf2577a80e72b3",
+      "transformed": false,
+      "source_sha256": "e415c0a66f62d6940fbfe8b539bcb9504fae8955fe6861c963bf2577a80e72b3"
+    },
+    {
+      "source": "rcmg/LICENSE-APACHE",
+      "path": "crates/rcmg-curve/LICENSE-APACHE",
+      "sha256": "a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9",
+      "transformed": false,
+      "source_sha256": "a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9"
+    },
+    {
+      "source": "rcmg/LICENSE-MIT",
+      "path": "crates/rcmg-physics/LICENSE-MIT",
+      "sha256": "e415c0a66f62d6940fbfe8b539bcb9504fae8955fe6861c963bf2577a80e72b3",
+      "transformed": false,
+      "source_sha256": "e415c0a66f62d6940fbfe8b539bcb9504fae8955fe6861c963bf2577a80e72b3"
+    },
+    {
+      "source": "rcmg/LICENSE-APACHE",
+      "path": "crates/rcmg-physics/LICENSE-APACHE",
+      "sha256": "a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9",
+      "transformed": false,
+      "source_sha256": "a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9"
+    },
+    {
+      "source": "rcmg/LICENSE-MIT",
+      "path": "crates/rcmg-game/LICENSE-MIT",
+      "sha256": "e415c0a66f62d6940fbfe8b539bcb9504fae8955fe6861c963bf2577a80e72b3",
+      "transformed": false,
+      "source_sha256": "e415c0a66f62d6940fbfe8b539bcb9504fae8955fe6861c963bf2577a80e72b3"
+    },
+    {
+      "source": "rcmg/LICENSE-APACHE",
+      "path": "crates/rcmg-game/LICENSE-APACHE",
+      "sha256": "a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9",
+      "transformed": false,
+      "source_sha256": "a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9"
+    },
+    {
+      "source": "rcmg/LICENSE-MIT",
+      "path": "crates/rcmg-algo/LICENSE-MIT",
+      "sha256": "e415c0a66f62d6940fbfe8b539bcb9504fae8955fe6861c963bf2577a80e72b3",
+      "transformed": false,
+      "source_sha256": "e415c0a66f62d6940fbfe8b539bcb9504fae8955fe6861c963bf2577a80e72b3"
+    },
+    {
+      "source": "rcmg/LICENSE-APACHE",
+      "path": "crates/rcmg-algo/LICENSE-APACHE",
+      "sha256": "a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9",
+      "transformed": false,
+      "source_sha256": "a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9"
+    },
+    {
+      "source": "rcmg/LICENSE-MIT",
+      "path": "crates/rcmg-stats/LICENSE-MIT",
+      "sha256": "e415c0a66f62d6940fbfe8b539bcb9504fae8955fe6861c963bf2577a80e72b3",
+      "transformed": false,
+      "source_sha256": "e415c0a66f62d6940fbfe8b539bcb9504fae8955fe6861c963bf2577a80e72b3"
+    },
+    {
+      "source": "rcmg/LICENSE-APACHE",
+      "path": "crates/rcmg-stats/LICENSE-APACHE",
+      "sha256": "a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9",
+      "transformed": false,
+      "source_sha256": "a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9"
+    },
+    {
+      "source": "rcmg/LICENSE-MIT",
+      "path": "crates/rcmg-ffi/LICENSE-MIT",
+      "sha256": "e415c0a66f62d6940fbfe8b539bcb9504fae8955fe6861c963bf2577a80e72b3",
+      "transformed": false,
+      "source_sha256": "e415c0a66f62d6940fbfe8b539bcb9504fae8955fe6861c963bf2577a80e72b3"
+    },
+    {
+      "source": "rcmg/LICENSE-APACHE",
+      "path": "crates/rcmg-ffi/LICENSE-APACHE",
+      "sha256": "a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9",
+      "transformed": false,
+      "source_sha256": "a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9"
+    },
+    {
+      "source": "rcmg/LICENSE-MIT",
+      "path": "crates/rcmg-gpu/LICENSE-MIT",
+      "sha256": "e415c0a66f62d6940fbfe8b539bcb9504fae8955fe6861c963bf2577a80e72b3",
+      "transformed": false,
+      "source_sha256": "e415c0a66f62d6940fbfe8b539bcb9504fae8955fe6861c963bf2577a80e72b3"
+    },
+    {
+      "source": "rcmg/LICENSE-APACHE",
+      "path": "crates/rcmg-gpu/LICENSE-APACHE",
+      "sha256": "a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9",
+      "transformed": false,
+      "source_sha256": "a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9"
     },
     {
       "source": null,

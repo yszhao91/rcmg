@@ -1,9 +1,12 @@
 <script setup>
-import { computed, ref } from 'vue';
+import { computed, onMounted, ref } from 'vue';
 import { withBase } from 'vitepress';
 import catalog from '../../examples/catalog.json';
 
 const query = ref(''), category = ref(''), stage = ref('');
+// SSR 尚未接管交互时禁用控件，避免用户输入被首次 hydration 覆盖。
+const ready = ref(false);
+onMounted(() => { ready.value = true; });
 const stages = { rust_compile: 'Rust 编译', rust_native: 'Rust 运行', wasm_compile: 'WASM 编译',
   wasm_run: 'WASM 运行', visual_interaction: '交互', pages_online: '线上' };
 const states = { not_verified: '待验', passed: '通过', failed: '失败', blocked: '阻碍', not_applicable: '不适用' };
@@ -16,10 +19,10 @@ const visual = entry => withBase('/labs.html#' + entry.visual_url.split('#')[1])
 </script>
 <template>
   <p>{{ catalog.examples.length }} 个示例入口，{{ catalog.capability_groups.length }} 个子库。状态仅覆盖对应证据与输入，数量不是全库完成率。</p>
-  <div class="rcmg-filters">
-    <label>搜索<input v-model="query" type="search" placeholder="名称、模块、数据结构" /></label>
-    <label>分类<select v-model="category"><option value="">全部分类</option><option v-for="name in categories" :key="name">{{ name }}</option></select></label>
-    <label>已验阶段<select v-model="stage"><option value="">全部状态</option><option v-for="(label, key) in stages" :key="key" :value="key">{{ label }}</option></select></label>
+  <div class="rcmg-filters" :aria-busy="!ready">
+    <label>搜索<input v-model="query" :disabled="!ready" type="search" placeholder="名称、模块、数据结构" /></label>
+    <label>分类<select v-model="category" :disabled="!ready"><option value="">全部分类</option><option v-for="name in categories" :key="name">{{ name }}</option></select></label>
+    <label>已验阶段<select v-model="stage" :disabled="!ready"><option value="">全部状态</option><option v-for="(label, key) in stages" :key="key" :value="key">{{ label }}</option></select></label>
   </div>
   <p role="status">显示 {{ visible.length }} / {{ catalog.examples.length }} 个示例</p>
   <article v-for="entry in visible" :key="entry.id" class="rcmg-entry" :data-example="entry.id">

@@ -5,6 +5,11 @@ import json
 import re
 from pathlib import Path
 
+if __package__:
+    from .legal import npm_materials
+else:
+    from legal import npm_materials
+
 APIS = ("segmentClosestPair", "triangulatePolygon", "transformPoints4", "sampleBezier3",
         "queryBvh", "isolatePolynomialRoots", "samplePolynomial")
 TEMPLATES = Path(__file__).with_name("npm_templates")
@@ -33,8 +38,9 @@ def entrypoints():
             "./web/rcmg_ffi_bg.wasm": "./web/rcmg_ffi_bg.wasm", "./package.json": "./package.json"}
 
 
-def prepare(web: Path, node: Path, legal: Path, output: Path, *, name="@yszhao91/rcmg",
-            version="0.1.0-preview.1", build_note, extra_legal=()):
+def prepare(web: Path, node: Path, legal: Path, output: Path, *, name="@xort/rcmg",
+            version="0.1.0-preview.1", build_note, registry_report: Path,
+            registry_report_sha256: str, expected_lock_sha256: str, extra_legal=()):
     """可供导出器/CI调用；新目录只写白名单字节，并保留各生成产物独立SHA。"""
     identity(name, version)
     if output.exists():
@@ -60,18 +66,10 @@ def prepare(web: Path, node: Path, legal: Path, output: Path, *, name="@yszhao91
     payloads["node/package.json"] = json_bytes({"type": "commonjs"})
     payloads["node/index.mjs"] = ("// 仅复用同一 CommonJS/WASM 实例，不复制计算或初始化。\n"
                                  "export { " + ", ".join(APIS) + " } from './rcmg_ffi.js';\n").encode("utf-8")
-    for filename in ("LICENSE-MIT", "LICENSE-APACHE"):
-        source = legal / filename
-        payloads[filename] = source.read_bytes()
-        inputs.append({"target": filename, "source": source.name,
-                       "bytes": len(payloads[filename]), "sha256": sha(payloads[filename])})
-    for filename, source in extra_legal:
-        if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]*", filename) or f"licenses/{filename}" in payloads:
-            raise ValueError("额外许可目标必须是唯一的单文件名")
-        data = Path(source).read_bytes()
-        payloads[f"licenses/{filename}"] = data
-        inputs.append({"target": f"licenses/{filename}", "source": Path(source).name,
-                       "bytes": len(data), "sha256": sha(data)})
+    legal_payloads, legal_inputs, legal_evidence = npm_materials(
+        legal, registry_report, registry_report_sha256, expected_lock_sha256, extra_legal)
+    payloads.update(legal_payloads)
+    inputs.extend(legal_inputs)
     payloads["README.md"] = (TEMPLATES / "README.md").read_text(encoding="utf-8").replace("@PACKAGE@", name).encode("utf-8")
     payloads["package.json"] = json_bytes({
         "name": name, "version": version, "description": "RCMG 七项有限 Rust/WASM 数学与几何接口",
@@ -79,11 +77,11 @@ def prepare(web: Path, node: Path, legal: Path, output: Path, *, name="@yszhao91
         "main": "./node/rcmg_ffi.js", "module": "./web/rcmg_ffi.js", "types": "./web/rcmg_ffi.d.ts",
         "exports": entrypoints(), "files": ["web/", "node/", "licenses/", "README.md", "LICENSE-MIT", "LICENSE-APACHE", "PROVENANCE.json"],
         "repository": {"type": "git", "url": "https://github.com/yszhao91/rcmg.git"}})
-    # 此清单不能冒称链接依赖许可证审查完成，也不宣称scope发布权限已核验。
+    # 原材料与输入身份可复验；法律批准、账号权限及最终构建仍由发布门禁核定。
     payloads["PROVENANCE.json"] = json_bytes({"schema_version": 1, "package": name, "version": version,
         "build_note": build_note, "api_coverage": list(APIS), "source_artifacts": inputs,
-        "scope_ownership_verified": False, "publication_ready": False,
-        "remaining_release_checks": ["核验npm名称/scope归属与版本", "核验实际链接WASM依赖的第三方许可闭包", "对齐最终提交、构建及消费者证据"],
+        "legal_evidence": legal_evidence, "scope_ownership_verified": False, "publication_ready": False,
+        "remaining_release_checks": ["核验npm名称/scope归属与版本", "审阅已封装的原许可与闭包局限", "对齐最终提交、构建及消费者证据"],
         "files": [{"path": path, "bytes": len(data), "sha256": sha(data)} for path, data in sorted(payloads.items())]})
     output.mkdir(parents=True)
     for path, data in payloads.items():
@@ -98,16 +96,21 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for key in ("web", "node", "legal", "output"):
         parser.add_argument("--" + key, type=Path, required=True)
-    parser.add_argument("--name", default="@yszhao91/rcmg")
+    parser.add_argument("--name", default="@xort/rcmg")
+    parser.add_argument("--registry-report", type=Path, required=True)
+    parser.add_argument("--registry-report-sha256", required=True)
+    parser.add_argument("--expected-lock-sha256", required=True)
     parser.add_argument("--version", default="0.1.0-preview.1")
     parser.add_argument("--build-note", required=True)
-    parser.add_argument("--extra-legal", action="append", default=[], metavar="NAME=PATH")
+    parser.add_argument("--extra-legal", action="append", default=[], metavar="RELATIVE_PATH=SOURCE")
     args = parser.parse_args()
     extras = [item.split("=", 1) for item in args.extra_legal]
     if any(len(item) != 2 for item in extras):
         parser.error("--extra-legal 需要 NAME=PATH")
     print(json.dumps(prepare(args.web, args.node, args.legal, args.output, name=args.name,
-                            version=args.version, build_note=args.build_note, extra_legal=extras), ensure_ascii=False))
+                            version=args.version, build_note=args.build_note, extra_legal=extras,
+                            registry_report=args.registry_report, registry_report_sha256=args.registry_report_sha256,
+                            expected_lock_sha256=args.expected_lock_sha256), ensure_ascii=False))
 
 
 if __name__ == "__main__":

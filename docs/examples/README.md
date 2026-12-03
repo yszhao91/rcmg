@@ -27,7 +27,7 @@
 | WASM 编译 | 7 | 10 | 0 | 0 | 0 |
 | WASM 实际运行 | 6 | 11 | 0 | 0 | 0 |
 | 可视化交互 | 6 | 11 | 0 | 0 | 0 |
-| 线上 | 0 | 17 | 0 | 0 | 0 |
+| 线上 | 6 | 11 | 0 | 0 | 0 |
 
 ## 共享构建与验收边界
 
@@ -60,12 +60,12 @@
 | `polygon_public_profile` · 公开多边形三角化 CPU 测量 | `performance_probe` | rcmg-mesh | 未验 / 未验 / 未验 / 未验 / 未验 / 未验 |
 | `subdivision_profile` · Catmull–Clark 网格细分 CPU 测量 | `performance_probe` | rcmg-mesh | 未验 / 未验 / 未验 / 未验 / 未验 / 未验 |
 | `rust_consumer` · 独立 Rust facade 消费者 | `rust_consumer` | rcmg-geometry, rcmg-mesh | 通过 / 通过 / 通过 / 未验 / 未验 / 未验 |
-| `web_segment_pair` · 三维线段最近点实验室 | `web_lab` | rcmg-geometry, rcmg-ffi | 不适用 / 不适用 / 通过 / 通过 / 通过 / 未验 |
-| `web_polygon` · 带孔多边形三角化实验室 | `web_lab` | rcmg-mesh, rcmg-ffi | 不适用 / 不适用 / 通过 / 通过 / 通过 / 未验 |
-| `web-transform` · 齐次矩阵与点变换 | `web_lab` | rcmg-core, rcmg-ffi | 不适用 / 不适用 / 通过 / 通过 / 通过 / 未验 |
-| `web-bezier` · 三次曲线与控制点 | `web_lab` | rcmg-curve, rcmg-core, rcmg-ffi | 不适用 / 不适用 / 通过 / 通过 / 通过 / 未验 |
-| `web-bvh` · BVH 层次与区域查询 | `web_lab` | rcmg-spatial, rcmg-core, rcmg-ffi | 不适用 / 不适用 / 通过 / 通过 / 通过 / 未验 |
-| `web-roots` · 多项式实根隔离 | `web_lab` | rcmg-scalar, rcmg-ffi | 不适用 / 不适用 / 通过 / 通过 / 通过 / 未验 |
+| `web_segment_pair` · 三维线段最近点实验室 | `web_lab` | rcmg-geometry, rcmg-ffi | 不适用 / 不适用 / 通过 / 通过 / 通过 / 通过 |
+| `web_polygon` · 带孔多边形三角化实验室 | `web_lab` | rcmg-mesh, rcmg-ffi | 不适用 / 不适用 / 通过 / 通过 / 通过 / 通过 |
+| `web-transform` · 齐次矩阵与点变换 | `web_lab` | rcmg-core, rcmg-ffi | 不适用 / 不适用 / 通过 / 通过 / 通过 / 通过 |
+| `web-bezier` · 三次曲线与控制点 | `web_lab` | rcmg-curve, rcmg-core, rcmg-ffi | 不适用 / 不适用 / 通过 / 通过 / 通过 / 通过 |
+| `web-bvh` · BVH 层次与区域查询 | `web_lab` | rcmg-spatial, rcmg-core, rcmg-ffi | 不适用 / 不适用 / 通过 / 通过 / 通过 / 通过 |
+| `web-roots` · 多项式实根隔离 | `web_lab` | rcmg-scalar, rcmg-ffi | 不适用 / 不适用 / 通过 / 通过 / 通过 / 通过 |
 
 ## 数据结构与算法模块
 
