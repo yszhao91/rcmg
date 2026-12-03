@@ -27,7 +27,7 @@
 | WASM 编译 | 46 | 10 | 0 | 0 | 0 |
 | WASM 实际运行 | 45 | 11 | 0 | 0 | 0 |
 | 可视化交互 | 45 | 11 | 0 | 0 | 0 |
-| 线上 | 33 | 23 | 0 | 0 | 0 |
+| 线上 | 45 | 11 | 0 | 0 | 0 |
 
 ## 共享构建与验收边界
 
@@ -50,6 +50,7 @@
 - `showcase-online-10dfdb5`（通过）：公开10dfdb5（来源1e6f59a），Pages47079198817与另外两项CI成功；真实公网25例57预设125随机/重放、82复制JS和TS，13组0错误，9项在线文件与CI制品同字节。仅此历史快照，不自动覆盖新33例。
 - `foundation-online-7a5ef76`（通过）：公开7a5ef76（来源283e613，Pages47086022885）实际33例73预设/165随机与重放、106复制JS及106TS通过；13组0错误，9文件与CI同字节。只认证该快照，后续目录状态更新不算新的算法验收；不是全库覆盖或npm新版本。
 - `spatial-local-20261203-r1`（通过）：45例本地13组、85预设/225随机重放、130复制JS和TS；消费者34和Spatial55通过，两个strict零警告。39消费者69预设/312随机原生-WASM对照。仅有限输入本地结果，尚无本片公网认证。
+- `spatial-online-b4163d6`（通过）：公开b4163d6（来源f496a8f，Pages47093173927），实际45例85预设/225随机与重放、130复制JS及130TS通过；13组0错误，9文件与CI同字节。只认证该快照，后续文档状态更新不算新算法验收；不是全库覆盖或npm新版本。
 
 ## 按问题查找 / Browse by task
 
@@ -117,18 +118,18 @@
 | `showcase-dynamic-connectivity` · 动态增删边与连通查询 | `web_lab` | rcmg-core | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
 | `showcase-sparse-storage` · COO压缩与CSR/CSC数据 | `web_lab` | rcmg-linalg | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
 | `showcase-interval-arithmetic` · 区间保守计算与拒绝域 | `web_lab` | rcmg-scalar | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
-| `showcase-spatial-kd` · KD树近邻与重平衡 | `web_lab` | rcmg-spatial | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
-| `showcase-spatial-vp` · VP树精确度量近邻 | `web_lab` | rcmg-spatial | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
-| `showcase-spatial-packed` · Packed R树静态范围 | `web_lab` | rcmg-spatial | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
-| `showcase-spatial-lbvh` · Morton LBVH建树查询 | `web_lab` | rcmg-spatial | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
-| `showcase-spatial-dynamic` · 动态AABB树移动与删除 | `web_lab` | rcmg-spatial | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
-| `showcase-spatial-rstar` · R星树增量范围 | `web_lab` | rcmg-spatial | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
-| `showcase-spatial-octree` · 松散八叉树范围与更新 | `web_lab` | rcmg-spatial | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
-| `showcase-spatial-grid` · 均匀网格移动与删除 | `web_lab` | rcmg-spatial | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
-| `showcase-spatial-sweep` · 扫描裁剪碰撞宽相 | `web_lab` | rcmg-spatial | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
-| `showcase-spatial-morton` · Morton量化与空间排序 | `web_lab` | rcmg-spatial | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
-| `showcase-spatial-interval` · 闭区间树点刺与重叠 | `web_lab` | rcmg-spatial | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
-| `showcase-spatial-events` · 事件日历取消与重排 | `web_lab` | rcmg-spatial | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
+| `showcase-spatial-kd` · KD树近邻与重平衡 | `web_lab` | rcmg-spatial | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
+| `showcase-spatial-vp` · VP树精确度量近邻 | `web_lab` | rcmg-spatial | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
+| `showcase-spatial-packed` · Packed R树静态范围 | `web_lab` | rcmg-spatial | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
+| `showcase-spatial-lbvh` · Morton LBVH建树查询 | `web_lab` | rcmg-spatial | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
+| `showcase-spatial-dynamic` · 动态AABB树移动与删除 | `web_lab` | rcmg-spatial | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
+| `showcase-spatial-rstar` · R星树增量范围 | `web_lab` | rcmg-spatial | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
+| `showcase-spatial-octree` · 松散八叉树范围与更新 | `web_lab` | rcmg-spatial | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
+| `showcase-spatial-grid` · 均匀网格移动与删除 | `web_lab` | rcmg-spatial | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
+| `showcase-spatial-sweep` · 扫描裁剪碰撞宽相 | `web_lab` | rcmg-spatial | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
+| `showcase-spatial-morton` · Morton量化与空间排序 | `web_lab` | rcmg-spatial | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
+| `showcase-spatial-interval` · 闭区间树点刺与重叠 | `web_lab` | rcmg-spatial | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
+| `showcase-spatial-events` · 事件日历取消与重排 | `web_lab` | rcmg-spatial | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
 
 ## 数据结构与算法模块
 
