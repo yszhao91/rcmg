@@ -1,0 +1,12 @@
+.rcmg-lab,.rcmg-entry{border:1px solid var(--vp-c-divider);border-radius:8px;padding:18px;margin:20px 0;min-width:0;scroll-margin-top:80px}
+.rcmg-lab h2,.rcmg-entry h2{margin-top:0;padding-top:0;border-top:0}.rcmg-lab-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.rcmg-lab textarea{width:100%;min-height:260px;resize:vertical;font:13px/1.6 var(--vp-font-family-mono);background:var(--vp-c-bg-alt);border:1px solid var(--vp-c-divider);border-radius:4px;padding:10px}
+.rcmg-lab canvas{display:block;width:100%;height:auto;border:1px solid var(--vp-c-divider);background:#f7f9fc}
+.rcmg-actions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.rcmg-actions button{border:1px solid var(--vp-c-divider);border-radius:4px;padding:5px 10px;background:var(--vp-c-bg-soft);cursor:pointer}.rcmg-actions button.primary{background:var(--vp-c-brand-1);color:var(--vp-c-white)}.rcmg-actions button:disabled{opacity:.6;cursor:wait}
+.rcmg-lab pre,.rcmg-entry pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:460px;overflow:auto;background:var(--vp-c-bg-alt);padding:12px;font-size:12px}.rcmg-lab details,.rcmg-entry details{margin:12px 0}.rcmg-lab summary,.rcmg-entry summary{cursor:pointer}
+.rcmg-status{font-size:13px;overflow-wrap:anywhere}.rcmg-lab[data-state=error] .rcmg-status{color:var(--vp-c-danger-1)}
+.rcmg-filters{display:flex;gap:12px;flex-wrap:wrap}.rcmg-filters label{display:grid;gap:5px;min-width:0}.rcmg-filters input,.rcmg-filters select{border:1px solid var(--vp-c-divider);border-radius:4px;padding:7px;background:var(--vp-c-bg-alt);max-width:100%}
+.rcmg-badges{display:flex;flex-wrap:wrap;gap:6px}.rcmg-badges span{font-size:12px;border:1px solid var(--vp-c-divider);padding:2px 7px;border-radius:4px}.rcmg-badges [data-state=passed]{color:var(--vp-c-green-1)}
+.rcmg-lab :focus-visible,.rcmg-filters :focus-visible{outline:2px solid var(--vp-c-brand-1);outline-offset:3px}
+@media(max-width:960px){.rcmg-lab-grid{grid-template-columns:minmax(0,1fr)}}@media(max-width:460px){.rcmg-lab,.rcmg-entry{padding:12px}.rcmg-filters{display:grid;grid-template-columns:minmax(0,1fr)}}
+:root{--vp-font-family-base:"Segoe UI","Microsoft YaHei",sans-serif;--vp-font-family-mono:Consolas,"Liberation Mono",monospace}

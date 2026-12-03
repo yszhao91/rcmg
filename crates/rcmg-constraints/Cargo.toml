@@ -1,0 +1,4 @@
+# 由 Xor 单一源码导出；请在源仓库修改。
+"package" = { "name" = "rcmg-constraints", "version" = "0.1.0", "edition" = "2021", "authors" = ["RCMG Contributors"], "description" = "Constraint system for RCMG (geometric, kinematic, contact constraints)", "license" = "MIT OR Apache-2.0", "repository" = "https://github.com/yszhao91/rcmg", "rust-version" = "1.94", "homepage" = "https://github.com/yszhao91/rcmg", "documentation" = "https://docs.rs/rcmg-constraints" }
+"dependencies" = { "rcmg-core" = { "version" = "0.1.0", "path" = "../rcmg-core" }, "rcmg-linalg" = { "version" = "0.1.0", "path" = "../rcmg-linalg" }, "rcmg-optim" = { "version" = "0.1.0", "path" = "../rcmg-optim" }, "rcmg-collision" = { "version" = "0.1.0", "path" = "../rcmg-collision" } }
+"dev-dependencies" = { "approx" = { "version" = "0.5" } }

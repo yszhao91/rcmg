@@ -1,0 +1,75 @@
+#![no_std]
+
+//! # rcmg-curve
+//!
+//! 曲线数学模块，提供参数曲线的定义、求值与操作。
+//!
+//! ## 功能模块
+//!
+//! - `bezier`: 贝塞尔曲线（2 次、3 次）
+//! - `bspline`: B 样条曲线
+//! - `nurbs`: NURBS 曲线（非均匀有理 B 样条）
+//! - `arc`: 圆弧和椭圆弧
+//! - `operations`: 曲线操作（偏移、求交、投影、长度计算）
+//!
+//! ## 示例
+//!
+//! ```
+//! use rcmg_curve::bezier::QuadraticBezier;
+//! use rcmg_core::XYZ;
+//!
+//! let curve = QuadraticBezier::new(
+//!     XYZ::new(0.0, 0.0, 0.0),
+//!     XYZ::new(1.0, 2.0, 0.0),
+//!     XYZ::new(2.0, 0.0, 0.0),
+//! );
+//!
+//! let point = curve.evaluate(0.5);
+//! ```
+
+extern crate alloc;
+#[cfg(test)]
+extern crate std;
+
+pub mod arc;
+pub mod bezier;
+pub mod bspline;
+pub mod fillet;
+pub mod fitting;
+pub mod frame;
+pub mod intersection;
+pub mod involute;
+pub mod nurbs;
+pub mod offset;
+pub mod operations;
+pub mod profile;
+
+mod scalar;
+pub mod spline_basis;
+
+pub use arc::{CircleArc, EllipseArc};
+pub use bezier::{CubicBezier, QuadraticBezier};
+pub use bspline::BSpline;
+pub use fitting::{
+    FitError, FitResult, fit_approximation, fit_bezier_least_squares, fit_interpolation,
+};
+pub use frame::{PolylineFrame, PolylineFrameError, rotation_minimizing_frames};
+pub use intersection::{
+    CurveIntersectionError, CurveIntersectionOptions, CurveIntersectionReport, IntersectionPoint,
+    IntersectionType, UnresolvedCurveRegion, UnresolvedReason, curve_curve_intersection,
+    curve_curve_intersection_with_options, curve_plane_intersection, curve_self_intersection,
+};
+pub use involute::{Involute, InvoluteError};
+pub use nurbs::NurbsCurve;
+pub use offset::{
+    OffsetCurve, fillet_offset, offset_curve_2d, offset_curve_3d, offset_curve_variable,
+    trim_self_intersections,
+};
+pub use operations::{
+    Curve, adaptive_subdivide, curve_length, intersect_curves, offset_curve,
+    project_point_to_curve, sample_curve,
+};
+pub use profile::{
+    ClosedSectionError, ClosedSectionOptions, align_closed_section, correspond_closed_sections,
+    resample_closed_section,
+};

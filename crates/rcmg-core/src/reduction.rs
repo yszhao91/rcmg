@@ -1,0 +1,68 @@
+//! 无分配的通用浮点归约；几何、动态向量与谱分解共享原缩放/补偿正文。
+use crate::FloatScalar;
+
+/// 先归一化再平方，避免可表示范数的中间平方溢出或下溢。
+/// 空输入返回零；遇到首个非有限输入返回其绝对值；结果超出标量域时可为无穷。
+/// 借用迭代器读取两遍，不分配；单位与输入相同，调用方负责拒绝非法结果。
+pub fn norm<T: FloatScalar>(values: impl Iterator<Item = T> + Clone) -> T {
+    let mut scale = T::zero();
+    for value in values.clone() {
+        if value.abs().partial_cmp(&(T::one() / T::zero())) != Some(core::cmp::Ordering::Less) {
+            return value.abs();
+        }
+        scale = scale.max(value.abs());
+    }
+    if scale == T::zero() {
+        return scale;
+    }
+    scale
+        * sum(values.map(|v| {
+            let n = v / scale;
+            n * n
+        }))
+        .sqrt()
+}
+
+/// 补偿求和，保留原谱分解的累加次序与舍入合同。
+pub fn sum<T: FloatScalar>(values: impl Iterator<Item = T>) -> T {
+    let mut total = T::zero();
+    let mut correction = T::zero();
+    for value in values {
+        let next = value - correction;
+        let updated = total + next;
+        correction = (updated - total) - next;
+        total = updated;
+    }
+    total
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn norm_keeps_representable_large_and_small_lengths() {
+        for s in [1e-30_f32, 1e30] {
+            assert!((norm([3.0 * s, 4.0 * s].into_iter()) / (5.0 * s) - 1.0).abs() < 2e-7);
+        }
+        for s in [1e-200_f64, 1e200] {
+            assert!((norm([3.0 * s, 4.0 * s].into_iter()) / (5.0 * s) - 1.0).abs() < 1e-15);
+        }
+    }
+
+    #[test]
+    fn norm_preserves_empty_zero_and_nonfinite_contract() {
+        assert_eq!(norm(core::iter::empty::<f64>()), 0.0);
+        assert_eq!(norm([0.0_f32, -0.0].into_iter()), 0.0);
+        assert!(norm([1.0_f64, f64::NAN].into_iter()).is_nan());
+        assert!(norm([1.0_f64, f64::INFINITY].into_iter()).is_infinite());
+    }
+
+    #[test]
+    fn compensated_sum_retains_small_addends() {
+        let values = core::iter::once(1e16_f64)
+            .chain(core::iter::repeat_n(1.0, 100))
+            .chain(core::iter::once(-1e16));
+        assert_eq!(sum(values), 100.0);
+    }
+}

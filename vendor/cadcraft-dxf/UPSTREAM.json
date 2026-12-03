@@ -1,0 +1,39 @@
+{
+  "repository": "https://github.com/storytold/cadcraft",
+  "revision": "9b2308b138e90a01d28d46c84021a74b1ae7ef4a",
+  "license": "MIT OR Apache-2.0",
+  "modified_source": false,
+  "files": [
+    {
+      "source": "crates/dxf/src/version.rs",
+      "path": "src/version.rs",
+      "sha256": "a16dd52deaa95b3f25bfe7c77fb2a286ce570130d539df605676d64552899588"
+    },
+    {
+      "source": "crates/dxf/src/lib.rs",
+      "path": "src/lib.rs",
+      "sha256": "a23353b4de49b249ae70d19df1fb949dd91e8c0a169f6ad72ade025aeb46bfab"
+    },
+    {
+      "source": "LICENSE-MIT",
+      "path": "LICENSE-MIT",
+      "sha256": "54b0fc87ed7b61b59c20340070dd2b8c7f9d0b53795347819c3bd7c67ea2508a"
+    },
+    {
+      "source": "LICENSE-APACHE",
+      "path": "LICENSE-APACHE",
+      "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
+    },
+    {
+      "source": "crates/dxf/src/codepage.rs",
+      "path": "src/codepage.rs",
+      "sha256": "0db10f4d93cdf588a63d17b19167574b52c7551f905a19b668287b341a01a36a"
+    },
+    {
+      "source": "crates/dxf/Cargo.toml",
+      "path": "Cargo.toml.upstream",
+      "sha256": "961b60e948a0aa5d314fce86b83ffa23ee0c51bdc2cbb11910ea937b0add71fc"
+    }
+  ],
+  "workspace_package_version": "0.7.0"
+}

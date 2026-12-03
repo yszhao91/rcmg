@@ -1,0 +1,28 @@
+[build-system]
+requires = ["maturin>=1.0,<2.0"]
+build-backend = "maturin"
+
+[project]
+name = "rcmg"
+version = "0.1.0"
+description = "Rust Computational Math & Geometry library"
+authors = [{name = "RCMG Contributors"}]
+license = {text = "MIT OR Apache-2.0"}
+requires-python = ">=3.8"
+classifiers = [
+    "Programming Language :: Rust",
+    "Programming Language :: Python :: Implementation :: CPython",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+
+[project.urls]
+Homepage = "https://github.com/your-org/rcmg"
+Repository = "https://github.com/your-org/rcmg"
+
+[tool.maturin]
+features = ["python"]

@@ -1,0 +1,5 @@
+# 由 Xor 单一源码导出；请在源仓库修改。
+"package" = { "name" = "rcmg-curve", "version" = "0.1.0", "edition" = "2024", "license" = "MIT OR Apache-2.0", "authors" = ["RCMG Contributors"], "rust-version" = "1.94", "description" = "曲线数学 - 贝塞尔、B 样条、NURBS", "repository" = "https://github.com/yszhao91/rcmg", "homepage" = "https://github.com/yszhao91/rcmg", "documentation" = "https://docs.rs/rcmg-curve" }
+"dependencies" = { "rcmg-core" = { "version" = "0.1.0", "path" = "../rcmg-core" }, "rcmg-scalar" = { "version" = "0.1.0", "default-features" = false, "path" = "../rcmg-scalar" }, "rcmg-traits" = { "version" = "0.1.0", "path" = "../rcmg-traits" }, "rcmg-linalg" = { "version" = "0.1.0", "path" = "../rcmg-linalg" }, "rcmg-optim" = { "version" = "0.1.0", "path" = "../rcmg-optim" } }
+"dev-dependencies" = { "approx" = { "version" = "0.5" } }
+"features" = { "default" = ["std"], "std" = [] }

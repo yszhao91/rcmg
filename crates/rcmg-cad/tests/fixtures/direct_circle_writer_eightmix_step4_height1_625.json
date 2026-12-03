@@ -1,0 +1,3423 @@
+{
+  "version": 3,
+  "tolerance": 0.00001,
+  "vertices": [
+    {
+      "id": "negative-writer-4-281",
+      "position": [
+        5.0,
+        0.0,
+        0.0
+      ],
+      "tolerance": 0.000001
+    },
+    {
+      "id": "negative-writer-4-282",
+      "position": [
+        4.0,
+        1.0,
+        0.0
+      ],
+      "tolerance": 0.000001
+    },
+    {
+      "id": "negative-writer-4-283",
+      "position": [
+        4.0,
+        1.0,
+        1.0
+      ],
+      "tolerance": 0.000001
+    },
+    {
+      "id": "negative-writer-4-284",
+      "position": [
+        5.0,
+        0.0,
+        1.0
+      ],
+      "tolerance": 0.000001
+    },
+    {
+      "id": "negative-writer-4-285",
+      "position": [
+        3.0,
+        -8.742278e-8,
+        0.0
+      ],
+      "tolerance": 0.000001
+    },
+    {
+      "id": "negative-writer-4-286",
+      "position": [
+        3.0,
+        -8.742278e-8,
+        1.0
+      ],
+      "tolerance": 0.000001
+    },
+    {
+      "id": "negative-writer-4-287",
+      "position": [
+        4.0,
+        -1.0,
+        0.0
+      ],
+      "tolerance": 0.000001
+    },
+    {
+      "id": "negative-writer-4-288",
+      "position": [
+        4.0,
+        -1.0,
+        1.0
+      ],
+      "tolerance": 0.000001
+    },
+    {
+      "id": "negative-writer-4-289",
+      "position": [
+        3.0,
+        -8.742278e-8,
+        1.25
+      ],
+      "tolerance": 0.00001
+    },
+    {
+      "id": "negative-writer-4-290",
+      "position": [
+        4.0,
+        -1.0,
+        1.25
+      ],
+      "tolerance": 0.00001
+    },
+    {
+      "id": "negative-writer-4-291",
+      "position": [
+        5.0,
+        0.0,
+        1.25
+      ],
+      "tolerance": 0.00001
+    },
+    {
+      "id": "negative-writer-4-292",
+      "position": [
+        4.0,
+        1.0,
+        1.25
+      ],
+      "tolerance": 0.00001
+    },
+    {
+      "id": "negative-writer-4-293",
+      "position": [
+        3.0,
+        -8.742278e-8,
+        1.375
+      ],
+      "tolerance": 0.00001
+    },
+    {
+      "id": "negative-writer-4-294",
+      "position": [
+        4.0,
+        -1.0,
+        1.375
+      ],
+      "tolerance": 0.00001
+    },
+    {
+      "id": "negative-writer-4-295",
+      "position": [
+        5.0,
+        0.0,
+        1.375
+      ],
+      "tolerance": 0.00001
+    },
+    {
+      "id": "negative-writer-4-296",
+      "position": [
+        4.0,
+        1.0,
+        1.375
+      ],
+      "tolerance": 0.00001
+    },
+    {
+      "id": "negative-writer-4-297",
+      "position": [
+        3.0,
+        -8.742278e-8,
+        1.5
+      ],
+      "tolerance": 0.00001
+    },
+    {
+      "id": "negative-writer-4-298",
+      "position": [
+        4.0,
+        -1.0,
+        1.5
+      ],
+      "tolerance": 0.00001
+    },
+    {
+      "id": "negative-writer-4-299",
+      "position": [
+        5.0,
+        0.0,
+        1.5
+      ],
+      "tolerance": 0.00001
+    },
+    {
+      "id": "negative-writer-4-300",
+      "position": [
+        4.0,
+        1.0,
+        1.5
+      ],
+      "tolerance": 0.00001
+    },
+    {
+      "id": "negative-writer-4-301",
+      "position": [
+        4.0,
+        1.0,
+        1.625
+      ],
+      "tolerance": 0.000001
+    },
+    {
+      "id": "negative-writer-4-302",
+      "position": [
+        5.0,
+        0.0,
+        1.625
+      ],
+      "tolerance": 0.000001
+    },
+    {
+      "id": "negative-writer-4-303",
+      "position": [
+        3.0,
+        -8.742278e-8,
+        1.625
+      ],
+      "tolerance": 0.000001
+    },
+    {
+      "id": "negative-writer-4-304",
+      "position": [
+        4.0,
+        -1.0,
+        1.625
+      ],
+      "tolerance": 0.000001
+    }
+  ],
+  "edges": [
+    {
+      "id": "negative-writer-4-305",
+      "start_vertex": "negative-writer-4-281",
+      "end_vertex": "negative-writer-4-282",
+      "curve_id": "body_4769da08-9e5d-4288-871c-23827031e352",
+      "parameter_range": [
+        0.0,
+        1.5707964
+      ],
+      "degenerate": false
+    },
+    {
+      "id": "negative-writer-4-306",
+      "start_vertex": "negative-writer-4-282",
+      "end_vertex": "negative-writer-4-283",
+      "line_start": [
+        4.0,
+        1.0,
+        0.0
+      ],
+      "line_end": [
+        4.0,
+        1.0,
+        1.0
+      ],
+      "parameter_range": [
+        0.0,
+        1.0
+      ],
+      "degenerate": false
+    },
+    {
+      "id": "negative-writer-4-307",
+      "start_vertex": "negative-writer-4-284",
+      "end_vertex": "negative-writer-4-283",
+      "curve_id": "body_ccff4ea8-a77f-42e7-ba1a-af51daa4fb84",
+      "parameter_range": [
+        0.0,
+        1.5707964
+      ],
+      "degenerate": false
+    },
+    {
+      "id": "negative-writer-4-308",
+      "start_vertex": "negative-writer-4-281",
+      "end_vertex": "negative-writer-4-284",
+      "line_start": [
+        5.0,
+        0.0,
+        0.0
+      ],
+      "line_end": [
+        5.0,
+        0.0,
+        1.0
+      ],
+      "parameter_range": [
+        0.0,
+        1.0
+      ],
+      "degenerate": false
+    },
+    {
+      "id": "negative-writer-4-309",
+      "start_vertex": "negative-writer-4-282",
+      "end_vertex": "negative-writer-4-285",
+      "curve_id": "body_4769da08-9e5d-4288-871c-23827031e352",
+      "parameter_range": [
+        1.5707964,
+        3.1415927
+      ],
+      "degenerate": false
+    },
+    {
+      "id": "negative-writer-4-310",
+      "start_vertex": "negative-writer-4-285",
+      "end_vertex": "negative-writer-4-286",
+      "line_start": [
+        3.0,
+        -8.742278e-8,
+        0.0
+      ],
+      "line_end": [
+        3.0,
+        -8.742278e-8,
+        1.0
+      ],
+      "parameter_range": [
+        0.0,
+        1.0
+      ],
+      "degenerate": false
+    },
+    {
+      "id": "negative-writer-4-311",
+      "start_vertex": "negative-writer-4-283",
+      "end_vertex": "negative-writer-4-286",
+      "curve_id": "body_ccff4ea8-a77f-42e7-ba1a-af51daa4fb84",
+      "parameter_range": [
+        1.5707964,
+        3.1415927
+      ],
+      "degenerate": false
+    },
+    {
+      "id": "negative-writer-4-312",
+      "start_vertex": "negative-writer-4-285",
+      "end_vertex": "negative-writer-4-287",
+      "curve_id": "body_4769da08-9e5d-4288-871c-23827031e352",
+      "parameter_range": [
+        3.1415927,
+        4.712389
+      ],
+      "degenerate": false
+    },
+    {
+      "id": "negative-writer-4-313",
+      "start_vertex": "negative-writer-4-287",
+      "end_vertex": "negative-writer-4-288",
+      "line_start": [
+        4.0,
+        -1.0,
+        0.0
+      ],
+      "line_end": [
+        4.0,
+        -1.0,
+        1.0
+      ],
+      "parameter_range": [
+        0.0,
+        1.0
+      ],
+      "degenerate": false
+    },
+    {
+      "id": "negative-writer-4-314",
+      "start_vertex": "negative-writer-4-286",
+      "end_vertex": "negative-writer-4-288",
+      "curve_id": "body_ccff4ea8-a77f-42e7-ba1a-af51daa4fb84",
+      "parameter_range": [
+        3.1415927,
+        4.712389
+      ],
+      "degenerate": false
+    },
+    {
+      "id": "negative-writer-4-315",
+      "start_vertex": "negative-writer-4-287",
+      "end_vertex": "negative-writer-4-281",
+      "curve_id": "body_4769da08-9e5d-4288-871c-23827031e352",
+      "parameter_range": [
+        4.712389,
+        6.2831855
+      ],
+      "degenerate": false
+    },
+    {
+      "id": "negative-writer-4-316",
+      "start_vertex": "negative-writer-4-288",
+      "end_vertex": "negative-writer-4-284",
+      "curve_id": "body_ccff4ea8-a77f-42e7-ba1a-af51daa4fb84",
+      "parameter_range": [
+        4.712389,
+        6.2831855
+      ],
+      "degenerate": false
+    },
+    {
+      "id": "negative-writer-4-317",
+      "start_vertex": "negative-writer-4-289",
+      "end_vertex": "negative-writer-4-290",
+      "curve_id": "body_d873d269-dfb3-40aa-8f34-b0fb7cfe7c7f",
+      "parameter_range": [
+        3.1415927,
+        4.712389
+      ],
+      "degenerate": false
+    },
+    {
+      "id": "negative-writer-4-318",
+      "start_vertex": "negative-writer-4-286",
+      "end_vertex": "negative-writer-4-289",
+      "line_start": [
+        3.0,
+        -8.742278e-8,
+        1.0
+      ],
+      "line_end": [
+        3.0,
+        -8.742278e-8,
+        1.5
+      ],
+      "parameter_range": [
+        0.0,
+        0.5
+      ],
+      "degenerate": false
+    },
+    {
+      "id": "negative-writer-4-319",
+      "start_vertex": "negative-writer-4-288",
+      "end_vertex": "negative-writer-4-290",
+      "line_start": [
+        4.0,
+        -1.0,
+        1.0
+      ],
+      "line_end": [
+        4.0,
+        -1.0,
+        1.5
+      ],
+      "parameter_range": [
+        0.0,
+        0.5
+      ],
+      "degenerate": false
+    },
+    {
+      "id": "negative-writer-4-320",
+      "start_vertex": "negative-writer-4-291",
+      "end_vertex": "negative-writer-4-292",
+      "curve_id": "body_d873d269-dfb3-40aa-8f34-b0fb7cfe7c7f",
+      "parameter_range": [
+        0.0,
+        1.5707964
+      ],
+      "degenerate": false
+    },
+    {
+      "id": "negative-writer-4-321",
+      "start_vertex": "negative-writer-4-284",
+      "end_vertex": "negative-writer-4-291",
+      "line_start": [
+        5.0,
+        0.0,
+        1.0
+      ],
+      "line_end": [
+        5.0,
+        0.0,
+        1.5
+      ],
+      "parameter_range": [
+        0.0,
+        0.5
+      ],
+      "degenerate": false
+    },
+    {
+      "id": "negative-writer-4-322",
+      "start_vertex": "negative-writer-4-283",
+      "end_vertex": "negative-writer-4-292",
+      "line_start": [
+        4.0,
+        1.0,
+        1.0
+      ],
+      "line_end": [
+        4.0,
+        1.0,
+        1.5
+      ],
+      "parameter_range": [
+        0.0,
+        0.5
+      ],
+      "degenerate": false
+    },
+    {
+      "id": "negative-writer-4-323",
+      "start_vertex": "negative-writer-4-292",
+      "end_vertex": "negative-writer-4-289",
+      "curve_id": "body_d873d269-dfb3-40aa-8f34-b0fb7cfe7c7f",
+      "parameter_range": [
+        1.5707964,
+        3.1415925
+      ],
+      "degenerate": false
+    },
+    {
+      "id": "negative-writer-4-324",
+      "start_vertex": "negative-writer-4-290",
+      "end_vertex": "negative-writer-4-291",
+      "curve_id": "body_d873d269-dfb3-40aa-8f34-b0fb7cfe7c7f",
+      "parameter_range": [
+        4.712389,
+        6.2831855
+      ],
+      "degenerate": false
+    },
+    {
+      "id": "negative-writer-4-325",
+      "start_vertex": "negative-writer-4-293",
+      "end_vertex": "negative-writer-4-294",
+      "curve_id": "negative-writer-1-124",
+      "parameter_range": [
+        3.1415927,
+        4.712389
+      ],
+      "degenerate": false
+    },
+    {
+      "id": "negative-writer-4-326",
+      "start_vertex": "negative-writer-4-289",
+      "end_vertex": "negative-writer-4-293",
+      "line_start": [
+        3.0,
+        -8.742278e-8,
+        1.25
+      ],
+      "line_end": [
+        3.0,
+        -8.742278e-8,
+        1.5
+      ],
+      "parameter_range": [
+        0.0,
+        0.5
+      ],
+      "degenerate": false
+    },
+    {
+      "id": "negative-writer-4-327",
+      "start_vertex": "negative-writer-4-290",
+      "end_vertex": "negative-writer-4-294",
+      "line_start": [
+        4.0,
+        -1.0,
+        1.25
+      ],
+      "line_end": [
+        4.0,
+        -1.0,
+        1.5
+      ],
+      "parameter_range": [
+        0.0,
+        0.5
+      ],
+      "degenerate": false
+    },
+    {
+      "id": "negative-writer-4-328",
+      "start_vertex": "negative-writer-4-295",
+      "end_vertex": "negative-writer-4-296",
+      "curve_id": "negative-writer-1-124",
+      "parameter_range": [
+        0.0,
+        1.5707964
+      ],
+      "degenerate": false
+    },
+    {
+      "id": "negative-writer-4-329",
+      "start_vertex": "negative-writer-4-291",
+      "end_vertex": "negative-writer-4-295",
+      "line_start": [
+        5.0,
+        0.0,
+        1.25
+      ],
+      "line_end": [
+        5.0,
+        0.0,
+        1.5
+      ],
+      "parameter_range": [
+        0.0,
+        0.5
+      ],
+      "degenerate": false
+    },
+    {
+      "id": "negative-writer-4-330",
+      "start_vertex": "negative-writer-4-292",
+      "end_vertex": "negative-writer-4-296",
+      "line_start": [
+        4.0,
+        1.0,
+        1.25
+      ],
+      "line_end": [
+        4.0,
+        1.0,
+        1.5
+      ],
+      "parameter_range": [
+        0.0,
+        0.5
+      ],
+      "degenerate": false
+    },
+    {
+      "id": "negative-writer-4-331",
+      "start_vertex": "negative-writer-4-296",
+      "end_vertex": "negative-writer-4-293",
+      "curve_id": "negative-writer-1-124",
+      "parameter_range": [
+        1.5707964,
+        3.1415925
+      ],
+      "degenerate": false
+    },
+    {
+      "id": "negative-writer-4-332",
+      "start_vertex": "negative-writer-4-294",
+      "end_vertex": "negative-writer-4-295",
+      "curve_id": "negative-writer-1-124",
+      "parameter_range": [
+        4.712389,
+        6.2831855
+      ],
+      "degenerate": false
+    },
+    {
+      "id": "negative-writer-4-333",
+      "start_vertex": "negative-writer-4-297",
+      "end_vertex": "negative-writer-4-298",
+      "curve_id": "negative-writer-3-280",
+      "parameter_range": [
+        3.1415927,
+        4.712389
+      ],
+      "degenerate": false
+    },
+    {
+      "id": "negative-writer-4-334",
+      "start_vertex": "negative-writer-4-293",
+      "end_vertex": "negative-writer-4-297",
+      "line_start": [
+        3.0,
+        -8.742278e-8,
+        1.375
+      ],
+      "line_end": [
+        3.0,
+        -8.742278e-8,
+        1.75
+      ],
+      "parameter_range": [
+        0.0,
+        0.33333334
+      ],
+      "degenerate": false
+    },
+    {
+      "id": "negative-writer-4-335",
+      "start_vertex": "negative-writer-4-294",
+      "end_vertex": "negative-writer-4-298",
+      "line_start": [
+        4.0,
+        -1.0,
+        1.375
+      ],
+      "line_end": [
+        4.0,
+        -1.0,
+        1.75
+      ],
+      "parameter_range": [
+        0.0,
+        0.33333334
+      ],
+      "degenerate": false
+    },
+    {
+      "id": "negative-writer-4-336",
+      "start_vertex": "negative-writer-4-299",
+      "end_vertex": "negative-writer-4-300",
+      "curve_id": "negative-writer-3-280",
+      "parameter_range": [
+        0.0,
+        1.5707964
+      ],
+      "degenerate": false
+    },
+    {
+      "id": "negative-writer-4-337",
+      "start_vertex": "negative-writer-4-295",
+      "end_vertex": "negative-writer-4-299",
+      "line_start": [
+        5.0,
+        0.0,
+        1.375
+      ],
+      "line_end": [
+        5.0,
+        0.0,
+        1.75
+      ],
+      "parameter_range": [
+        0.0,
+        0.33333334
+      ],
+      "degenerate": false
+    },
+    {
+      "id": "negative-writer-4-338",
+      "start_vertex": "negative-writer-4-296",
+      "end_vertex": "negative-writer-4-300",
+      "line_start": [
+        4.0,
+        1.0,
+        1.375
+      ],
+      "line_end": [
+        4.0,
+        1.0,
+        1.75
+      ],
+      "parameter_range": [
+        0.0,
+        0.33333334
+      ],
+      "degenerate": false
+    },
+    {
+      "id": "negative-writer-4-339",
+      "start_vertex": "negative-writer-4-300",
+      "end_vertex": "negative-writer-4-297",
+      "curve_id": "negative-writer-3-280",
+      "parameter_range": [
+        1.5707964,
+        3.1415925
+      ],
+      "degenerate": false
+    },
+    {
+      "id": "negative-writer-4-340",
+      "start_vertex": "negative-writer-4-298",
+      "end_vertex": "negative-writer-4-299",
+      "curve_id": "negative-writer-3-280",
+      "parameter_range": [
+        4.712389,
+        6.2831855
+      ],
+      "degenerate": false
+    },
+    {
+      "id": "negative-writer-4-341",
+      "start_vertex": "negative-writer-4-300",
+      "end_vertex": "negative-writer-4-301",
+      "line_start": [
+        4.0,
+        1.0,
+        1.5
+      ],
+      "line_end": [
+        4.0,
+        1.0,
+        1.625
+      ],
+      "parameter_range": [
+        0.0,
+        1.0
+      ],
+      "degenerate": false
+    },
+    {
+      "id": "negative-writer-4-342",
+      "start_vertex": "negative-writer-4-302",
+      "end_vertex": "negative-writer-4-301",
+      "curve_id": "negative-writer-4-376",
+      "parameter_range": [
+        0.0,
+        1.5707964
+      ],
+      "degenerate": false
+    },
+    {
+      "id": "negative-writer-4-343",
+      "start_vertex": "negative-writer-4-299",
+      "end_vertex": "negative-writer-4-302",
+      "line_start": [
+        5.0,
+        0.0,
+        1.5
+      ],
+      "line_end": [
+        5.0,
+        0.0,
+        1.625
+      ],
+      "parameter_range": [
+        0.0,
+        1.0
+      ],
+      "degenerate": false
+    },
+    {
+      "id": "negative-writer-4-344",
+      "start_vertex": "negative-writer-4-297",
+      "end_vertex": "negative-writer-4-303",
+      "line_start": [
+        3.0,
+        -8.742278e-8,
+        1.5
+      ],
+      "line_end": [
+        3.0,
+        -8.742278e-8,
+        1.625
+      ],
+      "parameter_range": [
+        0.0,
+        1.0
+      ],
+      "degenerate": false
+    },
+    {
+      "id": "negative-writer-4-345",
+      "start_vertex": "negative-writer-4-301",
+      "end_vertex": "negative-writer-4-303",
+      "curve_id": "negative-writer-4-376",
+      "parameter_range": [
+        1.5707964,
+        3.1415925
+      ],
+      "degenerate": false
+    },
+    {
+      "id": "negative-writer-4-346",
+      "start_vertex": "negative-writer-4-298",
+      "end_vertex": "negative-writer-4-304",
+      "line_start": [
+        4.0,
+        -1.0,
+        1.5
+      ],
+      "line_end": [
+        4.0,
+        -1.0,
+        1.625
+      ],
+      "parameter_range": [
+        0.0,
+        1.0
+      ],
+      "degenerate": false
+    },
+    {
+      "id": "negative-writer-4-347",
+      "start_vertex": "negative-writer-4-303",
+      "end_vertex": "negative-writer-4-304",
+      "curve_id": "negative-writer-4-376",
+      "parameter_range": [
+        3.1415927,
+        4.712389
+      ],
+      "degenerate": false
+    },
+    {
+      "id": "negative-writer-4-348",
+      "start_vertex": "negative-writer-4-304",
+      "end_vertex": "negative-writer-4-302",
+      "curve_id": "negative-writer-4-376",
+      "parameter_range": [
+        4.712389,
+        6.2831855
+      ],
+      "degenerate": false
+    }
+  ],
+  "loops": [
+    {
+      "id": "negative-writer-4-349",
+      "is_outer": true,
+      "edges": [
+        {
+          "edge_id": "negative-writer-4-305",
+          "reversed": false
+        },
+        {
+          "edge_id": "negative-writer-4-306",
+          "reversed": false
+        },
+        {
+          "edge_id": "negative-writer-4-307",
+          "reversed": true
+        },
+        {
+          "edge_id": "negative-writer-4-308",
+          "reversed": true
+        }
+      ]
+    },
+    {
+      "id": "negative-writer-4-350",
+      "is_outer": true,
+      "edges": [
+        {
+          "edge_id": "negative-writer-4-309",
+          "reversed": false
+        },
+        {
+          "edge_id": "negative-writer-4-310",
+          "reversed": false
+        },
+        {
+          "edge_id": "negative-writer-4-311",
+          "reversed": true
+        },
+        {
+          "edge_id": "negative-writer-4-306",
+          "reversed": true
+        }
+      ]
+    },
+    {
+      "id": "negative-writer-4-351",
+      "is_outer": true,
+      "edges": [
+        {
+          "edge_id": "negative-writer-4-312",
+          "reversed": false
+        },
+        {
+          "edge_id": "negative-writer-4-313",
+          "reversed": false
+        },
+        {
+          "edge_id": "negative-writer-4-314",
+          "reversed": true
+        },
+        {
+          "edge_id": "negative-writer-4-310",
+          "reversed": true
+        }
+      ]
+    },
+    {
+      "id": "negative-writer-4-352",
+      "is_outer": true,
+      "edges": [
+        {
+          "edge_id": "negative-writer-4-315",
+          "reversed": false
+        },
+        {
+          "edge_id": "negative-writer-4-308",
+          "reversed": false
+        },
+        {
+          "edge_id": "negative-writer-4-316",
+          "reversed": true
+        },
+        {
+          "edge_id": "negative-writer-4-313",
+          "reversed": true
+        }
+      ]
+    },
+    {
+      "id": "negative-writer-4-353",
+      "is_outer": true,
+      "edges": [
+        {
+          "edge_id": "negative-writer-4-305",
+          "reversed": false
+        },
+        {
+          "edge_id": "negative-writer-4-309",
+          "reversed": false
+        },
+        {
+          "edge_id": "negative-writer-4-312",
+          "reversed": false
+        },
+        {
+          "edge_id": "negative-writer-4-315",
+          "reversed": false
+        }
+      ]
+    },
+    {
+      "id": "negative-writer-4-354",
+      "is_outer": true,
+      "edges": [
+        {
+          "edge_id": "negative-writer-4-317",
+          "reversed": true
+        },
+        {
+          "edge_id": "negative-writer-4-318",
+          "reversed": true
+        },
+        {
+          "edge_id": "negative-writer-4-314",
+          "reversed": false
+        },
+        {
+          "edge_id": "negative-writer-4-319",
+          "reversed": false
+        }
+      ]
+    },
+    {
+      "id": "negative-writer-4-355",
+      "is_outer": true,
+      "edges": [
+        {
+          "edge_id": "negative-writer-4-320",
+          "reversed": true
+        },
+        {
+          "edge_id": "negative-writer-4-321",
+          "reversed": true
+        },
+        {
+          "edge_id": "negative-writer-4-307",
+          "reversed": false
+        },
+        {
+          "edge_id": "negative-writer-4-322",
+          "reversed": false
+        }
+      ]
+    },
+    {
+      "id": "negative-writer-4-356",
+      "is_outer": true,
+      "edges": [
+        {
+          "edge_id": "negative-writer-4-323",
+          "reversed": true
+        },
+        {
+          "edge_id": "negative-writer-4-322",
+          "reversed": true
+        },
+        {
+          "edge_id": "negative-writer-4-311",
+          "reversed": false
+        },
+        {
+          "edge_id": "negative-writer-4-318",
+          "reversed": false
+        }
+      ]
+    },
+    {
+      "id": "negative-writer-4-357",
+      "is_outer": true,
+      "edges": [
+        {
+          "edge_id": "negative-writer-4-324",
+          "reversed": true
+        },
+        {
+          "edge_id": "negative-writer-4-319",
+          "reversed": true
+        },
+        {
+          "edge_id": "negative-writer-4-316",
+          "reversed": false
+        },
+        {
+          "edge_id": "negative-writer-4-321",
+          "reversed": false
+        }
+      ]
+    },
+    {
+      "id": "negative-writer-4-358",
+      "is_outer": true,
+      "edges": [
+        {
+          "edge_id": "negative-writer-4-325",
+          "reversed": true
+        },
+        {
+          "edge_id": "negative-writer-4-326",
+          "reversed": true
+        },
+        {
+          "edge_id": "negative-writer-4-317",
+          "reversed": false
+        },
+        {
+          "edge_id": "negative-writer-4-327",
+          "reversed": false
+        }
+      ]
+    },
+    {
+      "id": "negative-writer-4-359",
+      "is_outer": true,
+      "edges": [
+        {
+          "edge_id": "negative-writer-4-328",
+          "reversed": true
+        },
+        {
+          "edge_id": "negative-writer-4-329",
+          "reversed": true
+        },
+        {
+          "edge_id": "negative-writer-4-320",
+          "reversed": false
+        },
+        {
+          "edge_id": "negative-writer-4-330",
+          "reversed": false
+        }
+      ]
+    },
+    {
+      "id": "negative-writer-4-360",
+      "is_outer": true,
+      "edges": [
+        {
+          "edge_id": "negative-writer-4-331",
+          "reversed": true
+        },
+        {
+          "edge_id": "negative-writer-4-330",
+          "reversed": true
+        },
+        {
+          "edge_id": "negative-writer-4-323",
+          "reversed": false
+        },
+        {
+          "edge_id": "negative-writer-4-326",
+          "reversed": false
+        }
+      ]
+    },
+    {
+      "id": "negative-writer-4-361",
+      "is_outer": true,
+      "edges": [
+        {
+          "edge_id": "negative-writer-4-332",
+          "reversed": true
+        },
+        {
+          "edge_id": "negative-writer-4-327",
+          "reversed": true
+        },
+        {
+          "edge_id": "negative-writer-4-324",
+          "reversed": false
+        },
+        {
+          "edge_id": "negative-writer-4-329",
+          "reversed": false
+        }
+      ]
+    },
+    {
+      "id": "negative-writer-4-362",
+      "is_outer": true,
+      "edges": [
+        {
+          "edge_id": "negative-writer-4-333",
+          "reversed": true
+        },
+        {
+          "edge_id": "negative-writer-4-334",
+          "reversed": true
+        },
+        {
+          "edge_id": "negative-writer-4-325",
+          "reversed": false
+        },
+        {
+          "edge_id": "negative-writer-4-335",
+          "reversed": false
+        }
+      ]
+    },
+    {
+      "id": "negative-writer-4-363",
+      "is_outer": true,
+      "edges": [
+        {
+          "edge_id": "negative-writer-4-336",
+          "reversed": true
+        },
+        {
+          "edge_id": "negative-writer-4-337",
+          "reversed": true
+        },
+        {
+          "edge_id": "negative-writer-4-328",
+          "reversed": false
+        },
+        {
+          "edge_id": "negative-writer-4-338",
+          "reversed": false
+        }
+      ]
+    },
+    {
+      "id": "negative-writer-4-364",
+      "is_outer": true,
+      "edges": [
+        {
+          "edge_id": "negative-writer-4-339",
+          "reversed": true
+        },
+        {
+          "edge_id": "negative-writer-4-338",
+          "reversed": true
+        },
+        {
+          "edge_id": "negative-writer-4-331",
+          "reversed": false
+        },
+        {
+          "edge_id": "negative-writer-4-334",
+          "reversed": false
+        }
+      ]
+    },
+    {
+      "id": "negative-writer-4-365",
+      "is_outer": true,
+      "edges": [
+        {
+          "edge_id": "negative-writer-4-340",
+          "reversed": true
+        },
+        {
+          "edge_id": "negative-writer-4-335",
+          "reversed": true
+        },
+        {
+          "edge_id": "negative-writer-4-332",
+          "reversed": false
+        },
+        {
+          "edge_id": "negative-writer-4-337",
+          "reversed": false
+        }
+      ]
+    },
+    {
+      "id": "negative-writer-4-366",
+      "is_outer": true,
+      "edges": [
+        {
+          "edge_id": "negative-writer-4-336",
+          "reversed": false
+        },
+        {
+          "edge_id": "negative-writer-4-341",
+          "reversed": false
+        },
+        {
+          "edge_id": "negative-writer-4-342",
+          "reversed": true
+        },
+        {
+          "edge_id": "negative-writer-4-343",
+          "reversed": true
+        }
+      ]
+    },
+    {
+      "id": "negative-writer-4-367",
+      "is_outer": true,
+      "edges": [
+        {
+          "edge_id": "negative-writer-4-339",
+          "reversed": false
+        },
+        {
+          "edge_id": "negative-writer-4-344",
+          "reversed": false
+        },
+        {
+          "edge_id": "negative-writer-4-345",
+          "reversed": true
+        },
+        {
+          "edge_id": "negative-writer-4-341",
+          "reversed": true
+        }
+      ]
+    },
+    {
+      "id": "negative-writer-4-368",
+      "is_outer": true,
+      "edges": [
+        {
+          "edge_id": "negative-writer-4-333",
+          "reversed": false
+        },
+        {
+          "edge_id": "negative-writer-4-346",
+          "reversed": false
+        },
+        {
+          "edge_id": "negative-writer-4-347",
+          "reversed": true
+        },
+        {
+          "edge_id": "negative-writer-4-344",
+          "reversed": true
+        }
+      ]
+    },
+    {
+      "id": "negative-writer-4-369",
+      "is_outer": true,
+      "edges": [
+        {
+          "edge_id": "negative-writer-4-340",
+          "reversed": false
+        },
+        {
+          "edge_id": "negative-writer-4-343",
+          "reversed": false
+        },
+        {
+          "edge_id": "negative-writer-4-348",
+          "reversed": true
+        },
+        {
+          "edge_id": "negative-writer-4-346",
+          "reversed": true
+        }
+      ]
+    },
+    {
+      "id": "negative-writer-4-370",
+      "is_outer": true,
+      "edges": [
+        {
+          "edge_id": "negative-writer-4-342",
+          "reversed": false
+        },
+        {
+          "edge_id": "negative-writer-4-345",
+          "reversed": false
+        },
+        {
+          "edge_id": "negative-writer-4-347",
+          "reversed": false
+        },
+        {
+          "edge_id": "negative-writer-4-348",
+          "reversed": false
+        }
+      ]
+    }
+  ],
+  "faces": [
+    {
+      "id": "body_22f32385-d9f4-453b-860a-1a6c363c2c24",
+      "surface": {
+        "kind": "curve_extrusion",
+        "curve_id": "body_4769da08-9e5d-4288-871c-23827031e352",
+        "direction": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "outer_loop": "negative-writer-4-349",
+      "inner_loops": [],
+      "reversed": false
+    },
+    {
+      "id": "body_46017364-abfe-4187-afd9-5add8ffef5a8",
+      "surface": {
+        "kind": "curve_extrusion",
+        "curve_id": "body_4769da08-9e5d-4288-871c-23827031e352",
+        "direction": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "outer_loop": "negative-writer-4-350",
+      "inner_loops": [],
+      "reversed": false
+    },
+    {
+      "id": "body_b0c8f0cd-81f1-4898-8bc6-9e6e5fefe864",
+      "surface": {
+        "kind": "curve_extrusion",
+        "curve_id": "body_4769da08-9e5d-4288-871c-23827031e352",
+        "direction": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "outer_loop": "negative-writer-4-351",
+      "inner_loops": [],
+      "reversed": false
+    },
+    {
+      "id": "body_8510a7e4-9b1c-49d0-984e-395514af0fe7",
+      "surface": {
+        "kind": "curve_extrusion",
+        "curve_id": "body_4769da08-9e5d-4288-871c-23827031e352",
+        "direction": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "outer_loop": "negative-writer-4-352",
+      "inner_loops": [],
+      "reversed": false
+    },
+    {
+      "id": "body_bbb404c9-8afa-4490-9af8-e56301399809",
+      "plane": {
+        "origin": [
+          4.0,
+          0.0,
+          0.0
+        ],
+        "u_axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "v_axis": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "outer_loop": "negative-writer-4-353",
+      "inner_loops": [],
+      "reversed": true
+    },
+    {
+      "id": "body_bc1775af-7314-4a93-a056-c486be323c97",
+      "surface": {
+        "kind": "curve_extrusion",
+        "curve_id": "body_ccff4ea8-a77f-42e7-ba1a-af51daa4fb84",
+        "direction": [
+          0.0,
+          0.0,
+          0.5
+        ]
+      },
+      "outer_loop": "negative-writer-4-354",
+      "inner_loops": [],
+      "reversed": false
+    },
+    {
+      "id": "body_03237bcc-6096-4cec-97de-299542e5d1ec",
+      "surface": {
+        "kind": "curve_extrusion",
+        "curve_id": "body_ccff4ea8-a77f-42e7-ba1a-af51daa4fb84",
+        "direction": [
+          0.0,
+          0.0,
+          0.5
+        ]
+      },
+      "outer_loop": "negative-writer-4-355",
+      "inner_loops": [],
+      "reversed": false
+    },
+    {
+      "id": "body_41335258-260c-44e0-a12c-3ad26ec0a943",
+      "surface": {
+        "kind": "curve_extrusion",
+        "curve_id": "body_ccff4ea8-a77f-42e7-ba1a-af51daa4fb84",
+        "direction": [
+          0.0,
+          0.0,
+          0.5
+        ]
+      },
+      "outer_loop": "negative-writer-4-356",
+      "inner_loops": [],
+      "reversed": false
+    },
+    {
+      "id": "body_d965d079-3eeb-4078-b0ca-f1fe190a3a61",
+      "surface": {
+        "kind": "curve_extrusion",
+        "curve_id": "body_ccff4ea8-a77f-42e7-ba1a-af51daa4fb84",
+        "direction": [
+          0.0,
+          0.0,
+          0.5
+        ]
+      },
+      "outer_loop": "negative-writer-4-357",
+      "inner_loops": [],
+      "reversed": false
+    },
+    {
+      "id": "negative-writer-0-61",
+      "surface": {
+        "kind": "curve_extrusion",
+        "curve_id": "body_d873d269-dfb3-40aa-8f34-b0fb7cfe7c7f",
+        "direction": [
+          0.0,
+          0.0,
+          0.25
+        ]
+      },
+      "outer_loop": "negative-writer-4-358",
+      "inner_loops": [],
+      "reversed": false
+    },
+    {
+      "id": "negative-writer-0-59",
+      "surface": {
+        "kind": "curve_extrusion",
+        "curve_id": "body_d873d269-dfb3-40aa-8f34-b0fb7cfe7c7f",
+        "direction": [
+          0.0,
+          0.0,
+          0.25
+        ]
+      },
+      "outer_loop": "negative-writer-4-359",
+      "inner_loops": [],
+      "reversed": false
+    },
+    {
+      "id": "negative-writer-0-60",
+      "surface": {
+        "kind": "curve_extrusion",
+        "curve_id": "body_d873d269-dfb3-40aa-8f34-b0fb7cfe7c7f",
+        "direction": [
+          0.0,
+          0.0,
+          0.25
+        ]
+      },
+      "outer_loop": "negative-writer-4-360",
+      "inner_loops": [],
+      "reversed": false
+    },
+    {
+      "id": "negative-writer-0-62",
+      "surface": {
+        "kind": "curve_extrusion",
+        "curve_id": "body_d873d269-dfb3-40aa-8f34-b0fb7cfe7c7f",
+        "direction": [
+          0.0,
+          0.0,
+          0.25
+        ]
+      },
+      "outer_loop": "negative-writer-4-361",
+      "inner_loops": [],
+      "reversed": false
+    },
+    {
+      "id": "negative-writer-2-201",
+      "surface": {
+        "kind": "curve_extrusion",
+        "curve_id": "negative-writer-1-124",
+        "direction": [
+          0.0,
+          0.0,
+          0.375
+        ]
+      },
+      "outer_loop": "negative-writer-4-362",
+      "inner_loops": [],
+      "reversed": false
+    },
+    {
+      "id": "negative-writer-2-199",
+      "surface": {
+        "kind": "curve_extrusion",
+        "curve_id": "negative-writer-1-124",
+        "direction": [
+          0.0,
+          0.0,
+          0.375
+        ]
+      },
+      "outer_loop": "negative-writer-4-363",
+      "inner_loops": [],
+      "reversed": false
+    },
+    {
+      "id": "negative-writer-2-200",
+      "surface": {
+        "kind": "curve_extrusion",
+        "curve_id": "negative-writer-1-124",
+        "direction": [
+          0.0,
+          0.0,
+          0.375
+        ]
+      },
+      "outer_loop": "negative-writer-4-364",
+      "inner_loops": [],
+      "reversed": false
+    },
+    {
+      "id": "negative-writer-2-202",
+      "surface": {
+        "kind": "curve_extrusion",
+        "curve_id": "negative-writer-1-124",
+        "direction": [
+          0.0,
+          0.0,
+          0.375
+        ]
+      },
+      "outer_loop": "negative-writer-4-365",
+      "inner_loops": [],
+      "reversed": false
+    },
+    {
+      "id": "negative-writer-4-371",
+      "surface": {
+        "kind": "curve_extrusion",
+        "curve_id": "negative-writer-3-280",
+        "direction": [
+          0.0,
+          0.0,
+          0.125
+        ]
+      },
+      "outer_loop": "negative-writer-4-366",
+      "inner_loops": [],
+      "reversed": false
+    },
+    {
+      "id": "negative-writer-4-372",
+      "surface": {
+        "kind": "curve_extrusion",
+        "curve_id": "negative-writer-3-280",
+        "direction": [
+          0.0,
+          0.0,
+          0.125
+        ]
+      },
+      "outer_loop": "negative-writer-4-367",
+      "inner_loops": [],
+      "reversed": false
+    },
+    {
+      "id": "negative-writer-4-373",
+      "surface": {
+        "kind": "curve_extrusion",
+        "curve_id": "negative-writer-3-280",
+        "direction": [
+          0.0,
+          0.0,
+          0.125
+        ]
+      },
+      "outer_loop": "negative-writer-4-368",
+      "inner_loops": [],
+      "reversed": false
+    },
+    {
+      "id": "negative-writer-4-374",
+      "surface": {
+        "kind": "curve_extrusion",
+        "curve_id": "negative-writer-3-280",
+        "direction": [
+          0.0,
+          0.0,
+          0.125
+        ]
+      },
+      "outer_loop": "negative-writer-4-369",
+      "inner_loops": [],
+      "reversed": false
+    },
+    {
+      "id": "negative-writer-4-375",
+      "plane": {
+        "origin": [
+          4.0,
+          0.0,
+          1.625
+        ],
+        "u_axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "v_axis": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "outer_loop": "negative-writer-4-370",
+      "inner_loops": [],
+      "reversed": false
+    }
+  ],
+  "shells": [
+    {
+      "id": "body_28d61519-8356-4c1a-9201-f296d91e76e6",
+      "faces": [
+        "body_22f32385-d9f4-453b-860a-1a6c363c2c24",
+        "body_8510a7e4-9b1c-49d0-984e-395514af0fe7",
+        "body_d965d079-3eeb-4078-b0ca-f1fe190a3a61",
+        "negative-writer-0-62",
+        "negative-writer-2-202",
+        "negative-writer-4-374",
+        "negative-writer-4-375",
+        "negative-writer-4-372",
+        "negative-writer-2-200",
+        "negative-writer-0-60",
+        "body_41335258-260c-44e0-a12c-3ad26ec0a943",
+        "negative-writer-4-373",
+        "negative-writer-4-371",
+        "negative-writer-2-199",
+        "negative-writer-2-201",
+        "negative-writer-0-59",
+        "negative-writer-0-61",
+        "body_bc1775af-7314-4a93-a056-c486be323c97",
+        "body_b0c8f0cd-81f1-4898-8bc6-9e6e5fefe864",
+        "body_03237bcc-6096-4cec-97de-299542e5d1ec",
+        "body_46017364-abfe-4187-afd9-5add8ffef5a8",
+        "body_bbb404c9-8afa-4490-9af8-e56301399809"
+      ],
+      "closed": true
+    }
+  ],
+  "solids": [
+    {
+      "id": "body_5d4e2958-86db-49a8-9fec-497fdd72c223",
+      "outer_shell": "body_28d61519-8356-4c1a-9201-f296d91e76e6",
+      "inner_shells": []
+    }
+  ],
+  "pcurves": [
+    {
+      "face_id": "body_22f32385-d9f4-453b-860a-1a6c363c2c24",
+      "loop_id": "negative-writer-4-349",
+      "edge_index": 0,
+      "edge_id": "negative-writer-4-305",
+      "origin": [
+        0.0,
+        0.0
+      ],
+      "direction": [
+        1.0,
+        0.0
+      ],
+      "parameter_range": [
+        0.0,
+        1.5707964
+      ]
+    },
+    {
+      "face_id": "body_22f32385-d9f4-453b-860a-1a6c363c2c24",
+      "loop_id": "negative-writer-4-349",
+      "edge_index": 1,
+      "edge_id": "negative-writer-4-306",
+      "origin": [
+        1.5707964,
+        0.0
+      ],
+      "direction": [
+        0.0,
+        1.0
+      ],
+      "parameter_range": [
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "face_id": "body_22f32385-d9f4-453b-860a-1a6c363c2c24",
+      "loop_id": "negative-writer-4-349",
+      "edge_index": 2,
+      "edge_id": "negative-writer-4-307",
+      "origin": [
+        0.0,
+        1.0
+      ],
+      "direction": [
+        1.0,
+        0.0
+      ],
+      "parameter_range": [
+        0.0,
+        1.5707964
+      ]
+    },
+    {
+      "face_id": "body_22f32385-d9f4-453b-860a-1a6c363c2c24",
+      "loop_id": "negative-writer-4-349",
+      "edge_index": 3,
+      "edge_id": "negative-writer-4-308",
+      "origin": [
+        0.0,
+        0.0
+      ],
+      "direction": [
+        0.0,
+        1.0
+      ],
+      "parameter_range": [
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "face_id": "body_46017364-abfe-4187-afd9-5add8ffef5a8",
+      "loop_id": "negative-writer-4-350",
+      "edge_index": 0,
+      "edge_id": "negative-writer-4-309",
+      "origin": [
+        0.0,
+        0.0
+      ],
+      "direction": [
+        1.0,
+        0.0
+      ],
+      "parameter_range": [
+        1.5707964,
+        3.1415927
+      ]
+    },
+    {
+      "face_id": "body_46017364-abfe-4187-afd9-5add8ffef5a8",
+      "loop_id": "negative-writer-4-350",
+      "edge_index": 1,
+      "edge_id": "negative-writer-4-310",
+      "origin": [
+        3.1415927,
+        0.0
+      ],
+      "direction": [
+        0.0,
+        1.0
+      ],
+      "parameter_range": [
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "face_id": "body_46017364-abfe-4187-afd9-5add8ffef5a8",
+      "loop_id": "negative-writer-4-350",
+      "edge_index": 2,
+      "edge_id": "negative-writer-4-311",
+      "origin": [
+        0.0,
+        1.0
+      ],
+      "direction": [
+        1.0,
+        0.0
+      ],
+      "parameter_range": [
+        1.5707964,
+        3.1415927
+      ]
+    },
+    {
+      "face_id": "body_46017364-abfe-4187-afd9-5add8ffef5a8",
+      "loop_id": "negative-writer-4-350",
+      "edge_index": 3,
+      "edge_id": "negative-writer-4-306",
+      "origin": [
+        1.5707964,
+        0.0
+      ],
+      "direction": [
+        0.0,
+        1.0
+      ],
+      "parameter_range": [
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "face_id": "body_b0c8f0cd-81f1-4898-8bc6-9e6e5fefe864",
+      "loop_id": "negative-writer-4-351",
+      "edge_index": 0,
+      "edge_id": "negative-writer-4-312",
+      "origin": [
+        0.0,
+        0.0
+      ],
+      "direction": [
+        1.0,
+        0.0
+      ],
+      "parameter_range": [
+        3.1415927,
+        4.712389
+      ]
+    },
+    {
+      "face_id": "body_b0c8f0cd-81f1-4898-8bc6-9e6e5fefe864",
+      "loop_id": "negative-writer-4-351",
+      "edge_index": 1,
+      "edge_id": "negative-writer-4-313",
+      "origin": [
+        4.712389,
+        0.0
+      ],
+      "direction": [
+        0.0,
+        1.0
+      ],
+      "parameter_range": [
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "face_id": "body_b0c8f0cd-81f1-4898-8bc6-9e6e5fefe864",
+      "loop_id": "negative-writer-4-351",
+      "edge_index": 2,
+      "edge_id": "negative-writer-4-314",
+      "origin": [
+        0.0,
+        1.0
+      ],
+      "direction": [
+        1.0,
+        0.0
+      ],
+      "parameter_range": [
+        3.1415927,
+        4.712389
+      ]
+    },
+    {
+      "face_id": "body_b0c8f0cd-81f1-4898-8bc6-9e6e5fefe864",
+      "loop_id": "negative-writer-4-351",
+      "edge_index": 3,
+      "edge_id": "negative-writer-4-310",
+      "origin": [
+        3.1415927,
+        0.0
+      ],
+      "direction": [
+        0.0,
+        1.0
+      ],
+      "parameter_range": [
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "face_id": "body_8510a7e4-9b1c-49d0-984e-395514af0fe7",
+      "loop_id": "negative-writer-4-352",
+      "edge_index": 0,
+      "edge_id": "negative-writer-4-315",
+      "origin": [
+        0.0,
+        0.0
+      ],
+      "direction": [
+        1.0,
+        0.0
+      ],
+      "parameter_range": [
+        4.712389,
+        6.2831855
+      ]
+    },
+    {
+      "face_id": "body_8510a7e4-9b1c-49d0-984e-395514af0fe7",
+      "loop_id": "negative-writer-4-352",
+      "edge_index": 1,
+      "edge_id": "negative-writer-4-308",
+      "origin": [
+        6.2831855,
+        0.0
+      ],
+      "direction": [
+        0.0,
+        1.0
+      ],
+      "parameter_range": [
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "face_id": "body_8510a7e4-9b1c-49d0-984e-395514af0fe7",
+      "loop_id": "negative-writer-4-352",
+      "edge_index": 2,
+      "edge_id": "negative-writer-4-316",
+      "origin": [
+        0.0,
+        1.0
+      ],
+      "direction": [
+        1.0,
+        0.0
+      ],
+      "parameter_range": [
+        4.712389,
+        6.2831855
+      ]
+    },
+    {
+      "face_id": "body_8510a7e4-9b1c-49d0-984e-395514af0fe7",
+      "loop_id": "negative-writer-4-352",
+      "edge_index": 3,
+      "edge_id": "negative-writer-4-313",
+      "origin": [
+        4.712389,
+        0.0
+      ],
+      "direction": [
+        0.0,
+        1.0
+      ],
+      "parameter_range": [
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "face_id": "body_bbb404c9-8afa-4490-9af8-e56301399809",
+      "loop_id": "negative-writer-4-353",
+      "edge_index": 0,
+      "edge_id": "negative-writer-4-305",
+      "projection": "native_planar",
+      "parameter_range": [
+        0.0,
+        1.5707964
+      ]
+    },
+    {
+      "face_id": "body_bbb404c9-8afa-4490-9af8-e56301399809",
+      "loop_id": "negative-writer-4-353",
+      "edge_index": 1,
+      "edge_id": "negative-writer-4-309",
+      "projection": "native_planar",
+      "parameter_range": [
+        1.5707964,
+        3.1415927
+      ]
+    },
+    {
+      "face_id": "body_bbb404c9-8afa-4490-9af8-e56301399809",
+      "loop_id": "negative-writer-4-353",
+      "edge_index": 2,
+      "edge_id": "negative-writer-4-312",
+      "projection": "native_planar",
+      "parameter_range": [
+        3.1415927,
+        4.712389
+      ]
+    },
+    {
+      "face_id": "body_bbb404c9-8afa-4490-9af8-e56301399809",
+      "loop_id": "negative-writer-4-353",
+      "edge_index": 3,
+      "edge_id": "negative-writer-4-315",
+      "projection": "native_planar",
+      "parameter_range": [
+        4.712389,
+        6.2831855
+      ]
+    },
+    {
+      "face_id": "body_bc1775af-7314-4a93-a056-c486be323c97",
+      "loop_id": "negative-writer-4-354",
+      "edge_index": 0,
+      "edge_id": "negative-writer-4-317",
+      "origin": [
+        0.0,
+        0.5
+      ],
+      "direction": [
+        1.0,
+        0.0
+      ],
+      "parameter_range": [
+        3.1415927,
+        4.712389
+      ]
+    },
+    {
+      "face_id": "body_bc1775af-7314-4a93-a056-c486be323c97",
+      "loop_id": "negative-writer-4-354",
+      "edge_index": 1,
+      "edge_id": "negative-writer-4-318",
+      "origin": [
+        3.1415927,
+        0.0
+      ],
+      "direction": [
+        0.0,
+        1.0
+      ],
+      "parameter_range": [
+        0.0,
+        0.5
+      ]
+    },
+    {
+      "face_id": "body_bc1775af-7314-4a93-a056-c486be323c97",
+      "loop_id": "negative-writer-4-354",
+      "edge_index": 2,
+      "edge_id": "negative-writer-4-314",
+      "origin": [
+        0.0,
+        0.0
+      ],
+      "direction": [
+        1.0,
+        0.0
+      ],
+      "parameter_range": [
+        3.1415927,
+        4.712389
+      ]
+    },
+    {
+      "face_id": "body_bc1775af-7314-4a93-a056-c486be323c97",
+      "loop_id": "negative-writer-4-354",
+      "edge_index": 3,
+      "edge_id": "negative-writer-4-319",
+      "origin": [
+        4.712389,
+        0.0
+      ],
+      "direction": [
+        0.0,
+        1.0
+      ],
+      "parameter_range": [
+        0.0,
+        0.5
+      ]
+    },
+    {
+      "face_id": "body_03237bcc-6096-4cec-97de-299542e5d1ec",
+      "loop_id": "negative-writer-4-355",
+      "edge_index": 0,
+      "edge_id": "negative-writer-4-320",
+      "origin": [
+        0.0,
+        0.5
+      ],
+      "direction": [
+        1.0,
+        0.0
+      ],
+      "parameter_range": [
+        0.0,
+        1.5707964
+      ]
+    },
+    {
+      "face_id": "body_03237bcc-6096-4cec-97de-299542e5d1ec",
+      "loop_id": "negative-writer-4-355",
+      "edge_index": 1,
+      "edge_id": "negative-writer-4-321",
+      "origin": [
+        0.0,
+        0.0
+      ],
+      "direction": [
+        0.0,
+        1.0
+      ],
+      "parameter_range": [
+        0.0,
+        0.5
+      ]
+    },
+    {
+      "face_id": "body_03237bcc-6096-4cec-97de-299542e5d1ec",
+      "loop_id": "negative-writer-4-355",
+      "edge_index": 2,
+      "edge_id": "negative-writer-4-307",
+      "origin": [
+        0.0,
+        0.0
+      ],
+      "direction": [
+        1.0,
+        0.0
+      ],
+      "parameter_range": [
+        0.0,
+        1.5707964
+      ]
+    },
+    {
+      "face_id": "body_03237bcc-6096-4cec-97de-299542e5d1ec",
+      "loop_id": "negative-writer-4-355",
+      "edge_index": 3,
+      "edge_id": "negative-writer-4-322",
+      "origin": [
+        1.5707964,
+        0.0
+      ],
+      "direction": [
+        0.0,
+        1.0
+      ],
+      "parameter_range": [
+        0.0,
+        0.5
+      ]
+    },
+    {
+      "face_id": "body_41335258-260c-44e0-a12c-3ad26ec0a943",
+      "loop_id": "negative-writer-4-356",
+      "edge_index": 0,
+      "edge_id": "negative-writer-4-323",
+      "origin": [
+        0.0,
+        0.5
+      ],
+      "direction": [
+        1.0,
+        0.0
+      ],
+      "parameter_range": [
+        1.5707964,
+        3.1415925
+      ]
+    },
+    {
+      "face_id": "body_41335258-260c-44e0-a12c-3ad26ec0a943",
+      "loop_id": "negative-writer-4-356",
+      "edge_index": 1,
+      "edge_id": "negative-writer-4-322",
+      "origin": [
+        1.5707964,
+        0.0
+      ],
+      "direction": [
+        0.0,
+        1.0
+      ],
+      "parameter_range": [
+        0.0,
+        0.5
+      ]
+    },
+    {
+      "face_id": "body_41335258-260c-44e0-a12c-3ad26ec0a943",
+      "loop_id": "negative-writer-4-356",
+      "edge_index": 2,
+      "edge_id": "negative-writer-4-311",
+      "origin": [
+        0.0,
+        0.0
+      ],
+      "direction": [
+        1.0,
+        0.0
+      ],
+      "parameter_range": [
+        1.5707964,
+        3.1415927
+      ]
+    },
+    {
+      "face_id": "body_41335258-260c-44e0-a12c-3ad26ec0a943",
+      "loop_id": "negative-writer-4-356",
+      "edge_index": 3,
+      "edge_id": "negative-writer-4-318",
+      "origin": [
+        3.1415927,
+        0.0
+      ],
+      "direction": [
+        0.0,
+        1.0
+      ],
+      "parameter_range": [
+        0.0,
+        0.5
+      ]
+    },
+    {
+      "face_id": "body_d965d079-3eeb-4078-b0ca-f1fe190a3a61",
+      "loop_id": "negative-writer-4-357",
+      "edge_index": 0,
+      "edge_id": "negative-writer-4-324",
+      "origin": [
+        0.0,
+        0.5
+      ],
+      "direction": [
+        1.0,
+        0.0
+      ],
+      "parameter_range": [
+        4.712389,
+        6.2831855
+      ]
+    },
+    {
+      "face_id": "body_d965d079-3eeb-4078-b0ca-f1fe190a3a61",
+      "loop_id": "negative-writer-4-357",
+      "edge_index": 1,
+      "edge_id": "negative-writer-4-319",
+      "origin": [
+        4.712389,
+        0.0
+      ],
+      "direction": [
+        0.0,
+        1.0
+      ],
+      "parameter_range": [
+        0.0,
+        0.5
+      ]
+    },
+    {
+      "face_id": "body_d965d079-3eeb-4078-b0ca-f1fe190a3a61",
+      "loop_id": "negative-writer-4-357",
+      "edge_index": 2,
+      "edge_id": "negative-writer-4-316",
+      "origin": [
+        0.0,
+        0.0
+      ],
+      "direction": [
+        1.0,
+        0.0
+      ],
+      "parameter_range": [
+        4.712389,
+        6.2831855
+      ]
+    },
+    {
+      "face_id": "body_d965d079-3eeb-4078-b0ca-f1fe190a3a61",
+      "loop_id": "negative-writer-4-357",
+      "edge_index": 3,
+      "edge_id": "negative-writer-4-321",
+      "origin": [
+        6.2831855,
+        0.0
+      ],
+      "direction": [
+        0.0,
+        1.0
+      ],
+      "parameter_range": [
+        0.0,
+        0.5
+      ]
+    },
+    {
+      "face_id": "negative-writer-0-61",
+      "loop_id": "negative-writer-4-358",
+      "edge_index": 0,
+      "edge_id": "negative-writer-4-325",
+      "origin": [
+        0.0,
+        0.5
+      ],
+      "direction": [
+        1.0,
+        0.0
+      ],
+      "parameter_range": [
+        3.1415927,
+        4.712389
+      ]
+    },
+    {
+      "face_id": "negative-writer-0-61",
+      "loop_id": "negative-writer-4-358",
+      "edge_index": 1,
+      "edge_id": "negative-writer-4-326",
+      "origin": [
+        3.1415927,
+        0.0
+      ],
+      "direction": [
+        0.0,
+        1.0
+      ],
+      "parameter_range": [
+        0.0,
+        0.5
+      ]
+    },
+    {
+      "face_id": "negative-writer-0-61",
+      "loop_id": "negative-writer-4-358",
+      "edge_index": 2,
+      "edge_id": "negative-writer-4-317",
+      "origin": [
+        0.0,
+        0.0
+      ],
+      "direction": [
+        1.0,
+        0.0
+      ],
+      "parameter_range": [
+        3.1415927,
+        4.712389
+      ]
+    },
+    {
+      "face_id": "negative-writer-0-61",
+      "loop_id": "negative-writer-4-358",
+      "edge_index": 3,
+      "edge_id": "negative-writer-4-327",
+      "origin": [
+        4.712389,
+        0.0
+      ],
+      "direction": [
+        0.0,
+        1.0
+      ],
+      "parameter_range": [
+        0.0,
+        0.5
+      ]
+    },
+    {
+      "face_id": "negative-writer-0-59",
+      "loop_id": "negative-writer-4-359",
+      "edge_index": 0,
+      "edge_id": "negative-writer-4-328",
+      "origin": [
+        0.0,
+        0.5
+      ],
+      "direction": [
+        1.0,
+        0.0
+      ],
+      "parameter_range": [
+        0.0,
+        1.5707964
+      ]
+    },
+    {
+      "face_id": "negative-writer-0-59",
+      "loop_id": "negative-writer-4-359",
+      "edge_index": 1,
+      "edge_id": "negative-writer-4-329",
+      "origin": [
+        0.0,
+        0.0
+      ],
+      "direction": [
+        0.0,
+        1.0
+      ],
+      "parameter_range": [
+        0.0,
+        0.5
+      ]
+    },
+    {
+      "face_id": "negative-writer-0-59",
+      "loop_id": "negative-writer-4-359",
+      "edge_index": 2,
+      "edge_id": "negative-writer-4-320",
+      "origin": [
+        0.0,
+        0.0
+      ],
+      "direction": [
+        1.0,
+        0.0
+      ],
+      "parameter_range": [
+        0.0,
+        1.5707964
+      ]
+    },
+    {
+      "face_id": "negative-writer-0-59",
+      "loop_id": "negative-writer-4-359",
+      "edge_index": 3,
+      "edge_id": "negative-writer-4-330",
+      "origin": [
+        1.5707964,
+        0.0
+      ],
+      "direction": [
+        0.0,
+        1.0
+      ],
+      "parameter_range": [
+        0.0,
+        0.5
+      ]
+    },
+    {
+      "face_id": "negative-writer-0-60",
+      "loop_id": "negative-writer-4-360",
+      "edge_index": 0,
+      "edge_id": "negative-writer-4-331",
+      "origin": [
+        0.0,
+        0.5
+      ],
+      "direction": [
+        1.0,
+        0.0
+      ],
+      "parameter_range": [
+        1.5707964,
+        3.1415925
+      ]
+    },
+    {
+      "face_id": "negative-writer-0-60",
+      "loop_id": "negative-writer-4-360",
+      "edge_index": 1,
+      "edge_id": "negative-writer-4-330",
+      "origin": [
+        1.5707964,
+        0.0
+      ],
+      "direction": [
+        0.0,
+        1.0
+      ],
+      "parameter_range": [
+        0.0,
+        0.5
+      ]
+    },
+    {
+      "face_id": "negative-writer-0-60",
+      "loop_id": "negative-writer-4-360",
+      "edge_index": 2,
+      "edge_id": "negative-writer-4-323",
+      "origin": [
+        0.0,
+        0.0
+      ],
+      "direction": [
+        1.0,
+        0.0
+      ],
+      "parameter_range": [
+        1.5707964,
+        3.1415925
+      ]
+    },
+    {
+      "face_id": "negative-writer-0-60",
+      "loop_id": "negative-writer-4-360",
+      "edge_index": 3,
+      "edge_id": "negative-writer-4-326",
+      "origin": [
+        3.1415925,
+        0.0
+      ],
+      "direction": [
+        0.0,
+        1.0
+      ],
+      "parameter_range": [
+        0.0,
+        0.5
+      ]
+    },
+    {
+      "face_id": "negative-writer-0-62",
+      "loop_id": "negative-writer-4-361",
+      "edge_index": 0,
+      "edge_id": "negative-writer-4-332",
+      "origin": [
+        0.0,
+        0.5
+      ],
+      "direction": [
+        1.0,
+        0.0
+      ],
+      "parameter_range": [
+        4.712389,
+        6.2831855
+      ]
+    },
+    {
+      "face_id": "negative-writer-0-62",
+      "loop_id": "negative-writer-4-361",
+      "edge_index": 1,
+      "edge_id": "negative-writer-4-327",
+      "origin": [
+        4.712389,
+        0.0
+      ],
+      "direction": [
+        0.0,
+        1.0
+      ],
+      "parameter_range": [
+        0.0,
+        0.5
+      ]
+    },
+    {
+      "face_id": "negative-writer-0-62",
+      "loop_id": "negative-writer-4-361",
+      "edge_index": 2,
+      "edge_id": "negative-writer-4-324",
+      "origin": [
+        0.0,
+        0.0
+      ],
+      "direction": [
+        1.0,
+        0.0
+      ],
+      "parameter_range": [
+        4.712389,
+        6.2831855
+      ]
+    },
+    {
+      "face_id": "negative-writer-0-62",
+      "loop_id": "negative-writer-4-361",
+      "edge_index": 3,
+      "edge_id": "negative-writer-4-329",
+      "origin": [
+        6.2831855,
+        0.0
+      ],
+      "direction": [
+        0.0,
+        1.0
+      ],
+      "parameter_range": [
+        0.0,
+        0.5
+      ]
+    },
+    {
+      "face_id": "negative-writer-2-201",
+      "loop_id": "negative-writer-4-362",
+      "edge_index": 0,
+      "edge_id": "negative-writer-4-333",
+      "origin": [
+        0.0,
+        0.33333334
+      ],
+      "direction": [
+        1.0,
+        0.0
+      ],
+      "parameter_range": [
+        3.1415927,
+        4.712389
+      ]
+    },
+    {
+      "face_id": "negative-writer-2-201",
+      "loop_id": "negative-writer-4-362",
+      "edge_index": 1,
+      "edge_id": "negative-writer-4-334",
+      "origin": [
+        3.1415927,
+        0.0
+      ],
+      "direction": [
+        0.0,
+        1.0
+      ],
+      "parameter_range": [
+        0.0,
+        0.33333334
+      ]
+    },
+    {
+      "face_id": "negative-writer-2-201",
+      "loop_id": "negative-writer-4-362",
+      "edge_index": 2,
+      "edge_id": "negative-writer-4-325",
+      "origin": [
+        0.0,
+        0.0
+      ],
+      "direction": [
+        1.0,
+        0.0
+      ],
+      "parameter_range": [
+        3.1415927,
+        4.712389
+      ]
+    },
+    {
+      "face_id": "negative-writer-2-201",
+      "loop_id": "negative-writer-4-362",
+      "edge_index": 3,
+      "edge_id": "negative-writer-4-335",
+      "origin": [
+        4.712389,
+        0.0
+      ],
+      "direction": [
+        0.0,
+        1.0
+      ],
+      "parameter_range": [
+        0.0,
+        0.33333334
+      ]
+    },
+    {
+      "face_id": "negative-writer-2-199",
+      "loop_id": "negative-writer-4-363",
+      "edge_index": 0,
+      "edge_id": "negative-writer-4-336",
+      "origin": [
+        0.0,
+        0.33333334
+      ],
+      "direction": [
+        1.0,
+        0.0
+      ],
+      "parameter_range": [
+        0.0,
+        1.5707964
+      ]
+    },
+    {
+      "face_id": "negative-writer-2-199",
+      "loop_id": "negative-writer-4-363",
+      "edge_index": 1,
+      "edge_id": "negative-writer-4-337",
+      "origin": [
+        0.0,
+        0.0
+      ],
+      "direction": [
+        0.0,
+        1.0
+      ],
+      "parameter_range": [
+        0.0,
+        0.33333334
+      ]
+    },
+    {
+      "face_id": "negative-writer-2-199",
+      "loop_id": "negative-writer-4-363",
+      "edge_index": 2,
+      "edge_id": "negative-writer-4-328",
+      "origin": [
+        0.0,
+        0.0
+      ],
+      "direction": [
+        1.0,
+        0.0
+      ],
+      "parameter_range": [
+        0.0,
+        1.5707964
+      ]
+    },
+    {
+      "face_id": "negative-writer-2-199",
+      "loop_id": "negative-writer-4-363",
+      "edge_index": 3,
+      "edge_id": "negative-writer-4-338",
+      "origin": [
+        1.5707964,
+        0.0
+      ],
+      "direction": [
+        0.0,
+        1.0
+      ],
+      "parameter_range": [
+        0.0,
+        0.33333334
+      ]
+    },
+    {
+      "face_id": "negative-writer-2-200",
+      "loop_id": "negative-writer-4-364",
+      "edge_index": 0,
+      "edge_id": "negative-writer-4-339",
+      "origin": [
+        0.0,
+        0.33333334
+      ],
+      "direction": [
+        1.0,
+        0.0
+      ],
+      "parameter_range": [
+        1.5707964,
+        3.1415925
+      ]
+    },
+    {
+      "face_id": "negative-writer-2-200",
+      "loop_id": "negative-writer-4-364",
+      "edge_index": 1,
+      "edge_id": "negative-writer-4-338",
+      "origin": [
+        1.5707964,
+        0.0
+      ],
+      "direction": [
+        0.0,
+        1.0
+      ],
+      "parameter_range": [
+        0.0,
+        0.33333334
+      ]
+    },
+    {
+      "face_id": "negative-writer-2-200",
+      "loop_id": "negative-writer-4-364",
+      "edge_index": 2,
+      "edge_id": "negative-writer-4-331",
+      "origin": [
+        0.0,
+        0.0
+      ],
+      "direction": [
+        1.0,
+        0.0
+      ],
+      "parameter_range": [
+        1.5707964,
+        3.1415925
+      ]
+    },
+    {
+      "face_id": "negative-writer-2-200",
+      "loop_id": "negative-writer-4-364",
+      "edge_index": 3,
+      "edge_id": "negative-writer-4-334",
+      "origin": [
+        3.1415925,
+        0.0
+      ],
+      "direction": [
+        0.0,
+        1.0
+      ],
+      "parameter_range": [
+        0.0,
+        0.33333334
+      ]
+    },
+    {
+      "face_id": "negative-writer-2-202",
+      "loop_id": "negative-writer-4-365",
+      "edge_index": 0,
+      "edge_id": "negative-writer-4-340",
+      "origin": [
+        0.0,
+        0.33333334
+      ],
+      "direction": [
+        1.0,
+        0.0
+      ],
+      "parameter_range": [
+        4.712389,
+        6.2831855
+      ]
+    },
+    {
+      "face_id": "negative-writer-2-202",
+      "loop_id": "negative-writer-4-365",
+      "edge_index": 1,
+      "edge_id": "negative-writer-4-335",
+      "origin": [
+        4.712389,
+        0.0
+      ],
+      "direction": [
+        0.0,
+        1.0
+      ],
+      "parameter_range": [
+        0.0,
+        0.33333334
+      ]
+    },
+    {
+      "face_id": "negative-writer-2-202",
+      "loop_id": "negative-writer-4-365",
+      "edge_index": 2,
+      "edge_id": "negative-writer-4-332",
+      "origin": [
+        0.0,
+        0.0
+      ],
+      "direction": [
+        1.0,
+        0.0
+      ],
+      "parameter_range": [
+        4.712389,
+        6.2831855
+      ]
+    },
+    {
+      "face_id": "negative-writer-2-202",
+      "loop_id": "negative-writer-4-365",
+      "edge_index": 3,
+      "edge_id": "negative-writer-4-337",
+      "origin": [
+        6.2831855,
+        0.0
+      ],
+      "direction": [
+        0.0,
+        1.0
+      ],
+      "parameter_range": [
+        0.0,
+        0.33333334
+      ]
+    },
+    {
+      "face_id": "negative-writer-4-371",
+      "loop_id": "negative-writer-4-366",
+      "edge_index": 0,
+      "edge_id": "negative-writer-4-336",
+      "origin": [
+        0.0,
+        0.0
+      ],
+      "direction": [
+        1.0,
+        0.0
+      ],
+      "parameter_range": [
+        0.0,
+        1.5707964
+      ]
+    },
+    {
+      "face_id": "negative-writer-4-371",
+      "loop_id": "negative-writer-4-366",
+      "edge_index": 1,
+      "edge_id": "negative-writer-4-341",
+      "origin": [
+        1.5707964,
+        0.0
+      ],
+      "direction": [
+        0.0,
+        1.0
+      ],
+      "parameter_range": [
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "face_id": "negative-writer-4-371",
+      "loop_id": "negative-writer-4-366",
+      "edge_index": 2,
+      "edge_id": "negative-writer-4-342",
+      "origin": [
+        0.0,
+        1.0
+      ],
+      "direction": [
+        1.0,
+        0.0
+      ],
+      "parameter_range": [
+        0.0,
+        1.5707964
+      ]
+    },
+    {
+      "face_id": "negative-writer-4-371",
+      "loop_id": "negative-writer-4-366",
+      "edge_index": 3,
+      "edge_id": "negative-writer-4-343",
+      "origin": [
+        0.0,
+        0.0
+      ],
+      "direction": [
+        0.0,
+        1.0
+      ],
+      "parameter_range": [
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "face_id": "negative-writer-4-372",
+      "loop_id": "negative-writer-4-367",
+      "edge_index": 0,
+      "edge_id": "negative-writer-4-339",
+      "origin": [
+        0.0,
+        0.0
+      ],
+      "direction": [
+        1.0,
+        0.0
+      ],
+      "parameter_range": [
+        1.5707964,
+        3.1415925
+      ]
+    },
+    {
+      "face_id": "negative-writer-4-372",
+      "loop_id": "negative-writer-4-367",
+      "edge_index": 1,
+      "edge_id": "negative-writer-4-344",
+      "origin": [
+        3.1415925,
+        0.0
+      ],
+      "direction": [
+        0.0,
+        1.0
+      ],
+      "parameter_range": [
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "face_id": "negative-writer-4-372",
+      "loop_id": "negative-writer-4-367",
+      "edge_index": 2,
+      "edge_id": "negative-writer-4-345",
+      "origin": [
+        0.0,
+        1.0
+      ],
+      "direction": [
+        1.0,
+        0.0
+      ],
+      "parameter_range": [
+        1.5707964,
+        3.1415925
+      ]
+    },
+    {
+      "face_id": "negative-writer-4-372",
+      "loop_id": "negative-writer-4-367",
+      "edge_index": 3,
+      "edge_id": "negative-writer-4-341",
+      "origin": [
+        1.5707964,
+        0.0
+      ],
+      "direction": [
+        0.0,
+        1.0
+      ],
+      "parameter_range": [
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "face_id": "negative-writer-4-373",
+      "loop_id": "negative-writer-4-368",
+      "edge_index": 0,
+      "edge_id": "negative-writer-4-333",
+      "origin": [
+        0.0,
+        0.0
+      ],
+      "direction": [
+        1.0,
+        0.0
+      ],
+      "parameter_range": [
+        3.1415927,
+        4.712389
+      ]
+    },
+    {
+      "face_id": "negative-writer-4-373",
+      "loop_id": "negative-writer-4-368",
+      "edge_index": 1,
+      "edge_id": "negative-writer-4-346",
+      "origin": [
+        4.712389,
+        0.0
+      ],
+      "direction": [
+        0.0,
+        1.0
+      ],
+      "parameter_range": [
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "face_id": "negative-writer-4-373",
+      "loop_id": "negative-writer-4-368",
+      "edge_index": 2,
+      "edge_id": "negative-writer-4-347",
+      "origin": [
+        0.0,
+        1.0
+      ],
+      "direction": [
+        1.0,
+        0.0
+      ],
+      "parameter_range": [
+        3.1415927,
+        4.712389
+      ]
+    },
+    {
+      "face_id": "negative-writer-4-373",
+      "loop_id": "negative-writer-4-368",
+      "edge_index": 3,
+      "edge_id": "negative-writer-4-344",
+      "origin": [
+        3.1415927,
+        0.0
+      ],
+      "direction": [
+        0.0,
+        1.0
+      ],
+      "parameter_range": [
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "face_id": "negative-writer-4-374",
+      "loop_id": "negative-writer-4-369",
+      "edge_index": 0,
+      "edge_id": "negative-writer-4-340",
+      "origin": [
+        0.0,
+        0.0
+      ],
+      "direction": [
+        1.0,
+        0.0
+      ],
+      "parameter_range": [
+        4.712389,
+        6.2831855
+      ]
+    },
+    {
+      "face_id": "negative-writer-4-374",
+      "loop_id": "negative-writer-4-369",
+      "edge_index": 1,
+      "edge_id": "negative-writer-4-343",
+      "origin": [
+        6.2831855,
+        0.0
+      ],
+      "direction": [
+        0.0,
+        1.0
+      ],
+      "parameter_range": [
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "face_id": "negative-writer-4-374",
+      "loop_id": "negative-writer-4-369",
+      "edge_index": 2,
+      "edge_id": "negative-writer-4-348",
+      "origin": [
+        0.0,
+        1.0
+      ],
+      "direction": [
+        1.0,
+        0.0
+      ],
+      "parameter_range": [
+        4.712389,
+        6.2831855
+      ]
+    },
+    {
+      "face_id": "negative-writer-4-374",
+      "loop_id": "negative-writer-4-369",
+      "edge_index": 3,
+      "edge_id": "negative-writer-4-346",
+      "origin": [
+        4.712389,
+        0.0
+      ],
+      "direction": [
+        0.0,
+        1.0
+      ],
+      "parameter_range": [
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "face_id": "negative-writer-4-375",
+      "loop_id": "negative-writer-4-370",
+      "edge_index": 0,
+      "edge_id": "negative-writer-4-342",
+      "projection": "native_planar",
+      "parameter_range": [
+        0.0,
+        1.5707964
+      ]
+    },
+    {
+      "face_id": "negative-writer-4-375",
+      "loop_id": "negative-writer-4-370",
+      "edge_index": 1,
+      "edge_id": "negative-writer-4-345",
+      "projection": "native_planar",
+      "parameter_range": [
+        1.5707964,
+        3.1415925
+      ]
+    },
+    {
+      "face_id": "negative-writer-4-375",
+      "loop_id": "negative-writer-4-370",
+      "edge_index": 2,
+      "edge_id": "negative-writer-4-347",
+      "projection": "native_planar",
+      "parameter_range": [
+        3.1415927,
+        4.712389
+      ]
+    },
+    {
+      "face_id": "negative-writer-4-375",
+      "loop_id": "negative-writer-4-370",
+      "edge_index": 3,
+      "edge_id": "negative-writer-4-348",
+      "projection": "native_planar",
+      "parameter_range": [
+        4.712389,
+        6.2831855
+      ]
+    }
+  ],
+  "roots": [
+    {
+      "kind": "solid",
+      "id": "body_5d4e2958-86db-49a8-9fec-497fdd72c223"
+    }
+  ],
+  "analytic_curves": [
+    {
+      "id": "body_4769da08-9e5d-4288-871c-23827031e352",
+      "center": [
+        4.0,
+        0.0,
+        0.0
+      ],
+      "normal": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "reference_direction": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "radius": 1.0,
+      "start_angle": 0.0,
+      "end_angle": 6.2831855
+    },
+    {
+      "id": "body_ccff4ea8-a77f-42e7-ba1a-af51daa4fb84",
+      "center": [
+        4.0,
+        0.0,
+        1.0
+      ],
+      "normal": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "reference_direction": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "radius": 1.0,
+      "start_angle": 0.0,
+      "end_angle": 6.2831855
+    },
+    {
+      "id": "body_d873d269-dfb3-40aa-8f34-b0fb7cfe7c7f",
+      "center": [
+        4.0,
+        0.0,
+        1.25
+      ],
+      "normal": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "reference_direction": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "radius": 1.0,
+      "start_angle": 0.0,
+      "end_angle": 6.2831855
+    },
+    {
+      "id": "negative-writer-1-124",
+      "center": [
+        4.0,
+        0.0,
+        1.375
+      ],
+      "normal": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "reference_direction": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "radius": 1.0,
+      "start_angle": 0.0,
+      "end_angle": 6.2831855
+    },
+    {
+      "id": "negative-writer-3-280",
+      "center": [
+        4.0,
+        0.0,
+        1.5
+      ],
+      "normal": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "reference_direction": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "radius": 1.0,
+      "start_angle": 0.0,
+      "end_angle": 6.2831855
+    },
+    {
+      "id": "negative-writer-4-376",
+      "center": [
+        4.0,
+        0.0,
+        1.625
+      ],
+      "normal": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "reference_direction": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "radius": 1.0,
+      "start_angle": 0.0,
+      "end_angle": 6.2831855
+    }
+  ]
+}

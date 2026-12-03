@@ -1,0 +1,5 @@
+# 由 Xor 单一源码导出；请在源仓库修改。
+"package" = { "name" = "rcmg-mesh", "version" = "0.1.0", "edition" = "2024", "license" = "MIT OR Apache-2.0", "authors" = ["RCMG Contributors"], "rust-version" = "1.94", "description" = "网格处理 - 半边结构、细分、简化、平滑", "repository" = "https://github.com/yszhao91/rcmg", "homepage" = "https://github.com/yszhao91/rcmg", "documentation" = "https://docs.rs/rcmg-mesh" }
+"dependencies" = { "rcmg-core" = { "version" = "0.1.0", "path" = "../rcmg-core" }, "rcmg-traits" = { "version" = "0.1.0", "path" = "../rcmg-traits" }, "rcmg-linalg" = { "version" = "0.1.0", "path" = "../rcmg-linalg" }, "rcmg-geometry" = { "version" = "0.1.0", "path" = "../rcmg-geometry" }, "spade" = { "version" = "=2.15.1", "default-features" = false } }
+"dev-dependencies" = { "approx" = { "version" = "0.5" } }
+"features" = { "default" = ["std"], "std" = ["spade/std"] }

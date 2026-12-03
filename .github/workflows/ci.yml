@@ -1,0 +1,43 @@
+name: Independent Rust and Web
+on: [push, pull_request]
+permissions:
+  contents: read
+env:
+  CARGO_INCREMENTAL: '0'
+  CARGO_TARGET_DIR: '${{ github.workspace }}/target'
+jobs:
+  contracts:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pinned Rust toolchain
+        run: |
+          rustup toolchain install 1.94.0 --profile minimal --target wasm32-unknown-unknown
+          rustup default 1.94.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Validate standalone example catalog
+        run: |
+          python tools/examples_catalog.py check --layout standalone
+      - name: Resolve each independent workspace once
+        run: |
+          cargo generate-lockfile
+          cargo generate-lockfile --manifest-path examples/oss-rcmg-rust/Cargo.toml
+      - name: Native contracts
+        run: |
+          cargo test --locked -p rcmg -p rcmg-ffi --no-default-features --features rcmg/algorithm,rcmg-ffi/javascript --lib
+          cargo test --locked --manifest-path examples/oss-rcmg-rust/Cargo.toml
+      - name: Web compile and explicit runtime
+        run: |
+          cargo check --locked -p rcmg --no-default-features --features geometry,algorithm,cad --lib --target wasm32-unknown-unknown
+          cargo build --locked -p rcmg-ffi --features javascript --target wasm32-unknown-unknown
+          cargo install wasm-bindgen-cli --version 0.2.118 --locked
+          wasm-bindgen target/wasm32-unknown-unknown/debug/rcmg_ffi.wasm --target nodejs --out-dir examples/oss-rcmg-web/pkg-node
+          node examples/oss-rcmg-web/check-node.mjs
+          node examples/oss-rcmg-web/check-demo.mjs
+          node examples/oss-rcmg-web/check-labs.mjs
+# 配置不是验收结果；UI/Renderer 的真实浏览器绘制与交互仍需独立执行。

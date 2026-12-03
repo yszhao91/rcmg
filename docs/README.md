@@ -1,0 +1,32 @@
+# RCMG 文档索引
+
+RCMG 提供数据结构和计算算法。查找接口先看源码与 Rustdoc；判断示例可用性先看验证证据；架构规划用于约束归属与演进，不能替代实现事实。
+
+| 需要什么 | 当前入口 | 内容边界 |
+| --- | --- | --- |
+| 快速接入 | [根 README](../README.md) | 定位、feature、Rust / WASM 最小调用 |
+| 按问题选模块 | [27 个子库分类](modules/README.md) | 每个子库的职责、源码入口及设计说明 |
+| 示例及完成度 | [统一示例目录](examples/catalog.json) | 唯一当前状态：用例、调用面、覆盖、待验项及证据引用 |
+| 平台与调用合同 | [Rust / Web 接入边界](WEB_AND_RUST_USAGE.md) | Rust/WASM 与显式 JS 绑定、宿主职责、复验方法 |
+| 查询具体 API | [API 速查](RCMG-API-REFERENCE.md)及对应 crate 的 `src/lib.rs` / Rustdoc | 速查不是完整 API 清单；签名和前置条件以源码为准 |
+| 增加或调整算法 | [专业架构规范](../RCMG_PROFESSIONAL_MATH_ARCHITECTURE.md)、[贡献指南](CONTRIBUTING.md)、[架构治理](ARCHITECTURE_GOVERNANCE.md) | 唯一归属、依赖和数值合同；其中规划项需另核实现 |
+
+## 状态与证据的归属
+
+README 和模块设计不再累积逐轮测试数、完成百分比或部署日志。示例状态统一维护在 `examples/catalog.json`，原始验收保留在其引用的 review / 日志中；新增例、已构建、实际执行、数值核对和线上部署分别记录，不互相代替。
+
+GitHub Pages 应消费同一目录，展示真实 WASM 调用及结果；没有演示的模块保留源码导航与明确边界，不制造占位成功状态。修改目录时同步实际入口和证据，不另建一套进度表。
+
+## 文档站框架
+
+2026-12-03 选定 [VitePress 稳定分支 1.6.4](https://vuejs.github.io/vitepress/v1/) 作为文档站框架。框架负责文档导航、主题、全文搜索及移动布局；Markdown 内容仍由本目录和根 README 单源维护，Rustdoc 继续生成 Rust API，`examples/catalog.json` 继续作为示例状态的唯一来源。
+
+选择依据是现有 Markdown 可以复用，内置[本地全文搜索](https://vuejs.github.io/vitepress/v1/reference/default-theme-search)，并可在 Markdown 中使用 [Vue 组件](https://vuejs.github.io/vitepress/v1/guide/using-vue)承载浏览器端 WASM/Canvas 演示。WASM 仍调用原 Rust 内核；部署按官方 [GitHub Pages 合同](https://vuejs.github.io/vitepress/v1/guide/deploy#github-pages)设置项目路径。
+
+VitePress 已接入原正文、目录和六类真实 WASM 实验，替换自建首页与导航。[构建说明](.vitepress/README.md)定义独立仓库布局、资源阶段与项目子路径；本地构建和交互验证不代表 Pages 已公开部署。历史材料不作为当前说明加入默认导航。
+
+## 历史材料
+
+[模块健康检查](MODULE-HEALTH-CHECK.md)及带 `REPORT`、`SUMMARY`、`COMPLETION`、`STAGE`、`AUDIT` 或 `需求书` 名称的旧文档用于追溯。当时的测试数、完成率和预测不得直接当作当前状态；以具体日期和原输入理解其结论。
+
+旧报告引用而现已不存在的临时比较稿不再补造。当前使用入口集中在本页、根 README、模块索引与统一示例目录；历史架构论证仍留在原文档中。

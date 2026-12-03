@@ -1,0 +1,5 @@
+# 由 Xor 单一源码导出；请在源仓库修改。
+"package" = { "name" = "rcmg-surface", "version" = "0.1.0", "edition" = "2024", "license" = "MIT OR Apache-2.0", "authors" = ["RCMG Contributors"], "rust-version" = "1.94", "description" = "曲面数学 - NURBS 曲面、细分曲面、隐式曲面", "repository" = "https://github.com/yszhao91/rcmg", "homepage" = "https://github.com/yszhao91/rcmg", "documentation" = "https://docs.rs/rcmg-surface" }
+"dependencies" = { "rcmg-core" = { "version" = "0.1.0", "path" = "../rcmg-core" }, "rcmg-traits" = { "version" = "0.1.0", "path" = "../rcmg-traits" }, "rcmg-linalg" = { "version" = "0.1.0", "path" = "../rcmg-linalg" }, "rcmg-curve" = { "version" = "0.1.0", "path" = "../rcmg-curve" }, "rcmg-spatial" = { "version" = "0.1.0", "path" = "../rcmg-spatial" } }
+"dev-dependencies" = { "approx" = { "version" = "0.5" } }
+"features" = { "default" = ["std"], "std" = [] }

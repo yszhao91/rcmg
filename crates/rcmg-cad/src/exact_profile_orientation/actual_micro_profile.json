@@ -1,0 +1,185 @@
+{
+  "origin": ".git/xor-evidence/xdm-new-face-pull-after-overlap-20261103-r1/probe-input.json",
+  "origin_sha256": "6c1a2ace512d074d891d0cf030579b40881ec0ca6490e3339debb1b797461568",
+  "meaning": "Only original P3 two micro Face stored/support/native bits; no model generation or endpoint renormalization",
+  "profiles": [
+    {
+      "case": "nominal25_false_positive_micro",
+      "face_id": "r7_cross_probe_nominal_y_zero_false_39",
+      "loop_id": "r7_cross_probe_nominal_y_zero_false_33",
+      "tolerance_bits": 925353388,
+      "edges": [
+        {
+          "source_name": "r7_cross_probe_nominal_y_zero_false_20",
+          "start_bits": [
+            3046113277,
+            0,
+            0
+          ],
+          "end_bits": [
+            3034578944,
+            3031433216,
+            0
+          ],
+          "line_start_bits": [
+            3196059664,
+            1040187360,
+            0
+          ],
+          "line_end_bits": [
+            1048575984,
+            3187671072,
+            0
+          ],
+          "range_bits": [
+            1056964560,
+            1056964604
+          ]
+        },
+        {
+          "source_name": "r7_cross_probe_nominal_y_zero_false_14",
+          "start_bits": [
+            3034578944,
+            3031433216,
+            0
+          ],
+          "end_bits": [
+            880803796,
+            0,
+            0
+          ],
+          "line_start_bits": [
+            3196059616,
+            3187671040,
+            0
+          ],
+          "line_end_bits": [
+            1048576016,
+            1040187408,
+            0
+          ],
+          "range_bits": [
+            1056964548,
+            1056964592
+          ]
+        },
+        {
+          "source_name": "r7_cross_probe_nominal_y_zero_false_24",
+          "start_bits": [
+            880803796,
+            0,
+            0
+          ],
+          "end_bits": [
+            3046113277,
+            0,
+            0
+          ],
+          "line_start_bits": [
+            3217031168,
+            0,
+            0
+          ],
+          "line_end_bits": [
+            1069547520,
+            0,
+            0
+          ],
+          "range_bits": [
+            1056964609,
+            1056964596
+          ]
+        }
+      ]
+    },
+    {
+      "case": "nominal25_true_positive_micro",
+      "face_id": "r7_cross_probe_nominal_y_zero_true_39",
+      "loop_id": "r7_cross_probe_nominal_y_zero_true_33",
+      "tolerance_bits": 925353388,
+      "edges": [
+        {
+          "source_name": "r7_cross_probe_nominal_y_zero_true_20",
+          "start_bits": [
+            3046113277,
+            0,
+            0
+          ],
+          "end_bits": [
+            3034578944,
+            3031433216,
+            0
+          ],
+          "line_start_bits": [
+            3196059664,
+            1040187360,
+            0
+          ],
+          "line_end_bits": [
+            1048575984,
+            3187671072,
+            0
+          ],
+          "range_bits": [
+            1056964560,
+            1056964604
+          ]
+        },
+        {
+          "source_name": "r7_cross_probe_nominal_y_zero_true_14",
+          "start_bits": [
+            3034578944,
+            3031433216,
+            0
+          ],
+          "end_bits": [
+            880803796,
+            0,
+            0
+          ],
+          "line_start_bits": [
+            3196059616,
+            3187671040,
+            0
+          ],
+          "line_end_bits": [
+            1048576016,
+            1040187408,
+            0
+          ],
+          "range_bits": [
+            1056964548,
+            1056964592
+          ]
+        },
+        {
+          "source_name": "r7_cross_probe_nominal_y_zero_true_24",
+          "start_bits": [
+            880803796,
+            0,
+            0
+          ],
+          "end_bits": [
+            3046113277,
+            0,
+            0
+          ],
+          "line_start_bits": [
+            1069547520,
+            0,
+            0
+          ],
+          "line_end_bits": [
+            3217031168,
+            0,
+            0
+          ],
+          "range_bits": [
+            1056964605,
+            1056964614
+          ]
+        }
+      ]
+    }
+  ]
+}

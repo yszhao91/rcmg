@@ -1,0 +1,5 @@
+# 由 Xor 单一源码导出；请在源仓库修改。
+"package" = { "name" = "rcmg-bim", "version" = "0.1.0", "edition" = "2024", "authors" = ["RCMG Contributors"], "description" = "BIM (Building Information Modeling) support for RCMG", "license" = "MIT OR Apache-2.0", "rust-version" = "1.94", "repository" = "https://github.com/yszhao91/rcmg", "homepage" = "https://github.com/yszhao91/rcmg", "documentation" = "https://docs.rs/rcmg-bim" }
+"dependencies" = { "rcmg-core" = { "version" = "0.1.0", "path" = "../rcmg-core" }, "rcmg-linalg" = { "version" = "0.1.0", "path" = "../rcmg-linalg" }, "rcmg-spatial" = { "version" = "0.1.0", "path" = "../rcmg-spatial" }, "rcmg-mesh" = { "version" = "0.1.0", "path" = "../rcmg-mesh" } }
+"dev-dependencies" = {  }
+"features" = { "default" = ["std"], "std" = [] }

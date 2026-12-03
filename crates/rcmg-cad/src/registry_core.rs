@@ -1,0 +1,26 @@
+// CAD 领域模块注册表。这里只声明模块，不实现业务逻辑。
+
+pub mod assembly;
+pub mod brep;
+pub mod chamfer;
+pub mod constraints;
+pub mod direct_edit;
+pub mod draft;
+pub mod drawing;
+pub mod features;
+pub mod features_parametric;
+pub mod features_parametric_extended;
+pub mod fillet;
+pub mod hole;
+pub mod loft;
+pub mod measurement;
+pub mod mesh_blend;
+pub mod mesh_draft;
+pub mod mesh_instance;
+pub mod mesh_split;
+pub mod mirror;
+pub mod parametric;
+pub mod pattern;
+pub mod rib;
+pub mod shell;
+pub mod sweep;

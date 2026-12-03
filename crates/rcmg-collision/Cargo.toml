@@ -1,0 +1,4 @@
+# 由 Xor 单一源码导出；请在源仓库修改。
+"package" = { "name" = "rcmg-collision", "version" = "0.1.0", "edition" = "2024", "license" = "MIT OR Apache-2.0", "authors" = ["RCMG Contributors"], "rust-version" = "1.94", "repository" = "https://github.com/yszhao91/rcmg", "homepage" = "https://github.com/yszhao91/rcmg", "documentation" = "https://docs.rs/rcmg-collision", "description" = "RCMG 通用碰撞检测算法" }
+"dependencies" = { "rcmg-core" = { "version" = "0.1.0", "path" = "../rcmg-core" }, "rcmg-geometry" = { "version" = "0.1.0", "path" = "../rcmg-geometry" }, "rcmg-spatial" = { "version" = "0.1.0", "path" = "../rcmg-spatial" } }
+"dev-dependencies" = {  }

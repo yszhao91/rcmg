@@ -1,0 +1,57 @@
+{
+  "version": 2,
+  "tolerance": 1e-05,
+  "vertices": [
+    {
+      "id": "body_6fe0439e-9058-4520-8ca4-feea1712250e",
+      "position": [
+        2.0,
+        -1.0,
+        0.0
+      ],
+      "tolerance": 1e-06
+    },
+    {
+      "id": "body_3f2849f1-d970-49dd-b0a5-c377321e2e7d",
+      "position": [
+        2.0,
+        1.0,
+        0.0
+      ],
+      "tolerance": 1e-06
+    }
+  ],
+  "edges": [
+    {
+      "id": "body_0cc1426b-3f91-4ac3-985e-e778ab72af82",
+      "start_vertex": "body_6fe0439e-9058-4520-8ca4-feea1712250e",
+      "end_vertex": "body_3f2849f1-d970-49dd-b0a5-c377321e2e7d",
+      "line_start": [
+        2.0,
+        -1.0,
+        0.0
+      ],
+      "line_end": [
+        2.0,
+        1.0,
+        0.0
+      ],
+      "parameter_range": [
+        0.0,
+        1.0
+      ],
+      "degenerate": false
+    }
+  ],
+  "loops": [],
+  "faces": [],
+  "shells": [],
+  "solids": [],
+  "pcurves": [],
+  "roots": [
+    {
+      "kind": "edge",
+      "id": "body_0cc1426b-3f91-4ac3-985e-e778ab72af82"
+    }
+  ]
+}

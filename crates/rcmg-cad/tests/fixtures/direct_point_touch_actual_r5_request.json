@@ -1,0 +1,36 @@
+{
+  "protocol": "xor.cad.command/v1",
+  "command": "entity.root.line.insert",
+  "arguments": {
+    "entity_reference": "entity_7fa306fb-1ec2-4c65-93f7-8e51407e534a",
+    "plane": {
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "u_axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "v_axis": [
+        0.0,
+        1.0,
+        0.0
+      ]
+    },
+    "start": [
+      0.25000072,
+      -0.124999285
+    ],
+    "end": [
+      -0.24999976,
+      -0.12499976
+    ],
+    "endpoint_vertices": [
+      "body_a9656400-f2ab-4460-84a7-3647055ba42f",
+      "body_026573a0-8522-4b7f-8501-9b96f16a853a"
+    ]
+  }
+}

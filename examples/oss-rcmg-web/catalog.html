@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="rcmg-catalog" content="../../docs/examples/catalog.json">
+<title>RCMG · 示例目录与完成进度</title><link rel="stylesheet" href="./labs.css"></head>
+<body><header><a href="./index.html">几何实验室</a><a href="./labs.html">数据与算法实验</a>
+<h1>示例目录与完成进度</h1><p>数据结构、算法 Owner 与演示入口。数据直接读取唯一目录，不手工重复维护完成率。</p></header>
+<main><p id="status" role="status">读取目录…</p><div id="counts" class="counts"></div>
+<details id="build-checks"><summary>共享构建身份、验证范围与未通过项</summary><pre></pre></details>
+<div class="filters"><input id="search" type="search" aria-label="搜索示例或模块" placeholder="名称、类型、算法或模块">
+<select id="category" aria-label="分类"><option value="">全部分类</option></select>
+<select id="stage" aria-label="验证阶段"><option value="">全部阶段</option><option value="visual_interaction">可视化已验</option><option value="pages_online">线上已验</option><option value="pending">尚待可视化</option></select></div>
+<h2>全部示例</h2><p id="visible-count" aria-live="polite"></p><div id="examples"></div>
+<h2>数据结构与算法分类</h2><p>列出各模块的代表性入口。无直接示例、未验阶段均明确显示；模块数量不是算法完成度。</p>
+<div id="modules" class="modules"></div></main><footer>源码存在、编译、运行、可视化和公网验收分别记录。每条结果只覆盖其 scope 所述输入与快照；原始验收路径保留，不将历史结果自动套到新代码。</footer>
+<script type="module" src="./catalog.mjs"></script></body></html>

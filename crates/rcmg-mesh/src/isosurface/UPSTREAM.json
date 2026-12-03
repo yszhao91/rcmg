@@ -1,0 +1,10 @@
+{
+  "repository": "https://github.com/pmneila/PyMCubes",
+  "commit": "649095092a629acdd1d9588d44d589ab7a9cae5b",
+  "path": "mcubes/src/marchingcubes.cpp",
+  "source_sha256": "a5a6c1bdbc436082abb0ce985ccf85d9f6db50c4f8c0e90edd6c0dd1d6ff14d3",
+  "license": "BSD-3-Clause",
+  "license_sha256": "56937745ea87d1c578c3cea1bcf02d9c489a49abad17906fd6bd79daa4460f19",
+  "extracted": "triangle_table[256][16], numeric entries identical; braces/type syntax translated to Rust",
+  "table_sha256": "d3f3177a5901e4d6e551dcffa59b4875c0ba7ef261ccfd965c4d37630590cefb"
+}

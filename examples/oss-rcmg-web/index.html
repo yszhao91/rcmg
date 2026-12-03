@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RCMG · 几何实验室</title>
+<style>
+  :root { color-scheme:light; --ink:#202e48; --muted:#56647a; --line:#d9e1ed; --blue:#2458cb; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:#eef2f8; color:var(--ink); font:15px/1.55 system-ui,sans-serif; }
+  main { max-width:1400px; margin:auto; padding:36px 28px 48px; }
+  header { display:flex; gap:24px; align-items:center; justify-content:space-between; margin-bottom:24px; }
+  .eyebrow { color:var(--blue); font-size:12px; font-weight:750; letter-spacing:.16em; }
+  h1 { margin:4px 0 8px; font-size:clamp(26px,3vw,38px); letter-spacing:-.04em; }
+  h2 { margin:0; font-size:21px; } p { margin:6px 0 12px; } .muted,.hint { color:var(--muted); }
+  .hint { font-size:12px; } code,pre,textarea { font-family:ui-monospace,Consolas,monospace; }
+  code { overflow-wrap:anywhere; }
+  nav { display:flex; gap:8px; flex-shrink:0; }
+  nav a { text-decoration:none; color:var(--blue); padding:8px 12px; background:white; border:1px solid var(--line); border-radius:8px; }
+  .lab { margin:20px 0; background:white; border:1px solid var(--line); border-radius:14px; overflow:hidden; }
+  .lab-title { padding:20px 24px 14px; border-bottom:1px solid var(--line); }
+  .lab-title p { margin-bottom:0; } .workspace { display:grid; grid-template-columns:minmax(310px,.9fr) minmax(0,1.3fr); }
+  form { padding:22px 24px; border-right:1px solid var(--line); min-width:0; }
+  .viewer { padding:22px 24px; min-width:0; }
+  canvas { display:block; width:100%; height:auto; border:1px solid var(--line); border-radius:8px; background:#f7f9fc; }
+  fieldset { margin:0 0 16px; padding:0; border:0; min-width:0; } legend { margin-bottom:8px; font-weight:650; }
+  .presets { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:18px; }
+  button { font:inherit; border:1px solid #c7d3e5; border-radius:6px; padding:6px 10px; color:var(--ink); background:#f7f9fc; cursor:pointer; }
+  button:hover { background:#e7eefc; border-color:#8ba8dd; } button[aria-pressed=true] { background:#e6edfc; border-color:var(--blue); color:#1647b3; }
+  button:disabled { opacity:.5; cursor:wait; } .run { background:var(--blue); color:white; border-color:var(--blue); padding:8px 16px; font-weight:650; }
+  .run:hover { background:#1748b3; } :focus-visible { outline:3px solid #6f9af0; outline-offset:3px; }
+  input,textarea { width:100%; font:inherit; padding:7px 9px; border:1px solid #bbc8dc; border-radius:5px; background:white; color:var(--ink); }
+  input:hover,textarea:hover { border-color:#7994c1; } textarea { font-family:ui-monospace,Consolas,monospace; resize:vertical; min-height:200px; }
+  .coordinates { display:grid; grid-template-columns:34px repeat(3,minmax(0,1fr)); gap:7px; align-items:center; }
+  .coordinates .axis { font-size:12px; color:var(--muted); text-align:center; } .point-name { font-weight:650; }
+  .tolerances,.options { display:grid; grid-template-columns:1fr 1fr; gap:10px 12px; }
+  label { display:block; font-size:12px; color:var(--muted); } label input { display:block; margin-top:4px; font-size:14px; }
+  .status { min-height:24px; margin:12px 0 6px; font-size:13px; color:#10724f; overflow-wrap:anywhere; }
+  .status[data-state=error] { color:#a12a3d; } pre { max-height:280px; overflow:auto; padding:14px; font-size:12px; line-height:1.6; background:#f5f7fb; border:1px solid var(--line); border-radius:7px; white-space:pre; }
+  details { margin-top:12px; } summary { cursor:pointer; font-size:13px; font-weight:650; }
+  .baseline { padding:16px 22px; border:1px solid var(--line); border-radius:10px; background:white; }
+  .baseline pre { max-height:180px; } footer { padding-top:12px; color:var(--muted); font-size:12px; }
+  @media(max-width:850px) { .workspace { grid-template-columns:1fr; } form { border-right:0; border-bottom:1px solid var(--line); } header { align-items:flex-start; flex-direction:column; gap:12px; } }
+  @media(max-width:480px) { main { padding:22px 12px; } form,.viewer,.lab-title { padding:16px; } .coordinates { gap:5px; grid-template-columns:28px repeat(3,minmax(0,1fr)); } input { padding:7px 5px; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div><span class="eyebrow">RCMG / RUST + WEBASSEMBLY</span><h1>几何实验室</h1>
+      <p class="muted">改变输入，观察同一 Rust 内核的真实结果。</p></div>
+    <nav aria-label="实验区导航"><a href="#segments">线段最近点</a><a href="#polygons">带孔三角化</a><a href="./labs.html">数据与算法</a><a href="./catalog.html">全部示例</a></nav>
+  </header>
+  <details class="baseline" open>
+    <summary>加载与独立验收</summary>
+    <pre id="result" aria-live="polite">正在初始化 WASM…</pre>
+    <button id="retry-init" type="button" hidden>重试加载与验收</button>
+    <p class="hint">保留原验收：距离区间、8 个三角形、面积 12、中央孔及四类预期拒绝。下方实验的结果单独显示。</p>
+  </details>
+  <section class="lab" id="segments" aria-labelledby="segment-title">
+    <div class="lab-title"><h2 id="segment-title">01 · 三维线段最近点</h2>
+      <p class="muted">四个端点、两条线段。读取最近点 P/Q、参数与平方距离证书。</p></div>
+    <div class="workspace">
+      <form id="segment-form" novalidate aria-describedby="segment-hint">
+        <fieldset id="segment-controls" disabled>
+          <legend>选择预设或编辑坐标</legend>
+          <div class="presets" id="segment-presets" role="group" aria-label="线段预设"></div>
+          <div class="coordinates" id="segment-points"></div>
+          <p class="hint" id="segment-hint">A₀ → A₁、B₀ → B₁。位置使用同一长度单位，Z 轴同样参与计算。</p>
+          <fieldset><legend>容差</legend><div class="tolerances">
+            <label>绝对长度<input id="tol-0" type="number" step="any" value="0.000001"></label>
+            <label>相对误差<input id="tol-1" type="number" step="any" value="1e-12"></label>
+            <label>角度（弧度）<input id="tol-2" type="number" step="any" value="1e-8"></label>
+            <label>无量纲参数<input id="tol-3" type="number" step="any" value="1e-10"></label>
+          </div></fieldset>
+          <button class="run" type="submit">计算最近点</button>
+        </fieldset>
+        <details><summary>本次 JavaScript 调用</summary><pre id="segment-code"></pre></details>
+        <p class="hint">公共入口：<code>rcmg_ffi::javascript::segment_closest_pair</code> → <code>rcmg_geometry::segment_pair::closest_segment_pair_checked</code></p>
+      </form>
+      <div class="viewer">
+        <canvas id="segment-canvas" width="660" height="340" role="img" aria-label="三维线段斜投影：蓝色A，紫色B，绿色最近点连线"></canvas>
+        <p class="hint">固定斜投影；屏幕重合不代表三维相交。绿色虚线连接 WASM 返回的 P/Q。</p>
+        <p id="segment-status" class="status" role="status" aria-live="polite"></p>
+        <pre id="segment-result" tabindex="0" aria-label="线段最近点数值结果">等待 WASM 初始化。</pre>
+        <p class="hint">证书保留原数值精度。平方距离区间不是拓扑相交判定；它的单位是输入长度单位的平方。</p>
+      </div>
+    </div>
+  </section>
+  <section class="lab" id="polygons" aria-labelledby="polygon-title">
+    <div class="lab-title"><h2 id="polygon-title">02 · 带孔多边形三角化</h2>
+      <p class="muted">保留原顶点身份。修改外环、孔环与工作预算，查看实际三角形索引。</p></div>
+    <div class="workspace">
+      <form id="polygon-form" novalidate aria-describedby="polygon-hint">
+        <fieldset id="polygon-controls" disabled>
+          <legend>环与预算</legend>
+          <div class="presets" id="polygon-presets" role="group" aria-label="多边形预设"></div>
+          <label for="polygon-rings">环 JSON · 外环在先，其后为孔</label>
+          <textarea id="polygon-rings" spellcheck="false" rows="10" aria-describedby="polygon-hint"></textarea>
+          <p class="hint" id="polygon-hint">格式 [[[x,y],…],…]，每环至少三点，末尾无需重复首点。图上标签是按环依次编号的原顶点索引。</p>
+          <div class="options">
+            <label>距离容差<input id="polygon-epsilon" type="number" step="any" value="1e-9"></label>
+            <label>工作项预算<input id="polygon-budget" type="number" step="1" min="0" max="1000000" value="100000"></label>
+          </div>
+          <p class="hint">预算不是毫秒或内存上限。输入 0 可观察真实预算拒绝，再提高预算重试。</p>
+          <button class="run" type="submit">运行三角化</button>
+        </fieldset>
+        <details><summary>本次 JavaScript 调用</summary><pre id="polygon-code"></pre></details>
+        <p class="hint">公共入口：<code>rcmg_ffi::javascript::triangulate_polygon</code> → <code>rcmg_mesh::triangulate_planar_polygon_with_work</code></p>
+      </form>
+      <div class="viewer">
+        <canvas id="polygon-canvas" width="660" height="400" role="img" aria-label="原输入边界与WASM三角网格；紫色边界为孔"></canvas>
+        <p class="hint">蓝色外环 · 紫色孔环 · 浅色三角形；孔内应保留画布背景。</p>
+        <p id="polygon-status" class="status" role="status" aria-live="polite"></p>
+        <pre id="polygon-result" tabindex="0" aria-label="三角化索引与原始输入">等待 WASM 初始化。</pre>
+      </div>
+    </div>
+  </section>
+  <footer>本页当前绑定两项 RCMG API，不代表全部数学库的 Web 绑定。同步实验限制 256 顶点、1,000,000 工作项；大型任务应使用 Web Worker。所有计算在浏览器本地执行。</footer>
+</main>
+<script type="module" src="./main.mjs"></script>
+</body>
+</html>

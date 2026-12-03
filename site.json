@@ -1,0 +1,169 @@
+{
+  "owner": "rcmg",
+  "api_crate": "rcmg",
+  "readme": "README.md",
+  "licenses": [
+    "LICENSE-APACHE",
+    "LICENSE-MIT",
+    "crates/rcmg-mesh/src/isosurface/LICENSE-PyMCubes",
+    "crates/rcmg-mesh/src/isosurface/NOTICE.md",
+    "vendor/cadcraft-dxf/LICENSE-APACHE",
+    "vendor/cadcraft-dxf/LICENSE-MIT"
+  ],
+  "repository": "https://github.com/yszhao91/rcmg",
+  "commands": "cargo run --manifest-path examples/oss-rcmg-rust/Cargo.toml\ncargo test -p rcmg-ffi --features javascript --lib",
+  "demo": {
+    "directory": "examples/oss-rcmg-web",
+    "binding": "rcmg_ffi",
+    "title": "几何实验室",
+    "description": "线段最近点与带孔三角化；可修改输入查看真实 WASM 结果。"
+  },
+  "capabilities": [
+    {
+      "name": "rcmg-ai",
+      "source": "crates/rcmg-ai/src/lib.rs",
+      "coverage": "source"
+    },
+    {
+      "name": "rcmg-algo",
+      "source": "crates/rcmg-algo/src/lib.rs",
+      "coverage": "source"
+    },
+    {
+      "name": "rcmg-autonomous",
+      "source": "crates/rcmg-autonomous/src/lib.rs",
+      "coverage": "source"
+    },
+    {
+      "name": "rcmg-bim",
+      "source": "crates/rcmg-bim/src/lib.rs",
+      "coverage": "source"
+    },
+    {
+      "name": "rcmg-cad",
+      "source": "crates/rcmg-cad/src/lib.rs",
+      "coverage": "source"
+    },
+    {
+      "name": "rcmg-calculus",
+      "source": "crates/rcmg-calculus/src/lib.rs",
+      "coverage": "source"
+    },
+    {
+      "name": "rcmg-collision",
+      "source": "crates/rcmg-collision/src/lib.rs",
+      "coverage": "source"
+    },
+    {
+      "name": "rcmg-constraints",
+      "source": "crates/rcmg-constraints/src/lib.rs",
+      "coverage": "source"
+    },
+    {
+      "name": "rcmg-core",
+      "source": "crates/rcmg-core/src/lib.rs",
+      "coverage": "source"
+    },
+    {
+      "name": "rcmg-curve",
+      "source": "crates/rcmg-curve/src/lib.rs",
+      "coverage": "source"
+    },
+    {
+      "name": "rcmg-ffi",
+      "source": "crates/rcmg-ffi/src/lib.rs",
+      "coverage": "ffi"
+    },
+    {
+      "name": "rcmg-game",
+      "source": "crates/rcmg-game/src/lib.rs",
+      "coverage": "source"
+    },
+    {
+      "name": "rcmg-geometry",
+      "source": "crates/rcmg-geometry/src/lib.rs",
+      "coverage": "source"
+    },
+    {
+      "name": "rcmg-gpu",
+      "source": "crates/rcmg-gpu/src/lib.rs",
+      "coverage": "source"
+    },
+    {
+      "name": "rcmg-linalg",
+      "source": "crates/rcmg-linalg/src/lib.rs",
+      "coverage": "source"
+    },
+    {
+      "name": "rcmg-mesh",
+      "source": "crates/rcmg-mesh/src/lib.rs",
+      "coverage": "source"
+    },
+    {
+      "name": "rcmg-optim",
+      "source": "crates/rcmg-optim/src/lib.rs",
+      "coverage": "source"
+    },
+    {
+      "name": "rcmg-physics",
+      "source": "crates/rcmg-physics/src/lib.rs",
+      "coverage": "source"
+    },
+    {
+      "name": "rcmg-robot",
+      "source": "crates/rcmg-robot/src/lib.rs",
+      "coverage": "source"
+    },
+    {
+      "name": "rcmg-scalar",
+      "source": "crates/rcmg-scalar/src/lib.rs",
+      "coverage": "source"
+    },
+    {
+      "name": "rcmg-simd",
+      "source": "crates/rcmg-simd/src/lib.rs",
+      "coverage": "source"
+    },
+    {
+      "name": "rcmg-spatial",
+      "source": "crates/rcmg-spatial/src/lib.rs",
+      "coverage": "source"
+    },
+    {
+      "name": "rcmg-stats",
+      "source": "crates/rcmg-stats/src/lib.rs",
+      "coverage": "source"
+    },
+    {
+      "name": "rcmg-surface",
+      "source": "crates/rcmg-surface/src/lib.rs",
+      "coverage": "source"
+    },
+    {
+      "name": "rcmg-tensor",
+      "source": "crates/rcmg-tensor/src/lib.rs",
+      "coverage": "source"
+    },
+    {
+      "name": "rcmg-topo",
+      "source": "crates/rcmg-topo/src/lib.rs",
+      "coverage": "source"
+    },
+    {
+      "name": "rcmg-traits",
+      "source": "crates/rcmg-traits/src/lib.rs",
+      "coverage": "source"
+    }
+  ],
+  "limitations": [
+    "模块目录只证明源码归属，不代表每项功能已有 Web 演示或达到生产标准。",
+    "Rust 编译到 WASM 与 JavaScript 公共绑定是不同入口；以各示例导出函数为准。",
+    "原生与浏览器支持范围、已知缺口和构建前提见 README。"
+  ],
+  "documents": [
+    {
+      "source": "docs/examples/catalog.json",
+      "destination": "docs/examples/catalog.json"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+//! # RCMG Optimize
+//!
+//! 数值优化算法库，提供梯度下降、牛顿法等优化方法。
+//!
+//! ## 功能
+//!
+//! - 梯度下降（Gradient Descent）
+//! - 带动量的梯度下降（Momentum）
+//! - 牛顿法（Newton's Method）
+//!
+//! ## 示例
+//!
+//! ```
+//! use rcmg_optimize::gradient_descent::GradientDescent;
+//! use rcmg_core::XYZ;
+//!
+//! let optimizer = GradientDescent::new(0.1, 100, 1e-6);
+//!
+//! // 最小化 f(x,y,z) = x^2 + y^2 + z^2
+//! let gradient = |p: XYZ<f32>| XYZ::new(2.0 * p.x, 2.0 * p.y, 2.0 * p.z);
+//!
+//! let initial = XYZ::new(1.0, 1.0, 1.0);
+//! let result = optimizer.minimize(initial, gradient);
+//! ```
+
+#![no_std]
+
+pub mod gradient_descent;
+
+pub use gradient_descent::{GradientDescent, NewtonMethod};

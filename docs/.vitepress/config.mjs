@@ -1,0 +1,37 @@
+import { defineConfig } from 'vitepress';
+import { layoutPaths } from './paths.mjs';
+import { prepareContent } from './content.mjs';
+
+const paths = await layoutPaths(process.env.RCMG_DOCS_LAYOUT || 'standalone');
+await prepareContent(paths);
+// 文档使用自身字母标识，避免浏览器向域名根请求不存在的 favicon.ico。
+const favicon = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="#263d63"/><text x="16" y="24" text-anchor="middle" font-family="sans-serif" font-size="24" font-weight="700" fill="white">R</text></svg>');
+
+export default defineConfig({
+  lang: 'zh-CN', title: 'RCMG', description: 'Rust 数据结构、数学与几何算法',
+  base: paths.base, srcDir: './.vitepress/generated', publicDir: false,
+  cleanUrls: false, lastUpdated: false,
+  head: [['link', { rel: 'icon', type: 'image/svg+xml', href: favicon }]],
+  vite: { resolve: { alias: { '@rcmg-demo': paths.demo } } },
+  themeConfig: {
+    search: { provider: 'local' },
+    nav: [
+      { text: '入门', link: '/' }, { text: '模块', link: '/modules' },
+      { text: '示例目录', link: '/catalog' }, { text: '在线实验', link: '/labs' },
+      { text: 'Rust API', link: '/api/rcmg/index.html', target: '_self' },
+    ],
+    sidebar: [
+      { text: '使用 RCMG', items: [
+        { text: '概览与接入', link: '/' }, { text: 'Rust / Web 边界', link: '/guide' },
+        { text: '模块与算法分类', link: '/modules' }, { text: 'WASM 调用合同', link: '/web-guide' },
+      ] },
+      { text: '验证与实践', items: [
+        { text: '示例与完成状态', link: '/catalog' }, { text: '交互式算法实验', link: '/labs' },
+      ] },
+    ],
+    socialLinks: [{ icon: 'github', link: 'https://github.com/yszhao91/rcmg' }],
+    outline: { label: '本页内容', level: [2, 3] },
+    docFooter: { prev: '上一页', next: '下一页' },
+    footer: { message: '正文与状态读取原文档及 catalog.json；示例不代表全库能力认证。' },
+  },
+});

@@ -1,0 +1,60 @@
+// 只接受资源阶段的真实 API、同一 WASM 包和许可；不读取旧站点首页/导航。
+import { readdir, stat, readFile, mkdir, writeFile } from 'node:fs/promises';
+import { resolve, dirname } from 'node:path';
+import { createHash } from 'node:crypto';
+import { regularFile } from './paths.mjs';
+
+export const maxBytes = 512 * 1024 * 1024;
+export async function resourceFiles(root) {
+  const required = ['api/rcmg/index.html', 'demos/pkg/rcmg_ffi.js', 'demos/pkg/rcmg_ffi_bg.wasm',
+    'licenses/LICENSE-MIT', 'licenses/LICENSE-APACHE', 'build.json'];
+  for (const path of required) await regularFile(root, path);
+  const wasm = await readFile(resolve(root, 'demos/pkg/rcmg_ffi_bg.wasm'));
+  if (!WebAssembly.validate(wasm)) throw new Error('缺少有效 WASM 产物');
+  const wasmExports = new Set(WebAssembly.Module.exports(new WebAssembly.Module(wasm))
+    .filter(entry => entry.kind === 'function').map(entry => entry.name));
+  const binding = await readFile(resolve(root, 'demos/pkg/rcmg_ffi.js'), 'utf8');
+  const paired = new Map([
+    ['demos/pkg/rcmg_ffi_bg.wasm', createHash('sha256').update(wasm).digest('hex')],
+    ['demos/pkg/rcmg_ffi.js', createHash('sha256').update(binding).digest('hex')],
+  ]);
+  for (const name of ['segmentClosestPair', 'triangulatePolygon', 'transformPoints4', 'sampleBezier3',
+    'queryBvh', 'isolatePolynomialRoots', 'samplePolynomial']) {
+    if (!binding.includes(`function ${name}(`) || !wasmExports.has(name)) {
+      throw new Error(`资源阶段的 JS/WASM 缺少 ${name}；不可使用旧包`);
+    }
+  }
+  const build = JSON.parse(await readFile(resolve(root, 'build.json'), 'utf8'));
+  if (build.repository !== 'rcmg') throw new Error('资源阶段不是 RCMG');
+  const files = [];
+  async function walk(relative) {
+    for (const item of await readdir(resolve(root, relative), { withFileTypes: true })) {
+      const path = `${relative}/${item.name}`;
+      if (item.isSymbolicLink()) throw new Error(`资源包含链接：${path}`);
+      if (item.isDirectory()) await walk(path);
+      else if (item.isFile()) {
+        const source = await regularFile(root, path);
+        files.push({ source, path, bytes: (await stat(source)).size, sha256: paired.get(path) });
+      }
+    }
+  }
+  for (const folder of ['api', 'demos/pkg', 'licenses']) await walk(folder);
+  const bytes = files.reduce((sum, file) => sum + file.bytes, 0);
+  if (bytes > maxBytes) throw new Error(`资源超过 512 MiB：${bytes}`);
+  return files;
+}
+
+export async function copyResources(files, output) {
+  const records = [];
+  for (const file of files) {
+    const content = await readFile(file.source);
+    if (content.length !== file.bytes) throw new Error(`资源在构建中变化：${file.path}`);
+    const hash = createHash('sha256').update(content).digest('hex');
+    if (file.sha256 && hash !== file.sha256) throw new Error(`已验证的 JS/WASM 包在构建中变化：${file.path}`);
+    const target = resolve(output, file.path);
+    await mkdir(dirname(target), { recursive: true });
+    await writeFile(target, content);
+    records.push({ path: file.path, bytes: content.length, sha256: hash });
+  }
+  return records;
+}

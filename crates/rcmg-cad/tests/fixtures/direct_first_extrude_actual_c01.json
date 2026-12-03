@@ -1,0 +1,386 @@
+{
+  "version": 4,
+  "tolerance": 1e-05,
+  "vertices": [
+    {
+      "id": "body_bf978532-a057-4a7c-95d0-3dfb2252a53c",
+      "position": [
+        -1.9640532,
+        -1.6492944,
+        0.0
+      ],
+      "tolerance": 1e-05
+    },
+    {
+      "id": "body_fe696e5c-bc6d-4b50-957c-7f3cadafd0b8",
+      "position": [
+        1.864047,
+        -0.38578367,
+        0.0
+      ],
+      "tolerance": 1e-05
+    },
+    {
+      "id": "body_3814f8e6-14ed-4bf6-8128-8a4f8a46e862",
+      "position": [
+        1.5294284,
+        0.3252256,
+        0.0
+      ],
+      "tolerance": 1e-05
+    },
+    {
+      "id": "body_63f07b29-4a81-46a1-a709-a4ef4f0d1cc4",
+      "position": [
+        -1.5332518,
+        -0.25111294,
+        0.0
+      ],
+      "tolerance": 1e-05
+    }
+  ],
+  "edges": [
+    {
+      "id": "body_144e400b-122b-4667-afc0-f9870343eb4d",
+      "start_vertex": "body_bf978532-a057-4a7c-95d0-3dfb2252a53c",
+      "end_vertex": "body_fe696e5c-bc6d-4b50-957c-7f3cadafd0b8",
+      "line_start": [
+        -1.9640532,
+        -1.6492944,
+        0.0
+      ],
+      "line_end": [
+        1.864047,
+        -0.38578367,
+        0.0
+      ],
+      "parameter_range": [
+        0.0,
+        1.0
+      ],
+      "degenerate": false
+    },
+    {
+      "id": "body_7ff6be9a-340a-4330-87dc-05973a90c113",
+      "start_vertex": "body_fe696e5c-bc6d-4b50-957c-7f3cadafd0b8",
+      "end_vertex": "body_3814f8e6-14ed-4bf6-8128-8a4f8a46e862",
+      "line_start": [
+        1.864047,
+        -0.38578367,
+        0.0
+      ],
+      "line_end": [
+        1.5294284,
+        0.3252256,
+        0.0
+      ],
+      "parameter_range": [
+        0.0,
+        1.0
+      ],
+      "degenerate": false
+    },
+    {
+      "id": "body_cc4e316d-b128-4247-9f13-54f6a291b2ea",
+      "start_vertex": "body_3814f8e6-14ed-4bf6-8128-8a4f8a46e862",
+      "end_vertex": "body_63f07b29-4a81-46a1-a709-a4ef4f0d1cc4",
+      "line_start": [
+        1.5294284,
+        0.3252256,
+        0.0
+      ],
+      "line_end": [
+        -1.5332518,
+        -0.25111294,
+        0.0
+      ],
+      "parameter_range": [
+        0.0,
+        1.0
+      ],
+      "degenerate": false
+    },
+    {
+      "id": "body_5c2a99b5-9bbb-48d2-b2c4-cbcd6fcfe5d2",
+      "start_vertex": "body_63f07b29-4a81-46a1-a709-a4ef4f0d1cc4",
+      "end_vertex": "body_bf978532-a057-4a7c-95d0-3dfb2252a53c",
+      "line_start": [
+        -1.5332518,
+        -0.25111294,
+        0.0
+      ],
+      "line_end": [
+        -1.9640532,
+        -1.6492944,
+        0.0
+      ],
+      "parameter_range": [
+        0.0,
+        1.0
+      ],
+      "degenerate": false
+    }
+  ],
+  "loops": [
+    {
+      "id": "body_11c21c95-b5f2-45f4-bafb-ad53d165b479",
+      "is_outer": true,
+      "edges": [
+        {
+          "edge_id": "body_144e400b-122b-4667-afc0-f9870343eb4d",
+          "reversed": false
+        },
+        {
+          "edge_id": "body_7ff6be9a-340a-4330-87dc-05973a90c113",
+          "reversed": false
+        },
+        {
+          "edge_id": "body_cc4e316d-b128-4247-9f13-54f6a291b2ea",
+          "reversed": false
+        },
+        {
+          "edge_id": "body_5c2a99b5-9bbb-48d2-b2c4-cbcd6fcfe5d2",
+          "reversed": false
+        }
+      ]
+    }
+  ],
+  "faces": [
+    {
+      "id": "body_493af428-676f-4a72-bb22-057702ad9505",
+      "plane": {
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "u_axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "v_axis": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "outer_loop": "body_11c21c95-b5f2-45f4-bafb-ad53d165b479",
+      "inner_loops": [],
+      "reversed": false
+    }
+  ],
+  "shells": [
+    {
+      "id": "body_10b07bb3-025f-4e03-9ba4-c9bba0e57299",
+      "faces": [
+        "body_493af428-676f-4a72-bb22-057702ad9505"
+      ],
+      "closed": false
+    }
+  ],
+  "solids": [],
+  "pcurves": [
+    {
+      "face_id": "body_493af428-676f-4a72-bb22-057702ad9505",
+      "loop_id": "body_11c21c95-b5f2-45f4-bafb-ad53d165b479",
+      "edge_index": 0,
+      "edge_id": "body_144e400b-122b-4667-afc0-f9870343eb4d",
+      "origin": [
+        -1.9640532,
+        -1.6492944
+      ],
+      "direction": [
+        3.8281002,
+        1.2635107
+      ],
+      "parameter_range": [
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "face_id": "body_493af428-676f-4a72-bb22-057702ad9505",
+      "loop_id": "body_11c21c95-b5f2-45f4-bafb-ad53d165b479",
+      "edge_index": 1,
+      "edge_id": "body_7ff6be9a-340a-4330-87dc-05973a90c113",
+      "origin": [
+        1.864047,
+        -0.38578367
+      ],
+      "direction": [
+        -0.3346187,
+        0.71100926
+      ],
+      "parameter_range": [
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "face_id": "body_493af428-676f-4a72-bb22-057702ad9505",
+      "loop_id": "body_11c21c95-b5f2-45f4-bafb-ad53d165b479",
+      "edge_index": 2,
+      "edge_id": "body_cc4e316d-b128-4247-9f13-54f6a291b2ea",
+      "origin": [
+        1.5294284,
+        0.3252256
+      ],
+      "direction": [
+        -3.0626802,
+        -0.5763385
+      ],
+      "parameter_range": [
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "face_id": "body_493af428-676f-4a72-bb22-057702ad9505",
+      "loop_id": "body_11c21c95-b5f2-45f4-bafb-ad53d165b479",
+      "edge_index": 3,
+      "edge_id": "body_5c2a99b5-9bbb-48d2-b2c4-cbcd6fcfe5d2",
+      "origin": [
+        -1.5332518,
+        -0.25111294
+      ],
+      "direction": [
+        -0.4308014,
+        -1.3981814
+      ],
+      "parameter_range": [
+        0.0,
+        1.0
+      ]
+    }
+  ],
+  "roots": [
+    {
+      "kind": "shell",
+      "id": "body_10b07bb3-025f-4e03-9ba4-c9bba0e57299"
+    }
+  ],
+  "analytic_curves": [],
+  "plane_supports": [
+    {
+      "id": "body_cc9323fa-b6af-454a-b3fd-89ba003b2587",
+      "plane": {
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "u_axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "v_axis": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      }
+    }
+  ],
+  "planar_vertex_parameters": [
+    {
+      "vertex_id": "body_bf978532-a057-4a7c-95d0-3dfb2252a53c",
+      "plane_id": "body_cc9323fa-b6af-454a-b3fd-89ba003b2587",
+      "uv": [
+        -1.9640532,
+        -1.6492944
+      ]
+    },
+    {
+      "vertex_id": "body_fe696e5c-bc6d-4b50-957c-7f3cadafd0b8",
+      "plane_id": "body_cc9323fa-b6af-454a-b3fd-89ba003b2587",
+      "uv": [
+        1.864047,
+        -0.38578367
+      ]
+    },
+    {
+      "vertex_id": "body_3814f8e6-14ed-4bf6-8128-8a4f8a46e862",
+      "plane_id": "body_cc9323fa-b6af-454a-b3fd-89ba003b2587",
+      "uv": [
+        1.5294284,
+        0.3252256
+      ]
+    },
+    {
+      "vertex_id": "body_63f07b29-4a81-46a1-a709-a4ef4f0d1cc4",
+      "plane_id": "body_cc9323fa-b6af-454a-b3fd-89ba003b2587",
+      "uv": [
+        -1.5332518,
+        -0.25111294
+      ]
+    }
+  ],
+  "planar_edge_parameters": [
+    {
+      "edge_id": "body_144e400b-122b-4667-afc0-f9870343eb4d",
+      "plane_id": "body_cc9323fa-b6af-454a-b3fd-89ba003b2587",
+      "origin": [
+        -1.9640532,
+        -1.6492944
+      ],
+      "direction": [
+        3.8281002,
+        1.2635107
+      ],
+      "parameter_range": [
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "edge_id": "body_7ff6be9a-340a-4330-87dc-05973a90c113",
+      "plane_id": "body_cc9323fa-b6af-454a-b3fd-89ba003b2587",
+      "origin": [
+        1.864047,
+        -0.38578367
+      ],
+      "direction": [
+        -0.3346187,
+        0.71100926
+      ],
+      "parameter_range": [
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "edge_id": "body_cc4e316d-b128-4247-9f13-54f6a291b2ea",
+      "plane_id": "body_cc9323fa-b6af-454a-b3fd-89ba003b2587",
+      "origin": [
+        1.5294284,
+        0.3252256
+      ],
+      "direction": [
+        -3.0626802,
+        -0.5763385
+      ],
+      "parameter_range": [
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "edge_id": "body_5c2a99b5-9bbb-48d2-b2c4-cbcd6fcfe5d2",
+      "plane_id": "body_cc9323fa-b6af-454a-b3fd-89ba003b2587",
+      "origin": [
+        -1.5332518,
+        -0.25111294
+      ],
+      "direction": [
+        -0.4308014,
+        -1.3981814
+      ],
+      "parameter_range": [
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

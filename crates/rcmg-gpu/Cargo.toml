@@ -1,0 +1,4 @@
+# 由 Xor 单一源码导出；请在源仓库修改。
+"package" = { "name" = "rcmg-gpu", "version" = "0.1.0", "edition" = "2024", "license" = "MIT OR Apache-2.0", "authors" = ["RCMG Contributors"], "rust-version" = "1.94", "description" = "GPU 计算抽象层 - CUDA/CANN/WGPU 统一接口", "repository" = "https://github.com/yszhao91/rcmg", "homepage" = "https://github.com/yszhao91/rcmg", "documentation" = "https://docs.rs/rcmg-gpu" }
+"dependencies" = { "rcmg-core" = { "version" = "0.1.0", "path" = "../rcmg-core" }, "wgpu" = { "version" = "0.19", "optional" = true }, "pollster" = { "version" = "0.3", "optional" = true }, "futures-intrusive" = { "version" = "0.5", "optional" = true } }
+"features" = { "default" = [], "cuda" = [], "cann" = [], "wgpu-backend" = ["wgpu", "pollster", "futures-intrusive"], "std" = [] }

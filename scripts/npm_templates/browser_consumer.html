@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RCMG npm 独立消费者</title>
+<style>body{font:16px/1.6 system-ui;margin:0;background:#edf3fa;color:#203048}main{max-width:850px;margin:auto;padding:20px;box-sizing:border-box}label{display:block;margin:10px 0}input,button{font:inherit;padding:8px;max-width:100%;box-sizing:border-box}button{cursor:pointer}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:white;padding:14px}canvas{width:100%;height:auto;background:white;border:1px solid #ccd8e8;box-sizing:border-box}:focus-visible{outline:3px solid #568ff0}[data-state=error] #status{color:#b02a37}</style></head>
+<body><main><h1>RCMG npm 独立消费者</h1><p>从离线安装的压缩包导入，默认初始化通过 HTTP 读取 WASM；7 项有限 API 均由 Rust 计算。</p>
+<form><label>多项式参数 x <input id="parameter" type="number" value="3" step="any"></label>
+<label>求值工作预算 <input id="budget" type="number" value="32" min="0" step="1"></label>
+<button id="run" disabled>运行原算法</button></form><p id="status" role="status">加载中…</p>
+<canvas width="760" height="300" aria-label="原核返回的曲线样本与多项式当前点"></canvas>
+<pre id="result" tabindex="0"></pre></main><script type="module" src="./app.mjs"></script></body></html>

@@ -1,0 +1,2028 @@
+{
+  "schema_version": 1,
+  "title": "RCMG 示例与数据/算法入口目录",
+  "updated": "2026-12-03",
+  "roots": {
+    "rcmg": "独立 RCMG 根；Xor 源树为 rcmg/",
+    "xor": "Xor 源树根，仅 --layout xor 访问；standalone 只将 examples/oss-rcmg-* 映射到包内同路径，验收原件标 recorded_external"
+  },
+  "visual_url_base": "站点根相对路径；不是公网已部署声明",
+  "status_contract": {
+    "not_verified": "未登记本阶段真实验收，不推断从未测试",
+    "passed": "仅 evidence 指定输入/构建/快照通过",
+    "failed": "有真实失败证据",
+    "blocked": "有明确前置阻碍",
+    "not_applicable": "此入口不适用该阶段"
+  },
+  "counting_rules": [
+    "一个 Cargo example target 一条；测试、bench、辅助叶和生成物不算示例",
+    "共享 Web 宿主的独立算法入口各一条；同入口预设不重复计数",
+    "直接模块示例与依赖模块分列；示例存在不等于算法完整或性能达标",
+    "构建、运行、交互与线上分别记录；页面生成和 Rustdoc 不作为交互证据",
+    "27 项只收原 Owner 代表性公共数据结构和算法入口，不复制全局算法符号目录"
+  ],
+  "references": {
+    "modules": "docs/modules/README.md",
+    "architecture": "RCMG_PROFESSIONAL_MATH_ARCHITECTURE.md",
+    "public_structure_catalog": "src/architecture/structure_family/leaf_catalog.rs",
+    "web_contract": "docs/WEB_AND_RUST_USAGE.md",
+    "xor_algorithm_index": {
+      "root": "xor",
+      "path": "docs/algorithms/README.md"
+    }
+  },
+  "capability_groups": [
+    {
+      "id": "rcmg-simd",
+      "title": "SIMD 与标量回退",
+      "layer": "L0",
+      "category": "platform",
+      "source": {
+        "root": "rcmg",
+        "path": "crates/rcmg-simd/src/lib.rs"
+      },
+      "module_doc": "docs/modules/L0-platform/rcmg-simd.md",
+      "data_structures": "F32x4 / F64x2 / I32x4 / U32x4",
+      "algorithm_entrypoints": "向量逐分量运算与平台分派",
+      "example_ids": [],
+      "gap": "尚无直接展示该模块公共合同的示例；被依赖不等于已演示",
+      "scope": "代表性公开入口导航，不是逐函数能力认证或完整性声明"
+    },
+    {
+      "id": "rcmg-gpu",
+      "title": "可选 GPU 计算接口",
+      "layer": "L0",
+      "category": "platform",
+      "source": {
+        "root": "rcmg",
+        "path": "crates/rcmg-gpu/src/lib.rs"
+      },
+      "module_doc": "docs/modules/L0-platform/rcmg-gpu.md",
+      "data_structures": "GpuBackend / BufferDescriptor / BufferHandle",
+      "algorithm_entrypoints": "compute / batch_ops / kernels；后端须独立验收",
+      "example_ids": [],
+      "gap": "尚无直接展示该模块公共合同的示例；被依赖不等于已演示",
+      "scope": "代表性公开入口导航，不是逐函数能力认证或完整性声明"
+    },
+    {
+      "id": "rcmg-ffi",
+      "title": "语言绑定",
+      "layer": "L0",
+      "category": "platform",
+      "source": {
+        "root": "rcmg",
+        "path": "crates/rcmg-ffi/src/lib.rs"
+      },
+      "module_doc": "docs/modules/L0-platform/rcmg-ffi.md",
+      "data_structures": "CVec3 / CVec4 / CQuat / CMat4；JS 平铺数组合同",
+      "algorithm_entrypoints": "c_api / python / javascript；只适配原内核",
+      "example_ids": [
+        "web_segment_pair",
+        "web_polygon",
+        "web-transform",
+        "web-bezier",
+        "web-bvh",
+        "web-roots"
+      ],
+      "gap": "仅所列示例的有限合同；候选仍待各阶段验收，其余公共能力未形成演示",
+      "scope": "代表性公开入口导航，不是逐函数能力认证或完整性声明"
+    },
+    {
+      "id": "rcmg-core",
+      "title": "核心数据与集合",
+      "layer": "L1",
+      "category": "foundation",
+      "source": {
+        "root": "rcmg",
+        "path": "crates/rcmg-core/src/lib.rs"
+      },
+      "module_doc": "docs/modules/L1-core/rcmg-core.md",
+      "data_structures": "XYZ / XY / XYZW / Mat2 / Mat3 / Mat4 / Quat；structure_catalog",
+      "algorithm_entrypoints": "向量矩阵运算、图关系及身份/版本数据结构",
+      "example_ids": [
+        "web-transform",
+        "web-bezier",
+        "web-bvh"
+      ],
+      "gap": "仅所列示例的有限合同；候选仍待各阶段验收，其余公共能力未形成演示",
+      "scope": "代表性公开入口导航，不是逐函数能力认证或完整性声明"
+    },
+    {
+      "id": "rcmg-scalar",
+      "title": "标量与数值合同",
+      "layer": "L1",
+      "category": "foundation",
+      "source": {
+        "root": "rcmg",
+        "path": "crates/rcmg-scalar/src/lib.rs"
+      },
+      "module_doc": "docs/modules/L1-core/rcmg-scalar.md",
+      "data_structures": "Interval64 / Expansion64 / Tolerance",
+      "algorithm_entrypoints": "区间向外算术、polynomial 求根与认证数值",
+      "example_ids": [
+        "web-roots"
+      ],
+      "gap": "仅所列示例的有限合同；候选仍待各阶段验收，其余公共能力未形成演示",
+      "scope": "代表性公开入口导航，不是逐函数能力认证或完整性声明"
+    },
+    {
+      "id": "rcmg-traits",
+      "title": "公共能力接口",
+      "layer": "L1",
+      "category": "foundation",
+      "source": {
+        "root": "rcmg",
+        "path": "crates/rcmg-traits/src/lib.rs"
+      },
+      "module_doc": "docs/modules/L1-core/rcmg-traits.md",
+      "data_structures": "VectorSpace / InnerProduct / Matrix / BoundingVolume / Topology",
+      "algorithm_entrypoints": "接口与策略合同；不另持有算法实现",
+      "example_ids": [],
+      "gap": "尚无直接展示该模块公共合同的示例；被依赖不等于已演示",
+      "scope": "代表性公开入口导航，不是逐函数能力认证或完整性声明"
+    },
+    {
+      "id": "rcmg-linalg",
+      "title": "线性代数",
+      "layer": "L2",
+      "category": "numerics",
+      "source": {
+        "root": "rcmg",
+        "path": "crates/rcmg-linalg/src/lib.rs"
+      },
+      "module_doc": "docs/modules/L2-math/rcmg-linalg.md",
+      "data_structures": "Eigen2 / Eigen3 / LUDecomposition3 / SVD3 / Jacobian3",
+      "algorithm_entrypoints": "矩阵分解、线性求解、秩分析与最小二乘",
+      "example_ids": [
+        "math_advanced"
+      ],
+      "gap": "仅所列示例的有限合同；候选仍待各阶段验收，其余公共能力未形成演示",
+      "scope": "代表性公开入口导航，不是逐函数能力认证或完整性声明"
+    },
+    {
+      "id": "rcmg-calculus",
+      "title": "微积分与微分方程",
+      "layer": "L2",
+      "category": "numerics",
+      "source": {
+        "root": "rcmg",
+        "path": "crates/rcmg-calculus/src/lib.rs"
+      },
+      "module_doc": "docs/modules/L2-math/rcmg-calculus.md",
+      "data_structures": "OdeOptions / OdeSample / OdeSolution / OdeEvent",
+      "algorithm_entrypoints": "diff / integrate / ode / autodiff / fourier",
+      "example_ids": [],
+      "gap": "尚无直接展示该模块公共合同的示例；被依赖不等于已演示",
+      "scope": "代表性公开入口导航，不是逐函数能力认证或完整性声明"
+    },
+    {
+      "id": "rcmg-stats",
+      "title": "概率统计",
+      "layer": "L2",
+      "category": "numerics",
+      "source": {
+        "root": "rcmg",
+        "path": "crates/rcmg-stats/src/lib.rs"
+      },
+      "module_doc": "docs/modules/L2-math/rcmg-stats.md",
+      "data_structures": "Normal / Uniform / Poisson / MonteCarlo / ImportanceSampling",
+      "algorithm_entrypoints": "分布、统计量及采样",
+      "example_ids": [],
+      "gap": "尚无直接展示该模块公共合同的示例；被依赖不等于已演示",
+      "scope": "代表性公开入口导航，不是逐函数能力认证或完整性声明"
+    },
+    {
+      "id": "rcmg-tensor",
+      "title": "张量",
+      "layer": "L2",
+      "category": "numerics",
+      "source": {
+        "root": "rcmg",
+        "path": "crates/rcmg-tensor/src/lib.rs"
+      },
+      "module_doc": "docs/modules/L2-math/rcmg-tensor.md",
+      "data_structures": "Shape / Tensor（数据、形状、步长）",
+      "algorithm_entrypoints": "索引、广播与张量运算",
+      "example_ids": [],
+      "gap": "尚无直接展示该模块公共合同的示例；被依赖不等于已演示",
+      "scope": "代表性公开入口导航，不是逐函数能力认证或完整性声明"
+    },
+    {
+      "id": "rcmg-geometry",
+      "title": "基础几何",
+      "layer": "L3",
+      "category": "geometry",
+      "source": {
+        "root": "rcmg",
+        "path": "crates/rcmg-geometry/src/lib.rs"
+      },
+      "module_doc": "docs/modules/L3-geometry/rcmg-geometry.md",
+      "data_structures": "Point3 / Segment3 / AABB / Plane / Triangle3",
+      "algorithm_entrypoints": "distance / projection / intersection / segment_pair / winding",
+      "example_ids": [
+        "segment_pair_checked_measure",
+        "segment_pair_measure",
+        "rust_consumer",
+        "web_segment_pair"
+      ],
+      "gap": "仅所列示例的有限合同；候选仍待各阶段验收，其余公共能力未形成演示",
+      "scope": "代表性公开入口导航，不是逐函数能力认证或完整性声明"
+    },
+    {
+      "id": "rcmg-curve",
+      "title": "曲线",
+      "layer": "L3",
+      "category": "geometry",
+      "source": {
+        "root": "rcmg",
+        "path": "crates/rcmg-curve/src/lib.rs"
+      },
+      "module_doc": "docs/modules/L3-geometry/rcmg-curve.md",
+      "data_structures": "CubicBezier / QuadraticBezier / BSpline / NurbsCurve / CircleArc",
+      "algorithm_entrypoints": "原生参数求值、微分、fitting / intersection / offset",
+      "example_ids": [
+        "web-bezier"
+      ],
+      "gap": "仅所列示例的有限合同；候选仍待各阶段验收，其余公共能力未形成演示",
+      "scope": "代表性公开入口导航，不是逐函数能力认证或完整性声明"
+    },
+    {
+      "id": "rcmg-surface",
+      "title": "曲面",
+      "layer": "L3",
+      "category": "geometry",
+      "source": {
+        "root": "rcmg",
+        "path": "crates/rcmg-surface/src/lib.rs"
+      },
+      "module_doc": "docs/modules/L3-geometry/rcmg-surface.md",
+      "data_structures": "NurbsSurface / PlaneSurface / TrimmedSurface / TrimLoop",
+      "algorithm_entrypoints": "nurbs_differential / analysis / intersection / operations",
+      "example_ids": [],
+      "gap": "尚无直接展示该模块公共合同的示例；被依赖不等于已演示",
+      "scope": "代表性公开入口导航，不是逐函数能力认证或完整性声明"
+    },
+    {
+      "id": "rcmg-mesh",
+      "title": "网格",
+      "layer": "L3",
+      "category": "geometry",
+      "source": {
+        "root": "rcmg",
+        "path": "crates/rcmg-mesh/src/lib.rs"
+      },
+      "module_doc": "docs/modules/L3-geometry/rcmg-mesh.md",
+      "data_structures": "HalfedgeMesh / HalfEdgeMesh / PlanarPolygonVertex / PolygonTriangulationOptions",
+      "algorithm_entrypoints": "triangulation / constrained / subdivision / simplification / neighborhood",
+      "example_ids": [
+        "polygon_public_profile",
+        "subdivision_profile",
+        "rust_consumer",
+        "web_polygon"
+      ],
+      "gap": "仅所列示例的有限合同；候选仍待各阶段验收，其余公共能力未形成演示",
+      "scope": "代表性公开入口导航，不是逐函数能力认证或完整性声明"
+    },
+    {
+      "id": "rcmg-topo",
+      "title": "拓扑与 B-Rep",
+      "layer": "L3",
+      "category": "geometry",
+      "source": {
+        "root": "rcmg",
+        "path": "crates/rcmg-topo/src/lib.rs"
+      },
+      "module_doc": "docs/modules/L3-geometry/rcmg-topo.md",
+      "data_structures": "BRep / TopoMesh / EdgeIndex / FaceIndex / PreparedParameterLoop",
+      "algorithm_entrypoints": "exact_brep / pcurve_domain / planar_arrangement / tessellation / validation",
+      "example_ids": [],
+      "gap": "尚无直接展示该模块公共合同的示例；被依赖不等于已演示",
+      "scope": "代表性公开入口导航，不是逐函数能力认证或完整性声明"
+    },
+    {
+      "id": "rcmg-algo",
+      "title": "几何组合算法",
+      "layer": "L4",
+      "category": "algorithms",
+      "source": {
+        "root": "rcmg",
+        "path": "crates/rcmg-algo/src/lib.rs"
+      },
+      "module_doc": "docs/modules/L4-algorithms/rcmg-algo.md",
+      "data_structures": "BooleanEngine / BooleanOp / MeshVertex / MeshTriangle",
+      "algorithm_entrypoints": "boolean / offset / fillet / mesh_processing",
+      "example_ids": [],
+      "gap": "尚无直接展示该模块公共合同的示例；被依赖不等于已演示",
+      "scope": "代表性公开入口导航，不是逐函数能力认证或完整性声明"
+    },
+    {
+      "id": "rcmg-spatial",
+      "title": "空间数据结构",
+      "layer": "L4",
+      "category": "algorithms",
+      "source": {
+        "root": "rcmg",
+        "path": "crates/rcmg-spatial/src/lib.rs"
+      },
+      "module_doc": "docs/modules/L4-algorithms/rcmg-spatial.md",
+      "data_structures": "BVH / BvhIndex / PackedRTree / KdTree / OctreeIndex / DynamicAabbTree",
+      "algorithm_entrypoints": "统一查询端口、构建、更新、遍历及工作预算",
+      "example_ids": [
+        "web-bvh"
+      ],
+      "gap": "仅所列示例的有限合同；候选仍待各阶段验收，其余公共能力未形成演示",
+      "scope": "代表性公开入口导航，不是逐函数能力认证或完整性声明"
+    },
+    {
+      "id": "rcmg-optim",
+      "title": "数值优化",
+      "layer": "L4",
+      "category": "numerics",
+      "source": {
+        "root": "rcmg",
+        "path": "crates/rcmg-optim/src/lib.rs"
+      },
+      "module_doc": "docs/modules/L4-algorithms/rcmg-optim.md",
+      "data_structures": "BFGS / GradientDescent / NewtonMethod / LevenbergMarquardt",
+      "algorithm_entrypoints": "least_squares / constrained / local_refinement / solver_policy",
+      "example_ids": [],
+      "gap": "尚无直接展示该模块公共合同的示例；被依赖不等于已演示",
+      "scope": "代表性公开入口导航，不是逐函数能力认证或完整性声明"
+    },
+    {
+      "id": "rcmg-collision",
+      "title": "碰撞与接触",
+      "layer": "L4",
+      "category": "algorithms",
+      "source": {
+        "root": "rcmg",
+        "path": "crates/rcmg-collision/src/lib.rs"
+      },
+      "module_doc": "docs/modules/L4-algorithms/rcmg-collision.md",
+      "data_structures": "Polygon2D / SATResult / PenetrationInfo / TimeOfImpact",
+      "algorithm_entrypoints": "GJK / SAT / EPA / ccd / broadphase / contact_manifold",
+      "example_ids": [
+        "collision_detection"
+      ],
+      "gap": "仅所列示例的有限合同；候选仍待各阶段验收，其余公共能力未形成演示",
+      "scope": "代表性公开入口导航，不是逐函数能力认证或完整性声明"
+    },
+    {
+      "id": "rcmg-constraints",
+      "title": "约束计算",
+      "layer": "L4",
+      "category": "algorithms",
+      "source": {
+        "root": "rcmg",
+        "path": "crates/rcmg-constraints/src/lib.rs"
+      },
+      "module_doc": "docs/modules/L4-algorithms/rcmg-constraints.md",
+      "data_structures": "GeometricConstraint / Constraint / SolverConfig / RigidBodyState",
+      "algorithm_entrypoints": "残差、迭代求解、秩和冲突诊断",
+      "example_ids": [
+        "geometric_constraints"
+      ],
+      "gap": "仅所列示例的有限合同；候选仍待各阶段验收，其余公共能力未形成演示",
+      "scope": "代表性公开入口导航，不是逐函数能力认证或完整性声明"
+    },
+    {
+      "id": "rcmg-game",
+      "title": "游戏计算适配",
+      "layer": "L5",
+      "category": "domains",
+      "source": {
+        "root": "rcmg",
+        "path": "crates/rcmg-game/src/lib.rs"
+      },
+      "module_doc": "docs/modules/L5-domains/rcmg-game.md",
+      "data_structures": "Transform / PerspectiveCamera / OrthographicCamera / Frustum",
+      "algorithm_entrypoints": "animation / noise / pcg / sampling / ballistics",
+      "example_ids": [],
+      "gap": "尚无直接展示该模块公共合同的示例；被依赖不等于已演示",
+      "scope": "代表性公开入口导航，不是逐函数能力认证或完整性声明"
+    },
+    {
+      "id": "rcmg-physics",
+      "title": "物理计算",
+      "layer": "L5",
+      "category": "domains",
+      "source": {
+        "root": "rcmg",
+        "path": "crates/rcmg-physics/src/lib.rs"
+      },
+      "module_doc": "docs/modules/L5-domains/rcmg-physics.md",
+      "data_structures": "RigidBody / PhysicsWorld / Island / PhysicsMaterial",
+      "algorithm_entrypoints": "Integrator、积分、岛、休眠与物理世界调度",
+      "example_ids": [
+        "physics_simple"
+      ],
+      "gap": "仅所列示例的有限合同；候选仍待各阶段验收，其余公共能力未形成演示",
+      "scope": "代表性公开入口导航，不是逐函数能力认证或完整性声明"
+    },
+    {
+      "id": "rcmg-cad",
+      "title": "CAD 计算适配",
+      "layer": "L5",
+      "category": "domains",
+      "source": {
+        "root": "rcmg",
+        "path": "crates/rcmg-cad/src/lib.rs"
+      },
+      "module_doc": "docs/modules/L5-domains/rcmg-cad.md",
+      "data_structures": "Profile；api 专业子域与 structure_catalog",
+      "algorithm_entrypoints": "api / extrude / 精确特征、布尔、装配与交换格式",
+      "example_ids": [
+        "cad_features"
+      ],
+      "gap": "仅所列示例的有限合同；候选仍待各阶段验收，其余公共能力未形成演示",
+      "scope": "代表性公开入口导航，不是逐函数能力认证或完整性声明"
+    },
+    {
+      "id": "rcmg-ai",
+      "title": "点云与 AI 几何",
+      "layer": "L5",
+      "category": "domains",
+      "source": {
+        "root": "rcmg",
+        "path": "crates/rcmg-ai/src/lib.rs"
+      },
+      "module_doc": "docs/modules/L5-domains/rcmg-ai.md",
+      "data_structures": "ICPResult / ICPReport / ICPTermination / PointCloudError",
+      "algorithm_entrypoints": "pointcloud 配准、法向与采样；可选 differentiable / neural",
+      "example_ids": [],
+      "gap": "尚无直接展示该模块公共合同的示例；被依赖不等于已演示",
+      "scope": "代表性公开入口导航，不是逐函数能力认证或完整性声明"
+    },
+    {
+      "id": "rcmg-robot",
+      "title": "机器人计算",
+      "layer": "L6",
+      "category": "domains",
+      "source": {
+        "root": "rcmg",
+        "path": "crates/rcmg-robot/src/lib.rs"
+      },
+      "module_doc": "docs/modules/L6-extensions/rcmg-robot.md",
+      "data_structures": "Joint / JointType / KinematicChain / RobotJacobian",
+      "algorithm_entrypoints": "运动学、动力学、RRTPlanner / RRTStarPlanner",
+      "example_ids": [
+        "robot_ik"
+      ],
+      "gap": "仅所列示例的有限合同；候选仍待各阶段验收，其余公共能力未形成演示",
+      "scope": "代表性公开入口导航，不是逐函数能力认证或完整性声明"
+    },
+    {
+      "id": "rcmg-bim",
+      "title": "BIM 计算",
+      "layer": "L6",
+      "category": "domains",
+      "source": {
+        "root": "rcmg",
+        "path": "crates/rcmg-bim/src/lib.rs"
+      },
+      "module_doc": "docs/modules/L6-extensions/rcmg-bim.md",
+      "data_structures": "IfcEntity / IfcWall / QuantityItem / SpatialRelation",
+      "algorithm_entrypoints": "ifc_io / quantity / spatial",
+      "example_ids": [],
+      "gap": "尚无直接展示该模块公共合同的示例；被依赖不等于已演示",
+      "scope": "代表性公开入口导航，不是逐函数能力认证或完整性声明"
+    },
+    {
+      "id": "rcmg-autonomous",
+      "title": "自主系统计算",
+      "layer": "L6",
+      "category": "domains",
+      "source": {
+        "root": "rcmg",
+        "path": "crates/rcmg-autonomous/src/lib.rs"
+      },
+      "module_doc": "docs/modules/L6-extensions/rcmg-autonomous.md",
+      "data_structures": "GridMap / Waypoint / AStarPlanner / HybridAStarPlanner",
+      "algorithm_entrypoints": "planning / control / localization / mapping / perception",
+      "example_ids": [],
+      "gap": "尚无直接展示该模块公共合同的示例；被依赖不等于已演示",
+      "scope": "代表性公开入口导航，不是逐函数能力认证或完整性声明"
+    }
+  ],
+  "examples": [
+    {
+      "id": "cad_features",
+      "title": "轮廓拉伸与网格输出",
+      "category": "domains",
+      "kind": "rust_example",
+      "source": {
+        "root": "rcmg",
+        "path": "examples/cad_features.rs"
+      },
+      "source_present": true,
+      "modules": [
+        "rcmg-cad"
+      ],
+      "support_modules": [
+        "rcmg-core"
+      ],
+      "visual_url": null,
+      "checks": {
+        "rust_native": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "本目录尚未登记该示例在此阶段的真实验收"
+        },
+        "wasm_compile": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "本目录尚未登记该示例在此阶段的真实验收"
+        },
+        "wasm_run": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "本目录尚未登记该示例在此阶段的真实验收"
+        },
+        "visual_interaction": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "本目录尚未登记该示例在此阶段的真实验收"
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "本目录尚未登记该示例在此阶段的真实验收"
+        },
+        "rust_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/open-source-2026-12-02/rcmg-examples-native-check.log"
+            }
+          ],
+          "scope": "根包六个 --examples 的默认 features check；不是当前建议最小 features 组合运行验收"
+        }
+      },
+      "description": "矩形、圆、六边形与 L 形拉伸，输出网格数量；解析体积仅打印，不等于实测体积验收。",
+      "units": "示例自定长度单位；不代表 UE 空间单位",
+      "web_adaptation": "参数编辑与网格绘制尚未接入 Web；复用 Profile/extrude，不复制特征算法。",
+      "cargo": {
+        "manifest": {
+          "root": "rcmg",
+          "path": "Cargo.toml"
+        },
+        "package": "rcmg",
+        "target": "cad_features",
+        "features": [
+          "cad"
+        ],
+        "default_features": false
+      },
+      "rust_command": "cargo run --manifest-path Cargo.toml -p rcmg --example cad_features --no-default-features --features cad"
+    },
+    {
+      "id": "collision_detection",
+      "title": "球、包围盒和二维 SAT",
+      "category": "algorithms",
+      "kind": "rust_example",
+      "source": {
+        "root": "rcmg",
+        "path": "examples/collision_detection.rs"
+      },
+      "source_present": true,
+      "modules": [
+        "rcmg-collision"
+      ],
+      "support_modules": [
+        "rcmg-core",
+        "rcmg-geometry"
+      ],
+      "visual_url": null,
+      "checks": {
+        "rust_native": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "本目录尚未登记该示例在此阶段的真实验收"
+        },
+        "wasm_compile": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "本目录尚未登记该示例在此阶段的真实验收"
+        },
+        "wasm_run": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "本目录尚未登记该示例在此阶段的真实验收"
+        },
+        "visual_interaction": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "本目录尚未登记该示例在此阶段的真实验收"
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "本目录尚未登记该示例在此阶段的真实验收"
+        },
+        "rust_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/open-source-2026-12-02/rcmg-examples-native-check.log"
+            }
+          ],
+          "scope": "根包六个 --examples 的默认 features check；不是当前建议最小 features 组合运行验收"
+        }
+      },
+      "description": "GJK 球体、AABB 与多边形 SAT 静态查询；输出布尔和穿透深度，不代表完整碰撞场景。",
+      "units": "示例自定长度单位；不代表 UE 空间单位",
+      "web_adaptation": "需把位置/尺寸输入和碰撞结果绑定到浏览器交互绘图。",
+      "cargo": {
+        "manifest": {
+          "root": "rcmg",
+          "path": "Cargo.toml"
+        },
+        "package": "rcmg",
+        "target": "collision_detection",
+        "features": [
+          "algorithm"
+        ],
+        "default_features": false
+      },
+      "rust_command": "cargo run --manifest-path Cargo.toml -p rcmg --example collision_detection --no-default-features --features algorithm"
+    },
+    {
+      "id": "geometric_constraints",
+      "title": "几何约束残差",
+      "category": "algorithms",
+      "kind": "rust_example",
+      "source": {
+        "root": "rcmg",
+        "path": "examples/geometric_constraints.rs"
+      },
+      "source_present": true,
+      "modules": [
+        "rcmg-constraints"
+      ],
+      "support_modules": [
+        "rcmg-core"
+      ],
+      "visual_url": null,
+      "checks": {
+        "rust_native": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "本目录尚未登记该示例在此阶段的真实验收"
+        },
+        "wasm_compile": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "本目录尚未登记该示例在此阶段的真实验收"
+        },
+        "wasm_run": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "本目录尚未登记该示例在此阶段的真实验收"
+        },
+        "visual_interaction": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "本目录尚未登记该示例在此阶段的真实验收"
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "本目录尚未登记该示例在此阶段的真实验收"
+        },
+        "rust_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/open-source-2026-12-02/rcmg-examples-native-check.log"
+            }
+          ],
+          "scope": "根包六个 --examples 的默认 features check；不是当前建议最小 features 组合运行验收"
+        }
+      },
+      "description": "距离、点在面上、垂直和同心的 compute_violation；不是迭代求解演示。",
+      "units": "示例自定长度单位；不代表 UE 空间单位",
+      "web_adaptation": "需几何输入和残差可视化，不能把残差计算标成完整约束求解。",
+      "cargo": {
+        "manifest": {
+          "root": "rcmg",
+          "path": "Cargo.toml"
+        },
+        "package": "rcmg",
+        "target": "geometric_constraints",
+        "features": [
+          "algorithm"
+        ],
+        "default_features": false
+      },
+      "rust_command": "cargo run --manifest-path Cargo.toml -p rcmg --example geometric_constraints --no-default-features --features algorithm"
+    },
+    {
+      "id": "math_advanced",
+      "title": "SVD、特征值与 LU",
+      "category": "numerics",
+      "kind": "rust_example",
+      "source": {
+        "root": "rcmg",
+        "path": "examples/math_advanced.rs"
+      },
+      "source_present": true,
+      "modules": [
+        "rcmg-linalg"
+      ],
+      "support_modules": [
+        "rcmg-core"
+      ],
+      "visual_url": null,
+      "checks": {
+        "rust_native": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "本目录尚未登记该示例在此阶段的真实验收"
+        },
+        "wasm_compile": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "本目录尚未登记该示例在此阶段的真实验收"
+        },
+        "wasm_run": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "本目录尚未登记该示例在此阶段的真实验收"
+        },
+        "visual_interaction": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "本目录尚未登记该示例在此阶段的真实验收"
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "本目录尚未登记该示例在此阶段的真实验收"
+        },
+        "rust_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/open-source-2026-12-02/rcmg-examples-native-check.log"
+            }
+          ],
+          "scope": "根包六个 --examples 的默认 features check；不是当前建议最小 features 组合运行验收"
+        }
+      },
+      "description": "Mat3 数据、SVD/Eigen3 分解与 LU 线性方程求解。",
+      "units": "矩阵系数无量纲",
+      "web_adaptation": "需矩阵输入、分解重建残差与特征方向绘图，复用原数值核。",
+      "cargo": {
+        "manifest": {
+          "root": "rcmg",
+          "path": "Cargo.toml"
+        },
+        "package": "rcmg",
+        "target": "math_advanced",
+        "features": [
+          "math"
+        ],
+        "default_features": false
+      },
+      "rust_command": "cargo run --manifest-path Cargo.toml -p rcmg --example math_advanced --no-default-features --features math"
+    },
+    {
+      "id": "physics_simple",
+      "title": "单刚体重力积分",
+      "category": "domains",
+      "kind": "rust_example",
+      "source": {
+        "root": "rcmg",
+        "path": "examples/physics_simple.rs"
+      },
+      "source_present": true,
+      "modules": [
+        "rcmg-physics"
+      ],
+      "support_modules": [
+        "rcmg-core"
+      ],
+      "visual_url": null,
+      "checks": {
+        "rust_native": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "本目录尚未登记该示例在此阶段的真实验收"
+        },
+        "wasm_compile": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "本目录尚未登记该示例在此阶段的真实验收"
+        },
+        "wasm_run": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "本目录尚未登记该示例在此阶段的真实验收"
+        },
+        "visual_interaction": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "本目录尚未登记该示例在此阶段的真实验收"
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "本目录尚未登记该示例在此阶段的真实验收"
+        },
+        "rust_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/open-source-2026-12-02/rcmg-examples-native-check.log"
+            }
+          ],
+          "scope": "根包六个 --examples 的默认 features check；不是当前建议最小 features 组合运行验收"
+        }
+      },
+      "description": "1 kg 刚体从 10 m 开始，以 1/60 s 步长积分一秒并与解析自由落体比较。",
+      "units": "位置 m、时间 s、质量 kg；重力 9.81 m/s²",
+      "web_adaptation": "需受控时间步和轨迹/能量图；不包含碰撞或 PhysicsWorld 演示。",
+      "cargo": {
+        "manifest": {
+          "root": "rcmg",
+          "path": "Cargo.toml"
+        },
+        "package": "rcmg",
+        "target": "physics_simple",
+        "features": [
+          "physics"
+        ],
+        "default_features": false
+      },
+      "rust_command": "cargo run --manifest-path Cargo.toml -p rcmg --example physics_simple --no-default-features --features physics"
+    },
+    {
+      "id": "robot_ik",
+      "title": "三关节逆运动学",
+      "category": "domains",
+      "kind": "rust_example",
+      "source": {
+        "root": "rcmg",
+        "path": "examples/robot_ik.rs"
+      },
+      "source_present": true,
+      "modules": [
+        "rcmg-robot"
+      ],
+      "support_modules": [
+        "rcmg-core"
+      ],
+      "visual_url": null,
+      "checks": {
+        "rust_native": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "本目录尚未登记该示例在此阶段的真实验收"
+        },
+        "wasm_compile": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "本目录尚未登记该示例在此阶段的真实验收"
+        },
+        "wasm_run": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "本目录尚未登记该示例在此阶段的真实验收"
+        },
+        "visual_interaction": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "本目录尚未登记该示例在此阶段的真实验收"
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "本目录尚未登记该示例在此阶段的真实验收"
+        },
+        "rust_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/open-source-2026-12-02/rcmg-examples-native-check.log"
+            }
+          ],
+          "scope": "根包六个 --examples 的默认 features check；不是当前建议最小 features 组合运行验收"
+        }
+      },
+      "description": "3R 机械臂连杆 1/1/0.5 m，调用固定预算 IK 并报告残差及不可达结果。",
+      "units": "连杆与目标 m；角度沿 Joint 原合同",
+      "web_adaptation": "需目标交互、机械臂绘图和真实求解结果；保持原迭代预算/失败语义。",
+      "cargo": {
+        "manifest": {
+          "root": "rcmg",
+          "path": "Cargo.toml"
+        },
+        "package": "rcmg",
+        "target": "robot_ik",
+        "features": [
+          "robotics"
+        ],
+        "default_features": false
+      },
+      "rust_command": "cargo run --manifest-path Cargo.toml -p rcmg --example robot_ik --no-default-features --features robotics"
+    },
+    {
+      "id": "segment_pair_checked_measure",
+      "title": "认证线段距离 CPU 测量",
+      "category": "geometry",
+      "kind": "performance_probe",
+      "source": {
+        "root": "rcmg",
+        "path": "crates/rcmg-geometry/examples/segment_pair_checked_measure.rs"
+      },
+      "source_present": true,
+      "modules": [
+        "rcmg-geometry"
+      ],
+      "support_modules": [
+        "rcmg-core",
+        "rcmg-scalar"
+      ],
+      "visual_url": null,
+      "checks": {
+        "rust_native": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "本目录尚未登记该示例在此阶段的真实验收"
+        },
+        "wasm_compile": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "本目录尚未登记该示例在此阶段的真实验收"
+        },
+        "wasm_run": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "本目录尚未登记该示例在此阶段的真实验收"
+        },
+        "visual_interaction": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "本目录尚未登记该示例在此阶段的真实验收"
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "本目录尚未登记该示例在此阶段的真实验收"
+        },
+        "rust_compile": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "未登记该目标编译验收"
+        }
+      },
+      "description": "f64 checked 距离的正常/近并行/大数拒绝测量，CSV 冷暖样本。",
+      "units": "调用方统一的无量纲/示例长度单位",
+      "web_adaptation": "std::time::Instant 与 stdout 需 Web 宿主适配；有界批量/Worker，复用距离实验室，浏览器时间不可冒充原生基准。",
+      "cargo": {
+        "manifest": {
+          "root": "rcmg",
+          "path": "crates/rcmg-geometry/Cargo.toml"
+        },
+        "package": "rcmg-geometry",
+        "target": "segment_pair_checked_measure",
+        "features": [],
+        "default_features": true
+      },
+      "rust_command": "cargo run --manifest-path Cargo.toml -p rcmg-geometry --example segment_pair_checked_measure"
+    },
+    {
+      "id": "segment_pair_measure",
+      "title": "三种线段距离入口 CPU 测量",
+      "category": "geometry",
+      "kind": "performance_probe",
+      "source": {
+        "root": "rcmg",
+        "path": "crates/rcmg-geometry/examples/segment_pair_measure.rs"
+      },
+      "source_present": true,
+      "modules": [
+        "rcmg-geometry"
+      ],
+      "support_modules": [
+        "rcmg-core"
+      ],
+      "visual_url": null,
+      "checks": {
+        "rust_native": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "本目录尚未登记该示例在此阶段的真实验收"
+        },
+        "wasm_compile": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "本目录尚未登记该示例在此阶段的真实验收"
+        },
+        "wasm_run": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "本目录尚未登记该示例在此阶段的真实验收"
+        },
+        "visual_interaction": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "本目录尚未登记该示例在此阶段的真实验收"
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "本目录尚未登记该示例在此阶段的真实验收"
+        },
+        "rust_compile": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "未登记该目标编译验收"
+        }
+      },
+      "description": "f32 Segment3/distance/projection 三入口同数据测量，输出 CSV。",
+      "units": "调用方统一的无量纲/示例长度单位",
+      "web_adaptation": "需浏览器时钟、有界批量与结果图；与 checked 合同区分，不重复距离算法。",
+      "cargo": {
+        "manifest": {
+          "root": "rcmg",
+          "path": "crates/rcmg-geometry/Cargo.toml"
+        },
+        "package": "rcmg-geometry",
+        "target": "segment_pair_measure",
+        "features": [],
+        "default_features": true
+      },
+      "rust_command": "cargo run --manifest-path Cargo.toml -p rcmg-geometry --example segment_pair_measure"
+    },
+    {
+      "id": "polygon_public_profile",
+      "title": "公开多边形三角化 CPU 测量",
+      "category": "geometry",
+      "kind": "performance_probe",
+      "source": {
+        "root": "rcmg",
+        "path": "crates/rcmg-mesh/examples/polygon_public_profile.rs"
+      },
+      "source_present": true,
+      "modules": [
+        "rcmg-mesh"
+      ],
+      "support_modules": [
+        "rcmg-core"
+      ],
+      "visual_url": null,
+      "checks": {
+        "rust_native": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "本目录尚未登记该示例在此阶段的真实验收"
+        },
+        "wasm_compile": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "本目录尚未登记该示例在此阶段的真实验收"
+        },
+        "wasm_run": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "本目录尚未登记该示例在此阶段的真实验收"
+        },
+        "visual_interaction": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "本目录尚未登记该示例在此阶段的真实验收"
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "本目录尚未登记该示例在此阶段的真实验收"
+        },
+        "rust_compile": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "未登记该目标编译验收"
+        }
+      },
+      "description": "多类输入的公共三角化工作/时间测量；不是独立可视化页面。",
+      "units": "调用方统一的无量纲/示例长度单位",
+      "web_adaptation": "需 Web 时钟、输入规模控制和材料域绘图；复用已有多边形实验室。",
+      "cargo": {
+        "manifest": {
+          "root": "rcmg",
+          "path": "crates/rcmg-mesh/Cargo.toml"
+        },
+        "package": "rcmg-mesh",
+        "target": "polygon_public_profile",
+        "features": [],
+        "default_features": true
+      },
+      "rust_command": "cargo run --manifest-path Cargo.toml -p rcmg-mesh --example polygon_public_profile"
+    },
+    {
+      "id": "subdivision_profile",
+      "title": "Catmull–Clark 网格细分 CPU 测量",
+      "category": "geometry",
+      "kind": "performance_probe",
+      "source": {
+        "root": "rcmg",
+        "path": "crates/rcmg-mesh/examples/subdivision_profile.rs"
+      },
+      "source_present": true,
+      "modules": [
+        "rcmg-mesh"
+      ],
+      "support_modules": [
+        "rcmg-core"
+      ],
+      "visual_url": null,
+      "checks": {
+        "rust_native": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "本目录尚未登记该示例在此阶段的真实验收"
+        },
+        "wasm_compile": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "本目录尚未登记该示例在此阶段的真实验收"
+        },
+        "wasm_run": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "本目录尚未登记该示例在此阶段的真实验收"
+        },
+        "visual_interaction": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "本目录尚未登记该示例在此阶段的真实验收"
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "本目录尚未登记该示例在此阶段的真实验收"
+        },
+        "rust_compile": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "未登记该目标编译验收"
+        }
+      },
+      "description": "16/32/48 边长规则四边形网格，7 轮中位数及输出面数断言。",
+      "units": "调用方统一的无量纲/示例长度单位",
+      "web_adaptation": "需有界网格输入、前后对照视图与 Web 时钟；不能把 CLI median 当浏览器帧率。",
+      "cargo": {
+        "manifest": {
+          "root": "rcmg",
+          "path": "crates/rcmg-mesh/Cargo.toml"
+        },
+        "package": "rcmg-mesh",
+        "target": "subdivision_profile",
+        "features": [],
+        "default_features": true
+      },
+      "rust_command": "cargo run --manifest-path Cargo.toml -p rcmg-mesh --example subdivision_profile"
+    },
+    {
+      "id": "rust_consumer",
+      "title": "独立 Rust facade 消费者",
+      "category": "geometry",
+      "kind": "rust_consumer",
+      "source": {
+        "root": "xor",
+        "path": "examples/oss-rcmg-rust/src/lib.rs"
+      },
+      "source_present": true,
+      "modules": [
+        "rcmg-geometry",
+        "rcmg-mesh"
+      ],
+      "support_modules": [
+        "rcmg-core",
+        "rcmg-scalar"
+      ],
+      "visual_url": null,
+      "checks": {
+        "rust_native": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/open-source-2026-12-02/rcmg-rust-consumer-native.log"
+            }
+          ],
+          "scope": "Xor 源树中的独立 manifest 实际运行：距离平方包围 4，8 三角形，材料域面积 12。",
+          "identity": "记录日志所测快照；不自动认证后续源码变更或独立 Git 分发"
+        },
+        "wasm_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/open-source-2026-12-02/rcmg-rust-consumer-web.log"
+            }
+          ],
+          "scope": "algorithm 特性的 wasm32-unknown-unknown 库消费者 check；不是浏览器运行。",
+          "identity": "记录日志所测快照；不自动认证后续源码变更或独立 Git 分发"
+        },
+        "wasm_run": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "本目录尚未登记该示例在此阶段的真实验收"
+        },
+        "visual_interaction": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "本目录尚未登记该示例在此阶段的真实验收"
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "本目录尚未登记该示例在此阶段的真实验收"
+        },
+        "rust_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/open-source-2026-12-02/rcmg-rust-consumer-native.log"
+            }
+          ],
+          "scope": "Xor 源树中的独立 manifest 实际运行：距离平方包围 4，8 三角形，材料域面积 12。",
+          "identity": "记录日志所测快照；不自动认证后续源码变更或独立 Git 分发"
+        }
+      },
+      "description": "同一 facade 的距离平方区间与带孔三角化，解析面积 12 和原索引/绕向检查。",
+      "units": "调用方统一的无量纲/示例长度单位",
+      "web_adaptation": "仅 wasm --lib 编译；没有浏览器宿主。Web 实验室另走 JS 绑定，不可把两者算同一路径实际运行。",
+      "cargo": {
+        "manifest": {
+          "root": "xor",
+          "path": "examples/oss-rcmg-rust/Cargo.toml"
+        },
+        "package": "oss-rcmg-rust",
+        "target": "oss-rcmg-rust",
+        "features": [],
+        "default_features": true
+      },
+      "exported_source": "examples/oss-rcmg-rust/src/lib.rs",
+      "rust_command": "cargo run --manifest-path examples/oss-rcmg-rust/Cargo.toml"
+    },
+    {
+      "id": "web_segment_pair",
+      "title": "三维线段最近点实验室",
+      "category": "geometry",
+      "kind": "web_lab",
+      "source": {
+        "root": "xor",
+        "path": "examples/oss-rcmg-web/main.mjs"
+      },
+      "source_present": true,
+      "modules": [
+        "rcmg-geometry",
+        "rcmg-ffi"
+      ],
+      "support_modules": [
+        "rcmg-core",
+        "rcmg-scalar"
+      ],
+      "visual_url": "demos/index.html#segments",
+      "checks": {
+        "rust_native": {
+          "status": "not_applicable",
+          "evidence": [],
+          "scope": "JS 宿主；原 Rust 消费者另行登记，不重复计数"
+        },
+        "wasm_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/open-source-2026-12-02/rcmg-wasm-r5.log"
+            }
+          ],
+          "scope": "javascript 绑定真实 WASM 产物；不等于 27 子 crate 全部功能可从 JS 调用。",
+          "identity": "记录日志所测快照；不自动认证后续源码变更或独立 Git 分发"
+        },
+        "wasm_run": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/open-source-2026-12-02/rcmg-node.log"
+            },
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/open-source-2026-12-02/rcmg-lab-browser-r1/browser-check.json"
+            }
+          ],
+          "scope": "实际 Node/Chrome 调用原 WASM；八个预设分属两个入口，不拆成八项。",
+          "identity": "记录日志所测快照；不自动认证后续源码变更或独立 Git 分发"
+        },
+        "visual_interaction": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/open-source-2026-12-02/rcmg-lab-browser-r1/browser-check.json"
+            },
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/open-source-2026-12-02/rcmg-pages-browser-r1/browser-check.json"
+            }
+          ],
+          "scope": "Chrome 修改输入、错误后恢复、预设、390px 布局；本地 Pages 子路径重验，非公网。",
+          "identity": "记录日志所测快照；不自动认证后续源码变更或独立 Git 分发"
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "本目录尚未登记该示例在此阶段的真实验收"
+        },
+        "rust_compile": {
+          "status": "not_applicable",
+          "evidence": [],
+          "scope": "此条目是 JS 宿主，Rust/WASM 绑定编译单独记录"
+        }
+      },
+      "description": "真实 JavaScript → WASM → 原 Rust 内核；允许修改输入、查看数值与 Canvas2D 结果。",
+      "units": "调用方统一的无量纲/示例长度单位",
+      "web_adaptation": "原有浏览器入口已验收；尚未完成公网 Pages 部署。",
+      "host_id": "oss-rcmg-web",
+      "entry_selector": "#segments",
+      "presets": [
+        "parallel",
+        "crossing",
+        "skew",
+        "point"
+      ],
+      "exported_source": "examples/oss-rcmg-web/main.mjs",
+      "binding_source": {
+        "root": "rcmg",
+        "path": "crates/rcmg-ffi/src/javascript.rs"
+      },
+      "wasm_command": "cargo build --manifest-path Cargo.toml -p rcmg-ffi --target wasm32-unknown-unknown --features javascript",
+      "binding_implementation": {
+        "root": "rcmg",
+        "path": "crates/rcmg-ffi/src/javascript/geometry.rs"
+      },
+      "javascript_exports": [
+        "segmentClosestPair"
+      ],
+      "kernel_sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-geometry/src/segment_pair.rs"
+        }
+      ],
+      "host_source": {
+        "root": "xor",
+        "path": "examples/oss-rcmg-web/index.html"
+      }
+    },
+    {
+      "id": "web_polygon",
+      "title": "带孔多边形三角化实验室",
+      "category": "geometry",
+      "kind": "web_lab",
+      "source": {
+        "root": "xor",
+        "path": "examples/oss-rcmg-web/main.mjs"
+      },
+      "source_present": true,
+      "modules": [
+        "rcmg-mesh",
+        "rcmg-ffi"
+      ],
+      "support_modules": [
+        "rcmg-core",
+        "rcmg-scalar"
+      ],
+      "visual_url": "demos/index.html#polygons",
+      "checks": {
+        "rust_native": {
+          "status": "not_applicable",
+          "evidence": [],
+          "scope": "JS 宿主；原 Rust 消费者另行登记，不重复计数"
+        },
+        "wasm_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/open-source-2026-12-02/rcmg-wasm-r5.log"
+            }
+          ],
+          "scope": "javascript 绑定真实 WASM 产物；不等于 27 子 crate 全部功能可从 JS 调用。",
+          "identity": "记录日志所测快照；不自动认证后续源码变更或独立 Git 分发"
+        },
+        "wasm_run": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/open-source-2026-12-02/rcmg-node.log"
+            },
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/open-source-2026-12-02/rcmg-lab-browser-r1/browser-check.json"
+            }
+          ],
+          "scope": "实际 Node/Chrome 调用原 WASM；八个预设分属两个入口，不拆成八项。",
+          "identity": "记录日志所测快照；不自动认证后续源码变更或独立 Git 分发"
+        },
+        "visual_interaction": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/open-source-2026-12-02/rcmg-lab-browser-r1/browser-check.json"
+            },
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/open-source-2026-12-02/rcmg-pages-browser-r1/browser-check.json"
+            }
+          ],
+          "scope": "Chrome 修改输入、错误后恢复、预设、390px 布局；本地 Pages 子路径重验，非公网。",
+          "identity": "记录日志所测快照；不自动认证后续源码变更或独立 Git 分发"
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "本目录尚未登记该示例在此阶段的真实验收"
+        },
+        "rust_compile": {
+          "status": "not_applicable",
+          "evidence": [],
+          "scope": "此条目是 JS 宿主，Rust/WASM 绑定编译单独记录"
+        }
+      },
+      "description": "真实 JavaScript → WASM → 原 Rust 内核；允许修改输入、查看数值与 Canvas2D 结果。",
+      "units": "调用方统一的无量纲/示例长度单位",
+      "web_adaptation": "原有浏览器入口已验收；尚未完成公网 Pages 部署。",
+      "host_id": "oss-rcmg-web",
+      "entry_selector": "#polygons",
+      "presets": [
+        "convex",
+        "concave",
+        "hole",
+        "holes"
+      ],
+      "exported_source": "examples/oss-rcmg-web/main.mjs",
+      "binding_source": {
+        "root": "rcmg",
+        "path": "crates/rcmg-ffi/src/javascript.rs"
+      },
+      "wasm_command": "cargo build --manifest-path Cargo.toml -p rcmg-ffi --target wasm32-unknown-unknown --features javascript",
+      "binding_implementation": {
+        "root": "rcmg",
+        "path": "crates/rcmg-ffi/src/javascript/geometry.rs"
+      },
+      "javascript_exports": [
+        "triangulatePolygon"
+      ],
+      "kernel_sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-mesh/src/triangulation.rs"
+        }
+      ],
+      "host_source": {
+        "root": "xor",
+        "path": "examples/oss-rcmg-web/index.html"
+      }
+    },
+    {
+      "id": "web-transform",
+      "title": "齐次矩阵与点变换",
+      "category": "foundation",
+      "kind": "web_lab",
+      "source": {
+        "root": "xor",
+        "path": "examples/oss-rcmg-web/labs_cases.mjs"
+      },
+      "source_present": true,
+      "modules": [
+        "rcmg-core",
+        "rcmg-ffi"
+      ],
+      "support_modules": [],
+      "visual_url": "demos/labs.html#transform",
+      "host_id": "oss-rcmg-web-labs",
+      "entry_selector": "#transform",
+      "exported_source": "examples/oss-rcmg-web/labs_cases.mjs",
+      "checks": {
+        "rust_compile": {
+          "status": "not_applicable",
+          "evidence": [],
+          "scope": "JS 宿主；其 WASM 绑定构建另列"
+        },
+        "rust_native": {
+          "status": "not_applicable",
+          "evidence": [],
+          "scope": "JS 宿主；其 WASM 绑定构建另列"
+        },
+        "wasm_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/open-source-2026-12-02/rcmg-labs-web-r1.log"
+            }
+          ],
+          "scope": "rcmg-ffi javascript 特性 r1 WASM 构建成功，产物身份与后续源码限制见 library_checks。",
+          "build_ref": "rcmg-labs-r1-artifact"
+        },
+        "wasm_run": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/open-source-2026-12-03/rcmg-labs-node-r1.log"
+            },
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/open-source-2026-12-03/rcmg-labs-browser-r2/browser-labs.json"
+            }
+          ],
+          "scope": "矩阵列布局、位置与方向、修改输入、非法 JSON/预算拒绝后恢复；f64 TypedArray 调用原核。Node/Chrome 实际调用；共享测试组只统计一次。",
+          "build_ref": "rcmg-labs-r1-artifact"
+        },
+        "visual_interaction": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/open-source-2026-12-03/rcmg-labs-browser-r2/browser-labs.json"
+            }
+          ],
+          "scope": "矩阵列布局、位置与方向、修改输入、非法 JSON/预算拒绝后恢复；f64 TypedArray 调用原核。真实 Chrome 桌面交互；另有共享 390px 键盘路径和目录筛选验收。",
+          "build_ref": "rcmg-labs-r1-artifact"
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "新前端/绑定候选，尚未登记真实目标编译或浏览器验收"
+        }
+      },
+      "description": "列主序 Mat4<f64> × XYZW，保留 w，不自动透视除法。",
+      "units": "调用方保持输入量纲一致；具体参数合同见原绑定 API",
+      "web_adaptation": "r1 WASM 制品已通过本地 Node/Chrome 交互；新增源码修正与 strict r2 未验，构建身份限制见 library_checks；公网未部署验收。",
+      "javascript_api": "transformPoints4",
+      "binding_source": {
+        "root": "rcmg",
+        "path": "crates/rcmg-ffi/src/javascript.rs"
+      },
+      "binding_implementation": {
+        "root": "rcmg",
+        "path": "crates/rcmg-ffi/src/javascript/matrix.rs"
+      },
+      "javascript_exports": [
+        "transformPoints4"
+      ],
+      "kernel_sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-core/src/mat4.rs"
+        }
+      ],
+      "host_source": {
+        "root": "xor",
+        "path": "examples/oss-rcmg-web/labs.html"
+      }
+    },
+    {
+      "id": "web-bezier",
+      "title": "三次曲线与控制点",
+      "category": "geometry",
+      "kind": "web_lab",
+      "source": {
+        "root": "xor",
+        "path": "examples/oss-rcmg-web/labs_cases.mjs"
+      },
+      "source_present": true,
+      "modules": [
+        "rcmg-curve",
+        "rcmg-core",
+        "rcmg-ffi"
+      ],
+      "support_modules": [],
+      "visual_url": "demos/labs.html#bezier",
+      "host_id": "oss-rcmg-web-labs",
+      "entry_selector": "#bezier",
+      "exported_source": "examples/oss-rcmg-web/labs_cases.mjs",
+      "checks": {
+        "rust_compile": {
+          "status": "not_applicable",
+          "evidence": [],
+          "scope": "JS 宿主；其 WASM 绑定构建另列"
+        },
+        "rust_native": {
+          "status": "not_applicable",
+          "evidence": [],
+          "scope": "JS 宿主；其 WASM 绑定构建另列"
+        },
+        "wasm_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/open-source-2026-12-02/rcmg-labs-web-r1.log"
+            }
+          ],
+          "scope": "rcmg-ffi javascript 特性 r1 WASM 构建成功，产物身份与后续源码限制见 library_checks。",
+          "build_ref": "rcmg-labs-r1-artifact"
+        },
+        "wasm_run": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/open-source-2026-12-03/rcmg-labs-node-r1.log"
+            },
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/open-source-2026-12-03/rcmg-labs-browser-r2/browser-labs.json"
+            }
+          ],
+          "scope": "三次曲线控制点与参数编辑、端点/解析点/反向与 f64 大坐标、非法域/预算拒绝后恢复。Node/Chrome 实际调用；共享测试组只统计一次。",
+          "build_ref": "rcmg-labs-r1-artifact"
+        },
+        "visual_interaction": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/open-source-2026-12-03/rcmg-labs-browser-r2/browser-labs.json"
+            }
+          ],
+          "scope": "三次曲线控制点与参数编辑、端点/解析点/反向与 f64 大坐标、非法域/预算拒绝后恢复。真实 Chrome 桌面交互；另有共享 390px 键盘路径和目录筛选验收。",
+          "build_ref": "rcmg-labs-r1-artifact"
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "新前端/绑定候选，尚未登记真实目标编译或浏览器验收"
+        }
+      },
+      "description": "NurbsCurve<f64> 三次 clamped 单位权重表示，参数采样复用原核。",
+      "units": "调用方保持输入量纲一致；具体参数合同见原绑定 API",
+      "web_adaptation": "r1 WASM 制品已通过本地 Node/Chrome 交互；新增源码修正与 strict r2 未验，构建身份限制见 library_checks；公网未部署验收。",
+      "javascript_api": "sampleBezier3",
+      "binding_source": {
+        "root": "rcmg",
+        "path": "crates/rcmg-ffi/src/javascript.rs"
+      },
+      "binding_implementation": {
+        "root": "rcmg",
+        "path": "crates/rcmg-ffi/src/javascript/curves.rs"
+      },
+      "javascript_exports": [
+        "sampleBezier3"
+      ],
+      "kernel_sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-curve/src/nurbs.rs"
+        }
+      ],
+      "host_source": {
+        "root": "xor",
+        "path": "examples/oss-rcmg-web/labs.html"
+      }
+    },
+    {
+      "id": "web-bvh",
+      "title": "BVH 层次与区域查询",
+      "category": "algorithms",
+      "kind": "web_lab",
+      "source": {
+        "root": "xor",
+        "path": "examples/oss-rcmg-web/labs_cases.mjs"
+      },
+      "source_present": true,
+      "modules": [
+        "rcmg-spatial",
+        "rcmg-core",
+        "rcmg-ffi"
+      ],
+      "support_modules": [
+        "rcmg-geometry"
+      ],
+      "visual_url": "demos/labs.html#bvh",
+      "host_id": "oss-rcmg-web-labs",
+      "entry_selector": "#bvh",
+      "exported_source": "examples/oss-rcmg-web/labs_cases.mjs",
+      "checks": {
+        "rust_compile": {
+          "status": "not_applicable",
+          "evidence": [],
+          "scope": "JS 宿主；其 WASM 绑定构建另列"
+        },
+        "rust_native": {
+          "status": "not_applicable",
+          "evidence": [],
+          "scope": "JS 宿主；其 WASM 绑定构建另列"
+        },
+        "wasm_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/open-source-2026-12-02/rcmg-labs-web-r1.log"
+            }
+          ],
+          "scope": "rcmg-ffi javascript 特性 r1 WASM 构建成功，产物身份与后续源码限制见 library_checks。",
+          "build_ref": "rcmg-labs-r1-artifact"
+        },
+        "wasm_run": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/open-source-2026-12-03/rcmg-labs-node-r1.log"
+            },
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/open-source-2026-12-03/rcmg-labs-browser-r2/browser-labs.json"
+            }
+          ],
+          "scope": "原节点边界和输入 ID、含接触的区域查询、修改查询、非法/窄化/预算拒绝及空索引恢复。Node/Chrome 实际调用；共享测试组只统计一次。",
+          "build_ref": "rcmg-labs-r1-artifact"
+        },
+        "visual_interaction": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/open-source-2026-12-03/rcmg-labs-browser-r2/browser-labs.json"
+            }
+          ],
+          "scope": "原节点边界和输入 ID、含接触的区域查询、修改查询、非法/窄化/预算拒绝及空索引恢复。真实 Chrome 桌面交互；另有共享 390px 键盘路径和目录筛选验收。",
+          "build_ref": "rcmg-labs-r1-artifact"
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "新前端/绑定候选，尚未登记真实目标编译或浏览器验收"
+        }
+      },
+      "description": "原 AABB/BvhIndex 的构建和区域查询，数据传输使用 f64，原核为可精确往返的有界 f32；显示 XY 投影，Z 同样参与判定。",
+      "units": "调用方保持输入量纲一致；具体参数合同见原绑定 API",
+      "web_adaptation": "r1 WASM 制品已通过本地 Node/Chrome 交互；新增源码修正与 strict r2 未验，构建身份限制见 library_checks；公网未部署验收。",
+      "javascript_api": "queryBvh",
+      "binding_source": {
+        "root": "rcmg",
+        "path": "crates/rcmg-ffi/src/javascript.rs"
+      },
+      "binding_implementation": {
+        "root": "rcmg",
+        "path": "crates/rcmg-ffi/src/javascript/spatial.rs"
+      },
+      "javascript_exports": [
+        "queryBvh"
+      ],
+      "kernel_sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-spatial/src/bvh/index.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-spatial/src/bvh/query.rs"
+        }
+      ],
+      "host_source": {
+        "root": "xor",
+        "path": "examples/oss-rcmg-web/labs.html"
+      }
+    },
+    {
+      "id": "web-roots",
+      "title": "多项式实根隔离",
+      "category": "foundation",
+      "kind": "web_lab",
+      "source": {
+        "root": "xor",
+        "path": "examples/oss-rcmg-web/labs_cases.mjs"
+      },
+      "source_present": true,
+      "modules": [
+        "rcmg-scalar",
+        "rcmg-ffi"
+      ],
+      "support_modules": [],
+      "visual_url": "demos/labs.html#roots",
+      "host_id": "oss-rcmg-web-labs",
+      "entry_selector": "#roots",
+      "exported_source": "examples/oss-rcmg-web/labs_cases.mjs",
+      "checks": {
+        "rust_compile": {
+          "status": "not_applicable",
+          "evidence": [],
+          "scope": "JS 宿主；其 WASM 绑定构建另列"
+        },
+        "rust_native": {
+          "status": "not_applicable",
+          "evidence": [],
+          "scope": "JS 宿主；其 WASM 绑定构建另列"
+        },
+        "wasm_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/open-source-2026-12-02/rcmg-labs-web-r1.log"
+            }
+          ],
+          "scope": "rcmg-ffi javascript 特性 r1 WASM 构建成功，产物身份与后续源码限制见 library_checks。",
+          "build_ref": "rcmg-labs-r1-artifact"
+        },
+        "wasm_run": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/open-source-2026-12-03/rcmg-labs-node-r1.log"
+            },
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/open-source-2026-12-03/rcmg-labs-browser-r2/browser-labs.json"
+            }
+          ],
+          "scope": "原多项式采样与三个已知根、重复根/无根输入、深度限制非收敛及提高深度恢复、非法/预算拒绝。Node/Chrome 实际调用；共享测试组只统计一次。",
+          "build_ref": "rcmg-labs-r1-artifact"
+        },
+        "visual_interaction": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/open-source-2026-12-03/rcmg-labs-browser-r2/browser-labs.json"
+            }
+          ],
+          "scope": "原多项式采样与三个已知根、重复根/无根输入、深度限制非收敛及提高深度恢复、非法/预算拒绝。真实 Chrome 桌面交互；另有共享 390px 键盘路径和目录筛选验收。",
+          "build_ref": "rcmg-labs-r1-artifact"
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "新前端/绑定候选，尚未登记真实目标编译或浏览器验收"
+        }
+      },
+      "description": "原 Polynomial64/实根隔离；显示区间、残差、重数与受限终止，图样本也由原核返回。",
+      "units": "调用方保持输入量纲一致；具体参数合同见原绑定 API",
+      "web_adaptation": "r1 WASM 制品已通过本地 Node/Chrome 交互；新增源码修正与 strict r2 未验，构建身份限制见 library_checks；公网未部署验收。",
+      "javascript_api": "isolatePolynomialRoots / samplePolynomial",
+      "binding_source": {
+        "root": "rcmg",
+        "path": "crates/rcmg-ffi/src/javascript.rs"
+      },
+      "binding_implementation": {
+        "root": "rcmg",
+        "path": "crates/rcmg-ffi/src/javascript/polynomial.rs"
+      },
+      "javascript_exports": [
+        "isolatePolynomialRoots",
+        "samplePolynomial"
+      ],
+      "kernel_sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-scalar/src/polynomial/model.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-scalar/src/polynomial/isolate.rs"
+        }
+      ],
+      "host_source": {
+        "root": "xor",
+        "path": "examples/oss-rcmg-web/labs.html"
+      }
+    }
+  ],
+  "library_checks": [
+    {
+      "id": "facade-wasm-geometry-algorithm-cad",
+      "status": "passed",
+      "evidence": [
+        {
+          "root": "xor",
+          "path": "process/reviews/evidence/open-source-2026-12-02/rcmg-geometry-algorithm-cad-web-r2.log"
+        }
+      ],
+      "scope": "geometry / algorithm / cad 三组库目标 WASM check；不计作各示例 WASM 编译、运行或可视化通过"
+    },
+    {
+      "id": "rcmg-labs-native-r1",
+      "status": "passed",
+      "evidence": [
+        {
+          "root": "xor",
+          "path": "process/reviews/evidence/open-source-2026-12-02/rcmg-labs-native-r1.log"
+        }
+      ],
+      "scope": "rcmg-ffi 包 javascript/native 单测总计 16 通过、0失败、0忽略；包含旧 C/几何与新增绑定测试，不是四个 JS 宿主分别运行 16 项，不计作 Rust 示例运行。",
+      "test_counts": {
+        "passed": 16,
+        "failed": 0,
+        "ignored": 0
+      }
+    },
+    {
+      "id": "rcmg-labs-r1-artifact",
+      "status": "passed",
+      "evidence": [
+        {
+          "root": "xor",
+          "path": "process/reviews/evidence/open-source-2026-12-02/rcmg-labs-web-r1.log"
+        },
+        {
+          "root": "xor",
+          "path": "process/reviews/evidence/open-source-2026-12-03/rcmg-labs-browser-r2/browser-labs.json"
+        }
+      ],
+      "scope": "实际浏览器使用 2026-12-02 15:58 UTC r1 构建的 WASM（打包后身份如下）。2026-12-03 三处 chunks_exact/as_chunks 风格修正未重编；本记录不认证最新修改源码或 strict 通过。",
+      "artifact": {
+        "kind": "wasm-bindgen browser WASM",
+        "sha256": "e06a9fc8d10e5b4ce3faa3108607edd1fc2e32cdda1942672d51af9fa66de680",
+        "bytes": 1588948
+      },
+      "latest_modified_source_verified": false
+    },
+    {
+      "id": "rcmg-labs-node-r1",
+      "status": "passed",
+      "evidence": [
+        {
+          "root": "xor",
+          "path": "process/reviews/evidence/open-source-2026-12-03/rcmg-labs-node-r1.log"
+        }
+      ],
+      "scope": "新增绑定真实 Node/WASM 合同组总计 10 通过、0失败；矩阵/曲线/BVH/求根共同一组，不按四入口重复加总。",
+      "test_counts": {
+        "passed": 10,
+        "failed": 0,
+        "skipped": 0
+      },
+      "build_ref": "rcmg-labs-r1-artifact"
+    },
+    {
+      "id": "rcmg-labs-browser-r2",
+      "status": "passed",
+      "evidence": [
+        {
+          "root": "xor",
+          "path": "process/reviews/evidence/open-source-2026-12-03/rcmg-labs-browser-r2/browser-labs.json"
+        }
+      ],
+      "scope": "Chrome 158：labs 桌面、labs 390px 键盘、目录桌面、目录 390px 四个场景全部通过；包含四算法预设/编辑/错误恢复和求根深度限制。只是本地实际制品，非公网或全库功能认证。",
+      "case_counts": {
+        "passed": 4,
+        "failed": 0
+      },
+      "build_ref": "rcmg-labs-r1-artifact"
+    },
+    {
+      "id": "rcmg-labs-strict-r1",
+      "status": "failed",
+      "evidence": [
+        {
+          "root": "xor",
+          "path": "process/reviews/evidence/open-source-2026-12-02/rcmg-labs-strict-r1.log"
+        }
+      ],
+      "scope": "历史 strict r1 因 curves/matrix/spatial 三处 chunks_exact_to_as_chunks 失败。主线已作机械风格修正，但原失败保留，后继验收未运行。"
+    },
+    {
+      "id": "rcmg-labs-strict-r2",
+      "status": "blocked",
+      "evidence": [],
+      "scope": "主线 2026-12-03 报告 D 盘约 2.79 GiB，未达到原 12 GiB 构建准入，strict r2 未运行；不是检查通过。源码机械修正不能继承 r1 WASM 构建身份。",
+      "reported_by": "mainline; no r2 compiler log because no build started"
+    },
+    {
+      "id": "rcmg-standalone-pages-browser-r1",
+      "status": "passed",
+      "evidence": [
+        {
+          "root": "xor",
+          "path": "process/reviews/evidence/open-source-2026-12-03/rcmg-standalone-pages-browser-r1/browser-labs.json"
+        }
+      ],
+      "scope": "独立local-validation导出的实际Pages站点，在嵌套项目路径下通过桌面实验、390px键盘、桌面目录、390px目录四场景；6个可视化链接均HTTP200并导航到可见锚点。API复用已存12-02产物，WASM为r1，不认证最新源码重编或公网发布。",
+      "case_counts": {
+        "passed": 4,
+        "failed": 0
+      },
+      "build_ref": "rcmg-labs-r1-artifact"
+    }
+  ]
+}

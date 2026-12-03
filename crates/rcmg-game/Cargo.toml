@@ -1,0 +1,3 @@
+# 由 Xor 单一源码导出；请在源仓库修改。
+"package" = { "name" = "rcmg-game", "version" = "0.1.0", "edition" = "2021", "license" = "MIT OR Apache-2.0", "authors" = ["RCMG Contributors"], "rust-version" = "1.94", "repository" = "https://github.com/yszhao91/rcmg", "homepage" = "https://github.com/yszhao91/rcmg", "documentation" = "https://docs.rs/rcmg-game", "description" = "RCMG 游戏领域数学与几何适配" }
+"dependencies" = { "rcmg-core" = { "version" = "0.1.0", "path" = "../rcmg-core" }, "rcmg-geometry" = { "version" = "0.1.0", "path" = "../rcmg-geometry" }, "rcmg-mesh" = { "version" = "0.1.0", "default-features" = false, "path" = "../rcmg-mesh" } }

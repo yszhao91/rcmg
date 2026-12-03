@@ -1,0 +1,114 @@
+//! 可优化几何实体及状态展开。
+
+extern crate alloc;
+
+use alloc::vec::Vec;
+use rcmg_core::XYZ;
+
+use super::ParametricCurve;
+
+/// 参数曲线上的可优化参数。
+#[derive(Debug, Clone, Copy)]
+pub struct CurveParameter {
+    pub value: f32,
+    pub minimum: f32,
+    pub maximum: f32,
+    pub periodic: bool,
+}
+
+impl CurveParameter {
+    /// 将参数稳定映射到声明域。
+    pub fn resolved(self) -> f32 {
+        let span = self.maximum - self.minimum;
+        if self.periodic && span > 1.0e-8 {
+            self.minimum + (self.value - self.minimum).rem_euclid(span)
+        } else {
+            self.value.clamp(self.minimum, self.maximum)
+        }
+    }
+}
+
+/// 可参与约束求解的几何实体。
+#[derive(Debug, Clone)]
+pub enum GeometricEntity {
+    Point(XYZ<f32>),
+    Line { start: XYZ<f32>, end: XYZ<f32> },
+    Circle { center: XYZ<f32>, radius: f32, normal: XYZ<f32> },
+    Arc {
+        center: XYZ<f32>,
+        radius: f32,
+        start_angle: f32,
+        end_angle: f32,
+        normal: XYZ<f32>,
+    },
+    Curve(ParametricCurve),
+    Parameter(CurveParameter),
+}
+
+impl GeometricEntity {
+    /// 验证参数可计算且几何未退化。
+    pub fn is_valid(&self) -> bool {
+        match self {
+            Self::Point(point) => finite_xyz(*point),
+            Self::Line { start, end } => finite_xyz(*start) && finite_xyz(*end) && start != end,
+            Self::Circle { center, radius, normal } => finite_xyz(*center)
+                && finite_xyz(*normal) && radius.is_finite() && *radius > 1.0e-6
+                && normal.length() > 1.0e-6,
+            Self::Arc { center, radius, start_angle, end_angle, normal } => finite_xyz(*center)
+                && finite_xyz(*normal) && radius.is_finite() && *radius > 1.0e-6
+                && start_angle.is_finite() && end_angle.is_finite() && normal.length() > 1.0e-6,
+            Self::Curve(curve) => curve.is_valid(),
+            Self::Parameter(parameter) => parameter.value.is_finite()
+                && parameter.minimum.is_finite() && parameter.maximum.is_finite()
+                && parameter.minimum < parameter.maximum,
+        }
+    }
+
+    /// 返回当前参数化自由度数量。
+    pub fn dof_count(&self) -> usize {
+        match self {
+            Self::Point(_) => 3,
+            Self::Line { .. } => 6,
+            Self::Circle { .. } => 4,
+            Self::Arc { .. } => 6,
+            Self::Curve(curve) => curve.dof_count(),
+            Self::Parameter(_) => 1,
+        }
+    }
+
+    /// 展平为优化状态。
+    pub fn to_params(&self) -> Vec<f32> {
+        match self {
+            Self::Point(p) => alloc::vec![p.x, p.y, p.z],
+            Self::Line { start, end } => alloc::vec![start.x, start.y, start.z, end.x, end.y, end.z],
+            Self::Circle { center, radius, .. } => alloc::vec![center.x, center.y, center.z, *radius],
+            Self::Arc { center, radius, start_angle, end_angle, .. } =>
+                alloc::vec![center.x, center.y, center.z, *radius, *start_angle, *end_angle],
+            Self::Curve(curve) => curve.to_params(),
+            Self::Parameter(parameter) => alloc::vec![parameter.value],
+        }
+    }
+
+    /// 从优化状态更新实体。
+    pub fn from_params(&mut self, params: &[f32]) {
+        match self {
+            Self::Point(p) => *p = xyz(params, 0),
+            Self::Line { start, end } => { *start = xyz(params, 0); *end = xyz(params, 3); }
+            Self::Circle { center, radius, .. } => { *center = xyz(params, 0); *radius = params[3]; }
+            Self::Arc { center, radius, start_angle, end_angle, .. } => {
+                *center = xyz(params, 0); *radius = params[3];
+                *start_angle = params[4]; *end_angle = params[5];
+            }
+            Self::Curve(curve) => curve.from_params(params),
+            Self::Parameter(parameter) => parameter.value = params[0],
+        }
+    }
+}
+
+pub(crate) fn finite_xyz(value: XYZ<f32>) -> bool {
+    value.x.is_finite() && value.y.is_finite() && value.z.is_finite()
+}
+
+fn xyz(values: &[f32], offset: usize) -> XYZ<f32> {
+    XYZ::new(values[offset], values[offset + 1], values[offset + 2])
+}

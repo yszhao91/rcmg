@@ -1,0 +1,148 @@
+{
+  "name": "rcmg documentation and browser demos",
+  "on": {
+    "push": {},
+    "pull_request": {},
+    "workflow_dispatch": {}
+  },
+  "permissions": {
+    "contents": "read"
+  },
+  "env": {
+    "RUSTUP_TOOLCHAIN": "1.94.0",
+    "CARGO_INCREMENTAL": "0",
+    "CARGO_TARGET_DIR": "${{ github.workspace }}/target",
+    "CARGO_TERM_COLOR": "never",
+    "CARGO_PROFILE_DEV_DEBUG": "0",
+    "CARGO_PROFILE_RELEASE_DEBUG": "0"
+  },
+  "concurrency": {
+    "group": "pages-${{ github.workflow }}-${{ github.event.pull_request.number || 'production' }}",
+    "cancel-in-progress": false
+  },
+  "jobs": {
+    "build": {
+      "if": "${{ github.event_name == 'pull_request' || ((github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)) }}",
+      "runs-on": "ubuntu-24.04",
+      "timeout-minutes": 90,
+      "permissions": {
+        "contents": "read"
+      },
+      "defaults": {
+        "run": {
+          "shell": "bash"
+        }
+      },
+      "steps": [
+        {
+          "uses": "actions/checkout@v6",
+          "with": {
+            "persist-credentials": false
+          }
+        },
+        {
+          "uses": "actions/setup-python@v6",
+          "with": {
+            "python-version": "3.12"
+          }
+        },
+        {
+          "name": "Install pinned Rust toolchain",
+          "run": "set -euo pipefail\nmkdir -p pages-logs\n{\nrustup toolchain install \"$RUSTUP_TOOLCHAIN\" --profile minimal --target wasm32-unknown-unknown\nrustc --version\ncargo --version\n} 2>&1 | tee pages-logs/toolchain.log"
+        },
+        {
+          "name": "Pinned Node for RCMG documentation",
+          "uses": "actions/setup-node@v6",
+          "with": {
+            "node-version": "22.16.0",
+            "package-manager-cache": false
+          }
+        },
+        {
+          "name": "Validate standalone example catalog",
+          "run": "set -euo pipefail\nmkdir -p pages-logs\n{\npython tools/examples_catalog.py check --layout standalone\n} 2>&1 | tee pages-logs/example-catalog.log"
+        },
+        {
+          "name": "Install locked VitePress documentation dependencies",
+          "run": "set -euo pipefail\nmkdir -p pages-logs\n{\nnode --version\nnpm --version\nnpm ci --prefix docs --ignore-scripts --no-audit --no-fund\nnpm ls --prefix docs --depth=0\nnpm --prefix docs test\n} 2>&1 | tee pages-logs/npm-documentation.log"
+        },
+        {
+          "name": "Resolve and verify this repository lockfile",
+          "run": "set -euo pipefail\nmkdir -p pages-logs\n{\nif [ ! -f Cargo.lock ]; then cargo generate-lockfile; fi\npython - <<'PY'\nfrom pathlib import Path\nimport tomllib\nlock = tomllib.loads(Path(\"Cargo.lock\").read_text(encoding=\"utf-8\"))\nversions = {p[\"version\"] for p in lock[\"package\"] if p[\"name\"] == \"wasm-bindgen\"}\nif versions != {\"0.2.118\"}:\n    raise SystemExit(f\"wasm-bindgen lock/CLI mismatch: {sorted(versions)}; expected 0.2.118\")\nprint(\"wasm-bindgen dependency and CLI: 0.2.118\")\nPY\n} 2>&1 | tee pages-logs/lockfile.log"
+        },
+        {
+          "name": "Install matching wasm-bindgen CLI",
+          "run": "set -euo pipefail\nmkdir -p pages-logs\n{\ncargo install wasm-bindgen-cli --version '=0.2.118' --locked\nwasm-bindgen --version\n} 2>&1 | tee pages-logs/wasm-bindgen.log"
+        },
+        {
+          "name": "Build real browser WebAssembly",
+          "run": "set -euo pipefail\nmkdir -p pages-logs\n{\ncargo build --locked --release -p rcmg-ffi --lib --no-default-features --features javascript --target wasm32-unknown-unknown\n} 2>&1 | tee pages-logs/wasm-build.log"
+        },
+        {
+          "name": "Generate browser JavaScript and WebAssembly package",
+          "run": "set -euo pipefail\nmkdir -p pages-logs\n{\nwasm-bindgen \"$CARGO_TARGET_DIR/wasm32-unknown-unknown/release/rcmg_ffi.wasm\" --target web --out-dir examples/oss-rcmg-web/pkg --out-name rcmg_ffi\ntest -s examples/oss-rcmg-web/pkg/rcmg_ffi.js\ntest -s examples/oss-rcmg-web/pkg/rcmg_ffi_bg.wasm\n} 2>&1 | tee pages-logs/browser-package.log"
+        },
+        {
+          "name": "Generate this library Rust API documentation",
+          "run": "set -euo pipefail\nmkdir -p pages-logs\n{\ncargo doc --locked --no-deps -p rcmg\n} 2>&1 | tee pages-logs/rustdoc.log"
+        },
+        {
+          "name": "Assemble and validate the static site",
+          "run": "set -euo pipefail\nmkdir -p pages-logs\n{\npython scripts/build_site.py --output _site\n} 2>&1 | tee pages-logs/site.log"
+        },
+        {
+          "name": "Build VitePress documentation from verified resources",
+          "run": "set -euo pipefail\nmkdir -p pages-logs\n{\nnpm --prefix docs run docs:build -- --layout standalone --assets-root _site\ntest -s docs/.vitepress/dist/index.html\ntest -s docs/.vitepress/dist/demos/pkg/rcmg_ffi_bg.wasm\ntest -s docs/.vitepress/dist/api/rcmg/index.html\n} 2>&1 | tee pages-logs/vitepress.log"
+        },
+        {
+          "name": "Upload completed Pages site",
+          "uses": "actions/upload-pages-artifact@v4",
+          "with": {
+            "path": "docs/.vitepress/dist",
+            "retention-days": 7
+          }
+        },
+        {
+          "name": "Preserve build evidence including failures",
+          "if": "${{ always() }}",
+          "uses": "actions/upload-artifact@v4",
+          "with": {
+            "name": "pages-evidence-${{ github.run_id }}-${{ github.run_attempt }}",
+            "path": "pages-logs/\nCargo.lock\nSOURCES.json\ndocs/package.json\ndocs/package-lock.json\ndocs/.vitepress/dist/build.json",
+            "if-no-files-found": "warn",
+            "retention-days": 14
+          }
+        }
+      ]
+    },
+    "deploy": {
+      "if": "${{ needs.build.result == 'success' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == format('refs/heads/{0}', github.event.repository.default_branch) }}",
+      "needs": "build",
+      "runs-on": "ubuntu-24.04",
+      "timeout-minutes": 10,
+      "permissions": {
+        "contents": "read",
+        "pages": "write",
+        "id-token": "write"
+      },
+      "environment": {
+        "name": "github-pages",
+        "url": "${{ steps.deployment.outputs.page_url }}"
+      },
+      "steps": [
+        {
+          "name": "Configure existing Pages site",
+          "uses": "actions/configure-pages@v5",
+          "with": {
+            "enablement": false
+          }
+        },
+        {
+          "name": "Deploy successful build",
+          "id": "deployment",
+          "uses": "actions/deploy-pages@v4"
+        }
+      ]
+    }
+  }
+}
