@@ -14,7 +14,7 @@
 - 构建、运行、交互与线上分别记录；页面生成和 Rustdoc 不作为交互证据。
 - 27 项只收原 Owner 代表性公共数据结构和算法入口，不复制全局算法符号目录。
 
-当前 36 条入口：10 个 Cargo Rust 示例（其中 4 个性能测量程序）、1 个独立 Rust 消费者、25 个 Web 算法实验室。27 个子库中 3 个尚无直接示例；已有例子也只覆盖所列合同。
+当前 44 条入口：10 个 Cargo Rust 示例（其中 4 个性能测量程序）、1 个独立 Rust 消费者、33 个 Web 算法实验室。27 个子库中 3 个尚无直接示例；已有例子也只覆盖所列合同。
 
 ## 分阶段进度
 
@@ -22,12 +22,12 @@
 
 | 阶段 | 通过 | 未验 | 失败 | 阻碍 | 不适用 |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Rust 编译 | 26 | 4 | 0 | 0 | 6 |
-| Rust 运行 | 20 | 10 | 0 | 0 | 6 |
-| WASM 编译 | 26 | 10 | 0 | 0 | 0 |
-| WASM 实际运行 | 25 | 11 | 0 | 0 | 0 |
-| 可视化交互 | 25 | 11 | 0 | 0 | 0 |
-| 线上 | 0 | 36 | 0 | 0 | 0 |
+| Rust 编译 | 34 | 4 | 0 | 0 | 6 |
+| Rust 运行 | 28 | 10 | 0 | 0 | 6 |
+| WASM 编译 | 34 | 10 | 0 | 0 | 0 |
+| WASM 实际运行 | 33 | 11 | 0 | 0 | 0 |
+| 可视化交互 | 33 | 11 | 0 | 0 | 0 |
+| 线上 | 0 | 44 | 0 | 0 | 0 |
 
 ## 共享构建与验收边界
 
@@ -46,6 +46,8 @@
 - `rcmg-three-preview-local-r3`（通过）：本地 Chrome 八组通过、无控制台/网络错误，六入口/16预设及1份TypeScript剪贴板内容检查通过，未在本地执行复制代码；四类三维视图支持旋转/缩放/重置，原回执不变、静止无绘制、切换仅一活动Canvas。使用38b6076e公开Pages制品的真实e75e0745 WASM；未改算法，无新增案例。不是新版公网验收或本地Rust重编。
 - `showcase-local-20261203-r1`（通过）：有限示例消费者：21项Rust契约/目录测试、根5项架构测试及strict；19案例41预设与152随机输入原生/WASM对照；25交互57预设、125随机输入及种子重放；82份复制JS执行与82份TS严格检查；13组浏览器无错误。不代表全部算法、性能认证或公开部署。
   制品 SHA256 `dc1d91575b679d0f563236662826bc18f9b4ba7c3bafd3654f5af3a33e544f12`，718618 字节。
+- `foundation-local-20261203-r1`（通过）：33交互例本地13组，73预设、165随机输入及重放、106复制JS与106TS；消费者28、根6、Core252通过/2原有忽略，strict通过。27消费者例57预设/216随机原生与WASM对照。具体结构展示与根入口接通，不代表全库验收或公网部署。
+- `showcase-online-10dfdb5`（通过）：公开10dfdb5（来源1e6f59a），Pages47079198817与另外两项CI成功；真实公网25例57预设125随机/重放、82复制JS和TS，13组0错误，9项在线文件与CI制品同字节。仅此历史快照，不自动覆盖新33例。
 
 ## 按问题查找 / Browse by task
 
@@ -53,13 +55,13 @@
 
 | 问题 / Task | 范围 / Scope | 原模块 / Owners | 直接示例 / Examples |
 | --- | --- | --- | --- |
-| 数据类型与变换 / Data types and transforms | 向量、矩阵、四元数、标量、张量及公共合同 | `rcmg-core`, `rcmg-traits`, `rcmg-scalar`, `rcmg-linalg`, `rcmg-tensor`, `rcmg-simd` | `math_advanced`, `web-transform`, `web-bezier`, `web-bvh`, `web-roots`, `showcase-linear-solve`, `showcase-tensor-matmul`, `showcase-simd-lanes` |
+| 数据类型与变换 / Data types and transforms | 向量、矩阵、四元数、标量、张量及公共合同 | `rcmg-core`, `rcmg-traits`, `rcmg-scalar`, `rcmg-linalg`, `rcmg-tensor`, `rcmg-simd` | `math_advanced`, `web-transform`, `web-bezier`, `web-bvh`, `web-roots`, `showcase-linear-solve`, `showcase-tensor-matmul`, `showcase-simd-lanes`, `showcase-disjoint-set`, `showcase-rollback-set`, `showcase-dependency-graph`, `showcase-stable-arena`, `showcase-segment-schedule`, `showcase-dynamic-connectivity`, `showcase-sparse-storage`, `showcase-interval-arithmetic` |
 | 距离、求交与选取 / Distance, intersection and picking | 最近点、射线、投影及容差查询；按具体输入域查接口 | `rcmg-geometry`, `rcmg-spatial`, `rcmg-collision` | `collision_detection`, `segment_pair_checked_measure`, `segment_pair_measure`, `rust_consumer`, `web_segment_pair`, `web-bvh`, `showcase-sat-collision` |
 | 平面区域与网格生成 / Planar regions and mesh generation | 多边形、孔洞、剖分及布尔；偏移与描边须单独核对支持域 | `rcmg-geometry`, `rcmg-mesh`, `rcmg-algo` | `segment_pair_checked_measure`, `segment_pair_measure`, `polygon_public_profile`, `subdivision_profile`, `rust_consumer`, `web_segment_pair`, `web_polygon`, `showcase-solid-boolean`, `showcase-loop-subdivision` |
 | 曲线与曲面 / Curves and surfaces | 参数曲线、NURBS、曲面求值、导数与几何分析 | `rcmg-curve`, `rcmg-surface` | `web-bezier`, `showcase-nurbs-surface` |
 | 拓扑与模型修改 / Topology and model operations | 边面关系、建模与约束适配；具体操作以前置条件为准 | `rcmg-topo`, `rcmg-cad`, `rcmg-mesh`, `rcmg-constraints`, `rcmg-algo` | `cad_features`, `geometric_constraints`, `polygon_public_profile`, `subdivision_profile`, `rust_consumer`, `web_polygon`, `showcase-bounded-lcp`, `showcase-solid-boolean`, `showcase-loop-subdivision`, `showcase-cad-extrusion` |
 | 空间索引与碰撞 / Spatial indexing and collision | BVH、树结构、邻域、宽相与窄相；不是同一个查询后端 | `rcmg-spatial`, `rcmg-collision` | `collision_detection`, `web-bvh`, `showcase-sat-collision` |
-| 数值计算与求解 / Numerical methods and solvers | 线性代数、积分、求根、优化、统计与张量计算 | `rcmg-scalar`, `rcmg-linalg`, `rcmg-calculus`, `rcmg-optim`, `rcmg-stats`, `rcmg-tensor` | `math_advanced`, `web-roots`, `showcase-linear-solve`, `showcase-integration`, `showcase-normal-distribution`, `showcase-tensor-matmul`, `showcase-optimization` |
+| 数值计算与求解 / Numerical methods and solvers | 线性代数、积分、求根、优化、统计与张量计算 | `rcmg-scalar`, `rcmg-linalg`, `rcmg-calculus`, `rcmg-optim`, `rcmg-stats`, `rcmg-tensor` | `math_advanced`, `web-roots`, `showcase-linear-solve`, `showcase-integration`, `showcase-normal-distribution`, `showcase-tensor-matmul`, `showcase-optimization`, `showcase-sparse-storage`, `showcase-interval-arithmetic` |
 | 领域流程 / Domain workflows | 游戏、物理、CAD、BIM、机器人及自主系统的原算法适配 | `rcmg-game`, `rcmg-physics`, `rcmg-cad`, `rcmg-bim`, `rcmg-robot`, `rcmg-ai`, `rcmg-autonomous`, `rcmg-constraints` | `cad_features`, `geometric_constraints`, `physics_simple`, `robot_ik`, `showcase-bounded-lcp`, `showcase-noise-field`, `showcase-graph-path`, `showcase-pointcloud-normal`, `showcase-robot-forward`, `showcase-gravity-integration`, `showcase-pid-control`, `showcase-cad-extrusion`, `showcase-bim-quantities` |
 | 平台、加速与绑定 / Platforms, acceleration and bindings | SIMD、可选 GPU 抽象及 C/Python/JS 绑定；设备支持须实测 | `rcmg-simd`, `rcmg-gpu`, `rcmg-ffi` | `web_segment_pair`, `web_polygon`, `web-transform`, `web-bezier`, `web-bvh`, `web-roots`, `showcase-simd-lanes` |
 
@@ -105,6 +107,14 @@
 | `showcase-pid-control` · 反馈控制与原刚体响应 | `web_lab` | rcmg-autonomous, rcmg-physics | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
 | `showcase-cad-extrusion` · CAD轮廓拉伸 | `web_lab` | rcmg-cad | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
 | `showcase-bim-quantities` · BIM构件与工程量 | `web_lab` | rcmg-bim | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
+| `showcase-disjoint-set` · 并查集合并与分量 | `web_lab` | rcmg-core | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
+| `showcase-rollback-set` · 回滚并查集与快照 | `web_lab` | rcmg-core | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
+| `showcase-dependency-graph` · 依赖图排序与真实环 | `web_lab` | rcmg-core | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
+| `showcase-stable-arena` · 稳定句柄与槽复用 | `web_lab` | rcmg-core | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
+| `showcase-segment-schedule` · 时间段树区间与回滚 | `web_lab` | rcmg-core | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
+| `showcase-dynamic-connectivity` · 动态增删边与连通查询 | `web_lab` | rcmg-core | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
+| `showcase-sparse-storage` · COO压缩与CSR/CSC数据 | `web_lab` | rcmg-linalg | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
+| `showcase-interval-arithmetic` · 区间保守计算与拒绝域 | `web_lab` | rcmg-scalar | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
 
 ## 数据结构与算法模块
 
@@ -115,10 +125,10 @@
 | [rcmg-simd](../../crates/rcmg-simd/README.md) / L0 | F32x4 / F64x2 / I32x4 / U32x4 | 向量逐分量运算与平台分派 | `showcase-simd-lanes` |
 | [rcmg-gpu](../../crates/rcmg-gpu/README.md) / L6 | GpuBackend / BufferDescriptor / BufferHandle | compute / batch_ops / kernels；后端须独立验收 | **缺少直接示例** |
 | [rcmg-ffi](../../crates/rcmg-ffi/README.md) / L6 | CVec3 / CVec4 / CQuat / CMat4；JS 平铺数组合同 | c_api / python / javascript；只适配原内核 | `web_segment_pair`, `web_polygon`, `web-transform`, `web-bezier`, `web-bvh`, `web-roots` |
-| [rcmg-core](../../crates/rcmg-core/README.md) / L1 | XYZ / XY / XYZW / Mat2 / Mat3 / Mat4 / Quat；structure_catalog | 向量矩阵运算、图关系及身份/版本数据结构 | `web-transform`, `web-bezier`, `web-bvh` |
-| [rcmg-scalar](../../crates/rcmg-scalar/README.md) / L0 | Interval64 / Expansion64 / Tolerance | 区间向外算术、polynomial 求根与认证数值 | `web-roots` |
+| [rcmg-core](../../crates/rcmg-core/README.md) / L1 | XYZ / XY / XYZW / Mat2 / Mat3 / Mat4 / Quat；structure_catalog | 向量矩阵运算、图关系及身份/版本数据结构 | `web-transform`, `web-bezier`, `web-bvh`, `showcase-disjoint-set`, `showcase-rollback-set`, `showcase-dependency-graph`, `showcase-stable-arena`, `showcase-segment-schedule`, `showcase-dynamic-connectivity` |
+| [rcmg-scalar](../../crates/rcmg-scalar/README.md) / L0 | Interval64 / Expansion64 / Tolerance | 区间向外算术、polynomial 求根与认证数值 | `web-roots`, `showcase-interval-arithmetic` |
 | [rcmg-traits](../../crates/rcmg-traits/README.md) / L0 | VectorSpace / InnerProduct / Matrix / BoundingVolume / Topology | 接口与策略合同；不另持有算法实现 | **缺少直接示例** |
-| [rcmg-linalg](../../crates/rcmg-linalg/README.md) / L2 | Eigen2 / Eigen3 / LUDecomposition3 / SVD3 / Jacobian3 | 矩阵分解、线性求解、秩分析与最小二乘 | `math_advanced`, `showcase-linear-solve` |
+| [rcmg-linalg](../../crates/rcmg-linalg/README.md) / L2 | Eigen2 / Eigen3 / LUDecomposition3 / SVD3 / Jacobian3 | 矩阵分解、线性求解、秩分析与最小二乘 | `math_advanced`, `showcase-linear-solve`, `showcase-sparse-storage` |
 | [rcmg-calculus](../../crates/rcmg-calculus/README.md) / L2 | OdeOptions / OdeSample / OdeSolution / OdeEvent | finite_difference / integrate / ode / dae / autodiff | `showcase-integration` |
 | [rcmg-stats](../../crates/rcmg-stats/README.md) / L2 | Normal / Uniform / Poisson / MonteCarlo / ImportanceSampling | 分布、统计量及采样 | `showcase-normal-distribution` |
 | [rcmg-tensor](../../crates/rcmg-tensor/README.md) / L2 | Shape / Tensor（数据、形状、步长） | 索引、广播与张量运算 | `showcase-tensor-matmul` |

@@ -5,6 +5,7 @@ mod geometry;
 mod numerics;
 mod procedural;
 mod solids;
+mod structures;
 use crate::model::Output;
 use serde_json::Value;
 pub fn run(id: &str, input: &Value) -> Result<Output, String> {
@@ -28,6 +29,14 @@ pub fn run(id: &str, input: &Value) -> Result<Output, String> {
         "pid-control" => domains::pid(input),
         "cad-extrusion" => domains::extrusion(input),
         "bim-quantities" => domains::bim(input),
+        "disjoint-set" => structures::disjoint(input),
+        "rollback-set" => structures::rollback(input),
+        "dependency-graph" => structures::dependency(input),
+        "stable-arena" => structures::arena(input),
+        "segment-schedule" => structures::schedule(input),
+        "dynamic-connectivity" => structures::dynamic(input),
+        "sparse-storage" => structures::sparse(input),
+        "interval-arithmetic" => structures::interval(input),
         _ => Err(format!("Unknown example: {id}")),
     }
 }

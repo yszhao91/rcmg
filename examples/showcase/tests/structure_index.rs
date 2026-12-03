@@ -24,4 +24,19 @@ fn structure_index_preserves_identity_and_implementation_states() {
         rcmg::architecture::RCMG_STRUCTURE_CATALOG.len()
     );
     assert!(rows.len() > 100);
+    let sparse = rows
+        .iter()
+        .find(|row| row["id"] == "graph.compressed_sparse")
+        .unwrap();
+    assert!(sparse["implementation"].is_null());
+    assert_eq!(sparse["maturity"], "Planned");
+    let revision = rows
+        .iter()
+        .find(|row| row["id"] == "graph.revision_dag")
+        .unwrap();
+    assert_eq!(revision["implementation"], "rcmg_core::RevisionDag");
+    assert!(
+        rows.iter()
+            .any(|row| row["implementation"] == "rcmg_core::RevisionDerivedCache")
+    );
 }

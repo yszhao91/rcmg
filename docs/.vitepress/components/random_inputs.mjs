@@ -70,6 +70,36 @@ export async function randomInput(id, seed, template) {
     case 'pid-control': value.target = real(-6,6); value.kp = real(.5,6); value.kd = real(.5,5); break;
     case 'cad-extrusion': value.width = real(.25,5); value.height = real(.25,5); value.distance = real(.25,5); break;
     case 'bim-quantities': value.length = real(.5,12); value.height = real(2,6); value.thickness = real(.1,.6); break;
+    case 'disjoint-set':
+    case 'rollback-set':
+    case 'dependency-graph': {
+      value.nodes=integer(2,8);
+      value.edges=Array.from({length:integer(2,12)},()=>[integer(0,value.nodes-1),integer(0,value.nodes-1)]);
+      if(id==='rollback-set')value.checkpoint_after=integer(0,value.edges.length);
+      break;
+    }
+    case 'stable-arena': value.values=vector(integer(2,8),-8,8); value.remove=integer(0,value.values.length-1); value.replacement=real(-8,8); break;
+    case 'segment-schedule': {
+      value.domain=integer(4,24);
+      value.intervals=Array.from({length:integer(2,8)},(_,i)=>{
+        const start=integer(0,value.domain-1); return [start,integer(start+1,value.domain),i];
+      }); break;
+    }
+    case 'dynamic-connectivity': {
+      value.nodes=integer(2,8);
+      const edges=Array.from({length:3},()=>{
+        const a=integer(0,value.nodes-1);return[a,(a+integer(1,value.nodes-1))%value.nodes];
+      });
+      value.operations=[...edges.map(p=>['add',...p]),['query',0,value.nodes-1],
+        ...edges.slice(0,2).map(p=>['remove',...p]),['query',0,value.nodes-1],['query',...edges[2]]];break;
+    }
+    case 'sparse-storage': {
+      value.size=integer(2,6); value.vector=vector(value.size,-4,4);
+      value.entries=Array.from({length:integer(4,12)},()=>[integer(0,value.size-1),integer(0,value.size-1),real(-4,4)]);break;
+    }
+    case 'interval-arithmetic': {
+      const a=real(-5,2),b=real(-4,2);value.bounds=[a,a+real(.1,6),b,b+real(.1,6)];break;
+    }
     default: throw new Error(`缺少随机输入适配 / Missing random input adapter: ${id}`);
   }
   return value;

@@ -17,9 +17,17 @@ export function createThreeView(canvas, host) {
   let disposed = false;
   let center = new Vector3(), radius = 1;
   let dimension = 3;
+  const overlay=document.createElement('div'); overlay.className='rcmg-point-labels';host.append(overlay);
+  let labels=[];
   const draw = () => {
     if (disposed) return;
     renderer.render(scene, camera);
+    for(const label of labels) {
+      const p=label.point.clone().project(camera);
+      label.element.style.left=`${(p.x+1)*host.clientWidth/2}px`;
+      label.element.style.top=`${(1-p.y)*host.clientHeight/2}px`;
+      label.element.hidden=p.z < -1 || p.z > 1;
+    }
     canvas.dataset.frames = String(Number(canvas.dataset.frames || 0) + 1);
   };
   const resize = () => {
@@ -34,6 +42,7 @@ export function createThreeView(canvas, host) {
       for (const material of [object.material].flat().filter(Boolean)) material.dispose();
     });
     scene.clear();
+    labels=[];overlay.replaceChildren();
   };
   const reset = () => {
     const halfVertical = camera.fov * Math.PI / 360;
@@ -51,6 +60,10 @@ export function createThreeView(canvas, host) {
     update(id, input, output) {
       const data = spatialData(id, input, output), position = displayCoordinates(data.points);
       clear();
+      labels=(data.labels||[]).map(label=>{
+        const element=document.createElement('span');element.textContent=label.text;overlay.append(element);
+        return {element,point:new Vector3(...position(label.point))};
+      });
       dimension = data.dimension || 3; controls.enableRotate = dimension !== 2;
       controls.mouseButtons.LEFT = dimension === 2 ? MOUSE.PAN : MOUSE.ROTATE;
       const extent = new Box3().setFromPoints(data.points.map(p => new Vector3(...position(p))));
@@ -84,6 +97,7 @@ export function createThreeView(canvas, host) {
     dispose() {
       disposed = true; observer.disconnect(); controls.removeEventListener('change', draw);
       controls.dispose(); clear(); renderer.dispose(); renderer.forceContextLoss();
+      overlay.remove();
     },
   };
 }

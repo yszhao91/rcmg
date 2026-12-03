@@ -18,7 +18,7 @@ const visible = computed(() => ordered.filter(entry => {
   const active = groups.value.find(item => item.id === group.value);
   return (!active || entry.modules.some(module => active.module_ids.includes(module)))
     && (!mode.value || byEntry.has(entry.id) === (mode.value === 'web'))
-    && (!query.value || `${entry.id} ${entry.title} ${entry.title_en || ''} ${entry.modules.join(' ')}`.toLowerCase().includes(query.value.trim().toLowerCase()));
+    && (!query.value || `${entry.id} ${entry.title} ${entry.title_en || ''} ${entry.modules.join(' ')} ${(entry.rustdoc_paths||[]).join(' ')} ${(entry.structure_ids||[]).join(' ')}`.toLowerCase().includes(query.value.trim().toLowerCase()));
 }));
 const entry = computed(() => catalog.examples.find(item => item.id === selected.value));
 const activeExperiment = computed(() => byEntry.get(selected.value));
@@ -37,9 +37,9 @@ onUnmounted(() => window.removeEventListener('hashchange', fromHash));
 <template>
   <div class="rcmg-browser-summary"><span>{{ catalog.examples.length }} 个原始入口 / source entries</span>
     <span>{{ experiments.length }} 个交互案例 / interactive cases</span><a href="./catalog.html">逐项状态 / Evidence ↗</a></div>
-  <AlgorithmCoverage />
-  <StructureCoverage />
-  <PublicApiBrowser />
+  <details class="rcmg-full-map"><summary>查全部条目与缺例 / Full inventory and missing examples</summary>
+    <AlgorithmCoverage /><StructureCoverage /><PublicApiBrowser />
+  </details>
   <div class="rcmg-example-browser">
     <aside class="rcmg-example-sidebar" aria-label="查找案例 / Find an example">
       <label>搜索案例 / Search<input v-model="query" :disabled="!ready" type="search" placeholder="名称、模块 / name, module" /></label>

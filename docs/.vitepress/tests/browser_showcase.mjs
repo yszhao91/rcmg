@@ -43,6 +43,11 @@ export async function checkShowcase({ page, url, catalog, run, returned, pixels,
         await lab.locator('.rcmg-code-language select').selectOption('rust');
         await page.waitForFunction(id => document.querySelector(`[data-lab="${id}"] .rcmg-code pre`)?.textContent.includes('pub fn '), id);
       }
+      if(entry.id==='showcase-disjoint-set') {
+        assert.equal(await lab.locator('.rcmg-point-labels span').count(),6);
+        assert.equal(await lab.locator('.rcmg-point-labels span').first().textContent(),'0');
+        await page.screenshot({path:resolve(output,'disjoint-set.png'),fullPage:true});
+      }
     }
     item.cases = entries.length; item.presets = jsRecords.length; item.actual_copied_js_executions = jsRecords.length;
     await writeFile(resolve(output, 'copied-code-results.json'), JSON.stringify(jsRecords, null, 2) + '\n', 'utf8');
@@ -56,6 +61,8 @@ export async function checkShowcase({ page, url, catalog, run, returned, pixels,
     await writeFile(resolve(output, 'copied-typescript.json'), JSON.stringify(samples, null, 2) + '\n', 'utf8');
   });
   await run('Rust 注册能力全表、示例缺口和链接可检索', async item => {
+    const full=page.locator('.rcmg-full-map');
+    if(await full.count())await full.locator(':scope > summary').click();
     const details = page.locator('[data-capabilities]'); await details.locator('summary').click();
     await page.waitForFunction(() => Number(document.querySelector('[data-capabilities]')?.dataset.capabilities) > 0);
     item.registered = Number(await details.getAttribute('data-capabilities'));
@@ -92,6 +99,8 @@ export async function checkShowcase({ page, url, catalog, run, returned, pixels,
     assert.equal((await page.request.get(new URL(await link.getAttribute('href'),url).href)).status(),200);
     assert.ok((await api.locator('[data-public-item]').textContent()).includes('积分'));
     await api.locator('summary').click();
+    const full=page.locator('.rcmg-full-map');
+    if(await full.count())await full.locator(':scope > summary').click();
   });
   await run('全部交互案例的随机参数、种子复现和变化', async item => {
     const records = [], randomSamples = [];

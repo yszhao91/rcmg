@@ -5,10 +5,11 @@ import { createHash } from 'node:crypto';
 import { regularFile } from './paths.mjs';
 
 export const maxBytes = 512 * 1024 * 1024;
-export async function resourceFiles(root, packageRoot = null) {
+export async function resourceFiles(root, packageRoot = null, apiRoot = null) {
   const required = ['api/rcmg/index.html', 'demos/pkg/rcmg_ffi.js', 'demos/pkg/rcmg_ffi_bg.wasm',
     'licenses/LICENSE-MIT', 'licenses/LICENSE-APACHE', 'build.json'];
   for (const path of required) await regularFile(root, path);
+  if (apiRoot) for (const name of ['rcmg/index.html','rcmg/all.html']) await regularFile(apiRoot,name);
   const packagePath = name => packageRoot ? regularFile(packageRoot, name) : regularFile(root, `demos/pkg/${name}`);
   const wasm = await readFile(await packagePath('rcmg_ffi_bg.wasm'));
   if (!WebAssembly.validate(wasm)) throw new Error('缺少有效 WASM 产物');
@@ -28,18 +29,19 @@ export async function resourceFiles(root, packageRoot = null) {
   const build = JSON.parse(await readFile(resolve(root, 'build.json'), 'utf8'));
   if (build.repository !== 'rcmg') throw new Error('资源阶段不是 RCMG');
   const files = [];
-  async function walk(relative) {
-    for (const item of await readdir(resolve(root, relative), { withFileTypes: true })) {
-      const path = `${relative}/${item.name}`;
+  async function walk(relative, sourceRoot=root, prefix='') {
+    for (const item of await readdir(resolve(sourceRoot, relative), { withFileTypes: true })) {
+      const path = `${relative ? relative+'/' : ''}${item.name}`;
       if (item.isSymbolicLink()) throw new Error(`资源包含链接：${path}`);
-      if (item.isDirectory()) await walk(path);
+      if (item.isDirectory()) await walk(path,sourceRoot,prefix);
       else if (item.isFile()) {
-        const source = await regularFile(root, path);
-        files.push({ source, path, bytes: (await stat(source)).size, sha256: paired.get(path) });
+        const source = await regularFile(sourceRoot, path);
+        files.push({ source, path:prefix+path, bytes: (await stat(source)).size, sha256: paired.get(prefix+path) });
       }
     }
   }
-  for (const folder of ['api', 'licenses', ...(!packageRoot ? ['demos/pkg'] : [])]) await walk(folder);
+  for (const folder of ['licenses', ...(!apiRoot ? ['api'] : []), ...(!packageRoot ? ['demos/pkg'] : [])]) await walk(folder);
+  if(apiRoot) await walk('',apiRoot,'api/');
   if (packageRoot) for (const name of ['rcmg_ffi.js', 'rcmg_ffi_bg.wasm', 'rcmg_ffi.d.ts', 'rcmg_ffi_bg.wasm.d.ts']) {
     const source = await packagePath(name), path = `demos/pkg/${name}`;
     const content = await readFile(source);

@@ -4,6 +4,7 @@ import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { resolve, extname, sep } from 'node:path';
 import { createRequire } from 'node:module';
 import { createHash } from 'node:crypto';
+import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
 import { here } from '../paths.mjs';
 import { checkShowcase } from './browser_showcase.mjs';
@@ -13,6 +14,8 @@ for (let i = 2; i < process.argv.length; i += 2) args[process.argv[i].replace(/^
 for (const key of ['playwright', 'browser', 'evidence']) if (!args[key]) throw new Error(`必须提供 --${key}`);
 const output = resolve(args.evidence);
 await mkdir(output, { recursive: true });
+await writeFile(resolve(output,'runner.mjs'),await readFile(fileURLToPath(import.meta.url)));
+await writeFile(resolve(output,'browser_showcase.mjs'),await readFile(new URL('./browser_showcase.mjs',import.meta.url)));
 const directory = args['site-directory'] ? resolve(args['site-directory']) : resolve(here, 'dist');
 const catalog = JSON.parse(await readFile(resolve(directory, 'docs/examples/catalog.json'), 'utf8'));
 const requestFailures = [];
@@ -40,8 +43,9 @@ await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
 const entryIds={segments:'web_segment_pair',polygons:'web_polygon',transform:'web-transform',bezier:'web-bezier',bvh:'web-bvh',roots:'web-roots'};
 const report = { url, framework: 'vitepress@1.6.4', runtime: 'real_browser_wasm', status: 'running', cases: [], errors: [],
   request_failures: requestFailures,
-  limitations: ['仅本机 Chrome；不代表公网或全部算法覆盖', '输入非法/预算负控使用页面错误状态，不吞正常错误'] };
+  limitations: [args.url ? '本机 Chrome 访问指定公开站点；不代表全部浏览器或全部算法覆盖' : '仅本地 Chrome；不代表公网或全部算法覆盖', '输入非法/预算负控使用页面错误状态，不吞正常错误'] };
 report.artifacts = [];
+try {
 for (const path of ['index.html', 'labs.html', 'catalog.html', 'docs/examples/catalog.json',
   'demos/pkg/rcmg_ffi.js', 'demos/pkg/rcmg_ffi_bg.wasm',
   'demos/showcase/rcmg_showcase.js', 'demos/showcase/rcmg_showcase_bg.wasm', 'build.json']) {
@@ -53,6 +57,12 @@ for (const path of ['index.html', 'labs.html', 'catalog.html', 'docs/examples/ca
     assert.equal(createHash('sha256').update(await response.body()).digest('hex'), sha256, `Published bytes differ: ${path}`);
   }
   report.artifacts.push({ path, bytes: bytes.length, sha256, online_matches: Boolean(args.url) });
+}
+} catch(error) {
+  report.status='failed'; report.error=String(error.stack||error);
+  await writeFile(resolve(output,'browser.json'),JSON.stringify(report,null,2)+'\n','utf8');
+  await browser.close(); if(server.listening) await new Promise(accept=>server.close(accept));
+  throw error;
 }
 page.on('pageerror', error => report.errors.push(String(error)));
 page.on('console', message => { if (message.type() === 'error') report.errors.push({ message: message.text(), location: message.location() }); });
@@ -68,7 +78,8 @@ async function pixels(lab) {
   return createHash('sha256').update(bytes).digest('hex');
 }
 async function returned(lab) { await lab.locator('.rcmg-status').waitFor(); await page.waitForFunction(id =>
-  document.querySelector(`[data-lab="${id}"]`)?.dataset.state === 'returned', await lab.getAttribute('data-lab')); }
+  document.querySelector(`[data-lab="${id}"]`)?.dataset.state === 'returned'
+    && document.querySelector(`[data-lab="${id}"]`)?.getAttribute('aria-busy') === 'false', await lab.getAttribute('data-lab')); }
 try {
   await run('渲染原 Markdown、导航和Rustdoc子路径', async item => {
     assert.equal((await page.goto(url)).status(), 200);

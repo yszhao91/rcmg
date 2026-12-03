@@ -34,6 +34,7 @@ const code = computed(() => {
 async function run() {
   if (busy.value || !ready.value) return;
   busy.value = true;
+  state.value = 'running'; status.value = '原核计算中 / Running…';
   try {
     const api = await (props.experiment.load || loadWasm)();
     if (input.value.length > 65536) throw new Error('页面 JSON 输入最多 65,536 字符 / Input too large');
@@ -58,6 +59,7 @@ function preset(value) { input.value = JSON.stringify(value, null, 2); run(); }
 async function randomize(fresh = false) {
   if (busy.value || !ready.value) return;
   busy.value = true;
+  state.value = 'generating'; status.value = '生成调试输入 / Generating input…';
   try {
     if (fresh) seed.value = String(crypto.getRandomValues(new Uint32Array(1))[0]);
     if (!/^\d+$/.test(seed.value.trim())) throw new Error('种子须为整数 / Integer seed required');

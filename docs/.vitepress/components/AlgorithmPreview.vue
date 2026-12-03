@@ -48,7 +48,9 @@ watch(() => props.value, render, { flush: 'post' });
   </div>
 </template>
 <style scoped>
-.rcmg-visual-host { width: 100%; aspect-ratio: 1.8; min-height: 210px; overflow: hidden; }
+.rcmg-visual-host { position:relative; width: 100%; aspect-ratio: 1.8; min-height: 210px; overflow: hidden; }
+.rcmg-visual-host :deep(.rcmg-point-labels) { position:absolute;inset:0;pointer-events:none;overflow:hidden; }
+.rcmg-visual-host :deep(.rcmg-point-labels span) { position:absolute;transform:translate(7px,-15px);font:11px/1.3 monospace;color:#172b4d;background:#ffffffd9;border-radius:2px;padding:1px 3px; }
 .rcmg-visual-host :deep(canvas) { display: block; width: 100%; height: 100%; touch-action: none; }
 .rcmg-visual-help { display: flex; flex-wrap: wrap; gap: 6px 14px; padding: 8px 12px; font-size: 12px; line-height: 1.6; }
 .rcmg-visual-help small { flex-basis: 100%; }

@@ -11,6 +11,8 @@ npm --prefix docs run docs:build -- --assets-root <资源阶段绝对目录> --f
 
 Xor 源树加 `--layout xor`；`assets-root` 相对路径始终按 RCMG 库根解析。默认 `standalone` 要求正式导出 `SOURCES.json`，不能回溯 Xor 父目录。
 
+本地修改根库公开入口后，先用同一target生成Rustdoc，再显式传 `--api-root <target/doc>`，避免借用旧API资源来检验新入口；发布CI仍使用同提交完整资源阶段。各覆盖包独立校验，旧验收资源不原地改写。
+
 资源阶段须已包含真实 `api/rcmg/index.html`、`demos/pkg/rcmg_ffi.js`、同包 `_bg.wasm`、`licenses/` 和声明 `repository=rcmg` 的 `build.json`。`--ffi-root` 显式指定本次生成的正式 FFI 包（含 `.d.ts`），保留原 API/许可阶段不变；`--showcase-root` 指定独立示例消费者的 JS/WASM/类型包。后者还要求 `licenses/registry-licenses.json` 及实际依赖原声明，使用既有发布工具按 Cargo metadata 收集，正式 Pages 工作流给出完整命令。构建不运行 Cargo、不安装工具、不执行发布。缺资源、缺导出/声明、无效 WASM、越界链接或超 512 MiB 预算都会失败。
 
 产物为 `docs/.vitepress/dist/`。吸收原资源阶段的 `api/`、`demos/pkg/`、`licenses/` 和显式声明的消费者包；旧首页、导航与实验 HTML 不参与文档框架。新实验使用 Vue 输入/Canvas 和原 WASM，不使用 iframe。框架依赖的原许可和安装身份另投影至 `licenses/npm/`；缺少包根声明时显式登记，不能将清单生成视为许可完整性认证。

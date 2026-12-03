@@ -6,6 +6,32 @@ pub use rcmg_core::{
 };
 pub use rcmg_traits::{BoundingVolume, Matrix, SquareMatrix, Topology, VectorSpace};
 
+/// 通用图、连通结构和离线区间调度；计算仍由唯一的rcmg-core实现。
+pub mod graph {
+    pub use rcmg_core::directed_graph::*;
+    pub use rcmg_core::disjoint_set::*;
+    pub use rcmg_core::segment_tree_schedule::*;
+}
+
+/// 稳定身份与代际存储，不混入作者文档、UI选择或事务语义。
+pub mod identity {
+    pub use rcmg_core::generational_arena::*;
+}
+
+/// 内存中结构共享的不可变快照、版本DAG、分支与验证合同。
+pub mod persistent {
+    pub use rcmg_core::revision::{
+        Revision, RevisionBranch, RevisionBranchId, RevisionDag, RevisionEdit, RevisionError,
+        RevisionId, RevisionMetadata, RevisionStatistics, RevisionValidationIssue,
+        RevisionValidationIssueKind, RevisionValidationReport,
+    };
+}
+
+/// 按修订与依赖键管理派生结果、精确失效和预算的原缓存合同。
+pub mod revision_cache {
+    pub use rcmg_core::revision::cache::*;
+}
+
 /// 旧版标量扩展入口，仅用于兼容已有调用。
 pub mod scalar_extensions {
     pub use rcmg_scalar::{

@@ -8,11 +8,13 @@ export function spatialData(id, input, output) {
   if (output?.scene) {
     const lines = output.scene.lines.map(line => ({ ...line, dots: line.points.length < 16 }));
     const triangles = output.scene.triangles;
-    const points = [...lines.flatMap(line => line.points), ...triangles.flat()];
+    const labels = output.scene.labels || [];
+    const points = [...lines.flatMap(line => line.points), ...triangles.flat(), ...labels.map(label=>label.point)];
     if (!points.length || points.some(p => p.length !== 3 || p.some(x => !Number.isFinite(x)))) {
       throw new Error('Invalid Rust example scene');
     }
-    return { lines, triangles, boxes: [], points, dimension: output.scene.dimension };
+    if(labels.some(label=>typeof label.text!=='string' || label.text.length>80))throw new Error('Invalid display label');
+    return { lines, triangles, labels, boxes: [], points, dimension: output.scene.dimension };
   }
   const lines = [], boxes = [];
   if (id === 'segments') {

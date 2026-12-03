@@ -8,10 +8,16 @@ pub struct Path {
     pub color: &'static str,
 }
 #[derive(Serialize)]
+pub struct Label {
+    pub point: Point,
+    pub text: String,
+}
+#[derive(Serialize)]
 pub struct Scene {
     pub dimension: u8,
     pub lines: Vec<Path>,
     pub triangles: Vec<[Point; 3]>,
+    pub labels: Vec<Label>,
 }
 #[derive(Serialize)]
 pub struct Output {
@@ -26,6 +32,7 @@ impl Output {
                 dimension: 2,
                 lines,
                 triangles: vec![],
+                labels: vec![],
             },
         }
     }
@@ -36,8 +43,13 @@ impl Output {
                 dimension: 3,
                 lines,
                 triangles,
+                labels: vec![],
             },
         }
+    }
+    pub fn with_labels(mut self, labels: Vec<Label>) -> Self {
+        self.scene.labels = labels;
+        self
     }
 }
 pub fn line(points: Vec<Point>, color: &'static str) -> Path {
@@ -65,6 +77,10 @@ pub fn count(v: &Value, name: &str, low: usize, high: usize) -> Result<usize, St
     Ok(n)
 }
 pub fn array(v: &Value, name: &str, len: usize) -> Result<Vec<f32>, String> {
+    array64(v, name, len).map(|values| values.into_iter().map(|x| x as f32).collect())
+}
+/// f64入口直接保留JSON数值，不能为了复用f32示例而缩窄精度。
+pub fn array64(v: &Value, name: &str, len: usize) -> Result<Vec<f64>, String> {
     let a = v
         .get(name)
         .and_then(Value::as_array)
@@ -76,7 +92,6 @@ pub fn array(v: &Value, name: &str, len: usize) -> Result<Vec<f32>, String> {
         .map(|x| {
             x.as_f64()
                 .filter(|x| x.is_finite() && x.abs() <= 1e6)
-                .map(|x| x as f32)
                 .ok_or_else(|| format!("Invalid value in {name}"))
         })
         .collect()
@@ -110,7 +125,11 @@ pub fn finite_output(output: &Output) -> Result<(), String> {
         .iter()
         .flat_map(|l| l.points.iter())
         .chain(output.scene.triangles.iter().flat_map(|t| t.iter()));
-    if all.flatten().any(|x| !x.is_finite()) {
+    if all
+        .chain(output.scene.labels.iter().map(|label| &label.point))
+        .flatten()
+        .any(|x| !x.is_finite())
+    {
         return Err("Kernel returned non-finite display coordinates".into());
     }
     Ok(())

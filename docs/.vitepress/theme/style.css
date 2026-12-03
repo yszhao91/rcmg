@@ -24,6 +24,7 @@
 .rcmg-example-content{min-width:0}.rcmg-lab{min-width:0;scroll-margin-top:80px}.rcmg-lab-title{display:flex;justify-content:space-between;gap:12px;align-items:start}.rcmg-lab-title code{font-size:12px;overflow-wrap:anywhere}
 .rcmg-runtime-tag{white-space:nowrap;background:var(--vp-c-brand-soft);color:var(--vp-c-brand-1);padding:2px 7px;font-size:11px;border-radius:4px}
 .rcmg-lab-title small{display:block;font-size:12px;color:var(--vp-c-text-2);margin:3px 0 6px}
+.rcmg-full-map{border:1px solid var(--vp-c-divider);border-radius:5px;padding:10px 12px;margin:14px 0;font-size:12px;min-width:0}.rcmg-full-map>summary{cursor:pointer;font-weight:600}.rcmg-full-map>.rcmg-coverage:last-child{margin-bottom:0}
 .rcmg-description{font-size:13px!important;line-height:1.7!important;margin:12px 0 6px!important}.rcmg-unit-note,.rcmg-code-note{font-size:11px!important;line-height:1.7!important;color:var(--vp-c-text-2);margin:6px 0 10px!important}
 .rcmg-actions{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:12px 0}.rcmg-actions>span{font-size:11px;color:var(--vp-c-text-2)}
 .rcmg-actions button,.rcmg-code-header button{border:1px solid var(--vp-c-divider);border-radius:4px;padding:5px 9px;font:12px/1.5 var(--vp-font-family-base);background:var(--vp-c-bg-soft);cursor:pointer}

@@ -27,6 +27,7 @@ Every interactive case supports fresh random inputs and explicit seed replay. Th
 ```powershell
 cargo run --manifest-path examples/showcase/Cargo.toml --bin rcmg-showcase-cli -- integration '{"a":0,"b":1,"intervals":16}'
 cargo test --manifest-path examples/showcase/Cargo.toml --tests
+cargo run --manifest-path examples/showcase/Cargo.toml --bin rcmg-showcase-cli -- structures
 ```
 
 网页按当前输入生成完整 CLI 命令。修改可复制的 JSON 预设，而不是另造一套演示输入。
@@ -38,7 +39,7 @@ The page generates a native command for the current input. `list` returns the or
 
 ```powershell
 rustup target add wasm32-unknown-unknown
-cargo build --manifest-path examples/showcase/Cargo.toml --lib --release --target wasm32-unknown-unknown
+cargo rustc --manifest-path examples/showcase/Cargo.toml --lib --release --target wasm32-unknown-unknown --target-dir target --crate-type cdylib
 wasm-bindgen target/wasm32-unknown-unknown/release/rcmg_showcase.wasm --target web --out-dir examples/showcase/pkg --out-name rcmg_showcase
 ```
 

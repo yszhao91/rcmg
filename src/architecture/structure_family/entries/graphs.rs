@@ -74,7 +74,7 @@ pub(super) const GRAPH_REVISION_CACHE: F = f!(
     "rcmg-core",
     A::Derived,
     U::Versioned,
-    M::Planned,
+    M::Partial,
     CORE_CATALOG,
     Registered,
     &[

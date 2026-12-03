@@ -24,9 +24,9 @@ const current = computed(() => filtered.value.slice(page.value*50,(page.value+1)
   <details class="rcmg-coverage rcmg-api-map" :data-public-paths="index.items.length" @toggle="loadIndex">
     <summary>具体类型与函数入口 / Public API map · {{ index.items.length || '展开检索 / Expand' }}</summary>
     <p v-if="error" role="alert">公开入口加载失败 / Load failed: {{ error }}</p>
-    <p>从本次资源阶段的原 Rustdoc 生成，包含别名、错误和辅助类型，不能算成算法数量。方法继续在各类型文档中查阅。
+    <p>从本次资源阶段根库 façade 的 Rustdoc 生成，包含别名、错误和辅助类型，不能算成算法数量。方法继续在各类型文档中查阅。
       相关用法不代表该类型所有方法已演示；没有用法链接的具体条目仍待补例。<br />
-      Compiler-documented paths, including aliases and helpers. Not an algorithm count. Related usage does not demonstrate every method.</p>
+      Root-facade Rustdoc paths, including aliases and helpers. Not an algorithm count. Related usage does not demonstrate every method.</p>
     <div class="rcmg-filters"><label>搜索具体名称 / Search<input v-model="query" type="search" @input="page=0" /></label>
       <label>条目类型 / Kind<select v-model="kind" @change="page=0"><option value="">全部 / All</option><option v-for="(label,key) in labels" :key="key" :value="key">{{ label }}</option></select></label></div>
     <p role="status">{{ filtered.length }} 个匹配路径 · {{ page+1 }} / {{ Math.max(1,Math.ceil(filtered.length/50)) }}</p>
