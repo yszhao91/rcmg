@@ -1,4 +1,4 @@
-# RCMG — Rust Core Math & Geometry
+# RCMG — Rust Common Math & Geometry
 
 **中文** · [English](README.en.md)
 
@@ -8,7 +8,7 @@ RCMG 是 Rust 数据结构、数学与计算几何库：从向量、矩阵和空
 
 [在线文档与实验](https://yszhao91.github.io/rcmg/) · [Rust API](https://yszhao91.github.io/rcmg/api/rcmg/index.html) · [模块目录](docs/modules/README.md) · [示例与验收目录](docs/examples/README.md) · [GitHub](https://github.com/yszhao91/rcmg)
 
-当前为 **0.1 开发阶段**。源码与 GitHub Pages 已公开；crates.io 与 npm 注册包尚未上传。可通过 Git 或本地路径接入 Rust，通过本地制品试用 JavaScript。现有模块不等于全部算法、平台与生产负载已经验收。
+当前为 **0.1 开发阶段**。源码、GitHub Pages 与 npm WASM 预览版已公开；Rust crates.io 包仍在发布准备。Rust 可通过 Git 或本地路径接入。现有模块不等于全部算法、平台与生产负载已经验收。
 
 ## 按问题找能力
 
@@ -121,7 +121,7 @@ const indices: Uint32Array = triangulatePolygon(
 console.log(indices.length / 3); // 8 个三角形；材料面积 16 - 4 = 12
 ```
 
-npm 候选包名为 `@xort/rcmg`，尚未上传。取得候选 `.tgz` 后可 `npm install ./实际文件名.tgz`；浏览器从 `@xort/rcmg/web` 导入并 `await init()`，Node 从 `@xort/rcmg` 导入、同步初始化，不调用 Web 的 `init`。候选已做打包、Node、TypeScript 和 HTTP 消费验证；这不等于注册站发布。七接口示例及数组布局随包 README 和 `.d.ts` 提供。
+npm 预览版 [`@xort/rcmg@0.1.0-preview.1`](https://www.npmjs.com/package/@xort/rcmg) 已发布，使用 `npm install @xort/rcmg@next` 安装；浏览器从 `@xort/rcmg/web` 导入并 `await init()`，Node 从 `@xort/rcmg` 导入、同步初始化，不调用 Web 的 `init`。发布包已做打包、Node、TypeScript 和 HTTP 消费验证；来源与构建身份见包内 `PROVENANCE.json`。七接口示例及数组布局随包 README 和 `.d.ts` 提供。
 
 数组跨 WASM 边界存在复制。预算表示算法工作项，不是毫秒或完整内存上限；大计算由宿主放入 Worker。非法输入显式抛错，求根深度耗尽不代表收敛。原生文件、线程、Python 和 GPU 能力不因 WASM 编译成功自动获得浏览器支持。
 

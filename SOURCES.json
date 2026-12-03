@@ -1,7 +1,7 @@
 {
   "source_state": "committed",
-  "source_commit": "6727f49f2430c056202d66aaecb123eca4d6d25c",
-  "base_commit": "6727f49f2430c056202d66aaecb123eca4d6d25c",
+  "source_commit": "a8c75b63d27da405e16ecd2e7a9c800c442959db",
+  "base_commit": "a8c75b63d27da405e16ecd2e7a9c800c442959db",
   "recipe": {
     "inputs": [
       {
@@ -12,7 +12,7 @@
       {
         "path": "rcmg/Cargo.toml",
         "kind": "workspace",
-        "sha256": "cf2bdc180df8fd086ffe153b7fd068610e20ae0741ac946480ca011d5dfca38a"
+        "sha256": "10fb6984c567d05ff973b214e0ba7f61f3d584b1203b9ac6902d271cc1a236c1"
       },
       {
         "path": "rcmg/crates/rcmg-ai/Cargo.toml",
@@ -187,7 +187,7 @@
       {
         "path": "scripts/oss_release/inventory.py",
         "kind": "generator",
-        "sha256": "1f483ac1f043c7ceb15c21f05a3401bcdc10af2cefabcbbb258acd873f9be726"
+        "sha256": "d14af4c5dafae0af84a59d56d2b6a22242f355ffe5a219bcc6dcb87eba681525"
       },
       {
         "path": "scripts/oss_release/legal.py",
@@ -252,7 +252,7 @@
       {
         "path": "scripts/oss_release/npm_templates/README.md",
         "kind": "generator",
-        "sha256": "d2ec32247a318a9acf68da854126cae7af932ac5cc991b9190722c34436fa432"
+        "sha256": "2c4abd39e9de56141425e899d7393eb2c1e071083ee3b0641dda4c515984b2bb"
       },
       {
         "path": "scripts/oss_release/npm_templates/verify_package.py",
@@ -307,7 +307,7 @@
       {
         "path": "scripts/oss_release/registry_workflow.py",
         "kind": "generator",
-        "sha256": "98d0b2c696742eb284aa7bc8189574529c8b729266abbfcd4326338cf3d2355d"
+        "sha256": "666b5557b2f77e09c25b4f909d4774f70a2425ab898f434073c1b7cf38a1a08b"
       },
       {
         "path": "scripts/oss_release/resources.py",
@@ -346,7 +346,7 @@
       "dependency_revisions": {},
       "distribution": "crates-io"
     },
-    "sha256": "57b2db425003e7ac71d0eb816860c977af116a5706ae37851a779836b20b46ee"
+    "sha256": "852a362f69a1608e87cb9147caf26b536755e32f6795e9333019257be87a595b"
   },
   "repository": "rcmg",
   "mode": "release",
@@ -382,7 +382,7 @@
     "rcmg-topo",
     "rcmg-traits"
   ],
-  "files": 2676,
+  "files": 2677,
   "resources": [
     {
       "source": "rcmg/crates/rcmg-algo/tests/boolean_material_contract.rs",
@@ -1539,8 +1539,8 @@
     {
       "source": "rcmg/.gitignore",
       "path": ".gitignore",
-      "source_sha256": "a113c83125f84320ac1c05bc93b406613e892a5984f1ef84149979d5df1f43bf",
-      "sha256": "a113c83125f84320ac1c05bc93b406613e892a5984f1ef84149979d5df1f43bf",
+      "source_sha256": "13713f347910293f0fa0f7d57d00b7eb7e6ed42c0db48eb988c3fb036c599df7",
+      "sha256": "13713f347910293f0fa0f7d57d00b7eb7e6ed42c0db48eb988c3fb036c599df7",
       "transformed": false
     },
     {
@@ -1581,8 +1581,8 @@
     {
       "source": "rcmg/Cargo.toml",
       "path": "Cargo.toml",
-      "source_sha256": "cf2bdc180df8fd086ffe153b7fd068610e20ae0741ac946480ca011d5dfca38a",
-      "sha256": "d810e2d695e6aecd9512404f73359c3fda4e37c871871816a8034b3a03720ffd",
+      "source_sha256": "10fb6984c567d05ff973b214e0ba7f61f3d584b1203b9ac6902d271cc1a236c1",
+      "sha256": "a674a087a77107a0380ddbbd65e03bd84f7d23596334a493a41c62160e323e86",
       "transformed": true
     },
     {
@@ -19319,8 +19319,8 @@
     {
       "source": "rcmg/docs/.vitepress/config.mjs",
       "path": "docs/.vitepress/config.mjs",
-      "source_sha256": "04293935d43d95c209e995084c3453e9467e4ed475640ee8c7f15d4ba9d9874e",
-      "sha256": "04293935d43d95c209e995084c3453e9467e4ed475640ee8c7f15d4ba9d9874e",
+      "source_sha256": "09932af663eba2cf9dfdecf9585aeea322d2fc012fc23f2ee8a58c719f3d3fdb",
+      "sha256": "09932af663eba2cf9dfdecf9585aeea322d2fc012fc23f2ee8a58c719f3d3fdb",
       "transformed": false
     },
     {
@@ -19354,8 +19354,8 @@
     {
       "source": "rcmg/docs/.vitepress/tests/browser.mjs",
       "path": "docs/.vitepress/tests/browser.mjs",
-      "source_sha256": "9059737d33b7f34aa726686e1a815c624903970fd65423da78311c27f4a3607c",
-      "sha256": "9059737d33b7f34aa726686e1a815c624903970fd65423da78311c27f4a3607c",
+      "source_sha256": "678cfe200d43b5fcd6b7ff3ec396bdc1bf7c565648a02a2c12cab23dc5662262",
+      "sha256": "678cfe200d43b5fcd6b7ff3ec396bdc1bf7c565648a02a2c12cab23dc5662262",
       "transformed": false
     },
     {
@@ -19704,15 +19704,15 @@
     {
       "source": "rcmg/README.en.md",
       "path": "README.en.md",
-      "source_sha256": "e326e199c0aa3ecefbb9d85a4f9fe5b9d034d0f169766e81494a96b2f6032457",
-      "sha256": "e326e199c0aa3ecefbb9d85a4f9fe5b9d034d0f169766e81494a96b2f6032457",
+      "source_sha256": "c16bb86566993c5d7007f572e6762343d6eba18d40ec97b4c25de3d3b391ed8f",
+      "sha256": "c16bb86566993c5d7007f572e6762343d6eba18d40ec97b4c25de3d3b391ed8f",
       "transformed": false
     },
     {
       "source": "rcmg/README.md",
       "path": "README.md",
-      "source_sha256": "0c7ce085b5d37587710a35bc64e5b242d9977ccb87b57ec31172f9494182f3bd",
-      "sha256": "791a22a213a1fe83a739934545840b3766106655ff22da4de0bd79ab32c7b08d",
+      "source_sha256": "98d3298f44bd989ea245c87b43f104cce205c407edaf94d4e0216e8481065210",
+      "sha256": "516862850131db0547252b336b2cfd99fee1fc31a7aafdce470f2e5c7d5f0c37",
       "transformed": true
     },
     {
@@ -20031,6 +20031,13 @@
       "transformed": false
     },
     {
+      "source": "rcmg/tests/architecture_boundaries.rs",
+      "path": "tests/architecture_boundaries.rs",
+      "source_sha256": "30dce45515f711c1866abac7ed9af7205e0d828064b3670b11564a9a9149fd71",
+      "sha256": "30dce45515f711c1866abac7ed9af7205e0d828064b3670b11564a9a9149fd71",
+      "transformed": false
+    },
+    {
       "source": "rcmg/tools/examples_catalog.py",
       "path": "tools/examples_catalog.py",
       "source_sha256": "32bd154a85c311fc81e9ce3cb2e6fd338c7f1934b73160a9dd8552b519c67ab7",
@@ -20164,7 +20171,7 @@
     {
       "source": null,
       "path": "scripts/npm_templates/README.md",
-      "sha256": "d2ec32247a318a9acf68da854126cae7af932ac5cc991b9190722c34436fa432",
+      "sha256": "2c4abd39e9de56141425e899d7393eb2c1e071083ee3b0641dda4c515984b2bb",
       "transformed": true
     },
     {
@@ -20224,7 +20231,7 @@
     {
       "source": null,
       "path": ".github/workflows/registry-preflight.yml",
-      "sha256": "241c63f18102f4eb45a00cb58132b4e8c5b4b2fc30a7aab5d9e900e3ba45a95a",
+      "sha256": "51691d59ef928424cc9941a3a1b3d3b5bf6f94725b1153ed4a039111077161cf",
       "transformed": true
     },
     {

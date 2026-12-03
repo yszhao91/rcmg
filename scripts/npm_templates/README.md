@@ -1,4 +1,4 @@
-# @PACKAGE@
+# @PACKAGE@ — Rust Common Math & Geometry
 
 [中文](#中文) · [English](#english) · [源码 / Source](https://github.com/yszhao91/rcmg) · [在线实验 / Live labs](https://yszhao91.github.io/rcmg/labs.html)
 

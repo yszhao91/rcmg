@@ -63,7 +63,7 @@ async function returned(lab) { await lab.locator('.rcmg-status').waitFor(); awai
 try {
   await run('渲染原 Markdown、导航和Rustdoc子路径', async item => {
     assert.equal((await page.goto(url)).status(), 200);
-    await page.getByRole('heading', { name: /RCMG — Rust Core Math/ }).waitFor();
+    await page.getByRole('heading', { name: /RCMG — Rust Common Math/ }).waitFor();
     const api = page.getByRole('link', { name: 'Rust API', exact: true }).first();
     item.api_href = await api.getAttribute('href');
     assert.equal(item.api_href, '/rcmg/api/rcmg/index.html');

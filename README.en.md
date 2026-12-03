@@ -1,4 +1,4 @@
-# RCMG — Rust Core Math & Geometry
+# RCMG — Rust Common Math & Geometry
 
 [中文](README.md) · **English**
 
@@ -6,7 +6,7 @@ RCMG is a Rust library of data structures, mathematics and computational geometr
 
 [Documentation and live labs](https://yszhao91.github.io/rcmg/) · [Rust API](https://yszhao91.github.io/rcmg/api/rcmg/index.html) · [Module directory](docs/modules/README.md) · [Examples and verification](docs/examples/README.md) · [GitHub](https://github.com/yszhao91/rcmg)
 
-This is a **0.1 development release**. Source and GitHub Pages are public; crates.io and npm packages have not yet been uploaded. Rust consumers can use Git or a local path; JavaScript consumers can try locally built artifacts. Having a module does not certify every algorithm, platform or production workload.
+This is a **0.1 development release**. Source, GitHub Pages and the npm WASM preview are public; Rust crates.io packages are still being prepared. Rust consumers can use Git or a local path. Having a module does not certify every algorithm, platform or production workload.
 
 ## Find a capability by problem
 
@@ -119,7 +119,7 @@ const indices: Uint32Array = triangulatePolygon(
 console.log(indices.length / 3); // 8 triangles; material area = 16 - 4 = 12
 ```
 
-The npm candidate is named `@xort/rcmg` and has not been uploaded. After obtaining a candidate `.tgz`, use `npm install ./actual-file-name.tgz`. In browsers, import from `@xort/rcmg/web` and `await init()`. In Node, import from `@xort/rcmg`; initialization is synchronous and there is no Web `init` call. Packaging, Node, TypeScript and HTTP consumption have been checked for the candidate, which does not establish registry publication. Its README and `.d.ts` document all seven APIs and array layouts.
+The npm preview [`@xort/rcmg@0.1.0-preview.1`](https://www.npmjs.com/package/@xort/rcmg) is published. Install it with `npm install @xort/rcmg@next`. In browsers, import from `@xort/rcmg/web` and `await init()`. In Node, import from `@xort/rcmg`; initialization is synchronous and there is no Web `init` call. The published package has packaging, Node, TypeScript and HTTP consumption checks; its `PROVENANCE.json` records source and build identities. Its README and `.d.ts` document all seven APIs and array layouts.
 
 Arrays are copied across the WASM boundary. Budgets count algorithm work items, not milliseconds or total memory. Put large synchronous jobs in a host-managed Worker. Invalid inputs throw; reaching a root-isolation depth limit is not convergence. Native files, threads, Python and GPU functionality do not acquire browser support merely by compiling to WASM.
 

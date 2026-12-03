@@ -2,3 +2,5 @@
 **/*.rs.bk
 **/__pycache__/
 **/*.pyc
+# 独立发行的 DXF workspace 现场解析锁：保留 CI 原件，不计作作者源码脏改。
+/vendor/cadcraft-dxf/Cargo.lock

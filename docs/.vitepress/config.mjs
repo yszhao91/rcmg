@@ -8,7 +8,7 @@ await prepareContent(paths);
 const favicon = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="#263d63"/><text x="16" y="24" text-anchor="middle" font-family="sans-serif" font-size="24" font-weight="700" fill="white">R</text></svg>');
 
 export default defineConfig({
-  lang: 'zh-CN', title: 'RCMG', description: 'Rust 数据结构、数学与几何算法',
+  lang: 'zh-CN', title: 'RCMG', description: 'Rust Common Math & Geometry · Rust 通用数学、几何与数据结构',
   base: paths.base, srcDir: './.vitepress/generated', publicDir: false,
   cleanUrls: false, lastUpdated: false,
   head: [['link', { rel: 'icon', type: 'image/svg+xml', href: favicon }]],
@@ -37,7 +37,7 @@ export default defineConfig({
   locales: {
     root: { label: '简体中文', lang: 'zh-CN', themeConfig: { langMenuLabel: '语言 / Language' } },
     en: { label: 'English', lang: 'en', link: '/en/', title: 'RCMG',
-      description: 'Composable Rust data structures, mathematics and geometry',
+      description: 'Rust Common Math & Geometry: reusable data structures, mathematics and computational geometry',
       themeConfig: {
         nav: [{ text: 'Getting started', link: '/en/' }, { text: 'Examples · 双语', link: '/labs' },
           { text: 'Verification catalog · 原始记录', link: '/catalog' }, { text: 'Rust API', link: '/api/rcmg/index.html', target: '_self' }],
