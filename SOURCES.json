@@ -1,7 +1,7 @@
 {
   "source_state": "committed",
-  "source_commit": "e1f94eb4ab8c4c3f23f80092ee2bbd666dbb20d0",
-  "base_commit": "e1f94eb4ab8c4c3f23f80092ee2bbd666dbb20d0",
+  "source_commit": "f7650255eaac75c1598b0f6bf7ff4a51138e519e",
+  "base_commit": "f7650255eaac75c1598b0f6bf7ff4a51138e519e",
   "recipe": {
     "inputs": [
       {
@@ -372,7 +372,7 @@
     "rcmg-topo",
     "rcmg-traits"
   ],
-  "files": 2701,
+  "files": 2702,
   "resources": [
     {
       "source": "rcmg/crates/rcmg-algo/tests/boolean_material_contract.rs",
@@ -11593,10 +11593,17 @@
       "transformed": false
     },
     {
+      "source": "rcmg/crates/rcmg-core/src/mat4_simd/tests.rs",
+      "path": "crates/rcmg-core/src/mat4_simd/tests.rs",
+      "source_sha256": "f0500377520358d769dc80db6259c58f2405f2bb2e325f262ea7144ef34b3674",
+      "sha256": "f0500377520358d769dc80db6259c58f2405f2bb2e325f262ea7144ef34b3674",
+      "transformed": false
+    },
+    {
       "source": "rcmg/crates/rcmg-core/src/mat4_simd.rs",
       "path": "crates/rcmg-core/src/mat4_simd.rs",
-      "source_sha256": "4630e70bdc6935093af33967969dc887a74272d3d4ab5c614f2065f6a5a1ca35",
-      "sha256": "4630e70bdc6935093af33967969dc887a74272d3d4ab5c614f2065f6a5a1ca35",
+      "source_sha256": "2ad5ab09a79b16ca33493333eab457e200b6cc527c5296f95d2c5252b9a8394b",
+      "sha256": "2ad5ab09a79b16ca33493333eab457e200b6cc527c5296f95d2c5252b9a8394b",
       "transformed": false
     },
     {
