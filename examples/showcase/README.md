@@ -13,6 +13,30 @@ An independent example consumer. Native Rust and WebAssembly share the same case
 
 The [single catalog](../../docs/examples/catalog.json) owns case metadata, presets and verification status. The web explorer displays the same catalog, original Rust code, runnable JavaScript/TypeScript and explicit missing examples. Registration and representative demos are not full implementation coverage.
 
+## 几何重点案例 / Geometry workflows
+
+| 主题 / Topic | 原接口与实际展示 / Owner and visible result |
+| --- | --- |
+| 几何约束 / Geometric constraints | `rcmg-cad::constraints::ConstraintSolver`：当前 `Constraint` 的全部50种变体分别有真实求解输入，包括有向角、带侧距离、内外相切、圆弧和参数曲线。 / Every current enum variant has a real solving case, not just residual evaluation. |
+| 组合约束 / Composite systems | 矩形完全约束、三维三边定位、局部区域重算、保持硬约束的拖动、一致冗余、冲突及预算耗尽/恢复。 / Fully constrained rectangle, trilateration, isolated recomputation, guided dragging, redundancy, conflict and budget recovery. |
+| 逐笔建模 / Stroke modeling | 原 `DirectBodySource`：开放线、闭环、自交、嵌套、跨多个面并延伸到面外；显示每步实际边、面、面积、稳定ID和演化。 / Native author snapshots show real edges, faces, areas, IDs and evolution. |
+| 实体与场景 / Solid and scene | 实体面上逐笔闭环，再推拉原实体局部面；独立对象示例保持邻近定义不变。 / Draw and pull a patch in the same solid; separate scene definitions remain unchanged. |
+| 精确布尔 / Exact Boolean | 原 `execute_brep_boolean`：分离、相交、包含、重合、相切，旋转不等尺寸盒，连续多刀切削、封闭内腔及解析圆柱开孔。 / Disjoint, overlap, containment, equality, contact, rotated unequal boxes, sequential cutters, enclosed cavities and analytic cylinder operations. |
+
+网页“重点示例”按上述主题筛选。“操作步骤”只切换同一份原生回执中的快照；所有步骤共用显示范围，完整JSON保留原参数和结果。线框来自拓扑边，显示三角不被当成作者边。空布尔结果合法。冲突和预算负控保持“未满足”，不会伪装成求解成功。
+
+Focus filters and the operation-step picker display native receipts at one consistent extent. Wireframes use topology edges, not render-triangle edges. Empty Boolean results and unresolved constraint diagnostics remain explicit. Each case exposes editable JSON, seeded random inputs, copyable JS/TS and original Rust source.
+
+50是当前约束枚举变体数，不是全部约束理论或装配能力的完成证明。参数自由度取自原求解器；局部求解的秩只覆盖本次区域，未求解区域的参数不能据此解释为整个模型欠约束。`Fixed`锁住当前参数，不向任意目标坐标移动。曲线采用原参数表示，单预设收敛不证明所有曲线和初值都能收敛。场景例是库级明确作用域调用，不替代App鼠标、选择、历史或完整装配工作流验收。
+
+The 50 variants are a source-enum inventory, not a claim to cover all constraint theory, surface constraints or assembly mates. Parameter DOF follows the original solver; partial-region rank does not certify the whole model. `Fixed` preserves current parameters. Library snapshots do not certify App input, selection, history or complete assembly workflows.
+
+画线案例支持 `strokes_m: [[[x0,y0],[x1,y1]], ...]`（1–32笔，XY工作面，坐标m）；提供时替换整份默认笔序。闭环、相交和分割仍由原内核判断，重复覆盖按原NoOp回执展示。推拉案例可改 `patch_fraction: [x0,y0,x1,y1]`（面内0–1比例）、`distance`（相对 `scale` 的长度倍数），场景例可改 `neighbor_offset_m`（m）。随机生成实际改变轮廓长宽、凹角、嵌套区域、推拉区域和邻近位置，而非只做均匀缩放。
+
+`strokes_m` replaces the default stroke sequence on the XY work plane. Native kernels determine intersections, loops, faces and no-ops. `patch_fraction` edits the interior rectangle, `distance * scale` is the pull distance in meters, and `neighbor_offset_m` positions the independent definition. Seeded inputs vary shape proportions and actual modeling outcomes.
+
+`distance`为正时拉出，为负时压入，`-1`的贯穿预设会切除整个厚度内的局部材料，仍使用同一实体来源。 / Positive distance pulls outward; negative distance pushes inward. The `-1` preset cuts through the original thickness while retaining the same solid identity.
+
 ## 随机调试参数 / Random debug inputs
 
 每个交互案例提供“随机参数”和“按种子生成”。随机的是当前算法有效输入域内的数值、维度或形状参数，不只是切换固定预设；仍可编辑完整 JSON。
@@ -63,7 +87,7 @@ The Pages workflow builds both the production FFI bundle and this example bundle
 - `summary` 是实际计算摘要；`scene` 是从真实结果整理的坐标和网格。显示坐标归一化不改原结果。
 - 物理、机器人、建筑的长度用 m、时间用 s、角度用 rad；纯数值/几何案例使用输入的一致单位。
 - 优化器、LCP 等保留原停止条件和诊断；预算耗尽不冒充收敛。SIMD 在 WASM 上使用原库标量后端，不宣称硬件向量加速。
-- 三维布尔案例验证闭合三角网格立方体的集合运算，不宣称任意精确曲面布尔；CAD 挤出不代表完整 XDM 交互，BIM 工程量不代表完整 IFC 几何。
+- `solid-boolean`是闭合三角网格集合运算；`boolean-exact-*`调用精确B-Rep内核并报告实际策略、审计和来源。两者不互相冒充，也不证明任意曲面组合完备。CAD建模步骤不代表完整XDM交互，BIM工程量不代表完整IFC几何。
 - 页面单次耗时包含宿主开销，不是生产性能认证。原生独立 oracle、跨平台结果、网页交互和线上部署分别验收。
 
 Input is bounded to 64KiB plus per-case budgets. Returned diagnostics and termination states remain explicit. Native numerical tests, native/WASM comparison, browser interaction and public deployment are separate verification stages. Timings on the page are not benchmarks; no claim of comprehensive algorithm coverage is made.

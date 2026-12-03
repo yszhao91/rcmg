@@ -2,17 +2,17 @@
 use serde::Serialize;
 use serde_json::{Value, json};
 pub type Point = [f64; 3];
-#[derive(Serialize)]
+#[derive(Clone, Serialize)]
 pub struct Path {
     pub points: Vec<Point>,
     pub color: &'static str,
 }
-#[derive(Serialize)]
+#[derive(Clone, Serialize)]
 pub struct Label {
     pub point: Point,
     pub text: String,
 }
-#[derive(Serialize)]
+#[derive(Clone, Serialize)]
 pub struct Scene {
     pub dimension: u8,
     pub lines: Vec<Path>,
@@ -20,14 +20,24 @@ pub struct Scene {
     pub labels: Vec<Label>,
 }
 #[derive(Serialize)]
+pub struct Frame {
+    pub title: String,
+    pub summary: Value,
+    pub scene: Scene,
+}
+#[derive(Serialize)]
 pub struct Output {
     pub summary: Value,
     pub scene: Scene,
+    /// 同一次原核操作的有序快照；不另建作者、历史或几何实现。
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub frames: Vec<Frame>,
 }
 impl Output {
     pub fn plot(summary: Value, lines: Vec<Path>) -> Self {
         Self {
             summary,
+            frames: vec![],
             scene: Scene {
                 dimension: 2,
                 lines,
@@ -39,6 +49,7 @@ impl Output {
     pub fn mesh(summary: Value, triangles: Vec<[Point; 3]>, lines: Vec<Path>) -> Self {
         Self {
             summary,
+            frames: vec![],
             scene: Scene {
                 dimension: 3,
                 lines,
@@ -119,18 +130,21 @@ pub fn matrix_grid(values: &[f32], columns: usize, shift: f64) -> Vec<Path> {
         .collect()
 }
 pub fn finite_output(output: &Output) -> Result<(), String> {
-    let all = output
-        .scene
-        .lines
-        .iter()
-        .flat_map(|l| l.points.iter())
-        .chain(output.scene.triangles.iter().flat_map(|t| t.iter()));
-    if all
-        .chain(output.scene.labels.iter().map(|label| &label.point))
-        .flatten()
-        .any(|x| !x.is_finite())
+    for scene in
+        core::iter::once(&output.scene).chain(output.frames.iter().map(|frame| &frame.scene))
     {
-        return Err("Kernel returned non-finite display coordinates".into());
+        let all = scene
+            .lines
+            .iter()
+            .flat_map(|l| l.points.iter())
+            .chain(scene.triangles.iter().flat_map(|t| t.iter()));
+        if all
+            .chain(scene.labels.iter().map(|label| &label.point))
+            .flatten()
+            .any(|x| !x.is_finite())
+        {
+            return Err("Kernel returned non-finite display coordinates".into());
+        }
     }
     Ok(())
 }

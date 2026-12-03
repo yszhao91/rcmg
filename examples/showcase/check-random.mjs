@@ -28,6 +28,7 @@ try {
       assert.equal(native.status, 0, `${id}/${seed}: ${native.stderr}`);
       const actual = JSON.parse(api.runExample(id, JSON.stringify(input))), expected = JSON.parse(native.stdout);
       compareResults(actual,expected,`${id}/${seed}`); record.summary = actual.summary; record.status = 'passed';
+      if(id.startsWith('constraint-')) assert.equal(actual.summary.converged,input.expected_converged??true,`${id}/${seed}: solver feasibility`);
       outputs.add(JSON.stringify(input));
     }
     assert.ok(outputs.size > 1, `${entry.id}: random input must vary`);

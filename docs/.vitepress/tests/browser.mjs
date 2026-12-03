@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
 import { here } from '../paths.mjs';
 import { checkShowcase } from './browser_showcase.mjs';
+import { checkGeometry } from './browser_geometry.mjs';
 
 const args = {};
 for (let i = 2; i < process.argv.length; i += 2) args[process.argv[i].replace(/^--/, '')] = process.argv[i + 1];
@@ -16,6 +17,7 @@ const output = resolve(args.evidence);
 await mkdir(output, { recursive: true });
 await writeFile(resolve(output,'runner.mjs'),await readFile(fileURLToPath(import.meta.url)));
 await writeFile(resolve(output,'browser_showcase.mjs'),await readFile(new URL('./browser_showcase.mjs',import.meta.url)));
+await writeFile(resolve(output,'browser_geometry.mjs'),await readFile(new URL('./browser_geometry.mjs',import.meta.url)));
 const directory = args['site-directory'] ? resolve(args['site-directory']) : resolve(here, 'dist');
 const catalog = JSON.parse(await readFile(resolve(directory, 'docs/examples/catalog.json'), 'utf8'));
 const requestFailures = [];
@@ -243,6 +245,7 @@ try {
     await page.screenshot({ path: resolve(output, 'spatial-3d.png'), fullPage: true });
   });
   await checkShowcase({ page, url, catalog, run, returned, pixels, output, directory });
+  await checkGeometry({page,url,run,returned,pixels,output});
   assert.deepEqual(report.errors, []); report.status = 'passed';
 } catch (error) { report.status = 'failed'; report.error = String(error.stack || error); process.exitCode = 1; }
 finally {

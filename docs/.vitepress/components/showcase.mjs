@@ -11,7 +11,7 @@ export function loadShowcase() {
   })().catch(error => { pending = undefined; throw error; });
 }
 export const showcaseExperiments = catalog.examples.filter(entry => entry.runtime?.kind === 'showcase').map(entry => ({
-  id: entry.id, api: 'runExample', kind: 'showcase', renderer: 'three', title: entry.title,
+  id: entry.id, api: 'runExample', kind: 'showcase', renderer: 'three', title: entry.title, upAxis:entry.view_up_axis,
   description: entry.description, presets: entry.runtime.presets, entry, load: loadShowcase,
   run: (api, input) => JSON.parse(api.runExample(entry.runtime.case_id, JSON.stringify(input))),
 }));

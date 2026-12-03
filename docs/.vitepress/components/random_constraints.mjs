@@ -1,0 +1,19 @@
+// 只生成原求解器的输入。所有约束计算、曲线求值与诊断留在 Rust/WASM。
+export function constraintInput(id, value, real, integer) {
+  value.scale=real(.5,2); value.perturbation=real(.03,.18);
+  value.angle=real(.5,1.2); value.method='auto';
+  if(id.includes('system-')) {
+    if(id.endsWith('-drag'))value.drag_target=[3*value.scale,4*value.scale,0];
+    return value;
+  }
+  if(id.includes('angle') || id.includes('arc-length-points')) {
+    value.branch=['minor','reflex','ccw','cw'][integer(0,3)];
+    if(value.branch==='reflex')value.angle=2*Math.PI-value.angle;
+  }
+  if(id.includes('distance-points'))value.side=['left','right','unsigned'][integer(0,2)];
+  if(id.includes('tangent'))value.mode=['external','internal'][integer(0,1)];
+  if(id==='constraint-point-on-curve')value.curve=['line','circle','arc','parabola','hyperbola','rational','ellipse','elliptic-arc','bezier','bspline'][integer(0,9)];
+  if(id==='constraint-curve-continuity')value.continuity=['G0','G1','G2'][integer(0,2)];
+  if(id==='constraint-curve-continuity'||id==='constraint-curve-tangent')value.alignment=['same','opposite'][integer(0,1)];
+  return value;
+}

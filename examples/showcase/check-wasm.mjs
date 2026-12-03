@@ -23,6 +23,11 @@ for (const entry of catalog.examples.filter(entry => entry.runtime?.kind === 'sh
 }
 assert.throws(() => api.runExample('solid-boolean', '{"operation":"unsupported"}'));
 assert.throws(() => api.runExample('unknown-example', '{}'));
+for(const ids of [[],[4294967297],[-1],[1.5]]) {
+  const template=catalog.examples.find(e=>e.runtime?.case_id==='constraint-system-local-region');
+  const input={...Object.values(template.runtime.presets)[0],affected_entities:ids};
+  assert.throws(()=>api.runExample('constraint-system-local-region',JSON.stringify(input)));
+}
 assert.throws(() => api.runExample('integration', ' '.repeat(65537)));
 const registry = JSON.parse(api.capabilityCatalog());
 for (const entry of catalog.examples) for (const id of entry.capability_ids || []) assert.ok(registry.some(row => row.id === id), `${entry.id}: ${id}`);

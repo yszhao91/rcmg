@@ -4,7 +4,7 @@ import { loadWasm } from './wasm.mjs';
 import { sourceUrl } from './experiments.mjs';
 import { exampleCode } from './code_examples.mjs';
 import SourceCode from './SourceCode.vue';
-import AlgorithmPreview from './AlgorithmPreview.vue';
+import ScenarioPreview from './ScenarioPreview.vue';
 import sources from '../generated/example_sources.json';
 
 const props = defineProps({ experiment: { type: Object, required: true } });
@@ -107,6 +107,10 @@ onMounted(() => { ready.value = true; run(); });
         <textarea :id="`input-${experiment.id}`" v-model="input" :disabled="!ready || busy" spellcheck="false" /></details>
     </form>
     <p v-if="dirty" class="rcmg-dirty" role="status">输入已修改；预览仍对应上次运行 / Input changed; preview shows the last run.</p>
+    <p v-if="visual?.output?.summary?.dof_status && typeof visual.output.summary.converged === 'boolean'" class="rcmg-solver-state" :data-converged="visual.output.summary.converged" role="status">
+      {{ visual.output.summary.converged ? '约束已满足 / Constraints satisfied' : '约束尚未满足 / Constraints unresolved' }}
+      · {{ visual.output.summary.dof_status }} · {{ visual.output.summary.termination }}
+    </p>
     <details v-if="visual?.output?.summary" class="rcmg-metrics" open><summary>计算摘要 / Actual results</summary>
       <dl><template v-for="(value, key) in visual.output.summary" :key="key"><dt>{{ key }}</dt>
         <dd>{{ typeof value === 'object' ? JSON.stringify(value) : value }}</dd></template></dl>
@@ -119,7 +123,7 @@ onMounted(() => { ready.value = true; run(); });
     <div :id="`panel-${experiment.id}`" class="rcmg-lab-grid" :data-view="view" role="tabpanel"
       :aria-labelledby="`tab-${experiment.id}-${view}`">
       <div v-show="view === 'preview' || view === 'compare'" class="rcmg-preview">
-        <AlgorithmPreview :experiment="experiment" :value="visual" /></div>
+        <ScenarioPreview :experiment="experiment" :value="visual" /></div>
       <div v-show="view === 'code' || view === 'compare'" class="rcmg-code-pane">
         <label class="rcmg-code-language">调用语言 / Language <select v-model="language" :disabled="!ready"><option value="ts">TypeScript</option><option value="js">JavaScript</option><option v-if="experiment.kind === 'showcase'" value="rust">Rust · 原计算源码</option></select></label>
         <SourceCode :code="code" :language="language" :label="language === 'rust' ? '原示例源码 / Original example source' : '完整调用 / Complete example'" />
@@ -134,3 +138,7 @@ onMounted(() => { ready.value = true; run(); });
       <a href="./catalog.html">验证范围 / Verification</a></footer>
   </section>
 </template>
+<style scoped>
+.rcmg-solver-state { border-left:3px solid #b67810; padding:6px 10px; font-size:12px; background:var(--vp-c-bg-soft); }
+.rcmg-solver-state[data-converged=true] { border-left-color:#148563; }
+</style>

@@ -20,6 +20,7 @@ use crate::{
     ConvexPlanarLoop, ExactConvexSolid, ExactSewingError, ExactSewingFace, PlanarSplitError,
     PlanarSplitResult, sew_exact_faces, split_convex_planar_loop,
 };
+mod shell_assembly;
 
 /// 正则化后的凸单元并集 B-Rep 与逐面来源。
 #[derive(Debug, Clone)]
@@ -35,6 +36,8 @@ pub(crate) enum ConvexCellHealingError {
     FaceSplit(PlanarSplitError),
     Sewing(ExactSewingError),
     InvalidResultTopology,
+    ShellClassification(crate::ExactShellClassifierError),
+    ShellAssembly(crate::ExactShellNestingError),
 }
 
 impl fmt::Display for ConvexCellHealingError {
@@ -46,6 +49,10 @@ impl fmt::Display for ConvexCellHealingError {
             Self::InvalidResultTopology => {
                 formatter.write_str("凸单元正则化结果未通过 B-Rep 拓扑验证")
             }
+            Self::ShellClassification(error) => {
+                write!(formatter, "凸单元边界壳包含分类失败: {error}")
+            }
+            Self::ShellAssembly(error) => write!(formatter, "凸单元材料与空腔装配失败: {error}"),
         }
     }
 }
@@ -80,12 +87,7 @@ pub(crate) fn heal_convex_cell_union(
                 let center = polygon_center(&boundary.vertices);
                 (!cells.iter().enumerate().any(|(other_index, other)| {
                     other_index != cell_index
-                        && has_material_across_face(
-                            other,
-                            center,
-                            boundary.plane.normal,
-                            tolerance,
-                        )
+                        && has_material_across_face(other, center, boundary.plane.normal, tolerance)
                 }))
                 .then(|| ExactSewingFace {
                     source_names: face.source_names.clone(),
@@ -95,8 +97,8 @@ pub(crate) fn heal_convex_cell_union(
         }
     }
 
-    let sewn = sew_exact_faces(&boundary_faces, tolerance)
-        .map_err(ConvexCellHealingError::Sewing)?;
+    let sewn =
+        sew_exact_faces(&boundary_faces, tolerance).map_err(ConvexCellHealingError::Sewing)?;
     let components = connected_face_components(sewn.faces.len(), &sewn.edges);
     let mut topology = BRepTopology::new();
     let vertices = sewn
@@ -149,8 +151,8 @@ pub(crate) fn heal_convex_cell_union(
     for component in components {
         let shell = topology.add_shell(true);
         topology.shells[shell.0].faces = component.into_iter().map(|index| faces[index]).collect();
-        topology.add_solid(shell);
     }
+    shell_assembly::assemble(&mut topology)?;
     topology
         .validate()
         .map_err(|_| ConvexCellHealingError::InvalidResultTopology)?;
@@ -171,9 +173,7 @@ fn split_fragments(
             .map_err(ConvexCellHealingError::FaceSplit)?
         {
             PlanarSplitResult::Split {
-                positive,
-                negative,
-                ..
+                positive, negative, ..
             } => {
                 result.push(positive);
                 result.push(negative);
@@ -210,10 +210,7 @@ fn has_material_across_face(
     entered_boundary
 }
 
-fn connected_face_components(
-    face_count: usize,
-    edges: &[crate::ExactSewnEdge],
-) -> Vec<Vec<usize>> {
+fn connected_face_components(face_count: usize, edges: &[crate::ExactSewnEdge]) -> Vec<Vec<usize>> {
     let mut adjacency = vec![Vec::new(); face_count];
     for edge in edges {
         adjacency[edge.first_face].push(edge.second_face);
@@ -253,7 +250,10 @@ fn polygon_center(vertices: &[XYZ<f32>]) -> XYZ<f32> {
 fn polygon_normal(indices: &[usize], vertices: &[XYZ<f32>]) -> XYZ<f32> {
     let origin = vertices[indices[0]];
     for index in 1..indices.len() - 1 {
-        let normal = cross(vertices[indices[index]] - origin, vertices[indices[index + 1]] - origin);
+        let normal = cross(
+            vertices[indices[index]] - origin,
+            vertices[indices[index + 1]] - origin,
+        );
         if dot(normal, normal) > f32::EPSILON {
             return normalized(normal);
         }

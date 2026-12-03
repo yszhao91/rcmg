@@ -2,6 +2,18 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { displayCoordinates, spatialData } from '../components/view_data.mjs';
 
+test('原生操作步骤共用显示范围，切换前后不改原回执或掩盖大小变化',()=>{
+  const scene=x=>({dimension:2,lines:[{color:'#000000',points:[[0,0,0],[x,0,0]]}],triangles:[],labels:[]});
+  const output={scene:scene(2),frames:[{scene:scene(10)},{scene:scene(2)}]};
+  const original=structuredClone(output);
+  const a=spatialData('constraint-distance',{},output);
+  const b=spatialData('constraint-distance',{}, {...output,scene:output.frames[0].scene});
+  const pa=displayCoordinates(a.points),pb=displayCoordinates(b.points);
+  assert.deepEqual(pa(a.lines[0].points[1]),[.2,0,0]);
+  assert.deepEqual(pb(b.lines[0].points[1]),[1,0,0]);
+  assert.deepEqual(output,original);
+});
+
 test('显示坐标保留大平移下的可表示差值，接受跨指数和全重合输入', () => {
   const base = 2 ** 60, step = 256;
   const points = [[base, base, base], [base + step, base + 2 * step, base]];

@@ -8,7 +8,7 @@ import AlgorithmCoverage from './AlgorithmCoverage.vue';
 import StructureCoverage from './StructureCoverage.vue';
 import PublicApiBrowser from './PublicApiBrowser.vue';
 
-const ready = ref(false), query = ref(''), group = ref(''), mode = ref('');
+const ready = ref(false), query = ref(''), group = ref(''), mode = ref(''), topic=ref('');
 const selected = ref(experiments[0].entry.id);
 const byEntry = new Map(experiments.map(experiment => [experiment.entry.id, experiment]));
 const ordered = [...catalog.examples].sort((a, b) => Number(byEntry.has(b.id)) - Number(byEntry.has(a.id)));
@@ -18,6 +18,7 @@ const visible = computed(() => ordered.filter(entry => {
   const active = groups.value.find(item => item.id === group.value);
   return (!active || entry.modules.some(module => active.module_ids.includes(module)))
     && (!mode.value || byEntry.has(entry.id) === (mode.value === 'web'))
+    && (!topic.value || entry.scenario_group === topic.value)
     && (!query.value || `${entry.id} ${entry.title} ${entry.title_en || ''} ${entry.modules.join(' ')} ${(entry.rustdoc_paths||[]).join(' ')} ${(entry.structure_ids||[]).join(' ')}`.toLowerCase().includes(query.value.trim().toLowerCase()));
 }));
 const entry = computed(() => catalog.examples.find(item => item.id === selected.value));
@@ -47,6 +48,8 @@ onUnmounted(() => window.removeEventListener('hashchange', fromHash));
         <option v-for="item in groups" :key="item.id" :value="item.id">{{ item.title }} · {{ item.title_en || item.id }}</option></select></label>
       <label>演示方式 / Availability<select v-model="mode" :disabled="!ready"><option value="">全部入口 / All entries</option>
         <option value="web">可交互 WASM / Interactive</option><option value="source">Rust 源码 / Source examples</option></select></label>
+      <label>重点示例 / Focus<select v-model="topic" :disabled="!ready"><option value="">全部主题 / All topics</option>
+        <option v-for="item in catalog.scenario_groups || []" :key="item.id" :value="item.id">{{ item.title }} · {{ item.title_en }}</option></select></label>
       <p class="rcmg-list-count" role="status">{{ visible.length }} / {{ catalog.examples.length }} · 去重入口 / unique entries</p>
       <nav class="rcmg-example-list" aria-label="案例列表 / Examples">
         <button v-for="item in visible" :key="item.id" type="button" :data-select-example="item.id" :disabled="!ready"

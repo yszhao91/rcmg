@@ -1,0 +1,84 @@
+use crate::model::{Frame, Output, Scene, line, xyz};
+use rcmg_cad::api::{analysis::measurement::*, modeling::direct::*};
+use rcmg_topo::{EdgeId, FaceId, TessellationOptions, tessellate_brep, tessellate_edge};
+use serde_json::{Value, json};
+
+pub fn allocator() -> impl FnMut() -> String {
+    let mut id = 0;
+    move || {
+        id += 1;
+        format!("example-{id}")
+    }
+}
+pub fn plane(origin: [f32; 3]) -> DirectBodyPlane {
+    DirectBodyPlane {
+        origin,
+        u_axis: [1., 0., 0.],
+        v_axis: [0., 1., 0.],
+    }
+}
+pub fn face(
+    origin: [f32; 3],
+    s: f32,
+    a: &mut impl FnMut() -> String,
+) -> Result<DirectBodySource, String> {
+    create_planar_face(
+        PlanarFaceRequest {
+            plane: plane(origin),
+            outer: &[[0., 0.], [s, 0.], [s, s], [0., s]],
+            holes: &[],
+            tolerance: 1e-5,
+        },
+        a,
+    )
+    .map_err(|e| format!("Create face: {e:?}"))
+}
+pub fn frame(source: &DirectBodySource, title: &str, operation: Value) -> Result<Frame, String> {
+    let decoded = source
+        .to_brep()
+        .map_err(|e| format!("Decode direct source: {e:?}"))?;
+    let topology = &decoded.topology;
+    let scene = brep_scene(topology)?;
+    let areas = (0..topology.faces.len())
+        .map(|i| {
+            measure_face_area(topology, FaceId(i), ExactFaceAreaOptions::default())
+                .map_err(|e| format!("Measure face: {e:?}"))
+        })
+        .collect::<Result<Vec<_>, _>>()?;
+    Ok(Frame {
+        title: title.into(),
+        summary: json!({"vertices":source.vertices.len(),"edges":source.edges.len(),"faces":source.faces.len(),"shells":source.shells.len(),"solids":source.solids.len(),"areas_m2":areas,"area_m2":areas.iter().sum::<f64>(),"vertex_ids":source.vertices.iter().map(|v|&v.id).collect::<Vec<_>>(),"edge_ids":source.edges.iter().map(|e|&e.id).collect::<Vec<_>>(),"face_ids":source.faces.iter().map(|f|&f.id).collect::<Vec<_>>(),"solid_ids":source.solids.iter().map(|s|&s.id).collect::<Vec<_>>(),"operation":operation}),
+        scene,
+    })
+}
+/// 仅提取原拓扑的派生显示数据；精确布尔例子不伪造直接作者身份。
+pub fn brep_scene(topology: &rcmg_topo::BRepTopology) -> Result<Scene, String> {
+    let options = TessellationOptions::default();
+    let mesh = tessellate_brep(topology, options).map_err(|e| format!("BRep display: {e:?}"))?;
+    let triangles = mesh
+        .triangles
+        .iter()
+        .map(|t| t.map(|i| xyz(mesh.vertices[i])))
+        .collect();
+    let lines = (0..topology.edges.len())
+        .map(|i| {
+            tessellate_edge(topology, EdgeId(i), options)
+                .map(|p| line(p.into_iter().map(xyz).collect(), "#285ed0"))
+                .map_err(|e| format!("BRep edge display: {e:?}"))
+        })
+        .collect::<Result<Vec<_>, _>>()?;
+    Ok(Scene {
+        dimension: 3,
+        lines,
+        triangles,
+        labels: vec![],
+    })
+}
+pub fn output(frames: Vec<Frame>) -> Result<Output, String> {
+    let last = frames.last().ok_or("Modeling scenario has no frames")?;
+    Ok(Output {
+        summary: json!({"steps":frames.len(),"final":last.summary,"scope":"Native direct-body snapshots, stable IDs and true topology edges. Separate scene definitions interact only through an explicit scoped operation; not App mouse/UI acceptance."}),
+        scene: last.scene.clone(),
+        frames,
+    })
+}

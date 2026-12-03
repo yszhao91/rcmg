@@ -5,10 +5,11 @@ import { Scene, Color, PerspectiveCamera, WebGLRenderer, BufferGeometry, Float32
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { spatialData, displayCoordinates } from './view_data.mjs';
 
-export function createThreeView(canvas, host) {
+export function createThreeView(canvas, host, upAxis='y') {
   const scene = new Scene();
   scene.background = new Color('#f8faff');
   const camera = new PerspectiveCamera(42, 1, 0.01, 100);
+  if(upAxis==='z')camera.up.set(0,0,1);
   const renderer = new WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
   const controls = new OrbitControls(camera, canvas);
@@ -55,6 +56,7 @@ export function createThreeView(canvas, host) {
   controls.addEventListener('change', draw);
   const observer = new ResizeObserver(resize); observer.observe(host);
   canvas.dataset.renderer = 'three@0.187.0';
+  canvas.dataset.upAxis=upAxis;
   canvas.dataset.frames = '0';
   return {
     update(id, input, output) {
@@ -65,6 +67,7 @@ export function createThreeView(canvas, host) {
         return {element,point:new Vector3(...position(label.point))};
       });
       dimension = data.dimension || 3; controls.enableRotate = dimension !== 2;
+      canvas.dataset.dimension=String(dimension);
       controls.mouseButtons.LEFT = dimension === 2 ? MOUSE.PAN : MOUSE.ROTATE;
       const extent = new Box3().setFromPoints(data.points.map(p => new Vector3(...position(p))));
       center = extent.getCenter(new Vector3());

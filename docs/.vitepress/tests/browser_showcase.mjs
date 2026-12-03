@@ -29,6 +29,7 @@ export async function checkShowcase({ page, url, catalog, run, returned, pixels,
       for (const button of await lab.locator('.rcmg-presets button[type=button]').all()) {
         await button.click(); await returned(lab);
         const receipt = JSON.parse(await lab.locator('.rcmg-result').textContent());
+        if(entry.runtime?.case_id?.startsWith('constraint-'))assert.equal(receipt.output.summary.converged,receipt.input.expected_converged??true,`${entry.id}: preset feasibility`);
         const { js, actual } = await executeCopiedJS(page,lab);
         assert.deepEqual(actual, receipt.output, `${entry.id}: copied JS must match the page result`);
         await lab.locator('.rcmg-code-language select').selectOption('ts');
@@ -115,6 +116,7 @@ export async function checkShowcase({ page, url, catalog, run, returned, pixels,
         const first = JSON.parse(await lab.locator('.rcmg-result').textContent());
         await lab.getByRole('button', { name: '按种子生成 / Replay seed', exact: true }).click(); await returned(lab);
         const replay = JSON.parse(await lab.locator('.rcmg-result').textContent());
+        if(entry.runtime?.case_id?.startsWith('constraint-'))assert.equal(replay.output.summary.converged,replay.input.expected_converged??true,`${entry.id}/${seed}: feasibility`);
         assert.deepEqual(first.input,replay.input,`${entry.id}/${seed}: input replay`);
         assert.deepEqual(first.output,replay.output,`${entry.id}/${seed}: output replay`);
         generated.add(JSON.stringify(first.input)); records.push({id:entry.id,seed,input:first.input,output:first.output});

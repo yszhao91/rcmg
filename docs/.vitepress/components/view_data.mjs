@@ -9,7 +9,11 @@ export function spatialData(id, input, output) {
     const lines = output.scene.lines.map(line => ({ ...line, dots: line.points.length < 16 }));
     const triangles = output.scene.triangles;
     const labels = output.scene.labels || [];
-    const points = [...lines.flatMap(line => line.points), ...triangles.flat(), ...labels.map(label=>label.point)];
+    // 各步骤共用整个原回执的包围范围，不能逐步自动缩放而掩盖真实变化。
+    const reference = (output.frames || []).flatMap(frame => [
+      ...frame.scene.lines.flatMap(line => line.points), ...frame.scene.triangles.flat(),
+      ...(frame.scene.labels || []).map(label => label.point)]);
+    const points = [...reference, ...lines.flatMap(line => line.points), ...triangles.flat(), ...labels.map(label=>label.point)];
     if (!points.length || points.some(p => p.length !== 3 || p.some(x => !Number.isFinite(x)))) {
       throw new Error('Invalid Rust example scene');
     }

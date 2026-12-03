@@ -1,0 +1,226 @@
+use super::fixture::Fixture;
+use rcmg_cad::constraints::{
+    Constraint as C, ContinuityOrder, CurveControl, CurveParameter, GeometricEntity,
+    ParametricCurve as Curve, TangentAlignment,
+};
+use rcmg_core::XYZ;
+
+/// 曲线仅作为原求解器输入；求值与微分仍由ParametricCurve执行。
+pub fn curve(name: &str, s: f32) -> Result<Curve, String> {
+    let p = |x, y| XYZ::new(x * s, y * s, 0.);
+    let z = XYZ::new(0., 0., 1.);
+    Ok(match name {
+        "line" => Curve::Line {
+            start: p(-1., 0.),
+            end: p(1., 0.),
+        },
+        "circle" => Curve::Circle {
+            center: p(0., 0.),
+            rim: p(1., 0.),
+            normal: z,
+        },
+        "arc" => Curve::CircularArc {
+            center: p(0., 0.),
+            start: p(1., 0.),
+            end: p(0., 1.),
+            normal: z,
+            clockwise: false,
+        },
+        "parabola" => Curve::Parabola {
+            vertex: p(0., 0.),
+            axis: p(0., 1.),
+            lateral: p(1., 0.),
+            min_parameter: -1.,
+            max_parameter: 1.,
+        },
+        "hyperbola" => Curve::Hyperbola {
+            center: p(0., 0.),
+            major: p(1., 0.),
+            minor: p(0., 1.),
+            branch: 1,
+            min_parameter: -1.,
+            max_parameter: 1.,
+        },
+        "rational" => Curve::RationalQuadratic {
+            start: p(-1., 0.),
+            control: p(0., 1.),
+            end: p(1., 0.),
+            weight: 0.7,
+        },
+        "ellipse" => Curve::Ellipse {
+            center: p(0., 0.),
+            major: p(2., 0.),
+            minor: p(0., 1.),
+        },
+        "elliptic-arc" => Curve::EllipticArc {
+            center: p(0., 0.),
+            major: p(2., 0.),
+            minor: p(0., 1.),
+            start_angle: 0.,
+            end_angle: 1.5,
+            clockwise: false,
+        },
+        "bezier" => Curve::Bezier {
+            control_points: vec![p(-1., 0.), p(-0.3, 1.), p(0.3, 1.), p(1., 0.)],
+        },
+        "bspline" => Curve::BSpline {
+            degree: 2,
+            control_points: vec![p(-1., 0.), p(0., 1.), p(1., 0.)],
+            knots: vec![0., 0., 0., 1., 1., 1.],
+            weights: vec![1.; 3],
+            closed: false,
+        },
+        _ => return Err("Unknown curve representation".into()),
+    })
+}
+fn parameter(f: &mut Fixture, value: f32) -> rcmg_cad::constraints::EntityId {
+    f.entity(
+        GeometricEntity::Parameter(CurveParameter {
+            value,
+            minimum: 0.,
+            maximum: 1.,
+            periodic: false,
+        }),
+        true,
+    )
+}
+pub fn build(
+    kind: &str,
+    s: f32,
+    j: f32,
+    shape: &str,
+    order: ContinuityOrder,
+    alignment: TangentAlignment,
+) -> Result<Option<Fixture>, String> {
+    let mut f = Fixture::new();
+    let c = match kind {
+        "PointOnCurve" | "PointCurveDistance" | "CurveControlPoint" => {
+            let curve = if kind == "PointCurveDistance" {
+                curve("line", s)?
+            } else {
+                curve(shape, s)?
+            };
+            let (lo, hi) = curve.domain();
+            let t = lo + (hi - lo) * 0.4;
+            let control = if matches!(&curve, Curve::Bezier { .. } | Curve::BSpline { .. }) {
+                CurveControl::Control(0)
+            } else {
+                CurveControl::Start
+            };
+            let target = if kind == "CurveControlPoint" {
+                curve
+                    .control_point(control)
+                    .ok_or("Selected curve has no requested control")?
+            } else {
+                curve.point_at(t)
+            };
+            let id = f.curve(curve, true);
+            let param = (kind != "CurveControlPoint").then(|| {
+                f.entity(
+                    GeometricEntity::Parameter(CurveParameter {
+                        value: t,
+                        minimum: lo,
+                        maximum: hi,
+                        periodic: false,
+                    }),
+                    true,
+                )
+            });
+            let p = f.point(
+                target.x + j,
+                target.y
+                    + if kind == "PointCurveDistance" {
+                        s + j
+                    } else {
+                        j
+                    },
+                target.z,
+                false,
+            );
+            match kind {
+                "PointOnCurve" => C::PointOnCurve {
+                    point: p,
+                    curve: id,
+                    parameter: param.expect("point-on-curve has an explicit parameter"),
+                },
+                "PointCurveDistance" => C::PointCurveDistance {
+                    point: p,
+                    curve: id,
+                    parameter: param.expect("point-curve-distance has an explicit parameter"),
+                    distance: s,
+                },
+                _ => C::CurveControlPoint {
+                    curve: id,
+                    control,
+                    point: p,
+                },
+            }
+        }
+        "CurveCoincident" | "CurveTangent" | "CurveContinuity" => {
+            let a = f.curve(
+                Curve::Line {
+                    start: XYZ::new(-s, 0., 0.),
+                    end: XYZ::new(0., 0., 0.),
+                },
+                true,
+            );
+            let sign = if alignment == TangentAlignment::Opposite {
+                -1.
+            } else {
+                1.
+            };
+            let b = f.curve(
+                Curve::Bezier {
+                    control_points: vec![
+                        XYZ::new(j, j, 0.),
+                        XYZ::new(sign * s * 0.5, j, 0.),
+                        XYZ::new(sign * s, j * 0.25, 0.),
+                    ],
+                },
+                false,
+            );
+            let pa = parameter(&mut f, 1.);
+            let pb = parameter(&mut f, 0.);
+            match kind {
+                "CurveCoincident" => C::CurveCoincident {
+                    curve_a: a,
+                    parameter_a: pa,
+                    curve_b: b,
+                    parameter_b: pb,
+                },
+                "CurveTangent" => C::CurveTangent {
+                    curve_a: a,
+                    parameter_a: pa,
+                    curve_b: b,
+                    parameter_b: pb,
+                    alignment,
+                    coincident: true,
+                },
+                _ => C::CurveContinuity {
+                    curve_a: a,
+                    parameter_a: pa,
+                    curve_b: b,
+                    parameter_b: pb,
+                    order,
+                    alignment,
+                },
+            }
+        }
+        "CurveLength" => {
+            let id = f.curve(
+                Curve::Line {
+                    start: XYZ::new(0., 0., 0.),
+                    end: XYZ::new(2. * s + j, j, 0.),
+                },
+                false,
+            );
+            C::CurveLength {
+                curve: id,
+                length: 2. * s,
+            }
+        }
+        _ => return Ok(None),
+    };
+    f.primary(c);
+    Ok(Some(f))
+}

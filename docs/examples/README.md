@@ -14,7 +14,7 @@
 - 构建、运行、交互与线上分别记录；页面生成和 Rustdoc 不作为交互证据。
 - 27个Owner分组不是算法数量；所有真实算法与结构须逐项关联示例，未覆盖保持可检索；别名、错误与辅助接口不计作算法。。
 
-当前 56 条入口：10 个 Cargo Rust 示例（其中 4 个性能测量程序）、1 个独立 Rust 消费者、45 个 Web 算法实验室。27 个子库中 3 个尚无直接示例；已有例子也只覆盖所列合同。
+当前 124 条入口：10 个 Cargo Rust 示例（其中 4 个性能测量程序）、1 个独立 Rust 消费者、113 个 Web 算法实验室。27 个子库中 3 个尚无直接示例；已有例子也只覆盖所列合同。
 
 ## 分阶段进度
 
@@ -22,12 +22,12 @@
 
 | 阶段 | 通过 | 未验 | 失败 | 阻碍 | 不适用 |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Rust 编译 | 46 | 4 | 0 | 0 | 6 |
-| Rust 运行 | 40 | 10 | 0 | 0 | 6 |
-| WASM 编译 | 46 | 10 | 0 | 0 | 0 |
-| WASM 实际运行 | 45 | 11 | 0 | 0 | 0 |
-| 可视化交互 | 45 | 11 | 0 | 0 | 0 |
-| 线上 | 45 | 11 | 0 | 0 | 0 |
+| Rust 编译 | 114 | 4 | 0 | 0 | 6 |
+| Rust 运行 | 108 | 10 | 0 | 0 | 6 |
+| WASM 编译 | 114 | 10 | 0 | 0 | 0 |
+| WASM 实际运行 | 113 | 11 | 0 | 0 | 0 |
+| 可视化交互 | 113 | 11 | 0 | 0 | 0 |
+| 线上 | 45 | 79 | 0 | 0 | 0 |
 
 ## 共享构建与验收边界
 
@@ -51,6 +51,7 @@
 - `foundation-online-7a5ef76`（通过）：公开7a5ef76（来源283e613，Pages47086022885）实际33例73预设/165随机与重放、106复制JS及106TS通过；13组0错误，9文件与CI同字节。只认证该快照，后续目录状态更新不算新的算法验收；不是全库覆盖或npm新版本。
 - `spatial-local-20261203-r1`（通过）：45例本地13组、85预设/225随机重放、130复制JS和TS；消费者34和Spatial55通过，两个strict零警告。39消费者69预设/312随机原生-WASM对照。仅有限输入本地结果，尚无本片公网认证。
 - `spatial-online-b4163d6`（通过）：公开b4163d6（来源f496a8f，Pages47093173927），实际45例85预设/225随机与重放、130复制JS及130TS通过；13组0错误，9文件与CI同字节。只认证该快照，后续文档状态更新不算新算法验收；不是全库覆盖或npm新版本。
+- `geometry-local-20261203-r1`（通过）：本地几何重点节点：47消费者/strict、107例202预设/856随机原生-WASM；113例218预设/565随机与重放，331复制JS及TS、15组浏览器0错误。有限输入，不是公网或全库能力认证。
 
 ## 按问题查找 / Browse by task
 
@@ -62,10 +63,10 @@
 | 距离、求交与选取 / Distance, intersection and picking | 最近点、射线、投影及容差查询；按具体输入域查接口 | `rcmg-geometry`, `rcmg-spatial`, `rcmg-collision` | `collision_detection`, `segment_pair_checked_measure`, `segment_pair_measure`, `rust_consumer`, `web_segment_pair`, `web-bvh`, `showcase-sat-collision`, `showcase-spatial-kd`, `showcase-spatial-vp`, `showcase-spatial-packed`, `showcase-spatial-lbvh`, `showcase-spatial-dynamic`, `showcase-spatial-rstar`, `showcase-spatial-octree`, `showcase-spatial-grid`, `showcase-spatial-sweep`, `showcase-spatial-morton`, `showcase-spatial-interval`, `showcase-spatial-events` |
 | 平面区域与网格生成 / Planar regions and mesh generation | 多边形、孔洞、剖分及布尔；偏移与描边须单独核对支持域 | `rcmg-geometry`, `rcmg-mesh`, `rcmg-algo` | `segment_pair_checked_measure`, `segment_pair_measure`, `polygon_public_profile`, `subdivision_profile`, `rust_consumer`, `web_segment_pair`, `web_polygon`, `showcase-solid-boolean`, `showcase-loop-subdivision` |
 | 曲线与曲面 / Curves and surfaces | 参数曲线、NURBS、曲面求值、导数与几何分析 | `rcmg-curve`, `rcmg-surface` | `web-bezier`, `showcase-nurbs-surface` |
-| 拓扑与模型修改 / Topology and model operations | 边面关系、建模与约束适配；具体操作以前置条件为准 | `rcmg-topo`, `rcmg-cad`, `rcmg-mesh`, `rcmg-constraints`, `rcmg-algo` | `cad_features`, `geometric_constraints`, `polygon_public_profile`, `subdivision_profile`, `rust_consumer`, `web_polygon`, `showcase-bounded-lcp`, `showcase-solid-boolean`, `showcase-loop-subdivision`, `showcase-cad-extrusion` |
+| 拓扑与模型修改 / Topology and model operations | 边面关系、建模与约束适配；具体操作以前置条件为准 | `rcmg-topo`, `rcmg-cad`, `rcmg-mesh`, `rcmg-constraints`, `rcmg-algo` | `cad_features`, `geometric_constraints`, `polygon_public_profile`, `subdivision_profile`, `rust_consumer`, `web_polygon`, `showcase-bounded-lcp`, `showcase-solid-boolean`, `showcase-loop-subdivision`, `showcase-cad-extrusion`, `showcase-constraint-distance`, `showcase-constraint-distance-x`, `showcase-constraint-distance-y`, `showcase-constraint-point-line-distance-points`, `showcase-constraint-parallel-distance-points`, `showcase-constraint-distance-z`, `showcase-constraint-angle`, `showcase-constraint-parallel`, `showcase-constraint-perpendicular`, `showcase-constraint-coincident`, `showcase-constraint-tangent`, `showcase-constraint-circle-tangent`, `showcase-constraint-horizontal`, `showcase-constraint-vertical`, `showcase-constraint-horizontal-points`, `showcase-constraint-vertical-points`, `showcase-constraint-collinear`, `showcase-constraint-symmetric`, `showcase-constraint-equal-length`, `showcase-constraint-equal-radius`, `showcase-constraint-equal-distance`, `showcase-constraint-radius`, `showcase-constraint-diameter`, `showcase-constraint-arc-length`, `showcase-constraint-lock-coordinate`, `showcase-constraint-fixed`, `showcase-constraint-point-on-line`, `showcase-constraint-point-on-circle`, `showcase-constraint-midpoint`, `showcase-constraint-concentric`, `showcase-constraint-angle-points`, `showcase-constraint-parallel-points`, `showcase-constraint-perpendicular-points`, `showcase-constraint-point-on-line-points`, `showcase-constraint-point-on-ray-points`, `showcase-constraint-point-on-circle-points`, `showcase-constraint-midpoint-points`, `showcase-constraint-symmetric-points`, `showcase-constraint-planar-symmetric-points`, `showcase-constraint-tangent-line-circle-points`, `showcase-constraint-tangent-circles-points`, `showcase-constraint-arc-length-points`, `showcase-constraint-arc-sweep-angle-points`, `showcase-constraint-point-on-curve`, `showcase-constraint-point-curve-distance`, `showcase-constraint-curve-coincident`, `showcase-constraint-curve-tangent`, `showcase-constraint-curve-continuity`, `showcase-constraint-curve-length`, `showcase-constraint-curve-control-point`, `showcase-constraint-system-rectangle`, `showcase-constraint-system-local-region`, `showcase-constraint-system-drag`, `showcase-constraint-system-redundant`, `showcase-constraint-system-conflict`, `showcase-constraint-system-budget`, `showcase-constraint-system-trilateration`, `showcase-model-line-loop`, `showcase-model-nested-loops`, `showcase-model-self-crossing`, `showcase-model-cross-faces`, `showcase-model-patch-pull`, `showcase-model-scene-scope`, `showcase-boolean-exact-relations`, `showcase-boolean-exact-rotated`, `showcase-boolean-exact-cutters`, `showcase-boolean-exact-cavity`, `showcase-boolean-exact-cylinder` |
 | 空间索引与碰撞 / Spatial indexing and collision | BVH、树结构、邻域、宽相与窄相；不是同一个查询后端 | `rcmg-spatial`, `rcmg-collision` | `collision_detection`, `web-bvh`, `showcase-sat-collision`, `showcase-spatial-kd`, `showcase-spatial-vp`, `showcase-spatial-packed`, `showcase-spatial-lbvh`, `showcase-spatial-dynamic`, `showcase-spatial-rstar`, `showcase-spatial-octree`, `showcase-spatial-grid`, `showcase-spatial-sweep`, `showcase-spatial-morton`, `showcase-spatial-interval`, `showcase-spatial-events` |
 | 数值计算与求解 / Numerical methods and solvers | 线性代数、积分、求根、优化、统计与张量计算 | `rcmg-scalar`, `rcmg-linalg`, `rcmg-calculus`, `rcmg-optim`, `rcmg-stats`, `rcmg-tensor` | `math_advanced`, `web-roots`, `showcase-linear-solve`, `showcase-integration`, `showcase-normal-distribution`, `showcase-tensor-matmul`, `showcase-optimization`, `showcase-sparse-storage`, `showcase-interval-arithmetic` |
-| 领域流程 / Domain workflows | 游戏、物理、CAD、BIM、机器人及自主系统的原算法适配 | `rcmg-game`, `rcmg-physics`, `rcmg-cad`, `rcmg-bim`, `rcmg-robot`, `rcmg-ai`, `rcmg-autonomous`, `rcmg-constraints` | `cad_features`, `geometric_constraints`, `physics_simple`, `robot_ik`, `showcase-bounded-lcp`, `showcase-noise-field`, `showcase-graph-path`, `showcase-pointcloud-normal`, `showcase-robot-forward`, `showcase-gravity-integration`, `showcase-pid-control`, `showcase-cad-extrusion`, `showcase-bim-quantities` |
+| 领域流程 / Domain workflows | 游戏、物理、CAD、BIM、机器人及自主系统的原算法适配 | `rcmg-game`, `rcmg-physics`, `rcmg-cad`, `rcmg-bim`, `rcmg-robot`, `rcmg-ai`, `rcmg-autonomous`, `rcmg-constraints` | `cad_features`, `geometric_constraints`, `physics_simple`, `robot_ik`, `showcase-bounded-lcp`, `showcase-noise-field`, `showcase-graph-path`, `showcase-pointcloud-normal`, `showcase-robot-forward`, `showcase-gravity-integration`, `showcase-pid-control`, `showcase-cad-extrusion`, `showcase-bim-quantities`, `showcase-constraint-distance`, `showcase-constraint-distance-x`, `showcase-constraint-distance-y`, `showcase-constraint-point-line-distance-points`, `showcase-constraint-parallel-distance-points`, `showcase-constraint-distance-z`, `showcase-constraint-angle`, `showcase-constraint-parallel`, `showcase-constraint-perpendicular`, `showcase-constraint-coincident`, `showcase-constraint-tangent`, `showcase-constraint-circle-tangent`, `showcase-constraint-horizontal`, `showcase-constraint-vertical`, `showcase-constraint-horizontal-points`, `showcase-constraint-vertical-points`, `showcase-constraint-collinear`, `showcase-constraint-symmetric`, `showcase-constraint-equal-length`, `showcase-constraint-equal-radius`, `showcase-constraint-equal-distance`, `showcase-constraint-radius`, `showcase-constraint-diameter`, `showcase-constraint-arc-length`, `showcase-constraint-lock-coordinate`, `showcase-constraint-fixed`, `showcase-constraint-point-on-line`, `showcase-constraint-point-on-circle`, `showcase-constraint-midpoint`, `showcase-constraint-concentric`, `showcase-constraint-angle-points`, `showcase-constraint-parallel-points`, `showcase-constraint-perpendicular-points`, `showcase-constraint-point-on-line-points`, `showcase-constraint-point-on-ray-points`, `showcase-constraint-point-on-circle-points`, `showcase-constraint-midpoint-points`, `showcase-constraint-symmetric-points`, `showcase-constraint-planar-symmetric-points`, `showcase-constraint-tangent-line-circle-points`, `showcase-constraint-tangent-circles-points`, `showcase-constraint-arc-length-points`, `showcase-constraint-arc-sweep-angle-points`, `showcase-constraint-point-on-curve`, `showcase-constraint-point-curve-distance`, `showcase-constraint-curve-coincident`, `showcase-constraint-curve-tangent`, `showcase-constraint-curve-continuity`, `showcase-constraint-curve-length`, `showcase-constraint-curve-control-point`, `showcase-constraint-system-rectangle`, `showcase-constraint-system-local-region`, `showcase-constraint-system-drag`, `showcase-constraint-system-redundant`, `showcase-constraint-system-conflict`, `showcase-constraint-system-budget`, `showcase-constraint-system-trilateration`, `showcase-model-line-loop`, `showcase-model-nested-loops`, `showcase-model-self-crossing`, `showcase-model-cross-faces`, `showcase-model-patch-pull`, `showcase-model-scene-scope`, `showcase-boolean-exact-relations`, `showcase-boolean-exact-rotated`, `showcase-boolean-exact-cutters`, `showcase-boolean-exact-cavity`, `showcase-boolean-exact-cylinder` |
 | 平台、加速与绑定 / Platforms, acceleration and bindings | SIMD、可选 GPU 抽象及 C/Python/JS 绑定；设备支持须实测 | `rcmg-simd`, `rcmg-gpu`, `rcmg-ffi` | `web_segment_pair`, `web_polygon`, `web-transform`, `web-bezier`, `web-bvh`, `web-roots`, `showcase-simd-lanes` |
 
 ## 示例入口
@@ -130,6 +131,74 @@
 | `showcase-spatial-morton` · Morton量化与空间排序 | `web_lab` | rcmg-spatial | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
 | `showcase-spatial-interval` · 闭区间树点刺与重叠 | `web_lab` | rcmg-spatial | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
 | `showcase-spatial-events` · 事件日历取消与重排 | `web_lab` | rcmg-spatial | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
+| `showcase-constraint-distance` · 几何约束 · 距离 | `web_lab` | rcmg-cad | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
+| `showcase-constraint-distance-x` · 几何约束 · X方向距离 | `web_lab` | rcmg-cad | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
+| `showcase-constraint-distance-y` · 几何约束 · Y方向距离 | `web_lab` | rcmg-cad | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
+| `showcase-constraint-point-line-distance-points` · 几何约束 · 点到支撑线距离 | `web_lab` | rcmg-cad | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
+| `showcase-constraint-parallel-distance-points` · 几何约束 · 平行线间距 | `web_lab` | rcmg-cad | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
+| `showcase-constraint-distance-z` · 几何约束 · Z方向距离 | `web_lab` | rcmg-cad | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
+| `showcase-constraint-angle` · 几何约束 · 线夹角 | `web_lab` | rcmg-cad | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
+| `showcase-constraint-parallel` · 几何约束 · 平行 | `web_lab` | rcmg-cad | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
+| `showcase-constraint-perpendicular` · 几何约束 · 垂直 | `web_lab` | rcmg-cad | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
+| `showcase-constraint-coincident` · 几何约束 · 点重合 | `web_lab` | rcmg-cad | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
+| `showcase-constraint-tangent` · 几何约束 · 线圆相切 | `web_lab` | rcmg-cad | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
+| `showcase-constraint-circle-tangent` · 几何约束 · 两圆内外相切 | `web_lab` | rcmg-cad | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
+| `showcase-constraint-horizontal` · 几何约束 · 水平 | `web_lab` | rcmg-cad | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
+| `showcase-constraint-vertical` · 几何约束 · 竖直 | `web_lab` | rcmg-cad | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
+| `showcase-constraint-horizontal-points` · 几何约束 · 两点水平 | `web_lab` | rcmg-cad | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
+| `showcase-constraint-vertical-points` · 几何约束 · 两点竖直 | `web_lab` | rcmg-cad | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
+| `showcase-constraint-collinear` · 几何约束 · 三点共线 | `web_lab` | rcmg-cad | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
+| `showcase-constraint-symmetric` · 几何约束 · 轴对称 | `web_lab` | rcmg-cad | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
+| `showcase-constraint-equal-length` · 几何约束 · 等长 | `web_lab` | rcmg-cad | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
+| `showcase-constraint-equal-radius` · 几何约束 · 等半径 | `web_lab` | rcmg-cad | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
+| `showcase-constraint-equal-distance` · 几何约束 · 等距离 | `web_lab` | rcmg-cad | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
+| `showcase-constraint-radius` · 几何约束 · 半径 | `web_lab` | rcmg-cad | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
+| `showcase-constraint-diameter` · 几何约束 · 直径 | `web_lab` | rcmg-cad | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
+| `showcase-constraint-arc-length` · 几何约束 · 圆弧长度 | `web_lab` | rcmg-cad | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
+| `showcase-constraint-lock-coordinate` · 几何约束 · 锁定坐标 | `web_lab` | rcmg-cad | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
+| `showcase-constraint-fixed` · 几何约束 · 固定实体 | `web_lab` | rcmg-cad | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
+| `showcase-constraint-point-on-line` · 几何约束 · 点在线上 | `web_lab` | rcmg-cad | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
+| `showcase-constraint-point-on-circle` · 几何约束 · 点在圆上 | `web_lab` | rcmg-cad | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
+| `showcase-constraint-midpoint` · 几何约束 · 中点 | `web_lab` | rcmg-cad | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
+| `showcase-constraint-concentric` · 几何约束 · 同心 | `web_lab` | rcmg-cad | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
+| `showcase-constraint-angle-points` · 几何约束 · 端点定义夹角 | `web_lab` | rcmg-cad | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
+| `showcase-constraint-parallel-points` · 几何约束 · 端点线平行 | `web_lab` | rcmg-cad | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
+| `showcase-constraint-perpendicular-points` · 几何约束 · 端点线垂直 | `web_lab` | rcmg-cad | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
+| `showcase-constraint-point-on-line-points` · 几何约束 · 点在端点线 | `web_lab` | rcmg-cad | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
+| `showcase-constraint-point-on-ray-points` · 几何约束 · 点在射线 | `web_lab` | rcmg-cad | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
+| `showcase-constraint-point-on-circle-points` · 几何约束 · 点在三点定义圆 | `web_lab` | rcmg-cad | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
+| `showcase-constraint-midpoint-points` · 几何约束 · 端点中点 | `web_lab` | rcmg-cad | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
+| `showcase-constraint-symmetric-points` · 几何约束 · 端点轴对称 | `web_lab` | rcmg-cad | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
+| `showcase-constraint-planar-symmetric-points` · 几何约束 · 平面对称 | `web_lab` | rcmg-cad | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
+| `showcase-constraint-tangent-line-circle-points` · 几何约束 · 端点线与圆相切 | `web_lab` | rcmg-cad | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
+| `showcase-constraint-tangent-circles-points` · 几何约束 · 端点定义圆相切 | `web_lab` | rcmg-cad | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
+| `showcase-constraint-arc-length-points` · 几何约束 · 三点圆弧长度 | `web_lab` | rcmg-cad | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
+| `showcase-constraint-arc-sweep-angle-points` · 几何约束 · 圆弧有向扫角 | `web_lab` | rcmg-cad | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
+| `showcase-constraint-point-on-curve` · 几何约束 · 点在参数曲线 | `web_lab` | rcmg-cad | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
+| `showcase-constraint-point-curve-distance` · 几何约束 · 点到参数曲线定距 | `web_lab` | rcmg-cad | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
+| `showcase-constraint-curve-coincident` · 几何约束 · 曲线接点重合 | `web_lab` | rcmg-cad | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
+| `showcase-constraint-curve-tangent` · 几何约束 · 曲线接点相切 | `web_lab` | rcmg-cad | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
+| `showcase-constraint-curve-continuity` · 几何约束 · 曲线G0/G1/G2连续 | `web_lab` | rcmg-cad | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
+| `showcase-constraint-curve-length` · 几何约束 · 参数曲线长度 | `web_lab` | rcmg-cad | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
+| `showcase-constraint-curve-control-point` · 几何约束 · 曲线控制点定位 | `web_lab` | rcmg-cad | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
+| `showcase-constraint-system-rectangle` · 完整矩形草图 | `web_lab` | rcmg-cad | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
+| `showcase-constraint-system-local-region` · 局部重算与独立区域 | `web_lab` | rcmg-cad | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
+| `showcase-constraint-system-drag` · 交互拖动与硬约束 | `web_lab` | rcmg-cad | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
+| `showcase-constraint-system-redundant` · 一致冗余约束 | `web_lab` | rcmg-cad | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
+| `showcase-constraint-system-conflict` · 冲突诊断 | `web_lab` | rcmg-cad | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
+| `showcase-constraint-system-budget` · 迭代预算与恢复 | `web_lab` | rcmg-cad | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
+| `showcase-constraint-system-trilateration` · 三维三边定位 | `web_lab` | rcmg-cad | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
+| `showcase-model-line-loop` · 逐笔闭环成面 | `web_lab` | rcmg-cad | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
+| `showcase-model-nested-loops` · 三级嵌套分区 | `web_lab` | rcmg-cad | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
+| `showcase-model-self-crossing` · 自交线网与多面 | `web_lab` | rcmg-cad | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
+| `showcase-model-cross-faces` · 跨面和超出边界画线 | `web_lab` | rcmg-cad | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
+| `showcase-model-patch-pull` · 实体面画线和局部推拉 | `web_lab` | rcmg-cad | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
+| `showcase-model-scene-scope` · 场景内独立对象与编辑作用域 | `web_lab` | rcmg-cad | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
+| `showcase-boolean-exact-relations` · 相交、分离、包含、重合与相切 | `web_lab` | rcmg-cad | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
+| `showcase-boolean-exact-rotated` · 旋转与不等尺寸实体布尔 | `web_lab` | rcmg-cad | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
+| `showcase-boolean-exact-cutters` · 多个工具连续切削 | `web_lab` | rcmg-cad | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
+| `showcase-boolean-exact-cavity` · 内腔布尔与闭壳 | `web_lab` | rcmg-cad | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
+| `showcase-boolean-exact-cylinder` · 解析圆柱开孔 | `web_lab` | rcmg-cad | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
 
 ## 数据结构与算法模块
 
@@ -159,7 +228,7 @@
 | [rcmg-constraints](../../crates/rcmg-constraints/README.md) / L4 | GeometricConstraint / Constraint / SolverConfig / RigidBodyState | 残差、迭代求解、秩和冲突诊断 | `geometric_constraints`, `showcase-bounded-lcp` |
 | [rcmg-game](../../crates/rcmg-game/README.md) / L5 | Transform / PerspectiveCamera / OrthographicCamera / Frustum | animation / noise / pcg / sampling / ballistics | `showcase-noise-field`, `showcase-graph-path` |
 | [rcmg-physics](../../crates/rcmg-physics/README.md) / L5 | RigidBody / PhysicsWorld / Island / PhysicsMaterial | Integrator、积分、岛、休眠与物理世界调度 | `physics_simple`, `showcase-gravity-integration`, `showcase-pid-control` |
-| [rcmg-cad](../../crates/rcmg-cad/README.md) / L5 | Profile；api 专业子域与 structure_catalog | api / extrude / 精确特征、布尔、装配与交换格式 | `cad_features`, `showcase-cad-extrusion` |
+| [rcmg-cad](../../crates/rcmg-cad/README.md) / L5 | Profile；api 专业子域与 structure_catalog | api / extrude / 精确特征、布尔、装配与交换格式 | `cad_features`, `showcase-cad-extrusion`, `showcase-constraint-distance`, `showcase-constraint-distance-x`, `showcase-constraint-distance-y`, `showcase-constraint-point-line-distance-points`, `showcase-constraint-parallel-distance-points`, `showcase-constraint-distance-z`, `showcase-constraint-angle`, `showcase-constraint-parallel`, `showcase-constraint-perpendicular`, `showcase-constraint-coincident`, `showcase-constraint-tangent`, `showcase-constraint-circle-tangent`, `showcase-constraint-horizontal`, `showcase-constraint-vertical`, `showcase-constraint-horizontal-points`, `showcase-constraint-vertical-points`, `showcase-constraint-collinear`, `showcase-constraint-symmetric`, `showcase-constraint-equal-length`, `showcase-constraint-equal-radius`, `showcase-constraint-equal-distance`, `showcase-constraint-radius`, `showcase-constraint-diameter`, `showcase-constraint-arc-length`, `showcase-constraint-lock-coordinate`, `showcase-constraint-fixed`, `showcase-constraint-point-on-line`, `showcase-constraint-point-on-circle`, `showcase-constraint-midpoint`, `showcase-constraint-concentric`, `showcase-constraint-angle-points`, `showcase-constraint-parallel-points`, `showcase-constraint-perpendicular-points`, `showcase-constraint-point-on-line-points`, `showcase-constraint-point-on-ray-points`, `showcase-constraint-point-on-circle-points`, `showcase-constraint-midpoint-points`, `showcase-constraint-symmetric-points`, `showcase-constraint-planar-symmetric-points`, `showcase-constraint-tangent-line-circle-points`, `showcase-constraint-tangent-circles-points`, `showcase-constraint-arc-length-points`, `showcase-constraint-arc-sweep-angle-points`, `showcase-constraint-point-on-curve`, `showcase-constraint-point-curve-distance`, `showcase-constraint-curve-coincident`, `showcase-constraint-curve-tangent`, `showcase-constraint-curve-continuity`, `showcase-constraint-curve-length`, `showcase-constraint-curve-control-point`, `showcase-constraint-system-rectangle`, `showcase-constraint-system-local-region`, `showcase-constraint-system-drag`, `showcase-constraint-system-redundant`, `showcase-constraint-system-conflict`, `showcase-constraint-system-budget`, `showcase-constraint-system-trilateration`, `showcase-model-line-loop`, `showcase-model-nested-loops`, `showcase-model-self-crossing`, `showcase-model-cross-faces`, `showcase-model-patch-pull`, `showcase-model-scene-scope`, `showcase-boolean-exact-relations`, `showcase-boolean-exact-rotated`, `showcase-boolean-exact-cutters`, `showcase-boolean-exact-cavity`, `showcase-boolean-exact-cylinder` |
 | [rcmg-ai](../../crates/rcmg-ai/README.md) / L5 | ICPResult / ICPReport / ICPTermination / PointCloudError | pointcloud 配准、法向与采样；可选 differentiable / neural | `showcase-pointcloud-normal` |
 | [rcmg-robot](../../crates/rcmg-robot/README.md) / L5 | Joint / JointType / KinematicChain / RobotJacobian | 运动学、动力学、RRTPlanner / RRTStarPlanner | `robot_ik`, `showcase-robot-forward` |
 | [rcmg-bim](../../crates/rcmg-bim/README.md) / L5 | IfcEntity / IfcWall / QuantityItem / SpatialRelation | ifc_io / quantity / spatial | `showcase-bim-quantities` |
