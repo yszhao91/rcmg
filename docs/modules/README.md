@@ -1,10 +1,24 @@
 # RCMG 模块目录 / Module directory
 
-按使用问题查找 **27 个子 crate**，每个模块只列一次。根 `rcmg` 是组合入口；分组不改变依赖层级或算法归属。维护层级见[当前架构](../../ARCHITECTURE.md)与[源码能力登记](../../src/architecture.rs)，示例状态只维护在[统一目录](../examples/catalog.json)。
+按使用问题查找 **27 个子 crate**，下方子库目录每个模块只列一次，高层能力可以组合多个模块。根 `rcmg` 是组合入口；分组不改变依赖层级或算法归属。维护层级见[当前架构](../../ARCHITECTURE.md)与[源码能力登记](../../src/architecture.rs)，示例状态只维护在[统一目录](../examples/catalog.json)。
 
-Find **27 child crates** by the problem you need to solve. Each appears once. The root `rcmg` is a facade; these groups do not change ownership or dependencies. Design pages may include future goals. Source, target compilation, runtime and acceptance are separate evidence; consult the [example catalog](../examples/catalog.json).
+Find **27 child crates** by the problem you need to solve. Each appears once in the crate directory below; higher-level capabilities can combine several modules. The root `rcmg` is a facade; these groups do not change ownership or dependencies. Design pages may include future goals. Source, target compilation, runtime and acceptance are separate evidence; consult the [example catalog](../examples/catalog.json).
 
 数据结构与算法分开查找：表示/存储回答“数据是什么”，操作回答“对数据做什么”，领域适配回答“谁提供业务规则”。详细分类与审核合同见[架构双轴分类](../../ARCHITECTURE.md#按表示和操作分别分类--representations-and-operations)。各节只列代表性入口，不以条目数量换算覆盖率。
+
+## 约束、建模与装配入口 / Solving, modeling and assembly
+
+RCMG 提供基础数学，也提供可独立消费的高层计算入口。下表定位当前公开模块，具体子能力的输入域、限制和成熟度仍以原 README/API 为准，不表示完整产品能力或所有绑定均已交付。
+
+| 要完成的计算 / Task | 数据与操作 / Data and operations | 原公共入口 / Existing API |
+| --- | --- | --- |
+| 数值计算与求解 / Numerical computing | 稠密/稀疏存储、分解、微分/积分、优化和终止报告 / storage, factorization, differentiation, integration, optimization and termination | [Numerics 门面](../../src/numerics.rs)与下方数值子库 |
+| 几何约束 / Geometric constraints | 约束描述、残差/Jacobian、DOF/秩、冲突和修复规划；核对各求解器支持域 / constraints, residuals, Jacobians, DOF/rank and conflict diagnostics | [Constraints](../../crates/rcmg-constraints/README.md) · [公共门面](../../src/algorithmic.rs) |
+| 直接建模 / Direct modeling | 原生直接几何、稳定引用及几何修改；编辑器的鼠标与工具状态由宿主承担 / native source, stable references and geometric edits | [CAD modeling::direct](../../crates/rcmg-cad/src/api/modeling.rs) · [CAD 当前能力与限制](../../crates/rcmg-cad/README.md) |
+| 参数化与特征建模 / Parametric and feature modeling | 参数/表达式、特征与重建，实体/曲面构造和局部修改 / parameters, expressions, feature rebuilds and shape operations | [CAD modeling::parametric / solid / generated / edit](../../crates/rcmg-cad/src/api/modeling.rs) |
+| 装配与运动 / Assembly and motion | 配合、装配求解与运动学；不把机器人接口名称等同完整装配能力 / mating, assembly solving and kinematics | [CAD assembly](../../crates/rcmg-cad/src/api/assembly.rs) · [Constraints](../../crates/rcmg-constraints/README.md) · [Robotics](../../crates/rcmg-robot/README.md) |
+
+[宿主代码下沉边界](../../ARCHITECTURE.md#rcmg-sdk-与-xor-宿主边界)明确哪些计算归 SDK、哪些交互和运行时职责留在 Xor。现有 Web 示例与这些原生能力覆盖不同，未绑定或未展示项继续保持可见。
 
 ## 数据与变换 / Data and transforms
 

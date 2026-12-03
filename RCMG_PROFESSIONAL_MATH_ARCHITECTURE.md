@@ -92,6 +92,21 @@ rcmg::numerics::tensor
 
 ### 3.2 既有算法审计迁移清单（2026-10-19起执行）
 
+2026-12-03 用户要求进一步明确 `xor-*` 数学/几何能力的下沉与 RCMG 独立 SDK 边界。现行规则补充在[RCMG 与 Xor 宿主边界](ARCHITECTURE.md#rcmg-sdk-与-xor-宿主边界)；它不代表下表既有实现已经迁移。下列是本次串行读源定位，复用 ALG 责任线，不新建算法目录或扩大完成数。
+
+| 原责任线 | 本次确认的现状/消费者 | 迁移或保留决定；当前均非新迁移验收 |
+| --- | --- | --- |
+| ALG-03/04 | `xor-math/src/types.rs` 是原 Core/Geometry/Game 类型映射；`geometry/mesh.rs` 直接再导出 RCMG 网格射线查询。 | 已在原 Owner 的实现不再搬一遍；检查必要命名/合同适配后保留或随消费者迁移删除空转发。 |
+| ALG-02/04/09 | `xor-math/src/geometry/batch.rs::ray_query` 拥有中性目标枚举、预算、逐项验证和稳定命中排序；`xor-tools/src/capabilities`、App CLI/MCP 消费这些入口。 | 批量查询合同下沉 Geometry，继续复用原 ray_query 单图元核；工具参数/JSON/命令名留宿主。保留错误索引、失败原子性、命中排序及 Ray3 稳定归一化后的真实距离单位，不能与 BVH 非单位方向的参数 t 混同。 |
+| ALG-02/09 | `xor-math/src/spatial.rs`、`spatial/ray.rs` 在 BvhIndex 外保有 Bounds3 验证、候选/精确重叠、refit、稳定索引和容量预算；`xor-tools/src/capabilities/spatial.rs` 和 Renderer `canvas_scene/environment/shelter/index.rs` 已消费，CAD 的其它空间适配另核。 | 中性存储/查询合同归 Spatial；不复制 BVH。核对原 Bounds3 数据副本是否必要、借用/失效及容量口径，不能移文件后继续双存储并宣称优化。 |
+| ALG-05/09 | QEM、Loop、Catmull–Clark 门面已经调用 rcmg-mesh，但 Xor 仍持有中性输入/选项/结果和转换；`mesh/railway/generate.rs` 另有分段、沿路径布置与网格生成。 | 先归并原 Mesh 合同并核分配；通用沿路径采样/几何生成归 Curve/Mesh 原 Owner，轨道配方和项目规则留宿主。不得复制通用扫掠/采样或为单例再建基础 crate。 |
+| ALG-07/09 | `xor-math/src/noise/texture/generate.rs` 用原 PerlinNoise 生成有界 R8 fBm，持有独立采样/预算合同。 | 可复用场采样/程序生成归 RCMG 原程序生成 Owner；GPU纹理创建、资产命名和上传留宿主。当前不是无缝噪声，迁移不能改变或高估此合同。 |
+| ALG-04/05/06/07 | XDM 直接建模已调用 `rcmg-cad::api::modeling::direct`；`xor-cad/src/sketch/curve_offset.rs` 同时包含原参数曲线偏移适配、解析图元计算和宿主 SketchGeometry/ID 写入。 | 模型修改/参数化/装配在 RCMG 领域 API 完整暴露；混合文件按计算与作者事务拆解。通用偏置计算继续下沉原 Curve/Geometry 内核，保留类型/身份、精度、退化和原作者历史，不能整体搬 UI/项目文档。 |
+| ALG-01/02/04/07 | RCMG 内部 `rcmg-game` 仍持有 Frustum 和图搜索；AABB/Plane/Ray 已再导出 Geometry，不能再误判为另一份类型实现。 | 一并审核通用视锥几何和通用图搜索能否下沉原 Geometry/Core；相机/导航专有策略留 Game，不能用修外部路径掩盖内部错层。 |
+| ALG-08 | 原 `boundary.rs` 及5项集成测试只允许 FFI 额外消费 Geometry，Algorithm/Domain 依赖目前被拒绝。 | 完整约束/建模 SDK 的按需语言绑定应作为末端消费者；先同步原依赖规则、反向依赖负控、feature/发布闭包和真实语言消费者，再扩展，不能笼统放宽 GPU 后端或提前计绑定可用。 |
+
+实施按“纯合同/已有核复用 → 通用批量/有状态查询 → 建模/求解混合职责 → 生成与领域消费者”串行推进。每片先独立 RCMG 消费者和两个有意义的输入/适配情景，再验原 Xor 调用链，检查精度/失败、稳定身份/历史、分配/冷暖与长尾。文档方案先登记；编译、性能和迁移状态按实际证据回写，不能提前签已下沉。
+
 2026-11-30计算几何执行顺序统一见[原缺口表的优先队列](../docs/algorithms/gaps.md#geometry-development-order)：原28条加本轮基础几何、碰撞结果、凸包入口调查3条，共31条记录；七类已有首轮有界核查结果，未审边界保持开放。它细化本节ALG责任线，不新增31个算法族、不重复计算结构与消费者，也不替代历史验收。当前求交精度与约束错误传播候选尚未全部封存；二维布尔、网格布尔、旧拓扑入口和复杂曲面链的实际边界按该表维护。
 
 2026-11-04 ALG-04/05/07三维Line有限后继（产品联合验收中）：Geometry原LineIncidence扩展三维闭段Point/Overlap/Disjoint，复用原orient3d、同载体谓词及二维精确参数/舍入正文；Source只提供原生引用、Frame/trim、全源影响与发布适配，不依赖App类型。数学R8 Geometry437/Curve99/CAD899（Source21为子集）及strict通过，产品画线81项与同新生产源码DX12定向13项通过；最终普通App/CLI和完整联合签收尚未完成。一般空间内点分割、空间Overlap发布、任意曲面及完整Boolean/性能保持开放，不能因三维接口存在关闭算法族。见[原调用链与限制](../process/reviews/COMMON_GEOMETRY_OWNER_AUDIT_2026-11-04.md)及[联合验收状态](../process/reviews/XDM_SPATIAL_LINE_INPUT_2026-11-04.md)。
