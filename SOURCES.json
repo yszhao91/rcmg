@@ -1,7 +1,7 @@
 {
   "source_state": "committed",
-  "source_commit": "12fe57a96895e16b59459baf3d3cd555f1c697a1",
-  "base_commit": "12fe57a96895e16b59459baf3d3cd555f1c697a1",
+  "source_commit": "1e6f59aecce129aa3a7e050e840910af04d8faaa",
+  "base_commit": "1e6f59aecce129aa3a7e050e840910af04d8faaa",
   "recipe": {
     "inputs": [
       {
@@ -1333,6 +1333,51 @@
       "source": "rcmg/examples/showcase/tests/presets.rs",
       "kind": "file",
       "target": "rcmg/docs/examples/catalog.json"
+    },
+    {
+      "source": "rcmg/src/architecture/structure_family/entries.rs",
+      "kind": "file",
+      "target": "rcmg/src/architecture/structure_family/entries/assembly_storage.rs"
+    },
+    {
+      "source": "rcmg/src/architecture/structure_family/entries.rs",
+      "kind": "file",
+      "target": "rcmg/src/architecture/structure_family/entries/constraints.rs"
+    },
+    {
+      "source": "rcmg/src/architecture/structure_family/entries.rs",
+      "kind": "file",
+      "target": "rcmg/src/architecture/structure_family/entries/graphs.rs"
+    },
+    {
+      "source": "rcmg/src/architecture/structure_family/entries.rs",
+      "kind": "file",
+      "target": "rcmg/src/architecture/structure_family/entries/mesh.rs"
+    },
+    {
+      "source": "rcmg/src/architecture/structure_family/entries.rs",
+      "kind": "file",
+      "target": "rcmg/src/architecture/structure_family/entries/numerics.rs"
+    },
+    {
+      "source": "rcmg/src/architecture/structure_family/entries.rs",
+      "kind": "file",
+      "target": "rcmg/src/architecture/structure_family/entries/parametric.rs"
+    },
+    {
+      "source": "rcmg/src/architecture/structure_family/entries.rs",
+      "kind": "file",
+      "target": "rcmg/src/architecture/structure_family/entries/spatial_fields.rs"
+    },
+    {
+      "source": "rcmg/src/architecture/structure_family/entries.rs",
+      "kind": "file",
+      "target": "rcmg/src/architecture/structure_family/entries/spatial_queries.rs"
+    },
+    {
+      "source": "rcmg/src/architecture/structure_family/entries.rs",
+      "kind": "file",
+      "target": "rcmg/src/architecture/structure_family/entries/topology.rs"
     },
     {
       "source": "rcmg/src/lib.rs",
@@ -20182,8 +20227,8 @@
     {
       "source": "rcmg/src/architecture/structure_family/entries.rs",
       "path": "src/architecture/structure_family/entries.rs",
-      "source_sha256": "d8406649120107c22f1239ca5fced19411d294610d29287408dc3d9da229930f",
-      "sha256": "d8406649120107c22f1239ca5fced19411d294610d29287408dc3d9da229930f",
+      "source_sha256": "593348104d1de517935a2b49eee833e92d7fd0b8b33d40fe63454c0215aef35f",
+      "sha256": "593348104d1de517935a2b49eee833e92d7fd0b8b33d40fe63454c0215aef35f",
       "transformed": false
     },
     {
