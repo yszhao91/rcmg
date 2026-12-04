@@ -2,6 +2,24 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { displayCoordinates, spatialData } from '../components/view_data.mjs';
 
+test('机构驱动使用固定视域，不能随构型重新缩放而使固定杆看似伸缩',()=>{
+  const frame={bounds:[[-3,-3,0],[7,3,0]],scale_field:'scale'};
+  const scene=x=>({dimension:2,lines:[{color:'#000',points:[[0,0,0],[4,0,0],[x,2,0]]}],triangles:[],labels:[]});
+  const a=spatialData('mechanism',{scale:1},{scene:scene(4.5)},frame),b=spatialData('mechanism',{scale:1},{scene:scene(5.5)},frame);
+  assert.equal(a.frameKey,b.frameKey);
+  assert.deepEqual(displayCoordinates(a.points)(a.lines[0].points[1]),displayCoordinates(b.points)(b.lines[0].points[1]));
+  assert.throws(()=>spatialData('mechanism',{scale:NaN},{scene:scene(4)},frame),/display frame/);
+});
+
+test('叠加只读取原始快照，始终共用范围且不改写计算回执',()=>{
+  const scene=x=>({dimension:2,lines:[{color:'#00a878',points:[[0,0,0],[x,0,0]]}],triangles:[],labels:[]});
+  const before=scene(4),after=scene(2),output={scene:after,frames:[{scene:before},{scene:after}],overlay_scene:before};
+  const original=structuredClone(output),data=spatialData('rectangle',{},output);
+  assert.equal(data.lines.length,2);assert.equal(data.lines[0].color,'#b5bdcc');
+  const position=displayCoordinates(data.points);
+  assert.deepEqual(position(data.lines[1].points[1]),[.5,0,0]);assert.deepEqual(output,original);
+});
+
 test('原生操作步骤共用显示范围，切换前后不改原回执或掩盖大小变化',()=>{
   const scene=x=>({dimension:2,lines:[{color:'#000000',points:[[0,0,0],[x,0,0]]}],triangles:[],labels:[]});
   const output={scene:scene(2),frames:[{scene:scene(10)},{scene:scene(2)}]};

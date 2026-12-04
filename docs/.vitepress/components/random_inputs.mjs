@@ -70,6 +70,8 @@ export async function randomInput(id, seed, template) {
       value.operation = ['union','intersection','difference','xor'][integer(0,3)]; break;
     }
     case 'noise-field': value.seed = integer(0,1000000); value.frequency = real(.2,8); value.size = integer(6,24); break;
+    case 'noise-texture': value.width = integer(6,24); value.height = integer(6,24); value.seed = integer(0,1000000); value.frequency = real(.25,8); value.octaves = integer(1,6); value.lacunarity = real(1,3); value.persistence = real(.2,.8); break;
+    case 'ray-batch': value.aabb_near = real(2,10); value.sphere_center_z = real(2,10); value.sphere_radius = real(.25,1.5); value.triangle_z = real(3,14); value.plane_z = real(2,12); value.direction_scale = real(.25,4); value.max_targets = integer(4,32); break;
     case 'graph-path': value.bridge_cost = real(.2,12); break;
     case 'loop-subdivision': value.iterations = integer(1,3); break;
     case 'nurbs-surface': value.height = real(-3,3); value.resolution = integer(5,18); break;
@@ -139,6 +141,10 @@ export async function randomInput(id, seed, template) {
       value.events=Array.from({length:integer(3,8)},()=>[real(0,10),real(-3,3)]);
       value.reschedule_id=integer(0,value.events.length-1);value.new_time=real(0,10);
       value.cancel_id=integer(0,value.events.length-1);value.cutoff=real(0,10);break;
+    }
+    case 'project-parametric-plate': {
+      value.width_m=real(.45,1.8);value.height_m=real(.35,1.3);value.thickness_m=real(.015,.08);
+      value.slot_count=integer(1,4);value.border_fraction=real(.1,.24);value.slot_width_fraction=real(.035,.075);break;
     }
     default: throw new Error(`缺少随机输入适配 / Missing random input adapter: ${id}`);
   }

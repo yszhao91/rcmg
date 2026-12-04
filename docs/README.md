@@ -4,6 +4,8 @@ RCMG 提供数据结构和计算算法。查找接口先看源码与 Rustdoc；�
 
 | 需要什么 | 当前入口 | 内容边界 |
 | --- | --- | --- |
+| 阅读路线 / Documentation map | [从这里开始](START_HERE.md) | 入门、演示、模块参考和验证记录分层阅读 |
+| 直观查找示例 / Example directory | [按能力分类的完整目录](EXAMPLE_DIRECTORY.md) | 每个入口唯一归类，交互与源码明确区分 |
 | 快速接入 / Getting started | [中文 README](../README.md) · [English README](../README.en.md) | 定位、feature、Rust / WASM / TypeScript 调用 |
 | 按问题选模块 | [27 个子库分类](modules/README.md) | 每个子库的职责、源码入口及设计说明 |
 | 示例及完成度 | [统一示例目录](examples/catalog.json) | 唯一当前状态：用例、调用面、覆盖、待验项及证据引用 |

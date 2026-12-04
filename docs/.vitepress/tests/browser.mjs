@@ -1,3 +1,5 @@
+import {checkClarity,checkDirectory} from './browser_clarity.mjs';
+import {selectExample,openFilters} from './browser_select.mjs';
 // 真实浏览器核对 Vue 文档组件与同一 WASM；运行工具路径由调用者显式提供。
 import { createServer } from 'node:http';
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
@@ -7,7 +9,7 @@ import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
 import { here } from '../paths.mjs';
-import { checkShowcase } from './browser_showcase.mjs';
+import { checkShowcase,checkRecovery } from './browser_showcase.mjs';
 import { checkGeometry } from './browser_geometry.mjs';
 
 const args = {};
@@ -18,6 +20,7 @@ await mkdir(output, { recursive: true });
 await writeFile(resolve(output,'runner.mjs'),await readFile(fileURLToPath(import.meta.url)));
 await writeFile(resolve(output,'browser_showcase.mjs'),await readFile(new URL('./browser_showcase.mjs',import.meta.url)));
 await writeFile(resolve(output,'browser_geometry.mjs'),await readFile(new URL('./browser_geometry.mjs',import.meta.url)));
+for(const file of ['browser_clarity.mjs','browser_select.mjs']) await writeFile(resolve(output,file),await readFile(new URL('./'+file,import.meta.url)));
 const directory = args['site-directory'] ? resolve(args['site-directory']) : resolve(here, 'dist');
 const catalog = JSON.parse(await readFile(resolve(directory, 'docs/examples/catalog.json'), 'utf8'));
 const requestFailures = [];
@@ -77,13 +80,19 @@ async function run(name, work) {
   catch (error) { item.status = 'failed'; item.error = String(error.stack || error); throw error; }
 }
 async function pixels(lab) {
-  const bytes = await lab.locator('canvas').screenshot();
+  // 固定页眉属于页面布局，不能被截图滚动覆盖到 Canvas 后冒充渲染差异。
+  const bytes = await lab.locator('canvas').screenshot({style:'.VPNav,.VPLocalNav{visibility:hidden!important}'});
   return createHash('sha256').update(bytes).digest('hex');
 }
 async function returned(lab) { await lab.locator('.rcmg-status').waitFor(); await page.waitForFunction(id =>
   document.querySelector(`[data-lab="${id}"]`)?.dataset.state === 'returned'
-    && document.querySelector(`[data-lab="${id}"]`)?.getAttribute('aria-busy') === 'false', await lab.getAttribute('data-lab')); }
+    && document.querySelector(`[data-lab="${id}"]`)?.getAttribute('aria-busy') === 'false', await lab.getAttribute('data-lab')); await lab.getByRole('tab',{name:'预览 / Preview',exact:true}).click(); }
 try {
+  if(args.checks==='navigation') {await checkDirectory({page,url,run,returned,catalog});}
+  else if(args.checks==='runtime') {await checkShowcase({page,url,catalog,run,returned,pixels,output,directory});await checkGeometry({page,url,run,returned,pixels,output});}
+  else if(args.checks==='clarity') {await page.goto(url+'labs.html');await checkRecovery({page,run,returned,pixels,output});await checkGeometry({page,url,run,returned,pixels,output});await checkClarity({page,url,run,returned,pixels,output,catalog});}
+  else {
+  await checkClarity({page,url,run,returned,pixels,output,catalog});
   await run('渲染原 Markdown、导航和Rustdoc子路径', async item => {
     assert.equal((await page.goto(url)).status(), 200);
     await page.getByRole('heading', { name: /RCMG — Rust Common Math/ }).waitFor();
@@ -97,7 +106,7 @@ try {
     const ids = ['segments', 'polygons', 'transform', 'bezier', 'bvh', 'roots'];
     item.labs = [];
     for (const id of ids) {
-      await page.locator(`[data-select-example="${entryIds[id]}"]`).click();
+      await selectExample(page,entryIds[id]);
       const lab = page.locator(`[data-lab="${id}"]`);
       await returned(lab);
       const record = { id, presets: [], first: JSON.parse(await lab.locator('.rcmg-result').textContent()) };
@@ -119,7 +128,7 @@ try {
     assert.equal(first.roots.roots[1], 3);
   });
   await run('编辑矩阵改变真实输出；预算拒绝后可恢复', async item => {
-    await page.locator('[data-select-example="web-transform"]').click();
+    await selectExample(page,'web-transform');
     const matrix = page.locator('[data-lab=transform]');
     await matrix.locator('.rcmg-input summary').click();
     const input = JSON.parse(await matrix.locator('textarea').inputValue());
@@ -129,7 +138,7 @@ try {
     await matrix.getByRole('button', { name: '运行 WASM / Run', exact: true }).click(); await returned(matrix);
     item.changed = JSON.parse(await matrix.locator('.rcmg-result').textContent()).output;
     assert.notDeepEqual(item.changed, previous);
-    await page.locator('[data-select-example=web_polygon]').click();
+    await selectExample(page,'web_polygon');
     const polygon = page.locator('[data-lab=polygons]');
     await polygon.locator('.rcmg-input summary').click();
     const original = await polygon.locator('textarea').inputValue();
@@ -155,7 +164,7 @@ try {
     await search.fill('');
   });
   await run('390px响应布局与键盘焦点', async item => {
-    await page.setViewportSize({ width: 390, height: 844 }); await page.goto(url + 'labs.html');
+    await page.setViewportSize({ width: 390, height: 844 }); await page.goto(url + 'labs.html#segments');
     await returned(page.locator('[data-lab=segments]'));
     item.dimensions = await page.evaluate(() => ({ viewport: innerWidth, content: document.documentElement.scrollWidth }));
     assert.ok(item.dimensions.content <= item.dimensions.viewport + 1);
@@ -166,7 +175,7 @@ try {
   });
   await run('分类、原源码与默认可见代码；复制和键盘视图',async item=>{
     await page.setViewportSize({width:1400,height:1000});await page.goto(url+'labs.html');
-    const sidebar=page.locator('.rcmg-example-sidebar');
+    const sidebar=page.locator('.rcmg-example-sidebar');await openFilters(page);await page.getByRole('button',{name:'全部实验 / All labs',exact:true}).click();
     assert.equal(await sidebar.locator('[data-select-example]').count(),catalog.examples.length);
     const group=sidebar.locator('select').nth(0),mode=sidebar.locator('select').nth(1);
     assert.equal(await group.locator('option').count(),10);
@@ -177,16 +186,17 @@ try {
     await group.selectOption('');await mode.selectOption('web');
     assert.equal(await sidebar.locator('[data-select-example]').count(),catalog.examples.filter(e=>e.kind==='web_lab').length);
     await mode.selectOption('source');assert.equal(await sidebar.locator('[data-select-example]').count(),catalog.examples.filter(e=>e.kind!=='web_lab').length);
-    await sidebar.locator('[data-select-example=cad_features]').click();
+    await selectExample(page,'cad_features');
     const rust=page.locator('[data-source-example=cad_features]');
     await rust.locator('.rcmg-code-highlight .shiki').waitFor();
     assert.ok((await rust.locator('.rcmg-code pre').textContent()).includes('fn main('));
     assert.ok(await rust.getByRole('link',{name:'GitHub 原文件 / Source ↗'}).isVisible());
     await mode.selectOption('');await sidebar.getByRole('searchbox').fill('web-transform');
     assert.equal(await sidebar.locator('[data-select-example]').count(),1);
-    await sidebar.locator('[data-select-example="web-transform"]').click();
+    await selectExample(page,'web-transform');
     await sidebar.getByRole('searchbox').fill('');
     const lab=page.locator('[data-lab=transform]');await returned(lab);
+    await lab.getByRole('tab',{name:'对照 / Compare',exact:true}).click();
     await lab.locator('.rcmg-code-highlight .shiki').waitFor();
     assert.ok(await lab.locator('canvas').isVisible());assert.ok(await lab.locator('.rcmg-code').isVisible());
     assert.equal(await lab.locator('details .rcmg-code').count(),0);
@@ -224,6 +234,7 @@ try {
     await lab.getByRole('button', { name: /空间曲线/ }).click(); await returned(lab);
     const receipt = await lab.locator('.rcmg-result').textContent();
     const before = await pixels(lab), bounds = await canvas.boundingBox();
+    await canvas.screenshot({path:resolve(output,'reset-before.png'),style:'.VPNav,.VPLocalNav{visibility:hidden!important}'});
     await page.mouse.move(bounds.x + bounds.width * 0.45, bounds.y + bounds.height * 0.5);
     await page.mouse.down(); await page.mouse.move(bounds.x + bounds.width * 0.7, bounds.y + bounds.height * 0.65, { steps: 8 });
     await page.mouse.up();
@@ -232,12 +243,13 @@ try {
     const rotated = await pixels(lab); await page.mouse.wheel(0, -160); await page.waitForTimeout(150);
     assert.notEqual(await pixels(lab), rotated);
     await lab.getByRole('button', { name: '重置视角 / Reset view', exact: true }).click();
+    await canvas.screenshot({path:resolve(output,'reset-after.png'),style:'.VPNav,.VPLocalNav{visibility:hidden!important}'});
     assert.equal(await pixels(lab), before);
     const frames = await canvas.getAttribute('data-frames'); await page.waitForTimeout(200);
     assert.equal(await canvas.getAttribute('data-frames'), frames, '静止时不应持续渲染');
     item.idle_frames = frames; item.original_result_preserved = receipt !== original;
     for (const id of ['segments', 'transform', 'bvh', 'bezier', 'segments', 'bezier']) {
-      await page.locator(`[data-select-example="${entryIds[id]}"]`).click();
+      await selectExample(page,entryIds[id]);
       const current = page.locator(`[data-lab="${id}"]`); await returned(current);
       await current.locator('canvas[data-renderer="three@0.187.0"]').waitFor();
       assert.equal(await page.locator('canvas').count(), 1, '缓存案例不得保留多个活动 WebGL Canvas');
@@ -247,6 +259,7 @@ try {
   });
   await checkShowcase({ page, url, catalog, run, returned, pixels, output, directory });
   await checkGeometry({page,url,run,returned,pixels,output});
+  }
   assert.deepEqual(report.errors, []); report.status = 'passed';
 } catch (error) { report.status = 'failed'; report.error = String(error.stack || error); process.exitCode = 1; }
 finally {

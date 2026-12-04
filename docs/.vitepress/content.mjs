@@ -8,7 +8,11 @@ export async function prepareContent(paths) {
     ['README.en.md', 'en/index.md'],
     ['docs/WEB_AND_RUST_USAGE.md', 'guide.md'],
     ['docs/modules/README.md', 'modules.md'],
+    ['docs/START_HERE.md', 'start.md'],
+    ['docs/EXAMPLE_DIRECTORY.md', 'examples.md'],
   ];
+  const catalog = JSON.parse(await readFile(resolve(paths.docs, 'examples/catalog.json'), 'utf8'));
+  for (const module of catalog.capability_groups) pages.push([module.module_doc, `reference/${module.id}.md`]);
   const names = new Map(pages.map(([source, output]) => [resolve(paths.library, source), `/${output.replace(/\.md$/, '')}`]));
   names.set(resolve(paths.library, 'docs/examples/catalog.json'), '/catalog');
   names.set(resolve(paths.library, 'docs/examples/README.md'), '/catalog');
@@ -17,7 +21,6 @@ export async function prepareContent(paths) {
   const sources = pages.map(([source, output]) => [resolve(paths.library, source), output]);
   sources.push([demoReadme, 'web-guide.md']);
   // 源码展示只读取同一 catalog 指定的实际原文件；生成物不是另一份手工示例。
-  const catalog = JSON.parse(await readFile(resolve(paths.docs, 'examples/catalog.json'), 'utf8'));
   const examples = {};
   for (const entry of catalog.examples) {
     const root = entry.source.root === 'rcmg' ? paths.library : resolve(paths.demo, '../..');
@@ -54,7 +57,7 @@ export async function prepareContent(paths) {
   }
   for (const [name, content] of [
     ['catalog.md', '# 示例与验证目录\n\n<ExampleCatalog />\n'],
-    ['labs.md', '---\noutline: false\nsidebar: false\npageClass: rcmg-labs-page\n---\n# 案例实验室 / Example explorer\n\n按问题查找原始案例。可运行入口调用真实 Rust/WASM，其他入口展示原源码与逐项状态。\nFind examples by capability. Interactive cases run Rust/WASM; source-only entries retain their verification limits.\n\n<AlgorithmLabs />\n'],
+    ['labs.md', '---\noutline: false\nsidebar: false\npageClass: rcmg-labs-page\n---\n# 综合演示 / Demos\n\n先看综合工作流，再按需查单项算法。 / Explore workflows, then individual algorithms. [完整目录](./examples) · [文档导航](./start)\n\n<AlgorithmLabs />\n'],
   ]) await writeFile(resolve(paths.generated, name), content, 'utf8');
   return hashes;
 }

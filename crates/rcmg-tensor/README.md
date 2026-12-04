@@ -2,7 +2,7 @@
 
 更新：2026-12-03。以下是当前源码入口与合同核对，不是全库完成率或本次重新运行测试的声明。
 
-当前 Tensor 是持有 Vec<f32>、Shape 和行主序 strides 的 CPU 数据结构，不是泛型 Tensor<T>，也没有已接通的 GPU 执行后端。
+当前 `Tensor` 是持有 `Vec<f32>`、`Shape` 和行主序 `strides` 的 CPU 数据结构，不是泛型 `Tensor<T>`，也没有已接通的 GPU 执行后端。
 
 ## 当前实现与使用入口
 

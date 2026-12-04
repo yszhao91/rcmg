@@ -91,3 +91,14 @@ The Pages workflow builds both the production FFI bundle and this example bundle
 - 页面单次耗时包含宿主开销，不是生产性能认证。原生独立 oracle、跨平台结果、网页交互和线上部署分别验收。
 
 Input is bounded to 64KiB plus per-case budgets. Returned diagnostics and termination states remain explicit. Native numerical tests, native/WASM comparison, browser interaction and public deployment are separate verification stages. Timings on the page are not benchmarks; no claim of comprehensive algorithm coverage is made.
+
+## 综合工作流 / Integrated workflows
+
+默认工作台将连续工作流、单项算法实验与源码样例分开。6项精选不是全库完整性或产品成熟度声明；全部条目与状态仍由原catalog管理。
+
+- [安装底板](https://yszhao91.github.io/rcmg/labs.html#showcase-project-parametric-plate)：原约束解驱动毛坯，再逐次精确加工通槽；核对边框、壳体与体积。长度m、体积m³，比例无量纲。/ Native constrained dimensions feed the blank, sequential exact slot cuts and mass properties.
+- [四连杆](https://yszhao91.github.io/rcmg/labs.html#showcase-constraint-system-four-bar)：两个固定铰点、三条硬杆长和两个平面锁；临时驱动目标由原求解器求出闭环构型。角度rad，基准长度m。/ Two ground anchors and hard link lengths are preserved while a transient goal drives a joint.
+
+机构显示视域按catalog中的基准坐标与scale长度字段组合，不改变求解值；驱动时保留相机平移和缩放，避免自动取景让固定杆看似伸缩。步骤切换同样保留视角。/ The configured display frame preserves scale and the user camera during driven motion; it does not change computational results.
+
+这些案例调用原计算Owner，不是Xor App作者事务、撤销历史、加工认证或全部装配约束的验收。详细原始回执、完整JSON与代码在工作台中按需打开。

@@ -82,7 +82,7 @@ In the Xor source tree, the library lives in `rcmg/` and consumers in Xor's root
 | Native Rust | Public data structures and algorithms selected by crate/feature | Certification of all input domains, platforms or performance |
 | Rust → WASM | The original Rust API; checked `geometry`, `algorithm` and `cad` combinations are recorded in the catalog | Browser runtime support for every `full` feature |
 | JavaScript / TypeScript | **7 explicit array APIs** in `rcmg-ffi`, with generated type declarations | JS exports for every type in all 27 Rust crates |
-| Web labs | **113 interactive cases**: 6 production FFI cases and 107 independent example-consumer cases | Bindings or visualization for every algorithm and Rust type |
+| Web labs | **115 interactive cases**: 6 production FFI cases and 109 independent example-consumer cases | Bindings or visualization for every algorithm and Rust type |
 
 | JS API | Input/output contract | Live demo |
 | --- | --- | --- |
@@ -125,7 +125,9 @@ Arrays are copied across the WASM boundary. Budgets count algorithm work items, 
 
 ## Example coverage and remaining work
 
-The [single catalog](docs/examples/catalog.json) currently records **124 entry points**: 10 Cargo examples (6 domain examples and 4 measurement programs), one independent Rust consumer, and 113 Web cases. It tracks source, compilation, execution, interaction and online availability separately. Tests are not counted as examples.
+Start with the [complete example directory](https://yszhao91.github.io/rcmg/examples.html), organized by capability. The [documentation map](https://yszhao91.github.io/rcmg/start.html) separates getting started, interactive exploration, module references and verification records.
+
+The [single catalog](docs/examples/catalog.json) currently records **126 entry points**: 10 Cargo examples (6 domain examples and 4 measurement programs), one independent Rust consumer, and 115 Web cases. It tracks source, compilation, execution, interaction and online availability separately. Tests are not counted as examples.
 
 | Scope | Evidence / remaining work |
 | --- | --- |
@@ -138,11 +140,11 @@ The [single catalog](docs/examples/catalog.json) currently records **124 entry p
 
 The [explorer](https://yszhao91.github.io/rcmg/labs.html) shows results beside copyable JS/TS and original Rust example source. The new cases use the independent consumer's `runExample` ABI; they do not add APIs to the published npm package. The capability table reads all 73 ownership families from Rust and shows example gaps. Registration is not implementation certification, and one example does not demonstrate every algorithm in its family.
 
-The 113 cases are representative usage; **examples for all algorithms and structures are not complete**. The explorer also provides searchable concrete structure backends and compiler-documented public types/functions, with implementation bindings, registry states and related-usage gaps. Public paths include aliases, errors and helpers and are not an algorithm count. Every interactive case supports fresh random inputs, seed replay and editable JSON; replay requires the same case, seed and generator version.
+The 115 cases are representative usage; **examples for all algorithms and structures are not complete**. The explorer also provides searchable concrete structure backends and compiler-documented public types/functions, with implementation bindings, registry states and related-usage gaps. Public paths include aliases, errors and helpers and are not an algorithm count. Every interactive case supports fresh random inputs, seed replay and editable JSON; replay requires the same case, seed and generator version.
 
 Priorities are real visual consumers of existing public data structures/algorithms, followed by broader bindings. General offsets/fillets, complex surface intersections, Boolean topology completeness, GPU backends and large workloads need their own acceptance evidence. A successful case does not establish general completeness.
 
-The geometry focus includes all 50 current constraint variants, seven composite solver systems, six staged modeling/scene-scope cases and five exact solid Boolean groups. Topic filters separate dimensions, point/line relations, circles/arcs, parametric curves, composite systems, modeling and Boolean operations. Native snapshots use one display extent. See [workflow contracts](examples/showcase/README.md#几何重点案例--geometry-workflows); WASM interaction and Pages deployment retain separate catalog statuses.
+The geometry focus includes all 50 current constraint variants, eight composite solver systems, six staged modeling/scene-scope cases and five exact solid Boolean groups. Topic filters separate dimensions, point/line relations, circles/arcs, parametric curves, composite systems, modeling and Boolean operations. Native snapshots use one display extent. See [workflow contracts](examples/showcase/README.md#几何重点案例--geometry-workflows); WASM interaction and Pages deployment retain separate catalog statuses.
 
 ## Documentation, contribution and licensing
 

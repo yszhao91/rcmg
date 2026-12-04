@@ -20,6 +20,31 @@ def validate_problem_groups(data):
         covered.update(members)
     if covered != modules:
         raise ValueError('问题分类遗漏原模块：' + ', '.join(sorted(modules - covered)))
+    validate_navigation_groups(data)
+
+
+def validate_navigation_groups(data):
+    """阅读目录每个入口仅归类一次；交叉问题索引不能取代唯一导航归属。"""
+    groups = data['navigation_groups']
+    ids = [group['id'] for group in groups]
+    if not groups or len(ids) != len(set(ids)):
+        raise ValueError('示例导航分类为空或重复')
+    for group in groups:
+        if not all(isinstance(group.get(key), str) and group[key].strip()
+                   for key in ('id', 'title', 'title_en', 'description', 'description_en')):
+            raise ValueError('示例导航分类缺少中英文说明')
+    assigned = {entry.get('navigation_group') for entry in data['examples']}
+    if assigned != set(ids):
+        raise ValueError('示例导航存在未归类、未知分类或空分类')
+    workflows = [entry for entry in data['examples'] if entry.get('presentation_tier') == 'workflow']
+    orders = [entry.get('showcase_order') for entry in workflows]
+    if not workflows or any(type(order) is not int or order < 0 for order in orders) or len(orders) != len(set(orders)):
+        raise ValueError('综合工作流顺序缺失或重复')
+    for entry in data['examples']:
+        if entry.get('presentation_tier') not in (None, 'workflow'):
+            raise ValueError('未知演示分层：' + entry['id'])
+        if entry.get('presentation_tier') == 'workflow' and entry['kind'] != 'web_lab':
+            raise ValueError('源码样例不能伪装成综合交互工作流')
 
 
 def render_problem_groups(data):

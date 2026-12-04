@@ -7,6 +7,7 @@ mod geometry;
 mod modeling;
 mod numerics;
 mod procedural;
+mod project_plate;
 mod solids;
 mod spatial;
 mod structures;
@@ -110,6 +111,8 @@ pub fn run(id: &str, input: &Value) -> Result<Output, String> {
         "constraint-system-conflict" => geometric::system("conflict", input),
         "constraint-system-budget" => geometric::system("budget", input),
         "constraint-system-trilateration" => geometric::system("trilateration", input),
+        "constraint-system-four-bar" => geometric::system("four-bar", input),
+        "project-parametric-plate" => project_plate::run(input),
         "model-line-loop" => modeling::lines("loop", input),
         "model-nested-loops" => modeling::lines("nested", input),
         "model-self-crossing" => modeling::lines("self-crossing", input),

@@ -4,21 +4,23 @@ const blue = '#285ed0', green = '#148563', pink = '#bd3657';
 function chunks(values, width) {
   return Array.from({ length: values.length / width }, (_, i) => values.slice(i * width, i * width + 3));
 }
-export function spatialData(id, input, output) {
+export function spatialData(id, input, output, viewFrame) {
   if (output?.scene) {
-    const lines = output.scene.lines.map(line => ({ ...line, dots: line.points.length < 16 }));
+    const lines = [...(output.overlay_scene?.lines || []).map(line => ({...line,color:'#b5bdcc',dots:false})),
+      ...output.scene.lines.map(line => ({ ...line, dots: output.scene.triangles.length === 0 && line.points.length < 16 }))];
     const triangles = output.scene.triangles;
     const labels = output.scene.labels || [];
     // 各步骤共用整个原回执的包围范围，不能逐步自动缩放而掩盖真实变化。
     const reference = (output.frames || []).flatMap(frame => [
       ...frame.scene.lines.flatMap(line => line.points), ...frame.scene.triangles.flat(),
       ...(frame.scene.labels || []).map(label => label.point)]);
-    const points = [...reference, ...lines.flatMap(line => line.points), ...triangles.flat(), ...labels.map(label=>label.point)];
+    const fixed = displayFrame(input,viewFrame);
+    const points = [...reference,...fixed, ...lines.flatMap(line => line.points), ...triangles.flat(), ...labels.map(label=>label.point)];
     if (!points.length || points.some(p => p.length !== 3 || p.some(x => !Number.isFinite(x)))) {
       throw new Error('Invalid Rust example scene');
     }
     if(labels.some(label=>typeof label.text!=='string' || label.text.length>80))throw new Error('Invalid display label');
-    return { lines, triangles, labels, boxes: [], points, dimension: output.scene.dimension };
+    return { lines, triangles, labels, boxes: [], points, dimension: output.scene.dimension,frameKey:fixed.length?JSON.stringify(fixed):output.frames };
   }
   const lines = [], boxes = [];
   if (id === 'segments') {
@@ -52,6 +54,17 @@ export function spatialData(id, input, output) {
     throw new Error('三维预览要求有限 XYZ / Preview requires finite XYZ');
   }
   return { lines, boxes, points };
+}
+
+// 显示参考框来自案例的明确视域合同，不构造/求解几何；保持动画的物理尺度和用户平移缩放。
+function displayFrame(input,config) {
+  if(!config)return [];
+  const scale=config.scale_field?input[config.scale_field]:1;
+  if(!Number.isFinite(scale)||scale<=0||config.bounds?.length!==2)throw new Error('Invalid display frame');
+  const points=config.bounds.map(p=>p.map(x=>x*scale));
+  if(points.some(p=>p.length!==3||p.some(x=>!Number.isFinite(x)))
+    ||points[0].some((x,i)=>x>points[1][i]))throw new Error('Invalid display bounds');
+  return points;
 }
 
 export function displayCoordinates(points) {

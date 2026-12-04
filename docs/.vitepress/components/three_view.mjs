@@ -1,11 +1,11 @@
 // 临时文档显示后端。Three.js 只消费 Rust/WASM 回执，不进入 RCMG 的计算依赖。
 import { Scene, Color, PerspectiveCamera, WebGLRenderer, BufferGeometry, Float32BufferAttribute,
   Line, LineBasicMaterial, Points, PointsMaterial, Box3, Box3Helper, Vector3, AxesHelper,
-  Mesh, MeshNormalMaterial, DoubleSide, MOUSE } from 'three';
+  Mesh, MeshLambertMaterial, AmbientLight, DirectionalLight, DoubleSide, MOUSE } from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { spatialData, displayCoordinates } from './view_data.mjs';
 
-export function createThreeView(canvas, host, upAxis='y') {
+export function createThreeView(canvas, host, upAxis='y', viewFrame) {
   const scene = new Scene();
   scene.background = new Color('#f8faff');
   const camera = new PerspectiveCamera(42, 1, 0.01, 100);
@@ -18,6 +18,7 @@ export function createThreeView(canvas, host, upAxis='y') {
   let disposed = false;
   let center = new Vector3(), radius = 1;
   let dimension = 3;
+  let frameKey;
   const overlay=document.createElement('div'); overlay.className='rcmg-point-labels';host.append(overlay);
   let labels=[];
   const draw = () => {
@@ -60,7 +61,8 @@ export function createThreeView(canvas, host, upAxis='y') {
   canvas.dataset.frames = '0';
   return {
     update(id, input, output) {
-      const data = spatialData(id, input, output), position = displayCoordinates(data.points);
+      const data = spatialData(id, input, output,viewFrame), position = displayCoordinates(data.points);
+      const preserveView=!!data.frameKey && data.frameKey===frameKey && dimension===(data.dimension||3);
       clear();
       labels=(data.labels||[]).map(label=>{
         const element=document.createElement('span');element.textContent=label.text;overlay.append(element);
@@ -90,11 +92,14 @@ export function createThreeView(canvas, host, upAxis='y') {
         const geometry = new BufferGeometry();
         geometry.setAttribute('position', new Float32BufferAttribute(data.triangles.flatMap(t => t.flatMap(position)), 3));
         geometry.computeVertexNormals();
-        scene.add(new Mesh(geometry, new MeshNormalMaterial({ side: DoubleSide, flatShading: true })));
+        scene.add(new Mesh(geometry, new MeshLambertMaterial({ color:'#b9cee5', side:DoubleSide,
+          flatShading:true,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1 })));
+        scene.add(new AmbientLight(0xffffff,1.7));
+        const light=new DirectionalLight(0xffffff,2);light.position.set(2,4,6);scene.add(light);
       }
       scene.add(new AxesHelper(0.35));
       canvas.dataset.objects = String(scene.children.length);
-      resize(); reset();
+      resize();if(!preserveView)reset();frameKey=data.frameKey;
     },
     reset,
     dispose() {

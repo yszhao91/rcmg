@@ -37,3 +37,9 @@ Xor 源树加 `--layout xor`；`assets-root` 相对路径始终按 RCMG 库根�
 每次只为当前案例创建一个 WebGL 视图。输入或视角变化时绘制，静止无动画循环；切换案例释放 controls、observer、geometry、material 和 context，保留 Vue 缓存的原输入/结果。错误显示在预览区；WebGL2 不可用不伪造成功或补一套 JS 算法。
 
 渲染与释放依据 Three.js 官方 [WebGLRenderer](https://threejs.org/docs/pages/WebGLRenderer) 和 [OrbitControls](https://threejs.org/docs/pages/OrbitControls)。浏览器验收同时保留原数值断言、复制执行、输入失败恢复，并核对三维交互、静止帧计数及切换资源；不将显示能力计成新的算法案例。
+
+## 阅读与示例目录
+
+`docs/START_HERE.md` 负责阅读路线，`docs/EXAMPLE_DIRECTORY.md` 负责完整示例目录，原 `catalog.json` 仍唯一管理条目、分类和验证状态。`navigation_groups` 是每入口唯一归类；`problem_groups` 仍管理跨模块问题检索，不能把交叉索引重复加成例子数量。
+
+模块说明由原 crate README 生成站内 `/reference/<crate>` 页面，不维护另一份正文。实验室按分类折叠导航，默认预览，原始诊断按需展开；参数控件只写原输入，步骤叠加只读原快照，残差图只消费原生历史，Three.js 不实现算法。

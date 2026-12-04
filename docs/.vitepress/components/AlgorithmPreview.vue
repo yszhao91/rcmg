@@ -22,7 +22,7 @@ async function render() {
       canvas = document.createElement('canvas'); canvas.width = 720; canvas.height = 400;
       canvas.setAttribute('role', 'img'); canvas.setAttribute('aria-label', props.experiment.title);
       canvas.tabIndex = 0; host.value.append(canvas);
-      if (backend) view = backend.createThreeView(canvas, host.value, props.experiment.upAxis);
+      if (backend) view = backend.createThreeView(canvas, host.value, props.experiment.upAxis,props.experiment.entry?.view_frame);
     }
     if (spatial) view.update(props.experiment.id, props.value.input, props.value.output);
     else props.experiment.draw(canvas, props.value.input, props.value.output);
@@ -43,7 +43,7 @@ watch(() => props.value, render, { flush: 'post' });
     <div v-if="spatial" class="rcmg-visual-help">
       <span>三维拖动旋转 · 二维拖动平移 · 滚轮缩放 / 3D orbit · 2D pan · Zoom</span>
       <button type="button" :disabled="!value" @click="view?.reset()">重置视角 / Reset view</button>
-      <small>Three.js 仅显示；XYZ 平移归一后送 GPU，原始结果不变。实体颜色表示面朝向，线色含义见示例源码。<br />Display normalization only. Mesh colors show normals; line roles are defined by each example. Transform retains raw XYZ without dividing by W.</small>
+      <small>Three.js 仅显示；中性色面用于辨认形体，彩色线表达本例数据；坐标归一不改写原结果。<br />Display only. Neutral surfaces and native line data; original coordinates and results remain unchanged.</small>
     </div>
   </div>
 </template>

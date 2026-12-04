@@ -102,7 +102,7 @@ pub fn run(kind: &str, v: &Value) -> Result<Output, String> {
         frames,
     })
 }
-fn cuboid(origin: [f32; 3], size: [f32; 3], angle: f32) -> Result<BRepTopology, String> {
+pub(super) fn cuboid(origin: [f32; 3], size: [f32; 3], angle: f32) -> Result<BRepTopology, String> {
     let rotation = Mat3::from_rotation_z(angle);
     let frame = ExactPrimitiveFrame::from_xy(
         XYZ::new(origin[0], origin[1], origin[2]),

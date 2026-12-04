@@ -1,0 +1,89 @@
+// 只解释原算法合同；图形、残差和结果均从原回执读取。
+import {constraintObservations} from './constraint_guides.mjs';
+const guide = (question, observe, experiment) => ({ question, observe, experiment });
+const specific = {
+  'project-parametric-plate':guide('从尺寸设计到开槽加工，几何如何保持一致？ / From constrained design to machining',
+    '先解算尺寸草图，再用解算结果生成毛坯，逐次扣除通槽；查看边框、材料体积及每一步拓扑。',
+    '改宽、高、厚度或槽数，重算后切换步骤，观察设计变化怎样传递到最终实体。'),
+  'constraint-system-four-bar':guide('驱动一个铰点，闭环连杆怎样联动？ / Drive a closed linkage',
+    '0、1是固定铰点；驱动点2，点3由原硬约束求解。三条杆长不变，不是独立旋转几根显示线。',
+    '用驱动角滑块查看机构运动；再改连杆比例，比较同一驱动位置下的构型。'),
+  'linear-solve':guide('从矩阵 A 与目标 b 求 x，如何判断答案正确？ / Solving Ax = b',
+    '表格显示原输入 A、原生解 x、原生计算的 Ax 和目标 b；绿 Ax 与红 b 重合表示残差小，而不是“没有画出变化”。',
+    '比较 SPD 与对角矩阵，再修改列主序 matrix 和 rhs；不要按行主序误填。'),
+  'tensor-matmul':guide('矩阵乘法与逐元素相乘有什么不同？ / Matrix product versus elementwise product',
+    '三个表格分别显示输入 A、B 与原生 A×B；图中高度来自结果各元素。张量数据为行主序，区别于 Mat3 列主序。',
+    '比较一般乘积与单位矩阵；修改 a、b 中的元素，检查结果整行/整列怎样改变。'),
+  integration: guide('增加分区后，三种积分算法的误差如何变化？ / Integration accuracy versus subdivisions',
+    '蓝线是 y=x²，填色为梯形法近似面积；下方误差分别来自梯形、Simpson、Gauss 原核结果与解析积分之差。',
+    '把分区数从 2 改到 4、16、64；梯形误差应减小，而 Simpson 对二次多项式已足够精确。'),
+  'spatial-kd': guide('KD 树的近邻、半径查询与插入如何区别？ / KD nearest, radius and insertion',
+    '橙色十字为查询点，绿色为半径内对象；KD 返回的近邻距离字段是距离平方。插入后的最近邻在独立回执字段中。',
+    '改变 target、radius 和 insert_point；比较 nearest 与 after_insert_and_rebalance，不把未画出的新增点误当作没有插入。'),
+  'spatial-vp': guide('按度量距离找邻居，和按盒范围找对象有什么不同？ / Metric neighbors versus bounds queries',
+    '橙色是查询点，绿色连线连接半径内对象；VP 回执的 distance 是欧氏距离，不是 KD 的距离平方。',
+    '修改查询点或半径；比较 k_nearest 的距离排序与 within_radius 的成员集合。'),
+  segments: guide('三维中两段线真正相交，还是仅投影重叠？ / Intersection or projection overlap?', '蓝、红为原线段；绿线连接原核返回的最近点，长度为最近距离。', '依次比较相交、异面和点退化；旋转视角核对绿线的空间位置。'),
+  polygons: guide('带孔、凹多边形如何生成可用三角网格？ / Triangulating concave regions and holes', '三角形覆盖材料区域，孔内应保持空白；轮廓边不是渲染三角边。', '比较凹多边形、单孔和双孔；完整 JSON 可调整每一圈顶点。'),
+  transform: guide('同一组点经过齐次变换后如何移动？ / Homogeneous transforms', '蓝为输入、绿为输出；返回值保留 XYZW，显示不进行隐式 W 除法。', '比较平移与旋转，再修改矩阵或原始点。'),
+  bezier: guide('控制点如何改变曲线形状？ / How control points shape a curve', '蓝折线是控制多边形，绿线是原核采样的曲线，不是折线平滑滤镜。', '比较平面拱形与空间曲线；修改控制点后旋转观察。'),
+  bvh: guide('层次包围盒如何组织范围查询？ / Hierarchical bounds queries', '蓝框是对象，红框为命中，绿框是查询，灰框为内部节点。', '比较局部查询与无命中，再调整查询范围；候选不等于任意几何精确相交。'),
+  roots: guide('重根和不同实根如何被隔离？ / Isolating distinct and repeated roots', '区间和深度来自原求根器回执；区间宽度反映隔离精度。', '比较三互异根和重复根，再改变精度与深度限制。'),
+  'constraint-system-rectangle': guide('扰动的四个点如何恢复为指定尺寸矩形？ / Dimension-driven rectangle', '灰色为求解前、绿色为求解后；固定原点不动，宽、高与水平/垂直约束同时成立。', '独立改变宽或高，运行并勾选叠加；观察尺寸标签、剩余自由度和残差曲线。'),
+  'constraint-system-local-region': guide('局部编辑会不会误改独立草图？ / Local solve isolation', '左侧为受影响矩形，右侧属于独立约束区域；右侧参数应保持不变。', '改变左侧尺寸或扰动，叠加前后；完整 JSON 可修改 affected_entities。'),
+  'constraint-system-drag': guide('拖动目标如何服从硬距离约束？ / Guided dragging under a hard constraint', '硬距离保持不变；拖动目标是临时软目标，目标残差可能非零。', '修改 drag_target 到距离圆内外，比较最终位置与临时目标残差。'),
+  'constraint-system-conflict': guide('互相矛盾的尺寸会怎样？ / Conflicting dimensions', '同一对点被要求满足两个不同距离，未收敛是本例预期诊断，不能伪装成成功。', '查看逐约束残差，再对比一致冗余案例。'),
+  'constraint-system-redundant': guide('重复约束是否等于冲突？ / Redundancy versus conflict', '两个一致的距离约束可以满足；冗余方程与未满足的残差是不同信息。', '对比冲突案例的收敛状态与自由度分析。'),
+  'constraint-system-budget': guide('迭代预算不足时如何识别和恢复？ / Solver budget and recovery', '低预算预设保留真实未收敛状态；残差曲线仅记录实际执行的迭代。', '比较单步预算和恢复预设，再增加 iterations。'),
+  'constraint-system-trilateration': guide('三个距离如何定位三维点？ / 3D trilateration', '三个固定锚点到活动点的距离同时约束位置；镜像分支和初值需要区分。', '旋转视角检查三维距离连线，调整初值扰动后重算。'),
+  'model-line-loop': guide('从线网到面的临界变化是什么？ / When strokes form a face', '前三条开放线不成面；闭合后原拓扑内核生成有面积的面，随后才能挤压。', '逐步选择画线、闭环、挤压；比较矩形与凹轮廓预设。'),
+  'model-nested-loops': guide('嵌套圈如何重新划分材料区域？ / Nested region partitioning', '逐圈加入会产生内外分区；面数量变化与总覆盖面积要一起看。', '切换各次成圈步骤，比较面积与面数，避免把所有内圈直接解释成孔。'),
+  'model-self-crossing': guide('自交线网如何分割并形成区域？ / Self-crossing arrangements', '原交点将线段截断并生成闭合区域；合法自交不是输入错误。', '逐条加入交叉线，观察何时出现新面、顶点与分割边。'),
+  'model-cross-faces': guide('跨越旧面及边界的线如何改变拓扑？ / Strokes crossing multiple faces', '原面分割、外部悬挂线与闭圈成面来自同一拓扑计算；线不必完全落在旧面内。', '按步骤看新线跨过哪些面，总材料面积是否保持。'),
+  'model-patch-pull': guide('在实体上画线后，局部推拉如何影响原体？ / Draw then push/pull a solid patch', '先切分顶面，再对局部面推拉；实体身份与体积变化来自原内核回执。', '比较向外、向内和贯穿预设；改变 distance 后查看体积与壳体。'),
+  'model-scene-scope': guide('编辑一个几何作者会不会修改邻近对象？ / Modeling scope isolation', '活动作者发生变化，独立邻居应保持原拓扑；靠近或重叠不意味着自动跨作者合并。', '修改邻居位置，比较前后；合并对象需要显式布尔操作。'),
+  'boolean-exact-relations': guide('相交、分离、包含和接触的布尔结果有什么区别？ / Boolean spatial relations', '先看两操作数，再看结果；空交集和相同实体相减得到空集都是合法结果。', '比较同一位置关系的并、交、差，再切换分离、包含与面接触。'),
+  'boolean-exact-rotated': guide('旋转切体如何产生新的交边和面？ / Boolean with rotated operands', '结果边来自精确几何/拓扑；面内渲染三角边不应冒充真实边。', '改变 angle 并比较并、交、差；切换输入和输出步骤核对切口。'),
+  'boolean-exact-cutters': guide('连续多刀切割如何累积拓扑变化？ / Sequential Boolean cutters', '每一步都消费上一步实体；体积、面数与来源关系随实际切割更新。', '比较一刀、两刀、三刀；逐步查看，而非仅看最终网格。'),
+  'boolean-exact-cavity': guide('内部空腔是独立实体，还是同一实体的内壳？ / Cavity versus disconnected solid', '正确结果为一个材料实体及内外两壳；体积扣除封闭空腔。', '切换操作数与结果，结合实体/壳体计数检查，外表面本身看不到封闭内腔。'),
+  'boolean-exact-cylinder': guide('圆柱切孔如何保留解析曲面？ / Analytic cylindrical Boolean', '原内核生成圆柱切孔及拓扑边，显示网格只是曲面的离散表达。', '比较差与交；旋转观察孔壁，核对面、壳和体积。'),
+};
+const family = {
+  data: guide('这类数据结构如何表达状态和更新？ / State and updates', '标签对应原对象 ID；颜色和连线来自原回执，不以示意图推导计算结果。', '比较更新、删除、回滚或重复操作的预设，再修改完整输入。'),
+  numerics: guide('数值输入变化如何影响计算结果？ / Numerical input and output', '同时核对图形与原始数值；近似误差、收敛条件和预算须分别看。', '比较预设和可重放随机输入；需要矩阵、区间等参数时展开完整 JSON。'),
+  spatial: guide('原数据如何被查询及动态更新？ / Query and update', '框查询中橙色为查询域、绿色为命中、灰色为未命中，数字为稳定对象 ID。', '比较预设的查询范围与移动/删除结果；候选集和精确命中分别查看。'),
+  constraints: guide('哪些几何关系被约束，求解改变了哪些自由度？ / Constrained geometric relations', '灰色是求解前，绿色是求解后；叠加位置后查看实际残差与剩余自由度。', '比较扰动输入与求解后形状；按此例的相切、角度或连续性预设检查不同分支。'),
+  modeling: guide('几何操作怎样改变材料与拓扑？ / Geometry and topology changes', '实体、面、边、壳与体积是不同指标；曲面采样三角形不等于真实拓扑面。', '逐步切换原生快照，并比较不同操作预设。'),
+};
+export function labGuide(experiment) {
+  const id = experiment.entry?.runtime?.case_id || experiment.id;
+  const variant=experiment.entry?.constraint_variants?.[0];
+  if(!id.startsWith('constraint-system-') && variant && constraintObservations[variant]) return guide(
+    `${experiment.title} / ${experiment.entry.title_en}`,constraintObservations[variant],
+    '先叠加灰色初值与绿色解，再比较预设分支、原生残差和剩余自由度。 / Overlay initial and solved geometry, compare branches, native residual and remaining DOF.');
+  const group=family[experiment.entry?.navigation_group];
+  return specific[id] || (group && {...group,question:`${experiment.title} / ${experiment.entry.title_en || ''}`,observe:experiment.description}) || guide(experiment.description,
+    '图形只显示原计算返回值；结合结果和输入单位阅读。 / The view displays native receipts.',
+    '比较典型预设，再用随机种子生成并重放输入。 / Compare presets, randomize and replay.');
+}
+
+const names = { normalized_residual:'归一残差 / Residual', residual:'残差 / Residual', error:'误差 / Error', iterations:'迭代次数 / Iterations',
+  dof_status:'自由度状态 / DOF', termination:'终止原因 / Termination', region_count:'求解区域 / Regions',
+  volume:'体积 / Volume', volume_m3:'体积 m³ / Volume', faces:'面 / Faces', solids:'实体 / Solids', shells:'壳 / Shells',
+  vertices:'顶点 / Vertices', edges:'边 / Edges', area_m2:'面积 m² / Area', converged:'收敛 / Converged' };
+Object.assign(names,{trapezoid:'梯形积分 / Trapezoid',simpson:'Simpson 积分',gauss5:'Gauss 5 积分',analytic:'解析积分 / Analytic',
+  trapezoid_error:'梯形绝对误差 / Trapezoid error',simpson_error:'Simpson 绝对误差',gauss5_error:'Gauss 绝对误差',intervals:'分区数 / Intervals'});
+export function resultFacts(summary) {
+  if (!summary) return [];
+  if(summary.parameter_dof)return [
+    {label:'剩余自由度 / DOF',value:summary.parameter_dof.remaining},
+    {label:'迭代次数 / Iterations',value:summary.iterations},
+    {label:'残差 / Residual',value:Number(summary.normalized_residual.toPrecision(5))}];
+  const source = summary.final || summary.steps?.at(-1) || summary;
+  const items = Object.keys(names).filter(key => source[key] !== undefined && typeof source[key] !== 'object')
+    .map(key => ({ label:names[key], value:typeof source[key] === 'number' ? Number(source[key].toPrecision(6)) : String(source[key]) }));
+  for(const [key,label] of Object.entries({initial_overlap:'初始命中 ID / Initial hits',after_move:'移动后 ID / After move',after_remove_last:'删除后 ID / After removal'})) {
+    if(Array.isArray(summary[key]) && summary[key].every(value=>Number.isInteger(value))) items.push({label,value:summary[key].length?summary[key].slice(0,12).join(', '):'∅'});
+  }
+  return items.slice(0,8);
+}

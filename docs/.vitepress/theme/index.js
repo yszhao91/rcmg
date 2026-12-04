@@ -2,12 +2,15 @@
 import DefaultTheme from 'vitepress/theme-without-fonts';
 import ExampleCatalog from '../components/ExampleCatalog.vue';
 import AlgorithmLabs from '../components/AlgorithmLabs.vue';
+import ExampleDirectory from '../components/ExampleDirectory.vue';
 import './style.css';
+import './clarity.css';
 
 export default {
   extends: DefaultTheme,
   enhanceApp({ app }) {
     app.component('ExampleCatalog', ExampleCatalog);
     app.component('AlgorithmLabs', AlgorithmLabs);
+    app.component('ExampleDirectory', ExampleDirectory);
   },
 };

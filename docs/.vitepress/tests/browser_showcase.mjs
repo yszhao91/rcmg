@@ -1,8 +1,10 @@
+import {selectExample} from './browser_select.mjs';
 // 全部交互入口的真实预设、剪贴板 JS 执行及 TS 类型检查输入；不复制算法。
 import assert from 'node:assert/strict';
 import { writeFile, mkdir, copyFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 async function executeCopiedJS(page, lab) {
+  await lab.getByRole('tab',{name:'代码 / Code',exact:true}).click();
   await lab.locator('.rcmg-code-language select').selectOption('js');
   await lab.getByRole('button', { name: '复制 / Copy', exact: true }).click();
   const js = await page.evaluate(() => navigator.clipboard.readText());
@@ -23,7 +25,7 @@ export async function checkShowcase({ page, url, catalog, run, returned, pixels,
     await page.goto(url + 'labs.html');
     const entries = catalog.examples.filter(entry => entry.kind === 'web_lab');
     for (const entry of entries) {
-      await page.locator(`[data-select-example="${entry.id}"]`).click();
+      await selectExample(page,entry.id);
       const id = entry.visual_url.split('#')[1], lab = page.locator(`[data-lab="${id}"]`);
       await returned(lab);
       for (const button of await lab.locator('.rcmg-presets button[type=button]').all()) {
@@ -39,7 +41,7 @@ export async function checkShowcase({ page, url, catalog, run, returned, pixels,
         jsRecords.push({ id: entry.id, preset: await button.textContent(), input: receipt.input, result: actual, copied_js: js });
       }
       if (entry.runtime?.kind === 'showcase') {
-        assert.ok(await lab.locator('.rcmg-metrics').isVisible());
+        assert.ok(await lab.getByText('全部原生诊断 / All native diagnostics',{exact:true}).isVisible());
         assert.ok((await lab.locator('.rcmg-code-pane').textContent()).includes('--manifest-path'));
         await lab.locator('.rcmg-code-language select').selectOption('rust');
         await page.waitForFunction(id => document.querySelector(`[data-lab="${id}"] .rcmg-code pre`)?.textContent.includes('pub fn '), id);
@@ -106,7 +108,7 @@ export async function checkShowcase({ page, url, catalog, run, returned, pixels,
   await run('全部交互案例的随机参数、种子复现和变化', async item => {
     const records = [], randomSamples = [];
     for (const entry of catalog.examples.filter(entry => entry.kind === 'web_lab')) {
-      await page.locator(`[data-select-example="${entry.id}"]`).click();
+      await selectExample(page,entry.id);
       const lab = page.locator(`[data-lab="${entry.visual_url.split('#')[1]}"]`); await returned(lab);
       const generated = new Set();
       for (const seed of ['0','42','137','4294967295']) {
@@ -142,20 +144,26 @@ export async function checkShowcase({ page, url, catalog, run, returned, pixels,
     await writeFile(resolve(output,'random-inputs.json'),JSON.stringify(records,null,2)+'\n','utf8');
     await writeFile(resolve(output,'random-typescript.json'),JSON.stringify(randomSamples,null,2)+'\n','utf8');
   });
+  await checkRecovery({page,run,returned,pixels,output});
+}
+export async function checkRecovery({page,run,returned,pixels,output}) {
   await run('新增消费者二维拖动、错误恢复与三维绘制', async item => {
-    await page.locator('[data-select-example=showcase-integration]').click();
+    await selectExample(page,'showcase-integration');
     const lab = page.locator('[data-lab=showcase-integration]'); await returned(lab);
+    await lab.locator('.rcmg-input summary').click();
+    await lab.locator('textarea').fill(JSON.stringify({a:-.7345,b:1.2345,intervals:22}));
+    await lab.getByRole('button',{name:'运行 WASM / Run',exact:true}).click();await returned(lab);
     const receipt = await lab.locator('.rcmg-result').textContent();
-    const canvas = lab.locator('canvas'); const bounds = await canvas.boundingBox(), before = await pixels(lab);
+    const canvas = lab.locator('canvas'); const before = await pixels(lab), bounds = await canvas.boundingBox();
     await page.mouse.move(bounds.x + bounds.width * .4, bounds.y + bounds.height * .5);
     await page.mouse.down(); await page.mouse.move(bounds.x + bounds.width * .6, bounds.y + bounds.height * .6, { steps: 6 }); await page.mouse.up();
     assert.notEqual(await pixels(lab), before);
     assert.equal(await lab.locator('.rcmg-result').textContent(), receipt);
-    await lab.locator('.rcmg-input summary').click(); const valid = await lab.locator('textarea').inputValue();
+    const valid = await lab.locator('textarea').inputValue();
     await lab.locator('textarea').fill('{invalid'); await lab.getByRole('button', { name: '运行 WASM / Run', exact: true }).click();
     assert.equal(await lab.getAttribute('data-state'), 'error');
     await lab.locator('textarea').fill(valid); await lab.getByRole('button', { name: '运行 WASM / Run', exact: true }).click(); await returned(lab);
-    await page.locator('[data-select-example=showcase-solid-boolean]').click();
+    await selectExample(page,'showcase-solid-boolean');
     const solid = page.locator('[data-lab=showcase-solid-boolean]'); await returned(solid);
     await solid.locator('canvas[data-renderer="three@0.187.0"]').waitFor();
     assert.equal(await page.locator('canvas').count(), 1);

@@ -1,0 +1,41 @@
+// 控件只修改真实输入字段；不在浏览器实现求解或几何运算。
+const number = (key,label,min,max,step) => ({key,label,min,max,step,type:'number'});
+const select = (key,label,options) => ({key,label,options,type:'select'});
+const controls = [
+  number('scale','整体尺度 / Scale',.25,4,.05),
+  number('target_width_m','矩形宽 m / Width',.25,8,.1), number('target_height_m','矩形高 m / Height',.25,8,.1),
+  number('perturbation','初值扰动比例 / Perturbation',.01,.35,.01),
+  number('iterations','迭代预算 / Iterations',1,400,1), number('angle','角度 rad / Angle',.15,6.1,.05),
+  number('distance','推拉基值 m（乘 scale） / Pull × scale',-1,2,.05),number('cutters','切割次数 / Cutters',1,3,1),
+  number('radius','圆柱半径 m（乘 scale） / Radius × scale',.15,.6,.01),
+  select('operation','集合操作 / Operation',['union','intersection','difference']),
+  select('relation','位置关系 / Relation',['overlap','disjoint','contained','equal','touching']),
+  select('method','求解方法 / Solver',['auto','lm','dogleg','gauss-newton','newton','gradient']),
+  select('branch','角度分支 / Branch',['minor','reflex','ccw','cw']),
+  select('continuity','连续性 / Continuity',['G0','G1','G2']),
+];
+export function inputControls(experiment, input) {
+  const id = experiment.entry?.runtime?.case_id || experiment.id;
+  if(id==='project-parametric-plate')return [number('width_m','底板宽 m / Width',.4,2,.01),number('height_m','底板高 m / Height',.3,1.5,.01),
+    number('thickness_m','厚度 m / Thickness',.01,.1,.001),number('slot_count','加工槽数 / Slots',1,4,1),
+    number('border_fraction','边框比例 / Border',.1,.25,.01),number('slot_width_fraction','槽宽比例 / Slot width',.03,.08,.01)];
+  if(id==='constraint-system-four-bar')return [{...number('drive_angle_rad','驱动角 rad / Drive angle',.3,1.3,.01),type:'range'},
+    number('coupler_ratio','连杆长度比例 / Coupler ratio',2.5,3.8,.01),number('scale','基准长度 m / Base length',.25,4,.05)];
+  if(id === 'integration') return [number('a','区间起点 / Start',-100,100,.1),number('b','区间终点 / End',-100,100,.1),
+    number('intervals','梯形/Simpson 分区数（偶数） / Intervals',2,4096,2)];
+  // 同名字段在不同内核具有不同预算，不能把通用上限硬套给无关案例。
+  if (!id.startsWith('constraint-') && !id.startsWith('model-') && !id.startsWith('boolean-exact-')) return [];
+  return controls.filter(control => Object.hasOwn(input,control.key)
+    && (control.key !== 'angle' || /(?:^|-)angle(?:-|$)|-arc-|rotated/.test(id))
+    && (control.key !== 'method' || id.startsWith('constraint-'))
+    && (control.key !== 'iterations' || id.startsWith('constraint-'))
+    && (control.key !== 'cutters' || id === 'boolean-exact-cutters')
+    && (control.key !== 'radius' || id === 'boolean-exact-cylinder')
+    && (control.key !== 'relation' || id === 'boolean-exact-relations')
+    && (control.key !== 'branch' || /(?:^|-)angle(?:-|$)|-arc-/.test(id))
+    && (control.key !== 'continuity' || id === 'constraint-curve-continuity')
+    && (control.key !== 'distance' || ['model-line-loop','model-patch-pull','model-scene-scope'].includes(id)))
+    .map(control => control.key==='scale' && id==='constraint-system-rectangle' ? {...control,label:'初值尺度 / Initial scale'}
+      : control.key==='angle' && id==='boolean-exact-rotated' ? {...control,max:1}
+      : control.key==='scale' && id.startsWith('boolean-exact-') ? {...control,min:.5,max:2} : control);
+}

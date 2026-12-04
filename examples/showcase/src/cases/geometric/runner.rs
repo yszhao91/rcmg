@@ -129,6 +129,15 @@ pub(super) fn solve_fixture(
         })
         .transpose()?;
     let result = if let Some(target) = v.get("drag_target") {
+        let index = v
+            .get("drag_entity")
+            .map(|id| id.as_u64().ok_or("drag_entity must be an unsigned index"))
+            .transpose()?
+            .unwrap_or(1);
+        let index = usize::try_from(index).map_err(|_| "drag_entity exceeds platform range")?;
+        if index >= f.entities.len() {
+            return Err("Drag entity is out of range".into());
+        }
         let p = target
             .as_array()
             .filter(|p| p.len() == 3)
@@ -143,9 +152,9 @@ pub(super) fn solve_fixture(
             })
             .collect::<Result<Vec<_>, _>>()?;
         solver.solve_guided_affected_with_workspace(
-            &[EntityId(1)],
+            &[EntityId(index)],
             &[TransientSolveGoal::point_position(
-                EntityId(1),
+                EntityId(index),
                 XYZ::new(coordinates[0], coordinates[1], coordinates[2]),
             )],
             &mut ConstraintSolveWorkspace::default(),

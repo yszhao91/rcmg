@@ -6,13 +6,26 @@ import { exampleCode } from './code_examples.mjs';
 import SourceCode from './SourceCode.vue';
 import ScenarioPreview from './ScenarioPreview.vue';
 import sources from '../generated/example_sources.json';
+import { labGuide, resultFacts } from './lab_guides.mjs';
+import { inputControls } from './lab_controls.mjs';
+import ResidualChart from './ResidualChart.vue';
+import MatrixReceipt from './MatrixReceipt.vue';
 
 const props = defineProps({ experiment: { type: Object, required: true } });
-const visual = shallowRef(null), ready = ref(false), busy = ref(false), view = ref('compare'), language = ref('ts');
+const visual = shallowRef(null), ready = ref(false), busy = ref(false), view = ref('preview'), language = ref('ts');
 const input = ref(JSON.stringify(Object.values(props.experiment.presets)[0], null, 2));
 const submitted = ref(''), output = ref(''), state = ref('loading');
 const status = ref('准备加载 / Loading WASM…');
 const seed = ref('42');
+const guide = computed(() => labGuide(props.experiment));
+const controls = computed(() => { try { return inputControls(props.experiment, JSON.parse(input.value)); } catch { return []; } });
+const controlValue = key => { try { return JSON.parse(input.value)[key]; } catch { return ''; } };
+function editControl(control, event) {
+  const value = JSON.parse(input.value);
+  value[control.key] = control.type !== 'select' ? Number(event.target.value) : event.target.value;
+  input.value = JSON.stringify(value, null, 2);
+}
+const facts = computed(() => resultFacts(visual.value?.output?.summary));
 const dirty = computed(() => submitted.value !== '' && input.value !== submitted.value);
 const views = { compare: '对照 / Compare', preview: '预览 / Preview', code: '代码 / Code', result: '结果 / Result' };
 const nativeCommand = computed(() => {
@@ -87,11 +100,22 @@ onMounted(() => { ready.value = true; run(); });
 
 <template>
   <section :id="experiment.id" class="rcmg-lab" :data-lab="experiment.id" :data-state="state" :aria-busy="busy">
-    <header class="rcmg-lab-title"><div><h2>{{ experiment.title }}</h2><small v-if="experiment.entry?.title_en">{{ experiment.entry.title_en }}</small><code>{{ experiment.api }}</code></div>
+    <header class="rcmg-lab-title"><div><h2>{{ experiment.title }}</h2><small v-if="experiment.entry?.title_en">{{ experiment.entry.title_en }}</small></div>
       <span class="rcmg-runtime-tag">Rust → WASM</span></header>
-    <p class="rcmg-description">{{ experiment.description }}</p>
-    <p class="rcmg-unit-note">{{ experiment.entry?.units }} · 原始坐标和预算不自动转换 / No implicit unit conversion.</p>
-    <form @submit.prevent="run">
+    <details class="rcmg-scope"><summary>用途与计算边界 / Scope</summary><p>{{ experiment.description }}</p><p>{{ experiment.entry?.units }}</p></details>
+    <details class="rcmg-observation"><summary>{{ guide.question }}</summary>
+      <p><strong>观察重点 / Observe</strong>{{ guide.observe }}</p>
+      <p><strong>动手试试 / Try</strong>{{ guide.experiment }}</p>
+    </details>
+
+    <div class="rcmg-lab-workspace"><aside class="rcmg-lab-controls"><form novalidate @submit.prevent="run">
+      <div v-if="controls.length" class="rcmg-parameter-controls">
+        <label v-for="control in controls" :key="control.key">{{ control.label }}
+          <select v-if="control.type === 'select'" :data-parameter="control.key" :value="controlValue(control.key)" :disabled="!ready || busy" @change="editControl(control,$event)">
+            <option v-for="option in control.options" :key="option">{{ option }}</option></select>
+          <input v-else :data-parameter="control.key" :type="control.type" :value="controlValue(control.key)" :min="control.min" :max="control.max" :step="control.type === 'range' || Number.isInteger(control.step) ? control.step : 'any'" :disabled="!ready || (busy && control.type !== 'range')" @input="control.type === 'range' && (editControl(control,$event),run())" @change="control.type !== 'range' && editControl(control,$event)" />
+        </label>
+      </div>
       <div class="rcmg-actions rcmg-presets"><span>预设 / Presets</span>
         <button v-for="(value, label) in experiment.presets" :key="label" type="button" :disabled="busy || !ready"
           @click="preset(value)">{{ label }}<template v-if="presetNames[label]"> / {{ presetNames[label] }}</template></button>
@@ -105,16 +129,12 @@ onMounted(() => { ready.value = true; run(); });
       <details class="rcmg-input"><summary>编辑输入 / Edit input · JSON</summary>
         <label :for="`input-${experiment.id}`">完整输入 / Complete input</label>
         <textarea :id="`input-${experiment.id}`" v-model="input" :disabled="!ready || busy" spellcheck="false" /></details>
-    </form>
+    </form></aside><div class="rcmg-lab-output">
     <p v-if="dirty" class="rcmg-dirty" role="status">输入已修改；预览仍对应上次运行 / Input changed; preview shows the last run.</p>
     <p v-if="visual?.output?.summary?.dof_status && typeof visual.output.summary.converged === 'boolean'" class="rcmg-solver-state" :data-converged="visual.output.summary.converged" role="status">
       {{ visual.output.summary.converged ? '约束已满足 / Constraints satisfied' : '约束尚未满足 / Constraints unresolved' }}
-      · {{ visual.output.summary.dof_status }} · {{ visual.output.summary.termination }}
     </p>
-    <details v-if="visual?.output?.summary" class="rcmg-metrics" open><summary>计算摘要 / Actual results</summary>
-      <dl><template v-for="(value, key) in visual.output.summary" :key="key"><dt>{{ key }}</dt>
-        <dd>{{ typeof value === 'object' ? JSON.stringify(value) : value }}</dd></template></dl>
-    </details>
+    <MatrixReceipt :experiment="experiment" :value="visual" />
     <div class="rcmg-view-tabs" role="tablist" aria-label="案例视图 / Example views" @keydown="tabKey">
       <button v-for="(label, key) in views" :id="`tab-${experiment.id}-${key}`" :key="key" type="button" role="tab"
         :data-view-tab="key"
@@ -132,7 +152,17 @@ onMounted(() => { ready.value = true; run(); });
       <div v-show="view === 'result'" class="rcmg-result-pane"><p>原始输入、返回值与耗时 / Exact input, output and elapsed time</p>
         <pre class="rcmg-result" tabindex="0">{{ output }}</pre></div>
     </div>
+    <p v-if="facts.length" class="rcmg-list-count">本次计算的最终结果 / Final result</p>
+    <dl v-if="facts.length" class="rcmg-result-facts"><div v-for="fact in facts" :key="fact.label"><dt>{{ fact.label }}</dt><dd>{{ fact.value }}</dd></div></dl>
+    <details v-if="visual?.output?.summary" class="rcmg-metrics"><summary>全部原生诊断 / All native diagnostics</summary>
+      <dl><template v-for="(value, key) in visual.output.summary" :key="key"><dt>{{ key }}</dt>
+        <dd>{{ typeof value === 'object' ? JSON.stringify(value) : value }}</dd></template></dl>
+    </details>
+    <details v-if="experiment.entry?.presentation_tier === 'workflow' && visual?.output?.summary?.residual_history" class="rcmg-metrics"><summary>求解诊断 / Solver diagnostics</summary>
+      <ResidualChart :values="visual.output.summary.residual_history" /></details>
+    <ResidualChart v-else :values="visual?.output?.summary?.residual_history" />
     <p class="rcmg-status" role="status" aria-live="polite">{{ status }}</p>
+    </div></div>
     <footer class="rcmg-source-links"><a v-if="experiment.entry?.binding_source" :href="sourceUrl(experiment.entry.binding_source)">Rust 绑定 / Binding ↗</a>
       <a v-for="source in experiment.entry?.kernel_sources || []" :key="source.path" :href="sourceUrl(source)">原算法 / Kernel: {{ source.path.split('/').pop() }} ↗</a>
       <a href="./catalog.html">验证范围 / Verification</a></footer>

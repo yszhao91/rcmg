@@ -3,6 +3,10 @@ export function constraintInput(id, value, real, integer) {
   value.scale=real(.5,2); value.perturbation=real(.03,.18);
   value.angle=real(.5,1.2); value.method='auto';
   if(id.includes('system-')) {
+    if(id.endsWith('-four-bar')){value.drive_angle_rad=real(.32,1.28);value.coupler_ratio=real(2.55,3.7);}
+    if(id.endsWith('-rectangle') || id.endsWith('-local-region')) {
+      value.target_width_m=real(.6,5);value.target_height_m=real(.5,4);
+    }
     if(id.endsWith('-drag'))value.drag_target=[3*value.scale,4*value.scale,0];
     return value;
   }

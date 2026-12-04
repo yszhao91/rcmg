@@ -108,9 +108,9 @@ These are computational-library boundaries, not complete CAD/BIM/game/robotics p
 | [rcmg-gpu](../../crates/rcmg-gpu/src/lib.rs) | 设备、缓冲区和计算接口；含占位后端，非已验 GPU 加速 / device, buffer and compute interfaces; includes placeholder backends, not validated GPU acceleration | [GPU](../../crates/rcmg-gpu/README.md) |
 | [rcmg-ffi](../../crates/rcmg-ffi/src/lib.rs) | C、Python 和显式 JavaScript 绑定；仅适配数据后调用原核 / C, Python and explicit JavaScript bindings over the original kernels | [FFI](../../crates/rcmg-ffi/README.md) |
 
-Rust 原生、Rust 编译到 WASM、7 个正式 JS API 和 113 个 Web 案例是不同覆盖范围，不从一个推导另一个。107 个消费者案例的独立消费者与原 SDK 使用同一份算法，不扩大 npm API 声明。平台支持见[接入说明](../WEB_AND_RUST_USAGE.md)，案例与缺口见[原目录](../examples/catalog.json)。
+Rust 原生、Rust 编译到 WASM、7 个正式 JS API 和 115 个 Web 案例是不同覆盖范围，不从一个推导另一个。109 个消费者案例的独立消费者与原 SDK 使用同一份算法，不扩大 npm API 声明。平台支持见[接入说明](../WEB_AND_RUST_USAGE.md)，案例与缺口见[原目录](../examples/catalog.json)。
 
-Native Rust, Rust targeting WASM, seven production JS APIs and 113 interactive Web cases have different coverage. The 107 additional cases are independent consumers of the same kernels, not new npm APIs. One does not establish the others. See the [integration guide](../WEB_AND_RUST_USAGE.md).
+Native Rust, Rust targeting WASM, seven production JS APIs and 115 interactive Web cases have different coverage. The 109 additional cases are independent consumers of the same kernels, not new npm APIs. One does not establish the others. See the [integration guide](../WEB_AND_RUST_USAGE.md).
 
 ## 维护 / Maintenance
 

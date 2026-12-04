@@ -1,6 +1,11 @@
 import { defineConfig } from 'vitepress';
 import { layoutPaths } from './paths.mjs';
 import { prepareContent } from './content.mjs';
+import { readFile } from 'node:fs/promises';
+const catalog = JSON.parse(await readFile(new URL('../examples/catalog.json', import.meta.url), 'utf8'));
+const labels = {foundation:'基础与数据结构', geometry:'几何、曲线与网格', algorithms:'空间、拓扑与解算', numerics:'数值计算', domains:'领域计算', platform:'平台与绑定', spatial:'空间索引'};
+const references = Object.entries(labels).map(([category,text]) => ({text,collapsed:true,items:catalog.capability_groups
+  .filter(module => module.category === category).map(module => ({text:module.id,link:`/reference/${module.id}`}))})).filter(group=>group.items.length);
 
 const paths = await layoutPaths(process.env.RCMG_DOCS_LAYOUT || 'standalone');
 await prepareContent(paths);
@@ -16,18 +21,19 @@ export default defineConfig({
   themeConfig: {
     search: { provider: 'local' },
     nav: [
-      { text: '入门', link: '/' }, { text: '模块', link: '/modules' },
-      { text: '示例目录', link: '/catalog' }, { text: '在线实验', link: '/labs' },
+      { text: '文档导航', link: '/start' }, { text: '入门', link: '/' }, { text: '模块', link: '/modules' },
+      { text: '示例目录', link: '/examples' }, { text: '在线实验', link: '/labs' },
       { text: 'Rust API', link: '/api/rcmg/index.html', target: '_self' },
     ],
     sidebar: [
       { text: '使用 RCMG', items: [
-        { text: '概览与接入', link: '/' }, { text: 'Rust / Web 边界', link: '/guide' },
+        { text: '阅读路线', link: '/start' }, { text: '概览与接入', link: '/' }, { text: 'Rust / Web 边界', link: '/guide' },
         { text: '模块与算法分类', link: '/modules' }, { text: 'WASM 调用合同', link: '/web-guide' },
       ] },
       { text: '验证与实践', items: [
-        { text: '示例与完成状态', link: '/catalog' }, { text: '交互式算法实验', link: '/labs' },
+        { text: '按能力查找示例', link: '/examples' }, { text: '验证记录', link: '/catalog' }, { text: '交互式算法实验', link: '/labs' },
       ] },
+      { text: '模块参考 / Module reference', items: references },
     ],
     socialLinks: [{ icon: 'github', link: 'https://github.com/yszhao91/rcmg' }],
     outline: { label: '本页内容', level: [2, 3] },
@@ -42,7 +48,7 @@ export default defineConfig({
         nav: [{ text: 'Getting started', link: '/en/' }, { text: 'Examples · 双语', link: '/labs' },
           { text: 'Verification catalog · 原始记录', link: '/catalog' }, { text: 'Rust API', link: '/api/rcmg/index.html', target: '_self' }],
         sidebar: [{ text: 'English introduction / Shared references', items: [
-          { text: 'Overview and integration', link: '/en/' }, { text: 'Example explorer · bilingual', link: '/labs' },
+          { text: 'Documentation map · 双语', link: '/start' }, { text: 'Example directory · 双语', link: '/examples' }, { text: 'Overview and integration', link: '/en/' }, { text: 'Example explorer · bilingual', link: '/labs' },
           { text: 'Modules · original Chinese reference', link: '/modules' },
           { text: 'WASM contract · original Chinese reference', link: '/web-guide' },
         ] }],
