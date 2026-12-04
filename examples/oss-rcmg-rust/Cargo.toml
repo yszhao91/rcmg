@@ -1,6 +1,6 @@
 # 由 Xor 单一源码导出；请在源仓库修改。
 "package" = { "name" = "oss-rcmg-rust", "version" = "0.1.0", "edition" = "2024", "rust-version" = "1.94", "publish" = false }
-"dependencies" = { "rcmg" = { "default-features" = false, "features" = ["algorithm"], "version" = "0.1.0", "path" = "../.." } }
+"dependencies" = { "rcmg" = { "default-features" = false, "features" = ["algorithm"], "path" = "../.." } }
 "features" = { "cad" = ["rcmg/cad"] }
 "profile" = { "dev" = { "debug" = 0, "incremental" = false }, "test" = { "debug" = 0, "incremental" = false } }
 "workspace" = { "resolver" = "2" }

@@ -7,6 +7,7 @@ mod geometry;
 mod modeling;
 mod numerics;
 mod path_stationing;
+mod physics_data;
 mod procedural;
 mod project_plate;
 mod solids;
@@ -27,6 +28,7 @@ pub fn run(id: &str, input: &Value) -> Result<Output, String> {
         "noise-field" => procedural::noise(input),
         "graph-path" => procedural::graph(input),
         "polyline-stationing" => path_stationing::run(input),
+        "physics-body-data" => physics_data::run(input),
         "loop-subdivision" => geometry::subdivision(input),
         "nurbs-surface" => geometry::surface(input),
         "simd-lanes" => geometry::simd(input),

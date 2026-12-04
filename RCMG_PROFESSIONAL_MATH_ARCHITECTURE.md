@@ -81,6 +81,8 @@ rcmg::numerics::tensor
 
 ### 3.1 通用算法适配机制（强制）
 
+**最高优先级：RCMG 的分类、层级组织与唯一 Owner 决定所有可复用算法和引擎内核的归属；这是 Xor/RCMG 共用的架构基准。**
+除数学/几何外，物理仿真、优化、机器人、过程生成、渲染/可见性、音频等均须纳入审查。新增、迁移或补齐前先定位 RCMG Owner 和数据/结果合同，再拆分公共内核与 Xor 产品适配；缺少分类时先审查并补齐本架构、crate 层级及机器能力登记，不得因暂无 crate 就把通用实现留在 Xor。
 所有通用算法遵守[全局规则法条](../全局规则法条.md)第42-1至42-3条。
 核心使用原通用数据类型和最小能力合同；领域提供数据投影与专有比较/度量/关系策略，不携带App或作者文档进入内核。
 排序、空间、图、数值、几何等算法族各自保持单一权威实现；语义不同的查询/更新能力分开，后端差异由原端口装配。
@@ -97,10 +99,14 @@ rcmg::numerics::tensor
 | 原责任线 | 本次确认的现状/消费者 | 迁移或保留决定；当前均非新迁移验收 |
 | --- | --- | --- |
 | ALG-03/04 | `xor-math/src/types.rs` 是原 Core/Geometry/Game 类型映射；`geometry/mesh.rs` 直接再导出 RCMG 网格射线查询。 | 已在原 Owner 的实现不再搬一遍；检查必要命名/合同适配后保留或随消费者迁移删除空转发。 |
-| ALG-02/04/09 | `xor-math/src/geometry/batch.rs::ray_query` 拥有中性目标枚举、预算、逐项验证和稳定命中排序；`xor-tools/src/capabilities`、App CLI/MCP 消费这些入口。 | 批量查询合同下沉 Geometry，继续复用原 ray_query 单图元核；工具参数/JSON/命令名留宿主。保留错误索引、失败原子性、命中排序及 Ray3 稳定归一化后的真实距离单位，不能与 BVH 非单位方向的参数 t 混同。 |
-| ALG-02/09 | `xor-math/src/spatial.rs`、`spatial/ray.rs` 在 BvhIndex 外保有 Bounds3 验证、候选/精确重叠、refit、稳定索引和容量预算；`xor-tools/src/capabilities/spatial.rs` 和 Renderer `canvas_scene/environment/shelter/index.rs` 已消费，CAD 的其它空间适配另核。 | 中性存储/查询合同归 Spatial；不复制 BVH。核对原 Bounds3 数据副本是否必要、借用/失效及容量口径，不能移文件后继续双存储并宣称优化。 |
-| ALG-05/09 | QEM、Loop、Catmull–Clark 门面已经调用 rcmg-mesh，但 Xor 仍持有中性输入/选项/结果和转换；`mesh/railway/generate.rs` 另有分段、沿路径布置与网格生成。 | 先归并原 Mesh 合同并核分配；通用沿路径采样/几何生成归 Curve/Mesh 原 Owner，轨道配方和项目规则留宿主。不得复制通用扫掠/采样或为单例再建基础 crate。 |
-| ALG-07/09 | `xor-math/src/noise/texture/generate.rs` 用原 PerlinNoise 生成有界 R8 fBm，持有独立采样/预算合同。 | 可复用场采样/程序生成归 RCMG 原程序生成 Owner；GPU纹理创建、资产命名和上传留宿主。当前不是无缝噪声，迁移不能改变或高估此合同。 |
+| ALG-03/07 | `xor-animation/src/indexed/tracks.rs::slerp` 原本在宿主重复实现四元数最短弧球面插值；RCMG 已有泛型 `Quat<T>::slerp`。 | 现由宿主保留有限输入归一化、数组与 RCMG 类型适配、结果校验；插值核调用 `xor-math::Quat<f64>::slerp`。保留 glTF f64 中间值、f32 导入/窄化和失败传播；构建与产品动画链验收待完成。 |
+| ALG-02/04/09 | `xor-math/src/geometry/batch.rs::ray_query` 原拥有中性目标枚举、预算、逐项验证和稳定命中排序；`xor-tools/src/capabilities`、App CLI/MCP 消费这些入口。 | **计算正文已迁入 `rcmg-geometry::ray_query`，Xor 保留原路径重导出。** 单图元核继续唯一复用；工具参数/JSON/命令名与协议级512目标限额留宿主。保持错误索引、失败原子性、按距离/索引排序及 Ray3 归一化后的距离合同；RCMG Owner 测试已增加，编译和真实工具链待验。 |
+| ALG-02/09 | `xor-math/src/spatial.rs`、`spatial/ray.rs` 在 BvhIndex 外保有 Bounds3 验证、候选/精确重叠、refit、稳定索引和容量预算；`xor-tools/src/capabilities/spatial.rs` 和 Renderer `canvas_scene/environment/shelter/index.rs` 已消费，CAD 的其它空间适配另核。 | 中性存储/查询合同归 Spatial；不复制 BVH。源码确认 RCMG BVH 已存 `primitive_aabbs`，但现有重叠遍历返回整叶候选，Xor 另存 Bounds3 再精筛。因此迁移前需由 Spatial Owner 增加/确认基于已存 primitive AABB 的精确查询合同；保持候选与精确结果、refit 后稳定索引及容量预算，核对 CPU/GPU 节点视图与真实堆容量，不能移文件后继续双存储并宣称优化。 |
+| ALG-04/curve-offset-contracts | RCMG 内 `rcmg-curve::operations::offset_curve` 返回固定采样点；`rcmg-curve::offset_curve_2d/3d/variable` 返回自适应样本/参数/自交标记；`rcmg-cad::ParametricCurve::offset_2d` 返回误差控制的 Bezier 分段。`xor-cad::sketch::curve_offset` 对参数曲线调用 RCMG CAD 入口，但直线、射线、圆、弧仍用本地解析公式；`curve_offset_chain` 另有线链定向与拐角事务。 | 先在 RCMG Curve 分类并审查公共曲线偏置结果合同，确认现有三类 API 是否可整合或应各自命名。CAD 保留 SketchGeometry/身份/历史和链连接策略；纯解析几何运算若继续由领域层实现须登记专用原因。曲线 Offset 不等于闭合轮廓/实体 Offset。 |
+| ALG-04/polyline-stationing | 新 `rcmg-curve::PolylinePath<T = f64>` 已定义米制泛型站位合同，复用原XYZ/FloatScalar/范数；铁路已改用其累计长度/取点，CLI/MCP和Showcase已有候选。Curve闭截面及RCMG/Xor CAD阵列仍有同类计算，UV修剪参数语义不同。 | 结构关系与检索见[复用记录](../docs/algorithms/search-records.md)。编译、合同测试、真实工具链、WASM/网页及性能均待验；先完成剩余消费者入段/出段/接缝合同归并。铁路保持Y-up标架、轨距/截面/轨枕/LOD分块策略；不能将候选或旋转最小标架等同全部Path完成。 |
+| ALG-05/09 | QEM、Loop、Catmull–Clark 门面已经调用 rcmg-mesh，但 Xor 仍持有中性输入/选项/结果和转换；`mesh/railway/generate.rs` 另有铁路截面网格装配。 | 先归并原 Mesh 合同并核分配；可复用网格构造归 Mesh Owner，轨道配方、构件尺寸和项目规则留宿主。不得复制通用扫掠/采样或为单例再建基础 crate。 |
+| ALG-06/physics-engine-owner | RCMG 现有 `PhysicsWorld` 是半径1球近似和索引0简化地面；`xor-physics` 生产后端使用 Rapier 0.32，并维护其到 `xor-engine` 的 ECS/运行时桥。自有 SPH/软体/车辆/碎片代码须逐项查核。 | `rcmg-physics` 扩展为自有物理仿真 Owner，依据 Rapier/Jolt/PhysX 源码与资料实现，不增加它们的运行时依赖。完整替代验证后再迁换 Xor 后端；Xor 保留身份、事件、生命周期与产品配置桥。按单一 Owner 分别登记几何碰撞、约束、流体、软体和车辆能力；平台、单位、快照/取消、真实场景和长尾性能均待完整验收。 |
+| ALG-07/09 | `xor-math/src/noise/texture/generate.rs` 原来用 RCMG PerlinNoise生成有界 R8 fBm，持有独立采样/预算合同。 | 已将配置、预算、错误、采样与灰度量化归并至 `rcmg-game::noise_texture`；`xor-math` 保持原公开路径并只作重导出。GPU纹理创建、资产命名和上传留宿主。保留行优先、显式种子、单像素轴采样中心、f64坐标累积和非无缝声明；构建与 WASM 页面案例待验收。 |
 | ALG-04/05/06/07 | XDM 直接建模已调用 `rcmg-cad::api::modeling::direct`；`xor-cad/src/sketch/curve_offset.rs` 同时包含原参数曲线偏移适配、解析图元计算和宿主 SketchGeometry/ID 写入。 | 模型修改/参数化/装配在 RCMG 领域 API 完整暴露；混合文件按计算与作者事务拆解。通用偏置计算继续下沉原 Curve/Geometry 内核，保留类型/身份、精度、退化和原作者历史，不能整体搬 UI/项目文档。 |
 | ALG-01/02/04/07 | RCMG 内部 `rcmg-game` 仍持有 Frustum 和图搜索；AABB/Plane/Ray 已再导出 Geometry，不能再误判为另一份类型实现。 | 一并审核通用视锥几何和通用图搜索能否下沉原 Geometry/Core；相机/导航专有策略留 Game，不能用修外部路径掩盖内部错层。 |
 | ALG-08 | 原 `boundary.rs` 及5项集成测试只允许 FFI 额外消费 Geometry，Algorithm/Domain 依赖目前被拒绝。 | 完整约束/建模 SDK 的按需语言绑定应作为末端消费者；先同步原依赖规则、反向依赖负控、feature/发布闭包和真实语言消费者，再扩展，不能笼统放宽 GPU 后端或提前计绑定可用。 |

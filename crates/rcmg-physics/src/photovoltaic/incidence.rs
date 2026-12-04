@@ -16,7 +16,7 @@ pub(super) fn front_cosine(ray: XYZ<f64>, normal: XYZ<f64>) -> Result<(f64, i32)
         }
     }
     let mut pending = &mut terms[..count];
-    pending.sort_unstable_by(|a, b| b.2.cmp(&a.2));
+    pending.sort_unstable_by_key(|term| core::cmp::Reverse(term.2));
     while let Some(&(_, _, anchor)) = pending.first() {
         // 每个乘积至多 106 个有效位。三项中若前两项在相近指数上相消，
         // 必须保留精确余项；若组内和为零，则从下一组的真实指数重新开始。

@@ -86,8 +86,8 @@ pub use cone::Cone;
 pub use torus::Torus;
 
 pub use certified_predicates::{
-    CertifiedPredicate, PredicateError, PredicateSign, incircle_sign, insphere_sign, orient2d_sign,
-    orient3d_sign,
+    CertifiedPredicate, PredicateError, PredicateSign, collinear3d_checked, incircle_sign,
+    insphere_sign, orient2d_sign, orient3d_sign,
 };
 pub use primitives::{Circle3, Line3, Plane3};
 

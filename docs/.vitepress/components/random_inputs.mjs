@@ -80,6 +80,15 @@ export async function randomInput(id, seed, template) {
       value.start_m *= scale; value.end_m *= scale; value.segments = integer(3,64); break;
     }
     case 'graph-path': value.bridge_cost = real(.2,12); break;
+    case 'physics-body-data': {
+      // 米制作者输入：盒半尺寸0.1..2m；高度场X/Z总跨度2..12m、样本高度-2..2。
+      // 仅选择已知单位旋转，不在JS实现四元数归一化或范围计算。
+      value.position_m = xyz();
+      value.rotation_xyzw = [[0,0,0,1],[0,0,1,0],[0,1,0,0]][integer(0,2)];
+      if (value.kind === 'box') value.half_extents_m = vector(3,.1,2);
+      else { value.scale_m = [real(2,12),real(.25,3),real(2,12)]; value.heights = vector(value.samples_x*value.samples_z,-2,2); }
+      break;
+    }
     case 'loop-subdivision': value.iterations = integer(1,3); break;
     case 'nurbs-surface': value.height = real(-3,3); value.resolution = integer(5,18); break;
     case 'simd-lanes': value.a = vector(4,-5,5); value.b = vector(4,-5,5); break;

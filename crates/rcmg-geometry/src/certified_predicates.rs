@@ -3,6 +3,9 @@
 use alloc::{vec, vec::Vec};
 use rcmg_scalar::{Expansion64 as Expansion, expansion_determinant as determinant};
 
+mod collinearity;
+pub use collinearity::collinear3d_checked;
+
 /// 几何谓词的精确符号。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum PredicateSign {

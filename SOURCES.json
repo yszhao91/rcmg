@@ -1,7 +1,7 @@
 {
   "source_state": "committed",
-  "source_commit": "b99d7a526012e8299e0f99b623840ade4b962d72",
-  "base_commit": "b99d7a526012e8299e0f99b623840ade4b962d72",
+  "source_commit": "a767e5a2a7ab8fcb12e6167cc566260dd93025cf",
+  "base_commit": "a767e5a2a7ab8fcb12e6167cc566260dd93025cf",
   "recipe": {
     "inputs": [
       {
@@ -102,7 +102,7 @@
       {
         "path": "rcmg/crates/rcmg-physics/Cargo.toml",
         "kind": "manifest",
-        "sha256": "9f2552978924af62b63a4b57182d017cf47b5fd93a7a6043b283e650b618fccd"
+        "sha256": "de0837353a5ae26f0530fd4dc5dae5e20edd203ccc77c0cbf202b783f2fe6b6b"
       },
       {
         "path": "rcmg/crates/rcmg-robot/Cargo.toml",
@@ -354,13 +354,13 @@
       "repository": "rcmg",
       "local_dependencies": false,
       "dependency_revisions": {},
-      "distribution": "crates-io"
+      "distribution": "git"
     },
-    "sha256": "222532931888889a39772d3add57883f7790666c970268460cfc3480087f8231"
+    "sha256": "8bce019d7fe5464076bbfc67d75416dfa6b8b436bd235c765d562ee098341787"
   },
   "repository": "rcmg",
   "mode": "release",
-  "distribution": "crates-io",
+  "distribution": "git",
   "packages": [
     "cadcraft-dxf",
     "rcmg",
@@ -392,7 +392,7 @@
     "rcmg-topo",
     "rcmg-traits"
   ],
-  "files": 2827,
+  "files": 2839,
   "resources": [
     {
       "source": "rcmg/crates/rcmg-algo/tests/boolean_material_contract.rs",
@@ -1486,7 +1486,7 @@
       "source": "examples/oss-rcmg-rust/Cargo.toml",
       "path": "examples/oss-rcmg-rust/Cargo.toml",
       "source_sha256": "4f4bf7b7d123a5f4ea510d332e6e37cb22df9cf8cb5869d24c2209035a804c46",
-      "sha256": "e2f020309851aa93445ccf50e0e9acb0fd3cd8a661199129524bbe62c7cf00c9",
+      "sha256": "3266b10c09b1716d31c455a18481285b7c2447685e00ae71e898d63ea1dce88e",
       "transformed": true
     },
     {
@@ -1646,8 +1646,8 @@
     {
       "source": "rcmg/ARCHITECTURE.md",
       "path": "ARCHITECTURE.md",
-      "source_sha256": "edf2ab4082fd2dafb57b8c2c1023c721c723cf5ca1832385ac709129ed361d48",
-      "sha256": "edf2ab4082fd2dafb57b8c2c1023c721c723cf5ca1832385ac709129ed361d48",
+      "source_sha256": "7d3148b11d8ac2c1826cff75bc44b848aa80223028099748512f4187fafe7cb5",
+      "sha256": "7d3148b11d8ac2c1826cff75bc44b848aa80223028099748512f4187fafe7cb5",
       "transformed": false
     },
     {
@@ -1682,7 +1682,7 @@
       "source": "rcmg/Cargo.toml",
       "path": "Cargo.toml",
       "source_sha256": "3c5f04fa9896fac266deb579e2144e0680e61a2212c706f58b9bfd42bb3e7458",
-      "sha256": "a674a087a77107a0380ddbbd65e03bd84f7d23596334a493a41c62160e323e86",
+      "sha256": "7311cd80de7afed21b1583d602a2235bdf5ce902b5ee5f04204e54f3f98afc6f",
       "transformed": true
     },
     {
@@ -2249,7 +2249,7 @@
       "source": "rcmg/crates/rcmg-cad/Cargo.toml",
       "path": "crates/rcmg-cad/Cargo.toml",
       "source_sha256": "88d623d9e7cf2767e74468bed153161a7907b72446c2a346abba8ab98770c95b",
-      "sha256": "30caf2479a2838a3734203773d37e73cfb271b21501f1983fce8f214db5275a3",
+      "sha256": "fec96386d5738ad156f0f312dcf34bb758b97f3bb19f09ede65c66bc8a5bd20e",
       "transformed": true
     },
     {
@@ -13077,8 +13077,8 @@
     {
       "source": "rcmg/crates/rcmg-geometry/README.md",
       "path": "crates/rcmg-geometry/README.md",
-      "source_sha256": "4da95d318891fb3a7b918d74fc77f59da83c6aa5d6a54a8569a7e85ba96523af",
-      "sha256": "4da95d318891fb3a7b918d74fc77f59da83c6aa5d6a54a8569a7e85ba96523af",
+      "source_sha256": "7a7b84f5f4022c37a69054c44310118b83fc995bef4626d061ac0fba15db3869",
+      "sha256": "7a7b84f5f4022c37a69054c44310118b83fc995bef4626d061ac0fba15db3869",
       "transformed": false
     },
     {
@@ -13145,10 +13145,17 @@
       "transformed": false
     },
     {
+      "source": "rcmg/crates/rcmg-geometry/src/certified_predicates/collinearity.rs",
+      "path": "crates/rcmg-geometry/src/certified_predicates/collinearity.rs",
+      "source_sha256": "9f90739ca19c3359216c31a7d5fc19704e854f4c9be2bc5f9efd56b5ef4176b9",
+      "sha256": "9f90739ca19c3359216c31a7d5fc19704e854f4c9be2bc5f9efd56b5ef4176b9",
+      "transformed": false
+    },
+    {
       "source": "rcmg/crates/rcmg-geometry/src/certified_predicates.rs",
       "path": "crates/rcmg-geometry/src/certified_predicates.rs",
-      "source_sha256": "a93265f54458ddabd95fc3b67371f474c29fb7662a1f23d88f77eb0fdbf3dee9",
-      "sha256": "a93265f54458ddabd95fc3b67371f474c29fb7662a1f23d88f77eb0fdbf3dee9",
+      "source_sha256": "027b82413f699c766b0f487707e354aa4a844fa8ee08f098b90f7c49422666d2",
+      "sha256": "027b82413f699c766b0f487707e354aa4a844fa8ee08f098b90f7c49422666d2",
       "transformed": false
     },
     {
@@ -13287,8 +13294,8 @@
     {
       "source": "rcmg/crates/rcmg-geometry/src/lib.rs",
       "path": "crates/rcmg-geometry/src/lib.rs",
-      "source_sha256": "5ca0f03e00c8d9a084dc3b0d3eb81959826a466bbd735b169a448acba3d64314",
-      "sha256": "5ca0f03e00c8d9a084dc3b0d3eb81959826a466bbd735b169a448acba3d64314",
+      "source_sha256": "b28adbc860a0d21978bf084124354fda588139720658849d43138d0000398b2a",
+      "sha256": "b28adbc860a0d21978bf084124354fda588139720658849d43138d0000398b2a",
       "transformed": false
     },
     {
@@ -13856,6 +13863,13 @@
       "path": "crates/rcmg-geometry/tests/certified_predicate_range.rs",
       "source_sha256": "0551b6c04f8be4394cf40101ebf2721bed8c34708568c54f9fad8e72f7667b53",
       "sha256": "0551b6c04f8be4394cf40101ebf2721bed8c34708568c54f9fad8e72f7667b53",
+      "transformed": false
+    },
+    {
+      "source": "rcmg/crates/rcmg-geometry/tests/collinearity_contract.rs",
+      "path": "crates/rcmg-geometry/tests/collinearity_contract.rs",
+      "source_sha256": "0e3fe42ee2211ebf4a11cfd8103246d5894daa69c3c068e9b0d9844646f9ab29",
+      "sha256": "0e3fe42ee2211ebf4a11cfd8103246d5894daa69c3c068e9b0d9844646f9ab29",
       "transformed": false
     },
     {
@@ -15653,15 +15667,50 @@
     {
       "source": "rcmg/crates/rcmg-physics/Cargo.toml",
       "path": "crates/rcmg-physics/Cargo.toml",
-      "source_sha256": "9f2552978924af62b63a4b57182d017cf47b5fd93a7a6043b283e650b618fccd",
-      "sha256": "dd51a2413b3287efa856cab4f7501429b54319073f3d30bf6bab2aed4ee1b244",
+      "source_sha256": "de0837353a5ae26f0530fd4dc5dae5e20edd203ccc77c0cbf202b783f2fe6b6b",
+      "sha256": "efb19e0cf5871676f5ad586407a471342f8b97dbe10d8a36f294144154d213c6",
       "transformed": true
     },
     {
       "source": "rcmg/crates/rcmg-physics/README.md",
       "path": "crates/rcmg-physics/README.md",
-      "source_sha256": "0e3d6fbba44d1d9db9a406b83e33a08347140c61a255e7b3e13819f18376c915",
-      "sha256": "0e3d6fbba44d1d9db9a406b83e33a08347140c61a255e7b3e13819f18376c915",
+      "source_sha256": "c8465aba3615358c164e2aed88c2dc3916391f8503e4ba4ca73951c5cd6f8a31",
+      "sha256": "c8465aba3615358c164e2aed88c2dc3916391f8503e4ba4ca73951c5cd6f8a31",
+      "transformed": false
+    },
+    {
+      "source": "rcmg/crates/rcmg-physics/src/collider/bounds.rs",
+      "path": "crates/rcmg-physics/src/collider/bounds.rs",
+      "source_sha256": "9070462e09747e2a587292928b6b937f597c006513c25e9e75a25094ada7f529",
+      "sha256": "9070462e09747e2a587292928b6b937f597c006513c25e9e75a25094ada7f529",
+      "transformed": false
+    },
+    {
+      "source": "rcmg/crates/rcmg-physics/src/collider/validation.rs",
+      "path": "crates/rcmg-physics/src/collider/validation.rs",
+      "source_sha256": "0964f6700a7cb41adcc95846435acb931088d8c5e28837585f3c57519db2c345",
+      "sha256": "0964f6700a7cb41adcc95846435acb931088d8c5e28837585f3c57519db2c345",
+      "transformed": false
+    },
+    {
+      "source": "rcmg/crates/rcmg-physics/src/collider.rs",
+      "path": "crates/rcmg-physics/src/collider.rs",
+      "source_sha256": "944ae8199461b8256f5bfe287161c03ab05ef3d593a28648a2d87437cfacc4e8",
+      "sha256": "944ae8199461b8256f5bfe287161c03ab05ef3d593a28648a2d87437cfacc4e8",
+      "transformed": false
+    },
+    {
+      "source": "rcmg/crates/rcmg-physics/src/contract/validation.rs",
+      "path": "crates/rcmg-physics/src/contract/validation.rs",
+      "source_sha256": "31800941a9d5dfa6ea4bfb0176ff3ab6df3064aef2e3a070a52625eb5ca3b116",
+      "sha256": "31800941a9d5dfa6ea4bfb0176ff3ab6df3064aef2e3a070a52625eb5ca3b116",
+      "transformed": false
+    },
+    {
+      "source": "rcmg/crates/rcmg-physics/src/contract.rs",
+      "path": "crates/rcmg-physics/src/contract.rs",
+      "source_sha256": "89b864504abae1087387537c6d83b3c21e44608b4f3119dc7164cbb1315afcce",
+      "sha256": "89b864504abae1087387537c6d83b3c21e44608b4f3119dc7164cbb1315afcce",
       "transformed": false
     },
     {
@@ -15681,8 +15730,8 @@
     {
       "source": "rcmg/crates/rcmg-physics/src/lib.rs",
       "path": "crates/rcmg-physics/src/lib.rs",
-      "source_sha256": "7d6f0fcbf0a923be238b31f0be1fc79f4efcf18f8d885a1f855744bda357bc3d",
-      "sha256": "7d6f0fcbf0a923be238b31f0be1fc79f4efcf18f8d885a1f855744bda357bc3d",
+      "source_sha256": "8803c7aee3b74a5bd709ac62a6e07e185e992ad83c0148d7b198c62da5b839fb",
+      "sha256": "8803c7aee3b74a5bd709ac62a6e07e185e992ad83c0148d7b198c62da5b839fb",
       "transformed": false
     },
     {
@@ -15695,8 +15744,8 @@
     {
       "source": "rcmg/crates/rcmg-physics/src/photovoltaic/incidence.rs",
       "path": "crates/rcmg-physics/src/photovoltaic/incidence.rs",
-      "source_sha256": "fee6f31bc1f542443301ea2cb87b56433994740dfe9216326a12729522626e1d",
-      "sha256": "fee6f31bc1f542443301ea2cb87b56433994740dfe9216326a12729522626e1d",
+      "source_sha256": "48b370ae095edf3eddbca2df4fbea0efe89502d77137a3f032b5aa0888b3ad53",
+      "sha256": "48b370ae095edf3eddbca2df4fbea0efe89502d77137a3f032b5aa0888b3ad53",
       "transformed": false
     },
     {
@@ -15725,6 +15774,13 @@
       "path": "crates/rcmg-physics/src/world.rs",
       "source_sha256": "50419f93ecea35dcafe983f96a2b30825d5f48e6843c2319b4bb971ea00eda9c",
       "sha256": "50419f93ecea35dcafe983f96a2b30825d5f48e6843c2319b4bb971ea00eda9c",
+      "transformed": false
+    },
+    {
+      "source": "rcmg/crates/rcmg-physics/tests/data_contract.rs",
+      "path": "crates/rcmg-physics/tests/data_contract.rs",
+      "source_sha256": "bd707cf077f211a7834dfc87b640f95216b23e2ef90afb7d9e573a03030e2b76",
+      "sha256": "bd707cf077f211a7834dfc87b640f95216b23e2ef90afb7d9e573a03030e2b76",
       "transformed": false
     },
     {
@@ -19699,8 +19755,8 @@
     {
       "source": "rcmg/docs/.vitepress/components/random_inputs.mjs",
       "path": "docs/.vitepress/components/random_inputs.mjs",
-      "source_sha256": "2c95f568a64ecb156a8de6934f1773739b0402470d0c8251268e44a2fe45b1c0",
-      "sha256": "2c95f568a64ecb156a8de6934f1773739b0402470d0c8251268e44a2fe45b1c0",
+      "source_sha256": "abeb5417ca65183ae0df7c299d37194089f431669bd956e693ca2367886cc234",
+      "sha256": "abeb5417ca65183ae0df7c299d37194089f431669bd956e693ca2367886cc234",
       "transformed": false
     },
     {
@@ -19872,6 +19928,13 @@
       "transformed": false
     },
     {
+      "source": "rcmg/docs/.vitepress/tests/physics_inputs.test.mjs",
+      "path": "docs/.vitepress/tests/physics_inputs.test.mjs",
+      "source_sha256": "2e4bd2ef1a56fc571b31fb7d80ecb10603735ab61fc7ae0b0cbe8fc785fa7bd2",
+      "sha256": "2e4bd2ef1a56fc571b31fb7d80ecb10603735ab61fc7ae0b0cbe8fc785fa7bd2",
+      "transformed": false
+    },
+    {
       "source": "rcmg/docs/.vitepress/tests/view_data.test.mjs",
       "path": "docs/.vitepress/tests/view_data.test.mjs",
       "source_sha256": "486c241a116e2a7d8f58b447e55749909f485ab77d9b39b45dab9f23aec8cecf",
@@ -19923,8 +19986,8 @@
     {
       "source": "rcmg/docs/examples/catalog.json",
       "path": "docs/examples/catalog.json",
-      "source_sha256": "6a8cc1552bb3215c2cb08b34a8c25c5b196d8b405a3bda0dd9b0316e7aa7f2d9",
-      "sha256": "6a8cc1552bb3215c2cb08b34a8c25c5b196d8b405a3bda0dd9b0316e7aa7f2d9",
+      "source_sha256": "0ec0ae4df67f6dcefb56a099a9c40ceb34340b4921c32faaa855c43077161190",
+      "sha256": "0ec0ae4df67f6dcefb56a099a9c40ceb34340b4921c32faaa855c43077161190",
       "transformed": false
     },
     {
@@ -19935,10 +19998,17 @@
       "transformed": false
     },
     {
+      "source": "rcmg/docs/examples/evidence/physics-data-20261204.json",
+      "path": "docs/examples/evidence/physics-data-20261204.json",
+      "source_sha256": "dd08033c734bfefeb73e9e721969d1f25a5f3af15fc0b1ca97fbdf04b00f5490",
+      "sha256": "dd08033c734bfefeb73e9e721969d1f25a5f3af15fc0b1ca97fbdf04b00f5490",
+      "transformed": false
+    },
+    {
       "source": "rcmg/docs/examples/README.md",
       "path": "docs/examples/README.md",
-      "source_sha256": "c0cd01d93aec4fe06603521b7fd02f7cad7f8fa4d941586d53ce0eca47c67678",
-      "sha256": "c0cd01d93aec4fe06603521b7fd02f7cad7f8fa4d941586d53ce0eca47c67678",
+      "source_sha256": "ff407527f7710e9b8efa204a86b81d94e1f4e93638226278826c4fc38664037b",
+      "sha256": "ff407527f7710e9b8efa204a86b81d94e1f4e93638226278826c4fc38664037b",
       "transformed": false
     },
     {
@@ -20232,21 +20302,21 @@
       "source": "rcmg/examples/showcase/Cargo.toml",
       "path": "examples/showcase/Cargo.toml",
       "source_sha256": "ab77c4da8eeae53ed84a03ab63b0c31b8b8da7d4d286a92104b2ec38cb39b898",
-      "sha256": "32b175d6f03afabb12a069e7b0ce7b938944b6925d5b2348936b0e67e67041ee",
+      "sha256": "91976058cedb2a66a9e5dc7be6b9a8a8f4bfb9417048c9124a9da55c9412cbb5",
       "transformed": true
     },
     {
       "source": "rcmg/examples/showcase/check-random.mjs",
       "path": "examples/showcase/check-random.mjs",
-      "source_sha256": "05d8f10f1364e809f00aca30e7f3aa9640fc3ee31c99a48fa501398273d3e869",
-      "sha256": "05d8f10f1364e809f00aca30e7f3aa9640fc3ee31c99a48fa501398273d3e869",
+      "source_sha256": "c0c5dd14f19dbe9d8ecd9ca2d6458fba5a335af4eec0f20662482fc3be511df7",
+      "sha256": "c0c5dd14f19dbe9d8ecd9ca2d6458fba5a335af4eec0f20662482fc3be511df7",
       "transformed": false
     },
     {
       "source": "rcmg/examples/showcase/check-wasm.mjs",
       "path": "examples/showcase/check-wasm.mjs",
-      "source_sha256": "cc2ca7044396889aaca99f1aa50f1c0c1c0f975d3f260f5c12425cfd4895c86b",
-      "sha256": "cc2ca7044396889aaca99f1aa50f1c0c1c0f975d3f260f5c12425cfd4895c86b",
+      "source_sha256": "cda2f8d88883a6d6f79bce32273bdef5b099cee2073d492083e52536eaf12b9c",
+      "sha256": "cda2f8d88883a6d6f79bce32273bdef5b099cee2073d492083e52536eaf12b9c",
       "transformed": false
     },
     {
@@ -20406,8 +20476,8 @@
     {
       "source": "rcmg/examples/showcase/src/cases/mod.rs",
       "path": "examples/showcase/src/cases/mod.rs",
-      "source_sha256": "363fa65c20cb74d60dec08c77be7b49324355e3d1f9c935610685f8ddf7d4ee0",
-      "sha256": "363fa65c20cb74d60dec08c77be7b49324355e3d1f9c935610685f8ddf7d4ee0",
+      "source_sha256": "787147eed9486d4d12bdbc92b06101e274f3aed289c8c7278e51f13297745974",
+      "sha256": "787147eed9486d4d12bdbc92b06101e274f3aed289c8c7278e51f13297745974",
       "transformed": false
     },
     {
@@ -20495,6 +20565,13 @@
       "transformed": false
     },
     {
+      "source": "rcmg/examples/showcase/src/cases/physics_data.rs",
+      "path": "examples/showcase/src/cases/physics_data.rs",
+      "source_sha256": "1522182486a8c221f49429d25c511b5f7f9203f1d6466d187bc22b8470b59a8f",
+      "sha256": "1522182486a8c221f49429d25c511b5f7f9203f1d6466d187bc22b8470b59a8f",
+      "transformed": false
+    },
+    {
       "source": "rcmg/examples/showcase/src/cases/procedural.rs",
       "path": "examples/showcase/src/cases/procedural.rs",
       "source_sha256": "8161a569e35967f51383204ee9aa9b78e84ba6e8f9635787f874c3125b1b7158",
@@ -20539,8 +20616,8 @@
     {
       "source": "rcmg/examples/showcase/src/cases/spatial/mod.rs",
       "path": "examples/showcase/src/cases/spatial/mod.rs",
-      "source_sha256": "88c9895ceb2c7a5270557ec52e30615cb762b5a8f1166a03d43b1eb969fc568d",
-      "sha256": "88c9895ceb2c7a5270557ec52e30615cb762b5a8f1166a03d43b1eb969fc568d",
+      "source_sha256": "f579bc2f4f51cf17216106ec7ea21a8b7c061c63c5658a4811ae4f3acefa3bba",
+      "sha256": "f579bc2f4f51cf17216106ec7ea21a8b7c061c63c5658a4811ae4f3acefa3bba",
       "transformed": false
     },
     {
@@ -20712,6 +20789,13 @@
       "transformed": false
     },
     {
+      "source": "rcmg/examples/showcase/tests/physics_data.rs",
+      "path": "examples/showcase/tests/physics_data.rs",
+      "source_sha256": "9b49ae8fa1cba4b7a0ffa87e8d1205762b29d32ea65c035b5a6545e8194e75e2",
+      "sha256": "9b49ae8fa1cba4b7a0ffa87e8d1205762b29d32ea65c035b5a6545e8194e75e2",
+      "transformed": false
+    },
+    {
       "source": "rcmg/examples/showcase/tests/presets.rs",
       "path": "examples/showcase/tests/presets.rs",
       "source_sha256": "2438ee4116e1a85bb800bc88c138cb04d9bc9761a68120670801a48ab1d6e6eb",
@@ -20763,8 +20847,8 @@
     {
       "source": "rcmg/RCMG_PROFESSIONAL_MATH_ARCHITECTURE.md",
       "path": "RCMG_PROFESSIONAL_MATH_ARCHITECTURE.md",
-      "source_sha256": "0271c075e5c1f4a8fd329cb9a94128ace310d9183491bc6a737e838517f1f4b5",
-      "sha256": "0271c075e5c1f4a8fd329cb9a94128ace310d9183491bc6a737e838517f1f4b5",
+      "source_sha256": "6a6638bbb474904c8047268ebff7e206e62aa387169f4302e9c5804a9b51f5ae",
+      "sha256": "6a6638bbb474904c8047268ebff7e206e62aa387169f4302e9c5804a9b51f5ae",
       "transformed": false
     },
     {
@@ -21205,7 +21289,7 @@
       "source": "vendor/cadcraft-dxf/Cargo.toml",
       "path": "vendor/cadcraft-dxf/Cargo.toml",
       "source_sha256": "b53053b4b254211ae338d6f4a2e22894c88e4323539e5eaedcb6d39f3b2e3d1a",
-      "sha256": "13cbfb98d2f25a273be0f17c8091edcee26b4f5f63d0b91afc7dab004880741a",
+      "sha256": "03ecf7ff608be697b201110602a12fcf7c76d116ef4344d541b04f7025240568",
       "transformed": true
     },
     {
@@ -21765,7 +21849,7 @@
     {
       "source": null,
       "path": "EXPORT.md",
-      "sha256": "57ae7860a30312c4094eb87de3040725c7950b4a515aa5ca99ea49a387868056",
+      "sha256": "954996709c4e1ac6857d91aa1b73b79517c36f3d78f60f360057fe7f2860feb2",
       "transformed": true
     }
   ]

@@ -472,10 +472,11 @@
         "path": "crates/rcmg-physics/src/lib.rs"
       },
       "module_doc": "crates/rcmg-physics/README.md",
-      "data_structures": "RigidBody / PhysicsWorld / Island / PhysicsMaterial",
-      "algorithm_entrypoints": "Integrator、积分、岛、休眠与物理世界调度",
+      "data_structures": "RigidBodyDescriptor / PhysicsShape / RigidBodyState / RigidBodyId / RigidBody / PhysicsWorld / Island / PhysicsMaterial",
+      "algorithm_entrypoints": "规范刚体与形状校验、米制局部/世界范围；Integrator、积分、岛、休眠与物理世界调度",
       "example_ids": [
         "physics_simple",
+        "showcase-physics-body-data",
         "showcase-gravity-integration",
         "showcase-pid-control"
       ],
@@ -4135,6 +4136,158 @@
       "rustdoc_paths": [
         "domain/robot/struct.KinematicChain.html",
         "domain/robot/kinematics/struct.KinematicChain.html"
+      ],
+      "navigation_group": "domains"
+    },
+    {
+      "id": "showcase-physics-body-data",
+      "title": "物理规范数据、姿态与米制范围",
+      "category": "domains",
+      "kind": "web_lab",
+      "source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/cases/physics_data.rs"
+      },
+      "source_present": true,
+      "entry_selector": "physics-body-data",
+      "modules": [
+        "rcmg-physics"
+      ],
+      "support_modules": [
+        "rcmg-core"
+      ],
+      "visual_url": "labs.html#showcase-physics-body-data",
+      "checks": {
+        "rust_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/physics-data-20261204.json"
+            }
+          ],
+          "scope": "2026-12-04 dev：两项解析oracle；物理两预设及首预设8个种子原生-WASM一致；非单位旋转/高度场样本负控与恢复通过。公网、完整世界及性能未验。"
+        },
+        "rust_native": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/physics-data-20261204.json"
+            }
+          ],
+          "scope": "2026-12-04 dev：两项解析oracle；物理两预设及首预设8个种子原生-WASM一致；非单位旋转/高度场样本负控与恢复通过。公网、完整世界及性能未验。"
+        },
+        "wasm_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/physics-data-20261204.json"
+            }
+          ],
+          "scope": "2026-12-04 dev：两项解析oracle；物理两预设及首预设8个种子原生-WASM一致；非单位旋转/高度场样本负控与恢复通过。公网、完整世界及性能未验。"
+        },
+        "wasm_run": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/physics-data-20261204.json"
+            }
+          ],
+          "scope": "2026-12-04 dev：两项解析oracle；物理两预设及首预设8个种子原生-WASM一致；非单位旋转/高度场样本负控与恢复通过。公网、完整世界及性能未验。"
+        },
+        "visual_interaction": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "本节点尚未执行验收；不继承已有积分案例的证据。"
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "本节点尚未执行验收；不继承已有积分案例的证据。"
+        }
+      },
+      "description": "灰框表示局部范围，绿框表示世界保守范围；修改米制尺寸、位移和单位四元数，直接调用物理Owner校验、变换。高度场保留有符号高度与非方形轴。 / Validated canonical data; local and conservative world bounds, signed rectangular heightfield.",
+      "units": "长度 m；四元数与高度样本无量纲，样本乘 height_scale_m 得到 m / metres; dimensionless quaternion and samples",
+      "web_adaptation": "原生与WASM调用同一RCMG物理合同，当前f32。该案例不推进仿真，不代表完整物理引擎验收。",
+      "capability_ids": [
+        "PhysicsDomain"
+      ],
+      "runtime": {
+        "kind": "showcase",
+        "case_id": "physics-body-data",
+        "presets": {
+          "Rotated metre box": {
+            "kind": "box",
+            "half_extents_m": [
+              0.5,
+              1,
+              0.25
+            ],
+            "position_m": [
+              2,
+              0,
+              0
+            ],
+            "rotation_xyzw": [
+              0,
+              0,
+              0.7071067811865476,
+              0.7071067811865476
+            ]
+          },
+          "Signed rectangular heightfield": {
+            "kind": "heightfield",
+            "samples_x": 3,
+            "samples_z": 2,
+            "heights": [
+              -1,
+              0,
+              2,
+              1,
+              0,
+              -2
+            ],
+            "scale_m": [
+              4,
+              3,
+              6
+            ],
+            "position_m": [
+              6,
+              1,
+              0
+            ],
+            "rotation_xyzw": [
+              0,
+              0,
+              0,
+              1
+            ]
+          }
+        }
+      },
+      "rust_command": "cargo run --manifest-path examples/showcase/Cargo.toml --bin rcmg-showcase-cli -- physics-body-data '<JSON>'",
+      "title_en": "Canonical physics data and metre bounds",
+      "binding_source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/runtime.rs"
+      },
+      "kernel_sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-physics/src/contract/validation.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-physics/src/collider/bounds.rs"
+        }
+      ],
+      "rustdoc_paths": [
+        "domain/physics/struct.RigidBodyDescriptor.html",
+        "domain/physics/enum.PhysicsShape.html"
       ],
       "navigation_group": "domains"
     },

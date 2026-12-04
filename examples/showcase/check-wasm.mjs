@@ -31,6 +31,17 @@ for(const ids of [[],[4294967297],[-1],[1.5]]) {
   assert.throws(()=>api.runExample('constraint-system-local-region',JSON.stringify(input)));
 }
 assert.throws(() => api.runExample('integration', ' '.repeat(65537)));
+// 物理错误合同必须穿过实际WASM边界，不能只有原生Rust负控。
+const physics = catalog.examples.find(e => e.runtime?.case_id === 'physics-body-data');
+for (const input of Object.values(physics.runtime.presets)) {
+  const badRotation = structuredClone(input); badRotation.rotation_xyzw = [0,0,0,2];
+  assert.throws(() => api.runExample('physics-body-data', JSON.stringify(badRotation)));
+  if(input.kind === 'heightfield') {
+    const badCount = structuredClone(input); badCount.heights.pop();
+    assert.throws(() => api.runExample('physics-body-data', JSON.stringify(badCount)));
+  }
+  assert.doesNotThrow(() => api.runExample('physics-body-data', JSON.stringify(input)));
+}
 const registry = JSON.parse(api.capabilityCatalog());
 for (const entry of catalog.examples) for (const id of entry.capability_ids || []) assert.ok(registry.some(row => row.id === id), `${entry.id}: ${id}`);
 await writeFile(resolve(args.report), JSON.stringify({ status: 'passed',
