@@ -81,7 +81,7 @@ async function run(name, work) {
 }
 async function pixels(lab) {
   // 固定页眉属于页面布局，不能被截图滚动覆盖到 Canvas 后冒充渲染差异。
-  const bytes = await lab.locator('canvas').screenshot({style:'.VPNav,.VPLocalNav{visibility:hidden!important}'});
+  const bytes = await lab.locator('.rcmg-visual canvas').screenshot({style:'.VPNav,.VPLocalNav{visibility:hidden!important}'});
   return createHash('sha256').update(bytes).digest('hex');
 }
 async function returned(lab) { await lab.locator('.rcmg-status').waitFor(); await page.waitForFunction(id =>

@@ -92,7 +92,7 @@
         },
         {
           "name": "Generate this library Rust API documentation",
-          "run": "set -euo pipefail\nmkdir -p pages-logs\n{\ncargo doc --locked --no-deps -p rcmg\n} 2>&1 | tee pages-logs/rustdoc.log"
+          "run": "set -euo pipefail\nmkdir -p pages-logs\n{\ncargo doc --locked --no-deps -p rcmg -p rcmg-scalar -p rcmg-calculus --features rcmg/fft\n} 2>&1 | tee pages-logs/rustdoc.log"
         },
         {
           "name": "Assemble and validate the static site",

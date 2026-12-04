@@ -89,7 +89,7 @@ Spatial indexes organize candidates, geometry kernels decide actual relations, a
 | Crate / source | 数据结构与算法 / Data structures and algorithms | 设计 / Design |
 | --- | --- | --- |
 | [rcmg-game](../../crates/rcmg-game/src/lib.rs) | 变换、相机、视锥、采样和程序生成适配 / transforms, cameras, frusta, sampling and procedural generation | [Game](../../crates/rcmg-game/README.md) |
-| [rcmg-physics](../../crates/rcmg-physics/src/lib.rs) | 刚体、积分、岛、休眠和物理世界 / rigid bodies, integration, islands, sleeping and physics worlds | [Physics](../../crates/rcmg-physics/README.md) |
+| [rcmg-physics](../../crates/rcmg-physics/src/lib.rs) | 基础刚体、积分、约束岛、休眠与领域适配；当前 PhysicsWorld 不是完整通用物理引擎 / baseline rigid-body integration, islands, sleeping and domain adapters; current PhysicsWorld is not a complete general engine | [Physics status and limits](../../crates/rcmg-physics/README.md) |
 | [rcmg-cad](../../crates/rcmg-cad/src/lib.rs) | 精确几何、特征、装配、制造和交换格式 / exact geometry, features, assembly, manufacturing and exchange formats | [CAD](../../crates/rcmg-cad/README.md) |
 | [rcmg-ai](../../crates/rcmg-ai/src/lib.rs) | 点云和可选可微分/神经几何接口 / point clouds and optional differentiable/neural geometry interfaces | [AI geometry](../../crates/rcmg-ai/README.md) |
 | [rcmg-robot](../../crates/rcmg-robot/src/lib.rs) | 运动学、动力学、规划和控制 / kinematics, dynamics, planning and control | [Robotics](../../crates/rcmg-robot/README.md) |

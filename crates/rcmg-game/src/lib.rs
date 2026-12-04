@@ -18,6 +18,7 @@ pub mod interpolation;
 pub mod interpolation_extended;
 pub mod intersection;
 pub mod noise_advanced;
+pub mod noise_texture;
 pub mod pcg;
 pub mod procgen;
 pub mod sampling;

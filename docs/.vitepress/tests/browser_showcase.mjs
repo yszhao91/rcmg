@@ -21,6 +21,29 @@ async function executeCopiedJS(page, lab) {
 }
 export async function checkShowcase({ page, url, catalog, run, returned, pixels, output, directory }) {
   const samples = [], jsRecords = [];
+  if(catalog.examples.some(entry=>entry.id==='showcase-noise-texture')) {
+    await run('R8纹理逐像素显示原生回执及解析中灰格点',async item=>{
+      await page.goto(url+'labs.html');await selectExample(page,'showcase-noise-texture');
+      const lab=page.locator('[data-lab="showcase-noise-texture"]');await returned(lab);
+      async function checkPixels() {
+        const receipt=JSON.parse(await lab.locator('.rcmg-result').textContent());
+        const data=receipt.output.summary, preview=lab.locator('[data-r8-receipt]');
+        await preview.locator('canvas').waitFor();
+        await page.waitForFunction(([w,h])=>{const c=document.querySelector('[data-r8-receipt] canvas');return c?.width===w&&c?.height===h;},[data.width,data.height]);
+        assert.equal(await preview.getAttribute('data-raster-state'),'ready');
+        const rgba=await preview.locator('canvas').evaluate(c=>Array.from(c.getContext('2d').getImageData(0,0,c.width,c.height).data));
+        assert.equal(rgba.length,data.r8_row_major.length*4);
+        data.r8_row_major.forEach((value,index)=>assert.deepEqual(rgba.slice(index*4,index*4+4),[value,value,value,255]));
+        return data;
+      }
+      const buttons=await lab.locator('.rcmg-presets button[type=button]').all();
+      for(const button of buttons){await button.click();await returned(lab);await checkPixels();}
+      await lab.locator('textarea').fill(JSON.stringify({width:3,height:3,seed:42,frequency:2,octaves:1,lacunarity:2,persistence:.5}));
+      await lab.locator('button[type=submit]').click();await returned(lab);
+      assert.deepEqual((await checkPixels()).r8_row_major,Array(9).fill(128));
+      item.presets=buttons.length;item.analytic_lattice_pixels=9;item.matches_native_bytes=true;
+    });
+  }
   await run('全部交互入口的预设、实际复制代码和 WASM 回执一致', async item => {
     await page.goto(url + 'labs.html');
     const entries = catalog.examples.filter(entry => entry.kind === 'web_lab');

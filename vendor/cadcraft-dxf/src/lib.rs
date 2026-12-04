@@ -4,7 +4,14 @@
 //! flat list of [`Tag`]s, splits them into sections and entities, and writes tags back. Mapping
 //! tags to a drawing model is left to the caller. Written from Autodesk's published DXF
 //! Reference; depends on nothing else in the workspace.
-#![deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable)]
+#![deny(
+    clippy::unwrap_used,
+    clippy::expect_used,
+    clippy::panic,
+    clippy::unimplemented,
+    clippy::todo,
+    clippy::unreachable
+)]
 #![forbid(unsafe_code)]
 
 use std::fmt::Write as _;
@@ -52,7 +59,12 @@ impl Value {
         match self {
             Value::Real(r) if r.is_finite() => *r,
             Value::Int(i) => *i as f64,
-            Value::Str(s) => s.trim().parse::<f64>().ok().filter(|v| v.is_finite()).unwrap_or(0.0),
+            Value::Str(s) => s
+                .trim()
+                .parse::<f64>()
+                .ok()
+                .filter(|v| v.is_finite())
+                .unwrap_or(0.0),
             Value::Bool(b) => f64::from(u8::from(*b)),
             _ => 0.0,
         }
@@ -61,7 +73,10 @@ impl Value {
         match self {
             Value::Int(i) => *i,
             Value::Real(r) if r.is_finite() => *r as i64,
-            Value::Str(s) => s.trim().parse::<i64>().unwrap_or_else(|_| s.trim().parse::<f64>().map(|f| f as i64).unwrap_or(0)),
+            Value::Str(s) => s
+                .trim()
+                .parse::<i64>()
+                .unwrap_or_else(|_| s.trim().parse::<f64>().map(|f| f as i64).unwrap_or(0)),
             Value::Bool(b) => i64::from(*b),
             _ => 0,
         }
@@ -79,13 +94,22 @@ impl Tag {
         Tag { code, value }
     }
     pub fn s(code: i32, v: impl Into<String>) -> Self {
-        Tag { code, value: Value::Str(v.into()) }
+        Tag {
+            code,
+            value: Value::Str(v.into()),
+        }
     }
     pub fn f(code: i32, v: f64) -> Self {
-        Tag { code, value: Value::Real(if v.is_finite() { v } else { 0.0 }) }
+        Tag {
+            code,
+            value: Value::Real(if v.is_finite() { v } else { 0.0 }),
+        }
     }
     pub fn i(code: i32, v: i64) -> Self {
-        Tag { code, value: Value::Int(v) }
+        Tag {
+            code,
+            value: Value::Int(v),
+        }
     }
     pub fn str(&self) -> String {
         self.value.as_str()
@@ -151,10 +175,16 @@ pub fn kind_of(code: i32) -> Kind {
 fn typed(code: i32, text: &str) -> Value {
     let t = text.trim();
     match kind_of(code) {
-        Kind::Real => t.parse::<f64>().ok().filter(|v| v.is_finite()).map(Value::Real).unwrap_or(Value::Real(0.0)),
-        Kind::Int16 | Kind::Int32 | Kind::Int64 => {
-            t.parse::<i64>().map(Value::Int).unwrap_or_else(|_| Value::Int(t.parse::<f64>().map(|f| f as i64).unwrap_or(0)))
-        }
+        Kind::Real => t
+            .parse::<f64>()
+            .ok()
+            .filter(|v| v.is_finite())
+            .map(Value::Real)
+            .unwrap_or(Value::Real(0.0)),
+        Kind::Int16 | Kind::Int32 | Kind::Int64 => t
+            .parse::<i64>()
+            .map(Value::Int)
+            .unwrap_or_else(|_| Value::Int(t.parse::<f64>().map(|f| f as i64).unwrap_or(0))),
         Kind::Bool => Value::Bool(t.parse::<i64>().unwrap_or(0) != 0),
         Kind::Hex => Value::Hex(t.to_string()),
         Kind::Str => Value::Str(text.trim_end_matches(['\r', '\n']).to_string()),
@@ -184,27 +214,37 @@ pub fn parse_with_limit(bytes: &[u8], max_tags: usize) -> Result<Vec<Tag>> {
     // Every group code takes two lines (code, value).
     let tags = bytes.iter().filter(|&&b| b == b'\n').count().div_ceil(2);
     if tags > max_tags {
-        return Err(DxfError::TooLarge { tags, limit: max_tags });
+        return Err(DxfError::TooLarge {
+            tags,
+            limit: max_tags,
+        });
     }
     parse_ascii_with_limit(&codepage::decode_ascii_file(bytes), max_tags)
 }
 
 /// The four hex digits of a `\U+XXXX` escape starting at `chars[i]`, if there is one.
 fn escape_at(chars: &[char], i: usize) -> Option<u32> {
-    if chars.get(i) != Some(&'\\') || chars.get(i + 1) != Some(&'U') || chars.get(i + 2) != Some(&'+') {
+    if chars.get(i) != Some(&'\\')
+        || chars.get(i + 1) != Some(&'U')
+        || chars.get(i + 2) != Some(&'+')
+    {
         return None;
     }
     let hex = chars.get(i + 3..i + 7)?;
     if !hex.iter().all(char::is_ascii_hexdigit) {
         return None;
     }
-    hex.iter().try_fold(0u32, |acc, c| Some(acc * 16 + c.to_digit(16)?))
+    hex.iter()
+        .try_fold(0u32, |acc, c| Some(acc * 16 + c.to_digit(16)?))
 }
 
 /// The character of a `\M+nXXXX` escape starting at `chars[i]`, if there is one: `n` names a
 /// double-byte code page and `XXXX` is the character's two bytes in hex.
 fn mif_escape_at(chars: &[char], i: usize) -> Option<char> {
-    if chars.get(i) != Some(&'\\') || chars.get(i + 1) != Some(&'M') || chars.get(i + 2) != Some(&'+') {
+    if chars.get(i) != Some(&'\\')
+        || chars.get(i + 1) != Some(&'M')
+        || chars.get(i + 2) != Some(&'+')
+    {
         return None;
     }
     let enc = codepage::mif_encoding(*chars.get(i + 3)?)?;
@@ -212,7 +252,9 @@ fn mif_escape_at(chars: &[char], i: usize) -> Option<char> {
     if !hex.iter().all(char::is_ascii_hexdigit) {
         return None;
     }
-    let code = hex.iter().try_fold(0u16, |acc, c| Some(acc * 16 + u16::try_from(c.to_digit(16)?).ok()?))?;
+    let code = hex.iter().try_fold(0u16, |acc, c| {
+        Some(acc * 16 + u16::try_from(c.to_digit(16)?).ok()?)
+    })?;
     let bytes = code.to_be_bytes();
     let text = enc.decode_without_bom_handling_and_without_replacement(&bytes)?;
     let mut it = text.chars();
@@ -266,13 +308,20 @@ fn parse_ascii_with_limit(text: &str, max_tags: usize) -> Result<Vec<Tag>> {
     let mut tags = Vec::new();
     let mut lines = text.lines().enumerate();
     loop {
-        let Some((ln, code_line)) = lines.next() else { break };
+        let Some((ln, code_line)) = lines.next() else {
+            break;
+        };
         let ct = code_line.trim();
         if ct.is_empty() {
             continue;
         }
-        let code: i32 = ct.parse().map_err(|_| DxfError::BadCode { line: ln + 1, text: ct.chars().take(40).collect() })?;
-        let Some((_, val)) = lines.next() else { return Err(DxfError::Eof) };
+        let code: i32 = ct.parse().map_err(|_| DxfError::BadCode {
+            line: ln + 1,
+            text: ct.chars().take(40).collect(),
+        })?;
+        let Some((_, val)) = lines.next() else {
+            return Err(DxfError::Eof);
+        };
         let v = typed(code, val);
         let v = match v {
             Value::Str(s) => Value::Str(unescape_unicode(&s)),
@@ -280,7 +329,10 @@ fn parse_ascii_with_limit(text: &str, max_tags: usize) -> Result<Vec<Tag>> {
         };
         tags.push(Tag { code, value: v });
         if tags.len() > max_tags {
-            return Err(DxfError::TooLarge { tags: tags.len(), limit: max_tags });
+            return Err(DxfError::TooLarge {
+                tags: tags.len(),
+                limit: max_tags,
+            });
         }
         if code == 0 && tags.last().is_some_and(|t| t.str() == "EOF") {
             break;
@@ -376,7 +428,10 @@ fn parse_binary_with_limit(b: &[u8], max_tags: usize) -> Result<Vec<Tag>> {
         let eof = code == 0 && matches!(&v, Value::Str(s) if s == "EOF");
         tags.push(Tag { code, value: v });
         if tags.len() > max_tags {
-            return Err(DxfError::TooLarge { tags: tags.len(), limit: max_tags });
+            return Err(DxfError::TooLarge {
+                tags: tags.len(),
+                limit: max_tags,
+            });
         }
         if eof {
             break;
@@ -394,7 +449,11 @@ pub fn format_real(v: f64) -> String {
         return "0.0".into();
     }
     let s = format!("{v}");
-    if s.contains('.') || s.contains('e') || s.contains("inf") || s.contains("NaN") { s } else { format!("{s}.0") }
+    if s.contains('.') || s.contains('e') || s.contains("inf") || s.contains("NaN") {
+        s
+    } else {
+        format!("{s}.0")
+    }
 }
 
 /// Write tags as ASCII DXF (CRLF line ends, codes right-aligned to 3 as is conventional).
@@ -413,7 +472,10 @@ pub fn write_ascii_as(tags: &[Tag], utf8: bool) -> String {
     for t in tags {
         let _ = write!(out, "{:>3}\r\n", t.code);
         match &t.value {
-            Value::Str(s) if utf8 => out.extend(s.chars().map(|c| if matches!(c, '\r' | '\n') { ' ' } else { c })),
+            Value::Str(s) if utf8 => out.extend(
+                s.chars()
+                    .map(|c| if matches!(c, '\r' | '\n') { ' ' } else { c }),
+            ),
             Value::Str(s) => escape_unicode(s, &mut out),
             Value::Real(r) => out.push_str(&format_real(*r)),
             Value::Int(i) => out.push_str(&i.to_string()),
@@ -436,7 +498,9 @@ pub fn write_binary(tags: &[Tag], utf8: bool) -> Vec<u8> {
     let mut out = Vec::with_capacity(BINARY_SENTINEL.len() + tags.len() * 12);
     out.extend_from_slice(BINARY_SENTINEL);
     for t in tags {
-        let Ok(code) = i16::try_from(t.code) else { continue };
+        let Ok(code) = i16::try_from(t.code) else {
+            continue;
+        };
         let code_bytes = code.to_le_bytes();
         match kind_of(t.code) {
             Kind::Str => {
@@ -447,7 +511,10 @@ pub fn write_binary(tags: &[Tag], utf8: bool) -> Vec<u8> {
                 };
                 let mut text = String::with_capacity(s.len());
                 if utf8 {
-                    text.extend(s.chars().map(|c| if matches!(c, '\r' | '\n') { ' ' } else { c }));
+                    text.extend(
+                        s.chars()
+                            .map(|c| if matches!(c, '\r' | '\n') { ' ' } else { c }),
+                    );
                 } else {
                     escape_unicode(&s, &mut text);
                 }
@@ -460,12 +527,18 @@ pub fn write_binary(tags: &[Tag], utf8: bool) -> Vec<u8> {
             }
             Kind::Int16 => {
                 out.extend_from_slice(&code_bytes);
-                let v = t.value.as_i64().clamp(i64::from(i16::MIN), i64::from(i16::MAX));
+                let v = t
+                    .value
+                    .as_i64()
+                    .clamp(i64::from(i16::MIN), i64::from(i16::MAX));
                 out.extend_from_slice(&i16::try_from(v).unwrap_or_default().to_le_bytes());
             }
             Kind::Int32 => {
                 out.extend_from_slice(&code_bytes);
-                let v = t.value.as_i64().clamp(i64::from(i32::MIN), i64::from(i32::MAX));
+                let v = t
+                    .value
+                    .as_i64()
+                    .clamp(i64::from(i32::MIN), i64::from(i32::MAX));
                 out.extend_from_slice(&i32::try_from(v).unwrap_or_default().to_le_bytes());
             }
             Kind::Int64 => {
@@ -496,8 +569,20 @@ pub fn write_binary(tags: &[Tag], utf8: bool) -> Vec<u8> {
 
 /// The bytes of hex text, two digits each; anything that isn't a pair of hex digits is skipped.
 fn hex_bytes(s: &str) -> Vec<u8> {
-    let digits: Vec<u8> = s.bytes().filter_map(|b| char::from(b).to_digit(16).and_then(|d| u8::try_from(d).ok())).collect();
-    digits.as_chunks::<2>().0.iter().map(|[hi, lo]| (hi << 4) | lo).collect()
+    let digits: Vec<u8> = s
+        .bytes()
+        .filter_map(|b| {
+            char::from(b)
+                .to_digit(16)
+                .and_then(|d| u8::try_from(d).ok())
+        })
+        .collect();
+    digits
+        .as_chunks::<2>()
+        .0
+        .iter()
+        .map(|[hi, lo]| (hi << 4) | lo)
+        .collect()
 }
 
 /// Whether `bytes` are a binary DXF file (they start with the binary sentinel).
@@ -535,15 +620,28 @@ pub fn sections(tags: &[Tag]) -> Vec<Section> {
     let mut out = Vec::new();
     let mut i = 0;
     while i < tags.len() {
-        let is_sec = tags.get(i).is_some_and(|t| t.code == 0 && t.str() == "SECTION");
+        let is_sec = tags
+            .get(i)
+            .is_some_and(|t| t.code == 0 && t.str() == "SECTION");
         if is_sec {
-            let name = tags.get(i + 1).filter(|t| t.code == 2).map(Tag::str).unwrap_or_default();
+            let name = tags
+                .get(i + 1)
+                .filter(|t| t.code == 2)
+                .map(Tag::str)
+                .unwrap_or_default();
             let start = i + 2;
             let mut j = start;
-            while j < tags.len() && !(tags.get(j).is_some_and(|t| t.code == 0 && t.str() == "ENDSEC")) {
+            while j < tags.len()
+                && !(tags
+                    .get(j)
+                    .is_some_and(|t| t.code == 0 && t.str() == "ENDSEC"))
+            {
                 j += 1;
             }
-            out.push(Section { name, tags: tags.get(start..j).unwrap_or(&[]).to_vec() });
+            out.push(Section {
+                name,
+                tags: tags.get(start..j).unwrap_or(&[]).to_vec(),
+            });
             i = j + 1;
         } else {
             i += 1;
@@ -657,17 +755,27 @@ mod tests {
             "x\\U+12\u{e9}4",
         ] {
             let t = parse(format!("1\n{s}\n0\nEOF\n").as_bytes()).unwrap();
-            let expect = if s == "\\U+D800\\U+0041" { "\\U+D800A" } else { s };
+            let expect = if s == "\\U+D800\\U+0041" {
+                "\\U+D800A"
+            } else {
+                s
+            };
             assert_eq!(t[0].str(), expect, "{s:?}");
         }
     }
 
     #[test]
     fn writes_non_ascii_as_escapes() {
-        let tags = vec![Tag::s(1, "图号 Ä°ø 😀\r\nend"), Tag::s(1000, "Ø"), Tag::s(0, "EOF")];
+        let tags = vec![
+            Tag::s(1, "图号 Ä°ø 😀\r\nend"),
+            Tag::s(1000, "Ø"),
+            Tag::s(0, "EOF"),
+        ];
         let text = write_ascii(&tags);
         assert!(text.is_ascii());
-        assert!(text.contains("\\U+56FE\\U+53F7 \\U+00C4\\U+00B0\\U+00F8 \\U+D83D\\U+DE00  end\r\n"));
+        assert!(
+            text.contains("\\U+56FE\\U+53F7 \\U+00C4\\U+00B0\\U+00F8 \\U+D83D\\U+DE00  end\r\n")
+        );
         let back = parse(text.as_bytes()).unwrap();
         assert_eq!(back[0].str(), "图号 Ä°ø 😀  end");
         assert_eq!(back[1].str(), "Ø");

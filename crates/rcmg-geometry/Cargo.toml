@@ -1,5 +1,5 @@
 # 由 Xor 单一源码导出；请在源仓库修改。
-"package" = { "name" = "rcmg-geometry", "version" = "0.1.0", "edition" = "2024", "license" = "MIT OR Apache-2.0", "authors" = ["RCMG Contributors"], "rust-version" = "1.94", "description" = "几何基础对象 - Axis、Plane、CoordinateSystem（CAD 专用）", "repository" = "https://github.com/yszhao91/rcmg", "homepage" = "https://github.com/yszhao91/rcmg", "documentation" = "https://docs.rs/rcmg-geometry" }
+"package" = { "name" = "rcmg-geometry", "version" = "0.1.0", "edition" = "2024", "license" = "MIT OR Apache-2.0", "authors" = ["RCMG Contributors"], "rust-version" = "1.94", "description" = "通用二维与三维几何类型、认证谓词、距离及 checked 查询算法", "repository" = "https://github.com/yszhao91/rcmg", "homepage" = "https://github.com/yszhao91/rcmg", "documentation" = "https://docs.rs/rcmg-geometry" }
 "dependencies" = { "rcmg-core" = { "version" = "0.1.0", "path" = "../rcmg-core" }, "rcmg-scalar" = { "version" = "0.1.0", "path" = "../rcmg-scalar" }, "rcmg-traits" = { "version" = "0.1.0", "path" = "../rcmg-traits" }, "serde" = { "version" = "1.0", "optional" = true, "default-features" = false, "features" = ["derive"] } }
 "dev-dependencies" = { "approx" = { "version" = "0.5" } }
 "features" = { "default" = ["std"], "std" = [], "serde" = ["dep:serde", "rcmg-core/serde"] }

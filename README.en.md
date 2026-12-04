@@ -2,9 +2,11 @@
 
 [中文](README.md) · **English**
 
-RCMG is a Rust library of data structures, mathematics and computational geometry: vectors, matrices, spatial indexes, curves, surfaces, meshes, topology and domain computations. Each algorithm belongs to one implementation; Rust callers and language bindings share that kernel.
+RCMG is a Rust library of mathematics, computational geometry and reusable domain kernels: vectors, matrices, spatial indexes, curves, surfaces, meshes, topology, physics simulation and other domain computations. Each capability has one classified owner crate; Rust callers and language bindings share that kernel.
 
 [Documentation and live labs](https://yszhao91.github.io/rcmg/) · [Rust API](https://yszhao91.github.io/rcmg/api/rcmg/index.html) · [Module directory](docs/modules/README.md) · [Examples and verification](docs/examples/README.md) · [GitHub](https://github.com/yszhao91/rcmg)
+
+**Algorithm architecture gate: classify the capability, layer, unique owner, shared contract and domain adapter in RCMG before adding, migrating or filling an implementation.** Xor and other consumers must not create parallel general-purpose algorithms. If the taxonomy does not fit, review and revise the RCMG architecture first. See the [module and ownership rules](ARCHITECTURE.md#goal).
 
 This is a **0.1 development release**. Source, GitHub Pages and the npm WASM preview are public; Rust crates.io packages are still being prepared. Rust consumers can use Git or a local path. Having a module does not certify every algorithm, platform or production workload.
 

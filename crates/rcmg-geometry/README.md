@@ -14,26 +14,26 @@
 | 图元与坐标架 | `Point2/3`、`Segment2/3`、`Triangle2/3`、圆/弧/椭圆/多边形、AABB/OBB、球/圆柱/圆锥/胶囊/环面、平面与坐标系。 | [源码](src/lib.rs) |
 | 精确谓词 | `orient2d_sign`、`orient3d_sign`、`incircle_sign`、`insphere_sign` 返回 `CertifiedPredicate` / `PredicateError`，使用原展开式核。 | [源码](src/certified_predicates.rs) |
 | 线段最近点 | `segment_pair::closest_segment_pair` 与 `closest_segment_pair_checked`；后者给平方距离保守区间/坐标误差，保留退化和近乎平行数值合同。 | [源码](src/segment_pair.rs) |
-| f64 射线 | `ray_query::Ray3`、`ray_aabb`、`ray_sphere`、`ray_plane`、`ray_triangle` 和有预算/来源身份的 `ray_triangle_mesh`。 | [源码](src/ray_query/mod.rs) |
+| f64 射线 | `ray_query::Ray3`、`RayTarget3`、`RayTargetHit`、`RayQueryLimits`、单目标 `ray_aabb`/`ray_sphere`/`ray_plane`/`ray_triangle` 及 `ray_triangle_mesh`。混合批查原子失败，按距离/输入索引排序，并在错误中保留输入索引。 | [源码](src/ray_query/mod.rs) |
 | 选择和裁剪 | `ConvexVolume`、`HalfSpace3`、`ConvexClipRegion` 及凸交顶点；不依赖 UI/App 状态。 | [源码](src/convex_volume.rs) |
 | 拓扑前置查询 | `line_incidence`、线支撑关系、平面架关系、绕数和有向面积；根据原报告区分几何关系与数值拒绝。 | [源码](src/line_support_relation.rs) |
 | 稳定法向/环面 | `triangle_unit_normal_f32` 复用精确子式与缩放范数；`ray_torus` 复用多项式实根核。 | [源码](src/triangle/normal.rs) |
 
 ## 适用边界
 
-- 根导出的 `Ray` 是 f32 便捷类型，`ray_query::Ray3` 是 checked f64 查询类型，二者构造/方向/参数合同不同。
+- 根导出的 `Ray` 是 f32 便捷类型，`ray_query::Ray3` 是 checked f64 查询类型，二者构造/方向/参数合同不同。批查询距离沿用输入坐标单位；Xor 调用链以 m 传入。
 - 距离及其误差证书不等于拓扑相交证书；近乎平行的最近参数可不唯一。
 - 精确谓词判断的是输入浮点数对应的符号，仍有有限性/容量/数值范围合同；不能把 Result 错误解释为未命中。
 - 本库不实现所有图元两两组合，也不因有 Triangle/Polygon 类型便等于任意 BRep 或网格布尔；构造修改由各原 Owner 负责。
 
 ## Rust、FFI 与 Web
 
-Rust：基础和 checked 查询均有真实接口。FFI/Web：segmentClosestPair 直接绑定 checked 最近点；三角化/BVH 演示分别由 mesh/spatial 拥有，不能都计成本库新算法。默认 std；关闭自身 feature 与全依赖 no_std 验证分开。
+Rust：基础和 checked 查询均有真实接口。FFI/Web：segmentClosestPair 直接绑定 checked 最近点；混合图元批查通过 `showcase-ray-batch` 调用原 Rust/WASM 接口；三角化/BVH 演示分别由 mesh/spatial 拥有，不能都计成本库新算法。默认 std；关闭自身 feature 与全依赖 no_std 验证分开。
 
 依赖与 features 以 [Cargo.toml](Cargo.toml) 为准；接入步骤见 [Rust/Web 指南](https://yszhao91.github.io/rcmg/guide.html)。本说明不把版本字段当成 crates.io 已发布证明。
 
 ## 可核验依据
 
-[最近点独立合同](tests/segment_pair_contract.rs)、[谓词数值范围](tests/certified_predicate_range.rs)、[法向尺度合同](tests/triangle_normal_contract.rs)、[基础几何合同](tests/basic_geometry_contract.rs)。这些是实现或测试源码入口，存在测试不等于本次已执行；实际 Native、WASM、Node、浏览器证据按 [示例目录](https://github.com/yszhao91/rcmg/blob/main/docs/examples/catalog.json) 分项记录。没有演示也不等于对应 Rust 能力未实现。
+[最近点独立合同](tests/segment_pair_contract.rs)、[谓词数值范围](tests/certified_predicate_range.rs)、[法向尺度合同](tests/triangle_normal_contract.rs)、[基础几何合同](tests/basic_geometry_contract.rs)、[混合射线批查合同](src/ray_query/targets_tests.rs)。这些是实现或测试源码入口，存在测试不等于本次已执行；实际 Native、WASM、Node、浏览器证据按 [示例目录](https://github.com/yszhao91/rcmg/blob/main/docs/examples/catalog.json) 分项记录。没有演示也不等于对应 Rust 能力未实现。
 
 许可见根 [MIT](https://github.com/yszhao91/rcmg/blob/main/LICENSE-MIT) / [Apache-2.0](https://github.com/yszhao91/rcmg/blob/main/LICENSE-APACHE)；第三方依赖按发布包所附原许可另核。

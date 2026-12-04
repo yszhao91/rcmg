@@ -9,6 +9,7 @@
 | 能力 | 公开类型、行为与数据合同 | 唯一实现入口 |
 | --- | --- | --- |
 | 标量函数 | `Scalar` 组合 `Trig`、`ExpLog`、`Root`、`Round`、`Sign` 等接口；`ApproxEq`、插值和范围映射保留。 | [源码](src/lib.rs) |
+| 通用复数 | `Complex<T>`统一采用num-complex的通用数值类型；实部/虚部同量纲，支持f32/f64等标量；单独使用无需FFT，不新造相同字段的包装。 | [规范导出](src/lib.rs) |
 | 统一容差 | `Tolerance`、`ToleranceError`、`Comparison` 明确长度、相对、角度和参数比较合同。 | [源码](src/tolerance.rs) |
 | 区间 | `Interval64`、`IntervalError` 提供区间运算；非有限、无界和 NaN 行为按原入口处理，不能当成普通 f64 点值。 | [源码](src/interval.rs) |
 | 展开式与符号 | `Expansion64`、`expansion_determinant` 为需要精确浮点符号的算法提供公共核。 | [源码](src/expansion.rs) |
@@ -22,6 +23,8 @@
 - 容差包含不同量纲，不能把所有阈值统一解释为模型长度；算法不替宿主转换米/厘米。
 
 ## Rust、FFI 与 Web
+
+通用复数采用num-complex 0.4.6，默认关闭其std并启用libm，保留Scalar的no_std合同。FFT和完整变换工作区属于Calculus的可选`fft`能力；复数值本身不依赖该后端。
 
 Rust：crate 为 `#![no_std]`，使用 alloc、libm 和 rcmg-traits，并非零依赖。FFI/Web：多项式隔离/采样以及部分几何认证通过原 JS 桥实际使用本库；不代表全部标量方法已有 JS 包装。原生测试、WASM 编译和浏览器用例分别记录。
 

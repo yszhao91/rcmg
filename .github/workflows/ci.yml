@@ -45,6 +45,12 @@ jobs:
           cargo test --locked -p rcmg -p rcmg-ffi --no-default-features --features rcmg/algorithm,rcmg-ffi/javascript --lib
           cargo test --locked --manifest-path examples/oss-rcmg-rust/Cargo.toml
           cargo test --locked -p rcmg --no-default-features --features core --test core_structure_facade
+          cargo check --locked -p rcmg-scalar --lib
+          cargo test --locked -p rcmg-calculus --features fft --test fourier_contract
+          cargo test --locked -p rcmg-calculus --features fft --doc
+          cargo test --locked -p rcmg --no-default-features --features fft --test fourier_facade_contract
+          cargo clippy --locked -p rcmg-calculus -p rcmg-scalar --features rcmg-calculus/fft --all-targets -- -D warnings
+          cargo clippy --locked -p rcmg --no-default-features --features fft --lib -- -D warnings
           cargo test --locked -p rcmg-topo --lib exact_brep::
           cargo clippy --locked -p rcmg-topo --lib -- -D warnings
       - name: Web compile and explicit runtime
@@ -63,6 +69,7 @@ jobs:
           if free < required: raise SystemExit('Insufficient storage for requested build budget')
           PY
           cargo check --locked -p rcmg --no-default-features --features geometry,algorithm,cad --lib --target wasm32-unknown-unknown
+          cargo check --locked -p rcmg-calculus --features fft --lib --target wasm32-unknown-unknown
           cargo build --locked -p rcmg-ffi --features javascript --target wasm32-unknown-unknown
           cargo install wasm-bindgen-cli --version 0.2.118 --locked
           wasm-bindgen target/wasm32-unknown-unknown/debug/rcmg_ffi.wasm --target nodejs --out-dir examples/oss-rcmg-web/pkg-node

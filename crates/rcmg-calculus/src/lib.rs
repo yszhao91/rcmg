@@ -17,6 +17,8 @@ pub mod dae;
 pub mod diff;
 pub mod directional;
 pub mod finite_difference;
+#[cfg(feature = "fft")]
+pub mod fourier;
 pub mod hessian;
 pub mod integrate;
 pub mod ode;

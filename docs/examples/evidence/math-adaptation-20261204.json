@@ -1,0 +1,156 @@
+{
+  "schema": "rcmg.math-adaptation/1",
+  "phase": "local-accepted",
+  "source_baseline": "6f8c87723fa0e28f6817efd711fbaa309d1c2b18",
+  "checks": {
+    "adapt-audio-tests": {
+      "passed": 147,
+      "ignored": 1,
+      "log_sha256": "a2dcc9e8fa5e514ad3cef3b8e1f963644f46b30bfdae2bccd269acccd61d5afa"
+    },
+    "xor-rcmg-type-compat-r4": {
+      "passed": 2,
+      "ignored": 0,
+      "log_sha256": "3815ec23b656a2f486f621a764e784b5c5ffb4f3a7c39c07fffa918beb775de9"
+    },
+    "adapt-fft-final": {
+      "passed": 3,
+      "ignored": 0,
+      "log_sha256": "1c74a755afb8d9d8c24225fa1f9b0c954b995173bb6cfb63907d5b47d80e338c"
+    },
+    "adapt-root-fft": {
+      "passed": 1,
+      "ignored": 0,
+      "log_sha256": "a99e9c5aaf1a31e0ab1f8feb1db74e5657c17e87d8c1af54ce6cbb56553a9cf7"
+    },
+    "adapt-host-clippy": {
+      "status": "passed",
+      "log_sha256": "723ab4810e1c7bd18e9be9e45286f4c7c73fa21bf894dc5c8ebdcafd6875d8aa"
+    },
+    "adapt-owner-clippy": {
+      "status": "passed",
+      "log_sha256": "b0db5df630f3aa85e9f39e23512c0b9fd85f9539dd7874f862e44ddaca511d1b"
+    },
+    "adapt-showcase-clippy": {
+      "status": "passed",
+      "log_sha256": "9661f8126233caa0180ebe9d09c80fcce30be833cd7904cd9dc6feb4a6683efa"
+    },
+    "adapt-fft-wasm": {
+      "status": "passed",
+      "log_sha256": "2ec6a0888bf83de95c5d5985ce6b731efa55e6dda27d53af0c9a2f88c96bace8"
+    }
+  },
+  "showcase": {
+    "cases": 113,
+    "presets": 219,
+    "random_inputs": 904,
+    "registered_families": 74,
+    "native_wasm_sha256": "2a07d117194a04c9a62a47776cae9685c6de32d22b5762f9b0f168e5329b7668",
+    "random_sha256": "3eb1349845349a80f9d548c0770016d62e3b4ed8352995a85e5ef37232cc8b11"
+  },
+  "data_owners": {
+    "complex": "rcmg-scalar",
+    "fourier": "rcmg-calculus",
+    "noise_texture": "rcmg-game",
+    "ray_batch": "rcmg-geometry"
+  },
+  "limitations": [
+    "Public CI, deployment and browser verification remain unverified.",
+    "No dedicated Fourier JS binding or visual example; no end-to-end audio performance claim.",
+    "Spatial consolidation, complete physics world and whole-library method parity remain open."
+  ],
+  "protocols": [
+    {
+      "tool": "xor.math.noise.generate_perlin_texture",
+      "editor_sha256": "85bbffced367b979092129dda2cc1d9b9ed8d35963111b2ab1ee0eedf3f1cf86",
+      "protocol": "2026-07-28",
+      "persistent_recipe_unchanged": true,
+      "project_authors_unchanged": true,
+      "cases": 9,
+      "result_sha256": "b36fcf80605c015aaefb485e1ce0f64a3ac2939dbddb002bdd54d955a6a29b69"
+    },
+    {
+      "tool": "xor.math.geometry.ray_query",
+      "editor_sha256": "85bbffced367b979092129dda2cc1d9b9ed8d35963111b2ab1ee0eedf3f1cf86",
+      "protocol": "2026-07-28",
+      "persistent_recipe_unchanged": true,
+      "project_authors_unchanged": true,
+      "cases": 9,
+      "result_sha256": "36d09b5afc9994227dc5b312c823d28060174d6b5a6b6a298f57765d75815f75"
+    },
+    {
+      "tool": "xor.physics.body.inspect",
+      "editor_sha256": "85bbffced367b979092129dda2cc1d9b9ed8d35963111b2ab1ee0eedf3f1cf86",
+      "protocol": "2026-07-28",
+      "persistent_recipe_unchanged": true,
+      "project_authors_unchanged": true,
+      "cases": 11,
+      "result_sha256": "1275e86795ff44fa8696f6e52497ea56d8903e10af9a0bef04faf7c65ad38a14"
+    },
+    {
+      "tool": "xor.math.curves.polyline",
+      "editor_sha256": "85bbffced367b979092129dda2cc1d9b9ed8d35963111b2ab1ee0eedf3f1cf86",
+      "protocol": "2026-07-28",
+      "persistent_recipe_unchanged": true,
+      "project_authors_unchanged": true,
+      "cases": 8,
+      "result_sha256": "9ae72fec4de5c7b822594cc7f1b4a01e0044bc5c837e54e273dd406c44667f8c"
+    }
+  ],
+  "registry": {
+    "contracts": 6,
+    "strict": "passed",
+    "static_table_move": {
+      "operation": "move exact const table, keep original export and all 74 entries",
+      "table_sha256": "04133ba796642d8dfd27af1bd22ddfeb40498addc0c8032a539dc05ce11b4558",
+      "parent_lines": 245,
+      "registry_lines": 296
+    }
+  },
+  "source_files": [
+    {
+      "path": "Cargo.toml",
+      "sha256": "6150cc9062ebcb06af3eefa34f04f15a3da1975ce82cb22260af30588694f39c"
+    },
+    {
+      "path": "crates/rcmg-calculus/Cargo.toml",
+      "sha256": "f9de65ac527c2e181bfdcebfc902eeecd0aae20875401d6c093717a4cb066069"
+    },
+    {
+      "path": "crates/rcmg-calculus/src/fourier.rs",
+      "sha256": "8c55126a1a57a9667aaf1077fc79af447dd6b50d7b2ea84bcb2c1ed0f0ab95e6"
+    },
+    {
+      "path": "crates/rcmg-calculus/src/fourier/scalar.rs",
+      "sha256": "13bbba383a2b1bd7cfc6ea8e857d36a3928eaa37bca8d70f1877be110db4bc6d"
+    },
+    {
+      "path": "crates/rcmg-calculus/tests/fourier_contract.rs",
+      "sha256": "a46967c08f73d1c42e1217164fab0c3e77fc5921c6a87eaccd76037f6491f39a"
+    },
+    {
+      "path": "tests/fourier_facade_contract.rs",
+      "sha256": "80bb3bab9a6ab4f950b2b0972f7d1f9cf4ce4b7e3cf983a345088f1ce716c023"
+    },
+    {
+      "path": "crates/rcmg-scalar/Cargo.toml",
+      "sha256": "adec7fa4f13dea2cb141fa3d7639cca3e6a02228fcab043ea331bfddf29ccbcc"
+    },
+    {
+      "path": "crates/rcmg-scalar/src/lib.rs",
+      "sha256": "37a1ab4a83f8c37f7c223be9955e7cdfec7781e83e6a4226031264ddaa93a53c"
+    },
+    {
+      "path": "src/architecture/capability.rs",
+      "sha256": "f6296f56b544615e420f29f6e9d6cbc1c3eff2237cdd2496c2d7d99785f23080"
+    },
+    {
+      "path": "src/architecture/capability/registry.rs",
+      "sha256": "d84ed5ea3b1ec9f935d0937f7b994313559ead34e3613402377218554ed95502"
+    },
+    {
+      "path": "src/architecture/boundary.rs",
+      "sha256": "c904e7106a8dda6ca8b8d85f92f9547d7e4dd89b9f531a9b64989d18c75e4e61"
+    }
+  ]
+}

@@ -25,6 +25,7 @@ let _ = matrix;
 | 几何查询 | 射线-三角形/胶囊/圆锥/圆柱/椭球/环面；线段最近点 | 游戏友好的入口；环面等复用公共几何求根核 | [源码](src/intersection.rs) |
 | 动画与运动 | 插值、Dual Quaternion、spring-damper、ballistics、steering | 姿态、平滑与运动计算 | [源码](src/lib.rs) |
 | PCG 与噪声 | `Maze`、`HeightMap`、洞穴/房间生成、noise/sampling | 确定种子的有限程序化数据生成与采样 | [源码](src/pcg.rs) |
+| 噪声纹理 | `noise_texture::generate_perlin_noise_texture`、`PerlinNoiseTextureOptions`、`NoiseTexture` | 有界二维 Perlin fBm 样本生成，按行优先量化为 R8；不承诺周期性或 GPU 上传 | [源码](src/noise_texture/) |
 | 散布 | `DensityField`、`Scatterer`、`InstanceDataGenerator` | 密度/坡度/高度/避让过滤及实例数据生成 | [源码](src/scatter.rs) |
 | 体数据与基础图 | volume、graph、triangle、coordinate、color | 领域数据与计算；公共实现迁移按各 Owner 记录继续核对 | [源码](src/lib.rs) |
 
@@ -38,7 +39,7 @@ let _ = matrix;
 
 ## 示例与平台
 
-当前统一目录没有 Game 独立 Rust example 或 JS 实验室。库中实现和测试可直接查阅；Core 的变换网页演示不应重复登记为 Game 全部能力的验收。
+统一目录包含 Game 的噪声场、R8 噪声纹理与图路径 WASM 实验室；其它库中实现和测试仍须按原合同查阅。单个实验不代表 Game 全部能力验收。
 
 当前没有自定义 Cargo feature。Web 使用时应区分 Rust 编译目标和额外 JS 绑定；这些游戏 API 尚未全部导出到 JS。
 

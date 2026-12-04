@@ -31,6 +31,83 @@ pub fn noise(v: &Value) -> Result<Output, String> {
     ))
 }
 
+/// 原 R8 纹理核的真实字节样本，并以同一像素值显示高度表面。
+pub fn noise_texture(v: &Value) -> Result<Output, String> {
+    use rcmg_game::noise_texture::{
+        NoiseTextureLimits, PerlinNoiseTextureOptions, generate_perlin_noise_texture,
+    };
+
+    let width = count(v, "width", 2, 32)?;
+    let height = count(v, "height", 2, 32)?;
+    let seed = count(v, "seed", 0, 1_000_000)? as u32;
+    let frequency = number(v, "frequency", 0.001, 128.)? as f32;
+    let octaves = count(v, "octaves", 1, 8)? as u32;
+    let lacunarity = number(v, "lacunarity", 1., 4.)? as f32;
+    let persistence = number(v, "persistence", 0., 1.)? as f32;
+    let texture = generate_perlin_noise_texture(
+        PerlinNoiseTextureOptions {
+            width: width as u32,
+            height: height as u32,
+            seed,
+            frequency,
+            octaves,
+            lacunarity,
+            persistence,
+        },
+        NoiseTextureLimits::default(),
+    )
+    .map_err(|error| error.to_string())?;
+
+    let point_at = |x: usize, y: usize| {
+        let pixel = f64::from(texture.pixels[y * width + x]) / 255.0;
+        [
+            x as f64 / (width - 1) as f64,
+            pixel,
+            y as f64 / (height - 1) as f64,
+        ]
+    };
+    let mut triangles = Vec::with_capacity((width - 1) * (height - 1) * 2);
+    for y in 0..height - 1 {
+        for x in 0..width - 1 {
+            let a = point_at(x, y);
+            let b = point_at(x + 1, y);
+            let c = point_at(x + 1, y + 1);
+            let d = point_at(x, y + 1);
+            triangles.push([a, b, c]);
+            triangles.push([a, c, d]);
+        }
+    }
+    let mut lines = (0..height)
+        .map(|y| line((0..width).map(|x| point_at(x, y)).collect(), "#148563"))
+        .collect::<Vec<_>>();
+    lines
+        .extend((0..width).map(|x| line((0..height).map(|y| point_at(x, y)).collect(), "#148563")));
+    let minimum = texture
+        .pixels
+        .iter()
+        .copied()
+        .min()
+        .ok_or_else(|| "Perlin纹理未产生样本".to_owned())?;
+    let maximum = texture.pixels.iter().copied().max().unwrap_or(minimum);
+    Ok(Output::mesh(
+        json!({
+            "width": texture.width,
+            "height": texture.height,
+            "seed": seed,
+            "frequency": frequency,
+            "octaves": octaves,
+            "lacunarity": lacunarity,
+            "persistence": persistence,
+            "r8_min": minimum,
+            "r8_max": maximum,
+            "r8_row_major": texture.pixels,
+            "periodic": false
+        }),
+        triangles,
+        lines,
+    ))
+}
+
 /// 原 Dijkstra 在有向加权图上的最短路；灰线是输入边，绿线是真实路径。
 pub fn graph(v: &Value) -> Result<Output, String> {
     use rcmg_game::graph::{Graph, NodeId, dijkstra};

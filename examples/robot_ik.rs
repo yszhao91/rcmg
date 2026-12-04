@@ -12,25 +12,14 @@ fn main() {
     let mut chain = KinematicChain::new();
 
     // 关节 1：绕 Z 轴旋转，连杆长度 1.0
-    chain.add_joint(Joint::new(
-        JointType::Revolute,
-        XYZ::new(0.0, 0.0, 1.0),
-        1.0,
-    ));
+    // 原 FK 走 DH 变换；必须将连杆长度写入 DH 的 a，而非仅写说明字段 length。
+    chain.add_joint(Joint::from_dh(JointType::Revolute, 1.0, 0.0, 0.0, 0.0));
 
     // 关节 2：绕 Z 轴旋转，连杆长度 1.0
-    chain.add_joint(Joint::new(
-        JointType::Revolute,
-        XYZ::new(0.0, 0.0, 1.0),
-        1.0,
-    ));
+    chain.add_joint(Joint::from_dh(JointType::Revolute, 1.0, 0.0, 0.0, 0.0));
 
     // 关节 3：绕 Z 轴旋转，连杆长度 0.5
-    chain.add_joint(Joint::new(
-        JointType::Revolute,
-        XYZ::new(0.0, 0.0, 1.0),
-        0.5,
-    ));
+    chain.add_joint(Joint::from_dh(JointType::Revolute, 0.5, 0.0, 0.0, 0.0));
 
     println!("机械臂配置：");
     println!("  - 3 个旋转关节（3R）");
@@ -88,7 +77,7 @@ fn main() {
             }
         }
         None => {
-            println!("✗ 未找到解（可能目标超出工作空间）");
+            println!("✗ 当前初值与迭代预算未收敛；不能据此认定目标无解");
             let dist = (target.x.powi(2) + target.y.powi(2) + target.z.powi(2)).sqrt();
             println!("  提示：目标距离原点 {:.2} m，最大可达距离 2.5 m", dist);
         }
@@ -128,7 +117,7 @@ fn main() {
                 );
             }
             None => {
-                println!("✗ 无解");
+                println!("✗ 当前初值与预算未收敛（不等于无解）");
             }
         }
     }

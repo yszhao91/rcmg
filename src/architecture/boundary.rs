@@ -85,7 +85,7 @@ pub const CRATE_BOUNDARIES: &[CrateBoundary] = &[
     boundary(
         "rcmg-calculus",
         Layer::Mathematics,
-        "微积分与自动微分",
+        "微积分、自动微分与频域变换",
         "numerics::calculus",
     ),
     boundary(

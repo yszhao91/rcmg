@@ -134,8 +134,8 @@
         "path": "crates/rcmg-scalar/src/lib.rs"
       },
       "module_doc": "crates/rcmg-scalar/README.md",
-      "data_structures": "Interval64 / Expansion64 / Tolerance",
-      "algorithm_entrypoints": "区间向外算术、polynomial 求根与认证数值",
+      "data_structures": "Complex<T> / Interval64 / Expansion64 / Tolerance",
+      "algorithm_entrypoints": "通用复数、区间向外算术、polynomial 求根与认证数值",
       "example_ids": [
         "web-roots",
         "showcase-interval-arithmetic"
@@ -189,15 +189,15 @@
         "path": "crates/rcmg-calculus/src/lib.rs"
       },
       "module_doc": "crates/rcmg-calculus/README.md",
-      "data_structures": "OdeOptions / OdeSample / OdeSolution / OdeEvent",
-      "algorithm_entrypoints": "finite_difference / integrate / ode / dae / autodiff",
+      "data_structures": "OdeOptions / OdeSample / OdeSolution / OdeEvent / FourierPlan<T> / FftDirection / FourierBudget",
+      "algorithm_entrypoints": "finite_difference / integrate / ode / dae / autodiff / fourier (optional fft feature)",
       "example_ids": [
         "showcase-integration"
       ],
       "gap": "仅所列入口的有限合同；源码/原生/WASM/网页验收分别记录，不表示该库全部算法已展示。",
       "scope": "代表性公开入口导航，不是逐函数能力认证或完整性声明",
-      "limitations": "Fourier/FFT 仍是 Xor 工作树未验收候选，不属于当前独立发行的已交付接口；反向自动微分 tape 尚无公开实现。",
-      "limitations_en": "Fourier/FFT remains an unaccepted Xor working-tree candidate, outside the current independent release. No public reverse-mode autodiff tape is implemented."
+      "limitations": "Fourier/FFT已有f32/f64原生合同与根SDK可选fft接口；WASM编译单独验收，尚无FFT专用JS绑定或可视化示例。反向自动微分tape尚无公开实现。",
+      "limitations_en": "Fourier/FFT has native f32/f64 contracts and an optional root SDK fft feature; WASM compilation is checked separately. No dedicated FFT JS binding or visual example is provided. Reverse-mode autodiff tape is not implemented."
     },
     {
       "id": "rcmg-stats",
@@ -251,7 +251,8 @@
         "segment_pair_checked_measure",
         "segment_pair_measure",
         "rust_consumer",
-        "web_segment_pair"
+        "web_segment_pair",
+        "showcase-ray-batch"
       ],
       "gap": "仅所列入口的有限合同；源码/原生/WASM/网页验收分别记录，不表示该库全部算法已展示。",
       "scope": "代表性公开入口导航，不是逐函数能力认证或完整性声明"
@@ -457,6 +458,7 @@
       "algorithm_entrypoints": "animation / noise / pcg / sampling / ballistics",
       "example_ids": [
         "showcase-noise-field",
+        "showcase-noise-texture",
         "showcase-graph-path"
       ],
       "gap": "仅所列入口的有限合同；源码/原生/WASM/网页验收分别记录，不表示该库全部算法已展示。",
@@ -3260,6 +3262,252 @@
       "navigation_group": "domains"
     },
     {
+      "id": "showcase-noise-texture",
+      "title": "Perlin R8 灰度纹理",
+      "category": "domains",
+      "kind": "web_lab",
+      "source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/cases/procedural.rs"
+      },
+      "source_present": true,
+      "entry_selector": "noise-texture",
+      "modules": [
+        "rcmg-game"
+      ],
+      "support_modules": [
+        "rcmg-core"
+      ],
+      "visual_url": "labs.html#showcase-noise-texture",
+      "checks": {
+        "rust_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/math-adaptation-20261204.json"
+            }
+          ],
+          "scope": "113同源消费者/219预设与904随机输入原生-WASM一致；射线解析oracle与Owner合同单列，不等于公网或所有输入域。"
+        },
+        "rust_native": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/math-adaptation-20261204.json"
+            }
+          ],
+          "scope": "113同源消费者/219预设与904随机输入原生-WASM一致；射线解析oracle与Owner合同单列，不等于公网或所有输入域。"
+        },
+        "wasm_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/math-adaptation-20261204.json"
+            }
+          ],
+          "scope": "113同源消费者/219预设与904随机输入原生-WASM一致；射线解析oracle与Owner合同单列，不等于公网或所有输入域。"
+        },
+        "wasm_run": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/math-adaptation-20261204.json"
+            }
+          ],
+          "scope": "113同源消费者/219预设与904随机输入原生-WASM一致；射线解析oracle与Owner合同单列，不等于公网或所有输入域。"
+        },
+        "visual_interaction": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "尚未核验纹理采样面与输入交互。"
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "尚未发布或核验线上快照。"
+        }
+      },
+      "description": "直接显示原生R8灰度纹理，并用三维曲面查看样本变化；显式种子、行优先、fBm参数与R8量化由RCMG Game唯一实现。 / Native R8 texture and sample surface; deterministic Rust Perlin fBm.",
+      "units": "归一化采样坐标、无量纲 R8 强度 / normalized sample coordinates and unitless R8 intensity",
+      "web_adaptation": "Rust/WASM生成R8样本，Canvas逐像素显示原值；Three.js只显示相同样本的起伏。",
+      "capability_ids": [
+        "GameDomain"
+      ],
+      "runtime": {
+        "kind": "showcase",
+        "case_id": "noise-texture",
+        "presets": {
+          "Broad features": {
+            "width": 24,
+            "height": 18,
+            "seed": 42,
+            "frequency": 2,
+            "octaves": 4,
+            "lacunarity": 2,
+            "persistence": 0.5
+          },
+          "Fine features": {
+            "width": 24,
+            "height": 18,
+            "seed": 72,
+            "frequency": 7,
+            "octaves": 5,
+            "lacunarity": 2,
+            "persistence": 0.45
+          }
+        }
+      },
+      "rust_command": "cargo run --manifest-path examples/showcase/Cargo.toml --bin rcmg-showcase-cli -- noise-texture '<JSON>'",
+      "title_en": "Perlin R8 noise texture",
+      "binding_source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/runtime.rs"
+      },
+      "kernel_sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-game/src/noise_texture/generate.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-game/src/noise_texture/types.rs"
+        }
+      ],
+      "navigation_group": "domains"
+    },
+    {
+      "id": "showcase-ray-batch",
+      "title": "混合图元射线批查",
+      "category": "geometry",
+      "kind": "web_lab",
+      "source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/cases/ray_batch.rs"
+      },
+      "source_present": true,
+      "entry_selector": "ray-batch",
+      "modules": [
+        "rcmg-geometry"
+      ],
+      "support_modules": [
+        "rcmg-core"
+      ],
+      "visual_url": "labs.html#showcase-ray-batch",
+      "checks": {
+        "rust_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/math-adaptation-20261204.json"
+            }
+          ],
+          "scope": "113同源消费者/219预设与904随机输入原生-WASM一致；射线解析oracle与Owner合同单列，不等于公网或所有输入域。"
+        },
+        "rust_native": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/math-adaptation-20261204.json"
+            }
+          ],
+          "scope": "113同源消费者/219预设与904随机输入原生-WASM一致；射线解析oracle与Owner合同单列，不等于公网或所有输入域。"
+        },
+        "wasm_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/math-adaptation-20261204.json"
+            }
+          ],
+          "scope": "113同源消费者/219预设与904随机输入原生-WASM一致；射线解析oracle与Owner合同单列，不等于公网或所有输入域。"
+        },
+        "wasm_run": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/math-adaptation-20261204.json"
+            }
+          ],
+          "scope": "113同源消费者/219预设与904随机输入原生-WASM一致；射线解析oracle与Owner合同单列，不等于公网或所有输入域。"
+        },
+        "visual_interaction": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "尚未核验射线、目标和命中标记的真实交互视图。"
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "尚未发布或核验线上快照。"
+        }
+      },
+      "description": "复用 RCMG 的有界混合图元射线批查；蓝线为单位化射线，红色为命中，等距命中按输入索引稳定排序。 / RCMG bounded mixed-shape ray query; normalized ray, hit markers, and deterministic input-index tie breaks.",
+      "units": "场景位置与距离使用 m / scene positions and distances in m",
+      "web_adaptation": "混合图元求交与排序由 Rust/WASM 原核执行；Three.js 仅显示目标和命中结果。",
+      "capability_ids": [
+        "GeometryAlgorithms"
+      ],
+      "runtime": {
+        "kind": "showcase",
+        "case_id": "ray-batch",
+        "presets": {
+          "Equal-distance tie": {
+            "aabb_near": 6,
+            "sphere_center_z": 6.5,
+            "sphere_radius": 0.5,
+            "triangle_z": 9,
+            "plane_z": 4,
+            "direction_scale": 2,
+            "max_targets": 4
+          },
+          "Different scales": {
+            "aabb_near": 5,
+            "sphere_center_z": 7.25,
+            "sphere_radius": 0.75,
+            "triangle_z": 11,
+            "plane_z": 3,
+            "direction_scale": 0.25,
+            "max_targets": 8
+          },
+          "Origin signed-zero tie": {
+            "aabb_near": 4,
+            "sphere_center_z": 6,
+            "sphere_radius": 1,
+            "triangle_z": 0,
+            "plane_z": 0,
+            "plane_normal_z": -1,
+            "direction_scale": 1,
+            "max_targets": 8
+          }
+        }
+      },
+      "rust_command": "cargo run --manifest-path examples/showcase/Cargo.toml --bin rcmg-showcase-cli -- ray-batch '<JSON>'",
+      "title_en": "Mixed-shape ray batch query",
+      "binding_source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/runtime.rs"
+      },
+      "kernel_sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-geometry/src/ray_query/targets.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-geometry/src/ray_query/intersections.rs"
+        }
+      ],
+      "navigation_group": "queries"
+    },
+    {
       "id": "showcase-polyline-stationing",
       "title": "三维折线站位、截段与等弧长采样",
       "category": "geometry",
@@ -4199,14 +4447,24 @@
           "scope": "2026-12-04 dev：两项解析oracle；物理两预设及首预设8个种子原生-WASM一致；非单位旋转/高度场样本负控与恢复通过。公网、完整世界及性能未验。"
         },
         "visual_interaction": {
-          "status": "not_verified",
-          "evidence": [],
-          "scope": "本节点尚未执行验收；不继承已有积分案例的证据。"
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/physics-data-20261204.json"
+            }
+          ],
+          "scope": "公开34757c2三CI成功；实际Chrome 7组、117入口230预设/585随机、347复制JS及347TS严格检查通过；9文件与同CI制品字节一致。含本例两预设及5随机；仅有限输入，不认证完整世界、其它浏览器或性能。"
         },
         "pages_online": {
-          "status": "not_verified",
-          "evidence": [],
-          "scope": "本节点尚未执行验收；不继承已有积分案例的证据。"
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/physics-data-20261204.json"
+            }
+          ],
+          "scope": "公开34757c2三CI成功；实际Chrome 7组、117入口230预设/585随机、347复制JS及347TS严格检查通过；9文件与同CI制品字节一致。含本例两预设及5随机；仅有限输入，不认证完整世界、其它浏览器或性能。"
         }
       },
       "description": "灰框表示局部范围，绿框表示世界保守范围；修改米制尺寸、位移和单位四元数，直接调用物理Owner校验、变换。高度场保留有符号高度与非方形轴。 / Validated canonical data; local and conservative world bounds, signed rectangular heightfield.",

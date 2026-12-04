@@ -1,6 +1,6 @@
 # rcmg-calculus：微分、积分与有终止报告的动力系统求解
 
-更新：2026-12-03。以下是当前源码入口与合同核对，不是全库完成率或本次重新运行测试的声明。
+更新：2026-12-04。以下是当前源码入口与合同核对，不是全库完成率。
 
 本库有实际有限差分、稀疏前向一/二阶自动微分、积分、RK45 事件定位和 BDF DAE。它不是仅有旧示例中的差分/欧拉框架。
 
@@ -13,8 +13,12 @@
 | 数值积分 | `trapezoidal`、`simpson`、`gauss_legendre_5`、`adaptive_simpson`、`monte_carlo`。这些便捷函数不统一返回 checked 报告。 | [源码](src/integrate.rs) |
 | ODE 与事件 | `solve_rk45`、`OdeOptions`、`OdeEvent`、`EventDirection`、`OdeSolution`、`OdeTermination` 和 `OdeSolveError`。 | [源码](src/ode/mod.rs) |
 | DAE | `solve_bdf`、`DaeSystem`、`DaeLinearSolver` / `DenseDaeLinearSolver`、`BdfOrder` 和 `DaeSolveError`。 | [源码](src/dae/mod.rs) |
+| 可选复数 FFT | `fft` feature 下的 `FourierPlan<f32/f64>`、`FourierScalar`、`FourierBudget`与RCMG自有`FftDirection`；复数统一采用Scalar的`Complex<T>`，不泄漏后端trait。计划及scratch复用、借用输入、正逆不归一化。计算委托RustFFT。 | [源码](src/fourier.rs) |
 
 ## 适用边界
+
+- FFT只接受f32/f64。正向负指数、逆向正指数，往返需除N；非有限值遵循IEEE传播。构造时核对切片布局可表示性，长度不符时不修改输入。预算为元素数，只约束N与常驻scratch，不是第三方planner整体内存上限。
+- `rcmg-scalar::Complex<T>`是无FFT依赖的规范数据；`fourier::Complex`直接再导出同一类型，无复制/转换。根SDK通过`fft` feature公开`numerics::calculus::fourier`。
 
 - 没有当前公开反向模式 tape API；不能根据旧模块注释宣称同时完成前向/反向自动微分。
 - checked 差分需要检查可表示的实际采样步长；函数评估失败与数值范围失败不能返回零导数伪装成功。
@@ -32,6 +36,20 @@ Rust：默认 std。源文件有 no_std 条件声明，但当前依赖含 linalg
 
 许可见根 [MIT](https://github.com/yszhao91/rcmg/blob/main/LICENSE-MIT) / [Apache-2.0](https://github.com/yszhao91/rcmg/blob/main/LICENSE-APACHE)；第三方依赖按发布包所附原许可另核。
 
-## 发行边界
+## FFT 使用与边界 / Optional FFT
 
-Xor 开发树另有尚未纳入本独立发行的 Fourier/FFT 候选；候选实现与已提交发行接口分开记录，本发行不据此声明 FFT feature。
+在 `rcmg-calculus` 依赖中开启 `features = ["fft"]`：
+
+```rust
+use rcmg_calculus::fourier::{Complex, FftDirection, FourierBudget, FourierError, FourierPlan};
+fn main() -> Result<(), FourierError> {
+    let mut samples = vec![Complex::new(1.0_f64, 0.0); 16];
+    let mut plan = FourierPlan::new(16, FftDirection::Forward, FourierBudget::default())?;
+    plan.process(&mut samples)?;
+    Ok(())
+}
+```
+
+2026-12-04 已执行3项独立 DFT/脉冲/预算合同测试、严格 Clippy 和 wasm32 编译。预算限制变换长度与 scratch 元素数，不承诺 RustFFT 内部 planner 的总分配预算；非有限输入按 IEEE 传播。逆变换后须自行除以 N。当前是 Rust/WASM 编译接口，尚无 FFT 专用 JavaScript 绑定或可视化示例。
+
+Enable the `fft` feature on `rcmg-calculus`. Plans reuse scratch storage and borrow the caller's f32/f64 samples. Both directions are unnormalized; divide a round trip by N. Native contract tests and wasm32 compilation are verified, while a dedicated JS binding and visual FFT example remain open.

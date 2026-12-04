@@ -30,15 +30,20 @@ fn main() {
 
     println!("仿真参数：");
     println!("  - 重力加速度：{:.2} m/s²", gravity.y);
-    println!("  - 时间步长：{:.4} s (60 FPS)\n", dt);
+    println!(
+        "  - 时间步长：{:.4} s（每秒 60 个积分步，不代表渲染帧率）",
+        dt
+    );
+    println!("  - 原刚体线性阻尼：{:.4} /s\n", body.linear_damping);
 
     // 仿真自由落体
-    println!("=== 自由落体仿真 ===\n");
+    println!("=== 带原默认阻尼的重力积分 ===\n");
     println!("时间(s) | 高度(m) | 速度(m/s) | 动能(J) | 势能(J) | 总能量(J)");
     println!("--------|---------|-----------|---------|---------|----------");
 
-    let total_time = 1.0; // 仿真 1 秒
-    let steps = (total_time / dt) as usize;
+    let total_time: f32 = 1.0; // 请求仿真 1 秒
+    let steps = (total_time / dt).round() as usize;
+    let actual_time = steps as f32 * dt;
 
     for step in 0..=steps {
         let time = step as f32 * dt;
@@ -63,8 +68,9 @@ fn main() {
     }
 
     // 理论值对比
-    println!("\n=== 理论值对比 ===\n");
-    let t = total_time;
+    println!("\n=== 无阻尼连续解参考（差异包含阻尼与离散步误差）===\n");
+    println!("实际步数：{steps}，实际时间：{actual_time:.6} s");
+    let t = actual_time;
     let v0 = 0.0;
     let h0 = 10.0;
     let g = 9.81;

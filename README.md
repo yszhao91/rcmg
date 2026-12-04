@@ -2,11 +2,13 @@
 
 **中文** · [English](README.en.md)
 
-RCMG 是 Rust 数据结构、数学与计算几何库：从向量、矩阵和空间索引，到曲线、曲面、网格、拓扑及领域计算。各类算法由所属子库维护，Rust 调用与语言绑定共用内核。
+RCMG 是 Rust 数学、计算几何与可复用领域算法内核库：从向量、矩阵和空间索引，到曲线、曲面、网格、拓扑、物理仿真和领域计算。各类能力按分类归属唯一子库，Rust 调用与语言绑定共用内核。
 
 *Rust data structures, mathematics and computational geometry, with native/WASM targets and explicit JavaScript bindings.*
 
 [在线文档与实验](https://yszhao91.github.io/rcmg/) · [Rust API](https://yszhao91.github.io/rcmg/api/rcmg/index.html) · [模块目录](docs/modules/README.md) · [示例与验收目录](docs/examples/README.md) · [GitHub](https://github.com/yszhao91/rcmg)
+
+**算法架构准入：先按 RCMG 分类确定层级、唯一 Owner、公共合同和领域适配，再新增、迁移或补齐实现。** Xor 与其他消费者不得另建通用算法实现；分类不合适时，先审查并修订 RCMG 架构。见[模块化与能力所有权规范](ARCHITECTURE.md#目标)。
 
 当前为 **0.1 开发阶段**。源码、GitHub Pages 与 npm WASM 预览版已公开；Rust crates.io 包仍在发布准备。Rust 可通过 Git 或本地路径接入。现有模块不等于全部算法、平台与生产负载已经验收。
 
@@ -42,6 +44,8 @@ rcmg = { git = "https://github.com/yszhao91/rcmg", default-features = false, fea
 本地相邻仓库可改为 `path = "../rcmg"`。应用应提交自己的 `Cargo.lock`；发布时可将 Git 依赖固定到自己验收过的完整 `rev`。这里不提供尚未发布的 crates.io 版本安装命令。
 
 根包默认 `full`。按需启用时，`math` 包含 `core`，`geometry` 包含 `math`，`algorithm` 包含 `geometry`；领域和平台 feature 见 [Cargo.toml](Cargo.toml)。也可直接依赖需要的子 crate。
+
+复数数据使用 `numerics::scalar::Complex<T>`，不需要FFT后端。可选 `fft` feature开启 `numerics::calculus::fourier` 的f32/f64变换计划，并包含`math`；它不由默认`full`隐式启用。变换方向、长度/scratch元素预算和不归一化约定见[Calculus合同](crates/rcmg-calculus/README.md)。
 
 下面求两条平行线段的最近点与平方距离区间：
 

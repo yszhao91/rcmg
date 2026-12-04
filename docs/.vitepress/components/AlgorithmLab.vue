@@ -10,6 +10,7 @@ import { labGuide, resultFacts } from './lab_guides.mjs';
 import { inputControls } from './lab_controls.mjs';
 import ResidualChart from './ResidualChart.vue';
 import MatrixReceipt from './MatrixReceipt.vue';
+import RasterReceipt from './RasterReceipt.vue';
 
 const props = defineProps({ experiment: { type: Object, required: true } });
 const visual = shallowRef(null), ready = ref(false), busy = ref(false), view = ref('preview'), language = ref('ts');
@@ -143,6 +144,7 @@ onMounted(() => { ready.value = true; run(); });
     <div :id="`panel-${experiment.id}`" class="rcmg-lab-grid" :data-view="view" role="tabpanel"
       :aria-labelledby="`tab-${experiment.id}-${view}`">
       <div v-show="view === 'preview' || view === 'compare'" class="rcmg-preview">
+        <RasterReceipt :summary="visual?.output?.summary" />
         <ScenarioPreview :experiment="experiment" :value="visual" /></div>
       <div v-show="view === 'code' || view === 'compare'" class="rcmg-code-pane">
         <label class="rcmg-code-language">调用语言 / Language <select v-model="language" :disabled="!ready"><option value="ts">TypeScript</option><option value="js">JavaScript</option><option v-if="experiment.kind === 'showcase'" value="rust">Rust · 原计算源码</option></select></label>

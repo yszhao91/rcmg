@@ -5,6 +5,10 @@ mod mesh;
 #[path = "mesh_tests.rs"]
 mod mesh_tests;
 mod ray;
+mod targets;
+#[cfg(test)]
+#[path = "targets_tests.rs"]
+mod targets_tests;
 #[cfg(test)]
 mod tests;
 
@@ -13,3 +17,6 @@ pub use mesh::{
     TriangleMeshRayHit, TriangleMeshRayQueryError, TriangleMeshRayQueryLimits, ray_triangle_mesh,
 };
 pub use ray::{Ray3, RayError, RayHit};
+pub use targets::{
+    RayQueryError, RayQueryLimits, RayTarget3, RayTargetHit, RayTargetKind, ray_query,
+};

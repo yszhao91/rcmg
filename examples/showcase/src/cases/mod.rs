@@ -10,6 +10,7 @@ mod path_stationing;
 mod physics_data;
 mod procedural;
 mod project_plate;
+mod ray_batch;
 mod solids;
 mod spatial;
 mod structures;
@@ -26,11 +27,13 @@ pub fn run(id: &str, input: &Value) -> Result<Output, String> {
         "sat-collision" => constraints::sat(input),
         "solid-boolean" => solids::boolean(input),
         "noise-field" => procedural::noise(input),
+        "noise-texture" => procedural::noise_texture(input),
         "graph-path" => procedural::graph(input),
         "polyline-stationing" => path_stationing::run(input),
         "physics-body-data" => physics_data::run(input),
         "loop-subdivision" => geometry::subdivision(input),
         "nurbs-surface" => geometry::surface(input),
+        "ray-batch" => ray_batch::run(input),
         "simd-lanes" => geometry::simd(input),
         "pointcloud-normal" => domains::normal(input),
         "robot-forward" => domains::robot(input),

@@ -251,6 +251,9 @@ def audit(root: Path, metadata, sources: dict, expected_count=29) -> dict:
 
 
 def main(argv=None):
+    # 独立CLI向管道输出UTF-8 JSON，不随Windows控制台代码页改变中文错误编码。
+    import sys
+    sys.stdout.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path.cwd())
     parser.add_argument("--metadata", type=Path, action="append", required=True)

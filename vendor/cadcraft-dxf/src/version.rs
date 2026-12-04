@@ -21,7 +21,14 @@ pub enum Version {
 
 impl Version {
     /// Every version, oldest first.
-    pub const ALL: [Version; 6] = [Version::R2000, Version::R2004, Version::R2007, Version::R2010, Version::R2013, Version::R2018];
+    pub const ALL: [Version; 6] = [
+        Version::R2000,
+        Version::R2004,
+        Version::R2007,
+        Version::R2010,
+        Version::R2013,
+        Version::R2018,
+    ];
 
     /// The `$ACADVER` code ("AC1032").
     pub fn code(self) -> &'static str {
@@ -51,7 +58,9 @@ impl Version {
     pub fn parse(s: &str) -> Option<Version> {
         let s = s.trim();
         let year = s.strip_prefix(['R', 'r']).unwrap_or(s);
-        Version::ALL.into_iter().find(|v| v.year() == year || v.code().eq_ignore_ascii_case(s))
+        Version::ALL
+            .into_iter()
+            .find(|v| v.year() == year || v.code().eq_ignore_ascii_case(s))
     }
 
     /// The version to save a file of `$ACADVER` `code` in: the same version when CADCraft writes
@@ -59,11 +68,17 @@ impl Version {
     /// the code isn't a version code at all.
     pub fn for_acadver(code: &str) -> Option<Version> {
         let code = code.trim();
-        if let Some(v) = Version::ALL.into_iter().find(|v| v.code().eq_ignore_ascii_case(code)) {
+        if let Some(v) = Version::ALL
+            .into_iter()
+            .find(|v| v.code().eq_ignore_ascii_case(code))
+        {
             return Some(v);
         }
         code.get(..2).filter(|p| p.eq_ignore_ascii_case("AC"))?;
-        let n = code.get(2..).filter(|d| d.bytes().all(|b| b.is_ascii_digit())).and_then(|d| d.parse::<u32>().ok())?;
+        let n = code
+            .get(2..)
+            .filter(|d| d.bytes().all(|b| b.is_ascii_digit()))
+            .and_then(|d| d.parse::<u32>().ok())?;
         Some(match n {
             ..1018 => Version::R2000,
             1018..1021 => Version::R2004,

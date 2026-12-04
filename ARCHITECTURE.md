@@ -15,7 +15,7 @@ RCMG 采用“实现唯一归属、稳定门面访问、领域只做适配、边
 
 | 数据角色 | 原有归属与合理关系 | 必须明确的场景合同 |
 |---|---|---|
-| 标量、向量、矩阵与姿态 | Core/Scalar 的原类型供所有域组合使用 | 精度、量纲、坐标系、角度约定；窄化只在已声明边界发生 |
+| 标量、复数、向量、矩阵与姿态 | Core/Scalar 的原类型供所有域组合使用；复数由Scalar统一采用通用`num-complex::Complex<T>`，不经FFT后端创建第二种类型 | 精度、量纲、坐标系、角度约定；窄化只在已声明边界发生 |
 | 参数曲线、离散点列、曲面与网格 | Geometry/Curve/Surface/Mesh 各管原表示；采样网格从原几何派生 | 开放/闭合、参数域、连续性、采样误差、顶点/属性索引及接缝；UV参数不能默认为米距离 |
 | 顶点/边/环/面/壳/体关系 | Topo 的拓扑引用指向所属几何；实例变换与共享定义分别处理 | 稳定身份、方向、外环/孔环、材料域、关联有效性和修改事务，不能从显示三角猜作者拓扑 |
 | 长度站位、空间索引及其它准备缓存 | 原 Owner 从有效源快照派生，不能成为第二作者 | 缓存覆盖的源版本、借用或复制、修改后失效、内存与查询成本；样本索引只对原快照有效 |
@@ -27,6 +27,13 @@ RCMG 采用“实现唯一归属、稳定门面访问、领域只做适配、边
 本页说明现行模块规则与后续结构规划，不是“全部依赖和实现已通过”的验收清单。机器规则由 [architecture 入口](src/architecture.rs)、[crate 分层规则](src/architecture/boundary.rs)和[能力 Owner 登记](src/architecture/capability.rs)维护；具体 API 查源码与 Rustdoc。示例/平台验收见[统一目录](docs/examples/catalog.json)，历史路线见[专业规划](RCMG_PROFESSIONAL_MATH_ARCHITECTURE.md)。
 
 ## 现行依赖门禁规则
+
+### 复数与频域变换合同（2026-12-04）
+
+- `rcmg-scalar::Complex<T>` 是规范复数入口，直接采用 num-complex 0.4.6 的通用值类型和数学操作；`re/im` 使用同一量纲，数值精度由T决定。Scalar保持no_std，数学函数使用libm；单独使用复数不引入FFT。复用成熟类型，不再自建相同字段/代数的包装。
+- 一维复数频域变换归 Calculus，能力族登记 `FourierTransforms`。`FourierPlan`借用调用方复数切片、独占可复用scratch；方向由RCMG的`FftDirection`定义，正向负指数、逆向正指数，两者不归一化。有限输入可发生IEEE溢出，非有限值遵循传播；长度不符在修改前拒绝。预算只覆盖N/scratch元素数，不能冒充第三方planner总内存上限。
+- `FourierScalar`只接受f32/f64；内部数值后端与其trait保持私有。RustFFT 6.4.1 的 `FftNum` blanket实现约束较宽，不能直接作为RCMG的浮点准入合同。[官方trait](https://docs.rs/rustfft/6.4.1/rustfft/trait.FftNum.html)、[通用复数类型](https://docs.rs/num-complex/0.4.6/num_complex/struct.Complex.html)；两库许可均MIT/Apache-2.0，具体版本以锁和验收记录为准。
+- Xor保留采样率Hz、窗口/尾部、矩形窗及半谱除N的业务适配；FFT正文只有Calculus Owner。`xor-audio`与WASM原生消费者使用同一规范数据，依赖/feature变化、整数负控、往返精度、状态原子性及真实音频消费者分别验收后再登记完成。
 
 | 层 | 职责 | 依赖规则 |
 |---|---|---|

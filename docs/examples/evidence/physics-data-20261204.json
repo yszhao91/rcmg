@@ -2171,6 +2171,210 @@
   "not_verified": [
     "完整物理世界与仿真替代",
     "性能及长尾",
-    "公网与视觉交互待独立提交快照发布"
-  ]
+    "其它浏览器与设备"
+  ],
+  "public_release": {
+    "public_commit": "34757c24fc5c8116a34b5ba3fad0c9802e177602",
+    "source_commit": "a767e5a2a7ab8fcb12e6167cc566260dd93025cf",
+    "site_url": "https://yszhao91.github.io/rcmg/",
+    "ci_run_ids": [
+      47298897500,
+      47298897677,
+      47298897505
+    ],
+    "pages_run_url": "https://github.com/yszhao91/rcmg/actions/runs/47298897505",
+    "all_three_ci_succeeded": true,
+    "ci_cases": 111,
+    "ci_presets": 214,
+    "ci_random_inputs": 888,
+    "archive_artifact_id": 15822459950,
+    "archive_sha256": "f29a2cd5a08eb5ea09f9782a6726fa0296c8a532aea2f3c5f8a1b1f4df62a690",
+    "evidence_artifact_id": 15824251642,
+    "evidence_sha256": "1da61467567747a38538e2008c51c0b7bbadfa8883add7ced9e0ce668600c1a9",
+    "browser_groups": 7,
+    "interactive_cases": 117,
+    "presets": 230,
+    "random_inputs": 585,
+    "copied_js_executions": 347,
+    "typescript": {
+      "status": "passed",
+      "strict": true,
+      "typescript": "5.9.3",
+      "samples": 347
+    },
+    "errors": [],
+    "request_failures": [],
+    "matched_files": [
+      {
+        "path": "index.html",
+        "bytes": 75584,
+        "sha256": "c301851b347faa17e37b1ca428e602a9aa2dfca001a25527de3a110d4712fe00",
+        "online_matches": true
+      },
+      {
+        "path": "labs.html",
+        "bytes": 35749,
+        "sha256": "3f6a6066064a6f1d00fc4e4e4c6a4419129732c2b1e6ee6c79a81ad874d34559",
+        "online_matches": true
+      },
+      {
+        "path": "catalog.html",
+        "bytes": 849357,
+        "sha256": "c5fddb25260968c15e40757b058ce76e295a27ed32b3c20f08d537ae176c4544",
+        "online_matches": true
+      },
+      {
+        "path": "docs/examples/catalog.json",
+        "bytes": 793498,
+        "sha256": "0ec0ae4df67f6dcefb56a099a9c40ceb34340b4921c32faaa855c43077161190",
+        "online_matches": true
+      },
+      {
+        "path": "demos/pkg/rcmg_ffi.js",
+        "bytes": 13472,
+        "sha256": "aa54ce3e85a02d171447272db95a7e436e1a47e5b8484c038f4e78d8e6acd21c",
+        "online_matches": true
+      },
+      {
+        "path": "demos/pkg/rcmg_ffi_bg.wasm",
+        "bytes": 300953,
+        "sha256": "e75e0745affb6c40ddee345b9656c0c55992634eece0d996157493e1eb80b211",
+        "online_matches": true
+      },
+      {
+        "path": "demos/showcase/rcmg_showcase.js",
+        "bytes": 8231,
+        "sha256": "22e66436c69b26e1d5bd5b5c21586733adeeb84f624cd28236a947798540b129",
+        "online_matches": true
+      },
+      {
+        "path": "demos/showcase/rcmg_showcase_bg.wasm",
+        "bytes": 7749634,
+        "sha256": "225f97217fbbe1b41c291a11558898156d80edb959ae2a4ded3db1f1a9afd613",
+        "online_matches": true
+      },
+      {
+        "path": "build.json",
+        "bytes": 1839443,
+        "sha256": "0982228a76fd1481e9e1e2953908d4e66e40ba657f5309015eb877349958118b",
+        "online_matches": true
+      }
+    ],
+    "physics_presets": [
+      {
+        "preset": "Rotated metre box",
+        "input": {
+          "kind": "box",
+          "half_extents_m": [
+            0.5,
+            1,
+            0.25
+          ],
+          "position_m": [
+            2,
+            0,
+            0
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0.7071067811865476,
+            0.7071067811865476
+          ]
+        },
+        "summary": {
+          "contract": "static body validation; conservative AABB; no simulation step",
+          "id": "18446744073709551615",
+          "length_unit": "m",
+          "local_bounds_m": {
+            "max": [
+              0.5,
+              1,
+              0.25
+            ],
+            "min": [
+              -0.5,
+              -1,
+              -0.25
+            ]
+          },
+          "scalar": "f32",
+          "world_bounds_m": {
+            "max": [
+              3.000000238418579,
+              0.5000002384185791,
+              0.25
+            ],
+            "min": [
+              0.9999997615814209,
+              -0.5000002384185791,
+              -0.25
+            ]
+          }
+        }
+      },
+      {
+        "preset": "Signed rectangular heightfield",
+        "input": {
+          "kind": "heightfield",
+          "samples_x": 3,
+          "samples_z": 2,
+          "heights": [
+            -1,
+            0,
+            2,
+            1,
+            0,
+            -2
+          ],
+          "scale_m": [
+            4,
+            3,
+            6
+          ],
+          "position_m": [
+            6,
+            1,
+            0
+          ],
+          "rotation_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "summary": {
+          "contract": "static body validation; conservative AABB; no simulation step",
+          "id": "18446744073709551615",
+          "length_unit": "m",
+          "local_bounds_m": {
+            "max": [
+              2,
+              6,
+              3
+            ],
+            "min": [
+              -2,
+              -6,
+              -3
+            ]
+          },
+          "scalar": "f32",
+          "world_bounds_m": {
+            "max": [
+              8,
+              7,
+              3
+            ],
+            "min": [
+              4,
+              -5,
+              -3
+            ]
+          }
+        }
+      }
+    ]
+  }
 }
