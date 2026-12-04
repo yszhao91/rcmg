@@ -1,7 +1,7 @@
 {
   "source_state": "committed",
-  "source_commit": "71e74900d431ba921c89507dfc951bd8f142f4a5",
-  "base_commit": "71e74900d431ba921c89507dfc951bd8f142f4a5",
+  "source_commit": "0a6f22d203eef8bb6766f9e82deb43d1b47327f1",
+  "base_commit": "0a6f22d203eef8bb6766f9e82deb43d1b47327f1",
   "recipe": {
     "inputs": [
       {
@@ -19768,15 +19768,15 @@
     {
       "source": "rcmg/docs/examples/catalog.json",
       "path": "docs/examples/catalog.json",
-      "source_sha256": "ccc7b6728632a234a207dbe88ae2a75f5c6fa464cfc0c82784c9eb2e6f4912af",
-      "sha256": "ccc7b6728632a234a207dbe88ae2a75f5c6fa464cfc0c82784c9eb2e6f4912af",
+      "source_sha256": "b4dfe0d2e0c7555e6cfb284927a6cadc268192b6e1d1538c7607991ea37b6d18",
+      "sha256": "b4dfe0d2e0c7555e6cfb284927a6cadc268192b6e1d1538c7607991ea37b6d18",
       "transformed": false
     },
     {
       "source": "rcmg/docs/examples/README.md",
       "path": "docs/examples/README.md",
-      "source_sha256": "77db7801d19982e19b4fb7fe8e00d85ab42c5ff7a7ecc75837b4257a0e871c24",
-      "sha256": "77db7801d19982e19b4fb7fe8e00d85ab42c5ff7a7ecc75837b4257a0e871c24",
+      "source_sha256": "057aec4162fcf279c797937bffb03204a483b2ae4b6b7775cf16f653fda9fad9",
+      "sha256": "057aec4162fcf279c797937bffb03204a483b2ae4b6b7775cf16f653fda9fad9",
       "transformed": false
     },
     {
@@ -20587,15 +20587,15 @@
     {
       "source": "rcmg/README.en.md",
       "path": "README.en.md",
-      "source_sha256": "54095958192242cecf00acb74d99c239da93b1be8e768278ddf4f355888e37a9",
-      "sha256": "54095958192242cecf00acb74d99c239da93b1be8e768278ddf4f355888e37a9",
+      "source_sha256": "a7186b659a88d3cb1653e6634b4805f288a6e5994ee029924e7046019139061c",
+      "sha256": "a7186b659a88d3cb1653e6634b4805f288a6e5994ee029924e7046019139061c",
       "transformed": false
     },
     {
       "source": "rcmg/README.md",
       "path": "README.md",
-      "source_sha256": "39ca1a6b0a62ab6323162688adc3887db76012a49f1f2fe65f0f1734a1949320",
-      "sha256": "da45d90b6e9976cee148569e53568ff86c2f07aff8219d612859e61b96827e8e",
+      "source_sha256": "895e0d34d67ca763e57a09eed6312812b7229608201542b259b5c0fbc1cf824b",
+      "sha256": "2c546a4667557cf1b799ab71781635f97dc01556f1f6ca62a4fad20379051fbd",
       "transformed": true
     },
     {

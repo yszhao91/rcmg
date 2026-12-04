@@ -1489,11 +1489,10 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/geometry-online-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-online-r1/manifest.json"
             }
           ],
-          "build_ref": "geometry-online-5f7674b",
-          "scope": "公开5f7674b（来源4df43d72a，Pages47135562732）；实际113例218预设/565随机与重放、331复制JS及TS、15组0错误，9文件同CI字节。只认证此快照的有限输入；后续状态文档更新不算新算法完成，非全库或npm新版。"
+          "scope": "公开64c74b3/Pages47250251246真实Chrome：115例226预设/575随机与重放、341复制JS执行与341TS严格检查、20组通过，10文件与CI同字节。只认证该快照及有限输入，不推断全算法、任意几何或性能完备。"
         },
         "rust_compile": {
           "status": "not_applicable",
@@ -1601,11 +1600,10 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/geometry-online-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-online-r1/manifest.json"
             }
           ],
-          "build_ref": "geometry-online-5f7674b",
-          "scope": "公开5f7674b（来源4df43d72a，Pages47135562732）；实际113例218预设/565随机与重放、331复制JS及TS、15组0错误，9文件同CI字节。只认证此快照的有限输入；后续状态文档更新不算新算法完成，非全库或npm新版。"
+          "scope": "公开64c74b3/Pages47250251246真实Chrome：115例226预设/575随机与重放、341复制JS执行与341TS严格检查、20组通过，10文件与CI同字节。只认证该快照及有限输入，不推断全算法、任意几何或性能完备。"
         },
         "rust_compile": {
           "status": "not_applicable",
@@ -1718,11 +1716,10 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/geometry-online-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-online-r1/manifest.json"
             }
           ],
-          "build_ref": "geometry-online-5f7674b",
-          "scope": "公开5f7674b（来源4df43d72a，Pages47135562732）；实际113例218预设/565随机与重放、331复制JS及TS、15组0错误，9文件同CI字节。只认证此快照的有限输入；后续状态文档更新不算新算法完成，非全库或npm新版。"
+          "scope": "公开64c74b3/Pages47250251246真实Chrome：115例226预设/575随机与重放、341复制JS执行与341TS严格检查、20组通过，10文件与CI同字节。只认证该快照及有限输入，不推断全算法、任意几何或性能完备。"
         }
       },
       "description": "列主序 Mat4<f64> × XYZW，保留 w，不自动透视除法。",
@@ -1822,11 +1819,10 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/geometry-online-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-online-r1/manifest.json"
             }
           ],
-          "build_ref": "geometry-online-5f7674b",
-          "scope": "公开5f7674b（来源4df43d72a，Pages47135562732）；实际113例218预设/565随机与重放、331复制JS及TS、15组0错误，9文件同CI字节。只认证此快照的有限输入；后续状态文档更新不算新算法完成，非全库或npm新版。"
+          "scope": "公开64c74b3/Pages47250251246真实Chrome：115例226预设/575随机与重放、341复制JS执行与341TS严格检查、20组通过，10文件与CI同字节。只认证该快照及有限输入，不推断全算法、任意几何或性能完备。"
         }
       },
       "description": "NurbsCurve<f64> 三次 clamped 单位权重表示，参数采样复用原核。",
@@ -1928,11 +1924,10 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/geometry-online-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-online-r1/manifest.json"
             }
           ],
-          "build_ref": "geometry-online-5f7674b",
-          "scope": "公开5f7674b（来源4df43d72a，Pages47135562732）；实际113例218预设/565随机与重放、331复制JS及TS、15组0错误，9文件同CI字节。只认证此快照的有限输入；后续状态文档更新不算新算法完成，非全库或npm新版。"
+          "scope": "公开64c74b3/Pages47250251246真实Chrome：115例226预设/575随机与重放、341复制JS执行与341TS严格检查、20组通过，10文件与CI同字节。只认证该快照及有限输入，不推断全算法、任意几何或性能完备。"
         }
       },
       "description": "原 AABB/BvhIndex 的构建和区域查询，数据传输使用 f64，原核为可精确往返的有界 f32；显示 XY 投影，Z 同样参与判定。",
@@ -2038,11 +2033,10 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/geometry-online-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-online-r1/manifest.json"
             }
           ],
-          "build_ref": "geometry-online-5f7674b",
-          "scope": "公开5f7674b（来源4df43d72a，Pages47135562732）；实际113例218预设/565随机与重放、331复制JS及TS、15组0错误，9文件同CI字节。只认证此快照的有限输入；后续状态文档更新不算新算法完成，非全库或npm新版。"
+          "scope": "公开64c74b3/Pages47250251246真实Chrome：115例226预设/575随机与重放、341复制JS执行与341TS严格检查、20组通过，10文件与CI同字节。只认证该快照及有限输入，不推断全算法、任意几何或性能完备。"
         }
       },
       "description": "原 Polynomial64/实根隔离；显示区间、残差、重数与受限终止，图样本也由原核返回。",
@@ -2154,11 +2148,10 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/geometry-online-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-online-r1/manifest.json"
             }
           ],
-          "build_ref": "geometry-online-5f7674b",
-          "scope": "公开5f7674b（来源4df43d72a，Pages47135562732）；实际113例218预设/565随机与重放、331复制JS及TS、15组0错误，9文件同CI字节。只认证此快照的有限输入；后续状态文档更新不算新算法完成，非全库或npm新版。"
+          "scope": "公开64c74b3/Pages47250251246真实Chrome：115例226预设/575随机与重放、341复制JS执行与341TS严格检查、20组通过，10文件与CI同字节。只认证该快照及有限输入，不推断全算法、任意几何或性能完备。"
         }
       },
       "description": "输入3×3列主序矩阵和右端向量，比较绿色Ax与红色b并报告残差；奇异矩阵明确拒绝。 / Column-major 3×3 LU solve; compare Ax with b and inspect the residual. Singular matrices are rejected.",
@@ -2302,11 +2295,10 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/geometry-online-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-online-r1/manifest.json"
             }
           ],
-          "build_ref": "geometry-online-5f7674b",
-          "scope": "公开5f7674b（来源4df43d72a，Pages47135562732）；实际113例218预设/565随机与重放、331复制JS及TS、15组0错误，9文件同CI字节。只认证此快照的有限输入；后续状态文档更新不算新算法完成，非全库或npm新版。"
+          "scope": "公开64c74b3/Pages47250251246真实Chrome：115例226预设/575随机与重放、341复制JS执行与341TS严格检查、20组通过，10文件与CI同字节。只认证该快照及有限输入，不推断全算法、任意几何或性能完备。"
         }
       },
       "description": "改变区间与分段数，比较梯形、Simpson和五点Gauss积分与x²的解析积分。蓝线为被积函数，绿线为区间。 / Compare three original quadrature kernels against the analytic integral of x².",
@@ -2423,11 +2415,10 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/geometry-online-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-online-r1/manifest.json"
             }
           ],
-          "build_ref": "geometry-online-5f7674b",
-          "scope": "公开5f7674b（来源4df43d72a，Pages47135562732）；实际113例218预设/565随机与重放、331复制JS及TS、15组0错误，9文件同CI字节。只认证此快照的有限输入；后续状态文档更新不算新算法完成，非全库或npm新版。"
+          "scope": "公开64c74b3/Pages47250251246真实Chrome：115例226预设/575随机与重放、341复制JS执行与341TS严格检查、20组通过，10文件与CI同字节。只认证该快照及有限输入，不推断全算法、任意几何或性能完备。"
         }
       },
       "description": "修改均值和标准差观察蓝色概率密度曲线，返回原Box–Muller核的固定均匀输入样本；不是随机数发生器或统计质量认证。 / PDF and fixed-input Box–Muller samples, not RNG certification.",
@@ -2541,11 +2532,10 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/geometry-online-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-online-r1/manifest.json"
             }
           ],
-          "build_ref": "geometry-online-5f7674b",
-          "scope": "公开5f7674b（来源4df43d72a，Pages47135562732）；实际113例218预设/565随机与重放、331复制JS及TS、15组0错误，9文件同CI字节。只认证此快照的有限输入；后续状态文档更新不算新算法完成，非全库或npm新版。"
+          "scope": "公开64c74b3/Pages47250251246真实Chrome：115例226预设/575随机与重放、341复制JS执行与341TS严格检查、20组通过，10文件与CI同字节。只认证该快照及有限输入，不推断全算法、任意几何或性能完备。"
         }
       },
       "description": "原Tensor执行2×2矩阵乘法，查看形状、输入和乘积；立柱高度是乘积元素。 / Original Tensor matmul on bounded 2×2 inputs; bars display the actual product entries.",
@@ -2679,11 +2669,10 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/geometry-online-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-online-r1/manifest.json"
             }
           ],
-          "build_ref": "geometry-online-5f7674b",
-          "scope": "公开5f7674b（来源4df43d72a，Pages47135562732）；实际113例218预设/565随机与重放、331复制JS及TS、15组0错误，9文件同CI字节。只认证此快照的有限输入；后续状态文档更新不算新算法完成，非全库或npm新版。"
+          "scope": "公开64c74b3/Pages47250251246真实Chrome：115例226预设/575随机与重放、341复制JS执行与341TS严格检查、20组通过，10文件与CI同字节。只认证该快照及有限输入，不推断全算法、任意几何或性能完备。"
         }
       },
       "description": "修改起点、目标、步长和迭代预算，绿线记录原梯度回调实际访问的点；返回误差，不把旧API的返回自动当作收敛。 / Actual gradient-descent trajectory and target error; legacy return values are not convergence reports.",
@@ -2818,11 +2807,10 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/geometry-online-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-online-r1/manifest.json"
             }
           ],
-          "build_ref": "geometry-online-5f7674b",
-          "scope": "公开5f7674b（来源4df43d72a，Pages47135562732）；实际113例218预设/565随机与重放、331复制JS及TS、15组0错误，9文件同CI字节。只认证此快照的有限输入；后续状态文档更新不算新算法完成，非全库或npm新版。"
+          "scope": "公开64c74b3/Pages47250251246真实Chrome：115例226预设/575随机与重放、341复制JS执行与341TS严格检查、20组通过，10文件与CI同字节。只认证该快照及有限输入，不推断全算法、任意几何或性能完备。"
         }
       },
       "description": "修改偏置、上界和迭代预算，绿柱显示真实解变量；保留残差、互补违反量和converged状态，预算耗尽不算成功收敛。 / Inspect real variables, residual, complementarity violation and convergence, including budget exhaustion.",
@@ -2953,11 +2941,10 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/geometry-online-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-online-r1/manifest.json"
             }
           ],
-          "build_ref": "geometry-online-5f7674b",
-          "scope": "公开5f7674b（来源4df43d72a，Pages47135562732）；实际113例218预设/565随机与重放、331复制JS及TS、15组0错误，9文件同CI字节。只认证此快照的有限输入；后续状态文档更新不算新算法完成，非全库或npm新版。"
+          "scope": "公开64c74b3/Pages47250251246真实Chrome：115例226预设/575随机与重放、341复制JS执行与341TS严格检查、20组通过，10文件与CI同字节。只认证该快照及有限输入，不推断全算法、任意几何或性能完备。"
         }
       },
       "description": "蓝色固定矩形、红色移动矩形、绿色分离后位置；修改偏移和尺寸，查看原SAT的碰撞、穿透深度和最小平移向量。 / Original SAT detection and minimum translation vector for convex rectangles.",
@@ -3078,11 +3065,10 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/geometry-online-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-online-r1/manifest.json"
             }
           ],
-          "build_ref": "geometry-online-5f7674b",
-          "scope": "公开5f7674b（来源4df43d72a，Pages47135562732）；实际113例218预设/565随机与重放、331复制JS及TS、15组0错误，9文件同CI字节。只认证此快照的有限输入；后续状态文档更新不算新算法完成，非全库或npm新版。"
+          "scope": "公开64c74b3/Pages47250251246真实Chrome：115例226预设/575随机与重放、341复制JS执行与341TS严格检查、20组通过，10文件与CI同字节。只认证该快照及有限输入，不推断全算法、任意几何或性能完备。"
         }
       },
       "description": "灰线为两个输入闭合盒，中性色实体为原核的并、交、差或异或结果；可旋转查看切口，保留三角数与拓扑重建诊断。仅此闭合网格范围，不代表任意精确曲面布尔。 / Closed mesh union/intersection/difference/XOR; grey inputs, neutral-shaded output. Not arbitrary B-Rep certification.",
@@ -3226,11 +3212,10 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/geometry-online-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-online-r1/manifest.json"
             }
           ],
-          "build_ref": "geometry-online-5f7674b",
-          "scope": "公开5f7674b（来源4df43d72a，Pages47135562732）；实际113例218预设/565随机与重放、331复制JS及TS、15组0错误，9文件同CI字节。只认证此快照的有限输入；后续状态文档更新不算新算法完成，非全库或npm新版。"
+          "scope": "公开64c74b3/Pages47250251246真实Chrome：115例226预设/575随机与重放、341复制JS执行与341TS严格检查、20组通过，10文件与CI同字节。只认证该快照及有限输入，不推断全算法、任意几何或性能完备。"
         }
       },
       "description": "修改种子、频率和采样尺寸，绿色网格显示原Perlin核实际返回的高度；不宣称无缝周期纹理。 / Actual Perlin field samples; seed, frequency and bounded resolution are editable. Not seamless texture certification.",
@@ -3346,11 +3331,10 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/geometry-online-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-online-r1/manifest.json"
             }
           ],
-          "build_ref": "geometry-online-5f7674b",
-          "scope": "公开5f7674b（来源4df43d72a，Pages47135562732）；实际113例218预设/565随机与重放、331复制JS及TS、15组0错误，9文件同CI字节。只认证此快照的有限输入；后续状态文档更新不算新算法完成，非全库或npm新版。"
+          "scope": "公开64c74b3/Pages47250251246真实Chrome：115例226预设/575随机与重放、341复制JS执行与341TS严格检查、20组通过，10文件与CI同字节。只认证该快照及有限输入，不推断全算法、任意几何或性能完备。"
         }
       },
       "description": "灰线为有向图连接，绿线为原Dijkstra返回路径；修改桥接边费用观察最短路切换和总费用。 / Grey graph connections and the original Dijkstra route in green; change bridge cost to reroute.",
@@ -3462,11 +3446,10 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/geometry-online-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-online-r1/manifest.json"
             }
           ],
-          "build_ref": "geometry-online-5f7674b",
-          "scope": "公开5f7674b（来源4df43d72a，Pages47135562732）；实际113例218预设/565随机与重放、331复制JS及TS、15组0错误，9文件同CI字节。只认证此快照的有限输入；后续状态文档更新不算新算法完成，非全库或npm新版。"
+          "scope": "公开64c74b3/Pages47250251246真实Chrome：115例226预设/575随机与重放、341复制JS执行与341TS严格检查、20组通过，10文件与CI同字节。只认证该快照及有限输入，不推断全算法、任意几何或性能完备。"
         }
       },
       "description": "从开边界两三角形方形出发，修改迭代次数，查看原checked Loop细分返回的网格、顶点和三角数；不是封闭实体建模。 / Checked Loop subdivision of an open indexed square, with actual mesh counts and geometry.",
@@ -3580,11 +3563,10 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/geometry-online-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-online-r1/manifest.json"
             }
           ],
-          "build_ref": "geometry-online-5f7674b",
-          "scope": "公开5f7674b（来源4df43d72a，Pages47135562732）；实际113例218预设/565随机与重放、331复制JS及TS、15组0错误，9文件同CI字节。只认证此快照的有限输入；后续状态文档更新不算新算法完成，非全库或npm新版。"
+          "scope": "公开64c74b3/Pages47250251246真实Chrome：115例226预设/575随机与重放、341复制JS执行与341TS严格检查、20组通过，10文件与CI同字节。只认证该快照及有限输入，不推断全算法、任意几何或性能完备。"
         }
       },
       "description": "修改中心控制点高度与显示采样数，查看原二次NURBS曲面和中心点；显示线网是固定参数采样，不冒充自适应剖分或曲面求交。 / Original quadratic NURBS evaluation, not adaptive tessellation or surface intersection.",
@@ -3699,11 +3681,10 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/geometry-online-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-online-r1/manifest.json"
             }
           ],
-          "build_ref": "geometry-online-5f7674b",
-          "scope": "公开5f7674b（来源4df43d72a，Pages47135562732）；实际113例218预设/565随机与重放、331复制JS及TS、15组0错误，9文件同CI字节。只认证此快照的有限输入；后续状态文档更新不算新算法完成，非全库或npm新版。"
+          "scope": "公开64c74b3/Pages47250251246真实Chrome：115例226预设/575随机与重放、341复制JS执行与341TS严格检查、20组通过，10文件与CI同字节。只认证该快照及有限输入，不推断全算法、任意几何或性能完备。"
         }
       },
       "description": "输入两个四通道向量，原F32x4计算加法和乘法，柱高对应乘积。WASM使用原标量后端，不宣称硬件SIMD加速。 / Original F32x4 lane arithmetic; the WASM path uses the library scalar backend.",
@@ -3837,11 +3818,10 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/geometry-online-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-online-r1/manifest.json"
             }
           ],
-          "build_ref": "geometry-online-5f7674b",
-          "scope": "公开5f7674b（来源4df43d72a，Pages47135562732）；实际113例218预设/565随机与重放、331复制JS及TS、15组0错误，9文件同CI字节。只认证此快照的有限输入；后续状态文档更新不算新算法完成，非全库或npm新版。"
+          "scope": "公开64c74b3/Pages47250251246真实Chrome：115例226预设/575随机与重放、341复制JS执行与341TS严格检查、20组通过，10文件与CI同字节。只认证该快照及有限输入，不推断全算法、任意几何或性能完备。"
         }
       },
       "description": "修改平面坡度，蓝线显示原点集边界，绿线为checked PCA返回的法线；法线正负方向未定。 / Checked PCA normal from actual planar points; the normal sign is undetermined.",
@@ -3955,11 +3935,10 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/geometry-online-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-online-r1/manifest.json"
             }
           ],
-          "build_ref": "geometry-online-5f7674b",
-          "scope": "公开5f7674b（来源4df43d72a，Pages47135562732）；实际113例218预设/565随机与重放、331复制JS及TS、15组0错误，9文件同CI字节。只认证此快照的有限输入；后续状态文档更新不算新算法完成，非全库或npm新版。"
+          "scope": "公开64c74b3/Pages47250251246真实Chrome：115例226预设/575随机与重放、341复制JS执行与341TS严格检查、20组通过，10文件与CI同字节。只认证该快照及有限输入，不推断全算法、任意几何或性能完备。"
         }
       },
       "description": "修改三节连杆长度和转角，折线显示原DH正运动学求得的关节位置与末端；不把正运动学当作完整IK或碰撞规划。 / Original DH forward kinematics; not a complete IK or collision planner.",
@@ -4090,11 +4069,10 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/geometry-online-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-online-r1/manifest.json"
             }
           ],
-          "build_ref": "geometry-online-5f7674b",
-          "scope": "公开5f7674b（来源4df43d72a，Pages47135562732）；实际113例218预设/565随机与重放、331复制JS及TS、15组0错误，9文件同CI字节。只认证此快照的有限输入；后续状态文档更新不算新算法完成，非全库或npm新版。"
+          "scope": "公开64c74b3/Pages47250251246真实Chrome：115例226预设/575随机与重放、341复制JS执行与341TS严格检查、20组通过，10文件与CI同字节。只认证该快照及有限输入，不推断全算法、任意几何或性能完备。"
         }
       },
       "description": "修改重力、步长、阻尼和步数，绿线绘制原刚体积分的高度-时间曲线，并保留速度与最终位置。 / Original rigid-body force integration; height versus time, final position and velocity.",
@@ -4214,11 +4192,10 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/geometry-online-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-online-r1/manifest.json"
             }
           ],
-          "build_ref": "geometry-online-5f7674b",
-          "scope": "公开5f7674b（来源4df43d72a，Pages47135562732）；实际113例218预设/565随机与重放、331复制JS及TS、15组0错误，9文件同CI字节。只认证此快照的有限输入；后续状态文档更新不算新算法完成，非全库或npm新版。"
+          "scope": "公开64c74b3/Pages47250251246真实Chrome：115例226预设/575随机与重放、341复制JS执行与341TS严格检查、20组通过，10文件与CI同字节。只认证该快照及有限输入，不推断全算法、任意几何或性能完备。"
         }
       },
       "description": "修改目标、比例和微分增益，原PID输出力并驱动原刚体；绿线为位置-时间轨迹，红线为目标。积分增益在此案例固定为0。 / Original PID force output drives the original body; green trajectory, red target, fixed zero integral gain.",
@@ -4336,11 +4313,10 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/geometry-online-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-online-r1/manifest.json"
             }
           ],
-          "build_ref": "geometry-online-5f7674b",
-          "scope": "公开5f7674b（来源4df43d72a，Pages47135562732）；实际113例218预设/565随机与重放、331复制JS及TS、15组0错误，9文件同CI字节。只认证此快照的有限输入；后续状态文档更新不算新算法完成，非全库或npm新版。"
+          "scope": "公开64c74b3/Pages47250251246真实Chrome：115例226预设/575随机与重放、341复制JS执行与341TS严格检查、20组通过，10文件与CI同字节。只认证该快照及有限输入，不推断全算法、任意几何或性能完备。"
         }
       },
       "description": "修改矩形宽高和拉伸距离，查看原try_extrude的实际三角网格与体量；此API示例不是完整B-Rep或XDM编辑流程。 / Original profile extrusion mesh, not a full B-Rep or XDM editing workflow.",
@@ -4458,11 +4434,10 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/geometry-online-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-online-r1/manifest.json"
             }
           ],
-          "build_ref": "geometry-online-5f7674b",
-          "scope": "公开5f7674b（来源4df43d72a，Pages47135562732）；实际113例218预设/565随机与重放、331复制JS及TS、15组0错误，9文件同CI字节。只认证此快照的有限输入；后续状态文档更新不算新算法完成，非全库或npm新版。"
+          "scope": "公开64c74b3/Pages47250251246真实Chrome：115例226预设/575随机与重放、341复制JS执行与341TS严格检查、20组通过，10文件与CI同字节。只认证该快照及有限输入，不推断全算法、任意几何或性能完备。"
         }
       },
       "description": "修改墙长、高和厚度，原IfcWall/QuantitySummary计算面积、体积并展示墙体；不宣称完整IFC几何导入。 / Original wall quantities and summary with a display extrusion, not complete IFC geometry import.",
@@ -4577,11 +4552,10 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/geometry-online-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-online-r1/manifest.json"
             }
           ],
-          "build_ref": "geometry-online-5f7674b",
-          "scope": "公开5f7674b（来源4df43d72a，Pages47135562732）；实际113例218预设/565随机与重放、331复制JS及TS、15组0错误，9文件同CI字节。只认证此快照的有限输入；后续状态文档更新不算新算法完成，非全库或npm新版。"
+          "scope": "公开64c74b3/Pages47250251246真实Chrome：115例226预设/575随机与重放、341复制JS执行与341TS严格检查、20组通过，10文件与CI同字节。只认证该快照及有限输入，不推断全算法、任意几何或性能完备。"
         }
       },
       "description": "原并查集执行路径压缩、按大小合并和分量大小查询；节点同色表示原返回的同一根，灰线为输入连接。 / Original path compression and size-weighted union; returned roots, sizes and successful merges.",
@@ -4722,11 +4696,10 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/geometry-online-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-online-r1/manifest.json"
             }
           ],
-          "build_ref": "geometry-online-5f7674b",
-          "scope": "公开5f7674b（来源4df43d72a，Pages47135562732）；实际113例218预设/565随机与重放、331复制JS及TS、15组0错误，9文件同CI字节。只认证此快照的有限输入；后续状态文档更新不算新算法完成，非全库或npm新版。"
+          "scope": "公开64c74b3/Pages47250251246真实Chrome：115例226预设/575随机与重放、341复制JS执行与341TS严格检查、20组通过，10文件与CI同字节。只认证该快照及有限输入，不推断全算法、任意几何或性能完备。"
         }
       },
       "description": "原结构创建检查点、继续合并、回滚并查询原根。比较保存、回滚前和回滚后的分量数，预览显示恢复后的连接。 / Original snapshot, union and rollback with before/after component counts.",
@@ -4877,11 +4850,10 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/geometry-online-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-online-r1/manifest.json"
             }
           ],
-          "build_ref": "geometry-online-5f7674b",
-          "scope": "公开5f7674b（来源4df43d72a，Pages47135562732）；实际113例218预设/565随机与重放、331复制JS及TS、15组0错误，9文件同CI字节。只认证此快照的有限输入；后续状态文档更新不算新算法完成，非全库或npm新版。"
+          "scope": "公开64c74b3/Pages47250251246真实Chrome：115例226预设/575随机与重放、341复制JS执行与341TS严格检查、20组通过，10文件与CI同字节。只认证该快照及有限输入，不推断全算法、任意几何或性能完备。"
         }
       },
       "description": "输入有向边，原Kahn与SCC返回可执行前缀和真实环；环的下游不误标为环，前缀不冒充完整成功。灰线仅表示连接，方向以输入边和回执为准。 / Original topological prefix and SCC; downstream nodes are not false cycle members.",
@@ -5030,11 +5002,10 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/geometry-online-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-online-r1/manifest.json"
             }
           ],
-          "build_ref": "geometry-online-5f7674b",
-          "scope": "公开5f7674b（来源4df43d72a，Pages47135562732）；实际113例218预设/565随机与重放、331复制JS及TS、15组0错误，9文件同CI字节。只认证此快照的有限输入；后续状态文档更新不算新算法完成，非全库或npm新版。"
+          "scope": "公开64c74b3/Pages47250251246真实Chrome：115例226预设/575随机与重放、341复制JS执行与341TS严格检查、20组通过，10文件与CI同字节。只认证该快照及有限输入，不推断全算法、任意几何或性能完备。"
         }
       },
       "description": "原Arena插入、读取、删除并复用槽；显示旧/新generation、活动数和槽数。旧句柄不会因槽复用而重新有效。灰色旧值，绿色活动值。 / Original allocation/removal/reuse; stale handles remain invalid.",
@@ -5160,11 +5131,10 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/geometry-online-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-online-r1/manifest.json"
             }
           ],
-          "build_ref": "geometry-online-5f7674b",
-          "scope": "公开5f7674b（来源4df43d72a，Pages47135562732）；实际113例218预设/565随机与重放、331复制JS及TS、15组0错误，9文件同CI字节。只认证此快照的有限输入；后续状态文档更新不算新算法完成，非全库或npm新版。"
+          "scope": "公开64c74b3/Pages47250251246真实Chrome：115例226预设/575随机与重放、341复制JS执行与341TS严格检查、20组通过，10文件与CI同字节。只认证该快照及有限输入，不推断全算法、任意几何或性能完备。"
         }
       },
       "description": "原段树登记半开区间[start,end)，通过原DFS和回滚端口产生每个离散位置的活动项；绿线为活动项数量，回执保留完整ID及最终恢复状态。 / Original half-open interval traversal and transactional rollback.",
@@ -5306,11 +5276,10 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/geometry-online-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-online-r1/manifest.json"
             }
           ],
-          "build_ref": "geometry-online-5f7674b",
-          "scope": "公开5f7674b（来源4df43d72a，Pages47135562732）；实际113例218预设/565随机与重放、331复制JS及TS、15组0错误，9文件同CI字节。只认证此快照的有限输入；后续状态文档更新不算新算法完成，非全库或npm新版。"
+          "scope": "公开64c74b3/Pages47250251246真实Chrome：115例226预设/575随机与重放、341复制JS执行与341TS严格检查、20组通过，10文件与CI同字节。只认证该快照及有限输入，不推断全算法、任意几何或性能完备。"
         }
       },
       "description": "原离线动态连通组合时间段树与回滚并查集；演示增边、删边、多重边与按操作时刻查询。绿线1=连通/0=不连通；非法删除显式拒绝。 / Original time-sensitive connectivity, removals and multiedges.",
@@ -5484,11 +5453,10 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/geometry-online-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-online-r1/manifest.json"
             }
           ],
-          "build_ref": "geometry-online-5f7674b",
-          "scope": "公开5f7674b（来源4df43d72a，Pages47135562732）；实际113例218预设/565随机与重放、331复制JS及TS、15组0错误，9文件同CI字节。只认证此快照的有限输入；后续状态文档更新不算新算法完成，非全库或npm新版。"
+          "scope": "公开64c74b3/Pages47250251246真实Chrome：115例226预设/575随机与重放、341复制JS执行与341TS严格检查、20组通过，10文件与CI同字节。只认证该快照及有限输入，不推断全算法、任意几何或性能完备。"
         }
       },
       "description": "原COO排序/合并重复项并压缩为CSR，再执行原稀疏矩阵向量乘法与CSC转换；查看真实offset/index/value数组和绿线Ax，保留f64输入。 / Original compression, duplicate coalescing, matvec and CSC conversion with exact returned storage.",
@@ -5659,11 +5627,10 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/geometry-online-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-online-r1/manifest.json"
             }
           ],
-          "build_ref": "geometry-online-5f7674b",
-          "scope": "公开5f7674b（来源4df43d72a，Pages47135562732）；实际113例218预设/565随机与重放、331复制JS及TS、15组0错误，9文件同CI字节。只认证此快照的有限输入；后续状态文档更新不算新算法完成，非全库或npm新版。"
+          "scope": "公开64c74b3/Pages47250251246真实Chrome：115例226预设/575随机与重放、341复制JS执行与341TS严格检查、20组通过，10文件与CI同字节。只认证该快照及有限输入，不推断全算法、任意几何或性能完备。"
         }
       },
       "description": "原Interval64执行向外舍入加减乘除和交集，三条绿线按顺序表示和、差、积区间；除数跨零明确报告该操作拒绝，不能把空值当作成功数值。 / Original outward-rounded interval arithmetic; zero-crossing division remains an explicit domain rejection.",
@@ -5790,11 +5757,10 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/geometry-online-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-online-r1/manifest.json"
             }
           ],
-          "build_ref": "geometry-online-5f7674b",
-          "scope": "公开5f7674b（来源4df43d72a，Pages47135562732）；实际113例218预设/565随机与重放、331复制JS及TS、15组0错误，9文件同CI字节。只认证此快照的有限输入；后续状态文档更新不算新算法完成，非全库或npm新版。"
+          "scope": "公开64c74b3/Pages47250251246真实Chrome：115例226预设/575随机与重放、341复制JS执行与341TS严格检查、20组通过，10文件与CI同字节。只认证该快照及有限输入，不推断全算法、任意几何或性能完备。"
         }
       },
       "description": "KD树近邻与重平衡：原索引实际执行，橙色为查询，绿色为返回命中；数值保留原返回类型。 / KD-tree neighbours and rebalance: original backend results, original IDs and coordinate type; display only, no JS query kernel.",
@@ -5935,11 +5901,10 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/geometry-online-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-online-r1/manifest.json"
             }
           ],
-          "build_ref": "geometry-online-5f7674b",
-          "scope": "公开5f7674b（来源4df43d72a，Pages47135562732）；实际113例218预设/565随机与重放、331复制JS及TS、15组0错误，9文件同CI字节。只认证此快照的有限输入；后续状态文档更新不算新算法完成，非全库或npm新版。"
+          "scope": "公开64c74b3/Pages47250251246真实Chrome：115例226预设/575随机与重放、341复制JS执行与341TS严格检查、20组通过，10文件与CI同字节。只认证该快照及有限输入，不推断全算法、任意几何或性能完备。"
         }
       },
       "description": "VP树精确度量近邻：原索引实际执行，橙色为查询，绿色为返回命中；数值保留原返回类型。 / VP-tree exact metric neighbours: original backend results, original IDs and coordinate type; display only, no JS query kernel.",
@@ -6080,11 +6045,10 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/geometry-online-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-online-r1/manifest.json"
             }
           ],
-          "build_ref": "geometry-online-5f7674b",
-          "scope": "公开5f7674b（来源4df43d72a，Pages47135562732）；实际113例218预设/565随机与重放、331复制JS及TS、15组0错误，9文件同CI字节。只认证此快照的有限输入；后续状态文档更新不算新算法完成，非全库或npm新版。"
+          "scope": "公开64c74b3/Pages47250251246真实Chrome：115例226预设/575随机与重放、341复制JS执行与341TS严格检查、20组通过，10文件与CI同字节。只认证该快照及有限输入，不推断全算法、任意几何或性能完备。"
         }
       },
       "description": "Packed R树静态范围：原索引实际执行，橙色为查询，绿色为返回命中；数值保留原返回类型。 / Packed R-tree static range: original backend results, original IDs and coordinate type; display only, no JS query kernel.",
@@ -6238,11 +6202,10 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/geometry-online-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-online-r1/manifest.json"
             }
           ],
-          "build_ref": "geometry-online-5f7674b",
-          "scope": "公开5f7674b（来源4df43d72a，Pages47135562732）；实际113例218预设/565随机与重放、331复制JS及TS、15组0错误，9文件同CI字节。只认证此快照的有限输入；后续状态文档更新不算新算法完成，非全库或npm新版。"
+          "scope": "公开64c74b3/Pages47250251246真实Chrome：115例226预设/575随机与重放、341复制JS执行与341TS严格检查、20组通过，10文件与CI同字节。只认证该快照及有限输入，不推断全算法、任意几何或性能完备。"
         }
       },
       "description": "原LBVH保留叶候选，再由原AABB相交核完成此例窄相；分别显示原候选和确认的重叠。 / Original LBVH leaf candidates stay visible; original AABB intersection refines overlaps. A broad-phase candidate is not an exact shape hit.",
@@ -6396,11 +6359,10 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/geometry-online-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-online-r1/manifest.json"
             }
           ],
-          "build_ref": "geometry-online-5f7674b",
-          "scope": "公开5f7674b（来源4df43d72a，Pages47135562732）；实际113例218预设/565随机与重放、331复制JS及TS、15组0错误，9文件同CI字节。只认证此快照的有限输入；后续状态文档更新不算新算法完成，非全库或npm新版。"
+          "scope": "公开64c74b3/Pages47250251246真实Chrome：115例226预设/575随机与重放、341复制JS执行与341TS严格检查、20组通过，10文件与CI同字节。只认证该快照及有限输入，不推断全算法、任意几何或性能完备。"
         }
       },
       "description": "动态AABB树移动与删除：原索引实际执行，橙色为查询，绿色为返回命中；数值保留原返回类型。 / Dynamic AABB tree move and delete: original backend results, original IDs and coordinate type; display only, no JS query kernel.",
@@ -6562,11 +6524,10 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/geometry-online-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-online-r1/manifest.json"
             }
           ],
-          "build_ref": "geometry-online-5f7674b",
-          "scope": "公开5f7674b（来源4df43d72a，Pages47135562732）；实际113例218预设/565随机与重放、331复制JS及TS、15组0错误，9文件同CI字节。只认证此快照的有限输入；后续状态文档更新不算新算法完成，非全库或npm新版。"
+          "scope": "公开64c74b3/Pages47250251246真实Chrome：115例226预设/575随机与重放、341复制JS执行与341TS严格检查、20组通过，10文件与CI同字节。只认证该快照及有限输入，不推断全算法、任意几何或性能完备。"
         }
       },
       "description": "R星树增量范围：原索引实际执行，橙色为查询，绿色为返回命中；数值保留原返回类型。 / R-star tree incremental range: original backend results, original IDs and coordinate type; display only, no JS query kernel.",
@@ -6728,11 +6689,10 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/geometry-online-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-online-r1/manifest.json"
             }
           ],
-          "build_ref": "geometry-online-5f7674b",
-          "scope": "公开5f7674b（来源4df43d72a，Pages47135562732）；实际113例218预设/565随机与重放、331复制JS及TS、15组0错误，9文件同CI字节。只认证此快照的有限输入；后续状态文档更新不算新算法完成，非全库或npm新版。"
+          "scope": "公开64c74b3/Pages47250251246真实Chrome：115例226预设/575随机与重放、341复制JS执行与341TS严格检查、20组通过，10文件与CI同字节。只认证该快照及有限输入，不推断全算法、任意几何或性能完备。"
         }
       },
       "description": "松散八叉树范围与更新：原索引实际执行，橙色为查询，绿色为返回命中；数值保留原返回类型。 / Loose octree range and updates: original backend results, original IDs and coordinate type; display only, no JS query kernel.",
@@ -6894,11 +6854,10 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/geometry-online-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-online-r1/manifest.json"
             }
           ],
-          "build_ref": "geometry-online-5f7674b",
-          "scope": "公开5f7674b（来源4df43d72a，Pages47135562732）；实际113例218预设/565随机与重放、331复制JS及TS、15组0错误，9文件同CI字节。只认证此快照的有限输入；后续状态文档更新不算新算法完成，非全库或npm新版。"
+          "scope": "公开64c74b3/Pages47250251246真实Chrome：115例226预设/575随机与重放、341复制JS执行与341TS严格检查、20组通过，10文件与CI同字节。只认证该快照及有限输入，不推断全算法、任意几何或性能完备。"
         }
       },
       "description": "均匀网格移动与删除：原索引实际执行，橙色为查询，绿色为返回命中；数值保留原返回类型。 / Uniform grid move and delete: original backend results, original IDs and coordinate type; display only, no JS query kernel.",
@@ -7060,11 +7019,10 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/geometry-online-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-online-r1/manifest.json"
             }
           ],
-          "build_ref": "geometry-online-5f7674b",
-          "scope": "公开5f7674b（来源4df43d72a，Pages47135562732）；实际113例218预设/565随机与重放、331复制JS及TS、15组0错误，9文件同CI字节。只认证此快照的有限输入；后续状态文档更新不算新算法完成，非全库或npm新版。"
+          "scope": "公开64c74b3/Pages47250251246真实Chrome：115例226预设/575随机与重放、341复制JS执行与341TS严格检查、20组通过，10文件与CI同字节。只认证该快照及有限输入，不推断全算法、任意几何或性能完备。"
         }
       },
       "description": "扫描裁剪碰撞宽相：原索引实际执行，橙色为查询，绿色为返回命中；数值保留原返回类型。 / Sweep-and-prune broad phase: original backend results, original IDs and coordinate type; display only, no JS query kernel.",
@@ -7226,11 +7184,10 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/geometry-online-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-online-r1/manifest.json"
             }
           ],
-          "build_ref": "geometry-online-5f7674b",
-          "scope": "公开5f7674b（来源4df43d72a，Pages47135562732）；实际113例218预设/565随机与重放、331复制JS及TS、15组0错误，9文件同CI字节。只认证此快照的有限输入；后续状态文档更新不算新算法完成，非全库或npm新版。"
+          "scope": "公开64c74b3/Pages47250251246真实Chrome：115例226预设/575随机与重放、341复制JS执行与341TS严格检查、20组通过，10文件与CI同字节。只认证该快照及有限输入，不推断全算法、任意几何或性能完备。"
         }
       },
       "description": "Morton量化与空间排序：原索引实际执行，橙色为查询，绿色为返回命中；数值保留原返回类型。 / Morton quantization and spatial ordering: original backend results, original IDs and coordinate type; display only, no JS query kernel.",
@@ -7373,11 +7330,10 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/geometry-online-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-online-r1/manifest.json"
             }
           ],
-          "build_ref": "geometry-online-5f7674b",
-          "scope": "公开5f7674b（来源4df43d72a，Pages47135562732）；实际113例218预设/565随机与重放、331复制JS及TS、15组0错误，9文件同CI字节。只认证此快照的有限输入；后续状态文档更新不算新算法完成，非全库或npm新版。"
+          "scope": "公开64c74b3/Pages47250251246真实Chrome：115例226预设/575随机与重放、341复制JS执行与341TS严格检查、20组通过，10文件与CI同字节。只认证该快照及有限输入，不推断全算法、任意几何或性能完备。"
         }
       },
       "description": "闭区间树点刺与重叠：原索引实际执行，橙色为查询，绿色为返回命中；数值保留原返回类型。 / Closed interval tree stabbing and overlap: original backend results, original IDs and coordinate type; display only, no JS query kernel.",
@@ -7508,11 +7464,10 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/geometry-online-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-online-r1/manifest.json"
             }
           ],
-          "build_ref": "geometry-online-5f7674b",
-          "scope": "公开5f7674b（来源4df43d72a，Pages47135562732）；实际113例218预设/565随机与重放、331复制JS及TS、15组0错误，9文件同CI字节。只认证此快照的有限输入；后续状态文档更新不算新算法完成，非全库或npm新版。"
+          "scope": "公开64c74b3/Pages47250251246真实Chrome：115例226预设/575随机与重放、341复制JS执行与341TS严格检查、20组通过，10文件与CI同字节。只认证该快照及有限输入，不推断全算法、任意几何或性能完备。"
         }
       },
       "description": "事件日历取消与重排：原索引实际执行，橙色为查询，绿色为返回命中；数值保留原返回类型。 / Event calendar cancellation and rescheduling: original backend results, original IDs and coordinate type; display only, no JS query kernel.",
@@ -7648,11 +7603,10 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/geometry-online-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-online-r1/manifest.json"
             }
           ],
-          "build_ref": "geometry-online-5f7674b",
-          "scope": "公开5f7674b（来源4df43d72a，Pages47135562732）；实际113例218预设/565随机与重放、331复制JS及TS、15组0错误，9文件同CI字节。只认证此快照的有限输入；后续状态文档更新不算新算法完成，非全库或npm新版。"
+          "scope": "公开64c74b3/Pages47250251246真实Chrome：115例226预设/575随机与重放、341复制JS执行与341TS严格检查、20组通过，10文件与CI同字节。只认证该快照及有限输入，不推断全算法、任意几何或性能完备。"
         }
       },
       "description": "原几何约束求解：前后几何、实际残差、剩余参数自由度、原算法与终止原因。 / Real geometric solve: before/after geometry, residuals, parameter DOF, actual methods and termination.",
@@ -7784,11 +7738,10 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/geometry-online-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-online-r1/manifest.json"
             }
           ],
-          "build_ref": "geometry-online-5f7674b",
-          "scope": "公开5f7674b（来源4df43d72a，Pages47135562732）；实际113例218预设/565随机与重放、331复制JS及TS、15组0错误，9文件同CI字节。只认证此快照的有限输入；后续状态文档更新不算新算法完成，非全库或npm新版。"
+          "scope": "公开64c74b3/Pages47250251246真实Chrome：115例226预设/575随机与重放、341复制JS执行与341TS严格检查、20组通过，10文件与CI同字节。只认证该快照及有限输入，不推断全算法、任意几何或性能完备。"
         }
       },
       "description": "原几何约束求解：前后几何、实际残差、剩余参数自由度、原算法与终止原因。 / Real geometric solve: before/after geometry, residuals, parameter DOF, actual methods and termination.",
@@ -7920,11 +7873,10 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/geometry-online-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-online-r1/manifest.json"
             }
           ],
-          "build_ref": "geometry-online-5f7674b",
-          "scope": "公开5f7674b（来源4df43d72a，Pages47135562732）；实际113例218预设/565随机与重放、331复制JS及TS、15组0错误，9文件同CI字节。只认证此快照的有限输入；后续状态文档更新不算新算法完成，非全库或npm新版。"
+          "scope": "公开64c74b3/Pages47250251246真实Chrome：115例226预设/575随机与重放、341复制JS执行与341TS严格检查、20组通过，10文件与CI同字节。只认证该快照及有限输入，不推断全算法、任意几何或性能完备。"
         }
       },
       "description": "原几何约束求解：前后几何、实际残差、剩余参数自由度、原算法与终止原因。 / Real geometric solve: before/after geometry, residuals, parameter DOF, actual methods and termination.",
@@ -8056,11 +8008,10 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/geometry-online-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-online-r1/manifest.json"
             }
           ],
-          "build_ref": "geometry-online-5f7674b",
-          "scope": "公开5f7674b（来源4df43d72a，Pages47135562732）；实际113例218预设/565随机与重放、331复制JS及TS、15组0错误，9文件同CI字节。只认证此快照的有限输入；后续状态文档更新不算新算法完成，非全库或npm新版。"
+          "scope": "公开64c74b3/Pages47250251246真实Chrome：115例226预设/575随机与重放、341复制JS执行与341TS严格检查、20组通过，10文件与CI同字节。只认证该快照及有限输入，不推断全算法、任意几何或性能完备。"
         }
       },
       "description": "原几何约束求解：前后几何、实际残差、剩余参数自由度、原算法与终止原因。 / Real geometric solve: before/after geometry, residuals, parameter DOF, actual methods and termination.",
@@ -8218,11 +8169,10 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/geometry-online-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-online-r1/manifest.json"
             }
           ],
-          "build_ref": "geometry-online-5f7674b",
-          "scope": "公开5f7674b（来源4df43d72a，Pages47135562732）；实际113例218预设/565随机与重放、331复制JS及TS、15组0错误，9文件同CI字节。只认证此快照的有限输入；后续状态文档更新不算新算法完成，非全库或npm新版。"
+          "scope": "公开64c74b3/Pages47250251246真实Chrome：115例226预设/575随机与重放、341复制JS执行与341TS严格检查、20组通过，10文件与CI同字节。只认证该快照及有限输入，不推断全算法、任意几何或性能完备。"
         }
       },
       "description": "原几何约束求解：前后几何、实际残差、剩余参数自由度、原算法与终止原因。 / Real geometric solve: before/after geometry, residuals, parameter DOF, actual methods and termination.",
@@ -8380,11 +8330,10 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/geometry-online-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-online-r1/manifest.json"
             }
           ],
-          "build_ref": "geometry-online-5f7674b",
-          "scope": "公开5f7674b（来源4df43d72a，Pages47135562732）；实际113例218预设/565随机与重放、331复制JS及TS、15组0错误，9文件同CI字节。只认证此快照的有限输入；后续状态文档更新不算新算法完成，非全库或npm新版。"
+          "scope": "公开64c74b3/Pages47250251246真实Chrome：115例226预设/575随机与重放、341复制JS执行与341TS严格检查、20组通过，10文件与CI同字节。只认证该快照及有限输入，不推断全算法、任意几何或性能完备。"
         }
       },
       "description": "原几何约束求解：前后几何、实际残差、剩余参数自由度、原算法与终止原因。 / Real geometric solve: before/after geometry, residuals, parameter DOF, actual methods and termination.",
@@ -8516,11 +8465,10 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/geometry-online-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-online-r1/manifest.json"
             }
           ],
-          "build_ref": "geometry-online-5f7674b",
-          "scope": "公开5f7674b（来源4df43d72a，Pages47135562732）；实际113例218预设/565随机与重放、331复制JS及TS、15组0错误，9文件同CI字节。只认证此快照的有限输入；后续状态文档更新不算新算法完成，非全库或npm新版。"
+          "scope": "公开64c74b3/Pages47250251246真实Chrome：115例226预设/575随机与重放、341复制JS执行与341TS严格检查、20组通过，10文件与CI同字节。只认证该快照及有限输入，不推断全算法、任意几何或性能完备。"
         }
       },
       "description": "原几何约束求解：前后几何、实际残差、剩余参数自由度、原算法与终止原因。 / Real geometric solve: before/after geometry, residuals, parameter DOF, actual methods and termination.",
@@ -8691,11 +8639,10 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/geometry-online-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-online-r1/manifest.json"
             }
           ],
-          "build_ref": "geometry-online-5f7674b",
-          "scope": "公开5f7674b（来源4df43d72a，Pages47135562732）；实际113例218预设/565随机与重放、331复制JS及TS、15组0错误，9文件同CI字节。只认证此快照的有限输入；后续状态文档更新不算新算法完成，非全库或npm新版。"
+          "scope": "公开64c74b3/Pages47250251246真实Chrome：115例226预设/575随机与重放、341复制JS执行与341TS严格检查、20组通过，10文件与CI同字节。只认证该快照及有限输入，不推断全算法、任意几何或性能完备。"
         }
       },
       "description": "原几何约束求解：前后几何、实际残差、剩余参数自由度、原算法与终止原因。 / Real geometric solve: before/after geometry, residuals, parameter DOF, actual methods and termination.",
@@ -8827,11 +8774,10 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/geometry-online-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-online-r1/manifest.json"
             }
           ],
-          "build_ref": "geometry-online-5f7674b",
-          "scope": "公开5f7674b（来源4df43d72a，Pages47135562732）；实际113例218预设/565随机与重放、331复制JS及TS、15组0错误，9文件同CI字节。只认证此快照的有限输入；后续状态文档更新不算新算法完成，非全库或npm新版。"
+          "scope": "公开64c74b3/Pages47250251246真实Chrome：115例226预设/575随机与重放、341复制JS执行与341TS严格检查、20组通过，10文件与CI同字节。只认证该快照及有限输入，不推断全算法、任意几何或性能完备。"
         }
       },
       "description": "原几何约束求解：前后几何、实际残差、剩余参数自由度、原算法与终止原因。 / Real geometric solve: before/after geometry, residuals, parameter DOF, actual methods and termination.",
@@ -8963,11 +8909,10 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/geometry-online-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-online-r1/manifest.json"
             }
           ],
-          "build_ref": "geometry-online-5f7674b",
-          "scope": "公开5f7674b（来源4df43d72a，Pages47135562732）；实际113例218预设/565随机与重放、331复制JS及TS、15组0错误，9文件同CI字节。只认证此快照的有限输入；后续状态文档更新不算新算法完成，非全库或npm新版。"
+          "scope": "公开64c74b3/Pages47250251246真实Chrome：115例226预设/575随机与重放、341复制JS执行与341TS严格检查、20组通过，10文件与CI同字节。只认证该快照及有限输入，不推断全算法、任意几何或性能完备。"
         }
       },
       "description": "原几何约束求解：前后几何、实际残差、剩余参数自由度、原算法与终止原因。 / Real geometric solve: before/after geometry, residuals, parameter DOF, actual methods and termination.",
@@ -9099,11 +9044,10 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/geometry-online-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-online-r1/manifest.json"
             }
           ],
-          "build_ref": "geometry-online-5f7674b",
-          "scope": "公开5f7674b（来源4df43d72a，Pages47135562732）；实际113例218预设/565随机与重放、331复制JS及TS、15组0错误，9文件同CI字节。只认证此快照的有限输入；后续状态文档更新不算新算法完成，非全库或npm新版。"
+          "scope": "公开64c74b3/Pages47250251246真实Chrome：115例226预设/575随机与重放、341复制JS执行与341TS严格检查、20组通过，10文件与CI同字节。只认证该快照及有限输入，不推断全算法、任意几何或性能完备。"
         }
       },
       "description": "原几何约束求解：前后几何、实际残差、剩余参数自由度、原算法与终止原因。 / Real geometric solve: before/after geometry, residuals, parameter DOF, actual methods and termination.",
@@ -9235,11 +9179,10 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/geometry-online-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-online-r1/manifest.json"
             }
           ],
-          "build_ref": "geometry-online-5f7674b",
-          "scope": "公开5f7674b（来源4df43d72a，Pages47135562732）；实际113例218预设/565随机与重放、331复制JS及TS、15组0错误，9文件同CI字节。只认证此快照的有限输入；后续状态文档更新不算新算法完成，非全库或npm新版。"
+          "scope": "公开64c74b3/Pages47250251246真实Chrome：115例226预设/575随机与重放、341复制JS执行与341TS严格检查、20组通过，10文件与CI同字节。只认证该快照及有限输入，不推断全算法、任意几何或性能完备。"
         }
       },
       "description": "原几何约束求解：前后几何、实际残差、剩余参数自由度、原算法与终止原因。 / Real geometric solve: before/after geometry, residuals, parameter DOF, actual methods and termination.",
@@ -9384,11 +9327,10 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/geometry-online-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-online-r1/manifest.json"
             }
           ],
-          "build_ref": "geometry-online-5f7674b",
-          "scope": "公开5f7674b（来源4df43d72a，Pages47135562732）；实际113例218预设/565随机与重放、331复制JS及TS、15组0错误，9文件同CI字节。只认证此快照的有限输入；后续状态文档更新不算新算法完成，非全库或npm新版。"
+          "scope": "公开64c74b3/Pages47250251246真实Chrome：115例226预设/575随机与重放、341复制JS执行与341TS严格检查、20组通过，10文件与CI同字节。只认证该快照及有限输入，不推断全算法、任意几何或性能完备。"
         }
       },
       "description": "原几何约束求解：前后几何、实际残差、剩余参数自由度、原算法与终止原因。 / Real geometric solve: before/after geometry, residuals, parameter DOF, actual methods and termination.",
@@ -9520,11 +9462,10 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/geometry-online-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-online-r1/manifest.json"
             }
           ],
-          "build_ref": "geometry-online-5f7674b",
-          "scope": "公开5f7674b（来源4df43d72a，Pages47135562732）；实际113例218预设/565随机与重放、331复制JS及TS、15组0错误，9文件同CI字节。只认证此快照的有限输入；后续状态文档更新不算新算法完成，非全库或npm新版。"
+          "scope": "公开64c74b3/Pages47250251246真实Chrome：115例226预设/575随机与重放、341复制JS执行与341TS严格检查、20组通过，10文件与CI同字节。只认证该快照及有限输入，不推断全算法、任意几何或性能完备。"
         }
       },
       "description": "原几何约束求解：前后几何、实际残差、剩余参数自由度、原算法与终止原因。 / Real geometric solve: before/after geometry, residuals, parameter DOF, actual methods and termination.",
@@ -9656,11 +9597,10 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/geometry-online-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-online-r1/manifest.json"
             }
           ],
-          "build_ref": "geometry-online-5f7674b",
-          "scope": "公开5f7674b（来源4df43d72a，Pages47135562732）；实际113例218预设/565随机与重放、331复制JS及TS、15组0错误，9文件同CI字节。只认证此快照的有限输入；后续状态文档更新不算新算法完成，非全库或npm新版。"
+          "scope": "公开64c74b3/Pages47250251246真实Chrome：115例226预设/575随机与重放、341复制JS执行与341TS严格检查、20组通过，10文件与CI同字节。只认证该快照及有限输入，不推断全算法、任意几何或性能完备。"
         }
       },
       "description": "原几何约束求解：前后几何、实际残差、剩余参数自由度、原算法与终止原因。 / Real geometric solve: before/after geometry, residuals, parameter DOF, actual methods and termination.",
@@ -9792,11 +9732,10 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/geometry-online-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-online-r1/manifest.json"
             }
           ],
-          "build_ref": "geometry-online-5f7674b",
-          "scope": "公开5f7674b（来源4df43d72a，Pages47135562732）；实际113例218预设/565随机与重放、331复制JS及TS、15组0错误，9文件同CI字节。只认证此快照的有限输入；后续状态文档更新不算新算法完成，非全库或npm新版。"
+          "scope": "公开64c74b3/Pages47250251246真实Chrome：115例226预设/575随机与重放、341复制JS执行与341TS严格检查、20组通过，10文件与CI同字节。只认证该快照及有限输入，不推断全算法、任意几何或性能完备。"
         }
       },
       "description": "原几何约束求解：前后几何、实际残差、剩余参数自由度、原算法与终止原因。 / Real geometric solve: before/after geometry, residuals, parameter DOF, actual methods and termination.",
@@ -9928,11 +9867,10 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/geometry-online-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-online-r1/manifest.json"
             }
           ],
-          "build_ref": "geometry-online-5f7674b",
-          "scope": "公开5f7674b（来源4df43d72a，Pages47135562732）；实际113例218预设/565随机与重放、331复制JS及TS、15组0错误，9文件同CI字节。只认证此快照的有限输入；后续状态文档更新不算新算法完成，非全库或npm新版。"
+          "scope": "公开64c74b3/Pages47250251246真实Chrome：115例226预设/575随机与重放、341复制JS执行与341TS严格检查、20组通过，10文件与CI同字节。只认证该快照及有限输入，不推断全算法、任意几何或性能完备。"
         }
       },
       "description": "原几何约束求解：前后几何、实际残差、剩余参数自由度、原算法与终止原因。 / Real geometric solve: before/after geometry, residuals, parameter DOF, actual methods and termination.",
@@ -10064,11 +10002,10 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/geometry-online-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-online-r1/manifest.json"
             }
           ],
-          "build_ref": "geometry-online-5f7674b",
-          "scope": "公开5f7674b（来源4df43d72a，Pages47135562732）；实际113例218预设/565随机与重放、331复制JS及TS、15组0错误，9文件同CI字节。只认证此快照的有限输入；后续状态文档更新不算新算法完成，非全库或npm新版。"
+          "scope": "公开64c74b3/Pages47250251246真实Chrome：115例226预设/575随机与重放、341复制JS执行与341TS严格检查、20组通过，10文件与CI同字节。只认证该快照及有限输入，不推断全算法、任意几何或性能完备。"
         }
       },
       "description": "原几何约束求解：前后几何、实际残差、剩余参数自由度、原算法与终止原因。 / Real geometric solve: before/after geometry, residuals, parameter DOF, actual methods and termination.",
@@ -10200,11 +10137,10 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/geometry-online-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-online-r1/manifest.json"
             }
           ],
-          "build_ref": "geometry-online-5f7674b",
-          "scope": "公开5f7674b（来源4df43d72a，Pages47135562732）；实际113例218预设/565随机与重放、331复制JS及TS、15组0错误，9文件同CI字节。只认证此快照的有限输入；后续状态文档更新不算新算法完成，非全库或npm新版。"
+          "scope": "公开64c74b3/Pages47250251246真实Chrome：115例226预设/575随机与重放、341复制JS执行与341TS严格检查、20组通过，10文件与CI同字节。只认证该快照及有限输入，不推断全算法、任意几何或性能完备。"
         }
       },
       "description": "原几何约束求解：前后几何、实际残差、剩余参数自由度、原算法与终止原因。 / Real geometric solve: before/after geometry, residuals, parameter DOF, actual methods and termination.",
@@ -10336,11 +10272,10 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/geometry-online-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-online-r1/manifest.json"
             }
           ],
-          "build_ref": "geometry-online-5f7674b",
-          "scope": "公开5f7674b（来源4df43d72a，Pages47135562732）；实际113例218预设/565随机与重放、331复制JS及TS、15组0错误，9文件同CI字节。只认证此快照的有限输入；后续状态文档更新不算新算法完成，非全库或npm新版。"
+          "scope": "公开64c74b3/Pages47250251246真实Chrome：115例226预设/575随机与重放、341复制JS执行与341TS严格检查、20组通过，10文件与CI同字节。只认证该快照及有限输入，不推断全算法、任意几何或性能完备。"
         }
       },
       "description": "原几何约束求解：前后几何、实际残差、剩余参数自由度、原算法与终止原因。 / Real geometric solve: before/after geometry, residuals, parameter DOF, actual methods and termination.",
@@ -10472,11 +10407,10 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/geometry-online-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-online-r1/manifest.json"
             }
           ],
-          "build_ref": "geometry-online-5f7674b",
-          "scope": "公开5f7674b（来源4df43d72a，Pages47135562732）；实际113例218预设/565随机与重放、331复制JS及TS、15组0错误，9文件同CI字节。只认证此快照的有限输入；后续状态文档更新不算新算法完成，非全库或npm新版。"
+          "scope": "公开64c74b3/Pages47250251246真实Chrome：115例226预设/575随机与重放、341复制JS执行与341TS严格检查、20组通过，10文件与CI同字节。只认证该快照及有限输入，不推断全算法、任意几何或性能完备。"
         }
       },
       "description": "原几何约束求解：前后几何、实际残差、剩余参数自由度、原算法与终止原因。 / Real geometric solve: before/after geometry, residuals, parameter DOF, actual methods and termination.",
@@ -10608,11 +10542,10 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/geometry-online-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-online-r1/manifest.json"
             }
           ],
-          "build_ref": "geometry-online-5f7674b",
-          "scope": "公开5f7674b（来源4df43d72a，Pages47135562732）；实际113例218预设/565随机与重放、331复制JS及TS、15组0错误，9文件同CI字节。只认证此快照的有限输入；后续状态文档更新不算新算法完成，非全库或npm新版。"
+          "scope": "公开64c74b3/Pages47250251246真实Chrome：115例226预设/575随机与重放、341复制JS执行与341TS严格检查、20组通过，10文件与CI同字节。只认证该快照及有限输入，不推断全算法、任意几何或性能完备。"
         }
       },
       "description": "原几何约束求解：前后几何、实际残差、剩余参数自由度、原算法与终止原因。 / Real geometric solve: before/after geometry, residuals, parameter DOF, actual methods and termination.",
@@ -10744,11 +10677,10 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/geometry-online-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-online-r1/manifest.json"
             }
           ],
-          "build_ref": "geometry-online-5f7674b",
-          "scope": "公开5f7674b（来源4df43d72a，Pages47135562732）；实际113例218预设/565随机与重放、331复制JS及TS、15组0错误，9文件同CI字节。只认证此快照的有限输入；后续状态文档更新不算新算法完成，非全库或npm新版。"
+          "scope": "公开64c74b3/Pages47250251246真实Chrome：115例226预设/575随机与重放、341复制JS执行与341TS严格检查、20组通过，10文件与CI同字节。只认证该快照及有限输入，不推断全算法、任意几何或性能完备。"
         }
       },
       "description": "原几何约束求解：前后几何、实际残差、剩余参数自由度、原算法与终止原因。 / Real geometric solve: before/after geometry, residuals, parameter DOF, actual methods and termination.",
@@ -10880,11 +10812,10 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/geometry-online-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-online-r1/manifest.json"
             }
           ],
-          "build_ref": "geometry-online-5f7674b",
-          "scope": "公开5f7674b（来源4df43d72a，Pages47135562732）；实际113例218预设/565随机与重放、331复制JS及TS、15组0错误，9文件同CI字节。只认证此快照的有限输入；后续状态文档更新不算新算法完成，非全库或npm新版。"
+          "scope": "公开64c74b3/Pages47250251246真实Chrome：115例226预设/575随机与重放、341复制JS执行与341TS严格检查、20组通过，10文件与CI同字节。只认证该快照及有限输入，不推断全算法、任意几何或性能完备。"
         }
       },
       "description": "原几何约束求解：前后几何、实际残差、剩余参数自由度、原算法与终止原因。 / Real geometric solve: before/after geometry, residuals, parameter DOF, actual methods and termination.",
@@ -11016,11 +10947,10 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/geometry-online-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-online-r1/manifest.json"
             }
           ],
-          "build_ref": "geometry-online-5f7674b",
-          "scope": "公开5f7674b（来源4df43d72a，Pages47135562732）；实际113例218预设/565随机与重放、331复制JS及TS、15组0错误，9文件同CI字节。只认证此快照的有限输入；后续状态文档更新不算新算法完成，非全库或npm新版。"
+          "scope": "公开64c74b3/Pages47250251246真实Chrome：115例226预设/575随机与重放、341复制JS执行与341TS严格检查、20组通过，10文件与CI同字节。只认证该快照及有限输入，不推断全算法、任意几何或性能完备。"
         }
       },
       "description": "原几何约束求解：前后几何、实际残差、剩余参数自由度、原算法与终止原因。 / Real geometric solve: before/after geometry, residuals, parameter DOF, actual methods and termination.",
@@ -11152,11 +11082,10 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/geometry-online-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-online-r1/manifest.json"
             }
           ],
-          "build_ref": "geometry-online-5f7674b",
-          "scope": "公开5f7674b（来源4df43d72a，Pages47135562732）；实际113例218预设/565随机与重放、331复制JS及TS、15组0错误，9文件同CI字节。只认证此快照的有限输入；后续状态文档更新不算新算法完成，非全库或npm新版。"
+          "scope": "公开64c74b3/Pages47250251246真实Chrome：115例226预设/575随机与重放、341复制JS执行与341TS严格检查、20组通过，10文件与CI同字节。只认证该快照及有限输入，不推断全算法、任意几何或性能完备。"
         }
       },
       "description": "原几何约束求解：前后几何、实际残差、剩余参数自由度、原算法与终止原因。 / Real geometric solve: before/after geometry, residuals, parameter DOF, actual methods and termination.",
@@ -11288,11 +11217,10 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/geometry-online-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-online-r1/manifest.json"
             }
           ],
-          "build_ref": "geometry-online-5f7674b",
-          "scope": "公开5f7674b（来源4df43d72a，Pages47135562732）；实际113例218预设/565随机与重放、331复制JS及TS、15组0错误，9文件同CI字节。只认证此快照的有限输入；后续状态文档更新不算新算法完成，非全库或npm新版。"
+          "scope": "公开64c74b3/Pages47250251246真实Chrome：115例226预设/575随机与重放、341复制JS执行与341TS严格检查、20组通过，10文件与CI同字节。只认证该快照及有限输入，不推断全算法、任意几何或性能完备。"
         }
       },
       "description": "原几何约束求解：前后几何、实际残差、剩余参数自由度、原算法与终止原因。 / Real geometric solve: before/after geometry, residuals, parameter DOF, actual methods and termination.",
@@ -11424,11 +11352,10 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/geometry-online-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-online-r1/manifest.json"
             }
           ],
-          "build_ref": "geometry-online-5f7674b",
-          "scope": "公开5f7674b（来源4df43d72a，Pages47135562732）；实际113例218预设/565随机与重放、331复制JS及TS、15组0错误，9文件同CI字节。只认证此快照的有限输入；后续状态文档更新不算新算法完成，非全库或npm新版。"
+          "scope": "公开64c74b3/Pages47250251246真实Chrome：115例226预设/575随机与重放、341复制JS执行与341TS严格检查、20组通过，10文件与CI同字节。只认证该快照及有限输入，不推断全算法、任意几何或性能完备。"
         }
       },
       "description": "原几何约束求解：前后几何、实际残差、剩余参数自由度、原算法与终止原因。 / Real geometric solve: before/after geometry, residuals, parameter DOF, actual methods and termination.",
@@ -11560,11 +11487,10 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/geometry-online-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-online-r1/manifest.json"
             }
           ],
-          "build_ref": "geometry-online-5f7674b",
-          "scope": "公开5f7674b（来源4df43d72a，Pages47135562732）；实际113例218预设/565随机与重放、331复制JS及TS、15组0错误，9文件同CI字节。只认证此快照的有限输入；后续状态文档更新不算新算法完成，非全库或npm新版。"
+          "scope": "公开64c74b3/Pages47250251246真实Chrome：115例226预设/575随机与重放、341复制JS执行与341TS严格检查、20组通过，10文件与CI同字节。只认证该快照及有限输入，不推断全算法、任意几何或性能完备。"
         }
       },
       "description": "原几何约束求解：前后几何、实际残差、剩余参数自由度、原算法与终止原因。 / Real geometric solve: before/after geometry, residuals, parameter DOF, actual methods and termination.",
@@ -11696,11 +11622,10 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/geometry-online-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-online-r1/manifest.json"
             }
           ],
-          "build_ref": "geometry-online-5f7674b",
-          "scope": "公开5f7674b（来源4df43d72a，Pages47135562732）；实际113例218预设/565随机与重放、331复制JS及TS、15组0错误，9文件同CI字节。只认证此快照的有限输入；后续状态文档更新不算新算法完成，非全库或npm新版。"
+          "scope": "公开64c74b3/Pages47250251246真实Chrome：115例226预设/575随机与重放、341复制JS执行与341TS严格检查、20组通过，10文件与CI同字节。只认证该快照及有限输入，不推断全算法、任意几何或性能完备。"
         }
       },
       "description": "原几何约束求解：前后几何、实际残差、剩余参数自由度、原算法与终止原因。 / Real geometric solve: before/after geometry, residuals, parameter DOF, actual methods and termination.",
@@ -11832,11 +11757,10 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/geometry-online-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-online-r1/manifest.json"
             }
           ],
-          "build_ref": "geometry-online-5f7674b",
-          "scope": "公开5f7674b（来源4df43d72a，Pages47135562732）；实际113例218预设/565随机与重放、331复制JS及TS、15组0错误，9文件同CI字节。只认证此快照的有限输入；后续状态文档更新不算新算法完成，非全库或npm新版。"
+          "scope": "公开64c74b3/Pages47250251246真实Chrome：115例226预设/575随机与重放、341复制JS执行与341TS严格检查、20组通过，10文件与CI同字节。只认证该快照及有限输入，不推断全算法、任意几何或性能完备。"
         }
       },
       "description": "原几何约束求解：前后几何、实际残差、剩余参数自由度、原算法与终止原因。 / Real geometric solve: before/after geometry, residuals, parameter DOF, actual methods and termination.",
@@ -12007,11 +11931,10 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/geometry-online-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-online-r1/manifest.json"
             }
           ],
-          "build_ref": "geometry-online-5f7674b",
-          "scope": "公开5f7674b（来源4df43d72a，Pages47135562732）；实际113例218预设/565随机与重放、331复制JS及TS、15组0错误，9文件同CI字节。只认证此快照的有限输入；后续状态文档更新不算新算法完成，非全库或npm新版。"
+          "scope": "公开64c74b3/Pages47250251246真实Chrome：115例226预设/575随机与重放、341复制JS执行与341TS严格检查、20组通过，10文件与CI同字节。只认证该快照及有限输入，不推断全算法、任意几何或性能完备。"
         }
       },
       "description": "原几何约束求解：前后几何、实际残差、剩余参数自由度、原算法与终止原因。 / Real geometric solve: before/after geometry, residuals, parameter DOF, actual methods and termination.",
@@ -12143,11 +12066,10 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/geometry-online-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-online-r1/manifest.json"
             }
           ],
-          "build_ref": "geometry-online-5f7674b",
-          "scope": "公开5f7674b（来源4df43d72a，Pages47135562732）；实际113例218预设/565随机与重放、331复制JS及TS、15组0错误，9文件同CI字节。只认证此快照的有限输入；后续状态文档更新不算新算法完成，非全库或npm新版。"
+          "scope": "公开64c74b3/Pages47250251246真实Chrome：115例226预设/575随机与重放、341复制JS执行与341TS严格检查、20组通过，10文件与CI同字节。只认证该快照及有限输入，不推断全算法、任意几何或性能完备。"
         }
       },
       "description": "原几何约束求解：前后几何、实际残差、剩余参数自由度、原算法与终止原因。 / Real geometric solve: before/after geometry, residuals, parameter DOF, actual methods and termination.",
@@ -12279,11 +12201,10 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/geometry-online-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-online-r1/manifest.json"
             }
           ],
-          "build_ref": "geometry-online-5f7674b",
-          "scope": "公开5f7674b（来源4df43d72a，Pages47135562732）；实际113例218预设/565随机与重放、331复制JS及TS、15组0错误，9文件同CI字节。只认证此快照的有限输入；后续状态文档更新不算新算法完成，非全库或npm新版。"
+          "scope": "公开64c74b3/Pages47250251246真实Chrome：115例226预设/575随机与重放、341复制JS执行与341TS严格检查、20组通过，10文件与CI同字节。只认证该快照及有限输入，不推断全算法、任意几何或性能完备。"
         }
       },
       "description": "原几何约束求解：前后几何、实际残差、剩余参数自由度、原算法与终止原因。 / Real geometric solve: before/after geometry, residuals, parameter DOF, actual methods and termination.",
@@ -12415,11 +12336,10 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/geometry-online-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-online-r1/manifest.json"
             }
           ],
-          "build_ref": "geometry-online-5f7674b",
-          "scope": "公开5f7674b（来源4df43d72a，Pages47135562732）；实际113例218预设/565随机与重放、331复制JS及TS、15组0错误，9文件同CI字节。只认证此快照的有限输入；后续状态文档更新不算新算法完成，非全库或npm新版。"
+          "scope": "公开64c74b3/Pages47250251246真实Chrome：115例226预设/575随机与重放、341复制JS执行与341TS严格检查、20组通过，10文件与CI同字节。只认证该快照及有限输入，不推断全算法、任意几何或性能完备。"
         }
       },
       "description": "原几何约束求解：前后几何、实际残差、剩余参数自由度、原算法与终止原因。 / Real geometric solve: before/after geometry, residuals, parameter DOF, actual methods and termination.",
@@ -12551,11 +12471,10 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/geometry-online-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-online-r1/manifest.json"
             }
           ],
-          "build_ref": "geometry-online-5f7674b",
-          "scope": "公开5f7674b（来源4df43d72a，Pages47135562732）；实际113例218预设/565随机与重放、331复制JS及TS、15组0错误，9文件同CI字节。只认证此快照的有限输入；后续状态文档更新不算新算法完成，非全库或npm新版。"
+          "scope": "公开64c74b3/Pages47250251246真实Chrome：115例226预设/575随机与重放、341复制JS执行与341TS严格检查、20组通过，10文件与CI同字节。只认证该快照及有限输入，不推断全算法、任意几何或性能完备。"
         }
       },
       "description": "原几何约束求解：前后几何、实际残差、剩余参数自由度、原算法与终止原因。 / Real geometric solve: before/after geometry, residuals, parameter DOF, actual methods and termination.",
@@ -12687,11 +12606,10 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/geometry-online-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-online-r1/manifest.json"
             }
           ],
-          "build_ref": "geometry-online-5f7674b",
-          "scope": "公开5f7674b（来源4df43d72a，Pages47135562732）；实际113例218预设/565随机与重放、331复制JS及TS、15组0错误，9文件同CI字节。只认证此快照的有限输入；后续状态文档更新不算新算法完成，非全库或npm新版。"
+          "scope": "公开64c74b3/Pages47250251246真实Chrome：115例226预设/575随机与重放、341复制JS执行与341TS严格检查、20组通过，10文件与CI同字节。只认证该快照及有限输入，不推断全算法、任意几何或性能完备。"
         }
       },
       "description": "原几何约束求解：前后几何、实际残差、剩余参数自由度、原算法与终止原因。 / Real geometric solve: before/after geometry, residuals, parameter DOF, actual methods and termination.",
@@ -12823,11 +12741,10 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/geometry-online-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-online-r1/manifest.json"
             }
           ],
-          "build_ref": "geometry-online-5f7674b",
-          "scope": "公开5f7674b（来源4df43d72a，Pages47135562732）；实际113例218预设/565随机与重放、331复制JS及TS、15组0错误，9文件同CI字节。只认证此快照的有限输入；后续状态文档更新不算新算法完成，非全库或npm新版。"
+          "scope": "公开64c74b3/Pages47250251246真实Chrome：115例226预设/575随机与重放、341复制JS执行与341TS严格检查、20组通过，10文件与CI同字节。只认证该快照及有限输入，不推断全算法、任意几何或性能完备。"
         }
       },
       "description": "原几何约束求解：前后几何、实际残差、剩余参数自由度、原算法与终止原因。 / Real geometric solve: before/after geometry, residuals, parameter DOF, actual methods and termination.",
@@ -12959,11 +12876,10 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/geometry-online-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-online-r1/manifest.json"
             }
           ],
-          "build_ref": "geometry-online-5f7674b",
-          "scope": "公开5f7674b（来源4df43d72a，Pages47135562732）；实际113例218预设/565随机与重放、331复制JS及TS、15组0错误，9文件同CI字节。只认证此快照的有限输入；后续状态文档更新不算新算法完成，非全库或npm新版。"
+          "scope": "公开64c74b3/Pages47250251246真实Chrome：115例226预设/575随机与重放、341复制JS执行与341TS严格检查、20组通过，10文件与CI同字节。只认证该快照及有限输入，不推断全算法、任意几何或性能完备。"
         }
       },
       "description": "原几何约束求解：前后几何、实际残差、剩余参数自由度、原算法与终止原因。 / Real geometric solve: before/after geometry, residuals, parameter DOF, actual methods and termination.",
@@ -13095,11 +13011,10 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/geometry-online-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-online-r1/manifest.json"
             }
           ],
-          "build_ref": "geometry-online-5f7674b",
-          "scope": "公开5f7674b（来源4df43d72a，Pages47135562732）；实际113例218预设/565随机与重放、331复制JS及TS、15组0错误，9文件同CI字节。只认证此快照的有限输入；后续状态文档更新不算新算法完成，非全库或npm新版。"
+          "scope": "公开64c74b3/Pages47250251246真实Chrome：115例226预设/575随机与重放、341复制JS执行与341TS严格检查、20组通过，10文件与CI同字节。只认证该快照及有限输入，不推断全算法、任意几何或性能完备。"
         }
       },
       "description": "原几何约束求解：前后几何、实际残差、剩余参数自由度、原算法与终止原因。 / Real geometric solve: before/after geometry, residuals, parameter DOF, actual methods and termination.",
@@ -13231,11 +13146,10 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/geometry-online-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-online-r1/manifest.json"
             }
           ],
-          "build_ref": "geometry-online-5f7674b",
-          "scope": "公开5f7674b（来源4df43d72a，Pages47135562732）；实际113例218预设/565随机与重放、331复制JS及TS、15组0错误，9文件同CI字节。只认证此快照的有限输入；后续状态文档更新不算新算法完成，非全库或npm新版。"
+          "scope": "公开64c74b3/Pages47250251246真实Chrome：115例226预设/575随机与重放、341复制JS执行与341TS严格检查、20组通过，10文件与CI同字节。只认证该快照及有限输入，不推断全算法、任意几何或性能完备。"
         }
       },
       "description": "原几何约束求解：前后几何、实际残差、剩余参数自由度、原算法与终止原因。 / Real geometric solve: before/after geometry, residuals, parameter DOF, actual methods and termination.",
@@ -13380,11 +13294,10 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/geometry-online-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-online-r1/manifest.json"
             }
           ],
-          "build_ref": "geometry-online-5f7674b",
-          "scope": "公开5f7674b（来源4df43d72a，Pages47135562732）；实际113例218预设/565随机与重放、331复制JS及TS、15组0错误，9文件同CI字节。只认证此快照的有限输入；后续状态文档更新不算新算法完成，非全库或npm新版。"
+          "scope": "公开64c74b3/Pages47250251246真实Chrome：115例226预设/575随机与重放、341复制JS执行与341TS严格检查、20组通过，10文件与CI同字节。只认证该快照及有限输入，不推断全算法、任意几何或性能完备。"
         }
       },
       "description": "原几何约束求解：前后几何、实际残差、剩余参数自由度、原算法与终止原因。 / Real geometric solve: before/after geometry, residuals, parameter DOF, actual methods and termination.",
@@ -13555,11 +13468,10 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/geometry-online-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-online-r1/manifest.json"
             }
           ],
-          "build_ref": "geometry-online-5f7674b",
-          "scope": "公开5f7674b（来源4df43d72a，Pages47135562732）；实际113例218预设/565随机与重放、331复制JS及TS、15组0错误，9文件同CI字节。只认证此快照的有限输入；后续状态文档更新不算新算法完成，非全库或npm新版。"
+          "scope": "公开64c74b3/Pages47250251246真实Chrome：115例226预设/575随机与重放、341复制JS执行与341TS严格检查、20组通过，10文件与CI同字节。只认证该快照及有限输入，不推断全算法、任意几何或性能完备。"
         }
       },
       "description": "原几何约束求解：前后几何、实际残差、剩余参数自由度、原算法与终止原因。 / Real geometric solve: before/after geometry, residuals, parameter DOF, actual methods and termination.",
@@ -13730,11 +13642,10 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/geometry-online-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-online-r1/manifest.json"
             }
           ],
-          "build_ref": "geometry-online-5f7674b",
-          "scope": "公开5f7674b（来源4df43d72a，Pages47135562732）；实际113例218预设/565随机与重放、331复制JS及TS、15组0错误，9文件同CI字节。只认证此快照的有限输入；后续状态文档更新不算新算法完成，非全库或npm新版。"
+          "scope": "公开64c74b3/Pages47250251246真实Chrome：115例226预设/575随机与重放、341复制JS执行与341TS严格检查、20组通过，10文件与CI同字节。只认证该快照及有限输入，不推断全算法、任意几何或性能完备。"
         }
       },
       "description": "原几何约束求解：前后几何、实际残差、剩余参数自由度、原算法与终止原因。 / Real geometric solve: before/after geometry, residuals, parameter DOF, actual methods and termination.",
@@ -13983,11 +13894,10 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/geometry-online-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-online-r1/manifest.json"
             }
           ],
-          "build_ref": "geometry-online-5f7674b",
-          "scope": "公开5f7674b（来源4df43d72a，Pages47135562732）；实际113例218预设/565随机与重放、331复制JS及TS、15组0错误，9文件同CI字节。只认证此快照的有限输入；后续状态文档更新不算新算法完成，非全库或npm新版。"
+          "scope": "公开64c74b3/Pages47250251246真实Chrome：115例226预设/575随机与重放、341复制JS执行与341TS严格检查、20组通过，10文件与CI同字节。只认证该快照及有限输入，不推断全算法、任意几何或性能完备。"
         }
       },
       "description": "原几何约束求解：前后几何、实际残差、剩余参数自由度、原算法与终止原因。 / Real geometric solve: before/after geometry, residuals, parameter DOF, actual methods and termination.",
@@ -14119,11 +14029,10 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/geometry-online-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-online-r1/manifest.json"
             }
           ],
-          "build_ref": "geometry-online-5f7674b",
-          "scope": "公开5f7674b（来源4df43d72a，Pages47135562732）；实际113例218预设/565随机与重放、331复制JS及TS、15组0错误，9文件同CI字节。只认证此快照的有限输入；后续状态文档更新不算新算法完成，非全库或npm新版。"
+          "scope": "公开64c74b3/Pages47250251246真实Chrome：115例226预设/575随机与重放、341复制JS执行与341TS严格检查、20组通过，10文件与CI同字节。只认证该快照及有限输入，不推断全算法、任意几何或性能完备。"
         }
       },
       "description": "原几何约束求解：前后几何、实际残差、剩余参数自由度、原算法与终止原因。 / Real geometric solve: before/after geometry, residuals, parameter DOF, actual methods and termination.",
@@ -14255,11 +14164,10 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/geometry-online-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-online-r1/manifest.json"
             }
           ],
-          "build_ref": "geometry-online-5f7674b",
-          "scope": "公开5f7674b（来源4df43d72a，Pages47135562732）；实际113例218预设/565随机与重放、331复制JS及TS、15组0错误，9文件同CI字节。只认证此快照的有限输入；后续状态文档更新不算新算法完成，非全库或npm新版。"
+          "scope": "公开64c74b3/Pages47250251246真实Chrome：115例226预设/575随机与重放、341复制JS执行与341TS严格检查、20组通过，10文件与CI同字节。只认证该快照及有限输入，不推断全算法、任意几何或性能完备。"
         }
       },
       "description": "原几何约束求解：前后几何、实际残差、剩余参数自由度、原算法与终止原因。 / Real geometric solve: before/after geometry, residuals, parameter DOF, actual methods and termination.",
@@ -14404,11 +14312,10 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/geometry-online-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-online-r1/manifest.json"
             }
           ],
-          "build_ref": "geometry-online-5f7674b",
-          "scope": "公开5f7674b（来源4df43d72a，Pages47135562732）；实际113例218预设/565随机与重放、331复制JS及TS、15组0错误，9文件同CI字节。只认证此快照的有限输入；后续状态文档更新不算新算法完成，非全库或npm新版。"
+          "scope": "公开64c74b3/Pages47250251246真实Chrome：115例226预设/575随机与重放、341复制JS执行与341TS严格检查、20组通过，10文件与CI同字节。只认证该快照及有限输入，不推断全算法、任意几何或性能完备。"
         }
       },
       "description": "原几何约束求解：前后几何、实际残差、剩余参数自由度、原算法与终止原因。 / Real geometric solve: before/after geometry, residuals, parameter DOF, actual methods and termination.",
@@ -14579,11 +14486,10 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/geometry-online-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-online-r1/manifest.json"
             }
           ],
-          "build_ref": "geometry-online-5f7674b",
-          "scope": "公开5f7674b（来源4df43d72a，Pages47135562732）；实际113例218预设/565随机与重放、331复制JS及TS、15组0错误，9文件同CI字节。只认证此快照的有限输入；后续状态文档更新不算新算法完成，非全库或npm新版。"
+          "scope": "公开64c74b3/Pages47250251246真实Chrome：115例226预设/575随机与重放、341复制JS执行与341TS严格检查、20组通过，10文件与CI同字节。只认证该快照及有限输入，不推断全算法、任意几何或性能完备。"
         }
       },
       "description": "原几何约束求解：前后几何、实际残差、剩余参数自由度、原算法与终止原因。 / Real geometric solve: before/after geometry, residuals, parameter DOF, actual methods and termination.",
@@ -14715,11 +14621,10 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/geometry-online-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-online-r1/manifest.json"
             }
           ],
-          "build_ref": "geometry-online-5f7674b",
-          "scope": "公开5f7674b（来源4df43d72a，Pages47135562732）；实际113例218预设/565随机与重放、331复制JS及TS、15组0错误，9文件同CI字节。只认证此快照的有限输入；后续状态文档更新不算新算法完成，非全库或npm新版。"
+          "scope": "公开64c74b3/Pages47250251246真实Chrome：115例226预设/575随机与重放、341复制JS执行与341TS严格检查、20组通过，10文件与CI同字节。只认证该快照及有限输入，不推断全算法、任意几何或性能完备。"
         }
       },
       "description": "原几何约束求解：前后几何、实际残差、剩余参数自由度、原算法与终止原因。 / Real geometric solve: before/after geometry, residuals, parameter DOF, actual methods and termination.",
@@ -14851,11 +14756,10 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/geometry-online-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-online-r1/manifest.json"
             }
           ],
-          "build_ref": "geometry-online-5f7674b",
-          "scope": "公开5f7674b（来源4df43d72a，Pages47135562732）；实际113例218预设/565随机与重放、331复制JS及TS、15组0错误，9文件同CI字节。只认证此快照的有限输入；后续状态文档更新不算新算法完成，非全库或npm新版。"
+          "scope": "公开64c74b3/Pages47250251246真实Chrome：115例226预设/575随机与重放、341复制JS执行与341TS严格检查、20组通过，10文件与CI同字节。只认证该快照及有限输入，不推断全算法、任意几何或性能完备。"
         }
       },
       "description": "原几何约束求解器的组合系统、自由度和非收敛诊断；负控不等于求解成功。 / Native composite solver, DOF and explicit non-convergence diagnostics.",
@@ -15002,11 +14906,10 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/geometry-online-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-online-r1/manifest.json"
             }
           ],
-          "build_ref": "geometry-online-5f7674b",
-          "scope": "公开5f7674b（来源4df43d72a，Pages47135562732）；实际113例218预设/565随机与重放、331复制JS及TS、15组0错误，9文件同CI字节。只认证此快照的有限输入；后续状态文档更新不算新算法完成，非全库或npm新版。"
+          "scope": "公开64c74b3/Pages47250251246真实Chrome：115例226预设/575随机与重放、341复制JS执行与341TS严格检查、20组通过，10文件与CI同字节。只认证该快照及有限输入，不推断全算法、任意几何或性能完备。"
         }
       },
       "description": "原几何约束求解器的组合系统、自由度和非收敛诊断；负控不等于求解成功。 / Native composite solver, DOF and explicit non-convergence diagnostics.",
@@ -15159,11 +15062,10 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/geometry-online-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-online-r1/manifest.json"
             }
           ],
-          "build_ref": "geometry-online-5f7674b",
-          "scope": "公开5f7674b（来源4df43d72a，Pages47135562732）；实际113例218预设/565随机与重放、331复制JS及TS、15组0错误，9文件同CI字节。只认证此快照的有限输入；后续状态文档更新不算新算法完成，非全库或npm新版。"
+          "scope": "公开64c74b3/Pages47250251246真实Chrome：115例226预设/575随机与重放、341复制JS执行与341TS严格检查、20组通过，10文件与CI同字节。只认证该快照及有限输入，不推断全算法、任意几何或性能完备。"
         }
       },
       "description": "原几何约束求解器的组合系统、自由度和非收敛诊断；负控不等于求解成功。 / Native composite solver, DOF and explicit non-convergence diagnostics.",
@@ -15316,11 +15218,10 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/geometry-online-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-online-r1/manifest.json"
             }
           ],
-          "build_ref": "geometry-online-5f7674b",
-          "scope": "公开5f7674b（来源4df43d72a，Pages47135562732）；实际113例218预设/565随机与重放、331复制JS及TS、15组0错误，9文件同CI字节。只认证此快照的有限输入；后续状态文档更新不算新算法完成，非全库或npm新版。"
+          "scope": "公开64c74b3/Pages47250251246真实Chrome：115例226预设/575随机与重放、341复制JS执行与341TS严格检查、20组通过，10文件与CI同字节。只认证该快照及有限输入，不推断全算法、任意几何或性能完备。"
         }
       },
       "description": "原几何约束求解器的组合系统、自由度和非收敛诊断；负控不等于求解成功。 / Native composite solver, DOF and explicit non-convergence diagnostics.",
@@ -15450,11 +15351,10 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/geometry-online-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-online-r1/manifest.json"
             }
           ],
-          "build_ref": "geometry-online-5f7674b",
-          "scope": "公开5f7674b（来源4df43d72a，Pages47135562732）；实际113例218预设/565随机与重放、331复制JS及TS、15组0错误，9文件同CI字节。只认证此快照的有限输入；后续状态文档更新不算新算法完成，非全库或npm新版。"
+          "scope": "公开64c74b3/Pages47250251246真实Chrome：115例226预设/575随机与重放、341复制JS执行与341TS严格检查、20组通过，10文件与CI同字节。只认证该快照及有限输入，不推断全算法、任意几何或性能完备。"
         }
       },
       "description": "原几何约束求解器的组合系统、自由度和非收敛诊断；负控不等于求解成功。 / Native composite solver, DOF and explicit non-convergence diagnostics.",
@@ -15585,11 +15485,10 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/geometry-online-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-online-r1/manifest.json"
             }
           ],
-          "build_ref": "geometry-online-5f7674b",
-          "scope": "公开5f7674b（来源4df43d72a，Pages47135562732）；实际113例218预设/565随机与重放、331复制JS及TS、15组0错误，9文件同CI字节。只认证此快照的有限输入；后续状态文档更新不算新算法完成，非全库或npm新版。"
+          "scope": "公开64c74b3/Pages47250251246真实Chrome：115例226预设/575随机与重放、341复制JS执行与341TS严格检查、20组通过，10文件与CI同字节。只认证该快照及有限输入，不推断全算法、任意几何或性能完备。"
         }
       },
       "description": "原几何约束求解器的组合系统、自由度和非收敛诊断；负控不等于求解成功。 / Native composite solver, DOF and explicit non-convergence diagnostics.",
@@ -15736,11 +15635,10 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/geometry-online-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-online-r1/manifest.json"
             }
           ],
-          "build_ref": "geometry-online-5f7674b",
-          "scope": "公开5f7674b（来源4df43d72a，Pages47135562732）；实际113例218预设/565随机与重放、331复制JS及TS、15组0错误，9文件同CI字节。只认证此快照的有限输入；后续状态文档更新不算新算法完成，非全库或npm新版。"
+          "scope": "公开64c74b3/Pages47250251246真实Chrome：115例226预设/575随机与重放、341复制JS执行与341TS严格检查、20组通过，10文件与CI同字节。只认证该快照及有限输入，不推断全算法、任意几何或性能完备。"
         }
       },
       "description": "原几何约束求解器的组合系统、自由度和非收敛诊断；负控不等于求解成功。 / Native composite solver, DOF and explicit non-convergence diagnostics.",
@@ -15883,11 +15781,10 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/geometry-online-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-online-r1/manifest.json"
             }
           ],
-          "build_ref": "geometry-online-5f7674b",
-          "scope": "公开5f7674b（来源4df43d72a，Pages47135562732）；实际113例218预设/565随机与重放、331复制JS及TS、15组0错误，9文件同CI字节。只认证此快照的有限输入；后续状态文档更新不算新算法完成，非全库或npm新版。"
+          "scope": "公开64c74b3/Pages47250251246真实Chrome：115例226预设/575随机与重放、341复制JS执行与341TS严格检查、20组通过，10文件与CI同字节。只认证该快照及有限输入，不推断全算法、任意几何或性能完备。"
         }
       },
       "description": "逐步显示原内核的几何、拓扑数量及真实操作回执；派生三角仅显示。 / Step through original kernel geometry, topology and receipts; derived triangles are display only.",
@@ -16074,11 +15971,10 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/geometry-online-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-online-r1/manifest.json"
             }
           ],
-          "build_ref": "geometry-online-5f7674b",
-          "scope": "公开5f7674b（来源4df43d72a，Pages47135562732）；实际113例218预设/565随机与重放、331复制JS及TS、15组0错误，9文件同CI字节。只认证此快照的有限输入；后续状态文档更新不算新算法完成，非全库或npm新版。"
+          "scope": "公开64c74b3/Pages47250251246真实Chrome：115例226预设/575随机与重放、341复制JS执行与341TS严格检查、20组通过，10文件与CI同字节。只认证该快照及有限输入，不推断全算法、任意几何或性能完备。"
         }
       },
       "description": "逐步显示原内核的几何、拓扑数量及真实操作回执；派生三角仅显示。 / Step through original kernel geometry, topology and receipts; derived triangles are display only.",
@@ -16203,11 +16099,10 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/geometry-online-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-online-r1/manifest.json"
             }
           ],
-          "build_ref": "geometry-online-5f7674b",
-          "scope": "公开5f7674b（来源4df43d72a，Pages47135562732）；实际113例218预设/565随机与重放、331复制JS及TS、15组0错误，9文件同CI字节。只认证此快照的有限输入；后续状态文档更新不算新算法完成，非全库或npm新版。"
+          "scope": "公开64c74b3/Pages47250251246真实Chrome：115例226预设/575随机与重放、341复制JS执行与341TS严格检查、20组通过，10文件与CI同字节。只认证该快照及有限输入，不推断全算法、任意几何或性能完备。"
         }
       },
       "description": "逐步显示原内核的几何、拓扑数量及真实操作回执；派生三角仅显示。 / Step through original kernel geometry, topology and receipts; derived triangles are display only.",
@@ -16332,11 +16227,10 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/geometry-online-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-online-r1/manifest.json"
             }
           ],
-          "build_ref": "geometry-online-5f7674b",
-          "scope": "公开5f7674b（来源4df43d72a，Pages47135562732）；实际113例218预设/565随机与重放、331复制JS及TS、15组0错误，9文件同CI字节。只认证此快照的有限输入；后续状态文档更新不算新算法完成，非全库或npm新版。"
+          "scope": "公开64c74b3/Pages47250251246真实Chrome：115例226预设/575随机与重放、341复制JS执行与341TS严格检查、20组通过，10文件与CI同字节。只认证该快照及有限输入，不推断全算法、任意几何或性能完备。"
         }
       },
       "description": "逐步显示原内核的几何、拓扑数量及真实操作回执；派生三角仅显示。 / Step through original kernel geometry, topology and receipts; derived triangles are display only.",
@@ -16463,11 +16357,10 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/geometry-online-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-online-r1/manifest.json"
             }
           ],
-          "build_ref": "geometry-online-5f7674b",
-          "scope": "公开5f7674b（来源4df43d72a，Pages47135562732）；实际113例218预设/565随机与重放、331复制JS及TS、15组0错误，9文件同CI字节。只认证此快照的有限输入；后续状态文档更新不算新算法完成，非全库或npm新版。"
+          "scope": "公开64c74b3/Pages47250251246真实Chrome：115例226预设/575随机与重放、341复制JS执行与341TS严格检查、20组通过，10文件与CI同字节。只认证该快照及有限输入，不推断全算法、任意几何或性能完备。"
         }
       },
       "description": "逐步显示原内核的几何、拓扑数量及真实操作回执；派生三角仅显示。 / Step through original kernel geometry, topology and receipts; derived triangles are display only.",
@@ -16608,11 +16501,10 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/geometry-online-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-online-r1/manifest.json"
             }
           ],
-          "build_ref": "geometry-online-5f7674b",
-          "scope": "公开5f7674b（来源4df43d72a，Pages47135562732）；实际113例218预设/565随机与重放、331复制JS及TS、15组0错误，9文件同CI字节。只认证此快照的有限输入；后续状态文档更新不算新算法完成，非全库或npm新版。"
+          "scope": "公开64c74b3/Pages47250251246真实Chrome：115例226预设/575随机与重放、341复制JS执行与341TS严格检查、20组通过，10文件与CI同字节。只认证该快照及有限输入，不推断全算法、任意几何或性能完备。"
         }
       },
       "description": "逐步显示原内核的几何、拓扑数量及真实操作回执；派生三角仅显示。 / Step through original kernel geometry, topology and receipts; derived triangles are display only.",
@@ -16756,11 +16648,10 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/geometry-online-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-online-r1/manifest.json"
             }
           ],
-          "build_ref": "geometry-online-5f7674b",
-          "scope": "公开5f7674b（来源4df43d72a，Pages47135562732）；实际113例218预设/565随机与重放、331复制JS及TS、15组0错误，9文件同CI字节。只认证此快照的有限输入；后续状态文档更新不算新算法完成，非全库或npm新版。"
+          "scope": "公开64c74b3/Pages47250251246真实Chrome：115例226预设/575随机与重放、341复制JS执行与341TS严格检查、20组通过，10文件与CI同字节。只认证该快照及有限输入，不推断全算法、任意几何或性能完备。"
         }
       },
       "description": "逐步显示原内核的几何、拓扑数量及真实操作回执；派生三角仅显示。 / Step through original kernel geometry, topology and receipts; derived triangles are display only.",
@@ -16993,11 +16884,10 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/geometry-online-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-online-r1/manifest.json"
             }
           ],
-          "build_ref": "geometry-online-5f7674b",
-          "scope": "公开5f7674b（来源4df43d72a，Pages47135562732）；实际113例218预设/565随机与重放、331复制JS及TS、15组0错误，9文件同CI字节。只认证此快照的有限输入；后续状态文档更新不算新算法完成，非全库或npm新版。"
+          "scope": "公开64c74b3/Pages47250251246真实Chrome：115例226预设/575随机与重放、341复制JS执行与341TS严格检查、20组通过，10文件与CI同字节。只认证该快照及有限输入，不推断全算法、任意几何或性能完备。"
         }
       },
       "description": "逐步显示原内核的几何、拓扑数量及真实操作回执；派生三角仅显示。 / Step through original kernel geometry, topology and receipts; derived triangles are display only.",
@@ -17136,11 +17026,10 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/geometry-online-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-online-r1/manifest.json"
             }
           ],
-          "build_ref": "geometry-online-5f7674b",
-          "scope": "公开5f7674b（来源4df43d72a，Pages47135562732）；实际113例218预设/565随机与重放、331复制JS及TS、15组0错误，9文件同CI字节。只认证此快照的有限输入；后续状态文档更新不算新算法完成，非全库或npm新版。"
+          "scope": "公开64c74b3/Pages47250251246真实Chrome：115例226预设/575随机与重放、341复制JS执行与341TS严格检查、20组通过，10文件与CI同字节。只认证该快照及有限输入，不推断全算法、任意几何或性能完备。"
         }
       },
       "description": "逐步显示原内核的几何、拓扑数量及真实操作回执；派生三角仅显示。 / Step through original kernel geometry, topology and receipts; derived triangles are display only.",
@@ -17277,11 +17166,10 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/geometry-online-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-online-r1/manifest.json"
             }
           ],
-          "build_ref": "geometry-online-5f7674b",
-          "scope": "公开5f7674b（来源4df43d72a，Pages47135562732）；实际113例218预设/565随机与重放、331复制JS及TS、15组0错误，9文件同CI字节。只认证此快照的有限输入；后续状态文档更新不算新算法完成，非全库或npm新版。"
+          "scope": "公开64c74b3/Pages47250251246真实Chrome：115例226预设/575随机与重放、341复制JS执行与341TS严格检查、20组通过，10文件与CI同字节。只认证该快照及有限输入，不推断全算法、任意几何或性能完备。"
         }
       },
       "description": "逐步显示原内核的几何、拓扑数量及真实操作回执；派生三角仅显示。 / Step through original kernel geometry, topology and receipts; derived triangles are display only.",
@@ -17412,11 +17300,10 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/geometry-online-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-online-r1/manifest.json"
             }
           ],
-          "build_ref": "geometry-online-5f7674b",
-          "scope": "公开5f7674b（来源4df43d72a，Pages47135562732）；实际113例218预设/565随机与重放、331复制JS及TS、15组0错误，9文件同CI字节。只认证此快照的有限输入；后续状态文档更新不算新算法完成，非全库或npm新版。"
+          "scope": "公开64c74b3/Pages47250251246真实Chrome：115例226预设/575随机与重放、341复制JS执行与341TS严格检查、20组通过，10文件与CI同字节。只认证该快照及有限输入，不推断全算法、任意几何或性能完备。"
         }
       },
       "description": "逐步显示原内核的几何、拓扑数量及真实操作回执；派生三角仅显示。 / Step through original kernel geometry, topology and receipts; derived triangles are display only.",
@@ -17549,9 +17436,14 @@
           "scope": "有限综合案例：52原生、11前端测试及strict通过；109消费者210预设/872随机原生-WASM一致；同字节本地站13+7去重20浏览器组、115例226预设/575随机、341复制JS执行与341TS严格检查通过。保留失败重试；不是公网、全库完备或性能认证。"
         },
         "pages_online": {
-          "status": "not_verified",
-          "evidence": [],
-          "scope": "新综合工作流，等待本轮验收 / New workflow, pending validation"
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-online-r1/manifest.json"
+            }
+          ],
+          "scope": "公开64c74b3/Pages47250251246真实Chrome：115例226预设/575随机与重放、341复制JS执行与341TS严格检查、20组通过，10文件与CI同字节。只认证该快照及有限输入，不推断全算法、任意几何或性能完备。"
         }
       },
       "description": "两个固定铰点、三条杆长和硬平面约束保持；驱动活动铰点，原求解器联动另一铰点。 / Drive one joint while native hard constraints preserve the closed linkage.",
@@ -17705,9 +17597,14 @@
           "scope": "有限综合案例：52原生、11前端测试及strict通过；109消费者210预设/872随机原生-WASM一致；同字节本地站13+7去重20浏览器组、115例226预设/575随机、341复制JS执行与341TS严格检查通过。保留失败重试；不是公网、全库完备或性能认证。"
         },
         "pages_online": {
-          "status": "not_verified",
-          "evidence": [],
-          "scope": "新综合工作流，等待本轮验收 / New workflow, pending validation"
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-online-r1/manifest.json"
+            }
+          ],
+          "scope": "公开64c74b3/Pages47250251246真实Chrome：115例226预设/575随机与重放、341复制JS执行与341TS严格检查、20组通过，10文件与CI同字节。只认证该快照及有限输入，不推断全算法、任意几何或性能完备。"
         }
       },
       "description": "从原尺寸约束解生成精确毛坯，逐次加工通槽，保留四周边框并重新计算拓扑和体积。 / Native dimension solve, blank creation, sequential exact slot cuts and mass properties.",
@@ -18031,6 +17928,17 @@
         }
       ],
       "scope": "有限综合案例：52原生、11前端测试及strict通过；109消费者210预设/872随机原生-WASM一致；同字节本地站13+7去重20浏览器组、115例226预设/575随机、341复制JS执行与341TS严格检查通过。保留失败重试；不是公网、全库完备或性能认证。"
+    },
+    {
+      "id": "workflow-online-20261204-r1",
+      "status": "passed",
+      "evidence": [
+        {
+          "root": "xor",
+          "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-online-r1/manifest.json"
+        }
+      ],
+      "scope": "公开64c74b3/Pages47250251246真实Chrome：115例226预设/575随机与重放、341复制JS执行与341TS严格检查、20组通过，10文件与CI同字节。只认证该快照及有限输入，不推断全算法、任意几何或性能完备。"
     }
   ],
   "problem_groups": [

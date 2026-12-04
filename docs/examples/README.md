@@ -27,7 +27,7 @@
 | WASM 编译 | 116 | 10 | 0 | 0 | 0 |
 | WASM 实际运行 | 115 | 11 | 0 | 0 | 0 |
 | 可视化交互 | 115 | 11 | 0 | 0 | 0 |
-| 线上 | 113 | 13 | 0 | 0 | 0 |
+| 线上 | 115 | 11 | 0 | 0 | 0 |
 
 ## 共享构建与验收边界
 
@@ -54,6 +54,7 @@
 - `geometry-local-20261203-r1`（通过）：本地几何重点节点：47消费者/strict、107例202预设/856随机原生-WASM；113例218预设/565随机与重放，331复制JS及TS、15组浏览器0错误。有限输入，不是公网或全库能力认证。
 - `geometry-online-5f7674b`（通过）：公开5f7674b（来源4df43d72a，Pages47135562732）；实际113例218预设/565随机与重放、331复制JS及TS、15组0错误，9文件同CI字节。只认证此快照的有限输入；后续状态文档更新不算新算法完成，非全库或npm新版。
 - `workflow-local-20261204-r1`（通过）：有限综合案例：52原生、11前端测试及strict通过；109消费者210预设/872随机原生-WASM一致；同字节本地站13+7去重20浏览器组、115例226预设/575随机、341复制JS执行与341TS严格检查通过。保留失败重试；不是公网、全库完备或性能认证。
+- `workflow-online-20261204-r1`（通过）：公开64c74b3/Pages47250251246真实Chrome：115例226预设/575随机与重放、341复制JS执行与341TS严格检查、20组通过，10文件与CI同字节。只认证该快照及有限输入，不推断全算法、任意几何或性能完备。
 
 ## 按问题查找 / Browse by task
 
@@ -201,8 +202,8 @@
 | `showcase-boolean-exact-cutters` · 多个工具连续切削 | `web_lab` | rcmg-cad | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
 | `showcase-boolean-exact-cavity` · 内腔布尔与闭壳 | `web_lab` | rcmg-cad | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
 | `showcase-boolean-exact-cylinder` · 解析圆柱开孔 | `web_lab` | rcmg-cad | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
-| `showcase-constraint-system-four-bar` · 四连杆机构：驱动与闭环联动 | `web_lab` | rcmg-cad | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
-| `showcase-project-parametric-plate` · 安装底板：尺寸草图到多槽实体 | `web_lab` | rcmg-cad | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
+| `showcase-constraint-system-four-bar` · 四连杆机构：驱动与闭环联动 | `web_lab` | rcmg-cad | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
+| `showcase-project-parametric-plate` · 安装底板：尺寸草图到多槽实体 | `web_lab` | rcmg-cad | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
 
 ## 数据结构与算法模块
 
