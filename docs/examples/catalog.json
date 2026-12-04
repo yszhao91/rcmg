@@ -3321,14 +3321,24 @@
           "scope": "113同源消费者/219预设与904随机输入原生-WASM一致；射线解析oracle与Owner合同单列，不等于公网或所有输入域。"
         },
         "visual_interaction": {
-          "status": "not_verified",
-          "evidence": [],
-          "scope": "尚未核验纹理采样面与输入交互。"
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/math-adaptation-20261204.json"
+            }
+          ],
+          "scope": "公开c7d0969三CI、Chrome8组/119入口235预设/595生成输入，354复制JS执行及严格TS通过；9文件同CI字节。R8逐像素及解析中灰、射线原点平局预设通过；只认证有限域。"
         },
         "pages_online": {
-          "status": "not_verified",
-          "evidence": [],
-          "scope": "尚未发布或核验线上快照。"
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/math-adaptation-20261204.json"
+            }
+          ],
+          "scope": "公开c7d0969三CI、Chrome8组/119入口235预设/595生成输入，354复制JS执行及严格TS通过；9文件同CI字节。R8逐像素及解析中灰、射线原点平局预设通过；只认证有限域。"
         }
       },
       "description": "直接显示原生R8灰度纹理，并用三维曲面查看样本变化；显式种子、行优先、fBm参数与R8量化由RCMG Game唯一实现。 / Native R8 texture and sample surface; deterministic Rust Perlin fBm.",
@@ -3439,14 +3449,24 @@
           "scope": "113同源消费者/219预设与904随机输入原生-WASM一致；射线解析oracle与Owner合同单列，不等于公网或所有输入域。"
         },
         "visual_interaction": {
-          "status": "not_verified",
-          "evidence": [],
-          "scope": "尚未核验射线、目标和命中标记的真实交互视图。"
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/math-adaptation-20261204.json"
+            }
+          ],
+          "scope": "公开c7d0969三CI、Chrome8组/119入口235预设/595生成输入，354复制JS执行及严格TS通过；9文件同CI字节。R8逐像素及解析中灰、射线原点平局预设通过；只认证有限域。"
         },
         "pages_online": {
-          "status": "not_verified",
-          "evidence": [],
-          "scope": "尚未发布或核验线上快照。"
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/math-adaptation-20261204.json"
+            }
+          ],
+          "scope": "公开c7d0969三CI、Chrome8组/119入口235预设/595生成输入，354复制JS执行及严格TS通过；9文件同CI字节。R8逐像素及解析中灰、射线原点平局预设通过；只认证有限域。"
         }
       },
       "description": "复用 RCMG 的有界混合图元射线批查；蓝线为单位化射线，红色为命中，等距命中按输入索引稳定排序。 / RCMG bounded mixed-shape ray query; normalized ray, hit markers, and deterministic input-index tie breaks.",

@@ -38,6 +38,7 @@ export async function checkShowcase({ page, url, catalog, run, returned, pixels,
       }
       const buttons=await lab.locator('.rcmg-presets button[type=button]').all();
       for(const button of buttons){await button.click();await returned(lab);await checkPixels();}
+      await lab.locator('.rcmg-input summary').click();
       await lab.locator('textarea').fill(JSON.stringify({width:3,height:3,seed:42,frequency:2,octaves:1,lacunarity:2,persistence:.5}));
       await lab.locator('button[type=submit]').click();await returned(lab);
       assert.deepEqual((await checkPixels()).r8_row_major,Array(9).fill(128));

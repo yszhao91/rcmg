@@ -1,6 +1,6 @@
 {
   "schema": "rcmg.math-adaptation/1",
-  "phase": "local-accepted",
+  "phase": "public-accepted",
   "source_baseline": "6f8c87723fa0e28f6817efd711fbaa309d1c2b18",
   "checks": {
     "adapt-audio-tests": {
@@ -55,9 +55,10 @@
     "ray_batch": "rcmg-geometry"
   },
   "limitations": [
-    "Public CI, deployment and browser verification remain unverified.",
-    "No dedicated Fourier JS binding or visual example; no end-to-end audio performance claim.",
-    "Spatial consolidation, complete physics world and whole-library method parity remain open."
+    "Complete physics engine and spatial consolidation remain open.",
+    "Dedicated Fourier JS binding and visual example remain open.",
+    "CPU probe excludes planning, full audio graph, release and long-duration latency.",
+    "Xor Linux/macOS host protocol runtime remains unverified on this device."
   ],
   "protocols": [
     {
@@ -152,5 +153,398 @@
       "path": "src/architecture/boundary.rs",
       "sha256": "c904e7106a8dda6ca8b8d85f92f9547d7e4dd89b9f531a9b64989d18c75e4e61"
     }
-  ]
+  ],
+  "public_release": {
+    "public_commit": "c7d096902ce747251993edb4b3165471e8ea8143",
+    "source_commit": "cc25381303ada21770db99605f611afbb2d9ad4b",
+    "site_url": "https://yszhao91.github.io/rcmg/",
+    "ci_run_ids": [
+      47319853741,
+      47319853779,
+      47319853604
+    ],
+    "all_three_ci_succeeded": true,
+    "ci": {
+      "status": "passed",
+      "random_status": "passed",
+      "cases": 113,
+      "presets": 219,
+      "registered_families": 74,
+      "random_inputs": 904
+    },
+    "browser_groups": 8,
+    "interactive_cases": 119,
+    "presets": 235,
+    "generated_inputs": 595,
+    "seeded_inputs": 476,
+    "fresh_random_inputs": 119,
+    "copied_js_executions": 354,
+    "typescript": {
+      "status": "passed",
+      "compiler": "TypeScript 5.9.3",
+      "strict": true,
+      "samples": 354,
+      "skipLibCheck": false,
+      "config_sha256": "76bf52261cca25012017dc64ad5dbc82d5cd94d46c62c0534773b96fbfdb7bdc"
+    },
+    "matched_files": [
+      {
+        "path": "index.html",
+        "bytes": 76461,
+        "sha256": "bb8e82d0114f3d5a22e306903a2b4dc30db4df4f3385c5479e8351346fc17bb8",
+        "online_matches": true
+      },
+      {
+        "path": "labs.html",
+        "bytes": 35756,
+        "sha256": "b8f5de8a5f244f46e4ca32566b91e47f69a28e94581d17050f89dd742b8386fd",
+        "online_matches": true
+      },
+      {
+        "path": "catalog.html",
+        "bytes": 858544,
+        "sha256": "1d8e744200743eb78f7257d063743cfb734824f3622fcf913cda7457c9e2a4f0",
+        "online_matches": true
+      },
+      {
+        "path": "docs/examples/catalog.json",
+        "bytes": 803126,
+        "sha256": "a4f9ce04421aa5a44b52d0f9c408866ab52a94dc489df3e650498f4101f257f8",
+        "online_matches": true
+      },
+      {
+        "path": "demos/pkg/rcmg_ffi.js",
+        "bytes": 13472,
+        "sha256": "aa54ce3e85a02d171447272db95a7e436e1a47e5b8484c038f4e78d8e6acd21c",
+        "online_matches": true
+      },
+      {
+        "path": "demos/pkg/rcmg_ffi_bg.wasm",
+        "bytes": 300953,
+        "sha256": "09cec53a019df15534887f9602e0ea55d7f6ae70ea249bfd015c6fc641556ae8",
+        "online_matches": true
+      },
+      {
+        "path": "demos/showcase/rcmg_showcase.js",
+        "bytes": 8231,
+        "sha256": "22e66436c69b26e1d5bd5b5c21586733adeeb84f624cd28236a947798540b129",
+        "online_matches": true
+      },
+      {
+        "path": "demos/showcase/rcmg_showcase_bg.wasm",
+        "bytes": 7769631,
+        "sha256": "808fd6cb0a9589f74f682a5151f7c190dcdde1abd99f187701774296154cc123",
+        "online_matches": true
+      },
+      {
+        "path": "build.json",
+        "bytes": 1894100,
+        "sha256": "4348a2154863458c8d59cb7c83e71580157794aefab7f0ffaff00ebfd1955b2e",
+        "online_matches": true
+      }
+    ],
+    "errors": [],
+    "request_failures": [],
+    "pages_artifact_id": 15833097146,
+    "pages_archive_sha256": "804b69bc457aeb066f769f5a98b9e2e871df193d4d2c6960702c696e0bc6e8d4",
+    "evidence_artifact_id": 15834040993,
+    "evidence_sha256": "0fce8fd311971ffcbd168622883bb5e8f18d21f400871505f7d18a549d4db091",
+    "selected_cases": [
+      {
+        "id": "showcase-noise-texture",
+        "preset": "Broad features",
+        "input": {
+          "width": 24,
+          "height": 18,
+          "seed": 42,
+          "frequency": 2,
+          "octaves": 4,
+          "lacunarity": 2,
+          "persistence": 0.5
+        },
+        "summary": {
+          "frequency": 2,
+          "height": 18,
+          "lacunarity": 2,
+          "octaves": 4,
+          "periodic": false,
+          "persistence": 0.5,
+          "r8_max": 181,
+          "r8_min": 57,
+          "seed": 42,
+          "width": 24,
+          "r8_samples": 432,
+          "r8_sha256": "3636565537d57c1d72bc5549dd8e6e4582cd457892d7c170558f6f6666a9297e"
+        },
+        "full_summary_json_sha256": "2cf1fedce2dae3e094d765c4076c0ef7750a1bf8e8e199a8cae3c2b13c507637"
+      },
+      {
+        "id": "showcase-noise-texture",
+        "preset": "Fine features",
+        "input": {
+          "width": 24,
+          "height": 18,
+          "seed": 72,
+          "frequency": 7,
+          "octaves": 5,
+          "lacunarity": 2,
+          "persistence": 0.45
+        },
+        "summary": {
+          "frequency": 7,
+          "height": 18,
+          "lacunarity": 2,
+          "octaves": 5,
+          "periodic": false,
+          "persistence": 0.44999998807907104,
+          "r8_max": 176,
+          "r8_min": 70,
+          "seed": 72,
+          "width": 24,
+          "r8_samples": 432,
+          "r8_sha256": "59656e2b8dabd3ca0f3b18f3f9dfd8c3f185d0856434d50e324782866dda7846"
+        },
+        "full_summary_json_sha256": "e6d4b2a9c8af4d6f0c59c375785b0b7980c2b11087c9cd1a59ef39820bb99b56"
+      },
+      {
+        "id": "showcase-ray-batch",
+        "preset": "Equal-distance tie",
+        "input": {
+          "aabb_near": 6,
+          "sphere_center_z": 6.5,
+          "sphere_radius": 0.5,
+          "triangle_z": 9,
+          "plane_z": 4,
+          "direction_scale": 2,
+          "max_targets": 4
+        },
+        "summary": {
+          "batch_is_atomic": true,
+          "direction_input_scale": 2,
+          "hit_count": 4,
+          "hits_sorted_by": [
+            "distance_m",
+            "target_index"
+          ],
+          "input_order": [
+            "aabb",
+            "sphere",
+            "triangle",
+            "plane"
+          ],
+          "max_targets": 4,
+          "plane_normal_z": 1,
+          "ray_direction_normalized": [
+            0,
+            0,
+            1
+          ],
+          "ray_origin_m": [
+            0,
+            0,
+            0
+          ],
+          "stable_tie_break": "target_index",
+          "hit_indices": [
+            3,
+            0,
+            1,
+            2
+          ],
+          "hit_distances_m": [
+            4,
+            6,
+            6,
+            9
+          ]
+        },
+        "full_summary_json_sha256": "8d9c6ac7d9ee9839ff6e8164b3a6d269571f8722e14fd0b750ae9b905de9f87c"
+      },
+      {
+        "id": "showcase-ray-batch",
+        "preset": "Different scales",
+        "input": {
+          "aabb_near": 5,
+          "sphere_center_z": 7.25,
+          "sphere_radius": 0.75,
+          "triangle_z": 11,
+          "plane_z": 3,
+          "direction_scale": 0.25,
+          "max_targets": 8
+        },
+        "summary": {
+          "batch_is_atomic": true,
+          "direction_input_scale": 0.25,
+          "hit_count": 4,
+          "hits_sorted_by": [
+            "distance_m",
+            "target_index"
+          ],
+          "input_order": [
+            "aabb",
+            "sphere",
+            "triangle",
+            "plane"
+          ],
+          "max_targets": 8,
+          "plane_normal_z": 1,
+          "ray_direction_normalized": [
+            0,
+            0,
+            1
+          ],
+          "ray_origin_m": [
+            0,
+            0,
+            0
+          ],
+          "stable_tie_break": "target_index",
+          "hit_indices": [
+            3,
+            0,
+            1,
+            2
+          ],
+          "hit_distances_m": [
+            3,
+            5,
+            6.5,
+            11
+          ]
+        },
+        "full_summary_json_sha256": "5984f258ccdf7858bc97628849228693ec611515c55ac3971d1244d309eae1af"
+      },
+      {
+        "id": "showcase-ray-batch",
+        "preset": "Origin signed-zero tie",
+        "input": {
+          "aabb_near": 4,
+          "sphere_center_z": 6,
+          "sphere_radius": 1,
+          "triangle_z": 0,
+          "plane_z": 0,
+          "plane_normal_z": -1,
+          "direction_scale": 1,
+          "max_targets": 8
+        },
+        "summary": {
+          "batch_is_atomic": true,
+          "direction_input_scale": 1,
+          "hit_count": 4,
+          "hits_sorted_by": [
+            "distance_m",
+            "target_index"
+          ],
+          "input_order": [
+            "aabb",
+            "sphere",
+            "triangle",
+            "plane"
+          ],
+          "max_targets": 8,
+          "plane_normal_z": -1,
+          "ray_direction_normalized": [
+            0,
+            0,
+            1
+          ],
+          "ray_origin_m": [
+            0,
+            0,
+            0
+          ],
+          "stable_tie_break": "target_index",
+          "hit_indices": [
+            2,
+            3,
+            0,
+            1
+          ],
+          "hit_distances_m": [
+            0,
+            0,
+            4,
+            5
+          ]
+        },
+        "full_summary_json_sha256": "6044501a05444c4eed8a18359a882a15a78a86edce01a24c0f52f122abd2b238"
+      }
+    ],
+    "first_failure": {
+      "report": "math-browser-c7d0969/browser.json",
+      "http_status": 503,
+      "resource_recovered_three_times_with_matching_archive": true,
+      "runner_fix": "Open the existing JSON details before filling input; no hidden-field writes."
+    }
+  },
+  "audio_cpu_probe": {
+    "status": "passed",
+    "cpu": "Intel Core i7-11800H 2.30GHz",
+    "rustc": "1.98.0 (88d9e12ae 2026-08-18)",
+    "profile": "test unoptimized; debug=0; incremental=0; reused common target",
+    "method": "Same process, six alternating old/new runs per N; reused FFT plan; absolute spectrum difference <2e-4.",
+    "not_measured": [
+      "planning and cold-start cost",
+      "full audio graph and editor panel",
+      "release builds",
+      "other devices and long-duration tail latency"
+    ],
+    "raw_log_sha256": "a01339a087480a9b76e1ecfbd96b3f44fbbe7bded209171270596b1d4a008519",
+    "measurements": [
+      {
+        "window_samples": 512,
+        "legacy_ms": [
+          6.5579,
+          6.9773,
+          5.9878,
+          8.141499999999999,
+          6.8516,
+          5.379700000000001
+        ],
+        "current_ms": [
+          0.1841,
+          1.2915999999999999,
+          0.10900000000000001,
+          0.0787,
+          0.10880000000000001,
+          0.0782
+        ],
+        "legacy_median_ms": 6.704750000000001,
+        "current_median_ms": 0.10890000000000001,
+        "legacy_sample_max_ms": 8.141499999999999,
+        "current_sample_max_ms": 1.2915999999999999
+      },
+      {
+        "window_samples": 2048,
+        "legacy_ms": [
+          100.9197,
+          99.1431,
+          113.2812,
+          114.6918,
+          110.8822,
+          110.806
+        ],
+        "current_ms": [
+          0.8117000000000001,
+          0.7575999999999999,
+          0.5008,
+          0.4674,
+          0.7182,
+          0.6197
+        ],
+        "legacy_median_ms": 110.8441,
+        "current_median_ms": 0.6689499999999999,
+        "legacy_sample_max_ms": 114.6918,
+        "current_sample_max_ms": 0.8117000000000001
+      }
+    ]
+  },
+  "ci_guard_followup": {
+    "owner_noise_contracts": 2,
+    "owner_ray_contracts": 4,
+    "local_windows_host_protocols": 37,
+    "absolute_and_relative_target_roots": "passed",
+    "root_three_os_workflow_execution": "not_verified",
+    "scope": "Owner workspace tests and Xor application protocol checks are separate; generated CI is not a recorded run."
+  }
 }

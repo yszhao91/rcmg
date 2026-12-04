@@ -26,8 +26,8 @@
 | Rust 运行 | 114 | 10 | 0 | 0 | 6 |
 | WASM 编译 | 120 | 10 | 0 | 0 | 0 |
 | WASM 实际运行 | 119 | 11 | 0 | 0 | 0 |
-| 可视化交互 | 117 | 13 | 0 | 0 | 0 |
-| 线上 | 117 | 13 | 0 | 0 | 0 |
+| 可视化交互 | 119 | 11 | 0 | 0 | 0 |
+| 线上 | 119 | 11 | 0 | 0 | 0 |
 
 ## 共享构建与验收边界
 
@@ -106,8 +106,8 @@
 | `showcase-sat-collision` · 凸体碰撞与最小分离向量 | `web_lab` | rcmg-collision | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
 | `showcase-solid-boolean` · 三维实体集合布尔 | `web_lab` | rcmg-algo | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
 | `showcase-noise-field` · 噪声场与程序生成 | `web_lab` | rcmg-game | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
-| `showcase-noise-texture` · Perlin R8 灰度纹理 | `web_lab` | rcmg-game | 通过 / 通过 / 通过 / 通过 / 未验 / 未验 |
-| `showcase-ray-batch` · 混合图元射线批查 | `web_lab` | rcmg-geometry | 通过 / 通过 / 通过 / 通过 / 未验 / 未验 |
+| `showcase-noise-texture` · Perlin R8 灰度纹理 | `web_lab` | rcmg-game | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
+| `showcase-ray-batch` · 混合图元射线批查 | `web_lab` | rcmg-geometry | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
 | `showcase-polyline-stationing` · 三维折线站位、截段与等弧长采样 | `web_lab` | rcmg-curve | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
 | `showcase-graph-path` · 图搜索与路径代价 | `web_lab` | rcmg-game | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
 | `showcase-loop-subdivision` · 网格Loop细分 | `web_lab` | rcmg-mesh | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |

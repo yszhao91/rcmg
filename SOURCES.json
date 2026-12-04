@@ -1,7 +1,7 @@
 {
   "source_state": "committed",
-  "source_commit": "cc25381303ada21770db99605f611afbb2d9ad4b",
-  "base_commit": "cc25381303ada21770db99605f611afbb2d9ad4b",
+  "source_commit": "f66b4666a91efd1a1d274fe48acc3d0040a412e8",
+  "base_commit": "f66b4666a91efd1a1d274fe48acc3d0040a412e8",
   "recipe": {
     "inputs": [
       {
@@ -172,7 +172,7 @@
       {
         "path": "scripts/oss_release/ci.py",
         "kind": "generator",
-        "sha256": "7d76b1140fa5d5e4ed40f4691d032272f3030933cea9f1a043af076c845bb10c"
+        "sha256": "92b13f56870c737b50eff5663e1b115a82052037e31b614380ff999023aa2519"
       },
       {
         "path": "scripts/oss_release/committed_snapshot.py",
@@ -356,7 +356,7 @@
       "dependency_revisions": {},
       "distribution": "git"
     },
-    "sha256": "915f48b4a3ddf2a860af362e65f87688b9ecc5f99b15247a0fbe5224fb60ca32"
+    "sha256": "b31fb9ad441004a0de811caeaebba8120872a99bef702b65e89185ed5766d410"
   },
   "repository": "rcmg",
   "mode": "release",
@@ -19984,8 +19984,8 @@
     {
       "source": "rcmg/docs/.vitepress/tests/browser_showcase.mjs",
       "path": "docs/.vitepress/tests/browser_showcase.mjs",
-      "source_sha256": "c96810e60d890c07e7a416dc9060e4d9cb585db3e496bbc8e05fe5e2d71f3ee2",
-      "sha256": "c96810e60d890c07e7a416dc9060e4d9cb585db3e496bbc8e05fe5e2d71f3ee2",
+      "source_sha256": "9a41745699002abc844ec043f8b567a3623bee2c12d765e0588d17d79a0e1d47",
+      "sha256": "9a41745699002abc844ec043f8b567a3623bee2c12d765e0588d17d79a0e1d47",
       "transformed": false
     },
     {
@@ -20075,15 +20075,15 @@
     {
       "source": "rcmg/docs/examples/catalog.json",
       "path": "docs/examples/catalog.json",
-      "source_sha256": "a4f9ce04421aa5a44b52d0f9c408866ab52a94dc489df3e650498f4101f257f8",
-      "sha256": "a4f9ce04421aa5a44b52d0f9c408866ab52a94dc489df3e650498f4101f257f8",
+      "source_sha256": "3fcb620d1698b6b280483757c28b82ed7c95b54a9db850588defdd6324265ff5",
+      "sha256": "3fcb620d1698b6b280483757c28b82ed7c95b54a9db850588defdd6324265ff5",
       "transformed": false
     },
     {
       "source": "rcmg/docs/examples/evidence/math-adaptation-20261204.json",
       "path": "docs/examples/evidence/math-adaptation-20261204.json",
-      "source_sha256": "32be3afebb60d174ea6a18172e3a4516abb06c5e46b8005ada0d5523bce0fc72",
-      "sha256": "32be3afebb60d174ea6a18172e3a4516abb06c5e46b8005ada0d5523bce0fc72",
+      "source_sha256": "ad1f69fa41b37fad38da46ed0760b6f2b41612b13f71414d1c28d1c96551abcc",
+      "sha256": "ad1f69fa41b37fad38da46ed0760b6f2b41612b13f71414d1c28d1c96551abcc",
       "transformed": false
     },
     {
@@ -20103,8 +20103,8 @@
     {
       "source": "rcmg/docs/examples/README.md",
       "path": "docs/examples/README.md",
-      "source_sha256": "cdc4185ed0630a3f02ecb71c526d59a5f227b68d2f3c06cf121feb868abc5a06",
-      "sha256": "cdc4185ed0630a3f02ecb71c526d59a5f227b68d2f3c06cf121feb868abc5a06",
+      "source_sha256": "0fa0918b24b95c33a03003e149d3179fd51084201d1f67218a758217b440df56",
+      "sha256": "0fa0918b24b95c33a03003e149d3179fd51084201d1f67218a758217b440df56",
       "transformed": false
     },
     {
@@ -20957,8 +20957,8 @@
     {
       "source": "rcmg/RCMG_PROFESSIONAL_MATH_ARCHITECTURE.md",
       "path": "RCMG_PROFESSIONAL_MATH_ARCHITECTURE.md",
-      "source_sha256": "42a46a9da5792267b343ff3782b7703b4d46f37a5b6958c2ef02af7aa5775cd6",
-      "sha256": "42a46a9da5792267b343ff3782b7703b4d46f37a5b6958c2ef02af7aa5775cd6",
+      "source_sha256": "e8ecac3794440e26cf84a2b05681cd3b9d23fd326901164e86b6666eee27a3b9",
+      "sha256": "e8ecac3794440e26cf84a2b05681cd3b9d23fd326901164e86b6666eee27a3b9",
       "transformed": false
     },
     {
@@ -21475,7 +21475,7 @@
     {
       "source": null,
       "path": ".github/workflows/ci.yml",
-      "sha256": "247cde20aea6dfa275d38ec10ab55e00d822d1c21cb02f063a29a454106edeca",
+      "sha256": "d2f9be57a547da1c7a2f0721f32ce4157813f19bd81c467893870c53b60c8360",
       "transformed": true
     },
     {
