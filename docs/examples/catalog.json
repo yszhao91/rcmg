@@ -3318,14 +3318,24 @@
           "scope": "2026-12-04本机dev：两项解析专项通过；同源码原生与WASM的两份路径预设一致。浏览器/线上/性能未验。"
         },
         "visual_interaction": {
-          "status": "not_verified",
-          "evidence": [],
-          "scope": "本次路径归集后的候选源码，尚未完成本阶段实际验收。"
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/path-stationing-20261204.json"
+            }
+          ],
+          "scope": "公开7b21f1b三CI成功，真实Chrome逐个预设/随机输入/种子重放及复制代码通过；9项文件与同CI原始制品字节匹配。仅此有限域，不含性能及其它浏览器。"
         },
         "pages_online": {
-          "status": "not_verified",
-          "evidence": [],
-          "scope": "本次路径归集后的候选源码，尚未完成本阶段实际验收。"
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/path-stationing-20261204.json"
+            }
+          ],
+          "scope": "公开7b21f1b三CI成功，真实Chrome逐个预设/随机输入/种子重放及复制代码通过；9项文件与同CI原始制品字节匹配。仅此有限域，不含性能及其它浏览器。"
         }
       },
       "description": "复用原XYZ<T>与泛型路径内核；灰线是完整路径，绿线保留裁剪区间及拐角，标签表示等弧长采样。 / Generic path kernel: complete path, clipped bends, and arc-length sample labels.",
@@ -17687,7 +17697,7 @@
               "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/plate-merge-r1/manifest.json"
             }
           ],
-          "scope": "共面真实聚合：本地Topo340、CAD门禁8及16项布尔/推拉回归、消费者29、三处strict通过；1/3/4贯穿槽解析oracle通过，默认三槽18面64边、两带孔面6内环，无隐藏分片边。WASM/公网待本次独立CI及实测，不认证全库或全部App。"
+          "scope": "真实聚面已验：公开08d2919，CI47289897598/47289897666/47289897696成功；本地Topo340、CAD门禁8/布尔推拉16、消费者29及三处strict通过；独立110例212预设/880随机原生-WASM一致，公网7组/12文件同CI。三槽18面64边、两整面6孔环，无隐藏分片边；原生曲线/来源与XDM分区政策保留。不是全库/全部App或八孔性能认证。"
         },
         "rust_native": {
           "status": "passed",
@@ -17697,47 +17707,47 @@
               "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/plate-merge-r1/manifest.json"
             }
           ],
-          "scope": "共面真实聚合：本地Topo340、CAD门禁8及16项布尔/推拉回归、消费者29、三处strict通过；1/3/4贯穿槽解析oracle通过，默认三槽18面64边、两带孔面6内环，无隐藏分片边。WASM/公网待本次独立CI及实测，不认证全库或全部App。"
+          "scope": "真实聚面已验：公开08d2919，CI47289897598/47289897666/47289897696成功；本地Topo340、CAD门禁8/布尔推拉16、消费者29及三处strict通过；独立110例212预设/880随机原生-WASM一致，公网7组/12文件同CI。三槽18面64边、两整面6孔环，无隐藏分片边；原生曲线/来源与XDM分区政策保留。不是全库/全部App或八孔性能认证。"
         },
         "wasm_compile": {
-          "status": "not_verified",
+          "status": "passed",
           "evidence": [
             {
               "root": "xor",
               "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/plate-merge-r1/manifest.json"
             }
           ],
-          "scope": "共面真实聚合：本地Topo340、CAD门禁8及16项布尔/推拉回归、消费者29、三处strict通过；1/3/4贯穿槽解析oracle通过，默认三槽18面64边、两带孔面6内环，无隐藏分片边。WASM/公网待本次独立CI及实测，不认证全库或全部App。"
+          "scope": "真实聚面已验：公开08d2919，CI47289897598/47289897666/47289897696成功；本地Topo340、CAD门禁8/布尔推拉16、消费者29及三处strict通过；独立110例212预设/880随机原生-WASM一致，公网7组/12文件同CI。三槽18面64边、两整面6孔环，无隐藏分片边；原生曲线/来源与XDM分区政策保留。不是全库/全部App或八孔性能认证。"
         },
         "wasm_run": {
-          "status": "not_verified",
+          "status": "passed",
           "evidence": [
             {
               "root": "xor",
               "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/plate-merge-r1/manifest.json"
             }
           ],
-          "scope": "共面真实聚合：本地Topo340、CAD门禁8及16项布尔/推拉回归、消费者29、三处strict通过；1/3/4贯穿槽解析oracle通过，默认三槽18面64边、两带孔面6内环，无隐藏分片边。WASM/公网待本次独立CI及实测，不认证全库或全部App。"
+          "scope": "真实聚面已验：公开08d2919，CI47289897598/47289897666/47289897696成功；本地Topo340、CAD门禁8/布尔推拉16、消费者29及三处strict通过；独立110例212预设/880随机原生-WASM一致，公网7组/12文件同CI。三槽18面64边、两整面6孔环，无隐藏分片边；原生曲线/来源与XDM分区政策保留。不是全库/全部App或八孔性能认证。"
         },
         "visual_interaction": {
-          "status": "not_verified",
+          "status": "passed",
           "evidence": [
             {
               "root": "xor",
               "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/plate-merge-r1/manifest.json"
             }
           ],
-          "scope": "共面真实聚合：本地Topo340、CAD门禁8及16项布尔/推拉回归、消费者29、三处strict通过；1/3/4贯穿槽解析oracle通过，默认三槽18面64边、两带孔面6内环，无隐藏分片边。WASM/公网待本次独立CI及实测，不认证全库或全部App。"
+          "scope": "真实聚面已验：公开08d2919，CI47289897598/47289897666/47289897696成功；本地Topo340、CAD门禁8/布尔推拉16、消费者29及三处strict通过；独立110例212预设/880随机原生-WASM一致，公网7组/12文件同CI。三槽18面64边、两整面6孔环，无隐藏分片边；原生曲线/来源与XDM分区政策保留。不是全库/全部App或八孔性能认证。"
         },
         "pages_online": {
-          "status": "not_verified",
+          "status": "passed",
           "evidence": [
             {
               "root": "xor",
               "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/plate-merge-r1/manifest.json"
             }
           ],
-          "scope": "共面真实聚合：本地Topo340、CAD门禁8及16项布尔/推拉回归、消费者29、三处strict通过；1/3/4贯穿槽解析oracle通过，默认三槽18面64边、两带孔面6内环，无隐藏分片边。WASM/公网待本次独立CI及实测，不认证全库或全部App。"
+          "scope": "真实聚面已验：公开08d2919，CI47289897598/47289897666/47289897696成功；本地Topo340、CAD门禁8/布尔推拉16、消费者29及三处strict通过；独立110例212预设/880随机原生-WASM一致，公网7组/12文件同CI。三槽18面64边、两整面6孔环，无隐藏分片边；原生曲线/来源与XDM分区政策保留。不是全库/全部App或八孔性能认证。"
         }
       },
       "description": "尺寸约束求解、毛坯、逐次贯穿开槽与真实共面聚面；展示整面内孔、孔壁、native棱线、拓扑计数和体积。 / Native dimension solve, through-slot Booleans, actual coplanar face merging, hole loops, walls, edges and mass properties.",
@@ -17795,6 +17805,10 @@
         {
           "root": "rcmg",
           "path": "crates/rcmg-cad/src/constraints/types/constraint.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-topo/src/planar_merge.rs"
         }
       ],
       "rustdoc_paths": [
@@ -18086,14 +18100,14 @@
     },
     {
       "id": "plate-merge-20261204",
-      "status": "not_verified",
+      "status": "passed",
       "evidence": [
         {
           "root": "xor",
           "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/plate-merge-r1/manifest.json"
         }
       ],
-      "scope": "共面真实聚合：本地Topo340、CAD门禁8及16项布尔/推拉回归、消费者29、三处strict通过；1/3/4贯穿槽解析oracle通过，默认三槽18面64边、两带孔面6内环，无隐藏分片边。WASM/公网待本次独立CI及实测，不认证全库或全部App。"
+      "scope": "真实聚面已验：公开08d2919，CI47289897598/47289897666/47289897696成功；本地Topo340、CAD门禁8/布尔推拉16、消费者29及三处strict通过；独立110例212预设/880随机原生-WASM一致，公网7组/12文件同CI。三槽18面64边、两整面6孔环，无隐藏分片边；原生曲线/来源与XDM分区政策保留。不是全库/全部App或八孔性能认证。"
     }
   ],
   "problem_groups": [

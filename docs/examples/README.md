@@ -24,10 +24,10 @@
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Rust 编译 | 117 | 4 | 0 | 0 | 6 |
 | Rust 运行 | 111 | 10 | 0 | 0 | 6 |
-| WASM 编译 | 116 | 11 | 0 | 0 | 0 |
-| WASM 实际运行 | 115 | 12 | 0 | 0 | 0 |
-| 可视化交互 | 114 | 13 | 0 | 0 | 0 |
-| 线上 | 114 | 13 | 0 | 0 | 0 |
+| WASM 编译 | 117 | 10 | 0 | 0 | 0 |
+| WASM 实际运行 | 116 | 11 | 0 | 0 | 0 |
+| 可视化交互 | 116 | 11 | 0 | 0 | 0 |
+| 线上 | 116 | 11 | 0 | 0 | 0 |
 
 ## 共享构建与验收边界
 
@@ -56,7 +56,7 @@
 - `workflow-local-20261204-r1`（通过）：有限综合案例：52原生、11前端测试及strict通过；109消费者210预设/872随机原生-WASM一致；同字节本地站13+7去重20浏览器组、115例226预设/575随机、341复制JS执行与341TS严格检查通过。保留失败重试；不是公网、全库完备或性能认证。
 - `workflow-online-20261204-r1`（通过）：公开64c74b3/Pages47250251246真实Chrome：115例226预设/575随机与重放、341复制JS执行与341TS严格检查、20组通过，10文件与CI同字节。只认证该快照及有限输入，不推断全算法、任意几何或性能完备。
 - `plate-edges-20261204`（通过）：公开8e6b9e9/Pages47262072560：Topo17及消费者54、两处strict通过；109例210预设/872随机原生-WASM一致；10组定向公网与10文件同CI。贯穿孔无盖底/四壁、真实孔口边、原96边及网格不变、32分片边的显示开关均验；未执行共面合面，不认证全库/全部App/性能。
-- `plate-merge-20261204`（未验）：共面真实聚合：本地Topo340、CAD门禁8及16项布尔/推拉回归、消费者29、三处strict通过；1/3/4贯穿槽解析oracle通过，默认三槽18面64边、两带孔面6内环，无隐藏分片边。WASM/公网待本次独立CI及实测，不认证全库或全部App。
+- `plate-merge-20261204`（通过）：真实聚面已验：公开08d2919，CI47289897598/47289897666/47289897696成功；本地Topo340、CAD门禁8/布尔推拉16、消费者29及三处strict通过；独立110例212预设/880随机原生-WASM一致，公网7组/12文件同CI。三槽18面64边、两整面6孔环，无隐藏分片边；原生曲线/来源与XDM分区政策保留。不是全库/全部App或八孔性能认证。
 
 ## 按问题查找 / Browse by task
 
@@ -106,7 +106,7 @@
 | `showcase-sat-collision` · 凸体碰撞与最小分离向量 | `web_lab` | rcmg-collision | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
 | `showcase-solid-boolean` · 三维实体集合布尔 | `web_lab` | rcmg-algo | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
 | `showcase-noise-field` · 噪声场与程序生成 | `web_lab` | rcmg-game | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
-| `showcase-polyline-stationing` · 三维折线站位、截段与等弧长采样 | `web_lab` | rcmg-curve | 通过 / 通过 / 通过 / 通过 / 未验 / 未验 |
+| `showcase-polyline-stationing` · 三维折线站位、截段与等弧长采样 | `web_lab` | rcmg-curve | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
 | `showcase-graph-path` · 图搜索与路径代价 | `web_lab` | rcmg-game | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
 | `showcase-loop-subdivision` · 网格Loop细分 | `web_lab` | rcmg-mesh | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
 | `showcase-nurbs-surface` · 参数曲面与控制网 | `web_lab` | rcmg-surface | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
@@ -206,7 +206,7 @@
 | `showcase-boolean-exact-cavity` · 内腔布尔与闭壳 | `web_lab` | rcmg-cad | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
 | `showcase-boolean-exact-cylinder` · 解析圆柱开孔 | `web_lab` | rcmg-cad | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
 | `showcase-constraint-system-four-bar` · 四连杆机构：驱动与闭环联动 | `web_lab` | rcmg-cad | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
-| `showcase-project-parametric-plate` · 安装底板：尺寸草图到多槽实体 | `web_lab` | rcmg-cad | 通过 / 通过 / 未验 / 未验 / 未验 / 未验 |
+| `showcase-project-parametric-plate` · 安装底板：尺寸草图到多槽实体 | `web_lab` | rcmg-cad | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
 
 ## 数据结构与算法模块
 

@@ -35,7 +35,7 @@ assert_eq!(prepared.classify([1.0, 1.0]), ParameterFaceLocation::Inside);
 - `BRepTopology` 的类型化 ID 属于对应对象存储；重建/压缩后须使用返回的映射，不能仅以旧 `FaceId` 当作跨编辑缓存身份。
 - 源曲线/曲面与显示三角形承担不同职责。拓扑编辑使用来源几何与参数合同，不能把渲染三角对角线自动当作者边。
 - `BRepTopology::planar_partition_edges` 按原边使用索引和 Geometry 严格平面支撑核分类共面分片边；`periodic_seam_edges` 分类周期参数缝。两者只提供冷显示分类，不删除原边、不执行合面，也不替代完整验证。边界、非流形、未知/无证支撑和极小真实折边均保留；显式作者分割的显示由消费者决定。
-- `planar_merge::merge_planar_brep_faces` 是独立的真实聚面事务：调用者明确授权分隔边并提供原生投影合同，拓扑Owner复用公共边界计划、孔环分类、区域装配和显式根压实。结果区分未变复制映射与多对一面谱系；预算、未知曲线、无证面域、未选边丢失均显式拒绝，不修改原源。CAD的 `api::kernel::boolean::execute_brep_boolean` 在统一审计前规整共面分片；有作者边/材质分区保护政策的消费者用 `execute_brep_boolean_preserving_partitions`，再显式授权自己的聚面集合。XDM推拉保持原保护政策。 / Actual planar-face merging is atomic and preserves native boundaries and many-to-one provenance; author consumers can retain their own partition policy.
+- `planar_merge::merge_planar_brep_faces` 是独立的真实聚面事务：调用者明确授权分隔边并提供原生投影合同，拓扑Owner复用公共边界计划、孔环分类、区域装配和显式根压实。结果区分未变复制映射与多对一面谱系；预算、未知曲线、参数边界错误、未选边丢失均显式拒绝，不修改原源。原面域及其不重叠排列资格须由调用者预先证明，输出仍须完整几何/实体审计，本入口不另做相交或布尔。CAD的 `api::kernel::boolean::execute_brep_boolean` 在统一审计前规整共面分片；有作者边/材质分区保护政策的消费者用 `execute_brep_boolean_preserving_partitions`，再显式授权自己的聚面集合。XDM推拉保持原保护政策。 / Atomic merging preserves native boundaries and provenance; callers must certify the source arrangement and audit the final geometry. Author consumers retain their own partition policy.
 - `PreparedParameterLoop` 借用原边界，绑定同一容差和周期；不复制点、不重新采样。索引需要附加 O(N) 存储，大量重叠时仍可能退化扫描，构造没有细粒度取消。
 - 周期分类保原 f32 中心累加与参数单位；短环、非法容差或不适用索引的数值范围沿原扫描合同，不据此宣称输入已通过几何验证。
 - `TopologyBuilder::rebuild` 返回可失败结果，不能在重建丢失合法面时冒充成功空网格。其保面检查不等于任意自交输入都已成为闭合流形。

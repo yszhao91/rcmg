@@ -12,6 +12,8 @@ use alloc::{vec, vec::Vec};
 
 /// 合并调用者明确授权的共面分隔边；错误时借用的原拓扑逐项不变。
 /// 原面域须已通过调用者的完整几何审核；投影器负责原生曲线的整trim共面证书。
+/// 原面域不重叠的排列资格由调用者提供；本函数不另做相交/布尔，输出提交前
+/// 仍须完整几何/实体审计。CAD统一出口执行该审计，独立调用者也不得省略。
 /// 图/边界计划使用唯一公共Owner，不吞掉未选边，也不把退役面声明为未变复制。
 pub fn merge_planar_brep_faces<P: PlanarBRepProjection>(
     source: &BRepTopology,
