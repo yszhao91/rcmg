@@ -86,7 +86,20 @@ fn coplanar_partitions_do_not_replace_real_hole_rims_or_outer_edges() {
     for slots in [1, 3, 4] {
         let r = plate(slots);
         let lines = r["scene"]["lines"].as_array().unwrap();
-        assert!(lines.iter().any(|line| line["surface_partition"] == true));
+        assert!(lines.iter().all(|line| line["surface_partition"] != true));
+        let steps = r["summary"]["steps"].as_array().unwrap();
+        for (i, step) in steps.iter().enumerate() {
+            assert_eq!(
+                step["faces"],
+                6 + 4 * (i + 1),
+                "贯穿孔必须属于上下整面的内环"
+            );
+            assert_eq!(step["solids"], 1);
+            assert_eq!(step["shells"], 1);
+            assert_eq!(step["faces_with_holes"], 2);
+            assert_eq!(step["inner_loops"], 2 * (i + 1));
+            assert_eq!(step["coplanar_partition_edges"], 0);
+        }
         for line in lines {
             let p: Vec<Point> = serde_json::from_value(line["points"].clone()).unwrap();
             if p.len() != 2
@@ -106,7 +119,7 @@ fn coplanar_partitions_do_not_replace_real_hole_rims_or_outer_edges() {
                         .all(|p| close(p[1], y) && (lo - 1e-5..=hi + 1e-5).contains(&p[0]))
                 })
             });
-            assert_eq!(line["surface_partition"] == true, !(outer || rim), "{line}");
+            assert!(outer || rim, "聚面后不得留下平面内的分片线: {line}");
         }
     }
 }

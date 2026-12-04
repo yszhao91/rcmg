@@ -17684,63 +17684,63 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/plate-edges-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/plate-merge-r1/manifest.json"
             }
           ],
-          "scope": "公开8e6b9e9/Pages47262072560：Topo17及消费者54、两处strict通过；109例210预设/872随机原生-WASM一致；10组定向公网与10文件同CI。贯穿孔无盖底/四壁、真实孔口边、原96边及网格不变、32分片边的显示开关均验；未执行共面合面，不认证全库/全部App/性能。"
+          "scope": "共面真实聚合：本地Topo340、CAD门禁8及16项布尔/推拉回归、消费者29、三处strict通过；1/3/4贯穿槽解析oracle通过，默认三槽18面64边、两带孔面6内环，无隐藏分片边。WASM/公网待本次独立CI及实测，不认证全库或全部App。"
         },
         "rust_native": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/plate-edges-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/plate-merge-r1/manifest.json"
             }
           ],
-          "scope": "公开8e6b9e9/Pages47262072560：Topo17及消费者54、两处strict通过；109例210预设/872随机原生-WASM一致；10组定向公网与10文件同CI。贯穿孔无盖底/四壁、真实孔口边、原96边及网格不变、32分片边的显示开关均验；未执行共面合面，不认证全库/全部App/性能。"
+          "scope": "共面真实聚合：本地Topo340、CAD门禁8及16项布尔/推拉回归、消费者29、三处strict通过；1/3/4贯穿槽解析oracle通过，默认三槽18面64边、两带孔面6内环，无隐藏分片边。WASM/公网待本次独立CI及实测，不认证全库或全部App。"
         },
         "wasm_compile": {
-          "status": "passed",
+          "status": "not_verified",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/plate-edges-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/plate-merge-r1/manifest.json"
             }
           ],
-          "scope": "公开8e6b9e9/Pages47262072560：Topo17及消费者54、两处strict通过；109例210预设/872随机原生-WASM一致；10组定向公网与10文件同CI。贯穿孔无盖底/四壁、真实孔口边、原96边及网格不变、32分片边的显示开关均验；未执行共面合面，不认证全库/全部App/性能。"
+          "scope": "共面真实聚合：本地Topo340、CAD门禁8及16项布尔/推拉回归、消费者29、三处strict通过；1/3/4贯穿槽解析oracle通过，默认三槽18面64边、两带孔面6内环，无隐藏分片边。WASM/公网待本次独立CI及实测，不认证全库或全部App。"
         },
         "wasm_run": {
-          "status": "passed",
+          "status": "not_verified",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/plate-edges-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/plate-merge-r1/manifest.json"
             }
           ],
-          "scope": "公开8e6b9e9/Pages47262072560：Topo17及消费者54、两处strict通过；109例210预设/872随机原生-WASM一致；10组定向公网与10文件同CI。贯穿孔无盖底/四壁、真实孔口边、原96边及网格不变、32分片边的显示开关均验；未执行共面合面，不认证全库/全部App/性能。"
+          "scope": "共面真实聚合：本地Topo340、CAD门禁8及16项布尔/推拉回归、消费者29、三处strict通过；1/3/4贯穿槽解析oracle通过，默认三槽18面64边、两带孔面6内环，无隐藏分片边。WASM/公网待本次独立CI及实测，不认证全库或全部App。"
         },
         "visual_interaction": {
-          "status": "passed",
+          "status": "not_verified",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/plate-edges-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/plate-merge-r1/manifest.json"
             }
           ],
-          "scope": "公开8e6b9e9/Pages47262072560：Topo17及消费者54、两处strict通过；109例210预设/872随机原生-WASM一致；10组定向公网与10文件同CI。贯穿孔无盖底/四壁、真实孔口边、原96边及网格不变、32分片边的显示开关均验；未执行共面合面，不认证全库/全部App/性能。"
+          "scope": "共面真实聚合：本地Topo340、CAD门禁8及16项布尔/推拉回归、消费者29、三处strict通过；1/3/4贯穿槽解析oracle通过，默认三槽18面64边、两带孔面6内环，无隐藏分片边。WASM/公网待本次独立CI及实测，不认证全库或全部App。"
         },
         "pages_online": {
-          "status": "passed",
+          "status": "not_verified",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/plate-edges-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/plate-merge-r1/manifest.json"
             }
           ],
-          "scope": "公开8e6b9e9/Pages47262072560：Topo17及消费者54、两处strict通过；109例210预设/872随机原生-WASM一致；10组定向公网与10文件同CI。贯穿孔无盖底/四壁、真实孔口边、原96边及网格不变、32分片边的显示开关均验；未执行共面合面，不认证全库/全部App/性能。"
+          "scope": "共面真实聚合：本地Topo340、CAD门禁8及16项布尔/推拉回归、消费者29、三处strict通过；1/3/4贯穿槽解析oracle通过，默认三槽18面64边、两带孔面6内环，无隐藏分片边。WASM/公网待本次独立CI及实测，不认证全库或全部App。"
         }
       },
-      "description": "从原尺寸约束解生成精确毛坯，逐次加工通槽，保留四周边框并重新计算拓扑和体积。 / Native dimension solve, blank creation, sequential exact slot cuts and mass properties.",
+      "description": "尺寸约束求解、毛坯、逐次贯穿开槽与真实共面聚面；展示整面内孔、孔壁、native棱线、拓扑计数和体积。 / Native dimension solve, through-slot Booleans, actual coplanar face merging, hole loops, walls, edges and mass properties.",
       "units": "长度 m、体积 m³；比例无量纲 / lengths m, volume m³, dimensionless fractions",
       "web_adaptation": "原算法在WASM计算；Three.js只消费显示回执。",
       "capability_ids": [
@@ -18083,6 +18083,17 @@
         }
       ],
       "scope": "公开8e6b9e9/Pages47262072560：Topo17及消费者54、两处strict通过；109例210预设/872随机原生-WASM一致；10组定向公网与10文件同CI。贯穿孔无盖底/四壁、真实孔口边、原96边及网格不变、32分片边的显示开关均验；未执行共面合面，不认证全库/全部App/性能。"
+    },
+    {
+      "id": "plate-merge-20261204",
+      "status": "not_verified",
+      "evidence": [
+        {
+          "root": "xor",
+          "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/plate-merge-r1/manifest.json"
+        }
+      ],
+      "scope": "共面真实聚合：本地Topo340、CAD门禁8及16项布尔/推拉回归、消费者29、三处strict通过；1/3/4贯穿槽解析oracle通过，默认三槽18面64边、两带孔面6内环，无隐藏分片边。WASM/公网待本次独立CI及实测，不认证全库或全部App。"
     }
   ],
   "problem_groups": [

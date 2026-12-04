@@ -68,7 +68,7 @@ pub(super) fn in_scope<P: rcmg_mesh::PolygonBoundaryPolicy>(
     } else {
         ExactBooleanOperation::Difference
     };
-    let mut result = crate::exact_brep_boolean::execute_brep_boolean(
+    let mut result = crate::exact_brep_boolean::execute_brep_boolean_preserving_partitions(
         &decoded.topology,
         &tool.topology,
         operation,

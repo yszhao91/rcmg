@@ -5,7 +5,7 @@ use crate::exact_primitives::{ExactPrimitiveFactory, ExactPrimitiveFrame, ExactP
 use rcmg_core::XYZ;
 use rcmg_topo::EdgeOrientation;
 
-fn cuboid_result() -> ExactBrepBooleanResult {
+pub(super) fn cuboid_result() -> ExactBrepBooleanResult {
     let frame = ExactPrimitiveFrame::from_xy(
         XYZ::new(-5.0, -4.0, -3.0),
         XYZ::new(1.0, 0.0, 0.0),

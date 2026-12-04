@@ -48,7 +48,7 @@ fn shared_frontier_vertex_keeps_the_original_valid_boolean_and_does_not_retire_u
         source.tolerance,
     )
     .unwrap();
-    let mut result = crate::exact_brep_boolean::execute_brep_boolean(
+    let mut result = crate::exact_brep_boolean::execute_brep_boolean_preserving_partitions(
         &decoded.topology,
         &tool.topology,
         ExactBooleanOperation::Union,

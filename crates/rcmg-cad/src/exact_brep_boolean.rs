@@ -1,7 +1,10 @@
 //! B-Rep 布尔的统一能力分派与输入面谱系；不使用网格近似回退。
 
 extern crate alloc;
+mod entry;
+mod planar_merge;
 pub(crate) mod retained;
+pub use entry::{execute_brep_boolean, execute_brep_boolean_preserving_partitions};
 pub use retained::ExactBrepBooleanRetained;
 
 use alloc::{collections::BTreeMap, format, string::String, vec, vec::Vec};
@@ -90,11 +93,12 @@ impl fmt::Display for ExactBrepBooleanError {
 ///
 /// 凸平面复合体使用半空间算法；其他单实体走解析 B-Rep 总线。
 /// 算法执行失败直接返回，不通过另一算法或网格近似掩盖几何错误。
-pub fn execute_brep_boolean(
+fn execute(
     target: &BRepTopology,
     tool: &BRepTopology,
     operation: ExactBooleanOperation,
     options: ExactAnalyticBooleanPipelineOptions,
+    merge_planar: bool,
 ) -> Result<ExactBrepBooleanResult, ExactBrepBooleanError> {
     let _total = crate::exact_boolean_trace::stage("brep-boolean-total");
     crate::exact_boolean_trace::data(format_args!(
@@ -167,7 +171,7 @@ pub fn execute_brep_boolean(
                     .collect()
             })
             .collect();
-        return finalize_boolean_result(
+        return finalize::with_planar_merge(
             ExactBrepBooleanResult {
                 topology: healed.topology,
                 face_sources,
@@ -176,6 +180,7 @@ pub fn execute_brep_boolean(
                 audit: None,
             },
             tolerance,
+            merge_planar,
         );
     }
     if target.solids.len() != 1 || tool.solids.len() != 1 {
@@ -184,7 +189,7 @@ pub fn execute_brep_boolean(
             execute_compound_analytic_boolean(target, tool, operation, options)
                 .map_err(ExactBrepBooleanError::Compound)?
         };
-        return finalize_boolean_result(result, tolerance);
+        return finalize::with_planar_merge(result, tolerance, merge_planar);
     }
     let execution = {
         let _trace = crate::exact_boolean_trace::stage("brep-analytic-execution");
@@ -213,7 +218,7 @@ pub fn execute_brep_boolean(
         }
     }
     drop(lineage_trace);
-    finalize_boolean_result(
+    finalize::with_planar_merge(
         ExactBrepBooleanResult {
             retained: pipeline.retained,
             topology: pipeline.topology,
@@ -222,6 +227,7 @@ pub fn execute_brep_boolean(
             audit: None,
         },
         tolerance,
+        merge_planar,
     )
 }
 

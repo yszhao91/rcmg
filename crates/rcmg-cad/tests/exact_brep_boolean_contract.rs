@@ -32,6 +32,56 @@ fn cylinder(origin: [f32; 3], radius: f32, height: f32) -> BRepTopology {
 }
 
 #[test]
+fn automatic_merge_and_author_partition_policy_share_geometry_and_audit() {
+    use rcmg_cad::api::analysis::measurement::{
+        ExactMassPropertiesOptions, compute_exact_mass_properties,
+    };
+    use rcmg_cad::api::kernel::boolean::execute_brep_boolean_preserving_partitions;
+    let target = cuboid([0.; 3], [2., 2., 1.]);
+    let tool = cuboid([0.8, 0.3, -1.], [0.2, 1.2, 3.]);
+    let old = format!("{target:?}{tool:?}");
+    let normalized = execute_brep_boolean(
+        &target,
+        &tool,
+        ExactBooleanOperation::Difference,
+        Default::default(),
+    )
+    .unwrap();
+    let preserved = execute_brep_boolean_preserving_partitions(
+        &target,
+        &tool,
+        ExactBooleanOperation::Difference,
+        Default::default(),
+    )
+    .unwrap();
+    assert_eq!(format!("{target:?}{tool:?}"), old);
+    assert_eq!(normalized.topology.faces.len(), 10);
+    assert!(preserved.topology.faces.len() > normalized.topology.faces.len());
+    assert!(
+        normalized
+            .topology
+            .planar_partition_edges()
+            .iter()
+            .all(|v| !v)
+    );
+    assert!(
+        preserved
+            .topology
+            .planar_partition_edges()
+            .iter()
+            .any(|v| *v)
+    );
+    for result in [&normalized, &preserved] {
+        assert!(result.audit.as_ref().unwrap().is_valid());
+        let mass =
+            compute_exact_mass_properties(&result.topology, ExactMassPropertiesOptions::default())
+                .unwrap();
+        assert!((mass.volume - 3.76).abs() < 1e-5);
+        assert!(result.face_sources.iter().all(|row| !row.is_empty()));
+    }
+}
+
+#[test]
 fn overlapping_boxes_preserve_exact_planar_path() {
     let result = execute_brep_boolean(
         &cuboid([0.0; 3], [10.0; 3]),

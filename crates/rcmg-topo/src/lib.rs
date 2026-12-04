@@ -45,6 +45,7 @@ pub mod pcurve_domain;
 pub mod planar_arrangement;
 mod planar_face_patch;
 mod planar_regions;
+pub mod planar_merge;
 pub use planar_face_patch::{PlanarFacePatch, PlanarFacePatchError};
 pub use planar_regions::{
     PlanarBRepRegion, PlanarBRepRegionAssembly, PlanarBRepRegionError, PlanarBRepRegionFrame,

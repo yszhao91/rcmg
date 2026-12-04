@@ -58,6 +58,9 @@ pub fn run(v: &Value) -> Result<Output, String> {
                 .map_err(|e| format!("Plate mass: {e:?}"))?;
         let receipt = json!({"volume_m3":mass.volume,"solids":result.topology.solids.len(),
             "shells":result.topology.shells.len(),"faces":result.topology.faces.len(),"edges":result.topology.edges.len(),
+            "faces_with_holes":result.topology.faces.iter().filter(|f| !f.inner_loops.is_empty()).count(),
+            "inner_loops":result.topology.faces.iter().map(|f| f.inner_loops.len()).sum::<usize>(),
+            "coplanar_partition_edges":result.topology.planar_partition_edges().into_iter().filter(|v| *v).count(),
             "strategy":format!("{:?}",result.strategy),"audit_present":result.audit.is_some()});
         frames.push(Frame {
             title: format!("加工槽 {} / Slot {}", index + 1, index + 1),

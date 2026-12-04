@@ -3,8 +3,16 @@ use super::*;
 use rcmg_topo::{ExactBRepValidationOptions, compact_exact_solid_brep, validate_exact_brep};
 /// 把所有算法策略收敛到同一个原子结果门禁，并保持面谱系与压实后的 ID 对齐。
 pub(crate) fn finalize_boolean_result(
+    result: ExactBrepBooleanResult,
+    tolerance: f32,
+) -> Result<ExactBrepBooleanResult, ExactBrepBooleanError> {
+    with_planar_merge(result, tolerance, false)
+}
+
+pub(super) fn with_planar_merge(
     mut result: ExactBrepBooleanResult,
     tolerance: f32,
+    merge_planar: bool,
 ) -> Result<ExactBrepBooleanResult, ExactBrepBooleanError> {
     let _trace = crate::exact_boolean_trace::stage("result-finalize");
     if result.face_sources.len() != result.topology.faces.len() {
@@ -56,6 +64,9 @@ pub(crate) fn finalize_boolean_result(
         .compact(&compaction.map)
         .map_err(|details| invalid_result("retained_lineage", details))?;
     drop(lineage_trace);
+    if merge_planar {
+        super::planar_merge::apply(&mut result, tolerance)?;
+    }
     crate::exact_boolean_trace::data(format_args!(
         "brep-output faces={} edges={} pcurves={} shells={} solids={}",
         result.topology.faces.len(),
