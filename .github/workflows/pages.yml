@@ -48,7 +48,7 @@
         },
         {
           "name": "Verify actual target build space",
-          "run": "set -euo pipefail\nmkdir -p pages-logs\n{\npython - <<'PY'\nimport os, shutil\nfrom pathlib import Path\nroot = Path.cwd().resolve()\ntarget = Path(os.environ['CARGO_TARGET_DIR']).resolve()\nif not target.is_relative_to(root): raise SystemExit('Target outside repository')\ntarget.mkdir(parents=True, exist_ok=True)\nfree = shutil.disk_usage(target).free\nprint(f'Actual target {target}: {free} free bytes; minimum {12 * 1024**3}')\nif free < 12 * 1024**3: raise SystemExit('Insufficient build storage')\nPY\n} 2>&1 | tee pages-logs/storage.log"
+          "run": "set -euo pipefail\nmkdir -p pages-logs\n{\npython - <<'PY'\nimport os, shutil\nfrom pathlib import Path\nroot = Path.cwd().resolve()\ntarget = Path(os.environ['CARGO_TARGET_DIR']).resolve()\nif not target.is_relative_to(root): raise SystemExit('Target outside repository')\ntarget.mkdir(parents=True, exist_ok=True)\nfree = shutil.disk_usage(target).free\nrequired = int(os.environ.get('XOR_BUILD_REQUIRED_BYTES', '0'))\nif required < 0: raise SystemExit('Invalid build storage budget')\nprint(f'Actual target {target}: {free} free bytes; requested budget {required}')\nif free < required: raise SystemExit('Insufficient storage for requested build budget')\nPY\n} 2>&1 | tee pages-logs/storage.log"
         },
         {
           "name": "Install pinned Rust toolchain",

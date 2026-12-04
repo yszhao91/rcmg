@@ -42,6 +42,7 @@ pub mod involute;
 pub mod nurbs;
 pub mod offset;
 pub mod operations;
+pub mod polyline;
 pub mod profile;
 
 mod scalar;
@@ -68,6 +69,9 @@ pub use offset::{
 pub use operations::{
     Curve, adaptive_subdivide, curve_length, intersect_curves, offset_curve,
     project_point_to_curve, sample_curve,
+};
+pub use polyline::{
+    PolylinePath, PolylinePathError, PolylinePathLimits, PolylineSample, PolylineVertexSide,
 };
 pub use profile::{
     ClosedSectionError, ClosedSectionOptions, align_closed_section, correspond_closed_sections,

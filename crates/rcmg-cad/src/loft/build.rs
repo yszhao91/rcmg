@@ -79,5 +79,6 @@ fn map_correspondence_error(error: ClosedSectionError) -> LoftError {
         ClosedSectionError::InsufficientPoints => LoftError::InsufficientProfilePoints,
         ClosedSectionError::InsufficientSections => LoftError::InsufficientProfiles,
         ClosedSectionError::NonFiniteInput | ClosedSectionError::DegenerateSection => LoftError::InvalidProfile,
+        ClosedSectionError::PathPreparation(error) => LoftError::PathPreparation(error),
     }
 }

@@ -1,6 +1,6 @@
 # rcmg-curve：曲线作者、拟合与有覆盖报告的求交
 
-更新：2026-12-03。以下是当前源码入口与合同核对，不是全库完成率或本次重新运行测试的声明。
+更新：2026-12-04。曲线原生159项测试通过，包含9项折线站位合同；以下继续明确接口和适用边界，不表示生产成熟度或全部网页能力完成。
 
 当前实现包括 Bezier/B-spline/NURBS、圆弧/椭圆弧、渐开线、曲线标架/截面对应、拟合和带未决区域报告的求交。采样偏移存在，但不应描述成已完成任意精确偏置和拓扑修复。
 
@@ -13,6 +13,7 @@
 | 拟合 | `fit_interpolation`、`fit_bezier_least_squares`、`fit_approximation` 返回 `Result<FitResult<T>,FitError<T>>`；保请求次数、真实 RMS 和最大样本残差。 | [源码](src/fitting.rs) |
 | 求交覆盖 | `curve_curve_intersection_with_options` 返回 `CurveIntersectionReport`，区分残差通过的交点与 `UnresolvedCurveRegion`；保原生参数和世界容差单位。 | [源码](src/intersection/types.rs) |
 | 标架与截面 | `rotation_minimizing_frames`、闭截面的重采样/对齐/对应、`ClosedSectionOptions` 和错误报告。 | [源码](src/frame.rs) |
+| 折线站位 | `PolylinePath<'a, T = f64>`复用`XYZ<T>`/`FloatScalar`；支持自有/借用点列、累计米距离、源段参数/切向、裁剪与等弧长采样。 | [数据](src/polyline/types.rs) · [算法](src/polyline/sample.rs) |
 | 偏移与圆角 | `offset_curve_2d/3d`、变距偏移返回采样点/参数；`fillet_offset_checked` 为单独的 checked 圆角入口。 | [源码](src/offset.rs) |
 
 ## 适用边界
@@ -22,6 +23,21 @@
 - 求交报告完整只指参数搜索区域在给定几何容差内被排除或覆盖，不是互异根数、接触重数或重合区间拓扑的完整认证；unresolved 非空不能解释为无交点。
 - 曲线偏移输出为采样折线；旧自交检查/裁剪按 XY 投影扫描，不能证明一般 3D、自接触、嵌套环或共线重叠拓扑已正确处理。
 - 旧 operations::offset_curve 假定 XY 平面法向，不能与更明确的 offset 模块入口混称精确空间偏置。
+- 路径不改变拓扑作者，不自动闭合或焊点；内部拐角通过`PolylineVertexSide`选择入段/出段，终点取入段。样本段索引只属于原路径快照，坐标/长度/间距使用m，重复段拒绝。闭截面及两处CAD路径阵列已消费同一内核；WASM、产品进程与性能须按各自证据核验，不能由归集源码推断整个Path能力完成。
+
+## 路径站位的泛型使用
+
+```rust
+use rcmg_core::XYZ;
+use rcmg_curve::{PolylinePath, PolylinePathLimits};
+let points = [XYZ::new(0_f64, 0., 0.), XYZ::new(3., 0., 0.), XYZ::new(3., 4., 0.)];
+let path = PolylinePath::new(&points, 0., PolylinePathLimits::default())?;
+let point = path.sample(5.)?;
+assert_eq!(point.position_m, XYZ::new(3., 2., 0.));
+# Ok::<(), rcmg_curve::PolylinePathError>(())
+```
+
+同一实现支持`XYZ<f32>`与`XYZ<f64>`，默认标量为f64；不新增宿主专用坐标包装。`new`复制点列、`from_owned`接管Vec、`borrowed`借用不可变点列；构建O(n)、查询O(log n)、裁剪O(log n+k)、按段数均分O(n+k)。自有路径常驻约4n个标量，借用仅额外n个累计距离。最大间距采样还核对实际舍入后的相邻站位差，必要时在输出预算内继续细分，不保证最少样本数。它是浮点接口；无法表示的源段长度与无法区分的输出样本分别报告，不宣称认证弧长或连续曲线误差界。
 
 ## Rust、FFI 与 Web
 
@@ -30,6 +46,8 @@ Rust：crate 自身为 no_std+alloc，但依赖闭包需另核，不能由根属
 依赖与 features 以 [Cargo.toml](Cargo.toml) 为准；接入步骤见 [Rust/Web 指南](https://yszhao91.github.io/rcmg/guide.html)。本说明不把版本字段当成 crates.io 已发布证明。
 
 ## 可核验依据
+
+本次折线站位的原生解析专项、两份原生/WASM同源预设及源码/制品摘要见[路径验收附件](../../docs/examples/evidence/path-stationing-20261204.json)；浏览器、线上发布及性能未验。
 
 [节点/权重尺度](tests/spline_numeric_contract.rs)、[拟合真实残差](tests/fitting_contract.rs)、[求交覆盖合同](tests/intersection_checked_contract.rs)、[保守界合同](tests/intersection_bounding_contract.rs)。这些是实现或测试源码入口，存在测试不等于本次已执行；实际 Native、WASM、Node、浏览器证据按 [示例目录](https://github.com/yszhao91/rcmg/blob/main/docs/examples/catalog.json) 分项记录。没有演示也不等于对应 Rust 能力未实现。
 

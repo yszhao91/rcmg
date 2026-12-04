@@ -36,6 +36,8 @@ pub enum LoftError {
     InvalidProfile,
     /// 截面接缝和绕向无法建立一致对应。
     CorrespondenceFailed,
+    /// 原路径核报告的数值表示、输入或资源失败，保留来源诊断。
+    PathPreparation(rcmg_curve::PolylinePathError),
 }
 
 impl core::fmt::Display for LoftError {
@@ -46,6 +48,7 @@ impl core::fmt::Display for LoftError {
             Self::InsufficientProfilePoints => write!(formatter, "每个放样截面至少需要三个点"),
             Self::InvalidProfile => write!(formatter, "放样截面坐标、周长或尺度退化"),
             Self::CorrespondenceFailed => write!(formatter, "放样截面无法建立一致对应"),
+            Self::PathPreparation(error) => write!(formatter, "放样路径准备失败：{error}"),
         }
     }
 }

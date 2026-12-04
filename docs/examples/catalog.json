@@ -266,10 +266,11 @@
         "path": "crates/rcmg-curve/src/lib.rs"
       },
       "module_doc": "crates/rcmg-curve/README.md",
-      "data_structures": "CubicBezier / QuadraticBezier / BSpline / NurbsCurve / CircleArc",
+      "data_structures": "CubicBezier / QuadraticBezier / BSpline / NurbsCurve / CircleArc / PolylinePath<'a,T> / PolylineSample<T>",
       "algorithm_entrypoints": "原生参数求值、微分、fitting / intersection / offset",
       "example_ids": [
-        "web-bezier"
+        "web-bezier",
+        "showcase-polyline-stationing"
       ],
       "gap": "仅所列入口的有限合同；源码/原生/WASM/网页验收分别记录，不表示该库全部算法已展示。",
       "scope": "代表性公开入口导航，不是逐函数能力认证或完整性声明"
@@ -3256,6 +3257,138 @@
         "domain/game/procgen/struct.PerlinNoise.html"
       ],
       "navigation_group": "domains"
+    },
+    {
+      "id": "showcase-polyline-stationing",
+      "title": "三维折线站位、截段与等弧长采样",
+      "category": "geometry",
+      "kind": "web_lab",
+      "source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/cases/path_stationing.rs"
+      },
+      "source_present": true,
+      "entry_selector": "polyline-stationing",
+      "modules": [
+        "rcmg-curve"
+      ],
+      "support_modules": [
+        "rcmg-core"
+      ],
+      "visual_url": "labs.html#showcase-polyline-stationing",
+      "checks": {
+        "rust_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/path-stationing-20261204.json"
+            }
+          ],
+          "scope": "2026-12-04本机dev：两项解析专项通过；同源码原生与WASM的两份路径预设一致。浏览器/线上/性能未验。"
+        },
+        "rust_native": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/path-stationing-20261204.json"
+            }
+          ],
+          "scope": "2026-12-04本机dev：两项解析专项通过；同源码原生与WASM的两份路径预设一致。浏览器/线上/性能未验。"
+        },
+        "wasm_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/path-stationing-20261204.json"
+            }
+          ],
+          "scope": "2026-12-04本机dev：两项解析专项通过；同源码原生与WASM的两份路径预设一致。浏览器/线上/性能未验。"
+        },
+        "wasm_run": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/path-stationing-20261204.json"
+            }
+          ],
+          "scope": "2026-12-04本机dev：两项解析专项通过；同源码原生与WASM的两份路径预设一致。浏览器/线上/性能未验。"
+        },
+        "visual_interaction": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "本次路径归集后的候选源码，尚未完成本阶段实际验收。"
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "本次路径归集后的候选源码，尚未完成本阶段实际验收。"
+        }
+      },
+      "description": "复用原XYZ<T>与泛型路径内核；灰线是完整路径，绿线保留裁剪区间及拐角，标签表示等弧长采样。 / Generic path kernel: complete path, clipped bends, and arc-length sample labels.",
+      "units": "坐标、累计距离、裁剪区间均使用 m / positions and station distances in m",
+      "web_adaptation": "JSON边界使用XYZ<f64>；原生与WASM调用同一Rust实现，网页仅显示结果。",
+      "capability_ids": [
+        "Curves"
+      ],
+      "runtime": {
+        "kind": "showcase",
+        "case_id": "polyline-stationing",
+        "presets": {
+          "Bent path": {
+            "points_m": [
+              0,
+              0,
+              0,
+              3,
+              0,
+              0,
+              3,
+              4,
+              0
+            ],
+            "start_m": 2,
+            "end_m": 5,
+            "segments": 7
+          },
+          "Spatial slope": {
+            "points_m": [
+              0,
+              0,
+              0,
+              0,
+              3,
+              4,
+              12,
+              3,
+              4
+            ],
+            "start_m": 2.5,
+            "end_m": 11,
+            "segments": 17
+          }
+        }
+      },
+      "rust_command": "cargo run --manifest-path examples/showcase/Cargo.toml --bin rcmg-showcase-cli -- polyline-stationing '<JSON>'",
+      "title_en": "Polyline stationing and arc-length sampling",
+      "binding_source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/runtime.rs"
+      },
+      "kernel_sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-curve/src/polyline/prepare.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-curve/src/polyline/sample.rs"
+        }
+      ],
+      "navigation_group": "curves"
     },
     {
       "id": "showcase-graph-path",

@@ -4,6 +4,7 @@ use alloc::vec::Vec;
 use rcmg_core::{FloatScalar, XYZ};
 
 use crate::scalar::is_finite;
+use crate::{PolylinePath, PolylinePathError, PolylinePathLimits};
 
 /// 闭合截面对应错误。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -16,6 +17,8 @@ pub enum ClosedSectionError {
     DegenerateSection,
     /// 截面序列不足。
     InsufficientSections,
+    /// 通用路径准备、数值表示或分配失败。
+    PathPreparation(PolylinePathError),
 }
 
 impl core::fmt::Display for ClosedSectionError {
@@ -25,6 +28,7 @@ impl core::fmt::Display for ClosedSectionError {
             Self::NonFiniteInput => write!(formatter, "闭合截面坐标或容差不是有限值"),
             Self::DegenerateSection => write!(formatter, "闭合截面的周长或尺度退化"),
             Self::InsufficientSections => write!(formatter, "截面对应至少需要两个截面"),
+            Self::PathPreparation(error) => write!(formatter, "闭合截面站位失败：{error}"),
         }
     }
 }
@@ -49,37 +53,41 @@ pub fn resample_closed_section<T: FloatScalar>(
     tolerance: T,
 ) -> Result<Vec<XYZ<T>>, ClosedSectionError> {
     validate(points, sample_count, tolerance)?;
-    let mut lengths = Vec::with_capacity(points.len());
-    let mut perimeter = T::ZERO;
-    for index in 0..points.len() {
-        let length = (points[(index + 1) % points.len()] - points[index]).length();
-        if !is_finite(length) {
-            return Err(ClosedSectionError::NonFiniteInput);
-        }
-        if length <= tolerance {
-            return Err(ClosedSectionError::DegenerateSection);
-        }
-        lengths.push(length);
-        perimeter = perimeter + length;
-    }
-    if perimeter <= tolerance {
-        return Err(ClosedSectionError::DegenerateSection);
-    }
-
-    let mut output = Vec::with_capacity(sample_count);
-    let step = perimeter / T::from_f32(sample_count as f32);
-    let mut edge = 0;
-    let mut edge_start_distance = T::ZERO;
-    for sample in 0..sample_count {
-        let target = step * T::from_f32(sample as f32);
-        while edge + 1 < lengths.len() && target > edge_start_distance + lengths[edge] {
-            edge_start_distance = edge_start_distance + lengths[edge];
-            edge += 1;
-        }
-        let parameter = (target - edge_start_distance) / lengths[edge];
-        output.push(points[edge] + (points[(edge + 1) % points.len()] - points[edge]) * parameter);
-    }
-    Ok(output)
+    // 原接口输出不重复接缝；用显式闭合点列消费同一站位核，去掉唯一尾端副本。
+    let map_error = |error| match error {
+        PolylinePathError::DegenerateSegment { .. } => ClosedSectionError::DegenerateSection,
+        PolylinePathError::NonFinitePoint { .. } => ClosedSectionError::NonFiniteInput,
+        other => ClosedSectionError::PathPreparation(other),
+    };
+    let count = points
+        .len()
+        .checked_add(1)
+        .ok_or(ClosedSectionError::DegenerateSection)?;
+    let output_count = sample_count
+        .checked_add(1)
+        .ok_or(ClosedSectionError::DegenerateSection)?;
+    let mut closed = Vec::new();
+    closed
+        .try_reserve_exact(count)
+        .map_err(|_| map_error(PolylinePathError::AllocationFailed))?;
+    closed.extend_from_slice(points);
+    closed.push(points[0]);
+    let path = PolylinePath::from_owned(
+        closed,
+        tolerance,
+        PolylinePathLimits {
+            max_points: count,
+            max_output_samples: output_count,
+        },
+    )
+    .map_err(map_error)?;
+    Ok(path
+        .resample(sample_count)
+        .map_err(map_error)?
+        .into_iter()
+        .take(sample_count)
+        .map(|sample| sample.position_m)
+        .collect())
 }
 
 /// 将等点数候选截面旋转接缝并按需反向，使其与参考截面的归一化平方距离最小。

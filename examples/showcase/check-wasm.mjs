@@ -8,8 +8,10 @@ import { compareResults } from './compare-results.mjs';
 const here = dirname(fileURLToPath(import.meta.url)), args = {};
 for (let i = 2; i < process.argv.length; i += 2) args[process.argv[i].slice(2)] = process.argv[i + 1];
 if (!args.native || !args.report) throw new Error('Use --native <current CLI executable> --report <JSON>');
-const api = await import(pathToFileURL(resolve(here, 'pkg/rcmg_showcase.js')).href);
-await api.default({ module_or_path: await readFile(resolve(here, 'pkg/rcmg_showcase_bg.wasm')) });
+// 可指定本次构建产物，避免验收尚未完成就覆盖已发布的pkg。
+const pkg = args.pkg ? resolve(args.pkg) : resolve(here, 'pkg');
+const api = await import(pathToFileURL(resolve(pkg, 'rcmg_showcase.js')).href);
+await api.default({ module_or_path: await readFile(resolve(pkg, 'rcmg_showcase_bg.wasm')) });
 const catalog = JSON.parse(await readFile(resolve(here, '../../docs/examples/catalog.json'), 'utf8'));
 const records = [];
 for (const entry of catalog.examples.filter(entry => entry.runtime?.kind === 'showcase')) {

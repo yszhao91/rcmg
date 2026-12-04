@@ -72,6 +72,13 @@ export async function randomInput(id, seed, template) {
     case 'noise-field': value.seed = integer(0,1000000); value.frequency = real(.2,8); value.size = integer(6,24); break;
     case 'noise-texture': value.width = integer(6,24); value.height = integer(6,24); value.seed = integer(0,1000000); value.frequency = real(.25,8); value.octaves = integer(1,6); value.lacunarity = real(1,3); value.persistence = real(.2,.8); break;
     case 'ray-batch': value.aabb_near = real(2,10); value.sphere_center_z = real(2,10); value.sphere_radius = real(.25,1.5); value.triangle_z = real(3,14); value.plane_z = real(2,12); value.direction_scale = real(.25,4); value.max_targets = integer(4,32); break;
+    case 'polyline-stationing': {
+      // 只对作者输入做同尺度变换；长度、截段和采样仍交给Rust唯一内核。
+      // 默认7m/17m路径缩放0.5..4倍，用3.5..68m的有限域检查交互与空间折线。
+      const scale = real(.5,4), shift = xyz();
+      value.points_m = value.points_m.map((coordinate,index) => coordinate * scale + shift[index % 3]);
+      value.start_m *= scale; value.end_m *= scale; value.segments = integer(3,64); break;
+    }
     case 'graph-path': value.bridge_cost = real(.2,12); break;
     case 'loop-subdivision': value.iterations = integer(1,3); break;
     case 'nurbs-surface': value.height = real(-3,3); value.resolution = integer(5,18); break;
