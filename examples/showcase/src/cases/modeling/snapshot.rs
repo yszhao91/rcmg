@@ -53,7 +53,18 @@ pub fn frame(source: &DirectBodySource, title: &str, operation: Value) -> Result
 }
 /// 仅提取原拓扑的派生显示数据；精确布尔例子不伪造直接作者身份。
 pub fn brep_scene(topology: &rcmg_topo::BRepTopology) -> Result<Scene, String> {
+    snapshot(topology, false)
+}
+/// 布尔消费者显示外形棱线，同时保留全部原始拓扑边供诊断；显式作者分割仍用brep_scene。
+pub fn brep_feature_scene(topology: &rcmg_topo::BRepTopology) -> Result<Scene, String> {
+    snapshot(topology, true)
+}
+fn snapshot(
+    topology: &rcmg_topo::BRepTopology,
+    classify_partitions: bool,
+) -> Result<Scene, String> {
     let options = TessellationOptions::default();
+    let partitions = classify_partitions.then(|| topology.planar_partition_edges());
     let mesh = tessellate_brep(topology, options).map_err(|e| format!("BRep display: {e:?}"))?;
     let triangles = mesh
         .triangles
@@ -63,7 +74,11 @@ pub fn brep_scene(topology: &rcmg_topo::BRepTopology) -> Result<Scene, String> {
     let lines = (0..topology.edges.len())
         .map(|i| {
             tessellate_edge(topology, EdgeId(i), options)
-                .map(|p| line(p.into_iter().map(xyz).collect(), "#285ed0"))
+                .map(|p| {
+                    let mut path = line(p.into_iter().map(xyz).collect(), "#285ed0");
+                    path.surface_partition = partitions.as_ref().is_some_and(|mask| mask[i]);
+                    path
+                })
                 .map_err(|e| format!("BRep edge display: {e:?}"))
         })
         .collect::<Result<Vec<_>, _>>()?;

@@ -1,24 +1,8 @@
 //! 同一已验证周期面的双pcurve接缝分类；不改作者边，不按近点/平滑角猜身份。
-use super::{
-    BRepPCurve, BRepTopology, CurveGeometry, EdgeOrientation, FaceId, LoopId, ParametricCurve2D,
-    SurfaceGeometry,
-};
+use super::edge_uses::edge_uses;
+use super::{BRepPCurve, BRepTopology, CurveGeometry, ParametricCurve2D, SurfaceGeometry};
 use alloc::{collections::BTreeMap, vec, vec::Vec};
 use rcmg_scalar::Expansion64;
-
-#[derive(Clone, Copy)]
-struct Occurrence {
-    face: FaceId,
-    loop_id: LoopId,
-    index: usize,
-    orientation: EdgeOrientation,
-}
-#[derive(Clone, Copy, Default)]
-struct Uses {
-    first: Option<Occurrence>,
-    second: Option<Occurrence>,
-    extra: bool,
-}
 
 impl BRepTopology {
     /// 分类已通过几何/原生/拓扑准入的同版BRep之U周期参数缝，结果槽位与原edges一一对应。
@@ -29,32 +13,9 @@ impl BRepTopology {
     /// NURBS的近似闭合不证明光滑周期，CurveRevolution的V周期本片也不冒充U周期。
     pub fn periodic_seam_edges(&self) -> Vec<bool> {
         let mut result = vec![false; self.edges.len()];
-        let mut uses = vec![Uses::default(); self.edges.len()];
-        for face in &self.faces {
-            for id in core::iter::once(&face.outer_loop).chain(&face.inner_loops) {
-                let Some(loop_item) = self.loops.get(id.0) else {
-                    return result;
-                };
-                for (index, edge) in loop_item.edges.iter().enumerate() {
-                    let Some(pair) = uses.get_mut(edge.edge_id.0) else {
-                        return result;
-                    };
-                    let occurrence = Occurrence {
-                        face: face.id,
-                        loop_id: *id,
-                        index,
-                        orientation: edge.orientation,
-                    };
-                    if pair.first.is_none() {
-                        pair.first = Some(occurrence);
-                    } else if pair.second.is_none() {
-                        pair.second = Some(occurrence);
-                    } else {
-                        pair.extra = true;
-                    }
-                }
-            }
-        }
+        let Some(uses) = edge_uses(self) else {
+            return result;
+        };
         // 原pcurve访问器是线性find；冷分类一次索引全部occurrence，重复行不任选第一份。
         let mut curves = BTreeMap::new();
         for row in &self.pcurves {

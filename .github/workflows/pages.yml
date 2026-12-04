@@ -47,8 +47,12 @@
           }
         },
         {
+          "name": "Verify actual target build space",
+          "run": "set -euo pipefail\nmkdir -p pages-logs\n{\npython - <<'PY'\nimport os, shutil\nfrom pathlib import Path\nroot = Path.cwd().resolve()\ntarget = Path(os.environ['CARGO_TARGET_DIR']).resolve()\nif not target.is_relative_to(root): raise SystemExit('Target outside repository')\ntarget.mkdir(parents=True, exist_ok=True)\nfree = shutil.disk_usage(target).free\nprint(f'Actual target {target}: {free} free bytes; minimum {12 * 1024**3}')\nif free < 12 * 1024**3: raise SystemExit('Insufficient build storage')\nPY\n} 2>&1 | tee pages-logs/storage.log"
+        },
+        {
           "name": "Install pinned Rust toolchain",
-          "run": "set -euo pipefail\nmkdir -p pages-logs\n{\nrustup toolchain install \"$RUSTUP_TOOLCHAIN\" --profile minimal --target wasm32-unknown-unknown\nrustc --version\ncargo --version\n} 2>&1 | tee pages-logs/toolchain.log"
+          "run": "set -euo pipefail\nmkdir -p pages-logs\n{\nrustup toolchain install \"$RUSTUP_TOOLCHAIN\" --profile minimal --component clippy --target wasm32-unknown-unknown\nrustc --version\ncargo --version\n} 2>&1 | tee pages-logs/toolchain.log"
         },
         {
           "name": "Pinned Node for RCMG documentation",
@@ -84,7 +88,7 @@
         },
         {
           "name": "Verify and build all Rust example consumer presets",
-          "run": "set -euo pipefail\nmkdir -p pages-logs\n{\ncargo test --manifest-path examples/showcase/Cargo.toml --tests\ncargo build --locked --manifest-path examples/showcase/Cargo.toml --bin rcmg-showcase-cli\ncargo rustc --locked --manifest-path examples/showcase/Cargo.toml --lib --release --target wasm32-unknown-unknown --crate-type cdylib\nwasm-bindgen \"$CARGO_TARGET_DIR/wasm32-unknown-unknown/release/rcmg_showcase.wasm\" --target web --out-dir examples/showcase/pkg --out-name rcmg_showcase\nnode examples/showcase/check-wasm.mjs --native \"$CARGO_TARGET_DIR/debug/rcmg-showcase-cli\" --report pages-logs/showcase-native-wasm.json\nnode examples/showcase/check-random.mjs --native \"$CARGO_TARGET_DIR/debug/rcmg-showcase-cli\" --report pages-logs/showcase-random.json\ncargo metadata --locked --manifest-path examples/showcase/Cargo.toml --format-version 1 --filter-platform wasm32-unknown-unknown > pages-logs/showcase-metadata.json\npython - <<'PY'\nimport sys\nfrom pathlib import Path\nsys.path.insert(0, 'scripts')\nfrom registry_licenses import prepare\nreport = prepare(Path('pages-logs/showcase-metadata.json'), Path('examples/showcase/Cargo.lock'), Path('examples/showcase/pkg/licenses'), target='wasm32-unknown-unknown', features=(), package='rcmg-showcase')\nif report['unresolved']: raise SystemExit(report['unresolved'])\nPY\n} 2>&1 | tee pages-logs/showcase.log"
+          "run": "set -euo pipefail\nmkdir -p pages-logs\n{\ncargo test --manifest-path examples/showcase/Cargo.toml --tests\ncargo clippy --locked --manifest-path examples/showcase/Cargo.toml --all-targets -- -D warnings\ncargo build --locked --manifest-path examples/showcase/Cargo.toml --bin rcmg-showcase-cli\ncargo rustc --locked --manifest-path examples/showcase/Cargo.toml --lib --release --target wasm32-unknown-unknown --crate-type cdylib\nwasm-bindgen \"$CARGO_TARGET_DIR/wasm32-unknown-unknown/release/rcmg_showcase.wasm\" --target web --out-dir examples/showcase/pkg --out-name rcmg_showcase\nnode examples/showcase/check-wasm.mjs --native \"$CARGO_TARGET_DIR/debug/rcmg-showcase-cli\" --report pages-logs/showcase-native-wasm.json\nnode examples/showcase/check-random.mjs --native \"$CARGO_TARGET_DIR/debug/rcmg-showcase-cli\" --report pages-logs/showcase-random.json\ncargo metadata --locked --manifest-path examples/showcase/Cargo.toml --format-version 1 --filter-platform wasm32-unknown-unknown > pages-logs/showcase-metadata.json\npython - <<'PY'\nimport sys\nfrom pathlib import Path\nsys.path.insert(0, 'scripts')\nfrom registry_licenses import prepare\nreport = prepare(Path('pages-logs/showcase-metadata.json'), Path('examples/showcase/Cargo.lock'), Path('examples/showcase/pkg/licenses'), target='wasm32-unknown-unknown', features=(), package='rcmg-showcase')\nif report['unresolved']: raise SystemExit(report['unresolved'])\nPY\n} 2>&1 | tee pages-logs/showcase.log"
         },
         {
           "name": "Generate this library Rust API documentation",

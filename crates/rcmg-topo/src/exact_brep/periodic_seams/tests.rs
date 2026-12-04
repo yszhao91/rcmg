@@ -1,6 +1,6 @@
 //! 原发生位置/周期差/真实分面与Plane slit的独立拓扑分类控制。
 use super::*;
-use crate::{BRepPCurve, EdgeId, OrientedEdge, evaluate_curve};
+use crate::{BRepPCurve, EdgeId, EdgeOrientation, OrientedEdge, evaluate_curve};
 use alloc::{format, vec, vec::Vec};
 use rcmg_core::XYZ;
 use rcmg_surface::PlaneSurface;

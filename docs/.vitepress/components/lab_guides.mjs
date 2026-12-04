@@ -3,7 +3,7 @@ import {constraintObservations} from './constraint_guides.mjs';
 const guide = (question, observe, experiment) => ({ question, observe, experiment });
 const specific = {
   'project-parametric-plate':guide('从尺寸设计到开槽加工，几何如何保持一致？ / From constrained design to machining',
-    '先解算尺寸草图，再用解算结果生成毛坯，逐次扣除通槽；查看边框、材料体积及每一步拓扑。',
+    '先解算尺寸草图，再生成毛坯并逐次挖出长方形贯穿孔。应能看到孔口、孔壁和背面；默认几何棱线不含共面分片边，勾选诊断可查看原拓扑，并未执行合面。',
     '改宽、高、厚度或槽数，重算后切换步骤，观察设计变化怎样传递到最终实体。'),
   'constraint-system-four-bar':guide('驱动一个铰点，闭环连杆怎样联动？ / Drive a closed linkage',
     '0、1是固定铰点；驱动点2，点3由原硬约束求解。三条杆长不变，不是独立旋转几根显示线。',

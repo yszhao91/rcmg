@@ -1,5 +1,5 @@
 //! 精确B-Rep布尔真实消费者；显示网格只是原精确结果的派生物。
-use super::modeling::snapshot::brep_scene;
+use super::modeling::snapshot::brep_feature_scene as brep_scene;
 use crate::model::{Frame, Output, count, number};
 use rcmg_cad::api::{analysis::measurement::*, kernel::boolean::*, modeling::primitives::*};
 use rcmg_core::{Mat3, XYZ};

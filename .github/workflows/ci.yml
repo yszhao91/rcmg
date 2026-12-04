@@ -12,7 +12,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Pinned Rust toolchain
         run: |
-          rustup toolchain install 1.94.0 --profile minimal --target wasm32-unknown-unknown
+          rustup toolchain install 1.94.0 --profile minimal --component clippy --target wasm32-unknown-unknown
           rustup default 1.94.0
       - uses: actions/setup-node@v4
         with:
@@ -29,11 +29,35 @@ jobs:
           cargo generate-lockfile --manifest-path examples/oss-rcmg-rust/Cargo.toml
       - name: Native contracts
         run: |
+          python - <<'PY'
+          import os, shutil
+          from pathlib import Path
+          root = Path.cwd().resolve()
+          target = Path(os.environ['CARGO_TARGET_DIR']).resolve()
+          if not target.is_relative_to(root): raise SystemExit('Target outside repository')
+          target.mkdir(parents=True, exist_ok=True)
+          free = shutil.disk_usage(target).free
+          print(f'Actual target {target}: {free} free bytes; minimum {12 * 1024**3}')
+          if free < 12 * 1024**3: raise SystemExit('Insufficient build storage')
+          PY
           cargo test --locked -p rcmg -p rcmg-ffi --no-default-features --features rcmg/algorithm,rcmg-ffi/javascript --lib
           cargo test --locked --manifest-path examples/oss-rcmg-rust/Cargo.toml
           cargo test --locked -p rcmg --no-default-features --features core --test core_structure_facade
+          cargo test --locked -p rcmg-topo --lib exact_brep::
+          cargo clippy --locked -p rcmg-topo --lib -- -D warnings
       - name: Web compile and explicit runtime
         run: |
+          python - <<'PY'
+          import os, shutil
+          from pathlib import Path
+          root = Path.cwd().resolve()
+          target = Path(os.environ['CARGO_TARGET_DIR']).resolve()
+          if not target.is_relative_to(root): raise SystemExit('Target outside repository')
+          target.mkdir(parents=True, exist_ok=True)
+          free = shutil.disk_usage(target).free
+          print(f'Actual target {target}: {free} free bytes; minimum {12 * 1024**3}')
+          if free < 12 * 1024**3: raise SystemExit('Insufficient build storage')
+          PY
           cargo check --locked -p rcmg --no-default-features --features geometry,algorithm,cad --lib --target wasm32-unknown-unknown
           cargo build --locked -p rcmg-ffi --features javascript --target wasm32-unknown-unknown
           cargo install wasm-bindgen-cli --version 0.2.118 --locked

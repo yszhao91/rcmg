@@ -5,15 +5,24 @@ const props = defineProps({ experiment: Object, value: Object });
 const frames = computed(() => props.value?.output?.frames || []);
 const selected = ref(0);
 const overlay = ref(false);
+const showPartitions = ref(false);
 watch(() => props.value, () => { selected.value = Math.max(0, frames.value.length - 1); }, { immediate: true });
 const active = computed(() => frames.value[selected.value]);
+const scene = computed(() => active.value?.scene || props.value?.output?.scene);
+const partitionCount = computed(() => scene.value?.lines.filter(line => line.surface_partition).length || 0);
 // 只选择同一份原回执中的快照；完整输入、结果及复制代码始终保持原值。
-const visual = computed(() => active.value ? { input: props.value.input,
-  output: { ...props.value.output, scene: active.value.scene,
+const visual = computed(() => scene.value ? { input: props.value.input,
+  output: { ...props.value.output, scene: {...scene.value,
+    lines:scene.value.lines.filter(line=>showPartitions.value || !line.surface_partition)},
     ...(overlay.value && selected.value > 0 ? {overlay_scene:frames.value[0].scene} : {}) } } : props.value);
 </script>
 <template>
   <AlgorithmPreview :experiment="experiment" :value="visual" />
+  <div v-if="partitionCount" class="rcmg-edge-presentation">
+    <label><input v-model="showPartitions" type="checkbox" />显示共面分片边 / Show coplanar partitions</label>
+    <p>几何棱线 {{ scene.lines.length - partitionCount }} · 原始拓扑边 {{ scene.lines.length }}。
+      仅切换显示，原始面、边与回执保留。 / Display only; original topology is retained.</p>
+  </div>
   <div v-if="frames.length" class="rcmg-step-picker">
     <label>操作步骤 / Operation step
       <select v-model="selected" aria-label="操作步骤 / Operation step">
@@ -27,6 +36,8 @@ const visual = computed(() => active.value ? { input: props.value.input,
 </template>
 <style scoped>
 .rcmg-step-picker { padding: 10px 12px; border-bottom: 1px solid var(--vp-c-divider); font-size: 12px; }
+.rcmg-edge-presentation {padding:8px 12px;border-bottom:1px solid var(--vp-c-divider);font-size:12px;}
+.rcmg-edge-presentation p {margin:4px 0;color:var(--vp-c-text-2);font-size:11px;}
 .rcmg-step-picker select { max-width: 100%; margin-left: 8px; padding: 4px; border: 1px solid var(--vp-c-divider); }
 .rcmg-step-picker p { margin: 4px 0; font-size: 11px; }
 .rcmg-step-summary { max-height: 110px; overflow: auto; white-space: pre-wrap; }

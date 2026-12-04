@@ -1,5 +1,7 @@
 //! 安装底板工作流：原尺寸约束求解 → 精确毛坯 → 多槽布尔 → 质量与拓扑回执。
-use super::{exact_boolean::cuboid, geometric, modeling::snapshot::brep_scene};
+use super::{
+    exact_boolean::cuboid, geometric, modeling::snapshot::brep_feature_scene as brep_scene,
+};
 use crate::model::{Frame, Output, count, number};
 use rcmg_cad::api::{analysis::measurement::*, kernel::boolean::*};
 use serde_json::{Value, json};
@@ -68,7 +70,7 @@ pub fn run(v: &Value) -> Result<Output, String> {
     let scene = frames.last().ok_or("Missing plate result")?.scene.clone();
     Ok(Output {
         summary: json!({"workflow":"constraint → blank → exact Boolean → mass properties",
-        "sketch":sketch.summary,"dimensions_m":[w,h,thickness],"steps":receipts,
+        "sketch":sketch.summary,"dimensions_m":[w,h,thickness],"steps":receipts,"slot_kind":"rectangular_through_hole",
         "scope":"Computational workflow, not App author history or manufacturing certification"}),
         scene,
         frames,

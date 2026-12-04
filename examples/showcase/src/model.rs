@@ -6,6 +6,9 @@ pub type Point = [f64; 3];
 pub struct Path {
     pub points: Vec<Point>,
     pub color: &'static str,
+    /// 原Owner已证的共面分片边；保留原线，仅允许显示策略切换。
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub surface_partition: bool,
 }
 #[derive(Clone, Serialize)]
 pub struct Label {
@@ -64,7 +67,11 @@ impl Output {
     }
 }
 pub fn line(points: Vec<Point>, color: &'static str) -> Path {
-    Path { points, color }
+    Path {
+        points,
+        color,
+        surface_partition: false,
+    }
 }
 pub fn number(v: &Value, name: &str, low: f64, high: f64) -> Result<f64, String> {
     let x = v

@@ -23,11 +23,13 @@
 //! solid.add_shell(shell);
 //! ```
 
+mod edge_uses;
 mod elements;
 mod geometry;
 mod ids;
 mod pcurve;
 mod periodic_seams;
+mod planar_partitions;
 mod topology;
 mod validation;
 
