@@ -1,0 +1,59 @@
+{
+  "status": "passed",
+  "qualified_revision": "05c270e0952118cb49d1e419d93a6a4b5a753407",
+  "source_revision": "788e1d0dc48895dfccbe8822427308dce78bdf0b",
+  "browser_revision": "05c270e0952118cb49d1e419d93a6a4b5a753407",
+  "ci": [
+    {
+      "id": 47582672193,
+      "name": "Prepare verified RCMG npm inputs",
+      "conclusion": "success"
+    },
+    {
+      "id": 47582672327,
+      "name": "Independent Rust and Web",
+      "conclusion": "success"
+    },
+    {
+      "id": 47582672311,
+      "name": "rcmg documentation and browser demos",
+      "conclusion": "success"
+    }
+  ],
+  "browser": {
+    "groups": 8,
+    "entries": 123,
+    "presets": 247,
+    "random_inputs": 615,
+    "copied_js": 370,
+    "strict_typescript": 370,
+    "new_case_presets": {
+      "segment-distance-2d": 2,
+      "inner-boundary-assignment": 3
+    },
+    "errors": []
+  },
+  "native_wasm": {
+    "cases": 117,
+    "presets": 231,
+    "random_inputs": 936
+  },
+  "exact_code_browser_validation": {
+    "source_difference": "仅稳定身份检查的等价布尔改写及SOURCES；首次严格CI失败保留。WASM字节发生变化后，已对05c270e实际制品完整重跑浏览器与TS，不复用首版交互结论。",
+    "runtime_files_verified": 8,
+    "current_online_files": 13,
+    "scope": "同一05c270e代码提交、实际CI制品及当前公网；完整浏览器与复制TS重新执行。未复用04953d4的交互结论。"
+  },
+  "archives": {
+    "rcmg-browser-05c270e": {
+      "zip_sha256": "7d5d7a6dfd46035cd93f9a7ccba9792ec1c41fbba373e2191ade31108924f769",
+      "zip_bytes": 2519781
+    },
+    "rcmg-runtime-05c270e": {
+      "zip_sha256": "7a9ed705873b0f9e1ea139d7bcc2038314fcebb208d0fff02bde151dce9dfb46",
+      "zip_bytes": 3038432
+    }
+  },
+  "performance": "固定2052段四孔见证点搜索9轮：中位30.244 ms对原26.996 ms，约12%回退仍开放；非全库/FPS证明。",
+  "limits": "只签本片合同、有限原生/WASM输入及本机Chrome；N2偏移、全部算法/协议、物理替代及持续性能未完成。"
+}

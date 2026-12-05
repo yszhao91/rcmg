@@ -1,7 +1,7 @@
 {
   "source_state": "committed",
-  "source_commit": "788e1d0dc48895dfccbe8822427308dce78bdf0b",
-  "base_commit": "788e1d0dc48895dfccbe8822427308dce78bdf0b",
+  "source_commit": "60057fed00786af992ea840c865a3e40a1fa3138",
+  "base_commit": "60057fed00786af992ea840c865a3e40a1fa3138",
   "recipe": {
     "inputs": [
       {
@@ -392,7 +392,7 @@
     "rcmg-topo",
     "rcmg-traits"
   ],
-  "files": 2954,
+  "files": 2955,
   "resources": [
     {
       "source": "rcmg/crates/rcmg-algo/tests/boolean_material_contract.rs",
@@ -20696,8 +20696,15 @@
     {
       "source": "rcmg/docs/examples/catalog.json",
       "path": "docs/examples/catalog.json",
-      "source_sha256": "6486e7f4cc819359250084d32fcf48c327412c27e602ad0f8649d7a23b8b8701",
-      "sha256": "6486e7f4cc819359250084d32fcf48c327412c27e602ad0f8649d7a23b8b8701",
+      "source_sha256": "b6d2ee232295896a77158d15ac015390aeab465d5e9eab5f73f160e6b96772e6",
+      "sha256": "b6d2ee232295896a77158d15ac015390aeab465d5e9eab5f73f160e6b96772e6",
+      "transformed": false
+    },
+    {
+      "source": "rcmg/docs/examples/evidence/cad-common-20261205.json",
+      "path": "docs/examples/evidence/cad-common-20261205.json",
+      "source_sha256": "31e6f34de35b439a69941e5b01cce6ba7b79fa8f00b27cd76f3de3728282efa0",
+      "sha256": "31e6f34de35b439a69941e5b01cce6ba7b79fa8f00b27cd76f3de3728282efa0",
       "transformed": false
     },
     {
@@ -20738,8 +20745,8 @@
     {
       "source": "rcmg/docs/examples/README.md",
       "path": "docs/examples/README.md",
-      "source_sha256": "a28d7a7f786ab4430904c341b7169eb8ada1368097be0c92e9f47a6cd65a8efc",
-      "sha256": "a28d7a7f786ab4430904c341b7169eb8ada1368097be0c92e9f47a6cd65a8efc",
+      "source_sha256": "3c21a64c13286148dd0a5f5574e3876ee10f920347b03bbe1a34e79cd23d860f",
+      "sha256": "3c21a64c13286148dd0a5f5574e3876ee10f920347b03bbe1a34e79cd23d860f",
       "transformed": false
     },
     {
@@ -21641,8 +21648,8 @@
     {
       "source": "rcmg/RCMG_PROFESSIONAL_MATH_ARCHITECTURE.md",
       "path": "RCMG_PROFESSIONAL_MATH_ARCHITECTURE.md",
-      "source_sha256": "b90916fc8da9dfeddaab89835f84d616d2e84b2915627fc3c83df8f04dfc05d2",
-      "sha256": "b90916fc8da9dfeddaab89835f84d616d2e84b2915627fc3c83df8f04dfc05d2",
+      "source_sha256": "bf19750daf4a0697271fcd78bf6d38526a73ca66ccd1c7d2b2b12c50ea4c5285",
+      "sha256": "bf19750daf4a0697271fcd78bf6d38526a73ca66ccd1c7d2b2b12c50ea4c5285",
       "transformed": false
     },
     {

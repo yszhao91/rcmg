@@ -26,8 +26,8 @@
 | Rust 运行 | 118 | 10 | 0 | 0 | 6 |
 | WASM 编译 | 124 | 10 | 0 | 0 | 0 |
 | WASM 实际运行 | 123 | 11 | 0 | 0 | 0 |
-| 可视化交互 | 121 | 13 | 0 | 0 | 0 |
-| 线上 | 121 | 13 | 0 | 0 | 0 |
+| 可视化交互 | 123 | 11 | 0 | 0 | 0 |
+| 线上 | 123 | 11 | 0 | 0 | 0 |
 
 ## 共享构建与验收边界
 
@@ -60,6 +60,7 @@
 - `spatial-direct-2751ed2`（通过）：原AABB/BVH直接消费；113例220预设/904随机原生-WASM一致；公开2751ed2三CI，真实公网8组119例236预设/595随机、355复制JS与TS通过。LBVH两帧更新匹配原始盒穷举。不是全库或性能认证。
 - `direct-owners-53f5c9d`（通过）：公开代码53f5c9d的三CI及当前线上Chrome21组；115例226预设/920随机原生-WASM、121例242预设/605随机、363份复制JS执行与TS严格编译。仅该固定快照和有限输入。
 - `cad-common-local-20261205`（通过）：本片本地117消费者231预设/936随机原生-WASM、13实际CLI/MCP及Owner/宿主/案例strict通过。网页/线上另验，性能中位仍约12%回退，不是全库完成声明。
+- `cad-common-05c270e`（通过）：05c270e三CI成功；该实际制品公网123入口247预设/615随机、370复制JS与strict TS完整重跑通过，当前公网文件同CI。仅本片，性能及N2继续开放。
 
 ## 按问题查找 / Browse by task
 
@@ -215,8 +216,8 @@
 | `showcase-project-parametric-plate` · 安装底板：尺寸草图到多槽实体 | `web_lab` | rcmg-cad | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
 | `showcase-curve-segment` · 三维曲线段与双精度采样 | `web_lab` | rcmg-curve | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
 | `showcase-railway-track` · 米制轨道、轨枕与分块 | `web_lab` | rcmg-game | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
-| `showcase-segment-distance-2d` · 二维边界最近距离与双精度 | `web_lab` | rcmg-spatial | 通过 / 通过 / 通过 / 通过 / 未验 / 未验 |
-| `showcase-inner-boundary-assignment` · 材料孔与点边界的原身份归属 | `web_lab` | rcmg-topo | 通过 / 通过 / 通过 / 通过 / 未验 / 未验 |
+| `showcase-segment-distance-2d` · 二维边界最近距离与双精度 | `web_lab` | rcmg-spatial | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
+| `showcase-inner-boundary-assignment` · 材料孔与点边界的原身份归属 | `web_lab` | rcmg-topo | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
 
 ## 数据结构与算法模块
 
