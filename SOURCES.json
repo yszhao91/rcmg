@@ -1,7 +1,7 @@
 {
   "source_state": "committed",
-  "source_commit": "465435762e39aaa998c0adef90e254fdd64a800c",
-  "base_commit": "465435762e39aaa998c0adef90e254fdd64a800c",
+  "source_commit": "788e1d0dc48895dfccbe8822427308dce78bdf0b",
+  "base_commit": "788e1d0dc48895dfccbe8822427308dce78bdf0b",
   "recipe": {
     "inputs": [
       {
@@ -4176,8 +4176,8 @@
     {
       "source": "rcmg/crates/rcmg-cad/src/direct_body_source/identity/encode.rs",
       "path": "crates/rcmg-cad/src/direct_body_source/identity/encode.rs",
-      "source_sha256": "83b1d37c952a4860eeddacb1d1fb511e6c2229200db4446cb922da11f4687e37",
-      "sha256": "83b1d37c952a4860eeddacb1d1fb511e6c2229200db4446cb922da11f4687e37",
+      "source_sha256": "af4f2ab9dac01db26eb3ce823f98efdada87ade5b320e6287a6d3824e7f5e3e5",
+      "sha256": "af4f2ab9dac01db26eb3ce823f98efdada87ade5b320e6287a6d3824e7f5e3e5",
       "transformed": false
     },
     {

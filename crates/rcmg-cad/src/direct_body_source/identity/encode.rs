@@ -43,7 +43,7 @@ pub(super) fn encode_using(
     ] {
         for at in 0..count {
             let id = if let Some(id) = preserved.get(&(kind, at)) {
-                if !prior.get(id).is_some_and(|old| old.kind == kind) {
+                if prior.get(id).is_none_or(|old| old.kind != kind) {
                     return Err(Error::InvalidStableId(id.clone()));
                 }
                 id.clone()
