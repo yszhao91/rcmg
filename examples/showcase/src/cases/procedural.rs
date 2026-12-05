@@ -110,9 +110,10 @@ pub fn noise_texture(v: &Value) -> Result<Output, String> {
 
 /// 原 Dijkstra 在有向加权图上的最短路；灰线是输入边，绿线是真实路径。
 pub fn graph(v: &Value) -> Result<Output, String> {
-    use rcmg_game::graph::{Graph, NodeId, dijkstra};
+    use rcmg_core::graph::{
+        Edge, GraphLimits, GraphSearch, NodeId, WeightedGraph, distances, shortest_path,
+    };
     let cost = number(v, "bridge_cost", 0.1, 20.)? as f32;
-    let mut graph = Graph::new(5);
     let points = [
         [0., 0., 0.],
         [1., 1., 0.],
@@ -121,22 +122,25 @@ pub fn graph(v: &Value) -> Result<Output, String> {
         [3., 0., 0.],
     ];
     let edges = [(0, 1, 1.), (0, 2, 2.), (1, 3, cost), (2, 3, 1.), (3, 4, 1.)];
-    for (a, b, cost) in edges {
-        graph.add_edge(NodeId(a), NodeId(b), cost);
-    }
-    let (distances, previous) = dijkstra::shortest_paths(&graph, NodeId(0));
-    let mut path = vec![4];
-    while let Some(p) = previous[*path.last().unwrap()] {
-        path.push(p.0);
-    }
-    path.reverse();
+    let input = edges.map(|(from, to, cost)| Edge {
+        from: NodeId(from),
+        to: NodeId(to),
+        cost,
+    });
+    let graph = WeightedGraph::new(5, &input, GraphLimits { nodes: 5, edges: 5 })
+        .map_err(|e| e.to_string())?;
+    let distances = distances(&graph, NodeId(0)).map_err(|e| e.to_string())?;
+    let result = shortest_path(&graph, NodeId(0), NodeId(4), GraphSearch::Dijkstra)
+        .map_err(|e| e.to_string())?
+        .ok_or("预设图应连通")?;
+    let path = result.nodes;
     let mut lines = edges
         .iter()
         .map(|(a, b, _)| line(vec![points[*a], points[*b]], "#a2afc5"))
         .collect::<Vec<_>>();
-    lines.push(line(path.iter().map(|i| points[*i]).collect(), "#148563"));
+    lines.push(line(path.iter().map(|i| points[i.0]).collect(), "#148563"));
     Ok(Output::plot(
-        json!({"path":path,"cost":distances[4],"distances":distances}),
+        json!({"path":path.iter().map(|id|id.0).collect::<Vec<_>>(),"cost":distances[4],"distances":distances}),
         lines,
     ))
 }

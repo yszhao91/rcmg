@@ -38,6 +38,7 @@ mod torus;
 
 pub mod certified_predicates;
 pub mod distance;
+pub mod frustum;
 pub mod intersection;
 pub mod line_incidence;
 pub mod line_support_relation;
@@ -62,6 +63,7 @@ pub use convex_volume::{ConvexVolume, ConvexVolumeError, ConvexVolumeRelation, H
 pub use coordinate_system::{CoordinateSystem, CoordinateSystem2};
 pub use cylinder::Cylinder;
 pub use direction::{Direction2, Direction3};
+pub use frustum::{ClipDepthRange, Frustum, FrustumBuildError};
 pub use obb::OBB;
 pub use open_triangle_overlap::{OpenTriangleOverlapError, open_triangles_overlap_f32};
 pub use plane::{Plane, PointClassification};

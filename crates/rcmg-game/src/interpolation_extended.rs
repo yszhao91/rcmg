@@ -4,9 +4,7 @@
 
 use crate::{Quat, Vec3};
 
-#[path = "interpolation_extended/curves.rs"]
-mod curves;
-pub use curves::{bezier_cubic, catmull_rom, hermite};
+pub use rcmg_curve::interpolation::{bezier_cubic, catmull_rom, hermite};
 
 /// 平滑阻尼（SmoothDamp）
 ///

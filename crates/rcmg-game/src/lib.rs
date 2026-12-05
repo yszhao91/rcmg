@@ -12,8 +12,6 @@ pub mod camera;
 pub mod color;
 pub mod coordinate;
 pub mod dual_quat;
-pub mod frustum;
-pub mod graph;
 pub mod interpolation;
 pub mod interpolation_extended;
 pub mod intersection;
@@ -21,6 +19,7 @@ pub mod noise_advanced;
 pub mod noise_texture;
 pub mod pcg;
 pub mod procgen;
+pub mod railway;
 pub mod sampling;
 pub mod scatter;
 pub mod spring_damper;
@@ -58,7 +57,7 @@ pub type UVec3 = rcmg_core::XYZ<u32>;
 
 // 导出核心类型
 pub use camera::{OrthographicCamera, PerspectiveCamera};
-pub use frustum::{ClipDepthRange, Frustum, FrustumBuildError};
+pub use rcmg_geometry::{ClipDepthRange, Frustum, FrustumBuildError};
 pub use transform::Transform;
 
 // 重新导出 rcmg-geometry 的统一类型（推荐使用）

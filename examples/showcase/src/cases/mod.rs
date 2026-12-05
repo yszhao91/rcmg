@@ -1,5 +1,6 @@
 //! 每个例子只构造输入、调用原库和整理回执。
 mod constraints;
+mod direct_owners;
 mod domains;
 mod exact_boolean;
 mod geometric;
@@ -29,6 +30,8 @@ pub fn run(id: &str, input: &Value) -> Result<Output, String> {
         "noise-field" => procedural::noise(input),
         "noise-texture" => procedural::noise_texture(input),
         "graph-path" => procedural::graph(input),
+        "curve-segment" => direct_owners::curve(input),
+        "railway-track" => direct_owners::railway(input),
         "polyline-stationing" => path_stationing::run(input),
         "physics-body-data" => physics_data::run(input),
         "loop-subdivision" => geometry::subdivision(input),

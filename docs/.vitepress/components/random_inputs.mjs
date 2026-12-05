@@ -80,6 +80,16 @@ export async function randomInput(id, seed, template) {
       value.start_m *= scale; value.end_m *= scale; value.segments = integer(3,64); break;
     }
     case 'graph-path': value.bridge_cost = real(.2,12); break;
+    case 'curve-segment': {
+      value.kind=['linear','cubic_bezier','cubic_hermite','catmull_rom_uniform'][integer(0,3)];
+      value.controls_m=Array.from({length:value.kind==='linear'?2:4},xyz).flat();
+      value.segments=integer(16,64);break;
+    }
+    case 'railway-track': {
+      // 生成域约10..20m，候选轨枕间距0.4..1.2m；不在JS执行站位或网格算法。
+      value.points_m=[0,0,0,real(3,6),real(0,1),real(2,5),real(8,11),real(1,2),real(6,9)];
+      value.sleeper_spacing_m=real(.4,1.2);value.chunk_length_m=real(2,8);break;
+    }
     case 'physics-body-data': {
       // 米制作者输入：盒半尺寸0.1..2m；高度场X/Z总跨度2..12m、样本高度-2..2。
       // 仅选择已知单位旋转，不在JS实现四元数归一化或范围计算。

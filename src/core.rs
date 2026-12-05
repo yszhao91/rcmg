@@ -10,6 +10,7 @@ pub use rcmg_traits::{BoundingVolume, Matrix, SquareMatrix, Topology, VectorSpac
 pub mod graph {
     pub use rcmg_core::directed_graph::*;
     pub use rcmg_core::disjoint_set::*;
+    pub use rcmg_core::graph::*;
     pub use rcmg_core::segment_tree_schedule::*;
 }
 

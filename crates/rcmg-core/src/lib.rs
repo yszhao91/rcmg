@@ -11,6 +11,7 @@ pub mod directed_graph;
 pub mod disjoint_set;
 pub mod error;
 pub mod generational_arena;
+pub mod graph;
 pub mod reduction;
 pub mod revision;
 pub mod scalar;

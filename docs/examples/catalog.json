@@ -114,6 +114,7 @@
         "web-transform",
         "web-bezier",
         "web-bvh",
+        "showcase-graph-path",
         "showcase-disjoint-set",
         "showcase-rollback-set",
         "showcase-dependency-graph",
@@ -271,7 +272,8 @@
       "algorithm_entrypoints": "原生参数求值、微分、fitting / intersection / offset",
       "example_ids": [
         "web-bezier",
-        "showcase-polyline-stationing"
+        "showcase-polyline-stationing",
+        "showcase-curve-segment"
       ],
       "gap": "仅所列入口的有限合同；源码/原生/WASM/网页验收分别记录，不表示该库全部算法已展示。",
       "scope": "代表性公开入口导航，不是逐函数能力认证或完整性声明"
@@ -459,7 +461,7 @@
       "example_ids": [
         "showcase-noise-field",
         "showcase-noise-texture",
-        "showcase-graph-path"
+        "showcase-railway-track"
       ],
       "gap": "仅所列入口的有限合同；源码/原生/WASM/网页验收分别记录，不表示该库全部算法已展示。",
       "scope": "代表性公开入口导航，不是逐函数能力认证或完整性声明"
@@ -3672,7 +3674,7 @@
     {
       "id": "showcase-graph-path",
       "title": "图搜索与路径代价",
-      "category": "domains",
+      "category": "foundation",
       "kind": "web_lab",
       "source": {
         "root": "rcmg",
@@ -3681,79 +3683,47 @@
       "source_present": true,
       "entry_selector": "graph-path",
       "modules": [
-        "rcmg-game"
-      ],
-      "support_modules": [
         "rcmg-core"
       ],
+      "support_modules": [],
       "visual_url": "labs.html#showcase-graph-path",
       "checks": {
         "rust_compile": {
-          "status": "passed",
-          "evidence": [
-            {
-              "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-local-r1/manifest.json"
-            }
-          ],
-          "scope": "有限综合案例：52原生、11前端测试及strict通过；109消费者210预设/872随机原生-WASM一致；同字节本地站13+7去重20浏览器组、115例226预设/575随机、341复制JS执行与341TS严格检查通过。保留失败重试；不是公网、全库完备或性能认证。"
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "Owner已改为Core规范Edge/NodeId/WeightedGraph，当前源需重新验收。"
         },
         "rust_native": {
-          "status": "passed",
-          "evidence": [
-            {
-              "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-local-r1/manifest.json"
-            }
-          ],
-          "scope": "有限综合案例：52原生、11前端测试及strict通过；109消费者210预设/872随机原生-WASM一致；同字节本地站13+7去重20浏览器组、115例226预设/575随机、341复制JS执行与341TS严格检查通过。保留失败重试；不是公网、全库完备或性能认证。"
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "Owner已改为Core规范Edge/NodeId/WeightedGraph，当前源需重新验收。"
         },
         "wasm_compile": {
-          "status": "passed",
-          "evidence": [
-            {
-              "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-local-r1/manifest.json"
-            }
-          ],
-          "scope": "有限综合案例：52原生、11前端测试及strict通过；109消费者210预设/872随机原生-WASM一致；同字节本地站13+7去重20浏览器组、115例226预设/575随机、341复制JS执行与341TS严格检查通过。保留失败重试；不是公网、全库完备或性能认证。"
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "Owner已改为Core规范Edge/NodeId/WeightedGraph，当前源需重新验收。"
         },
         "wasm_run": {
-          "status": "passed",
-          "evidence": [
-            {
-              "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-local-r1/manifest.json"
-            }
-          ],
-          "scope": "有限综合案例：52原生、11前端测试及strict通过；109消费者210预设/872随机原生-WASM一致；同字节本地站13+7去重20浏览器组、115例226预设/575随机、341复制JS执行与341TS严格检查通过。保留失败重试；不是公网、全库完备或性能认证。"
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "Owner已改为Core规范Edge/NodeId/WeightedGraph，当前源需重新验收。"
         },
         "visual_interaction": {
-          "status": "passed",
-          "evidence": [
-            {
-              "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-local-r1/manifest.json"
-            }
-          ],
-          "scope": "有限综合案例：52原生、11前端测试及strict通过；109消费者210预设/872随机原生-WASM一致；同字节本地站13+7去重20浏览器组、115例226预设/575随机、341复制JS执行与341TS严格检查通过。保留失败重试；不是公网、全库完备或性能认证。"
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "Owner已改为Core规范Edge/NodeId/WeightedGraph，当前源需重新验收。"
         },
         "pages_online": {
-          "status": "passed",
-          "evidence": [
-            {
-              "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-online-r1/manifest.json"
-            }
-          ],
-          "scope": "公开64c74b3/Pages47250251246真实Chrome：115例226预设/575随机与重放、341复制JS执行与341TS严格检查、20组通过，10文件与CI同字节。只认证该快照及有限输入，不推断全算法、任意几何或性能完备。"
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "Owner已改为Core规范Edge/NodeId/WeightedGraph，当前源需重新验收。"
         }
       },
-      "description": "灰线为有向图连接，绿线为原Dijkstra返回路径；修改桥接边费用观察最短路切换和总费用。 / Grey graph connections and the original Dijkstra route in green; change bridge cost to reroute.",
+      "description": "直接使用Core规范WeightedGraph、零启发式最短路和距离结果；网页只显示输入边与实际路径。 / Core-owned validated weighted graph and shortest paths.",
       "units": "非负费用，不是几何距离 / nonnegative cost, not spatial distance",
       "web_adaptation": "原算法在WASM计算；Three.js只消费显示回执。",
       "capability_ids": [
-        "GameDomain"
+        "WeightedGraphSearch"
       ],
       "runtime": {
         "kind": "showcase",
@@ -3776,13 +3746,21 @@
       "kernel_sources": [
         {
           "root": "rcmg",
-          "path": "crates/rcmg-game/src/graph.rs"
+          "path": "crates/rcmg-core/src/graph/weighted/model.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-core/src/graph/weighted/search.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-core/src/graph/dijkstra.rs"
         }
       ],
       "rustdoc_paths": [
-        "domain/game/graph/dijkstra/fn.shortest_paths.html"
+        "core/graph/dijkstra/fn.shortest_paths.html"
       ],
-      "navigation_group": "domains"
+      "navigation_group": "data"
     },
     {
       "id": "showcase-loop-subdivision",
@@ -18309,6 +18287,257 @@
       "navigation_group": "modeling",
       "presentation_tier": "workflow",
       "showcase_order": 0
+    },
+    {
+      "id": "showcase-curve-segment",
+      "title": "三维曲线段与双精度采样",
+      "category": "geometry",
+      "kind": "web_lab",
+      "source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/cases/direct_owners.rs"
+      },
+      "source_present": true,
+      "entry_selector": "curve-segment",
+      "modules": [
+        "rcmg-curve"
+      ],
+      "support_modules": [
+        "rcmg-core"
+      ],
+      "visual_url": "labs.html#showcase-curve-segment",
+      "checks": {
+        "rust_compile": {
+          "status": "not_verified",
+          "scope": "本轮新消费者，须分别核验当前原生、WASM、浏览器及线上产物。",
+          "evidence": []
+        },
+        "rust_native": {
+          "status": "not_verified",
+          "scope": "本轮新消费者，须分别核验当前原生、WASM、浏览器及线上产物。",
+          "evidence": []
+        },
+        "wasm_compile": {
+          "status": "not_verified",
+          "scope": "本轮新消费者，须分别核验当前原生、WASM、浏览器及线上产物。",
+          "evidence": []
+        },
+        "wasm_run": {
+          "status": "not_verified",
+          "scope": "本轮新消费者，须分别核验当前原生、WASM、浏览器及线上产物。",
+          "evidence": []
+        },
+        "visual_interaction": {
+          "status": "not_verified",
+          "scope": "本轮新消费者，须分别核验当前原生、WASM、浏览器及线上产物。",
+          "evidence": []
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "scope": "本轮新消费者，须分别核验当前原生、WASM、浏览器及线上产物。",
+          "evidence": []
+        }
+      },
+      "description": "原Curve段合同：精确端点、严格参数域；f64坐标直接求值，参数采样不是等弧长。 / Exact endpoints and f64 evaluation; parameter sampling is not arc-length sampling.",
+      "units": "坐标和长度统一为m / coordinates and lengths in m",
+      "web_adaptation": "WASM直接调用同一Rust Owner；网页只编辑输入、显示回执。 / WASM calls the same Rust Owner.",
+      "capability_ids": [
+        "CurveSegmentSampling"
+      ],
+      "runtime": {
+        "kind": "showcase",
+        "case_id": "curve-segment",
+        "presets": {
+          "Bezier": {
+            "kind": "cubic_bezier",
+            "controls_m": [
+              -2,
+              3,
+              1,
+              7,
+              2,
+              -1,
+              -4,
+              5,
+              6,
+              1,
+              -2,
+              4
+            ],
+            "segments": 32
+          },
+          "Hermite": {
+            "kind": "cubic_hermite",
+            "controls_m": [
+              0,
+              0,
+              0,
+              3,
+              4,
+              0,
+              6,
+              0,
+              2,
+              3,
+              -2,
+              1
+            ],
+            "segments": 32
+          },
+          "Catmull–Rom": {
+            "kind": "catmull_rom_uniform",
+            "controls_m": [
+              -3,
+              2,
+              0,
+              1,
+              5,
+              2,
+              4,
+              -1,
+              7,
+              8,
+              3,
+              -2
+            ],
+            "segments": 32
+          },
+          "Linear": {
+            "kind": "linear",
+            "controls_m": [
+              0,
+              0,
+              0,
+              3,
+              2,
+              1
+            ],
+            "segments": 16
+          }
+        }
+      },
+      "rust_command": "cargo run --manifest-path examples/showcase/Cargo.toml --bin rcmg-showcase-cli -- curve-segment '<JSON>'",
+      "title_en": "3D curve segments and f64 sampling",
+      "binding_source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/runtime.rs"
+      },
+      "kernel_sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-curve/src/segment.rs"
+        }
+      ],
+      "navigation_group": "curves"
+    },
+    {
+      "id": "showcase-railway-track",
+      "title": "米制轨道、轨枕与分块",
+      "category": "domains",
+      "kind": "web_lab",
+      "source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/cases/direct_owners.rs"
+      },
+      "source_present": true,
+      "entry_selector": "railway-track",
+      "modules": [
+        "rcmg-game"
+      ],
+      "support_modules": [
+        "rcmg-core",
+        "rcmg-curve",
+        "rcmg-mesh",
+        "rcmg-geometry"
+      ],
+      "visual_url": "labs.html#showcase-railway-track",
+      "checks": {
+        "rust_compile": {
+          "status": "not_verified",
+          "scope": "本轮新消费者，须分别核验当前原生、WASM、浏览器及线上产物。",
+          "evidence": []
+        },
+        "rust_native": {
+          "status": "not_verified",
+          "scope": "本轮新消费者，须分别核验当前原生、WASM、浏览器及线上产物。",
+          "evidence": []
+        },
+        "wasm_compile": {
+          "status": "not_verified",
+          "scope": "本轮新消费者，须分别核验当前原生、WASM、浏览器及线上产物。",
+          "evidence": []
+        },
+        "wasm_run": {
+          "status": "not_verified",
+          "scope": "本轮新消费者，须分别核验当前原生、WASM、浏览器及线上产物。",
+          "evidence": []
+        },
+        "visual_interaction": {
+          "status": "not_verified",
+          "scope": "本轮新消费者，须分别核验当前原生、WASM、浏览器及线上产物。",
+          "evidence": []
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "scope": "本轮新消费者，须分别核验当前原生、WASM、浏览器及线上产物。",
+          "evidence": []
+        }
+      },
+      "description": "Curve站位、Core向量和Mesh OBB网格的同一配方；显示生成网格，未接资产模型或GPU LOD。 / Shared Curve stationing and Mesh OBB tessellation; no asset instancing or GPU LOD.",
+      "units": "坐标和长度统一为m / coordinates and lengths in m",
+      "web_adaptation": "WASM直接调用同一Rust Owner；网页只编辑输入、显示回执。 / WASM calls the same Rust Owner.",
+      "capability_ids": [
+        "RailwayGeneration"
+      ],
+      "runtime": {
+        "kind": "showcase",
+        "case_id": "railway-track",
+        "presets": {
+          "Turn and chunks": {
+            "points_m": [
+              0,
+              0,
+              0,
+              3,
+              0,
+              0,
+              3,
+              0,
+              4
+            ],
+            "sleeper_spacing_m": 0.6,
+            "chunk_length_m": 2.5
+          },
+          "Slope": {
+            "points_m": [
+              0,
+              0,
+              0,
+              0,
+              1,
+              4,
+              4,
+              2,
+              8
+            ],
+            "sleeper_spacing_m": 0.75,
+            "chunk_length_m": 4.0
+          }
+        }
+      },
+      "rust_command": "cargo run --manifest-path examples/showcase/Cargo.toml --bin rcmg-showcase-cli -- railway-track '<JSON>'",
+      "title_en": "Metre railway, sleepers and chunks",
+      "binding_source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/runtime.rs"
+      },
+      "kernel_sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-game/src/railway/generate.rs"
+        }
+      ],
+      "navigation_group": "domains"
     }
   ],
   "library_checks": [

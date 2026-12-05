@@ -37,9 +37,10 @@ pub use primitives::{
     CapsuleMesh, CapsuleMeshError, CapsuleMeshLimits, CapsuleMeshVertex, tessellate_capsule,
 };
 pub use simplification::{
-    IndexedTriangleMesh, MeshSimplificationError, MeshSimplificationOptions,
-    MeshSimplificationReport, MeshSimplificationResult, mesh_content_fingerprint,
-    simplify_indexed_triangle_mesh,
+    IndexedTriangleMesh, MeshSimplificationError, MeshSimplificationLimits,
+    MeshSimplificationOptions, MeshSimplificationReport, MeshSimplificationResult,
+    mesh_content_fingerprint, simplify_indexed_triangle_mesh,
+    simplify_indexed_triangle_mesh_with_limits,
 };
 pub use structure::{MESH_LEAF_STRUCTURE_CATALOG, MESH_STRUCTURE_CATALOG, MeshStructureDescriptor};
 pub use subdivision::{

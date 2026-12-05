@@ -25,6 +25,8 @@ pub enum Capability {
     RevisionDependencyCache,
     /// 通用图、并查集、动态连通性与压缩邻接结构。
     GenericGraphStructures,
+    /// 非负加权图的校验、最短路径、最短路树与栅格流场。
+    WeightedGraphSearch,
     /// 稠密矩阵分解与秩诊断。
     DenseFactorization,
     /// 稠密直接线性求解。
@@ -53,10 +55,14 @@ pub enum Capability {
     Tensor,
     /// 基础几何图元与度量。
     GeometryPrimitives,
+    /// 深度范围明确的视锥提取、保守相交与退化输入拒绝。
+    FrustumQueries,
     /// 鲁棒几何谓词。
     GeometricPredicates,
     /// 参数曲线。
     Curves,
+    /// 泛型三维曲线段校验、端点合同与批量参数采样。
+    CurveSegmentSampling,
     /// 参数曲面。
     Surfaces,
     /// 离散网格数据结构。
@@ -127,6 +133,8 @@ pub enum Capability {
     ConstraintConflictRepairPlanning,
     /// 游戏领域适配。
     GameDomain,
+    /// 米制轨道配方、等距轨枕与独立材质/长度分块。
+    RailwayGeneration,
     /// 物理领域适配。
     PhysicsDomain,
     /// CAD 精确 B-Rep 与布尔建模语义。

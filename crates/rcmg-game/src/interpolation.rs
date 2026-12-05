@@ -34,7 +34,7 @@ pub fn lerp(a: f32, b: f32, t: f32) -> f32 {
 /// ```
 #[inline]
 pub fn lerp_vec3(a: Vec3, b: Vec3, t: f32) -> Vec3 {
-    a + (b - a) * t
+    rcmg_curve::interpolation::linear(a, b, t)
 }
 
 /// 球面线性插值（Spherical Linear Interpolation）
