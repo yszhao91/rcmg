@@ -36,6 +36,9 @@ pub(super) const GRAPH_DYNAMIC_CONNECTIVITY: F = f!(
         C::DynamicConnectivity,
         C::IncrementalInsert,
         C::IncrementalRemove,
+        // 原回滚快照与离线边时间窗已在Core叶库登记，根合同须覆盖相同语义。
+        C::VersionedAccess,
+        C::TimeWindow,
     ],
     &[
         "Union-Find",

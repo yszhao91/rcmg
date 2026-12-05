@@ -35,10 +35,10 @@ pub(super) fn intersect_parallel_extrusions(
     if axis.cross(second_axis).length() > 1.0e-5 {
         return Ok(None);
     }
-    let Some(first_curve) = ProjectedProfile::new(first_profile, axis) else {
+    let Some(first_curve) = ProjectedProfile::new(first_profile, axis)? else {
         return Ok(None);
     };
-    let Some(second_curve) = ProjectedProfile::new(second_profile, axis) else {
+    let Some(second_curve) = ProjectedProfile::new(second_profile, axis)? else {
         return Ok(None);
     };
     if profiles_coincident(&first_curve, &second_curve, tolerance) {
@@ -49,7 +49,7 @@ pub(super) fn intersect_parallel_extrusions(
         }));
     }
 
-    let report = curve_curve_intersection(&first_curve, &second_curve, tolerance)
+    let report = curve_curve_intersection(&first_curve, &second_curve, f64::from(tolerance))
         .map_err(ExactFacePairIntersectionError::CurveSearch)?;
     if let Some(first) = report.unresolved.first() {
         return Err(ExactFacePairIntersectionError::CurveSearchIncomplete {
@@ -72,7 +72,20 @@ pub(super) fn intersect_parallel_extrusions(
     let mut curves = alloc::vec::Vec::new();
     for intersection in intersections {
         let origin = first_curve.source(intersection.t1);
-        let canonical_origin = origin - axis * origin.dot(axis);
+        let wide_axis = first_curve.axis;
+        let wide_origin = origin - wide_axis * origin.dot(wide_axis);
+        let canonical_origin = rcmg_core::XYZ::new(
+            wide_origin.x as f32,
+            wide_origin.y as f32,
+            wide_origin.z as f32,
+        );
+        if (crate::exact_surface_parameter::widen(canonical_origin) - wide_origin).length()
+            > f64::from(tolerance)
+        {
+            return Err(ExactFacePairIntersectionError::CurveSearch(
+                rcmg_curve::CurveIntersectionError::NumericalRange,
+            ));
+        }
         if curves.iter().any(|curve| match curve {
             ExactIntersectionCurve3::Line(line) => {
                 (line.origin - canonical_origin).length() <= tolerance
@@ -100,9 +113,10 @@ fn profiles_coincident(
 ) -> bool {
     // 历史九样点重合判定仍属独立开放项；本片没有把它用作新搜索区域的覆盖证书。
     (0..=8).all(|index| {
-        let fraction = index as f32 / 8.0;
+        let fraction = f64::from(index) / 8.0;
         let first_parameter = first.range.0 + (first.range.1 - first.range.0) * fraction;
         let second_parameter = second.range.0 + (second.range.1 - second.range.0) * fraction;
-        (first.evaluate(first_parameter) - second.evaluate(second_parameter)).length() <= tolerance
+        (first.evaluate(first_parameter) - second.evaluate(second_parameter)).length()
+            <= f64::from(tolerance)
     })
 }

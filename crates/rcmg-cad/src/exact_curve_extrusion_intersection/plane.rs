@@ -45,7 +45,7 @@ pub(super) fn intersect_plane_extrusion(
         if crate::exact_boolean_trace::enabled() {
             eprintln!(
                 "RCMG transverse plane/extrusion projection failed: profile={:?}, range={range:?}, spans={}, approximation_tolerance={approximation_tolerance:?}, nurbs={:?}",
-                crate::exact_brep_diagnostics::curve_kind(profile),
+                rcmg_topo::diagnostics::curve_kind(profile),
                 breakpoints.len() - 1,
                 match profile {
                     CurveGeometry::Nurbs(curve) => Some((
@@ -160,7 +160,7 @@ fn trace_parallel_plane_failure(rule: &str, profile: &CurveGeometry, sample_coun
     if crate::exact_boolean_trace::enabled() {
         eprintln!(
             "RCMG parallel plane/extrusion failed: rule={rule}, profile={:?}, range={:?}, samples={sample_count:?}",
-            crate::exact_brep_diagnostics::curve_kind(profile),
+            rcmg_topo::diagnostics::curve_kind(profile),
             crate::exact_curve_extrusion_parameter::parameter_range(profile),
         );
     }

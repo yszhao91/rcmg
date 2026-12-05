@@ -5,6 +5,8 @@ use alloc::format;
 use rcmg_core::XYZ;
 use rcmg_surface::PlaneSurface;
 
+mod collapsed;
+
 struct XY;
 impl PlanarBRepProjection for XY {
     type Error = &'static str;
@@ -26,6 +28,18 @@ impl PlanarBRepProjection for XY {
     }
     fn parameter_tolerance(&mut self, _: PlaneSurface<f32>) -> Result<f32, Self::Error> {
         Ok(1e-6)
+    }
+    fn reframe(
+        &mut self,
+        curve: &ParametricCurve2D,
+        source: PlaneSurface<f32>,
+        target: PlaneSurface<f32>,
+    ) -> Result<ParametricCurve2D, Self::Error> {
+        if source == target {
+            Ok(curve.clone())
+        } else {
+            Err("fixture only")
+        }
     }
 }
 fn pair() -> BRepTopology {
@@ -88,6 +102,58 @@ fn options() -> PlanarBRepMergeOptions {
     PlanarBRepMergeOptions {
         max_entries: 4096,
         root_policy: exact_validation::ExactBRepRootPolicy::RequireSolidOwner,
+    }
+}
+
+#[test]
+fn same_frame_merge_retains_native_pcurves_without_reprojecting_supports() {
+    struct RetainedOnly;
+    impl PlanarBRepProjection for RetainedOnly {
+        type Error = &'static str;
+        fn project(
+            &mut self,
+            _: &CurveGeometry,
+            _: (f32, f32),
+            _: PlaneSurface<f32>,
+        ) -> Result<ParametricCurve2D, Self::Error> {
+            Err("已认证的同框pcurve不能被支撑重投影替换")
+        }
+        fn parameter_tolerance(&mut self, _: PlaneSurface<f32>) -> Result<f32, Self::Error> {
+            Ok(1e-6)
+        }
+        fn reframe(
+            &mut self,
+            _: &ParametricCurve2D,
+            _: PlaneSurface<f32>,
+            _: PlaneSurface<f32>,
+        ) -> Result<ParametricCurve2D, Self::Error> {
+            Err("同框不应变换")
+        }
+    }
+    let source = pair();
+    let result = merge_planar_brep_faces(
+        &source,
+        &[
+            ExactTopologyEntity::Face(FaceId(0)),
+            ExactTopologyEntity::Face(FaceId(1)),
+        ],
+        &[EdgeId(0)],
+        options(),
+        &mut RetainedOnly,
+    )
+    .unwrap();
+    for previous in &source.pcurves {
+        let Some(edge) = result.unchanged.edges[previous.edge_id.0] else {
+            continue;
+        };
+        let current = result
+            .topology
+            .pcurves
+            .iter()
+            .find(|p| p.edge_id == edge)
+            .unwrap();
+        assert_eq!(current.curve, previous.curve);
+        assert_eq!(current.parameter_range, previous.parameter_range);
     }
 }
 #[test]

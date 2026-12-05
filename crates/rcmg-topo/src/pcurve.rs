@@ -9,7 +9,12 @@ use crate::ParametricCurve2D;
 
 pub(crate) mod periodic;
 pub use periodic::parameter_intervals as periodic_parameter_intervals;
+pub use periodic::{
+    parameter_f64 as periodic_parameter_f64,
+    parameter_intervals_f64 as periodic_parameter_intervals_f64,
+};
 mod reparameterization;
+mod transformation;
 
 #[cfg(test)]
 mod tests;
@@ -85,9 +90,7 @@ impl ParametricCurve2D {
                 axis_v,
             } => {
                 finite_points(&[*center, *axis_u, *axis_v])?;
-                if length_squared(*axis_u) <= f32::EPSILON
-                    || length_squared(*axis_v) <= f32::EPSILON
-                {
+                if *axis_u == [0.0; 2] || *axis_v == [0.0; 2] {
                     return Err(PCurveError::DegenerateAxis);
                 }
             }
@@ -291,8 +294,4 @@ fn finite_points(points: &[[f32; 2]]) -> Result<(), PCurveError> {
     } else {
         Err(PCurveError::NonFiniteData)
     }
-}
-
-fn length_squared(value: [f32; 2]) -> f32 {
-    value[0] * value[0] + value[1] * value[1]
 }

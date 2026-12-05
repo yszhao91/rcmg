@@ -7,10 +7,7 @@ use alloc::vec::Vec;
 use rcmg_core::XYZ;
 use rcmg_geometry::point_distance::{PointDistanceRelation, classify_point_distance_f32};
 use rcmg_surface::PlaneSurface;
-use rcmg_topo::{
-    EdgeId, ExactParameterFaceDomain, FaceId, PCurveDomainOptions,
-    planar_arrangement::PlanarCurveInput,
-};
+use rcmg_topo::{EdgeId, FaceId, PCurveDomainOptions, planar_arrangement::PlanarCurveInput};
 
 #[path = "input/edge.rs"]
 mod edge;
@@ -23,7 +20,6 @@ pub(super) use budget::{check_output_budget, check_source_budget};
 
 pub(super) struct FaceDomain {
     pub face: FaceId,
-    pub domain: ExactParameterFaceDomain,
     pub domain_options: PCurveDomainOptions,
 }
 
@@ -76,7 +72,6 @@ pub(super) fn prepare(
         decoded,
         face,
         plane,
-        domain,
         domain_options,
         loose,
         parameter_tolerance,
@@ -86,7 +81,6 @@ pub(super) fn prepare(
         decoded,
         face_domain: Some(FaceDomain {
             face,
-            domain,
             domain_options,
         }),
         plane,

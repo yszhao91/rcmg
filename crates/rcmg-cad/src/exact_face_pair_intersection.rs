@@ -1,4 +1,5 @@
 //! 两张修剪解析 B-Rep 面之间的支撑面求交与双面域裁剪。
+use rcmg_topo::diagnostics::{ExactCurveKind, ExactSurfaceKind, curve_kind, surface_kind};
 
 extern crate alloc;
 
@@ -16,12 +17,13 @@ use crate::{
     ExactIntersectionTrimError, ExactIntersectionTrimOptions, ExactLine,
     ExactQuadricIntersectionError, ExactSurfaceContactError, ExactSurfaceContactOptions,
     ExactSurfaceIntersectionSeedError, ExactSurfaceIntersectionSeedOptions,
-    exact_brep_diagnostics::{ExactCurveKind, ExactSurfaceKind, curve_kind, surface_kind},
     exact_face_contact_filter::filter_contact_points,
     exact_face_support_intersection::{SupportIntersection, intersect_analytic_supports},
     exact_intersection_trim::{FaceParameterization, trim_intersection_curve_on_native_faces},
     find_analytic_face_contacts, trace_all_analytic_face_intersections,
 };
+
+mod short_contact;
 
 /// 两张修剪面的拓扑关系。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -92,6 +94,8 @@ impl Default for ExactFacePairIntersectionOptions {
 pub enum ExactFacePairIntersectionError {
     /// 面引用或选项无效。
     InvalidInput,
+    /// 宽数值准备所需的规范曲线存储无法分配。
+    PreparationCapacity,
     /// 面参数域构造失败。
     ParameterDomain {
         #[doc = "发生错误的面标识符。"]
@@ -143,6 +147,7 @@ impl fmt::Display for ExactFacePairIntersectionError {
     fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
             Self::InvalidInput => formatter.write_str("面面对解析求交输入无效"),
+            Self::PreparationCapacity => formatter.write_str("曲线求交数值准备无法分配所需存储"),
             Self::ParameterDomain { face_id, error } => {
                 write!(formatter, "面 {:?} 参数域无效: {error}", face_id)
             }
@@ -244,12 +249,9 @@ pub(crate) fn intersect_analytic_face_pair_with_prepared_domains(
     if analytic_surfaces.is_none() && extrusion_support.is_none() {
         return Err(unsupported());
     }
-    let mut trim_options = options.trim;
-    let coordinate_scale = topology_scale(first_topology).max(topology_scale(second_topology));
-    let numerical_floor = f32::EPSILON * coordinate_scale.max(1.0) * 32.0;
-    trim_options.geometric_tolerance = trim_options.geometric_tolerance.max(numerical_floor);
-    trim_options.parameter_tolerance = trim_options.parameter_tolerance.max(numerical_floor);
-    trim_options.surface_tolerance = trim_options.surface_tolerance.max(numerical_floor);
+    // 世界几何预算与原生参数预算分别消费；绝对坐标不能自动抬高任一容差。
+    // 达不到原预算的求值/投影应明确失败，不能把粗交点交给更严格的拓扑闭合检查。
+    let trim_options = options.trim;
     let support = if let Some(support) = extrusion_support {
         support
     } else {
@@ -314,7 +316,7 @@ pub(crate) fn intersect_analytic_face_pair_with_prepared_domains(
             Err(error) => return Err(error),
         }
     };
-    let contact_points = if let Some((first_surface, second_surface)) = analytic_surfaces {
+    let mut contact_points = if let Some((first_surface, second_surface)) = analytic_surfaces {
         filter_contact_points(
             support.contact_points,
             crate::exact_face_contact_filter::FaceContactFilterTarget {
@@ -355,17 +357,27 @@ pub(crate) fn intersect_analytic_face_pair_with_prepared_domains(
             options.geometric_tolerance,
         )
         .map_err(ExactFacePairIntersectionError::Trim)?;
-        curves.extend(
-            intervals
-                .into_iter()
-                .map(|interval| ExactTrimmedFaceIntersection {
+        for interval in intervals {
+            if let Some(point) =
+                short_contact::certify(&curve, interval, options.geometric_tolerance)
+            {
+                contact_points.push(point);
+            } else {
+                curves.push(ExactTrimmedFaceIntersection {
                     curve: curve.clone(),
                     interval,
-                }),
-        );
+                });
+            }
+        }
     }
     let relation = match support.relation {
-        ExactFacePairRelation::Transverse if curves.is_empty() => ExactFacePairRelation::Disjoint,
+        ExactFacePairRelation::Transverse if curves.is_empty() => {
+            if contact_points.is_empty() {
+                ExactFacePairRelation::Disjoint
+            } else {
+                ExactFacePairRelation::Tangent
+            }
+        }
         ExactFacePairRelation::Tangent if curves.is_empty() && contact_points.is_empty() => {
             ExactFacePairRelation::Disjoint
         }
@@ -409,20 +421,6 @@ fn canonical_support(surface: ExactAnalyticSurface) -> SurfaceGeometry {
         ExactAnalyticSurface::Sphere(value) => SurfaceGeometry::Sphere(value),
         ExactAnalyticSurface::Torus(value) => SurfaceGeometry::Torus(value),
     }
-}
-
-fn topology_scale(topology: &BRepTopology) -> f32 {
-    topology
-        .vertices
-        .iter()
-        .flat_map(|vertex| {
-            [
-                vertex.point.x.abs(),
-                vertex.point.y.abs(),
-                vertex.point.z.abs(),
-            ]
-        })
-        .fold(0.0_f32, f32::max)
 }
 
 fn domain(

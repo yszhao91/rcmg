@@ -1,6 +1,8 @@
 //! 解析三维交线在两个曲面参数面域中的同步裁剪。
 
 mod face_parameterization;
+mod measurement;
+use measurement::native_uv;
 
 extern crate alloc;
 
@@ -33,17 +35,8 @@ impl ExactIntersectionCurve3 {
     /// 在原生参数处求值。
     pub fn evaluate(&self, parameter: f32) -> XYZ<f32> {
         match self {
-            Self::Line(line) => line.point_at(parameter),
-            Self::Circle(circle) => {
-                let (u, v) = circle_frame(*circle);
-                circle.center
-                    + u * (circle.radius * parameter.cos())
-                    + v * (circle.radius * parameter.sin())
-            }
-            Self::Ellipse(ellipse) => {
-                ellipse.center + ellipse.axis_u * parameter.cos() + ellipse.axis_v * parameter.sin()
-            }
             Self::Spline(spline) => spline.evaluate(parameter),
+            _ => measurement::evaluate_analytic(self, parameter),
         }
     }
 
@@ -210,13 +203,13 @@ fn trim_intersection_curve_parameterized(
     for pair in samples.windows(2) {
         let mut events = alloc::vec![0.0, 1.0];
         events.extend(first_domain.segment_crossings(
-            pair[0].first_uv,
-            pair[1].first_uv,
+            native_uv(pair[0].first_uv),
+            native_uv(pair[1].first_uv),
             first_surface.u_period(),
         ));
         events.extend(second_domain.segment_crossings(
-            pair[0].second_uv,
-            pair[1].second_uv,
+            native_uv(pair[0].second_uv),
+            native_uv(pair[1].second_uv),
             second_surface.u_period(),
         ));
         events.sort_by(f32::total_cmp);
@@ -228,9 +221,9 @@ fn trim_intersection_curve_parameterized(
                 continue;
             }
             let middle = (start_parameter + end_parameter) * 0.5;
-            let point = curve.evaluate(middle);
+            let point = curve.evaluate_for_measurement(middle);
             let first_uv = first_surface
-                .project(point, options.surface_tolerance)
+                .project_for_measurement(point, options.surface_tolerance)
                 .map_err(|error| {
                     projection_diagnostic::trace_failure(
                         "interval-classification",
@@ -243,7 +236,7 @@ fn trim_intersection_curve_parameterized(
                     ExactIntersectionTrimError::Projection(error)
                 })?;
             let second_uv = second_surface
-                .project(point, options.surface_tolerance)
+                .project_for_measurement(point, options.surface_tolerance)
                 .map_err(|error| {
                     projection_diagnostic::trace_failure(
                         "interval-classification",
@@ -255,9 +248,11 @@ fn trim_intersection_curve_parameterized(
                     );
                     ExactIntersectionTrimError::Projection(error)
                 })?;
-            if accepted(first_domain.classify_periodic(first_uv, first_surface.u_period()))
-                && accepted(second_domain.classify_periodic(second_uv, second_surface.u_period()))
-            {
+            if accepted(
+                first_domain.classify_periodic(native_uv(first_uv), first_surface.u_period()),
+            ) && accepted(
+                second_domain.classify_periodic(native_uv(second_uv), second_surface.u_period()),
+            ) {
                 append_interval(
                     &mut intervals,
                     ExactIntersectionInterval {
@@ -275,9 +270,9 @@ fn trim_intersection_curve_parameterized(
 #[derive(Debug, Clone, Copy)]
 struct Sample {
     parameter: f32,
-    point: XYZ<f32>,
-    first_uv: [f32; 2],
-    second_uv: [f32; 2],
+    point: XYZ<f64>,
+    first_uv: [f64; 2],
+    second_uv: [f64; 2],
 }
 
 struct IntersectionSubdivisionContext<'a> {
@@ -294,32 +289,36 @@ fn sample(
     second: FaceParameterization<'_>,
     tolerance: f32,
 ) -> Result<Sample, ExactIntersectionTrimError> {
-    let point = curve.evaluate(parameter);
+    let point = curve.evaluate_for_measurement(parameter);
     Ok(Sample {
         parameter,
         point,
-        first_uv: first.project(point, tolerance).map_err(|error| {
-            projection_diagnostic::trace_failure(
-                "adaptive-sample",
-                "first",
-                parameter,
-                point,
-                tolerance,
-                &error,
-            );
-            ExactIntersectionTrimError::Projection(error)
-        })?,
-        second_uv: second.project(point, tolerance).map_err(|error| {
-            projection_diagnostic::trace_failure(
-                "adaptive-sample",
-                "second",
-                parameter,
-                point,
-                tolerance,
-                &error,
-            );
-            ExactIntersectionTrimError::Projection(error)
-        })?,
+        first_uv: first
+            .project_for_measurement(point, tolerance)
+            .map_err(|error| {
+                projection_diagnostic::trace_failure(
+                    "adaptive-sample",
+                    "first",
+                    parameter,
+                    point,
+                    tolerance,
+                    &error,
+                );
+                ExactIntersectionTrimError::Projection(error)
+            })?,
+        second_uv: second
+            .project_for_measurement(point, tolerance)
+            .map_err(|error| {
+                projection_diagnostic::trace_failure(
+                    "adaptive-sample",
+                    "second",
+                    parameter,
+                    point,
+                    tolerance,
+                    &error,
+                );
+                ExactIntersectionTrimError::Projection(error)
+            })?,
     })
 }
 
@@ -343,22 +342,32 @@ fn subdivide(
         middle.first_uv,
         start.first_uv,
         end.first_uv,
-        context.first_surface.u_period(),
+        f64::from(context.first_surface.u_period()),
     );
     let second_error = periodic_uv_error(
         middle.second_uv,
         start.second_uv,
         end.second_uv,
-        context.second_surface.u_period(),
+        f64::from(context.second_surface.u_period()),
     );
-    if geometric_error <= options.geometric_tolerance
-        && first_error <= options.parameter_tolerance
-        && second_error <= options.parameter_tolerance
+    if geometric_error <= f64::from(options.geometric_tolerance)
+        && first_error <= f64::from(options.parameter_tolerance)
+        && second_error <= f64::from(options.parameter_tolerance)
     {
         samples.push(end);
         return Ok(());
     }
     if depth >= options.max_depth {
+        projection_diagnostic::trace_subdivision(
+            context.curve,
+            [
+                context.first_surface.diagnostic_kind(),
+                context.second_surface.diagnostic_kind(),
+            ],
+            (start.parameter, end.parameter),
+            [geometric_error, first_error, second_error],
+            options,
+        );
         return Err(ExactIntersectionTrimError::SubdivisionLimit);
     }
     subdivide(context, start, middle, depth + 1, samples)?;

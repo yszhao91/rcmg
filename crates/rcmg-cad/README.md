@@ -40,6 +40,9 @@ assert!(!mesh.vertices.is_empty());
 - 装配具有真实层级、实例、配合与求解 API；不能再写成“三维装配未实现”。另一方面，接口存在不代表所有机械配合、制造路线或完整 XDM 用户交互均已生产验收。
 - 文件交换入口不意味着覆盖 STEP/IGES/IFC 的全部标准实体；请检查解析/导出报告和未支持内容。BIM 的简化 IFC 元数据入口不能替代这里的几何交换。
 - CAD 持有领域规则；基本数值、求交、空间索引和三角化继续使用原公共 Owner，不能由客户端复制一套布尔/选中算法。
+- 基础BRep健康报告、`ExactCurveKind/ExactSurfaceKind`与表示分类直接依赖`rcmg_topo::diagnostics`；旧`rcmg_cad::exact_brep_diagnostics`和两处纯转发已删除。CAD继续负责曲面/材料/质量积分的完整实体组合审计，Xor诊断与修复命令直接消费Topo原报告，并分别呈现保留元数据和真实缺陷。
+- `ExactAnalyticSurface<T = f32>`直接使用Surface原有泛型曲面，支持原生f32/f64求值和投影。B-Rep、草图ParametricCurve及原生pcurve作者仍是f32；宽中间值不会找回输入已经丢失的信息，也不代表整个CAD存档已迁到f64。
+- 共面聚面保留原面pcurve的端点和近似合同。同Frame保持原值，不同Frame由`PlanarBRepProjection::reframe`转换原UV，不能重新投影三维支撑代替已有曲线。`ParametricCurve2D::spatial_affine_transformed`复用Core矩阵，区别于改变一维t的重参数化。
 
 ## 示例与平台
 

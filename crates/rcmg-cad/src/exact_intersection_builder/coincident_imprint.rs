@@ -316,7 +316,15 @@ fn imprint_face_boundaries(
                                 context.target_face.0, context.tool_face.0, edge_id.0
                             ),
                         )
-                        .map_err(CoincidentFaceImprintError::Graph)?;
+                        .map_err(|error| {
+                            super::graph_diagnostic::trace(
+                                &curve,
+                                range,
+                                context.tolerance,
+                                &error,
+                            );
+                            CoincidentFaceImprintError::Graph(error)
+                        })?;
                     if graph_edge.0 >= previous_edge_count
                         && let Some(strand) = inherited_strand
                     {

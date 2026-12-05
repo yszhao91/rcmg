@@ -44,7 +44,6 @@ pub(super) fn apply(
     let split = if let (Some(boundary), Some(context)) = (&plan.boundary, face_domain) {
         let input::FaceDomain {
             face,
-            domain,
             domain_options,
         } = context;
         let audit = imprint::area::PartitionAudit::new(topology, face, previous.tolerance)?;
@@ -72,13 +71,8 @@ pub(super) fn apply(
                 })
             })
             .collect::<Result<Vec<_>, Error>>()?;
-        let result = imprint::loop_split::split_existing_loop(
-            topology,
-            face,
-            &separator,
-            &domain,
-            domain_options,
-        )?;
+        let result =
+            imprint::loop_split::split_existing_loop(topology, face, &separator, domain_options)?;
         audit.validate(topology, [result.outside_face, result.inside_face])?;
         // 原面一分为二，稠密槽保留不等于旧稳定Face身份保留。
         preserved.remove(&(Kind::Face, face.0));

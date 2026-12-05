@@ -26,6 +26,20 @@ export async function randomInput(id, seed, template) {
     return value;
   }
   switch (id) {
+    case 'inner-boundary-assignment': {
+      // native UV保持原参数域；世界Frame仅在Rust源数据构造边界使用m。
+      value.point_uv = [real(.15,.6),real(.25,.75)];
+      value.separator_uv = integer(0,1) ? [.1,.1,1.2,.9] : [.75,.2,1.2,.8];
+      value.world_scale_m = real(.2,12); value.skew = real(-.8,.8);
+      value.mirror_u = Boolean(integer(0,1)); break;
+    }
+    case 'segment-distance-2d': {
+      value.segments_m=Array.from({length:integer(2,8)},()=>vector(4,-2,2));
+      value.queries_m=Array.from({length:integer(2,6)},()=>vector(2,-2,2));
+      value.leaf_capacity=integer(1,8);
+      value.degenerate_length_squared_m2=0;
+      break;
+    }
     case 'segments': value.points = Array.from({ length: 4 }, xyz); break;
     case 'polygons': {
       const w = integer(6, 14), h = integer(6, 12), holes = integer(0, 2);

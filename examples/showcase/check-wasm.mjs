@@ -20,6 +20,28 @@ for (const entry of catalog.examples.filter(entry => entry.runtime?.kind === 'sh
     assert.equal(native.status, 0, native.stderr);
     const expected = JSON.parse(native.stdout), actual = JSON.parse(api.runExample(entry.runtime.case_id, JSON.stringify(input)));
     compareResults(actual, expected, `${entry.id}/${preset}`);
+    if (entry.runtime.case_id === 'inner-boundary-assignment') {
+      const summary = actual.summary;
+      assert.deepEqual(summary.captured_loop_ids, input.separator_uv[0] < input.point_uv[0] ? [1,2] : [1]);
+      assert.equal(summary.raw_inner_boundary_count, 2);
+      assert.equal(summary.material_hole_count, 1);
+      assert.equal(summary.source_unchanged, true);
+      assert.deepEqual(summary.boundaries[0], {loop_id:1,kind:'material'});
+      assert.equal(summary.boundaries[1].vertex_id, 8);
+      summary.boundaries[1].parameter_point.forEach((value,i) => assert.ok(Math.abs(value-input.point_uv[i])<1e-6));
+    }
+    if (entry.runtime.case_id === 'segment-distance-2d' && preset === 'Survey f64') {
+      // 普通1e-5图示容差不足以查出1e8原点附近的f32窄化；独立轴线解析式核对。
+      const distances = actual.summary.distances_squared_m2;
+      input.queries_m.forEach(([x,y],i) => {
+        const oracle = Math.min(...input.segments_m.map(([a,b,c,d]) => {
+          assert.equal(a,c);
+          return (x-a)**2 + Math.max(b-y,0,y-d)**2;
+        }));
+        assert.ok(distances[i]>0);
+        assert.ok(Math.abs(distances[i]-oracle) <= oracle*1e-12, 'f64 survey precision lost at WASM boundary');
+      });
+    }
     records.push({ id: entry.id, preset, input, native: expected, wasm: actual });
   }
 }
@@ -31,6 +53,21 @@ for(const ids of [[],[4294967297],[-1],[1.5]]) {
   assert.throws(()=>api.runExample('constraint-system-local-region',JSON.stringify(input)));
 }
 assert.throws(() => api.runExample('integration', ' '.repeat(65537)));
+// 二维距离的空集不是失败；数值范围失败也不能在WASM边界被吞成null。
+const segmentCase = 'segment-distance-2d';
+assert.deepEqual(JSON.parse(api.runExample(segmentCase,JSON.stringify({segments_m:[],queries_m:[[0,0]]}))).summary.distances_squared_m2,[null]);
+for(const input of [
+  {segments_m:[],queries_m:[],leaf_capacity:0},
+  {segments_m:[],queries_m:[],degenerate_length_squared_m2:-1},
+  {segments_m:[[-1e200,0,1e200,0]],queries_m:[[0,1]]},
+]) assert.throws(()=>api.runExample(segmentCase,JSON.stringify(input)));
+const wide=JSON.parse(api.runExample(segmentCase,JSON.stringify({segments_m:[[1e40,0,2e40,0]],queries_m:[[1.5e40,3e39]]})));
+assert.ok(Math.abs(wide.summary.distances_squared_m2[0]/9e78-1)<1e-14);
+// 已声明点在分隔环容差带内不能被WASM序列化成成功归属。
+const boundaryTemplate = Object.values(catalog.examples.find(e=>e.runtime?.case_id==='inner-boundary-assignment').runtime.presets)[0];
+const ambiguousBoundary = structuredClone(boundaryTemplate);
+ambiguousBoundary.separator_uv[0] = ambiguousBoundary.point_uv[0];
+assert.throws(()=>api.runExample('inner-boundary-assignment',JSON.stringify(ambiguousBoundary)));
 // 物理错误合同必须穿过实际WASM边界，不能只有原生Rust负控。
 const physics = catalog.examples.find(e => e.runtime?.case_id === 'physics-body-data');
 for (const input of Object.values(physics.runtime.presets)) {

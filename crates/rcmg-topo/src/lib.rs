@@ -23,6 +23,7 @@ mod twin_walk;
 pub use twin_walk::{TwinWalkError, net_twin_walk};
 mod euler_ops;
 mod exact_brep;
+pub use exact_brep::diagnostics;
 mod exact_compaction;
 #[cfg(test)]
 mod exact_compaction_tests;

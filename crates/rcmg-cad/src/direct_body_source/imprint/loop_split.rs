@@ -82,7 +82,7 @@ pub(super) fn split(
             parameter_range: direction.parameter_range,
         });
     }
-    split_existing_loop(topology, face, &separator, &domain, options)
+    split_existing_loop(topology, face, &separator, options)
 }
 
 /// 复用调用方已证明严格面内的真实边环；分区/孔归属算法只有原实现一份。
@@ -90,7 +90,6 @@ pub(in crate::direct_body_source) fn split_existing_loop(
     topology: &mut BRepTopology,
     face: FaceId,
     separator: &[FaceSplitOccurrence],
-    domain: &ExactParameterFaceDomain,
     options: PCurveDomainOptions,
 ) -> Result<FaceSplitResult, Error> {
     let boundary = ExactParameterLoop {
@@ -103,14 +102,10 @@ pub(in crate::direct_body_source) fn split_existing_loop(
             })
             .collect(),
     };
-    let captured = crate::exact_loop_assignment::classify_inner_loops(
-        &topology.faces[face.0].inner_loops,
-        &domain.holes,
-        &boundary,
-        0.0,
-        options,
+    let captured = rcmg_topo::pcurve_domain::assign_face_inner_boundaries(
+        topology, face, &boundary, 0.0, options,
     )
-    .map_err(Error::LoopAssignment)?;
+    .map_err(|error| Error::LoopAssignment(error.into()))?;
     rcmg_topo::split_brep_face_by_closed_loop(topology, face, separator, &captured)
         .map_err(Error::FaceSplit)
 }

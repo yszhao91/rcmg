@@ -7,10 +7,11 @@ use core::fmt;
 use rcmg_core::XYZ;
 use rcmg_topo::FaceId;
 
-use crate::{
-    ExactIntersectionCurve3, IntersectionParentEdgeId, IntersectionStrandId,
-    exact_numeric_tolerance::accumulated_tolerance_budget,
-};
+use crate::{ExactIntersectionCurve3, IntersectionParentEdgeId, IntersectionStrandId};
+
+mod node_geometry;
+pub(crate) use node_geometry::periodic_closed;
+use node_geometry::{equivalent_segment, graph_curve_point, same_graph_point};
 
 /// 交线节点 ID。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
@@ -145,6 +146,16 @@ impl ExactIntersectionGraph {
             return Err(IntersectionGraphError::InvalidSegment);
         }
         let start_point = graph_curve_point(&curve, parameter_range.0);
+        let end_point = graph_curve_point(&curve, parameter_range.1);
+        if [start_point, end_point]
+            .iter()
+            .any(|p| !p.x.is_finite() || !p.y.is_finite() || !p.z.is_finite())
+        {
+            return Err(IntersectionGraphError::InvalidSegment);
+        }
+        if self.open_segment_would_collapse(&curve, parameter_range) {
+            return Err(IntersectionGraphError::DegenerateSegment);
+        }
         let start = self.node(start_point);
         let closed_periodic = periodic_closed(&curve, parameter_range, self.tolerance);
         // 整周期曲线具有同一个拓扑端点，不得让半径放大后的三角函数舍入决定闭合性。
@@ -201,13 +212,7 @@ impl ExactIntersectionGraph {
         parent_edge: IntersectionParentEdgeId,
     ) -> Result<IntersectionEdgeId, IntersectionGraphError> {
         let previous_count = self.edges.len();
-        let id = self.add_segment(
-            curve,
-            parameter_range,
-            first_face,
-            second_face,
-            source_name,
-        )?;
+        let id = self.add_segment(curve, parameter_range, first_face, second_face, source_name)?;
         let edge = &mut self.edges[id.0];
         if id.0 < previous_count {
             if edge.strand_id != strand_id || edge.parent_edge != parent_edge {
@@ -252,9 +257,7 @@ impl ExactIntersectionGraph {
         self.validate_detailed().map_err(|failure| failure.error)
     }
 
-    pub(crate) fn validate_detailed(
-        &self,
-    ) -> Result<(), IntersectionGraphValidationFailure> {
+    pub(crate) fn validate_detailed(&self) -> Result<(), IntersectionGraphValidationFailure> {
         for edge in &self.edges {
             let start = self
                 .nodes
@@ -392,98 +395,6 @@ impl ExactIntersectionGraph {
             id
         }
     }
-}
-
-/// 节点同一性同时覆盖显式建模容差与坐标量级上的有限精度尾差。
-fn same_graph_point(first: XYZ<f32>, second: XYZ<f32>, tolerance: f32) -> bool {
-    accumulated_tolerance_budget(0.0, tolerance, first, second)
-        .is_some_and(|budget| (first - second).length() <= budget)
-}
-
-pub(crate) fn periodic_closed(
-    curve: &ExactIntersectionCurve3,
-    parameter_range: (f32, f32),
-    _tolerance: f32,
-) -> bool {
-    match curve {
-        ExactIntersectionCurve3::Circle(_) | ExactIntersectionCurve3::Ellipse(_) => {
-            let span = (parameter_range.1 - parameter_range.0).abs();
-            let turns = (span / core::f32::consts::TAU).round();
-            turns >= 1.0
-                && crate::exact_numeric_tolerance::same_parameter_ulp(
-                    span,
-                    turns * core::f32::consts::TAU,
-                    4,
-                )
-        }
-        ExactIntersectionCurve3::Spline(spline) => {
-            let native = spline.parameter_range();
-            spline.is_closed()
-                && crate::exact_numeric_tolerance::same_parameter_ulp(
-                    parameter_range.0,
-                    native.0,
-                    4,
-                )
-                && crate::exact_numeric_tolerance::same_parameter_ulp(
-                    parameter_range.1,
-                    native.1,
-                    4,
-                )
-        }
-        ExactIntersectionCurve3::Line(_) => false,
-    }
-}
-
-fn graph_curve_point(curve: &ExactIntersectionCurve3, parameter: f32) -> XYZ<f32> {
-    match curve {
-        ExactIntersectionCurve3::Circle(_) | ExactIntersectionCurve3::Ellipse(_) => {
-            curve.evaluate(parameter.rem_euclid(core::f32::consts::TAU))
-        }
-        ExactIntersectionCurve3::Line(_) | ExactIntersectionCurve3::Spline(_) => {
-            curve.evaluate(parameter)
-        }
-    }
-}
-
-fn equivalent_segment(
-    edge: &ExactIntersectionEdge,
-    curve: &ExactIntersectionCurve3,
-    parameter_range: (f32, f32),
-    nodes: [IntersectionNodeId; 2],
-    faces: [IntersectionFaceRef; 2],
-    tolerance: f32,
-) -> bool {
-    let same_faces = (edge.first_face == faces[0] && edge.second_face == faces[1])
-        || (edge.first_face == faces[1] && edge.second_face == faces[0]);
-    if !same_faces {
-        return false;
-    }
-    let direct = edge.start == nodes[0] && edge.end == nodes[1];
-    let reversed = edge.start == nodes[1] && edge.end == nodes[0];
-    (direct && sampled_segment_match(edge, curve, parameter_range, false, tolerance))
-        || (reversed && sampled_segment_match(edge, curve, parameter_range, true, tolerance))
-}
-
-fn sampled_segment_match(
-    edge: &ExactIntersectionEdge,
-    curve: &ExactIntersectionCurve3,
-    parameter_range: (f32, f32),
-    reversed: bool,
-    tolerance: f32,
-) -> bool {
-    [0.0_f32, 0.25, 0.5, 0.75, 1.0]
-        .into_iter()
-        .all(|fraction| {
-            let candidate_parameter =
-                parameter_range.0 + (parameter_range.1 - parameter_range.0) * fraction;
-            let existing_fraction = if reversed { 1.0 - fraction } else { fraction };
-            let existing_parameter = edge.parameter_range.0
-                + (edge.parameter_range.1 - edge.parameter_range.0) * existing_fraction;
-            (graph_curve_point(curve, candidate_parameter)
-                - graph_curve_point(&edge.curve, existing_parameter))
-            .length()
-                <= tolerance
-        })
 }
 
 /// 交线图错误。

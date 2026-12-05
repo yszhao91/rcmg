@@ -20,6 +20,13 @@ pub trait PlanarBRepProjection {
     ) -> Result<ParametricCurve2D, Self::Error>;
     /// 从世界长度容差换算目标原生UV容差；禁止把m直接当任意参数轴单位。
     fn parameter_tolerance(&mut self, plane: PlaneSurface<f32>) -> Result<f32, Self::Error>;
+    /// 保留原pcurve及t的合同，只在已共面Frame之间变换UV；不能重投影3D支撑代替它。
+    fn reframe(
+        &mut self,
+        curve: &ParametricCurve2D,
+        source: PlaneSurface<f32>,
+        target: PlaneSurface<f32>,
+    ) -> Result<ParametricCurve2D, Self::Error>;
 }
 
 /// 聚面事务的显式空间/所有权预算，不决定输入的完整几何有效性。

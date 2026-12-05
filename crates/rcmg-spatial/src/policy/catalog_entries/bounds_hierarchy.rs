@@ -83,3 +83,16 @@ pub(super) const BOUNDS_KDOP_TREE: SpatialStructureDescriptor = entry!(
     "方向集和更新策略需按负载标定",
     "碰撞、复杂装配干涉",
 );
+
+pub(super) const BOUNDS_SEGMENT_BVH_2D: SpatialStructureDescriptor = entry!(
+    "bounds.segment_bvh_2d",
+    F::BoundsHierarchy,
+    M::Implemented,
+    D::Two,
+    U::ImmutableBuild,
+    &[Q::Nearest],
+    Some("segment_index"),
+    "原Segment2/Box2、f32/f64、确定性中位划分和公共点段度量",
+    "只返回距离；没有命中ID、refit或认证误差区间，算术范围失败显式报错",
+    "草图材料净空、工程图边界及二维测绘线距",
+);

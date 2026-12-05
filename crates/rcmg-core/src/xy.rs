@@ -79,7 +79,7 @@ impl<T: Scalar> XY<T> {
     };
 
     /// 创建新坐标
-    #[inline]
+    #[inline(always)]
     pub const fn new(x: T, y: T) -> Self {
         Self { x, y }
     }
@@ -93,13 +93,13 @@ impl<T: Scalar> XY<T> {
     /// 点积
     ///
     /// dot(a, b) = aₓbₓ + aᵧbᵧ
-    #[inline]
+    #[inline(always)]
     pub fn dot(self, other: Self) -> T {
         self.x * other.x + self.y * other.y
     }
 
     /// 长度的平方
-    #[inline]
+    #[inline(always)]
     pub fn length_squared(self) -> T {
         self.dot(self)
     }
@@ -213,7 +213,7 @@ impl<T: FloatScalar> XY<T> {
     /// 线性插值
     ///
     /// lerp(a, b, t) = (1-t)a + tb
-    #[inline]
+    #[inline(always)]
     pub fn lerp(self, other: Self, t: T) -> Self {
         self + (other - self) * t
     }
@@ -234,7 +234,7 @@ impl<T: FloatScalar> XY<T> {
 // 算术运算符实现
 impl<T: Scalar> Add for XY<T> {
     type Output = Self;
-    #[inline]
+    #[inline(always)]
     fn add(self, other: Self) -> Self {
         Self::new(self.x + other.x, self.y + other.y)
     }
@@ -242,7 +242,7 @@ impl<T: Scalar> Add for XY<T> {
 
 impl<T: Scalar> Sub for XY<T> {
     type Output = Self;
-    #[inline]
+    #[inline(always)]
     fn sub(self, other: Self) -> Self {
         Self::new(self.x - other.x, self.y - other.y)
     }
@@ -250,7 +250,7 @@ impl<T: Scalar> Sub for XY<T> {
 
 impl<T: Scalar> Mul<T> for XY<T> {
     type Output = Self;
-    #[inline]
+    #[inline(always)]
     fn mul(self, scalar: T) -> Self {
         Self::new(self.x * scalar, self.y * scalar)
     }

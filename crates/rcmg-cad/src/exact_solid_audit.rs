@@ -8,11 +8,11 @@ use rcmg_topo::{
     BRepTopology, ExactBRepValidationOptions, ExactBRepValidationReport, validate_exact_brep,
 };
 
-use crate::exact_brep_diagnostics::{ExactBRepDiagnostics, diagnose_exact_brep};
 use crate::exact_mass_properties::{
     ExactMassProperties, ExactMassPropertiesError, ExactMassPropertiesOptions,
     compute_exact_mass_properties,
 };
+use rcmg_topo::diagnostics::{ExactBRepDiagnostics, diagnose_exact_brep};
 
 /// 精确实体审计策略。
 #[derive(Debug, Clone, Copy, PartialEq)]

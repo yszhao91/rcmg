@@ -6,11 +6,11 @@ use rcmg_topo::{
     PCurveDomainOptions, locate_face_boundary_point, project_point_to_brep_edge,
 };
 
+use crate::exact_intersection_trim::FaceParameterization;
 use crate::{
     BoundaryResidualDiagnostic, IntersectionFaceRef, IntersectionMaterializeError,
     IntersectionMaterializeOptions, IntersectionNodeId, OpenChainEndpoint,
 };
-use crate::exact_intersection_trim::FaceParameterization;
 
 #[derive(Debug, Clone, Copy)]
 pub(super) struct BoundaryRecoveryContext<'a> {
@@ -71,51 +71,47 @@ pub(super) fn boundary_projection_options(
             .ok();
         let surface_point = surface_uv.map(|uv| context.surface.evaluate(uv));
         let surface_residual = surface_point.map(|projected| (projected - point).length());
-        let domain_locations = endpoint_domain_locations(
-            topology,
-            context,
-            materialize,
-        );
+        let domain_locations = endpoint_domain_locations(topology, context, materialize);
         let parameter_boundary = nearest_parameter_boundary(topology, context, point, surface_uv);
         return Err(IntersectionMaterializeError::BoundaryResidualExceeded(
             alloc::boxed::Box::new(BoundaryResidualDiagnostic {
-            source_face: context.source_face,
-            target_face: context.target_face,
-            node: context.node,
-            endpoint: context.endpoint,
-            point_bits: [point.x.to_bits(), point.y.to_bits(), point.z.to_bits()],
-            boundary_edge: nearest.edge,
-            boundary_parameter_bits: nearest.parameter.to_bits(),
-            boundary_point_bits: [
-                nearest.point.x.to_bits(),
-                nearest.point.y.to_bits(),
-                nearest.point.z.to_bits(),
-            ],
-            surface_uv_bits: surface_uv.map(|uv| [uv[0].to_bits(), uv[1].to_bits()]),
-            surface_point_bits: surface_point.map(|projected| {
-                [
-                    projected.x.to_bits(),
-                    projected.y.to_bits(),
-                    projected.z.to_bits(),
-                ]
-            }),
-            surface_residual_bits: surface_residual.map(f32::to_bits),
-            domain_locations,
-            parameter_boundary_edge: parameter_boundary.map(|witness| witness.edge),
-            parameter_boundary_parameter_bits: parameter_boundary
-                .map(|witness| witness.parameter.to_bits()),
-            parameter_boundary_uv_distance_bits: parameter_boundary
-                .map(|witness| witness.uv_distance.to_bits()),
-            parameter_boundary_curve_point_bits: parameter_boundary.map(|witness| {
-                [
-                    witness.curve_point.x.to_bits(),
-                    witness.curve_point.y.to_bits(),
-                    witness.curve_point.z.to_bits(),
-                ]
-            }),
-            parameter_boundary_curve_residual_bits: parameter_boundary
-                .map(|witness| witness.curve_residual.to_bits()),
-            distance_bits: nearest.distance.to_bits(),
+                source_face: context.source_face,
+                target_face: context.target_face,
+                node: context.node,
+                endpoint: context.endpoint,
+                point_bits: [point.x.to_bits(), point.y.to_bits(), point.z.to_bits()],
+                boundary_edge: nearest.edge,
+                boundary_parameter_bits: nearest.parameter.to_bits(),
+                boundary_point_bits: [
+                    nearest.point.x.to_bits(),
+                    nearest.point.y.to_bits(),
+                    nearest.point.z.to_bits(),
+                ],
+                surface_uv_bits: surface_uv.map(|uv| [uv[0].to_bits(), uv[1].to_bits()]),
+                surface_point_bits: surface_point.map(|projected| {
+                    [
+                        projected.x.to_bits(),
+                        projected.y.to_bits(),
+                        projected.z.to_bits(),
+                    ]
+                }),
+                surface_residual_bits: surface_residual.map(f32::to_bits),
+                domain_locations,
+                parameter_boundary_edge: parameter_boundary.map(|witness| witness.edge),
+                parameter_boundary_parameter_bits: parameter_boundary
+                    .map(|witness| witness.parameter.to_bits()),
+                parameter_boundary_uv_distance_bits: parameter_boundary
+                    .map(|witness| witness.uv_distance.to_bits()),
+                parameter_boundary_curve_point_bits: parameter_boundary.map(|witness| {
+                    [
+                        witness.curve_point.x.to_bits(),
+                        witness.curve_point.y.to_bits(),
+                        witness.curve_point.z.to_bits(),
+                    ]
+                }),
+                parameter_boundary_curve_residual_bits: parameter_boundary
+                    .map(|witness| witness.curve_residual.to_bits()),
+                distance_bits: nearest.distance.to_bits(),
                 limit_bits: limit.to_bits(),
             }),
         ));
@@ -187,7 +183,7 @@ fn endpoint_domain_locations(
             max_depth: materialize.max_depth,
         },
     )
-        .ok()?;
+    .ok()?;
     let mut locations = [rcmg_topo::ParameterFaceLocation::Outside; 3];
     for (index, point) in context.inward_points.into_iter().enumerate() {
         let uv = context
@@ -237,7 +233,7 @@ fn nearest_boundary_projection(
                             face_id,
                             point,
                             occurrence.edge_id,
-                            crate::exact_brep_diagnostics::curve_kind(&edge.curve),
+                            rcmg_topo::diagnostics::curve_kind(&edge.curve),
                             edge.parameter_range,
                             native_range,
                             rcmg_topo::EdgeProjectionError::InvalidEdge,
@@ -266,9 +262,9 @@ fn nearest_boundary_projection(
     }
     nearest.ok_or_else(|| {
         if skipped_invalid_edge {
-            IntersectionMaterializeError::BoundaryAnchor(
-                FaceBoundaryAnchorError::EdgeProjection(rcmg_topo::EdgeProjectionError::InvalidEdge),
-            )
+            IntersectionMaterializeError::BoundaryAnchor(FaceBoundaryAnchorError::EdgeProjection(
+                rcmg_topo::EdgeProjectionError::InvalidEdge,
+            ))
         } else {
             invalid_topology()
         }

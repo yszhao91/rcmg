@@ -58,6 +58,22 @@ export async function checkShowcase({ page, url, catalog, run, returned, pixels,
         if(entry.runtime?.case_id?.startsWith('constraint-'))assert.equal(receipt.output.summary.converged,receipt.input.expected_converged??true,`${entry.id}: preset feasibility`);
         const { js, actual } = await executeCopiedJS(page,lab);
         assert.deepEqual(actual, receipt.output, `${entry.id}: copied JS must match the page result`);
+        if(entry.runtime?.case_id==='inner-boundary-assignment') {
+          const summary=actual.summary;
+          assert.deepEqual(summary.captured_loop_ids,receipt.input.separator_uv[0]<receipt.input.point_uv[0]?[1,2]:[1]);
+          assert.equal(summary.raw_inner_boundary_count,2);
+          assert.equal(summary.material_hole_count,1);
+          assert.equal(summary.source_unchanged,true);
+          assert.equal(summary.boundaries[1].vertex_id,8);
+          summary.boundaries[1].parameter_point.forEach((value,i)=>assert.ok(Math.abs(value-receipt.input.point_uv[i])<1e-6));
+        }
+        if(entry.runtime?.case_id==='segment-distance-2d' && receipt.input.segments_m[0]?.[0]===1e8) {
+          // 真实浏览器和复制代码都必须保留原f64细节，不能借图示容差接受零距离。
+          const x=receipt.input.queries_m[0][0];
+          assert.equal(actual.summary.distances_squared_m2[0],(x-1e8)**2);
+          assert.ok(actual.summary.distances_squared_m2[0]>0);
+          assert.deepEqual(actual.summary.display_origin_m,[1e8,0]);
+        }
         await lab.locator('.rcmg-code-language select').selectOption('ts');
         await lab.getByRole('button', { name: '复制 / Copy', exact: true }).click();
         const ts = await page.evaluate(() => navigator.clipboard.readText());

@@ -49,7 +49,8 @@ pub struct BRepEdge {
     pub curve: CurveGeometry,
     /// 参数范围 [t_start, t_end]
     pub parameter_range: (f32, f32),
-    /// 是否退化（起点和终点重合）
+    /// 前序Owner明确标记的退化边；普通闭曲线不能只因首尾同顶点而置位。
+    /// 资格由产生标记的Owner负责，完整曲线/误差验证不能用此字段替代。
     pub degenerate: bool,
 }
 
@@ -72,7 +73,7 @@ impl BRepEdge {
         }
     }
 
-    /// 标记为退化边
+    /// 写入调用方已确认的退化元数据；本方法不计算整段几何证明。
     pub fn mark_degenerate(mut self) -> Self {
         self.degenerate = true;
         self
@@ -177,7 +178,7 @@ pub struct BRepFace {
     pub surface: SurfaceGeometry,
     /// 外环
     pub outer_loop: LoopId,
-    /// 内环（孔洞）
+    /// 内边界，包含材料孔及已有退化记录；几何投影不删除这些原拓扑身份。
     pub inner_loops: Vec<LoopId>,
     /// 面方向
     pub orientation: FaceOrientation,

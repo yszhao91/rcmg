@@ -12,8 +12,8 @@ use crate::{
 };
 
 use super::{
-    FaceParameterization, append_interval, lerp, periodic_uv_error, point_segment_distance3,
-    projection_diagnostic, validate,
+    FaceParameterization, append_interval, lerp, measurement::native_uv, periodic_uv_error,
+    point_segment_distance3, projection_diagnostic, validate,
 };
 
 /// 将已被所属面裁剪的权威曲线仅裁剪到另一张 B-Rep 面域。
@@ -49,7 +49,11 @@ pub(crate) fn trim_intersection_curve_on_face_geometry(
     let mut intervals = Vec::new();
     for pair in samples.windows(2) {
         let mut events = alloc::vec![0.0, 1.0];
-        events.extend(domain.segment_crossings(pair[0].uv, pair[1].uv, surface.u_period()));
+        events.extend(domain.segment_crossings(
+            native_uv(pair[0].uv),
+            native_uv(pair[1].uv),
+            surface.u_period(),
+        ));
         events.sort_by(f32::total_cmp);
         events.dedup_by(|left, right| (*left - *right).abs() <= options.parameter_tolerance);
         for event_pair in events.windows(2) {
@@ -59,9 +63,11 @@ pub(crate) fn trim_intersection_curve_on_face_geometry(
                 continue;
             }
             let middle = (start_parameter + end_parameter) * 0.5;
-            let point = curve.evaluate(middle);
+            let point = curve.evaluate_for_measurement(middle);
             let uv = project(&context, middle, point)?;
-            if domain.classify_periodic(uv, surface.u_period()) != ParameterFaceLocation::Outside {
+            if domain.classify_periodic(native_uv(uv), surface.u_period())
+                != ParameterFaceLocation::Outside
+            {
                 append_interval(
                     &mut intervals,
                     ExactIntersectionInterval {
@@ -79,8 +85,8 @@ pub(crate) fn trim_intersection_curve_on_face_geometry(
 #[derive(Clone, Copy)]
 struct Sample {
     parameter: f32,
-    point: XYZ<f32>,
-    uv: [f32; 2],
+    point: XYZ<f64>,
+    uv: [f64; 2],
 }
 
 struct SingleFaceSubdivisionContext<'a> {
@@ -112,7 +118,7 @@ fn sample(
     context: &SingleFaceSubdivisionContext<'_>,
     parameter: f32,
 ) -> Result<Sample, ExactIntersectionTrimError> {
-    let point = context.curve.evaluate(parameter);
+    let point = context.curve.evaluate_for_measurement(parameter);
     Ok(Sample {
         parameter,
         point,
@@ -123,25 +129,33 @@ fn sample(
 fn project(
     context: &SingleFaceSubdivisionContext<'_>,
     parameter: f32,
-    point: XYZ<f32>,
-) -> Result<[f32; 2], ExactIntersectionTrimError> {
+    point: XYZ<f64>,
+) -> Result<[f64; 2], ExactIntersectionTrimError> {
     if let Some(curve) = &context.exact_parameter_curve {
-        return curve.evaluate(parameter).map_err(|_| {
+        return match curve {
+            rcmg_topo::ParametricCurve2D::Line { origin, direction } => Ok([0, 1]
+                .map(|i| f64::from(origin[i]) + f64::from(direction[i]) * f64::from(parameter))),
+            _ => curve.evaluate(parameter).map(|uv| uv.map(f64::from)),
+        }
+        .map_err(|_| {
             ExactIntersectionTrimError::Projection(ExactSurfaceParameterError::SurfaceEvaluation)
         });
     }
     let tolerance = context.options.surface_tolerance;
-    context.surface.project(point, tolerance).map_err(|error| {
-        projection_diagnostic::trace_failure(
-            "single-face-trim",
-            "other",
-            parameter,
-            point,
-            tolerance,
-            &error,
-        );
-        ExactIntersectionTrimError::Projection(error)
-    })
+    context
+        .surface
+        .project_for_measurement(point, tolerance)
+        .map_err(|error| {
+            projection_diagnostic::trace_failure(
+                "single-face-trim",
+                "other",
+                parameter,
+                point,
+                tolerance,
+                &error,
+            );
+            ExactIntersectionTrimError::Projection(error)
+        })
 }
 
 fn subdivide(
@@ -153,15 +167,26 @@ fn subdivide(
 ) -> Result<(), ExactIntersectionTrimError> {
     let middle = sample(context, (start.parameter + end.parameter) * 0.5)?;
     let geometric_error = point_segment_distance3(middle.point, start.point, end.point);
-    let parameter_error =
-        periodic_uv_error(middle.uv, start.uv, end.uv, context.surface.u_period());
-    if geometric_error <= context.options.geometric_tolerance
-        && parameter_error <= context.options.parameter_tolerance
+    let parameter_error = periodic_uv_error(
+        middle.uv,
+        start.uv,
+        end.uv,
+        f64::from(context.surface.u_period()),
+    );
+    if geometric_error <= f64::from(context.options.geometric_tolerance)
+        && parameter_error <= f64::from(context.options.parameter_tolerance)
     {
         samples.push(end);
         return Ok(());
     }
     if depth >= context.options.max_depth {
+        projection_diagnostic::trace_subdivision(
+            context.curve,
+            ["certified-boundary", context.surface.diagnostic_kind()],
+            (start.parameter, end.parameter),
+            [geometric_error, parameter_error, 0.0],
+            context.options,
+        );
         return Err(ExactIntersectionTrimError::SubdivisionLimit);
     }
     subdivide(context, start, middle, depth + 1, samples)?;

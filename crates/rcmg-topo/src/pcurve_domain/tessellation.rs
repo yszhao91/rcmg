@@ -163,7 +163,7 @@ fn endpoint_error(segment: &OrientedPCurveSegment) -> f32 {
     }
 }
 
-fn curve_error(
+pub(super) fn curve_error(
     segment: &OrientedPCurveSegment,
     parameter: f32,
     error: crate::PCurveError,

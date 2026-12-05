@@ -26,16 +26,8 @@ pub(super) fn trace_unresolved_boundary_chain(
                 continue;
             };
             let curve_range = (
-                super::remap_parameter(
-                    edge.parameter_range.0,
-                    parent_range,
-                    authority_range,
-                ),
-                super::remap_parameter(
-                    edge.parameter_range.1,
-                    parent_range,
-                    authority_range,
-                ),
+                super::remap_parameter(edge.parameter_range.0, parent_range, authority_range),
+                super::remap_parameter(edge.parameter_range.1, parent_range, authority_range),
             );
             let source_points = [
                 rcmg_topo::evaluate_curve(&curve, curve_range.0),
@@ -46,14 +38,8 @@ pub(super) fn trace_unresolved_boundary_chain(
                 .filter_map(|boundary| {
                     let boundary_edge = topology.edges.get(boundary.edge_id.0)?;
                     let boundary_points = [
-                        rcmg_topo::evaluate_curve(
-                            &boundary_edge.curve,
-                            boundary.parameter_range.0,
-                        ),
-                        rcmg_topo::evaluate_curve(
-                            &boundary_edge.curve,
-                            boundary.parameter_range.1,
-                        ),
+                        rcmg_topo::evaluate_curve(&boundary_edge.curve, boundary.parameter_range.0),
+                        rcmg_topo::evaluate_curve(&boundary_edge.curve, boundary.parameter_range.1),
                     ];
                     let forward = (source_points[0] - boundary_points[0])
                         .length()
@@ -64,7 +50,7 @@ pub(super) fn trace_unresolved_boundary_chain(
                     Some((
                         forward.min(reversed),
                         boundary.edge_id,
-                        crate::exact_brep_diagnostics::curve_kind(&boundary_edge.curve),
+                        rcmg_topo::diagnostics::curve_kind(&boundary_edge.curve),
                         boundary.parameter_range,
                     ))
                 })
@@ -88,7 +74,7 @@ pub(super) fn trace_unresolved_boundary_chain(
                     (
                         forward.min(reversed),
                         candidate.id,
-                        crate::exact_brep_diagnostics::curve_kind(&candidate.curve),
+                        rcmg_topo::diagnostics::curve_kind(&candidate.curve),
                         candidate.parameter_range,
                         boundaries
                             .iter()
@@ -102,7 +88,7 @@ pub(super) fn trace_unresolved_boundary_chain(
                 "RCMG unresolved boundary chain: graph_edge={:?}, graph_range={:?}, parent_range={parent_range:?}, source={:?}{curve_range:?}, leaf_candidates={candidates:?}, topology_candidates={topology_candidates:?}",
                 edge.id,
                 edge.parameter_range,
-                crate::exact_brep_diagnostics::curve_kind(&curve),
+                rcmg_topo::diagnostics::curve_kind(&curve),
             );
         }
     }

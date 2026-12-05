@@ -2,6 +2,7 @@
 
 mod coincident_imprint;
 mod face_candidates;
+mod graph_diagnostic;
 mod timing;
 
 extern crate alloc;
@@ -11,19 +12,19 @@ use core::fmt;
 use rcmg_core::XYZ;
 use rcmg_topo::{BRepTopology, FaceId};
 
+use crate::exact_face_bounds::face_bounds;
 use crate::{
     AnalyticFacePreparationCache, ExactFacePairIntersection, ExactFacePairIntersectionError,
     ExactFacePairIntersectionOptions, ExactFacePairRelation, ExactIntersectionGraph,
     IntersectionFaceRef, IntersectionGraphError, IntersectionOperand,
     exact_face_pair_intersection::intersect_analytic_face_pair_with_prepared_domains,
 };
-use crate::exact_face_bounds::face_bounds;
-use face_candidates::candidate_tool_faces;
-use timing::{IntersectionBuildStage, IntersectionBuildTiming};
 pub use coincident_imprint::CoincidentFaceImprintError;
 use coincident_imprint::{
     PreparedFaceBoundary, TopologyBoundaryIndex, imprint_coincident_face_boundaries,
 };
+use face_candidates::candidate_tool_faces;
+use timing::{IntersectionBuildStage, IntersectionBuildTiming};
 
 /// 一对切触面及其离散接触点。
 #[derive(Debug, Clone, PartialEq)]
@@ -161,11 +162,7 @@ pub(crate) fn build_analytic_intersection_set_with_cache(
         (target_bounds, tool_bounds)
     });
     let candidate_tools = timing.measure(IntersectionBuildStage::BroadPhase, || {
-        candidate_tool_faces(
-            &target_bounds,
-            &tool_bounds,
-            options.geometric_tolerance,
-        )
+        candidate_tool_faces(&target_bounds, &tool_bounds, options.geometric_tolerance)
     });
     let mut target_domains = alloc::vec![None; target_faces.len()];
     let mut tool_domains = alloc::vec![None; tool_faces.len()];
@@ -179,51 +176,54 @@ pub(crate) fn build_analytic_intersection_set_with_cache(
             if target_domains[target_index].is_none() {
                 target_domains[target_index] = Some(timing.measure(
                     IntersectionBuildStage::DomainPreparation,
-                    || cache
-                        .prepare_domain(target, target_face, options.domain)
-                        .map_err(|error| ExactIntersectionBuildError::FacePair {
-                            target_face,
-                            tool_face,
-                            error: ExactFacePairIntersectionError::ParameterDomain {
-                                face_id: target_face,
-                                error,
-                            },
-                        }),
+                    || {
+                        cache
+                            .prepare_domain(target, target_face, options.domain)
+                            .map_err(|error| ExactIntersectionBuildError::FacePair {
+                                target_face,
+                                tool_face,
+                                error: ExactFacePairIntersectionError::ParameterDomain {
+                                    face_id: target_face,
+                                    error,
+                                },
+                            })
+                    },
                 )?);
             }
             if tool_domains[tool_index].is_none() {
                 tool_domains[tool_index] = Some(timing.measure(
                     IntersectionBuildStage::DomainPreparation,
-                    || cache
-                        .prepare_domain(tool, tool_face, options.domain)
-                        .map_err(|error| ExactIntersectionBuildError::FacePair {
-                            target_face,
-                            tool_face,
-                            error: ExactFacePairIntersectionError::ParameterDomain {
-                                face_id: tool_face,
-                                error,
-                            },
-                        }),
+                    || {
+                        cache
+                            .prepare_domain(tool, tool_face, options.domain)
+                            .map_err(|error| ExactIntersectionBuildError::FacePair {
+                                target_face,
+                                tool_face,
+                                error: ExactFacePairIntersectionError::ParameterDomain {
+                                    face_id: tool_face,
+                                    error,
+                                },
+                            })
+                    },
                 )?);
             }
             #[cfg(feature = "std")]
-            let pair_started = crate::exact_boolean_trace::timing_enabled()
-                .then(std::time::Instant::now);
-            let pair = timing.measure(IntersectionBuildStage::FaceIntersection, || {
-                intersect_analytic_face_pair_with_prepared_domains(
-                    target,
-                    target_face,
-                    target_domains[target_index]
-                        .as_deref()
-                        .expect("目标面域已准备"),
-                    tool,
-                    tool_face,
-                    tool_domains[tool_index]
-                        .as_deref()
-                        .expect("工具面域已准备"),
-                    options,
-                )
-            })
+            let pair_started =
+                crate::exact_boolean_trace::timing_enabled().then(std::time::Instant::now);
+            let pair = timing
+                .measure(IntersectionBuildStage::FaceIntersection, || {
+                    intersect_analytic_face_pair_with_prepared_domains(
+                        target,
+                        target_face,
+                        target_domains[target_index]
+                            .as_deref()
+                            .expect("目标面域已准备"),
+                        tool,
+                        tool_face,
+                        tool_domains[tool_index].as_deref().expect("工具面域已准备"),
+                        options,
+                    )
+                })
                 .map_err(|error| ExactIntersectionBuildError::FacePair {
                     target_face,
                     tool_face,
@@ -246,23 +246,32 @@ pub(crate) fn build_analytic_intersection_set_with_cache(
                 ExactFacePairRelation::Transverse => {
                     timing.measure(IntersectionBuildStage::GraphInsertion, || {
                         for (index, segment) in pair.curves.iter().enumerate() {
-                            graph.add_segment(
-                                segment.curve.clone(),
-                                (segment.interval.start, segment.interval.end),
-                                IntersectionFaceRef {
-                                    operand: IntersectionOperand::Target,
-                                    face_id: target_face,
-                                },
-                                IntersectionFaceRef {
-                                    operand: IntersectionOperand::Tool(0),
-                                    face_id: tool_face,
-                                },
-                                format!(
-                                    "target-face-{}:tool-face-{}:segment-{index}",
-                                    target_face.0, tool_face.0
-                                ),
-                            )
-                            .map_err(ExactIntersectionBuildError::Graph)?;
+                            graph
+                                .add_segment(
+                                    segment.curve.clone(),
+                                    (segment.interval.start, segment.interval.end),
+                                    IntersectionFaceRef {
+                                        operand: IntersectionOperand::Target,
+                                        face_id: target_face,
+                                    },
+                                    IntersectionFaceRef {
+                                        operand: IntersectionOperand::Tool(0),
+                                        face_id: tool_face,
+                                    },
+                                    format!(
+                                        "target-face-{}:tool-face-{}:segment-{index}",
+                                        target_face.0, tool_face.0
+                                    ),
+                                )
+                                .map_err(|error| {
+                                    graph_diagnostic::trace(
+                                        &segment.curve,
+                                        (segment.interval.start, segment.interval.end),
+                                        options.geometric_tolerance,
+                                        &error,
+                                    );
+                                    ExactIntersectionBuildError::Graph(error)
+                                })?;
                         }
                         Ok::<(), ExactIntersectionBuildError>(())
                     })?;
@@ -277,62 +286,64 @@ pub(crate) fn build_analytic_intersection_set_with_cache(
                         target_face,
                         tool_face,
                     });
-                    timing.measure(IntersectionBuildStage::CoincidentImprint, || {
-                        if target_boundary_index.is_none() {
-                            target_boundary_index = Some(TopologyBoundaryIndex::new(target)?);
-                        }
-                        if tool_boundary_index.is_none() {
-                            tool_boundary_index = Some(TopologyBoundaryIndex::new(tool)?);
-                        }
-                        if target_boundaries[target_index].is_none() {
-                            target_boundaries[target_index] = Some(PreparedFaceBoundary::new(
+                    timing
+                        .measure(IntersectionBuildStage::CoincidentImprint, || {
+                            if target_boundary_index.is_none() {
+                                target_boundary_index = Some(TopologyBoundaryIndex::new(target)?);
+                            }
+                            if tool_boundary_index.is_none() {
+                                tool_boundary_index = Some(TopologyBoundaryIndex::new(tool)?);
+                            }
+                            if target_boundaries[target_index].is_none() {
+                                target_boundaries[target_index] = Some(PreparedFaceBoundary::new(
+                                    target,
+                                    target_face,
+                                    target_boundary_index
+                                        .as_ref()
+                                        .expect("目标拓扑边界索引已准备"),
+                                    options.geometric_tolerance,
+                                )?);
+                            }
+                            if tool_boundaries[tool_index].is_none() {
+                                tool_boundaries[tool_index] = Some(PreparedFaceBoundary::new(
+                                    tool,
+                                    tool_face,
+                                    tool_boundary_index
+                                        .as_ref()
+                                        .expect("工具拓扑边界索引已准备"),
+                                    options.geometric_tolerance,
+                                )?);
+                            }
+                            imprint_coincident_face_boundaries(
+                                &mut graph,
                                 target,
                                 target_face,
-                                target_boundary_index
-                                    .as_ref()
-                                    .expect("目标拓扑边界索引已准备"),
-                                options.geometric_tolerance,
-                            )?);
-                        }
-                        if tool_boundaries[tool_index].is_none() {
-                            tool_boundaries[tool_index] = Some(PreparedFaceBoundary::new(
                                 tool,
                                 tool_face,
-                                tool_boundary_index
-                                    .as_ref()
-                                    .expect("工具拓扑边界索引已准备"),
-                                options.geometric_tolerance,
-                            )?);
-                        }
-                        imprint_coincident_face_boundaries(
-                            &mut graph,
-                            target,
+                                [
+                                    target_boundaries[target_index]
+                                        .as_ref()
+                                        .expect("目标边界索引已准备"),
+                                    tool_boundaries[tool_index]
+                                        .as_ref()
+                                        .expect("工具边界索引已准备"),
+                                ],
+                                options,
+                            )
+                        })
+                        .map_err(|error| ExactIntersectionBuildError::CoincidentImprint {
                             target_face,
-                            tool,
                             tool_face,
-                            [
-                                target_boundaries[target_index]
-                                    .as_ref()
-                                    .expect("目标边界索引已准备"),
-                                tool_boundaries[tool_index]
-                                    .as_ref()
-                                    .expect("工具边界索引已准备"),
-                            ],
-                            options,
-                        )
-                    })
-                    .map_err(|error| ExactIntersectionBuildError::CoincidentImprint {
-                        target_face,
-                        tool_face,
-                        error,
-                    })?;
+                            error,
+                        })?;
                 }
                 ExactFacePairRelation::Disjoint => {}
             }
             face_pairs.push(pair);
         }
     }
-    timing.measure(IntersectionBuildStage::GraphValidation, || graph.validate())
+    timing
+        .measure(IntersectionBuildStage::GraphValidation, || graph.validate())
         .map_err(ExactIntersectionBuildError::Graph)?;
     timing.finish(graph.edges.len());
     Ok(ExactAnalyticIntersectionSet {

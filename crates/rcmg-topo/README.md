@@ -33,6 +33,9 @@ assert_eq!(prepared.classify([1.0, 1.0]), ParameterFaceLocation::Inside);
 ## 输入、结果与能力边界
 
 - `BRepTopology` 的类型化 ID 属于对应对象存储；重建/压缩后须使用返回的映射，不能仅以旧 `FaceId` 当作跨编辑缓存身份。
+- 基础健康摘要及几何表示分类直接使用 `rcmg_topo::diagnostics`，原CAD转发入口已移除。[实现与规范报告](src/exact_brep/diagnostics.rs)复用原边使用索引；`declared_degenerate_edges`保留前序Owner明确标记的元数据，`degenerate_edges`报告未声明的疑似几何退化或非法参数。原生角参数不与世界长度门槛比较；该摘要不替代`validate_exact_brep`、完整曲线资格或实体材料审计。
+- `pcurve_domain::project_face_inner_boundaries`返回带原LoopId的面积孔/已声明退化点记录，材料域`holes`不承担完整拓扑身份表。[内边界归属](src/pcurve_domain/boundary_assignment.rs)由`assign_face_inner_boundaries`统一计算，保留点边界身份并拒绝跨界/容差带歧义；闭环、开放链和CAD印刻直接消费同一实现。原生UV投影复用Core逆矩阵，保非单位/斜交坐标轴，不改变世界m合同。
+- 平面内已有退化元数据的同顶点闭行走保留原Loop/Edge/pcurve身份，参数材料域与实际网格化共同排除其孔面积贡献。损坏/缺失pcurve仍报错，曲面极点和周期缝不套用平面规则；这些处理不为上游退化标记新增几何证明。
 - 源曲线/曲面与显示三角形承担不同职责。拓扑编辑使用来源几何与参数合同，不能把渲染三角对角线自动当作者边。
 - `BRepTopology::planar_partition_edges` 按原边使用索引和 Geometry 严格平面支撑核分类共面分片边；`periodic_seam_edges` 分类周期参数缝。两者只提供冷显示分类，不删除原边、不执行合面，也不替代完整验证。边界、非流形、未知/无证支撑和极小真实折边均保留；显式作者分割的显示由消费者决定。
 - `planar_merge::merge_planar_brep_faces` 是独立的真实聚面事务：调用者明确授权分隔边并提供原生投影合同，拓扑Owner复用公共边界计划、孔环分类、区域装配和显式根压实。结果区分未变复制映射与多对一面谱系；预算、未知曲线、参数边界错误、未选边丢失均显式拒绝，不修改原源。原面域及其不重叠排列资格须由调用者预先证明，输出仍须完整几何/实体审计，本入口不另做相交或布尔。CAD的 `api::kernel::boolean::execute_brep_boolean` 在统一审计前规整共面分片；有作者边/材质分区保护政策的消费者用 `execute_brep_boolean_preserving_partitions`，再显式授权自己的聚面集合。XDM推拉保持原保护政策。 / Atomic merging preserves native boundaries and provenance; callers must certify the source arrangement and audit the final geometry. Author consumers retain their own partition policy.
@@ -43,7 +46,7 @@ assert_eq!(prepared.classify([1.0, 1.0]), ParameterFaceLocation::Inside);
 
 ## 示例与平台
 
-当前示例目录未登记本库独立可视化示例。CAD 已实际消费参数域、拓扑编辑、来源映射与离散化；这与“没有独立 Topo 网页”是两件事。完整签名见源码及生成的 Rustdoc。
+`inner-boundary-assignment` 直接消费本库公开合同：同一个平面保留面积孔和已声明点边界的原Loop/Vertex身份，展示分隔环内外归属及非单位、斜交、反射Frame。世界源数据使用m，显示为无量纲native UV；不以网页采样授予整曲线退化证明。源码见[共用原生/WASM消费者](../../examples/showcase/src/cases/inner_boundary.rs)，编译、运行和公开部署状态仍分别以示例目录为准。CAD 继续实际消费参数域、拓扑编辑、来源映射与离散化。
 
 默认 `std`，该 feature 当前没有附加 feature 项；目标平台能力还须按实际依赖闭包和使用入口判断。
 

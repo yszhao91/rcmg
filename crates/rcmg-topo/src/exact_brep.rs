@@ -23,6 +23,9 @@
 //! solid.add_shell(shell);
 //! ```
 
+/// 基础拓扑健康摘要、曲线和曲面表示分类。
+pub mod diagnostics;
+
 mod edge_uses;
 mod elements;
 mod geometry;

@@ -11,7 +11,6 @@ mod exact_boolean_trace;
 pub mod exact_boundary_surface_brep;
 mod exact_bounded_scalar_roots;
 pub mod exact_brep_boolean;
-pub mod exact_brep_diagnostics;
 pub mod exact_brep_merge;
 pub mod exact_brep_plane_split;
 pub mod exact_brep_sewing;

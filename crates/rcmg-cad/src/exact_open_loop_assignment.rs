@@ -4,15 +4,16 @@ extern crate alloc;
 
 use alloc::vec::Vec;
 use rcmg_topo::{
-    BRepTopology, EdgeOrientation, ExactParameterFaceDomain, ExactParameterLoop, FaceId, LoopId,
-    OrientedPCurveSegment, PCurveDomainOptions, VertexId,
+    BRepTopology, EdgeOrientation, ExactParameterLoop, FaceId, LoopId, OrientedPCurveSegment,
+    PCurveDomainOptions, VertexId,
 };
+
+use rcmg_topo::pcurve_domain::assign_face_inner_boundaries;
 
 use crate::{
     ExactAnalyticSurface, ExactIntersectionGraph, ExactLoopAssignmentError, FaceIntersectionChain,
     IntersectionComponentKind, IntersectionMaterializeOptions,
-    exact_loop_assignment::{classify_inner_loops, separator_segments},
-    exact_intersection_trim::FaceParameterization,
+    exact_intersection_trim::FaceParameterization, exact_loop_assignment::separator_segments,
 };
 
 /// 自动判断开放链分裂后应转移到第二张面的孔环。
@@ -126,8 +127,6 @@ pub(crate) fn plan_open_chain_second_inner_loops_on_face_parameterized(
     if face.inner_loops.is_empty() {
         return Ok(Vec::new());
     }
-    let domain = ExactParameterFaceDomain::from_topology(topology, face_id)
-        .map_err(ExactLoopAssignmentError::ParameterDomain)?;
     let mut segments = separator_segments(graph, chain, surface, options)?;
     segments.reverse();
     for segment in &mut segments {
@@ -141,9 +140,9 @@ pub(crate) fn plan_open_chain_second_inner_loops_on_face_parameterized(
         start_vertex,
         end_vertex,
     )?);
-    classify_inner_loops(
-        &face.inner_loops,
-        &domain.holes,
+    assign_face_inner_boundaries(
+        topology,
+        face_id,
         &ExactParameterLoop { segments },
         surface.u_period(),
         PCurveDomainOptions {
@@ -151,6 +150,7 @@ pub(crate) fn plan_open_chain_second_inner_loops_on_face_parameterized(
             max_depth: options.max_depth,
         },
     )
+    .map_err(ExactLoopAssignmentError::from)
 }
 
 fn anchor_separator_endpoints(

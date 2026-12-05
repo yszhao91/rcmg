@@ -91,6 +91,8 @@ pub struct TessellatedTriangleEdgeSource {
 /// 网格化失败类型。
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum TessellationError {
+    /// 平面退化边界仍须验证原生pcurve；保留具体参数域错误，不伪装为空孔。
+    ParameterDomain(crate::PCurveDomainError),
     /// 原几何误差检查仍超目标，但细分深度用尽或参数已无法继续二分。
     PrecisionLimit,
     /// 拓扑引用越界或环不闭合。

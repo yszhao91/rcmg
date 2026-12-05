@@ -1,6 +1,29 @@
 use crate::{CurveGeometry, ParametricCurve2D, evaluate_curve};
 use rcmg_core::XYZ;
 
+#[test]
+fn wide_parameter_bounds_shrink_between_adjacent_f32_parameters_without_changing_period() {
+    let low = 6.0_f64 + 1e-12;
+    let high = low + 1e-12;
+    let intervals = super::parameter_intervals_f64((low, high)).unwrap();
+    assert_eq!(intervals, [Some((low, high)), None]);
+    assert_eq!(low as f32, high as f32);
+    let period = f64::from(core::f32::consts::TAU);
+    assert_eq!(super::parameter_f64(period), 0.0);
+    let seam = super::parameter_intervals_f64((-1e-12, 1e-12)).unwrap();
+    for value in [-1e-12, 0.0, 1e-12] {
+        let point = super::parameter_f64(value);
+        assert!(
+            seam.into_iter()
+                .flatten()
+                .any(|(a, b)| a <= point && point <= b)
+        );
+    }
+    assert_eq!(seam.iter().flatten().count(), 2);
+    assert!(super::parameter_intervals_f64((f64::NAN, 0.0)).is_none());
+    assert!(super::parameter_intervals_f64((period * 2_097_152.0, period * 2_097_153.0)).is_none());
+}
+
 fn interval_contains(domains: [Option<(f64, f64)>; 2], point: f32) -> bool {
     domains
         .into_iter()
@@ -118,5 +141,25 @@ fn positive_first_period_interior_retains_original_circular_arc_bits() {
                 [old.x, old.y, old.z].map(f32::to_bits)
             );
         }
+    }
+}
+
+#[test]
+fn positive_first_period_singletons_keep_exact_identity_parameter_bounds() {
+    // 原生rem_euclid在[0,TAU)是恒等映射；单点不能被无依据扩大成相邻f32角度。
+    // 半径较大且几何容差小于该额外角度对应弧长时，额外膨胀会阻止求交覆盖收敛。
+    for value in [
+        0.,
+        f32::from_bits(1),
+        0.125,
+        3.,
+        6.,
+        core::f32::consts::TAU.next_down(),
+    ] {
+        assert_eq!(value.rem_euclid(core::f32::consts::TAU), value);
+        assert_eq!(
+            super::parameter_intervals((value, value)),
+            Some([Some((f64::from(value), f64::from(value))), None])
+        );
     }
 }

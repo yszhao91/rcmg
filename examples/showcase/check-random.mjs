@@ -29,6 +29,12 @@ try {
       assert.equal(native.status, 0, `${id}/${seed}: ${native.stderr}`);
       const actual = JSON.parse(api.runExample(id, JSON.stringify(input))), expected = JSON.parse(native.stdout);
       compareResults(actual,expected,`${id}/${seed}`); record.summary = actual.summary; record.status = 'passed';
+      if(id==='inner-boundary-assignment') {
+        assert.deepEqual(actual.summary.captured_loop_ids,input.separator_uv[0]<input.point_uv[0]?[1,2]:[1]);
+        assert.equal(actual.summary.raw_inner_boundary_count,2);
+        assert.equal(actual.summary.material_hole_count,1);
+        assert.equal(actual.summary.source_unchanged,true);
+      }
       if(id.startsWith('constraint-')) assert.equal(actual.summary.converged,input.expected_converged??true,`${id}/${seed}: solver feasibility`);
       outputs.add(JSON.stringify(input));
     }

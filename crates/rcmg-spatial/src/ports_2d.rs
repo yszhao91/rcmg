@@ -32,3 +32,12 @@ impl<I: Ord + Clone> RangeQueryIndex2D<I> for QuadtreeIndex<I> {
         self.query_point(point)
     }
 }
+
+/// 二维线段集的最近平方距离；与范围/包含/命中身份查询分开。
+/// 使用原Point2，坐标m时结果m²。空集None，失败Err；后端必须明确错误合同。
+pub trait NearestSegmentDistance2D<T: rcmg_core::FloatScalar>: SpatialStructureView {
+    /// 后端输入、资源或数值范围错误。
+    type Error;
+    /// 查询闭线段集合的最近平方距离，不返回未经合同定义的图元ID。
+    fn nearest_distance_squared(&self, point: Point2<T>) -> Result<Option<T>, Self::Error>;
+}

@@ -65,13 +65,15 @@ impl PlanarFrameMap {
         &self,
         curve: &ParametricCurve2D,
     ) -> Result<ParametricCurve2D, PlanarPCurveError> {
-        let ParametricCurve2D::Line { origin, direction } = curve else {
-            return Err(PlanarPCurveError::UnsupportedCurve);
-        };
-        Ok(ParametricCurve2D::Line {
-            origin: self.point(*origin)?,
-            direction: self.apply(*direction, [0.; 2])?,
-        })
+        let v = |axis: [f32; 2], z| rcmg_core::XYZ::new(f64::from(axis[0]), f64::from(axis[1]), z);
+        let map = rcmg_core::Mat3::from_cols(
+            v(self.axes[0], 0.0),
+            v(self.axes[1], 0.0),
+            v(self.offset, 1.0),
+        );
+        curve
+            .spatial_affine_transformed(map)
+            .map_err(|_| PlanarPCurveError::InvalidFrame)
     }
     fn apply(&self, uv: [f32; 2], offset: [f32; 2]) -> Result<[f32; 2], PlanarPCurveError> {
         if self.axes == [[1., 0.], [0., 1.]]

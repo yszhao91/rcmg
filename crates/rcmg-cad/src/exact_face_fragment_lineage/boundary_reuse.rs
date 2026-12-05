@@ -220,22 +220,47 @@ fn commit_reuse_topology_transaction(
     materialized_edges: &mut [crate::MaterializedIntersectionEdge],
     tolerance: f32,
 ) -> Result<(), FaceFragmentLineageError> {
-    let plans = partial_edge_split_plan::collect(topology, records, tolerance)?;
+    let plans = partial_edge_split_plan::collect(topology, records, tolerance)
+        .inspect_err(|e| trace_commit_failure("split-plan", e, records))?;
     if plans.is_empty() {
-        return propagate_reused_endpoint_tolerances(topology, graph, records, tolerance);
+        return propagate_reused_endpoint_tolerances(topology, graph, records, tolerance)
+            .inspect_err(|e| trace_commit_failure("endpoint-no-split", e, records));
     }
     let snapshot = topology.clone();
     if let Err(error) =
         apply_partial_brep_edge_splits(topology, records, materialized_edges, plans, tolerance)
     {
+        trace_commit_failure("apply-split", &error, records);
         *topology = snapshot;
         return Err(error);
     }
     if let Err(error) = propagate_reused_endpoint_tolerances(topology, graph, records, tolerance) {
+        trace_commit_failure("endpoint-after-split", &error, records);
         *topology = snapshot;
         return Err(error);
     }
     Ok(())
+}
+
+fn trace_commit_failure(
+    stage: &str,
+    error: &FaceFragmentLineageError,
+    records: &[CertifiedBoundaryReuse],
+) {
+    #[cfg(feature = "std")]
+    if std::env::var_os("RCMG_TRACE_BOOLEAN").is_some() {
+        let ranges = records
+            .iter()
+            .take(8)
+            .map(|r| (r.graph_edge, r.brep_edge, r.graph_subrange, r.brep_subrange))
+            .collect::<Vec<_>>();
+        eprintln!(
+            "RCMG boundary commit failure: stage={stage}, error={error:?}, record_count={}, first_records={ranges:?}",
+            records.len()
+        );
+    }
+    #[cfg(not(feature = "std"))]
+    let _ = (stage, error, records);
 }
 
 #[cfg(test)]

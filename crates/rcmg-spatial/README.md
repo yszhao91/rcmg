@@ -28,6 +28,7 @@ index.refit_checked(&[bounds])?;
 | 用途 | 数据结构 / API | 实现范围 | Owner |
 |---|---|---|---|
 | 静态/动态包围层次 | `BVH`、`BvhIndex`、`DynamicAabbTree` | SAH 等构建策略、refit、射线/范围/候选对与有界查询 | [源码](src/bvh/mod.rs) |
+| 二维边界距离 | `SegmentIndex2<T>`、`NearestSegmentDistance2D<T>` | 原 `Segment2<T>/Box2<T>`，静态BVH、批量只读使用，f32/f64最近平方距离 | [源码](src/segment_index/mod.rs) |
 | 点与度量索引 | `KdTree`、`KDTree`、`VpTree` | 点近邻与半径查询、可选度量合同 | [源码](src/lib.rs) |
 | 区域与分区 | `PackedRTree`、`RStarTree`、`OctreeIndex`、`QuadtreeIndex` | 打包/动态范围树、八叉树和四叉树 | [源码](src/lib.rs) |
 | 网格与分割 | `UniformGridIndex`、`SweepAndPruneIndex`、`PlaneBspTree` | 格网查询、候选配对、平面分割；含既有 `BSPTree` | [源码](src/lib.rs) |
@@ -46,6 +47,24 @@ index.refit_checked(&[bounds])?;
 - JS `queryBvh` 当前传输 f64 数组但要求坐标可精确往返 f32，并限制输入规模；不代表 Rust 的所有索引、所有数值类型都已 JS 化。
 
 ## 示例与平台
+
+二维边界距离直接使用原图元和语义端口：
+
+```rust
+use rcmg_geometry::{Point2, Segment2};
+use rcmg_spatial::{SegmentIndex2, ports_2d::NearestSegmentDistance2D};
+let index = SegmentIndex2::new(
+    vec![Segment2::new(Point2::new(0_f64, 0.), Point2::new(4., 0.))],
+    Default::default(),
+)?;
+assert_eq!(index.nearest_distance_squared(Point2::new(2., 3.))?, Some(9.));
+# Ok::<(), Box<dyn std::error::Error>>(())
+```
+
+坐标使用m时，返回m²。空集是 `Ok(None)`；非法输入、节点分配或访问到的度量算术溢出是独立错误。索引消费线段数组，可内部重排，不返回输入身份；几何修改须重建。`degenerate_length_squared` 默认为0，只有调用方明确要求时才把短段按起点处理。
+此端口使用普通所选精度浮点度量，没有认证误差区间，也不保证下溢、近退化或极端消减的精确实数结果；需要完整指数域或认证结果时不能用本索引替代相应精确核。
+
+[二维边界净空示例](https://yszhao91.github.io/rcmg/labs.html#showcase-segment-distance-2d)包含米制轮廓和1e8 m原点附近的f64细节。图示只减显示原点，保留原输入和距离回执；部署与验收状态由统一目录记录。
 
 [BVH 实验室](https://yszhao91.github.io/rcmg/labs.html#bvh) 显示实际节点边界、原输入 ID 和区域查询，含输入修改与预算拒绝后恢复。当前没有每一种后端的可视化示例；逐项状态见统一目录。
 

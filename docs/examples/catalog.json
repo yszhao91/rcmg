@@ -330,8 +330,10 @@
       "module_doc": "crates/rcmg-topo/README.md",
       "data_structures": "BRep / TopoMesh / EdgeIndex / FaceIndex / PreparedParameterLoop",
       "algorithm_entrypoints": "exact_brep / pcurve_domain / planar_arrangement / tessellation / validation",
-      "example_ids": [],
-      "gap": "尚无直接展示该模块公共合同的示例；被依赖不等于已演示",
+      "example_ids": [
+        "showcase-inner-boundary-assignment"
+      ],
+      "gap": "本例仅覆盖平面内边界投影、原身份和归属；不能代表全部拓扑编辑、曲面或实体材料审计。",
       "scope": "代表性公开入口导航，不是逐函数能力认证或完整性声明"
     },
     {
@@ -385,7 +387,8 @@
         "showcase-spatial-sweep",
         "showcase-spatial-morton",
         "showcase-spatial-interval",
-        "showcase-spatial-events"
+        "showcase-spatial-events",
+        "showcase-segment-distance-2d"
       ],
       "gap": "仅所列入口的有限合同；源码/原生/WASM/网页验收分别记录，不表示该库全部算法已展示。",
       "scope": "代表性公开入口导航，不是逐函数能力认证或完整性声明"
@@ -18646,6 +18649,342 @@
         }
       ],
       "navigation_group": "domains"
+    },
+    {
+      "id": "showcase-segment-distance-2d",
+      "title": "二维边界最近距离与双精度",
+      "category": "spatial",
+      "kind": "web_lab",
+      "source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/cases/segment_distance.rs"
+      },
+      "source_present": true,
+      "entry_selector": "segment-distance-2d",
+      "modules": [
+        "rcmg-spatial"
+      ],
+      "support_modules": [
+        "rcmg-core",
+        "rcmg-geometry"
+      ],
+      "visual_url": "labs.html#showcase-segment-distance-2d",
+      "checks": {
+        "rust_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/cad-common-local-20261205.json"
+            }
+          ],
+          "build_ref": "cad-common-local-20261205",
+          "scope": "本片117消费者231预设/936随机原生-WASM一致；新距离及原身份内边界各2独立原生断言通过，strict零警告。网页及公开部署另验，性能中位仍约12%回退，未整体关闭。"
+        },
+        "rust_native": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/cad-common-local-20261205.json"
+            }
+          ],
+          "build_ref": "cad-common-local-20261205",
+          "scope": "本片117消费者231预设/936随机原生-WASM一致；新距离及原身份内边界各2独立原生断言通过，strict零警告。网页及公开部署另验，性能中位仍约12%回退，未整体关闭。"
+        },
+        "wasm_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/cad-common-local-20261205.json"
+            }
+          ],
+          "build_ref": "cad-common-local-20261205",
+          "scope": "本片117消费者231预设/936随机原生-WASM一致；新距离及原身份内边界各2独立原生断言通过，strict零警告。网页及公开部署另验，性能中位仍约12%回退，未整体关闭。"
+        },
+        "wasm_run": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/cad-common-local-20261205.json"
+            }
+          ],
+          "build_ref": "cad-common-local-20261205",
+          "scope": "本片117消费者231预设/936随机原生-WASM一致；新距离及原身份内边界各2独立原生断言通过，strict零警告。网页及公开部署另验，性能中位仍约12%回退，未整体关闭。"
+        },
+        "visual_interaction": {
+          "status": "not_verified",
+          "scope": "本轮新二维距离消费者，原生/WASM/线上分别验收。",
+          "evidence": []
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "scope": "本轮新二维距离消费者，原生/WASM/线上分别验收。",
+          "evidence": []
+        }
+      },
+      "description": "闭线段集合最近平方距离；原Segment2/Box2和同一Geometry叶核，支持空集与显式退化策略。 / Shared Segment2/Box2 and Geometry metric; distance only.",
+      "units": "坐标m，平方距离m² / coordinates m, squared distance m²",
+      "web_adaptation": "Rust原核返回f64距离；绘图单独减显示原点，保留输入和数值回执。 / Plot relative to display origin without changing f64 results.",
+      "capability_ids": [
+        "SpatialBoundsHierarchy",
+        "GeometryPrimitives"
+      ],
+      "runtime": {
+        "kind": "showcase",
+        "case_id": "segment-distance-2d",
+        "presets": {
+          "Floorplan": {
+            "segments_m": [
+              [
+                0,
+                0,
+                1.2,
+                0
+              ],
+              [
+                1.2,
+                0,
+                1.2,
+                0.8
+              ],
+              [
+                1.2,
+                0.8,
+                0,
+                0.8
+              ],
+              [
+                0,
+                0.8,
+                0,
+                0
+              ]
+            ],
+            "queries_m": [
+              [
+                0.4,
+                0.3
+              ],
+              [
+                1.4,
+                0.4
+              ]
+            ],
+            "leaf_capacity": 2
+          },
+          "Survey f64": {
+            "segments_m": [
+              [
+                100000000,
+                0,
+                100000000,
+                0.002
+              ],
+              [
+                100000000.001,
+                0,
+                100000000.001,
+                0.002
+              ]
+            ],
+            "queries_m": [
+              [
+                100000000.0001,
+                0.0007
+              ],
+              [
+                100000000.0008,
+                0.0012
+              ]
+            ],
+            "leaf_capacity": 1
+          }
+        }
+      },
+      "rust_command": "cargo run --manifest-path examples/showcase/Cargo.toml --bin rcmg-showcase-cli -- segment-distance-2d '<JSON>'",
+      "title_en": "2D boundary clearance and f64",
+      "binding_source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/runtime.rs"
+      },
+      "kernel_sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-spatial/src/segment_index/query.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-geometry/src/segment/metric2.rs"
+        }
+      ],
+      "rustdoc_paths": [
+        "algorithmic/spatial/struct.SegmentIndex2.html",
+        "algorithmic/spatial/ports_2d/trait.NearestSegmentDistance2D.html"
+      ],
+      "structure_ids": [
+        "bounds.segment_bvh_2d"
+      ],
+      "navigation_group": "spatial"
+    },
+    {
+      "id": "showcase-inner-boundary-assignment",
+      "title": "材料孔与点边界的原身份归属",
+      "category": "geometry",
+      "kind": "web_lab",
+      "source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/cases/inner_boundary.rs"
+      },
+      "source_present": true,
+      "entry_selector": "inner-boundary-assignment",
+      "modules": [
+        "rcmg-topo"
+      ],
+      "support_modules": [
+        "rcmg-core",
+        "rcmg-surface"
+      ],
+      "visual_url": "labs.html#showcase-inner-boundary-assignment",
+      "checks": {
+        "rust_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/cad-common-local-20261205.json"
+            }
+          ],
+          "build_ref": "cad-common-local-20261205",
+          "scope": "本片117消费者231预设/936随机原生-WASM一致；新距离及原身份内边界各2独立原生断言通过，strict零警告。网页及公开部署另验，性能中位仍约12%回退，未整体关闭。"
+        },
+        "rust_native": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/cad-common-local-20261205.json"
+            }
+          ],
+          "build_ref": "cad-common-local-20261205",
+          "scope": "本片117消费者231预设/936随机原生-WASM一致；新距离及原身份内边界各2独立原生断言通过，strict零警告。网页及公开部署另验，性能中位仍约12%回退，未整体关闭。"
+        },
+        "wasm_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/cad-common-local-20261205.json"
+            }
+          ],
+          "build_ref": "cad-common-local-20261205",
+          "scope": "本片117消费者231预设/936随机原生-WASM一致；新距离及原身份内边界各2独立原生断言通过，strict零警告。网页及公开部署另验，性能中位仍约12%回退，未整体关闭。"
+        },
+        "wasm_run": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/cad-common-local-20261205.json"
+            }
+          ],
+          "build_ref": "cad-common-local-20261205",
+          "scope": "本片117消费者231预设/936随机原生-WASM一致；新距离及原身份内边界各2独立原生断言通过，strict零警告。网页及公开部署另验，性能中位仍约12%回退，未整体关闭。"
+        },
+        "visual_interaction": {
+          "status": "not_verified",
+          "scope": "本轮新增原身份内边界消费者；原生/WASM/公开页面分别验收。",
+          "evidence": []
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "scope": "本轮新增原身份内边界消费者；原生/WASM/公开页面分别验收。",
+          "evidence": []
+        }
+      },
+      "description": "直接查询原BRep的内边界：材料孔与已声明平面点记录分别保留身份，归属容差带拒绝歧义。 / Preserve native loop and vertex identities across material and declared point boundaries.",
+      "units": "世界源数据m；native UV无量纲 / world source m; dimensionless native UV",
+      "web_adaptation": "同一Topo原核完成投影与归属；网页只绘制原参数域和显示回执。",
+      "capability_ids": [
+        "BRepTopology",
+        "TopologyAlgorithms"
+      ],
+      "runtime": {
+        "kind": "showcase",
+        "case_id": "inner-boundary-assignment",
+        "presets": {
+          "Hole + point / 材料孔与点": {
+            "point_uv": [
+              0.35,
+              0.5
+            ],
+            "separator_uv": [
+              0.1,
+              0.1,
+              1.2,
+              0.9
+            ],
+            "world_scale_m": 1,
+            "skew": 0,
+            "mirror_u": false
+          },
+          "Hole only / 仅材料孔": {
+            "point_uv": [
+              0.35,
+              0.5
+            ],
+            "separator_uv": [
+              0.75,
+              0.2,
+              1.2,
+              0.8
+            ],
+            "world_scale_m": 1,
+            "skew": 0,
+            "mirror_u": false
+          },
+          "Skew + mirror / 斜交反射": {
+            "point_uv": [
+              0.35,
+              0.5
+            ],
+            "separator_uv": [
+              0.1,
+              0.1,
+              1.2,
+              0.9
+            ],
+            "world_scale_m": 3,
+            "skew": 0.6,
+            "mirror_u": true
+          }
+        }
+      },
+      "rust_command": "cargo run --manifest-path examples/showcase/Cargo.toml --bin rcmg-showcase-cli -- inner-boundary-assignment '<JSON>'",
+      "title_en": "Material holes and point boundary identity",
+      "binding_source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/runtime.rs"
+      },
+      "kernel_sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-topo/src/pcurve_domain/inner_boundaries.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-topo/src/pcurve_domain/boundary_assignment.rs"
+        }
+      ],
+      "rustdoc_paths": [
+        "geometry/topology/pcurve_domain/enum.ParameterInnerBoundary.html",
+        "geometry/topology/pcurve_domain/fn.project_face_inner_boundaries.html",
+        "geometry/topology/pcurve_domain/fn.assign_face_inner_boundaries.html"
+      ],
+      "structure_ids": [],
+      "navigation_group": "modeling"
     }
   ],
   "library_checks": [
@@ -18951,6 +19290,17 @@
         {
           "root": "rcmg",
           "path": "docs/examples/evidence/direct-owners-20261205.json"
+        }
+      ]
+    },
+    {
+      "id": "cad-common-local-20261205",
+      "status": "passed",
+      "scope": "本片本地117消费者231预设/936随机原生-WASM、13实际CLI/MCP及Owner/宿主/案例strict通过。网页/线上另验，性能中位仍约12%回退，不是全库完成声明。",
+      "evidence": [
+        {
+          "root": "rcmg",
+          "path": "docs/examples/evidence/cad-common-local-20261205.json"
         }
       ]
     }

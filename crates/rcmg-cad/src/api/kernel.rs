@@ -3,7 +3,7 @@
 /// B-Rep 数据结构、缝合、重建与诊断。
 pub mod topology {
     pub use crate::brep::*;
-    pub use crate::exact_brep_diagnostics::*;
+    // 基础拓扑健康查询直接使用rcmg_topo::diagnostics。
     pub use crate::exact_brep_merge::*;
     pub use crate::exact_brep_sewing::*;
     pub use crate::exact_face_delete_heal::*;

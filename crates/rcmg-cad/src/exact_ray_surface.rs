@@ -75,9 +75,9 @@ pub enum ExactRaySurfaceError {
     /// 解析曲面参数恢复失败。
     Parameterization {
         /// 曲面表示类型。
-        surface: crate::exact_brep_diagnostics::ExactSurfaceKind,
+        surface: rcmg_topo::diagnostics::ExactSurfaceKind,
         /// 程序化曲面的母线类型。
-        profile: Option<crate::exact_brep_diagnostics::ExactCurveKind>,
+        profile: Option<rcmg_topo::diagnostics::ExactCurveKind>,
         /// 命中点的 IEEE 754 位模式。
         point_bits: [u32; 3],
         /// 参数恢复错误。
@@ -185,24 +185,21 @@ pub fn intersect_ray_analytic_surface(
     let mut hits = Vec::with_capacity(parameters.len());
     for parameter in parameters {
         let point = ray.at(parameter);
-        let (uv, normal) = ExactAnalyticSurface::project_geometry(
-            surface,
-            point,
-            options.geometric_tolerance,
-        )
-        .map_err(|error| ExactRaySurfaceError::Parameterization {
-            surface: crate::exact_brep_diagnostics::surface_kind(surface),
-            profile: match surface {
-                SurfaceGeometry::CurveExtrusion { profile, .. }
-                | SurfaceGeometry::CurveRevolution { profile, .. }
-                | SurfaceGeometry::CurveSweep { profile, .. } => {
-                    Some(crate::exact_brep_diagnostics::curve_kind(profile))
-                }
-                _ => None,
-            },
-            point_bits: [point.x.to_bits(), point.y.to_bits(), point.z.to_bits()],
-            error,
-        })?;
+        let (uv, normal) =
+            ExactAnalyticSurface::project_geometry(surface, point, options.geometric_tolerance)
+                .map_err(|error| ExactRaySurfaceError::Parameterization {
+                    surface: rcmg_topo::diagnostics::surface_kind(surface),
+                    profile: match surface {
+                        SurfaceGeometry::CurveExtrusion { profile, .. }
+                        | SurfaceGeometry::CurveRevolution { profile, .. }
+                        | SurfaceGeometry::CurveSweep { profile, .. } => {
+                            Some(rcmg_topo::diagnostics::curve_kind(profile))
+                        }
+                        _ => None,
+                    },
+                    point_bits: [point.x.to_bits(), point.y.to_bits(), point.z.to_bits()],
+                    error,
+                })?;
         hits.push(ExactRaySurfaceHit {
             parameter,
             point,

@@ -15,7 +15,7 @@ pub mod drawing {
 
 /// B-Rep 完整性与几何诊断。
 pub mod diagnostics {
-    pub use crate::exact_brep_diagnostics::*;
+    // 基础拓扑健康查询直接使用rcmg_topo::diagnostics。
     pub use crate::exact_face_probe::*;
     pub use crate::exact_shell_classifier::*;
     pub use crate::exact_shell_nesting::*;

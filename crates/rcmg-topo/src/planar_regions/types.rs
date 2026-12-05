@@ -8,7 +8,8 @@ use rcmg_surface::PlaneSurface;
 pub struct PlanarBRepRegion {
     /// 真实外边界；保持原有向出现次序。
     pub outer: Vec<FaceSplitOccurrence>,
-    /// 全部真实孔洞；内嵌有界Face仍作为另一Region独立装配。
+    /// 全部内边界，包含材料孔及已有证书的退化点闭行走；后者不贡献平面孔面积。
+    /// 每条边/pcurve仍须保留并验证；内嵌有界Face仍作为另一Region独立装配。
     pub inner: Vec<Vec<FaceSplitOccurrence>>,
 }
 /// 每个区域实际采用的原生参数框和Face sense；不是临时改写既有Face。

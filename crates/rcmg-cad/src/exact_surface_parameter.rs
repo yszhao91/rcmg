@@ -4,7 +4,13 @@ extern crate alloc;
 
 use alloc::vec::Vec;
 use core::fmt;
-use rcmg_core::XYZ;
+use rcmg_core::{FloatScalar, XYZ};
+
+mod analytic;
+mod circular_extrusion;
+pub(crate) use analytic::widen;
+use analytic::{cross, dot, finite, magnitude, normalized, valid_axis, validate_tolerance};
+pub(crate) use circular_extrusion::project_circular_extrusion;
 use rcmg_surface::{
     ConicalSurface, CylindricalSurface, PlaneSurface, SphericalSurface, ToroidalSurface,
     project_point_to_surface,
@@ -30,17 +36,17 @@ use surface_geometry::{certify_projection, project_offset_geometry};
 
 /// 支持闭式投影的解析曲面。
 #[derive(Debug, Clone, Copy, PartialEq)]
-pub enum ExactAnalyticSurface {
+pub enum ExactAnalyticSurface<T: FloatScalar = f32> {
     /// 平面，参数为自身 U、V 基坐标。
-    Plane(PlaneSurface<f32>),
+    Plane(PlaneSurface<T>),
     /// 圆柱面，参数为环向角和轴向距离。
-    Cylinder(CylindricalSurface<f32>),
+    Cylinder(CylindricalSurface<T>),
     /// 双圆锥面，参数为环向角和轴向距离。
-    Cone(ConicalSurface<f32>),
+    Cone(ConicalSurface<T>),
     /// 球面，参数为经度和纬度。
-    Sphere(SphericalSurface<f32>),
+    Sphere(SphericalSurface<T>),
     /// 环面，参数为主角和管道角。
-    Torus(ToroidalSurface<f32>),
+    Torus(ToroidalSurface<T>),
 }
 
 impl ExactAnalyticSurface {
@@ -108,95 +114,6 @@ impl ExactAnalyticSurface {
         }
     }
 
-    /// 在原生参数坐标处求值。
-    pub fn evaluate(&self, uv: [f32; 2]) -> XYZ<f32> {
-        match self {
-            Self::Plane(surface) => surface.evaluate(uv[0], uv[1]),
-            Self::Cylinder(surface) => surface.evaluate(uv[0], uv[1]),
-            Self::Cone(surface) => surface.evaluate(uv[0], uv[1]),
-            Self::Sphere(surface) => surface.evaluate(uv[0], uv[1]),
-            Self::Torus(surface) => surface.evaluate(uv[0], uv[1]),
-        }
-    }
-
-    /// 把三维曲面点投影为原生参数坐标。
-    pub fn project(
-        &self,
-        point: XYZ<f32>,
-        tolerance: f32,
-    ) -> Result<[f32; 2], ExactSurfaceParameterError> {
-        validate_tolerance(tolerance)?;
-        if !finite(point) {
-            return Err(ExactSurfaceParameterError::NonFiniteGeometry);
-        }
-        match self {
-            Self::Plane(surface) => {
-                let delta = point - surface.origin;
-                let uu = dot(surface.u_axis, surface.u_axis);
-                let uv = dot(surface.u_axis, surface.v_axis);
-                let vv = dot(surface.v_axis, surface.v_axis);
-                let determinant = uu * vv - uv * uv;
-                if determinant.abs() <= tolerance {
-                    return Err(ExactSurfaceParameterError::DegenerateAxis);
-                }
-                let du = dot(delta, surface.u_axis);
-                let dv = dot(delta, surface.v_axis);
-                Ok([
-                    (du * vv - dv * uv) / determinant,
-                    (dv * uu - du * uv) / determinant,
-                ])
-            }
-            Self::Cylinder(surface) => {
-                let axis = valid_axis(surface.axis, tolerance)?;
-                let (u_axis, v_axis) = frame(axis);
-                let delta = point - surface.origin;
-                let axial = dot(delta, axis);
-                let radial = delta - axis * axial;
-                if magnitude(radial) <= tolerance {
-                    return Err(ExactSurfaceParameterError::ParameterSingularity);
-                }
-                Ok([dot(radial, v_axis).atan2(dot(radial, u_axis)), axial])
-            }
-            Self::Cone(surface) => {
-                let axis = valid_axis(surface.axis, tolerance)?;
-                let (u_axis, v_axis) = frame(axis);
-                let delta = point - surface.apex;
-                let axial = dot(delta, axis);
-                let radial = delta - axis * axial;
-                if magnitude(radial) <= tolerance {
-                    return Err(ExactSurfaceParameterError::ParameterSingularity);
-                }
-                Ok([dot(radial, v_axis).atan2(dot(radial, u_axis)), axial])
-            }
-            Self::Sphere(surface) => {
-                validate_radius(surface.radius)?;
-                let direction = point - surface.center;
-                let length = magnitude(direction);
-                if length <= tolerance {
-                    return Err(ExactSurfaceParameterError::ParameterSingularity);
-                }
-                let unit = direction / length;
-                Ok([unit.y.atan2(unit.x), unit.z.clamp(-1.0, 1.0).asin()])
-            }
-            Self::Torus(surface) => {
-                validate_radius(surface.major_radius)?;
-                validate_radius(surface.minor_radius)?;
-                let axis = valid_axis(surface.axis, tolerance)?;
-                let (u_axis, v_axis) = frame(axis);
-                let delta = point - surface.center;
-                let height = dot(delta, axis);
-                let radial = delta - axis * height;
-                let radial_length = magnitude(radial);
-                if radial_length <= tolerance {
-                    return Err(ExactSurfaceParameterError::ParameterSingularity);
-                }
-                let u = dot(radial, v_axis).atan2(dot(radial, u_axis));
-                let v = height.atan2(radial_length - surface.major_radius);
-                Ok([u, v])
-            }
-        }
-    }
-
     /// 按原始 B-Rep 曲面的 p-curve 契约返回参数和几何法向。
     ///
     /// 标准圆柱使用物理轴向距离，而 `CurveExtrusion` 的第二参数固定为
@@ -232,26 +149,14 @@ impl ExactAnalyticSurface {
             && let Some((center, normal, reference_direction, _, _, _)) =
                 circular_extrusion_profile(profile)
         {
-            let axis = valid_axis(normal, tolerance)?;
-            let reference = reference_direction - axis * dot(reference_direction, axis);
-            if magnitude(reference) <= tolerance {
-                return Err(ExactSurfaceParameterError::DegenerateAxis);
-            }
-            let reference = normalized(reference);
-            let tangent = cross(axis, reference);
-            let delta = point - center;
-            let denominator = dot(*direction, *direction);
-            if denominator <= tolerance * tolerance {
-                return Err(ExactSurfaceParameterError::DegenerateAxis);
-            }
-            let v = dot(delta, *direction) / denominator;
-            let radial = delta - *direction * v;
-            if magnitude(radial) <= tolerance {
-                return Err(ExactSurfaceParameterError::ParameterSingularity);
-            }
-            let u = dot(radial, tangent).atan2(dot(radial, reference));
-            let normal = normalized(radial) * dot(axis, *direction).signum();
-            return Ok(([u, v], normal));
+            return project_circular_extrusion(
+                center,
+                normal,
+                reference_direction,
+                *direction,
+                point,
+                tolerance,
+            );
         }
         if let SurfaceGeometry::CurveExtrusion { profile, direction } = surface {
             return crate::exact_curve_extrusion_parameter::project(
@@ -312,67 +217,6 @@ impl fmt::Display for ExactSurfaceParameterError {
     }
 }
 
-/// 判断 B-Rep 曲面是否由统一反参数化入口支持。
-fn validate_tolerance(tolerance: f32) -> Result<(), ExactSurfaceParameterError> {
-    if tolerance.is_finite() && tolerance > 0.0 {
-        Ok(())
-    } else {
-        Err(ExactSurfaceParameterError::InvalidTolerance)
-    }
-}
-
-fn validate_radius(radius: f32) -> Result<(), ExactSurfaceParameterError> {
-    if radius.is_finite() && radius > 0.0 {
-        Ok(())
-    } else {
-        Err(ExactSurfaceParameterError::InvalidRadius)
-    }
-}
-
-fn valid_axis(axis: XYZ<f32>, tolerance: f32) -> Result<XYZ<f32>, ExactSurfaceParameterError> {
-    if !finite(axis) {
-        return Err(ExactSurfaceParameterError::NonFiniteGeometry);
-    }
-    if magnitude(axis) <= tolerance {
-        return Err(ExactSurfaceParameterError::DegenerateAxis);
-    }
-    Ok(normalized(axis))
-}
-
-fn frame(axis: XYZ<f32>) -> (XYZ<f32>, XYZ<f32>) {
-    let reference = if axis.x.abs() > 0.9 {
-        XYZ::new(0.0, 1.0, 0.0)
-    } else {
-        XYZ::new(1.0, 0.0, 0.0)
-    };
-    let u = normalized(reference - axis * dot(reference, axis));
-    (u, cross(axis, u))
-}
-
-fn finite(value: XYZ<f32>) -> bool {
-    value.x.is_finite() && value.y.is_finite() && value.z.is_finite()
-}
-
-fn normalized(value: XYZ<f32>) -> XYZ<f32> {
-    value / magnitude(value)
-}
-
-fn magnitude(value: XYZ<f32>) -> f32 {
-    dot(value, value).sqrt()
-}
-
-fn dot(a: XYZ<f32>, b: XYZ<f32>) -> f32 {
-    a.x * b.x + a.y * b.y + a.z * b.z
-}
-
-fn cross(a: XYZ<f32>, b: XYZ<f32>) -> XYZ<f32> {
-    XYZ::new(
-        a.y * b.z - a.z * b.y,
-        a.z * b.x - a.x * b.z,
-        a.x * b.y - a.y * b.x,
-    )
-}
-
 /// 识别圆弧沿自身法向拉伸形成的解析圆柱支撑面。
 ///
 /// 返回的圆柱使用原生角度/轴向距离参数；原 `CurveExtrusion` 仍保留在拓扑中，
@@ -414,7 +258,9 @@ fn recognize_circular_arc_extrusion(
 
 type CircularExtrusionProfile = (XYZ<f32>, XYZ<f32>, XYZ<f32>, f32, f32, f32);
 
-fn circular_extrusion_profile(profile: &CurveGeometry) -> Option<CircularExtrusionProfile> {
+pub(crate) fn circular_extrusion_profile(
+    profile: &CurveGeometry,
+) -> Option<CircularExtrusionProfile> {
     match profile {
         CurveGeometry::Arc {
             center,

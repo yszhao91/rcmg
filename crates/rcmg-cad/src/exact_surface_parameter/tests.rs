@@ -8,6 +8,46 @@ use super::{
 };
 
 #[test]
+fn native_f64_plane_keeps_survey_micro_distance_and_nonunit_parameters() {
+    let origin = XYZ::new(100_000_000.0_f64, 0.0, 0.0);
+    let surface = ExactAnalyticSurface::Plane(PlaneSurface {
+        origin,
+        u_axis: XYZ::new(2.0, 0.0, 0.0),
+        v_axis: XYZ::new(1.0, 3.0, 0.0),
+    });
+    let point = XYZ::new(origin.x + 0.0002, 0.0003, 0.0);
+    let uv = surface.project(point, 1e-12).unwrap();
+    assert!((uv[1] - 0.0001).abs() < 1e-15);
+    assert!((uv[0] - ((point.x - origin.x) - 0.0001) / 2.0).abs() < 1e-15);
+    assert!((surface.evaluate(uv) - point).length() < 1e-12);
+    assert!(uv[0] > 0.0);
+}
+
+#[test]
+fn widened_analytic_surfaces_keep_native_frames_and_stored_sphere_axes() {
+    let axis = XYZ::new(0.9_f32, (1.0 - 0.9_f32.powi(2)).sqrt(), 0.0);
+    let cylinder = ExactAnalyticSurface::Cylinder(rcmg_surface::CylindricalSurface {
+        origin: XYZ::ZERO,
+        axis,
+        radius: 5.0,
+    });
+    let sphere = ExactAnalyticSurface::Sphere(
+        rcmg_surface::SphericalSurface::from_frame(XYZ::new(68.0, 12.0, 8.0), 5.0, XYZ::Y, XYZ::X)
+            .unwrap(),
+    );
+    for surface in [cylinder, sphere] {
+        let expected = [0.2_f32, 0.3];
+        let point = surface.evaluate(expected);
+        let native = surface.project(point, 1e-7).unwrap();
+        let wide = surface.to_f64().project(super::widen(point), 1e-7).unwrap();
+        for i in 0..2 {
+            assert!((native[i] - expected[i]).abs() < 2e-6, "{native:?}");
+            assert!((wide[i] - f64::from(expected[i])).abs() < 2e-6, "{wide:?}");
+        }
+    }
+}
+
+#[test]
 fn planar_offset_surface_keeps_analytic_plane_ray_and_projection_support() {
     let surface = SurfaceGeometry::Offset {
         base: Box::new(SurfaceGeometry::Plane(PlaneSurface::xy())),

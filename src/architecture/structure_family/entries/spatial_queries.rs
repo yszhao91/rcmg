@@ -68,7 +68,8 @@ pub(super) const SPATIAL_APPROXIMATE_NEAREST: F = f!(
     M::Planned,
     SPATIAL_CATALOG,
     Partial,
-    &[C::Nearest, C::KNearest],
+    // Radius同属区域查询语义；近似质量仍沿该族的recall/预算合同，不升级精确性。
+    &[C::Nearest, C::KNearest, C::BoundsRange],
     &[
         "HNSW",
         "LSH",
@@ -96,6 +97,7 @@ pub(super) const SPATIAL_REGION_TREE: F = f!(
         C::PointLocation,
         C::IncrementalInsert,
         C::IncrementalRemove,
+        C::OutOfCoreAccess,
     ],
     &[
         "R-Tree",

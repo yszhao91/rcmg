@@ -11,7 +11,13 @@ pub(super) const SPATIAL_VOXEL_FIELD: F = f!(
     M::Planned,
     SPATIAL_CATALOG,
     Partial,
-    &[C::BoundsRange, C::PointLocation, C::OutOfCoreAccess],
+    // SVO/DAG规划的射线能力必须在原族合同中可表达；不升级已有体素后端。
+    &[
+        C::BoundsRange,
+        C::RayCast,
+        C::PointLocation,
+        C::OutOfCoreAccess,
+    ],
     &[
         "Sparse Voxel Octree",
         "Voxel DAG",
@@ -60,7 +66,12 @@ pub(super) const SPATIAL_SPACE_PARTITION: F = f!(
     M::Partial,
     SPATIAL_CATALOG,
     Registered,
-    &[C::BoundsRange, C::RayCast, C::PointLocation],
+    &[
+        C::BoundsRange,
+        C::RayCast,
+        C::PointLocation,
+        C::OutOfCoreAccess,
+    ],
     &["Plane BSP", "Triangle BSP", "Solid BSP", "Cell/Portal"],
     "剖切、布尔分类、可见性、分区加载",
 );

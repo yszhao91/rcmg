@@ -67,6 +67,7 @@ impl<T: Scalar> Box2<T> {
     }
 
     /// 包含点，包括边界。
+    #[inline(always)]
     pub fn contains(&self, point: &Point2<T>) -> bool {
         point.inner.x >= self.min.inner.x
             && point.inner.x <= self.max.inner.x
@@ -128,10 +129,21 @@ impl<T: Scalar> Box2<T> {
     }
 
     /// 离给定点最近的盒内点。
+    #[inline(always)]
     pub fn closest_point(&self, point: &Point2<T>) -> Point2<T> {
         Point2::new(
             point.x().max(self.min.x()).min(self.max.x()),
             point.y().max(self.min.y()).min(self.max.y()),
         )
+    }
+
+    /// 浮点点到闭包围盒的平方距离；坐标为m时返回m²，盒内为零。
+    /// 沿Point2浮点度量合同，中间差/平方/和须可表示；不隐式推广到无符号减法。
+    #[inline(always)]
+    pub fn distance_squared_to_point(&self, point: &Point2<T>) -> T
+    where
+        T: rcmg_core::FloatScalar,
+    {
+        point.distance_squared(&self.closest_point(point))
     }
 }

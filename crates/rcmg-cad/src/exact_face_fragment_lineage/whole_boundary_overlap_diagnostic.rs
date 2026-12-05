@@ -6,10 +6,10 @@ use alloc::{string::String, vec::Vec};
 use rcmg_topo::{EdgeId, FaceId};
 
 use super::ParametricCurve2DKind;
-use crate::exact_brep_diagnostics::ExactCurveKind;
 use crate::{
     IntersectionEdgeId, IntersectionFaceRef, IntersectionParentEdgeId, IntersectionStrandId,
 };
+use rcmg_topo::diagnostics::ExactCurveKind;
 
 /// 整段边界候选未获得证书的确定性规则。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

@@ -21,11 +21,20 @@ pub(super) fn tessellate_with_boundary_and_sources<P: PolygonBoundaryPolicy, E>(
 ) -> Result<Vec<polygon::SourceTriangle>, TessellationWorkError<E>> {
     let sampling_trace = rcmg_core::diagnostics::stage("topo-plane-sampling");
     let outer = sample_loop_with_edges::<P, E>(brep, face.outer_loop, options, work)?;
-    let holes = face
-        .inner_loops
-        .iter()
-        .map(|id| sample_loop_with_edges::<P, E>(brep, *id, options, work))
-        .collect::<Result<Vec<_>, _>>()?;
+    let mut holes = Vec::new();
+    for &id in &face.inner_loops {
+        let boundary = brep
+            .get_loop(id)
+            .ok_or(TessellationError::InvalidTopology("内环不存在"))?;
+        // 原边数量计入只读预检工作；停止必须先于边界资格与采样，不能吞取消。
+        work::charge(work, Some(face.id), boundary.edges.len())?;
+        if crate::pcurve_domain::collapsed_boundary::planar_loop_anchor(brep, face.id, id)
+            .map_err(TessellationError::ParameterDomain)?
+            .is_none()
+        {
+            holes.push(sample_loop_with_edges::<P, E>(brep, id, options, work)?);
+        }
+    }
     drop(sampling_trace);
     if rcmg_core::diagnostics::timing_enabled() {
         rcmg_core::diagnostics::data(format_args!(

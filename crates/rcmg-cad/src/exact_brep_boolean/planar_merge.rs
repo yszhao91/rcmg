@@ -24,6 +24,16 @@ impl PlanarBRepProjection for Projection {
     fn parameter_tolerance(&mut self, plane: PlaneSurface<f32>) -> Result<f32, Self::Error> {
         crate::exact_planar_pcurve::PlanarCoordinates::try_new(plane, self.0)?.parameter_tolerance()
     }
+    fn reframe(
+        &mut self,
+        curve: &ParametricCurve2D,
+        source: PlaneSurface<f32>,
+        target: PlaneSurface<f32>,
+    ) -> Result<ParametricCurve2D, Self::Error> {
+        crate::exact_planar_pcurve::PlanarCoordinates::try_new(target, self.0)?
+            .frame_map(source)?
+            .curve(curve)
+    }
 }
 
 pub(super) fn apply(

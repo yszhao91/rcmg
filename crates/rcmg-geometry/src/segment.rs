@@ -49,13 +49,13 @@ impl<T: Scalar> Segment2<T> {
     }
 
     /// 获取方向向量（未归一化）
-    #[inline]
+    #[inline(always)]
     pub fn direction(&self) -> Vec2<T> {
         self.end - self.start
     }
 
     /// 长度的平方
-    #[inline]
+    #[inline(always)]
     pub fn length_squared(&self) -> T {
         self.start.distance_squared(&self.end)
     }
@@ -69,7 +69,7 @@ impl<T: Scalar> Segment2<T> {
     /// 获取线段上参数为 t 的点
     ///
     /// t = 0 返回起点，t = 1 返回终点
-    #[inline]
+    #[inline(always)]
     pub fn point_at(&self, t: T) -> Point2<T>
     where
         T: FloatScalar,
@@ -81,54 +81,6 @@ impl<T: Scalar> Segment2<T> {
     #[inline]
     pub fn reversed(&self) -> Self {
         Self::new(self.end, self.start)
-    }
-}
-
-// 浮点数专用方法
-impl<T: FloatScalar> Segment2<T> {
-    /// 长度
-    #[inline]
-    pub fn length(&self) -> T {
-        self.start.distance(&self.end)
-    }
-
-    /// 获取单位方向向量
-    #[inline]
-    pub fn unit_direction(&self) -> Vec2<T> {
-        self.direction().normalize()
-    }
-
-    /// 计算点到线段的最近点
-    #[inline]
-    pub fn closest_point(&self, p: &Point2<T>) -> Point2<T> {
-        let v = self.direction();
-        let w = *p - self.start;
-
-        let c1 = w.dot(v);
-        if c1 <= T::ZERO {
-            return self.start;
-        }
-
-        let c2 = v.dot(v);
-        if c1 >= c2 {
-            return self.end;
-        }
-
-        let t = c1 / c2;
-        self.point_at(t)
-    }
-
-    /// 计算点到线段的距离
-    #[inline]
-    pub fn distance_to_point(&self, p: &Point2<T>) -> T {
-        let closest = self.closest_point(p);
-        p.distance(&closest)
-    }
-
-    /// 判断点是否在线段上（带容差）
-    #[inline]
-    pub fn contains_point(&self, p: &Point2<T>, epsilon: T) -> bool {
-        self.distance_to_point(p) < epsilon
     }
 }
 
@@ -293,3 +245,5 @@ impl<T: FloatScalar> Segment3<T> {
 
 #[cfg(test)]
 mod tests;
+
+mod metric2;

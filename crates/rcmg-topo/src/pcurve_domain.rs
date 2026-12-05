@@ -5,13 +5,21 @@ extern crate alloc;
 use alloc::vec::Vec;
 use core::fmt;
 
-use crate::{BRepTopology, EdgeOrientation, FaceId, PCurveError, ParametricCurve2D};
+use crate::{PCurveError, ParametricCurve2D};
 
 mod tessellation;
 use tessellation::{resolved_options, tessellate_loop};
 
+pub(crate) mod collapsed_boundary;
+mod inner_boundaries;
+mod topology;
+pub use inner_boundaries::{ParameterInnerBoundary, project_face_inner_boundaries};
+mod boundary_assignment;
+pub use boundary_assignment::{ParameterBoundaryAssignmentError, assign_face_inner_boundaries};
+
 mod boundary_roles;
 pub use boundary_roles::connected_parameter_outer_boundary;
+pub(crate) use boundary_roles::connected_parameter_outer_boundary_view;
 mod classifier;
 use classifier::ParameterLoopClassifier;
 mod prepared_loop;
@@ -83,29 +91,12 @@ impl ExactParameterLoop {
 pub struct ExactParameterFaceDomain {
     /// 外边界环。
     pub outer: ExactParameterLoop,
-    /// 孔洞边界环。
+    /// 材料参数孔；平面已有退化点闭行走保留于原拓扑，不作为此投影的面积孔。
+    /// 曲面极点/周期边界仍按原生参数域处理，不套用平面规则。
     pub holes: Vec<ExactParameterLoop>,
 }
 
 impl ExactParameterFaceDomain {
-    /// 从 B-Rep 面的全部 p-curve 关联构造参数面域。
-    pub fn from_topology(
-        topology: &BRepTopology,
-        face_id: FaceId,
-    ) -> Result<Self, PCurveDomainError> {
-        let face = topology
-            .faces
-            .get(face_id.0)
-            .ok_or(PCurveDomainError::InvalidTopology)?;
-        let outer = collect_loop(topology, face_id, face.outer_loop)?;
-        let holes = face
-            .inner_loops
-            .iter()
-            .map(|loop_id| collect_loop(topology, face_id, *loop_id))
-            .collect::<Result<Vec<_>, _>>()?;
-        Ok(Self { outer, holes })
-    }
-
     /// 按指定误差预算生成可重复使用的参数域分类器。
     pub fn tessellate(
         &self,
@@ -402,36 +393,6 @@ impl fmt::Display for PCurveDomainError {
         };
         formatter.write_str(message)
     }
-}
-
-fn collect_loop(
-    topology: &BRepTopology,
-    face_id: FaceId,
-    loop_id: crate::LoopId,
-) -> Result<ExactParameterLoop, PCurveDomainError> {
-    let loop_item = topology
-        .loops
-        .get(loop_id.0)
-        .ok_or(PCurveDomainError::InvalidTopology)?;
-    let segments = loop_item
-        .edges
-        .iter()
-        .enumerate()
-        .map(|(edge_index, occurrence)| {
-            let pcurve = topology
-                .pcurve(face_id, loop_id, edge_index)
-                .ok_or(PCurveDomainError::MissingPCurve)?;
-            Ok(OrientedPCurveSegment {
-                curve: pcurve.curve.clone(),
-                parameter_range: pcurve.parameter_range,
-                reversed: occurrence.orientation == EdgeOrientation::Reversed,
-            })
-        })
-        .collect::<Result<Vec<_>, _>>()?;
-    if segments.is_empty() {
-        return Err(PCurveDomainError::InvalidTopology);
-    }
-    Ok(ExactParameterLoop { segments })
 }
 
 fn classify_loop(point: [f32; 2], boundary: &[[f32; 2]], tolerance: f32) -> ParameterFaceLocation {

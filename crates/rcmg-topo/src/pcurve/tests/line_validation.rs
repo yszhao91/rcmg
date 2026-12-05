@@ -91,11 +91,31 @@ fn valid_parameter_support_does_not_claim_world_endpoint_separation() {
 }
 
 #[test]
-fn ellipse_threshold_policy_is_unchanged_by_the_line_fix() {
-    let ellipse = ParametricCurve2D::EllipseArc {
-        center: [0.; 2],
-        axis_u: [0.0001, 0.],
-        axis_v: [0., 1.],
-    };
-    assert_eq!(ellipse.validate(), Err(PCurveError::DegenerateAxis));
+fn ellipse_axes_have_no_unrelated_world_length_floor_and_invalid_axes_still_fail() {
+    // UV轴不是统一的世界长度；无量纲EPS平方不能否决可表示的非零轴。
+    for scale in [1e-4, 1e-10, 1e-30, f32::MIN_POSITIVE] {
+        let ellipse = ParametricCurve2D::EllipseArc {
+            center: [0.; 2],
+            axis_u: [scale, 0.],
+            axis_v: [0., 1.],
+        };
+        assert_eq!(ellipse.validate(), Ok(()));
+        assert_eq!(ellipse.evaluate(0.0), Ok([scale, 0.0]));
+    }
+    for axis in [[0.0; 2], [-0.0; 2]] {
+        let ellipse = ParametricCurve2D::EllipseArc {
+            center: [0.; 2],
+            axis_u: axis,
+            axis_v: [0., 1.],
+        };
+        assert_eq!(ellipse.validate(), Err(PCurveError::DegenerateAxis));
+    }
+    for value in [f32::NAN, f32::INFINITY] {
+        let ellipse = ParametricCurve2D::EllipseArc {
+            center: [0.; 2],
+            axis_u: [value, 0.],
+            axis_v: [0., 1.],
+        };
+        assert_eq!(ellipse.validate(), Err(PCurveError::NonFiniteData));
+    }
 }

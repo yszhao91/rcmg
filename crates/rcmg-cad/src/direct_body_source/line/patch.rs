@@ -108,7 +108,6 @@ fn prepare(
         decoded,
         face,
         plane,
-        domain,
         domain_options,
         loose,
         parameter_tolerance,
@@ -118,7 +117,6 @@ fn prepare(
         decoded,
         face_domain: Some(FaceDomain {
             face,
-            domain,
             domain_options,
         }),
         plane,

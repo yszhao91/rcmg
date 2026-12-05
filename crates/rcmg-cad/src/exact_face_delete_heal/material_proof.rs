@@ -163,6 +163,9 @@ fn bounds_for_edges(
 
 fn tessellation_error_message(error: TessellationError) -> String {
     match error {
+        TessellationError::ParameterDomain(source) => {
+            alloc::format!("材料证明网格化参数域无效: {source}")
+        }
         TessellationError::PrecisionLimit => {
             "材料证明网格化在细分上限或参数分辨率内未满足几何误差目标".into()
         }

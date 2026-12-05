@@ -7,6 +7,7 @@ use rcmg_geometry::point_distance::{PointDistanceRelation, classify_point_distan
 use rcmg_topo::{BRepEdge, BRepTopology, CurveGeometry, EdgeId, EdgeSplitPoint, VertexId};
 
 use super::super::{CertifiedBoundaryReuse, FaceFragmentLineageError};
+mod diagnostic;
 
 pub(super) type Plans = Vec<(EdgeId, Vec<EdgeSplitPoint>)>;
 
@@ -56,7 +57,13 @@ pub(super) fn parameter_endpoint(
 ) -> Result<Option<VertexId>, FaceFragmentLineageError> {
     let (a, b) = edge.parameter_range;
     if !parameter.is_finite() || !a.is_finite() || !b.is_finite() || a == b {
-        return Err(FaceFragmentLineageError::InvalidInput);
+        return Err(diagnostic::invalid(
+            edge,
+            parameter,
+            tolerance,
+            "invalid-native-range",
+            None,
+        ));
     }
     let point = rcmg_topo::evaluate_curve(&edge.curve, parameter);
     let relation = |at| {
@@ -75,7 +82,13 @@ pub(super) fn parameter_endpoint(
     }
     // 非精确参数须先排除任一端未知，才能证明唯一端点；不能把未知当Outside。
     if start == PointDistanceRelation::Uncertain || end == PointDistanceRelation::Uncertain {
-        return Err(FaceFragmentLineageError::InvalidInput);
+        return Err(diagnostic::invalid(
+            edge,
+            parameter,
+            tolerance,
+            "uncertain-point-distance",
+            Some([start, end]),
+        ));
     }
     let affine = matches!(&edge.curve, CurveGeometry::Line { .. });
     // 非仿射曲线保原16ULP参数近端合同，空间回到同坐标不证明到达拓扑端点。
@@ -85,7 +98,13 @@ pub(super) fn parameter_endpoint(
     let first = start == within && (affine || near(a));
     let last = end == within && (affine || near(b));
     if first && last && edge.start_vertex != edge.end_vertex {
-        return Err(FaceFragmentLineageError::InvalidInput);
+        return Err(diagnostic::invalid(
+            edge,
+            parameter,
+            tolerance,
+            "both-distinct-endpoints",
+            Some([start, end]),
+        ));
     }
     if first || last {
         return Ok(Some(if first {
@@ -95,10 +114,22 @@ pub(super) fn parameter_endpoint(
         }));
     }
     if start == within || end == within {
-        return Err(FaceFragmentLineageError::InvalidInput);
+        return Err(diagnostic::invalid(
+            edge,
+            parameter,
+            tolerance,
+            "spatially-near-nonnative-parameter",
+            Some([start, end]),
+        ));
     }
     if parameter <= a.min(b) || parameter >= a.max(b) {
-        return Err(FaceFragmentLineageError::InvalidInput);
+        return Err(diagnostic::invalid(
+            edge,
+            parameter,
+            tolerance,
+            "outside-native-range",
+            Some([start, end]),
+        ));
     }
     Ok(None)
 }

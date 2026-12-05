@@ -51,6 +51,7 @@ mod voxel_field;
 /// 完整空间结构路线图；顺序保持原目录，规划不表示可调用实现。
 pub const SPATIAL_STRUCTURE_CATALOG: &[SpatialStructureDescriptor] = &[
     bounds_hierarchy::BOUNDS_BVH,
+    bounds_hierarchy::BOUNDS_SEGMENT_BVH_2D,
     bounds_hierarchy::BOUNDS_WIDE_BVH,
     bounds_hierarchy::BOUNDS_LBVH,
     bounds_hierarchy::BOUNDS_BIH,

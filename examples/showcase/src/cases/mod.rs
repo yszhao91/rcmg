@@ -5,6 +5,7 @@ mod domains;
 mod exact_boolean;
 mod geometric;
 mod geometry;
+mod inner_boundary;
 mod modeling;
 mod numerics;
 mod path_stationing;
@@ -12,6 +13,7 @@ mod physics_data;
 mod procedural;
 mod project_plate;
 mod ray_batch;
+mod segment_distance;
 mod solids;
 mod spatial;
 mod structures;
@@ -30,6 +32,8 @@ pub fn run(id: &str, input: &Value) -> Result<Output, String> {
         "noise-field" => procedural::noise(input),
         "noise-texture" => procedural::noise_texture(input),
         "graph-path" => procedural::graph(input),
+        "segment-distance-2d" => segment_distance::run(input),
+        "inner-boundary-assignment" => inner_boundary::run(input),
         "curve-segment" => direct_owners::curve(input),
         "railway-track" => direct_owners::railway(input),
         "polyline-stationing" => path_stationing::run(input),

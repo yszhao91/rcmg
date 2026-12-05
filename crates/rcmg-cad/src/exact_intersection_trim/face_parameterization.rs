@@ -98,9 +98,8 @@ impl<'a> FaceParameterization<'a> {
         tolerance: f32,
     ) -> Result<[f32; 2], ExactSurfaceParameterError> {
         match self.geometry {
-            Some(geometry) => {
-                ExactAnalyticSurface::project_geometry(geometry, point, tolerance).map(|value| value.0)
-            }
+            Some(geometry) => ExactAnalyticSurface::project_geometry(geometry, point, tolerance)
+                .map(|value| value.0),
             None => self
                 .analytic
                 .ok_or(ExactSurfaceParameterError::UnsupportedSurface)?
@@ -108,12 +107,48 @@ impl<'a> FaceParameterization<'a> {
         }
     }
 
+    /// 测量用解析投影保留f64中间值及原native UV；一般母线仍由原投影Owner处理。
+    pub(crate) fn project_for_measurement(
+        self,
+        point: XYZ<f64>,
+        tolerance: f32,
+    ) -> Result<[f64; 2], ExactSurfaceParameterError> {
+        use crate::exact_surface_parameter::{
+            circular_extrusion_profile, project_circular_extrusion, widen,
+        };
+        if let Some(SurfaceGeometry::CurveExtrusion { profile, direction }) = self.geometry {
+            if let Some((center, normal, reference, _, _, _)) = circular_extrusion_profile(profile)
+            {
+                return project_circular_extrusion(
+                    widen(center),
+                    widen(normal),
+                    widen(reference),
+                    widen(*direction),
+                    point,
+                    f64::from(tolerance),
+                )
+                .map(|value| value.0);
+            }
+            if !matches!(profile, CurveGeometry::Line { .. }) {
+                return self
+                    .project(
+                        XYZ::new(point.x as f32, point.y as f32, point.z as f32),
+                        tolerance,
+                    )
+                    .map(|uv| uv.map(f64::from));
+            }
+        }
+        self.analytic
+            .ok_or(ExactSurfaceParameterError::UnsupportedSurface)?
+            .to_f64()
+            .project(point, f64::from(tolerance))
+    }
+
     pub(crate) fn evaluate(self, uv: [f32; 2]) -> XYZ<f32> {
         match self.geometry {
-            Some(SurfaceGeometry::CurveExtrusion {
-                profile,
-                direction,
-            }) => rcmg_topo::evaluate_curve(profile, uv[0]) + *direction * uv[1],
+            Some(SurfaceGeometry::CurveExtrusion { profile, direction }) => {
+                rcmg_topo::evaluate_curve(profile, uv[0]) + *direction * uv[1]
+            }
             _ => self
                 .analytic
                 .expect("无原始几何的参数化必须持有解析支撑面")
@@ -144,17 +179,14 @@ impl<'a> FaceParameterization<'a> {
         requested: f32,
         geometric_tolerance: f32,
     ) -> f32 {
-        let Some(SurfaceGeometry::CurveExtrusion {
-            profile,
-            direction,
-        }) = self.geometry
-        else {
+        let Some(SurfaceGeometry::CurveExtrusion { profile, direction }) = self.geometry else {
             return requested;
         };
         let profile_scale = match profile {
             CurveGeometry::Line { start, end } => (*end - *start).length(),
-            CurveGeometry::Arc { radius, .. }
-            | CurveGeometry::CircularArc { radius, .. } => radius.abs(),
+            CurveGeometry::Arc { radius, .. } | CurveGeometry::CircularArc { radius, .. } => {
+                radius.abs()
+            }
             CurveGeometry::Nurbs(_)
             | CurveGeometry::SweepRail { .. }
             | CurveGeometry::LoftRail { .. } => 1.0,

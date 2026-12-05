@@ -138,7 +138,10 @@ impl<T: FloatScalar> SphericalSurface<T> {
         let dir = (point - self.center).normalize();
 
         let u = dir.dot(self.v_axis).atan2(dir.dot(self.u_axis));
-        let v = dir.dot(self.pole_axis).asin();
+        let v = dir
+            .dot(self.pole_axis)
+            .clamp(T::zero() - T::one(), T::one())
+            .asin();
 
         (u, v)
     }

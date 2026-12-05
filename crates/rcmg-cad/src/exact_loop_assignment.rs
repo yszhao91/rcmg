@@ -5,10 +5,11 @@ extern crate alloc;
 use alloc::vec::Vec;
 use core::fmt;
 use rcmg_topo::{
-    BRepTopology, ExactParameterFaceDomain, ExactParameterLoop, FaceId, LoopId,
-    OrientedPCurveSegment, PCurveDomainError, PCurveDomainOptions, ParameterFaceLocation,
-    PreparedParameterLoop,
+    BRepTopology, ExactParameterLoop, FaceId, LoopId, OrientedPCurveSegment, PCurveDomainError,
+    PCurveDomainOptions,
 };
+
+use rcmg_topo::pcurve_domain::{ParameterBoundaryAssignmentError, assign_face_inner_boundaries};
 
 use crate::{
     ExactAnalyticSurface, ExactIntersectionGraph, FaceIntersectionChain, IntersectionComponentKind,
@@ -105,21 +106,18 @@ pub(crate) fn plan_closed_chain_inner_loops_on_face_parameterized(
     if face.inner_loops.is_empty() {
         return Ok(Vec::new());
     }
-    let face_domain = ExactParameterFaceDomain::from_topology(topology, target_face)
-        .map_err(ExactLoopAssignmentError::ParameterDomain)?;
-    if face_domain.holes.len() != face.inner_loops.len() {
-        return Err(ExactLoopAssignmentError::InvalidInput);
-    }
     let separator = ExactParameterLoop {
         segments: separator_segments(graph, chain, surface, options)?,
     };
-    classify_inner_loops(
-        &face.inner_loops,
-        &face_domain.holes,
+    let _trace = crate::exact_boolean_trace::stage("closed-loop-assignment");
+    assign_face_inner_boundaries(
+        topology,
+        target_face,
         &separator,
         surface.u_period(),
         domain_options,
     )
+    .map_err(ExactLoopAssignmentError::from)
 }
 
 /// 把有向面交线链投影为保持链方向的 p-curve 段。
@@ -148,50 +146,12 @@ pub(crate) fn separator_segments(
     Ok(segments)
 }
 
-/// 按一个闭合参数边界完整分类原面孔环，禁止跨界孔环被静默归属。
-pub(crate) fn classify_inner_loops(
-    loop_ids: &[LoopId],
-    holes: &[ExactParameterLoop],
-    boundary: &ExactParameterLoop,
-    u_period: f32,
-    options: PCurveDomainOptions,
-) -> Result<Vec<LoopId>, ExactLoopAssignmentError> {
-    if loop_ids.len() != holes.len() {
-        return Err(ExactLoopAssignmentError::InvalidInput);
-    }
-    let _trace = crate::exact_boolean_trace::stage("closed-loop-assignment");
-    let boundary_points = boundary
-        .tessellate_periodic(options, u_period)
-        .map_err(ExactLoopAssignmentError::ParameterDomain)?;
-    crate::exact_boolean_trace::data(format_args!(
-        "closed-loop-assignment boundary_points={} holes={}",
-        boundary_points.len(),
-        holes.len()
-    ));
-    // 绑定实际离散点与原分类容差；不能使用采样阶段放宽后的容差替代。
-    let prepared = PreparedParameterLoop::new(&boundary_points, u_period, options.tolerance);
-    let mut captured = Vec::new();
-    for (loop_id, hole) in loop_ids.iter().copied().zip(holes) {
-        let points = hole
-            .tessellate_periodic(options, u_period)
-            .map_err(ExactLoopAssignmentError::ParameterDomain)?;
-        let mut location = None;
-        for point in points {
-            let sample = prepared.classify(point);
-            if sample == ParameterFaceLocation::Boundary
-                || location.is_some_and(|previous| previous != sample)
-            {
-                return Err(ExactLoopAssignmentError::AmbiguousInnerLoop(loop_id));
-            }
-            location = Some(sample);
-        }
-        match location.ok_or(ExactLoopAssignmentError::InvalidInput)? {
-            ParameterFaceLocation::Inside => captured.push(loop_id),
-            ParameterFaceLocation::Outside => {}
-            ParameterFaceLocation::Boundary => {
-                return Err(ExactLoopAssignmentError::AmbiguousInnerLoop(loop_id));
-            }
+// CAD错误保留交线投影语义；公共内边界分类的具体原因由Topo传入。
+impl From<ParameterBoundaryAssignmentError> for ExactLoopAssignmentError {
+    fn from(error: ParameterBoundaryAssignmentError) -> Self {
+        match error {
+            ParameterBoundaryAssignmentError::Domain(error) => Self::ParameterDomain(error),
+            ParameterBoundaryAssignmentError::Ambiguous(id) => Self::AmbiguousInnerLoop(id),
         }
     }
-    Ok(captured)
 }

@@ -126,6 +126,8 @@ fn check_rejoin(mut candidate: ExactBrepBooleanResult) {
         v_axis: plane.v_axis * -4.,
     };
     t.faces[split.second_face.0].surface = SurfaceGeometry::Plane(new_frame);
+    // Frame改变后必须同步native UV；populate仅补缺项，旧夹具保留旧坐标造成伪输入。
+    t.pcurves.retain(|p| p.face_id != split.second_face);
     crate::exact_planar_pcurve::populate_planar_face_pcurves(
         t,
         split.second_face,
@@ -135,6 +137,18 @@ fn check_rejoin(mut candidate: ExactBrepBooleanResult) {
         1e-6,
     )
     .unwrap();
+    for pcurve in t.pcurves.iter().filter(|p| p.face_id == split.second_face) {
+        let edge = &t.edges[pcurve.edge_id.0];
+        for (parameter, vertex) in [
+            (edge.parameter_range.0, edge.start_vertex),
+            (edge.parameter_range.1, edge.end_vertex),
+        ] {
+            let uv = pcurve.curve.evaluate(parameter).unwrap();
+            assert!(
+                (new_frame.evaluate(uv[0], uv[1]) - t.vertices[vertex.0].point).length() <= 1e-6
+            );
+        }
+    }
     candidate.face_sources.push(vec![ExactBrepFaceSource {
         operand: BooleanOperandSide::Tool,
         face: FaceId(99),

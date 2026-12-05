@@ -8,7 +8,7 @@ use rcmg_topo::{
 };
 
 use crate::AnalyticFacePreparationCache;
-use crate::exact_brep_diagnostics::{ExactCurveKind, ExactSurfaceKind, curve_kind, surface_kind};
+use rcmg_topo::diagnostics::{ExactCurveKind, ExactSurfaceKind, curve_kind, surface_kind};
 
 #[cfg(test)]
 mod tests;
@@ -217,7 +217,12 @@ fn missing_interior_point_error(
 ) -> FaceProbeError {
     let points = domain.outer_points();
     let mut signed_area = 0.0_f32;
-    let mut bounds = [f32::INFINITY, f32::INFINITY, f32::NEG_INFINITY, f32::NEG_INFINITY];
+    let mut bounds = [
+        f32::INFINITY,
+        f32::INFINITY,
+        f32::NEG_INFINITY,
+        f32::NEG_INFINITY,
+    ];
     let mut sample_points_bits = [[0_u32; 2]; 4];
     for (index, point) in points.iter().copied().enumerate() {
         let next = points[(index + 1) % points.len()];
@@ -255,8 +260,8 @@ pub(crate) fn roundoff_degenerate_polygon(points: &[[f32; 2]]) -> bool {
     let mut coordinate_roundoff = 0.0_f64;
     for (index, point) in points.iter().copied().enumerate() {
         let next = points[(index + 1) % points.len()];
-        twice_area += f64::from(point[0]) * f64::from(next[1])
-            - f64::from(next[0]) * f64::from(point[1]);
+        twice_area +=
+            f64::from(point[0]) * f64::from(next[1]) - f64::from(next[0]) * f64::from(point[1]);
         perimeter += f64::from((next[0] - point[0]).hypot(next[1] - point[1]));
         coordinate_roundoff = coordinate_roundoff
             .max(f64::from(coordinate_ulp(point[0])))

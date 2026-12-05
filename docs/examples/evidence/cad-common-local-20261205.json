@@ -1,0 +1,132 @@
+{
+  "status": "passed_local",
+  "scope": "本片Geometry/Spatial/Topo归集、原布尔/显示错误、两个新增公开消费者；不是全库算法、全CLI/MCP、完整物理/精确曲线资格或稳定性能完成证明",
+  "platform": "Windows native + wasm32-unknown-unknown",
+  "owner_tests": {
+    "core_geometry_spatial": {
+      "passed": 921,
+      "ignored": 4
+    },
+    "cad": 908,
+    "topo": 354,
+    "gear_boolean_precision": 4
+  },
+  "host_tests": {
+    "cad": {
+      "passed": 1111,
+      "ignored": 63
+    },
+    "tools": 153,
+    "note": "完整第4轮通过；之后仅将新增断言改成标准as_chunks三元组遍历，数学/产品路径未变，strict复验通过"
+  },
+  "strict": [
+    "owner-five-lib-tests",
+    "core-geometry-spatial-all-targets",
+    "xor-cad-tools-lib-tests",
+    "showcase-lib-tests"
+  ],
+  "cli_mcp": {
+    "cases": 13,
+    "valid": 8,
+    "expected_rejections": 5,
+    "schemas_and_receipts_equal": true,
+    "persistent_authors_and_recipe_unchanged": true,
+    "stderr_bytes": 0
+  },
+  "native_wasm": {
+    "cases": 117,
+    "presets": 231,
+    "random_inputs": 936,
+    "seeds": [
+      0,
+      1,
+      2,
+      7,
+      42,
+      137,
+      65535,
+      4294967295
+    ],
+    "note": "根目录登记修正后重新构建并重跑117例/231预设/936随机，结果全部一致；产品无rcmg根门面依赖，数值算法未改。"
+  },
+  "new_cases": [
+    "segment-distance-2d",
+    "inner-boundary-assignment"
+  ],
+  "performance": {
+    "scope": "同一2052段四孔见证点搜索，完整冷建/迭代；9轮交替；独立进程串行，无Cargo并发",
+    "summary": {
+      "before": {
+        "samples_us": [
+          26996,
+          30624,
+          31200,
+          24075,
+          40393,
+          26353,
+          27043,
+          26362,
+          24341
+        ],
+        "p50_us": 26996,
+        "p95_nearest_rank_us": 40393
+      },
+      "after": {
+        "samples_us": [
+          39898,
+          31577,
+          27669,
+          26078,
+          30244,
+          27881,
+          29856,
+          30336,
+          33591
+        ],
+        "p50_us": 30244,
+        "p95_nearest_rank_us": 39898
+      }
+    },
+    "witness_bits_identical": true,
+    "status": "remaining_median_slowdown_about_12_percent",
+    "limitations": [
+      "仅此固定负载，不是全库性能、FPS或真实编辑器交互达标证明",
+      "p95采用9样本最近秩，只作有限长尾观察"
+    ]
+  },
+  "checks": {
+    "visual_interaction": "not_verified",
+    "pages_online": "not_verified",
+    "public_ci": "not_verified"
+  },
+  "raw_results": {
+    "location": "private Xor evidence/cad-common-compute-2026-12-05",
+    "hashes": {
+      "metric-inline-3-tests.log": "6ecc5b82b79ba6834668d8a2eb96fbd831bee1f553c52975e24daf8605571bca",
+      "cad-topo-tests-metric-final.log": "75b4f181946f580a1a84bd24d168e875c5a7a51a068cdeab77f8e1301175d95a",
+      "owner-strict-metric-final.log": "2d49bc42529d980baf9450878f05cb2bfbf329074ffe419c4e95e8bace2ac1b1",
+      "host-final-tests-4.log": "8a08c697072e438231763c0a01fce94fb0f8935f24414d40a663beb9feb0d1d0",
+      "host-strict-final-2.log": "a5b8f15360560b7eb9abb82ce8ed9ba5f879a027710b87f0b636da0fb1c54e3c",
+      "geometry-spatial-strict-final.log": "ac0ef9742943c6537148a4266797671ad64520ba5bf6dfad7885b06dc8e22a1b",
+      "cli-mcp-final/result.json": "1fa5fb7cf6e929f414400ed367b9f95ac026287e4fb1fc3928b355b3dfdf4d5c",
+      "showcase-segment-tests-final.log": "9359aa84934808a961da2238a2351f00320155371ec0edae71805e133e4c8d88",
+      "showcase-strict-final.log": "bac8b96129c39f71e2f809005b74fb486dcf8877af2944e1dbac3f40000996d9",
+      "native-wasm-final.json": "f18649e40a6cc866b682655e95f7cf3d72f6405b70ed76b04e4f4ad5b7ee2393",
+      "native-wasm-random-final.json": "a5c8bd4ed37bc364e58d3405d6e1da33174e7ca63db12f03e864aeaa4709946b",
+      "witness-performance-optimized/report.json": "cc188905c51208eaf03cd230744122acca28e687a55ba9cf5ca7496311d968fd",
+      "root-catalog-contract-final-2.log": "f058b4f9713b793a0d8b201dfa6b42cdc422849cd79d3891ae41075aa3010791",
+      "root-catalog-strict-final.log": "5d06b0dc0138530fdf8466b751a65ae8dbabfd7e003e2ce0b8bfb1040efe615b",
+      "root-catalog-wasm-final.log": "24f0f2aaaebeefd21d8c1b4abf2a057b4a43d248f69ddf6bc85d6f9ef44ffdd2",
+      "native-wasm-final-2.json": "f18649e40a6cc866b682655e95f7cf3d72f6405b70ed76b04e4f4ad5b7ee2393",
+      "native-wasm-random-final-2.json": "a5c8bd4ed37bc364e58d3405d6e1da33174e7ca63db12f03e864aeaa4709946b",
+      "export-tests-final-3.log": "59d5394c107390bf2027064ab3aac25daaf2a5e294d068ca4eaca9e6ef6886a6"
+    }
+  },
+  "root_catalog_contract": {
+    "passed": 1,
+    "strict": true,
+    "existing_mismatches_repaired": 8,
+    "maturity_unchanged": true,
+    "validator_unchanged": true
+  }
+}

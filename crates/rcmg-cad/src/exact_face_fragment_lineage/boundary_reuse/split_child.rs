@@ -22,6 +22,8 @@ pub(super) enum SplitChildResolution {
     Exact(EdgeId),
     /// 子边只包含映射参数域，迁移所有者时必须保留原映射子区间。
     Containing(EdgeId),
+    /// 仅凭端点证书接纳的微量越界，迁移时须实际夹到新子边范围。
+    EndpointAdjusted(EdgeId),
     /// 参数表示不一致，但三维端点证书证明两者等价。
     Spatial(EdgeId),
 }
@@ -29,7 +31,10 @@ pub(super) enum SplitChildResolution {
 impl SplitChildResolution {
     pub(super) fn edge_id(self) -> EdgeId {
         match self {
-            Self::Exact(edge_id) | Self::Containing(edge_id) | Self::Spatial(edge_id) => edge_id,
+            Self::Exact(edge_id)
+            | Self::Containing(edge_id)
+            | Self::EndpointAdjusted(edge_id)
+            | Self::Spatial(edge_id) => edge_id,
         }
     }
 
@@ -40,6 +45,16 @@ impl SplitChildResolution {
     ) -> (f32, f32) {
         match self {
             Self::Containing(_) => requested_range,
+            Self::EndpointAdjusted(_) => {
+                let (low, high) = (
+                    child_range.0.min(child_range.1),
+                    child_range.0.max(child_range.1),
+                );
+                (
+                    requested_range.0.clamp(low, high),
+                    requested_range.1.clamp(low, high),
+                )
+            }
             Self::Exact(_) | Self::Spatial(_) => child_range,
         }
     }
@@ -53,10 +68,7 @@ pub(super) fn resolve(
     operation_tolerance: f32,
 ) -> Result<SplitChildResolution, FaceFragmentLineageError> {
     if let Some(edge_id) = candidates.iter().copied().find(|edge_id| {
-        super::parameter_range::matches(
-            topology.edges[edge_id.0].parameter_range,
-            requested_range,
-        )
+        super::parameter_range::matches(topology.edges[edge_id.0].parameter_range, requested_range)
     }) {
         return Ok(SplitChildResolution::Exact(edge_id));
     }
@@ -66,19 +78,23 @@ pub(super) fn resolve(
             .get_edge(edge_id)
             .ok_or(FaceFragmentLineageError::InvalidInput)?
             .parameter_range;
-        if contains_range(candidate_range, requested_range)
-            || contains_range_with_endpoint_certificate(
-                topology,
-                edge_id,
-                requested_range,
-                operation_tolerance,
-            )?
-        {
-            containing.push(edge_id);
+        if contains_range(candidate_range, requested_range) {
+            containing.push(SplitChildResolution::Containing(edge_id));
+        } else if contains_range_with_endpoint_certificate(
+            topology,
+            edge_id,
+            requested_range,
+            operation_tolerance,
+        )? {
+            let adjusted = SplitChildResolution::EndpointAdjusted(edge_id);
+            let range = adjusted.remapped_range(requested_range, candidate_range);
+            if range.0 != range.1 {
+                containing.push(adjusted);
+            }
         }
     }
-    if let [edge_id] = containing.as_slice() {
-        return Ok(SplitChildResolution::Containing(*edge_id));
+    if let [resolution] = containing.as_slice() {
+        return Ok(*resolution);
     }
     let source = topology
         .get_edge(brep_edge)
@@ -109,11 +125,7 @@ pub(super) fn resolve(
             },
         ];
         if endpoints_match(requested, candidate, operation_tolerance)
-            || endpoints_match(
-                requested,
-                [candidate[1], candidate[0]],
-                operation_tolerance,
-            )
+            || endpoints_match(requested, [candidate[1], candidate[0]], operation_tolerance)
         {
             spatial.push(edge_id);
         }
@@ -144,14 +156,8 @@ pub(super) fn resolve(
 }
 
 fn contains_range(container: (f32, f32), requested: (f32, f32)) -> bool {
-    let container = (
-        container.0.min(container.1),
-        container.0.max(container.1),
-    );
-    let requested = (
-        requested.0.min(requested.1),
-        requested.0.max(requested.1),
-    );
+    let container = (container.0.min(container.1), container.0.max(container.1));
+    let requested = (requested.0.min(requested.1), requested.0.max(requested.1));
     requested.0 >= container.0 && requested.1 <= container.1
 }
 
@@ -165,8 +171,7 @@ fn contains_range_with_endpoint_certificate(
     let edge = topology
         .get_edge(edge_id)
         .ok_or(FaceFragmentLineageError::InvalidInput)?;
-    let (low, low_vertex, high, high_vertex) = if edge.parameter_range.0 <= edge.parameter_range.1
-    {
+    let (low, low_vertex, high, high_vertex) = if edge.parameter_range.0 <= edge.parameter_range.1 {
         (
             edge.parameter_range.0,
             edge.start_vertex,
@@ -274,85 +279,19 @@ fn endpoints_match(
     candidate: [EndpointCertificate; 2],
     operation_tolerance: f32,
 ) -> bool {
-    requested.into_iter().zip(candidate).all(|(requested, candidate)| {
-        accumulated_tolerance_budget(
-            candidate.vertex_tolerance,
-            operation_tolerance,
-            requested,
-            candidate.point,
-        )
-        .is_some_and(|budget| (requested - candidate.point).length() <= budget)
-    })
+    requested
+        .into_iter()
+        .zip(candidate)
+        .all(|(requested, candidate)| {
+            accumulated_tolerance_budget(
+                candidate.vertex_tolerance,
+                operation_tolerance,
+                requested,
+                candidate.point,
+            )
+            .is_some_and(|budget| (requested - candidate.point).length() <= budget)
+        })
 }
 
 #[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn endpoint_certificate_recovers_a_split_absorbed_by_vertex_tolerance() {
-        let requested = [XYZ::new(8.0e-6, 0.0, 0.0), XYZ::new(1.0e-5, 0.0, 0.0)];
-        let candidate = [
-            EndpointCertificate {
-                point: XYZ::ZERO,
-                vertex_tolerance: 1.0e-5,
-            },
-            EndpointCertificate {
-                point: XYZ::new(1.0e-5, 0.0, 0.0),
-                vertex_tolerance: 0.0,
-            },
-        ];
-
-        assert!(endpoints_match(requested, candidate, 1.0e-6));
-        let without_vertex_budget = [
-            EndpointCertificate {
-                vertex_tolerance: 0.0,
-                ..candidate[0]
-            },
-            candidate[1],
-        ];
-        assert!(!endpoints_match(requested, without_vertex_budget, 1.0e-6));
-    }
-
-    #[test]
-    fn nonzero_requested_interval_selects_its_unique_parameter_child() {
-        let requested = (3.1049266, 3.1108067);
-        let children = [
-            (1.5707964, 3.1017094),
-            (3.1017094, 3.1031194),
-            (3.1031194, 3.1046581),
-            (3.1046581, core::f32::consts::PI),
-        ];
-
-        let containing = children
-            .into_iter()
-            .filter(|child| contains_range(*child, requested))
-            .collect::<Vec<_>>();
-        assert_eq!(containing, vec![(3.1046581, core::f32::consts::PI)]);
-        assert!(contains_range(
-            (core::f32::consts::PI, 3.1046581),
-            (requested.1, requested.0),
-        ));
-    }
-
-    #[test]
-    fn containing_child_migration_preserves_the_planned_mapping_subrange() {
-        let requested = (3.1049266, 3.1108067);
-        let child = (3.1046581, core::f32::consts::PI);
-
-        assert_eq!(
-            SplitChildResolution::Containing(EdgeId(14)).remapped_range(requested, child),
-            requested,
-        );
-        assert_eq!(
-            SplitChildResolution::Exact(EdgeId(14)).remapped_range(requested, child),
-            child,
-        );
-    }
-
-    #[test]
-    fn parameter_roundoff_slack_accepts_only_the_adjacent_child_boundary() {
-        assert!(parameter_roundoff_equivalent(2.9635708, 2.963571));
-        assert!(!parameter_roundoff_equivalent(2.9637837, 2.963571));
-    }
-}
+mod tests;
