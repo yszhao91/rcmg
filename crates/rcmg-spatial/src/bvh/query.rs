@@ -6,6 +6,7 @@ use super::{BVH, BVHNode};
 
 mod overlap_query;
 pub(crate) use overlap_query::budgeted as overlap_budgeted;
+pub(crate) use overlap_query::{exact as overlap_exact, exact_budgeted as overlap_exact_budgeted};
 pub(crate) fn overlap(tree: &BVH, query: &AABB) -> Vec<usize> {
     overlap_query::legacy(tree, query)
 }

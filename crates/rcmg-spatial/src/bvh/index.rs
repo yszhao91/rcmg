@@ -19,16 +19,44 @@ pub trait SpatialPrimitive {
 /// BVH 类型化索引错误。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum BvhIndexError {
-    BoundsCountMismatch { expected: usize, actual: usize },
+    BoundsCountMismatch {
+        expected: usize,
+        actual: usize,
+    },
+    /// 构造超出调用方显式条目额度。
+    PrimitiveBudget {
+        requested: usize,
+        maximum: usize,
+    },
+    /// 指定输入包围盒不满足有限/有序合同。
+    InvalidBounds {
+        index: usize,
+        error: rcmg_geometry::AabbInputError,
+    },
+    /// 射线原点/方向必须有限，方向不能全零；不要求单位长度。
+    InvalidRay,
 }
 
 impl fmt::Display for BvhIndexError {
     fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
+            Self::PrimitiveBudget { requested, maximum } => {
+                write!(formatter, "包围盒数{requested}超过索引预算{maximum}")
+            }
+            Self::InvalidBounds { index, error } => write!(formatter, "BVH输入{index}: {error}"),
+            Self::InvalidRay => formatter.write_str("空间射线原点和方向必须有限且方向非零"),
             Self::BoundsCountMismatch { expected, actual } => write!(
                 formatter,
                 "BVH refit 包围盒数量不匹配：期望 {expected}，实际 {actual}"
             ),
+        }
+    }
+}
+impl core::error::Error for BvhIndexError {
+    fn source(&self) -> Option<&(dyn core::error::Error + 'static)> {
+        match self {
+            Self::InvalidBounds { error, .. } => Some(error),
+            _ => None,
         }
     }
 }
@@ -90,9 +118,17 @@ impl<I> BvhIndex<I> {
         debug_assert!(updated, "类型化 BVH 的 ID 与内部 primitive 数量必须一致");
     }
 
-    /// 查询包围盒重叠的领域 ID。
+    /// 保守叶候选的领域ID；原始盒精确重叠使用query_aabb_intersections。
     pub fn query_intersections(&self, bounds: &AABB) -> Vec<&I> {
         self.map_indices(self.tree.query_intersections(bounds))
+    }
+
+    /// 精确原始盒重叠，返回借用的原领域ID；结果仍按输入序号排序。
+    pub fn query_aabb_intersections(
+        &self,
+        bounds: &AABB,
+    ) -> Result<Vec<&I>, crate::query_work::SpatialQueryWorkError> {
+        Ok(self.map_indices(self.tree.query_aabb_intersections(bounds)?))
     }
 
     /// 原类型化ID映射复用同一有界BVH，完整输入数不作为查询上限。

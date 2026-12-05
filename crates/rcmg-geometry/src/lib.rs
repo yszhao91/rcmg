@@ -51,7 +51,7 @@ pub mod ray_torus;
 pub mod segment_pair;
 pub mod structure_catalog;
 
-pub use aabb::AABB;
+pub use aabb::{AABB, AabbInputError};
 pub use axis::{Axis, Axis2};
 pub use box2::Box2;
 pub use box3::Box3;

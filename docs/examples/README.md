@@ -26,8 +26,8 @@
 | Rust 运行 | 114 | 10 | 0 | 0 | 6 |
 | WASM 编译 | 120 | 10 | 0 | 0 | 0 |
 | WASM 实际运行 | 119 | 11 | 0 | 0 | 0 |
-| 可视化交互 | 119 | 11 | 0 | 0 | 0 |
-| 线上 | 119 | 11 | 0 | 0 | 0 |
+| 可视化交互 | 118 | 12 | 0 | 0 | 0 |
+| 线上 | 118 | 12 | 0 | 0 | 0 |
 
 ## 共享构建与验收边界
 
@@ -131,7 +131,7 @@
 | `showcase-spatial-kd` · KD树近邻与重平衡 | `web_lab` | rcmg-spatial | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
 | `showcase-spatial-vp` · VP树精确度量近邻 | `web_lab` | rcmg-spatial | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
 | `showcase-spatial-packed` · Packed R树静态范围 | `web_lab` | rcmg-spatial | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
-| `showcase-spatial-lbvh` · Morton LBVH建树查询 | `web_lab` | rcmg-spatial | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
+| `showcase-spatial-lbvh` · Morton LBVH建树查询 | `web_lab` | rcmg-spatial | 通过 / 通过 / 通过 / 通过 / 未验 / 未验 |
 | `showcase-spatial-dynamic` · 动态AABB树移动与删除 | `web_lab` | rcmg-spatial | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
 | `showcase-spatial-rstar` · R星树增量范围 | `web_lab` | rcmg-spatial | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
 | `showcase-spatial-octree` · 松散八叉树范围与更新 | `web_lab` | rcmg-spatial | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
@@ -227,13 +227,13 @@
 | [rcmg-calculus](../../crates/rcmg-calculus/README.md) / L2 | OdeOptions / OdeSample / OdeSolution / OdeEvent / FourierPlan<T> / FftDirection / FourierBudget | finite_difference / integrate / ode / dae / autodiff / fourier (optional fft feature) | `showcase-integration` |
 | [rcmg-stats](../../crates/rcmg-stats/README.md) / L2 | Normal / Uniform / Poisson / MonteCarlo / ImportanceSampling | 分布、统计量及采样 | `showcase-normal-distribution` |
 | [rcmg-tensor](../../crates/rcmg-tensor/README.md) / L2 | Shape / Tensor（数据、形状、步长） | 索引、广播与张量运算 | `showcase-tensor-matmul` |
-| [rcmg-geometry](../../crates/rcmg-geometry/README.md) / L3 | Point3 / Segment3 / AABB / Plane / Triangle3 | distance / projection / intersection / segment_pair / winding | `segment_pair_checked_measure`, `segment_pair_measure`, `rust_consumer`, `web_segment_pair`, `showcase-ray-batch` |
+| [rcmg-geometry](../../crates/rcmg-geometry/README.md) / L3 | Point3 / Segment3 / AABB / Plane / Triangle3 / AabbInputError (original AABB checked input) | distance / projection / intersection / segment_pair / winding | `segment_pair_checked_measure`, `segment_pair_measure`, `rust_consumer`, `web_segment_pair`, `showcase-ray-batch` |
 | [rcmg-curve](../../crates/rcmg-curve/README.md) / L3 | CubicBezier / QuadraticBezier / BSpline / NurbsCurve / CircleArc / PolylinePath<'a,T> / PolylineSample<T> | 原生参数求值、微分、fitting / intersection / offset | `web-bezier`, `showcase-polyline-stationing` |
 | [rcmg-surface](../../crates/rcmg-surface/README.md) / L3 | NurbsSurface / PlaneSurface / TrimmedSurface / TrimLoop | nurbs_differential / analysis / intersection / operations | `showcase-nurbs-surface` |
 | [rcmg-mesh](../../crates/rcmg-mesh/README.md) / L3 | HalfedgeMesh / HalfEdgeMesh / PlanarPolygonVertex / PolygonTriangulationOptions | triangulation / constrained / subdivision / simplification / neighborhood | `polygon_public_profile`, `subdivision_profile`, `rust_consumer`, `web_polygon`, `showcase-loop-subdivision` |
 | [rcmg-topo](../../crates/rcmg-topo/README.md) / L3 | BRep / TopoMesh / EdgeIndex / FaceIndex / PreparedParameterLoop | exact_brep / pcurve_domain / planar_arrangement / tessellation / validation | **缺少直接示例** |
 | [rcmg-algo](../../crates/rcmg-algo/README.md) / L4 | BooleanEngine / BooleanOp / MeshVertex / MeshTriangle | boolean / offset / fillet / mesh_processing | `showcase-solid-boolean` |
-| [rcmg-spatial](../../crates/rcmg-spatial/README.md) / L3 | BVH / BvhIndex / PackedRTree / KdTree / OctreeIndex / DynamicAabbTree | 统一查询端口、构建、更新、遍历及工作预算 | `web-bvh`, `showcase-spatial-kd`, `showcase-spatial-vp`, `showcase-spatial-packed`, `showcase-spatial-lbvh`, `showcase-spatial-dynamic`, `showcase-spatial-rstar`, `showcase-spatial-octree`, `showcase-spatial-grid`, `showcase-spatial-sweep`, `showcase-spatial-morton`, `showcase-spatial-interval`, `showcase-spatial-events` |
+| [rcmg-spatial](../../crates/rcmg-spatial/README.md) / L3 | BVH / BvhIndex / PackedRTree / KdTree / OctreeIndex / DynamicAabbTree | 统一查询端口、构建、更新、遍历及工作预算 / BVH::try_build_with_options / query_aabb_intersections / refit_checked / median_build_capacity_bound | `web-bvh`, `showcase-spatial-kd`, `showcase-spatial-vp`, `showcase-spatial-packed`, `showcase-spatial-lbvh`, `showcase-spatial-dynamic`, `showcase-spatial-rstar`, `showcase-spatial-octree`, `showcase-spatial-grid`, `showcase-spatial-sweep`, `showcase-spatial-morton`, `showcase-spatial-interval`, `showcase-spatial-events` |
 | [rcmg-optim](../../crates/rcmg-optim/README.md) / L2 | BFGS / GradientDescent / NewtonMethod / LevenbergMarquardt | least_squares / constrained / local_refinement / solver_policy | `showcase-optimization` |
 | [rcmg-collision](../../crates/rcmg-collision/README.md) / L4 | Polygon2D / SATResult / PenetrationInfo / TimeOfImpact | GJK / SAT / EPA / ccd / broadphase / contact_manifold | `collision_detection`, `showcase-sat-collision` |
 | [rcmg-constraints](../../crates/rcmg-constraints/README.md) / L4 | GeometricConstraint / Constraint / SolverConfig / RigidBodyState | 残差、迭代求解、秩和冲突诊断 | `geometric_constraints`, `showcase-bounded-lcp` |

@@ -17,10 +17,7 @@ pub fn point(v: &[f64]) -> XYZ<f32> {
     XYZ::new(v[0] as f32, v[1] as f32, v[2] as f32)
 }
 pub fn aabb(v: &[f64]) -> Result<AABB, String> {
-    if (0..3).any(|i| v[i] > v[i + 3]) {
-        return Err("Reversed bounds".into());
-    }
-    Ok(AABB::from_min_max(point(v), point(&v[3..])))
+    AABB::try_from_min_max(point(v), point(&v[3..])).map_err(|error| error.to_string())
 }
 pub fn boxes(v: &Value) -> Result<Vec<(usize, AABB)>, String> {
     rows(v, "boxes", 6)?

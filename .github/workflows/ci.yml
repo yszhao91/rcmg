@@ -47,6 +47,7 @@ jobs:
           cargo test --locked -p rcmg --no-default-features --features core --test core_structure_facade
           cargo test --locked -p rcmg-game --test noise_texture_contract
           cargo test --locked -p rcmg-geometry --lib ray_query::targets_tests
+          cargo test --locked -p rcmg-spatial --test exact_aabb_contract
           cargo check --locked -p rcmg-scalar --lib
           cargo test --locked -p rcmg-calculus --features fft --test fourier_contract
           cargo test --locked -p rcmg-calculus --features fft --doc

@@ -7,14 +7,17 @@
 ## 最小调用
 
 ```rust
-use rcmg_spatial::{AABB, BVH};
+use rcmg_geometry::AABB;
+use rcmg_spatial::BVH;
 use rcmg_core::XYZ;
-let bounds = AABB::from_min_max(XYZ::new(0.0, 0.0, 0.0), XYZ::new(1.0, 1.0, 1.0));
-let index = BVH::build(&[bounds]);
-assert_eq!(index.query_intersections(&bounds), vec![0]);
+let bounds = AABB::try_from_min_max(XYZ::new(0.0, 0.0, 0.0), XYZ::new(1.0, 1.0, 1.0))?;
+let mut index = BVH::try_build_with_options(&[bounds], Default::default(), 1)?;
+assert_eq!(index.query_aabb_intersections(&bounds)?, vec![0]);
+index.refit_checked(&[bounds])?;
+# Ok::<(), Box<dyn std::error::Error>>(())
 ```
 
-返回输入项索引；它不是包围盒内几何的精确相交证明。
+直接使用 Geometry 的原 `AABB` 和 Spatial 的原 `BVH`，不需要宿主再定义包围盒或索引包装。返回稳定的输入项序号；精确 AABB 重叠仍不是盒内图元精确相交证明。此 BVH 使用 f32，同一链路必须使用一致单位，Xor 传入 m。
 
 片段展示当前公开签名；集成项目还需按 [Cargo.toml](Cargo.toml) 声明直接使用的依赖。完整函数签名以 Rustdoc 为准。
 
@@ -34,7 +37,9 @@ assert_eq!(index.query_intersections(&bounds), vec![0]);
 
 ## 输入、结果与能力边界
 
-- `BVH::refit` 只接受相同输入项数量；身份/拓扑变化需按对应后端重建，不能只改包围盒冒充新索引。
+- `BVH::try_build_with_options` 校验原 AABB，并接收消费者自己的数量额度；库不设置全局数量门槛，原 `build` / `build_with_options` 仍可直接使用。`median_build_capacity_bound` 仅估计 Median 逻辑堆容量，不是系统内存上限。
+- `BVH::refit_checked` 先校验全部输入，失败保留原状态；只接受相同输入项数量和原输入序号。身份/拓扑变化需按对应后端重建，不能只改包围盒冒充新索引。
+- `query_intersections` 保留原保守叶候选合同；`query_aabb_intersections` 在同一遍历中用树内唯一原始 AABB 表精筛。精确接口拒绝坏树/坏查询；对应有界接口仍按所有访问的叶候选计费，误报不免计。
 - 射线、范围、最近包围盒查询产生候选；消费者仍应执行原几何精化。最坏大量重叠可能遍历所有项，不能对所有数据承诺 O(log N)。
 - 有界查询对节点访问与候选分别计费；失败不返回伪装完整的部分列表。构建预算与查询预算不同，不应把后者当成前者。
 - 结构目录包含实施状态与候选结构，选型目录中的名字不自动代表已有可用实现。上表只列公开源码中存在的入口。

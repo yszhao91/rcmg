@@ -101,3 +101,13 @@ impl BVHNode {
         }
     }
 }
+
+/// 基于 AABB 的不可变拓扑 BVH，可通过 `refit` 更新包围盒。
+#[derive(Debug, Clone)]
+pub struct BVH {
+    pub(super) nodes: Vec<BVHNode>,
+    pub(super) primitive_aabbs: Vec<AABB>,
+    pub(super) options: BvhBuildOptions,
+    // 全输入有限有序资格只在构建/refit检查一次；新有界查询不逐次全扫表。
+    pub(super) finite_bounds: bool,
+}

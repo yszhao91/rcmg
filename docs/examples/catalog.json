@@ -245,7 +245,7 @@
         "path": "crates/rcmg-geometry/src/lib.rs"
       },
       "module_doc": "crates/rcmg-geometry/README.md",
-      "data_structures": "Point3 / Segment3 / AABB / Plane / Triangle3",
+      "data_structures": "Point3 / Segment3 / AABB / Plane / Triangle3 / AabbInputError (original AABB checked input)",
       "algorithm_entrypoints": "distance / projection / intersection / segment_pair / winding",
       "example_ids": [
         "segment_pair_checked_measure",
@@ -369,7 +369,7 @@
       },
       "module_doc": "crates/rcmg-spatial/README.md",
       "data_structures": "BVH / BvhIndex / PackedRTree / KdTree / OctreeIndex / DynamicAabbTree",
-      "algorithm_entrypoints": "统一查询端口、构建、更新、遍历及工作预算",
+      "algorithm_entrypoints": "统一查询端口、构建、更新、遍历及工作预算 / BVH::try_build_with_options / query_aabb_intersections / refit_checked / median_build_capacity_bound",
       "example_ids": [
         "web-bvh",
         "showcase-spatial-kd",
@@ -6726,65 +6726,55 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-local-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-spatial-2026-12-05/local-acceptance.json"
             }
           ],
-          "scope": "有限综合案例：52原生、11前端测试及strict通过；109消费者210预设/872随机原生-WASM一致；同字节本地站13+7去重20浏览器组、115例226预设/575随机、341复制JS执行与341TS严格检查通过。保留失败重试；不是公网、全库完备或性能认证。"
+          "scope": "直接原AABB/BVH；113消费者220预设/904随机原生-WASM一致，含精确重叠和原拓扑refit。不是浏览器或全库覆盖认证。"
         },
         "rust_native": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-local-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-spatial-2026-12-05/local-acceptance.json"
             }
           ],
-          "scope": "有限综合案例：52原生、11前端测试及strict通过；109消费者210预设/872随机原生-WASM一致；同字节本地站13+7去重20浏览器组、115例226预设/575随机、341复制JS执行与341TS严格检查通过。保留失败重试；不是公网、全库完备或性能认证。"
+          "scope": "直接原AABB/BVH；113消费者220预设/904随机原生-WASM一致，含精确重叠和原拓扑refit。不是浏览器或全库覆盖认证。"
         },
         "wasm_compile": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-local-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-spatial-2026-12-05/local-acceptance.json"
             }
           ],
-          "scope": "有限综合案例：52原生、11前端测试及strict通过；109消费者210预设/872随机原生-WASM一致；同字节本地站13+7去重20浏览器组、115例226预设/575随机、341复制JS执行与341TS严格检查通过。保留失败重试；不是公网、全库完备或性能认证。"
+          "scope": "直接原AABB/BVH；113消费者220预设/904随机原生-WASM一致，含精确重叠和原拓扑refit。不是浏览器或全库覆盖认证。"
         },
         "wasm_run": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-local-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-spatial-2026-12-05/local-acceptance.json"
             }
           ],
-          "scope": "有限综合案例：52原生、11前端测试及strict通过；109消费者210预设/872随机原生-WASM一致；同字节本地站13+7去重20浏览器组、115例226预设/575随机、341复制JS执行与341TS严格检查通过。保留失败重试；不是公网、全库完备或性能认证。"
+          "scope": "直接原AABB/BVH；113消费者220预设/904随机原生-WASM一致，含精确重叠和原拓扑refit。不是浏览器或全库覆盖认证。"
         },
         "visual_interaction": {
-          "status": "passed",
-          "evidence": [
-            {
-              "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-local-r1/manifest.json"
-            }
-          ],
-          "scope": "有限综合案例：52原生、11前端测试及strict通过；109消费者210预设/872随机原生-WASM一致；同字节本地站13+7去重20浏览器组、115例226预设/575随机、341复制JS执行与341TS严格检查通过。保留失败重试；不是公网、全库完备或性能认证。"
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "2026-12-05直接Owner/精确查询/refit修订后重新验收，不沿用旧实现签收。"
         },
         "pages_online": {
-          "status": "passed",
-          "evidence": [
-            {
-              "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-online-r1/manifest.json"
-            }
-          ],
-          "scope": "公开64c74b3/Pages47250251246真实Chrome：115例226预设/575随机与重放、341复制JS执行与341TS严格检查、20组通过，10文件与CI同字节。只认证该快照及有限输入，不推断全算法、任意几何或性能完备。"
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "2026-12-05直接Owner/精确查询/refit修订后重新验收，不沿用旧实现签收。"
         }
       },
-      "description": "原LBVH保留叶候选，再由原AABB相交核完成此例窄相；分别显示原候选和确认的重叠。 / Original LBVH leaf candidates stay visible; original AABB intersection refines overlaps. A broad-phase candidate is not an exact shape hit.",
-      "units": "位置、距离与包围盒均为m；域参数无量纲，事件时间为s。无隐式单位换算 / positions and distances in m; domain parameters dimensionless; event times in s",
-      "web_adaptation": "原算法在WASM计算；Three.js只消费显示回执。",
+      "description": "原RCMG BVH唯一保存primitive AABB；保守叶候选与精确盒查询分列，移动首盒后refit保持原序号，不重建拓扑。 / Original BVH with exact AABB queries and stable-ordinal refit.",
+      "units": "同一笛卡尔坐标系，长度m；索引f32 / Cartesian coordinates in m, f32 index",
+      "web_adaptation": "显示原始盒、精确命中和refit前后真实回执；可视化不另算查询。",
       "capability_ids": [
         "SpatialBoundsHierarchy"
       ],
@@ -6834,6 +6824,59 @@
               2.5,
               2.5,
               2.5
+            ]
+          },
+          "原拓扑更新 / Refit without rebuild": {
+            "boxes": [
+              [
+                0,
+                0,
+                0,
+                2,
+                2,
+                2
+              ],
+              [
+                3,
+                0,
+                0,
+                4,
+                1,
+                1
+              ],
+              [
+                1,
+                1,
+                1,
+                3,
+                3,
+                3
+              ],
+              [
+                6,
+                6,
+                6,
+                7,
+                7,
+                7
+              ]
+            ],
+            "query": [
+              1.5,
+              0.5,
+              0.5,
+              2.5,
+              2.5,
+              2.5
+            ],
+            "refit_first": true,
+            "move_first": [
+              20,
+              0,
+              0,
+              22,
+              2,
+              2
             ]
           }
         }

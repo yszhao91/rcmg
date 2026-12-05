@@ -3,7 +3,7 @@ use super::*;
 use crate::query_work::{SpatialQueryBudget, SpatialQueryWorkError};
 pub(super) fn legacy(tree: &BVH, query: &AABB) -> Vec<usize> {
     // CHECKED=false在单态化时移除计数/准入分支，保旧非法输入和叶误报合同。
-    walk::<false>(tree, query, &mut SpatialQueryBudget::new(0, 0))
+    walk::<false, false>(tree, query, &mut SpatialQueryBudget::new(0, 0))
         .expect("旧无预算遍历不产生typed失败")
 }
 pub(crate) fn budgeted(
@@ -15,9 +15,27 @@ pub(crate) fn budgeted(
     if !tree.finite_bounds {
         return Err(SpatialQueryWorkError::InvalidBounds);
     }
-    walk::<true>(tree, query, budget)
+    walk::<true, false>(tree, query, budget)
 }
-fn walk<const CHECKED: bool>(
+pub(crate) fn exact(tree: &BVH, query: &AABB) -> Result<Vec<usize>, SpatialQueryWorkError> {
+    crate::query_work::validate_bounds(query)?;
+    if !tree.finite_bounds {
+        return Err(SpatialQueryWorkError::InvalidBounds);
+    }
+    walk::<false, true>(tree, query, &mut SpatialQueryBudget::new(0, 0))
+}
+pub(crate) fn exact_budgeted(
+    tree: &BVH,
+    query: &AABB,
+    budget: &mut SpatialQueryBudget,
+) -> Result<Vec<usize>, SpatialQueryWorkError> {
+    crate::query_work::validate_bounds(query)?;
+    if !tree.finite_bounds {
+        return Err(SpatialQueryWorkError::InvalidBounds);
+    }
+    walk::<true, true>(tree, query, budget)
+}
+fn walk<const CHECKED: bool, const EXACT: bool>(
     tree: &BVH,
     query: &AABB,
     budget: &mut SpatialQueryBudget,
@@ -42,7 +60,15 @@ fn walk<const CHECKED: bool>(
                 if CHECKED {
                     budget.candidates(primitive_indices.len())?;
                 }
-                result.extend_from_slice(primitive_indices);
+                if EXACT {
+                    for &index in primitive_indices {
+                        if tree.primitive_aabbs[index].intersects(query) {
+                            result.push(index);
+                        }
+                    }
+                } else {
+                    result.extend_from_slice(primitive_indices);
+                }
             }
             BVHNode::Internal { left, right, .. } => {
                 stack.push(*right);

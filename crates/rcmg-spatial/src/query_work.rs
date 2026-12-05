@@ -95,18 +95,9 @@ fn charge(
 
 /// 公共有界重叠输入门禁；空树也不能把非法范围伪装成无命中。
 pub fn validate_bounds(bounds: &crate::AABB) -> Result<(), SpatialQueryWorkError> {
-    if [
-        (bounds.min.x, bounds.max.x),
-        (bounds.min.y, bounds.max.y),
-        (bounds.min.z, bounds.max.z),
-    ]
-    .into_iter()
-    .all(|(lo, hi)| lo.is_finite() && hi.is_finite() && lo <= hi)
-    {
-        Ok(())
-    } else {
-        Err(SpatialQueryWorkError::InvalidBounds)
-    }
+    bounds
+        .validate()
+        .map_err(|_| SpatialQueryWorkError::InvalidBounds)
 }
 #[cfg(test)]
 mod tests;

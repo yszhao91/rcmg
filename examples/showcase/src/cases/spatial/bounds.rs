@@ -1,8 +1,8 @@
 use super::input;
 use crate::model::{Frame, Output, array64};
 use rcmg_spatial::{
-    BvhBuildOptions, BvhBuildStrategy, BvhIndex, DynamicAabbTree, OctreeIndex, PackedRTree,
-    RStarTree, UniformGridIndex,
+    BVH, BvhBuildOptions, BvhBuildStrategy, DynamicAabbTree, OctreeIndex, PackedRTree, RStarTree,
+    UniformGridIndex,
 };
 use serde_json::{Value, json};
 
@@ -23,21 +23,37 @@ pub fn run(id: &str, v: &Value) -> Result<Output, String> {
             initial = input::ids(tree.query_aabb(&query));
         }
         "spatial-lbvh" => {
-            let tree = BvhIndex::build_with_options(
-                entries.clone(),
+            let raw_bounds: Vec<_> = entries.iter().map(|(_, b)| *b).collect();
+            let mut tree = BVH::try_build_with_options(
+                &raw_bounds,
                 BvhBuildOptions {
                     strategy: BvhBuildStrategy::LinearMorton,
                     ..Default::default()
                 },
-            );
-            let raw = input::ids(tree.query_intersections(&query));
-            // 叶查询返回候选；保留原回执，再调用原AABB相交完成此例的窄相。
-            initial = raw
-                .iter()
-                .copied()
-                .filter(|id| entries[*id].1.intersects(&query))
-                .collect();
+                raw_bounds.len(),
+            )
+            .map_err(|e| e.to_string())?;
+            let raw = tree.query_intersections(&query);
+            initial = tree
+                .query_aabb_intersections(&query)
+                .map_err(|e| e.to_string())?;
             candidates = Some(raw);
+            let refit = match v.get("refit_first") {
+                None => false,
+                Some(Value::Bool(value)) => *value,
+                _ => return Err("refit_first必须为bool".into()),
+            };
+            if refit {
+                let moved = input::aabb(&array64(v, "move_first", 6)?)?;
+                let mut updated = raw_bounds;
+                updated[0] = moved;
+                tree.refit_checked(&updated).map_err(|e| e.to_string())?;
+                moved_hits = Some(
+                    tree.query_aabb_intersections(&query)
+                        .map_err(|e| e.to_string())?,
+                );
+                entries[0].1 = moved;
+            }
         }
         _ => {
             let moved = input::aabb(&array64(v, "move_first", 6)?)?;
@@ -94,7 +110,10 @@ pub fn run(id: &str, v: &Value) -> Result<Output, String> {
             entries.pop();
         }
     }
-    let final_hits = removed_hits.as_ref().unwrap_or(&initial);
+    let final_hits = removed_hits
+        .as_ref()
+        .or(moved_hits.as_ref())
+        .unwrap_or(&initial);
     let mut output = input::scene(
         json!({"backend":id,"coordinate_type":"f32","initial_overlap":initial,"raw_leaf_candidates":candidates,
         "after_move":moved_hits,"after_remove_last":removed_hits,"display":"final state; stable original IDs"}),
@@ -122,6 +141,20 @@ pub fn run(id: &str, v: &Value) -> Result<Output, String> {
             Frame {
                 title: "删除最后对象 / Remove last object".into(),
                 summary: json!({"hit_ids":removed_hits}),
+                scene: output.scene.clone(),
+            },
+        ];
+    }
+    if let ("spatial-lbvh", Some(refitted)) = (id, &moved_hits) {
+        output.frames = vec![
+            Frame {
+                title: "原始索引 / Initial index".into(),
+                summary: json!({"hit_ids":initial}),
+                scene: input::scene(json!({}), &original_entries, query, &initial).scene,
+            },
+            Frame {
+                title: "原拓扑refit / Refit original topology".into(),
+                summary: json!({"hit_ids":refitted}),
                 scene: output.scene.clone(),
             },
         ];
