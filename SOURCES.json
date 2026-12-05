@@ -1,7 +1,7 @@
 {
   "source_state": "committed",
-  "source_commit": "a8fe589d15c432df7d51bb47211cbf9cf3532d10",
-  "base_commit": "a8fe589d15c432df7d51bb47211cbf9cf3532d10",
+  "source_commit": "2bea9187178ae80bddea6fe759c0c7e843ab064a",
+  "base_commit": "2bea9187178ae80bddea6fe759c0c7e843ab064a",
   "recipe": {
     "inputs": [
       {
@@ -172,7 +172,7 @@
       {
         "path": "scripts/oss_release/ci.py",
         "kind": "generator",
-        "sha256": "ba9b61d61eb3ffa856139f1996139eb1908b046a30859b8c6eefbdb0ddc3473e"
+        "sha256": "a2151d9e836d350d509287c611d93dbea98f63ca3348e7b9042618d00b7d89a5"
       },
       {
         "path": "scripts/oss_release/committed_snapshot.py",
@@ -356,7 +356,7 @@
       "dependency_revisions": {},
       "distribution": "git"
     },
-    "sha256": "8c19da81e46855273aa9bd0bb318b3894d978c38536ef9a7bebaee3475694273"
+    "sha256": "d0d65f8173cb144bfe86f02df2a63653ee3e148020b5be57bb8f14e9966d4e70"
   },
   "repository": "rcmg",
   "mode": "release",
@@ -392,7 +392,7 @@
     "rcmg-topo",
     "rcmg-traits"
   ],
-  "files": 2892,
+  "files": 2893,
   "resources": [
     {
       "source": "rcmg/crates/rcmg-algo/tests/boolean_material_contract.rs",
@@ -20308,8 +20308,15 @@
     {
       "source": "rcmg/docs/examples/catalog.json",
       "path": "docs/examples/catalog.json",
-      "source_sha256": "8bb9ad9fc10014011ee963c2a332f99c2cc301397773944d29fd2c5083c6cb87",
-      "sha256": "8bb9ad9fc10014011ee963c2a332f99c2cc301397773944d29fd2c5083c6cb87",
+      "source_sha256": "9c0ca71edc3c5d8ab5c62d232cb9f7b1ad3346698f7353f20da27797807915da",
+      "sha256": "9c0ca71edc3c5d8ab5c62d232cb9f7b1ad3346698f7353f20da27797807915da",
+      "transformed": false
+    },
+    {
+      "source": "rcmg/docs/examples/evidence/direct-owners-20261205.json",
+      "path": "docs/examples/evidence/direct-owners-20261205.json",
+      "source_sha256": "90df9df81324ea21d67969fbb15f4a28e34768a5089aed38179e9136bc19ba8b",
+      "sha256": "90df9df81324ea21d67969fbb15f4a28e34768a5089aed38179e9136bc19ba8b",
       "transformed": false
     },
     {
@@ -20336,8 +20343,8 @@
     {
       "source": "rcmg/docs/examples/README.md",
       "path": "docs/examples/README.md",
-      "source_sha256": "20325814a3e27f6d9450dfeda345493ad076d1f668c373a606851a8fd7b6f620",
-      "sha256": "20325814a3e27f6d9450dfeda345493ad076d1f668c373a606851a8fd7b6f620",
+      "source_sha256": "3d32ea5b37eb38ee01a0aba770ce1706186ee466f9f8dce4775d4556c52e4492",
+      "sha256": "3d32ea5b37eb38ee01a0aba770ce1706186ee466f9f8dce4775d4556c52e4492",
       "transformed": false
     },
     {

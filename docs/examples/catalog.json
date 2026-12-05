@@ -3689,34 +3689,70 @@
       "visual_url": "labs.html#showcase-graph-path",
       "checks": {
         "rust_compile": {
-          "status": "not_verified",
-          "evidence": [],
-          "scope": "Owner已改为Core规范Edge/NodeId/WeightedGraph，当前源需重新验收。"
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/direct-owners-20261205.json"
+            }
+          ],
+          "build_ref": "direct-owners-53f5c9d",
+          "scope": "固定代码53f5c9d：115例226预设/920随机原生-WASM对照；公网Chrome21组、121例242预设/605随机、363复制JS与TS通过。只认证该快照的有限输入。"
         },
         "rust_native": {
-          "status": "not_verified",
-          "evidence": [],
-          "scope": "Owner已改为Core规范Edge/NodeId/WeightedGraph，当前源需重新验收。"
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/direct-owners-20261205.json"
+            }
+          ],
+          "build_ref": "direct-owners-53f5c9d",
+          "scope": "固定代码53f5c9d：115例226预设/920随机原生-WASM对照；公网Chrome21组、121例242预设/605随机、363复制JS与TS通过。只认证该快照的有限输入。"
         },
         "wasm_compile": {
-          "status": "not_verified",
-          "evidence": [],
-          "scope": "Owner已改为Core规范Edge/NodeId/WeightedGraph，当前源需重新验收。"
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/direct-owners-20261205.json"
+            }
+          ],
+          "build_ref": "direct-owners-53f5c9d",
+          "scope": "固定代码53f5c9d：115例226预设/920随机原生-WASM对照；公网Chrome21组、121例242预设/605随机、363复制JS与TS通过。只认证该快照的有限输入。"
         },
         "wasm_run": {
-          "status": "not_verified",
-          "evidence": [],
-          "scope": "Owner已改为Core规范Edge/NodeId/WeightedGraph，当前源需重新验收。"
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/direct-owners-20261205.json"
+            }
+          ],
+          "build_ref": "direct-owners-53f5c9d",
+          "scope": "固定代码53f5c9d：115例226预设/920随机原生-WASM对照；公网Chrome21组、121例242预设/605随机、363复制JS与TS通过。只认证该快照的有限输入。"
         },
         "visual_interaction": {
-          "status": "not_verified",
-          "evidence": [],
-          "scope": "Owner已改为Core规范Edge/NodeId/WeightedGraph，当前源需重新验收。"
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/direct-owners-20261205.json"
+            }
+          ],
+          "build_ref": "direct-owners-53f5c9d",
+          "scope": "固定代码53f5c9d：115例226预设/920随机原生-WASM对照；公网Chrome21组、121例242预设/605随机、363复制JS与TS通过。只认证该快照的有限输入。"
         },
         "pages_online": {
-          "status": "not_verified",
-          "evidence": [],
-          "scope": "Owner已改为Core规范Edge/NodeId/WeightedGraph，当前源需重新验收。"
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/direct-owners-20261205.json"
+            }
+          ],
+          "build_ref": "direct-owners-53f5c9d",
+          "scope": "固定代码53f5c9d：115例226预设/920随机原生-WASM对照；公网Chrome21组、121例242预设/605随机、363复制JS与TS通过。只认证该快照的有限输入。"
         }
       },
       "description": "直接使用Core规范WeightedGraph、零启发式最短路和距离结果；网页只显示输入边与实际路径。 / Core-owned validated weighted graph and shortest paths.",
@@ -18308,34 +18344,70 @@
       "visual_url": "labs.html#showcase-curve-segment",
       "checks": {
         "rust_compile": {
-          "status": "not_verified",
-          "scope": "本轮新消费者，须分别核验当前原生、WASM、浏览器及线上产物。",
-          "evidence": []
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/direct-owners-20261205.json"
+            }
+          ],
+          "build_ref": "direct-owners-53f5c9d",
+          "scope": "固定代码53f5c9d：115例226预设/920随机原生-WASM对照；公网Chrome21组、121例242预设/605随机、363复制JS与TS通过。只认证该快照的有限输入。"
         },
         "rust_native": {
-          "status": "not_verified",
-          "scope": "本轮新消费者，须分别核验当前原生、WASM、浏览器及线上产物。",
-          "evidence": []
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/direct-owners-20261205.json"
+            }
+          ],
+          "build_ref": "direct-owners-53f5c9d",
+          "scope": "固定代码53f5c9d：115例226预设/920随机原生-WASM对照；公网Chrome21组、121例242预设/605随机、363复制JS与TS通过。只认证该快照的有限输入。"
         },
         "wasm_compile": {
-          "status": "not_verified",
-          "scope": "本轮新消费者，须分别核验当前原生、WASM、浏览器及线上产物。",
-          "evidence": []
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/direct-owners-20261205.json"
+            }
+          ],
+          "build_ref": "direct-owners-53f5c9d",
+          "scope": "固定代码53f5c9d：115例226预设/920随机原生-WASM对照；公网Chrome21组、121例242预设/605随机、363复制JS与TS通过。只认证该快照的有限输入。"
         },
         "wasm_run": {
-          "status": "not_verified",
-          "scope": "本轮新消费者，须分别核验当前原生、WASM、浏览器及线上产物。",
-          "evidence": []
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/direct-owners-20261205.json"
+            }
+          ],
+          "build_ref": "direct-owners-53f5c9d",
+          "scope": "固定代码53f5c9d：115例226预设/920随机原生-WASM对照；公网Chrome21组、121例242预设/605随机、363复制JS与TS通过。只认证该快照的有限输入。"
         },
         "visual_interaction": {
-          "status": "not_verified",
-          "scope": "本轮新消费者，须分别核验当前原生、WASM、浏览器及线上产物。",
-          "evidence": []
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/direct-owners-20261205.json"
+            }
+          ],
+          "build_ref": "direct-owners-53f5c9d",
+          "scope": "固定代码53f5c9d：115例226预设/920随机原生-WASM对照；公网Chrome21组、121例242预设/605随机、363复制JS与TS通过。只认证该快照的有限输入。"
         },
         "pages_online": {
-          "status": "not_verified",
-          "scope": "本轮新消费者，须分别核验当前原生、WASM、浏览器及线上产物。",
-          "evidence": []
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/direct-owners-20261205.json"
+            }
+          ],
+          "build_ref": "direct-owners-53f5c9d",
+          "scope": "固定代码53f5c9d：115例226预设/920随机原生-WASM对照；公网Chrome21组、121例242预设/605随机、363复制JS与TS通过。只认证该快照的有限输入。"
         }
       },
       "description": "原Curve段合同：精确端点、严格参数域；f64坐标直接求值，参数采样不是等弧长。 / Exact endpoints and f64 evaluation; parameter sampling is not arc-length sampling.",
@@ -18453,34 +18525,70 @@
       "visual_url": "labs.html#showcase-railway-track",
       "checks": {
         "rust_compile": {
-          "status": "not_verified",
-          "scope": "本轮新消费者，须分别核验当前原生、WASM、浏览器及线上产物。",
-          "evidence": []
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/direct-owners-20261205.json"
+            }
+          ],
+          "build_ref": "direct-owners-53f5c9d",
+          "scope": "固定代码53f5c9d：115例226预设/920随机原生-WASM对照；公网Chrome21组、121例242预设/605随机、363复制JS与TS通过。只认证该快照的有限输入。"
         },
         "rust_native": {
-          "status": "not_verified",
-          "scope": "本轮新消费者，须分别核验当前原生、WASM、浏览器及线上产物。",
-          "evidence": []
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/direct-owners-20261205.json"
+            }
+          ],
+          "build_ref": "direct-owners-53f5c9d",
+          "scope": "固定代码53f5c9d：115例226预设/920随机原生-WASM对照；公网Chrome21组、121例242预设/605随机、363复制JS与TS通过。只认证该快照的有限输入。"
         },
         "wasm_compile": {
-          "status": "not_verified",
-          "scope": "本轮新消费者，须分别核验当前原生、WASM、浏览器及线上产物。",
-          "evidence": []
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/direct-owners-20261205.json"
+            }
+          ],
+          "build_ref": "direct-owners-53f5c9d",
+          "scope": "固定代码53f5c9d：115例226预设/920随机原生-WASM对照；公网Chrome21组、121例242预设/605随机、363复制JS与TS通过。只认证该快照的有限输入。"
         },
         "wasm_run": {
-          "status": "not_verified",
-          "scope": "本轮新消费者，须分别核验当前原生、WASM、浏览器及线上产物。",
-          "evidence": []
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/direct-owners-20261205.json"
+            }
+          ],
+          "build_ref": "direct-owners-53f5c9d",
+          "scope": "固定代码53f5c9d：115例226预设/920随机原生-WASM对照；公网Chrome21组、121例242预设/605随机、363复制JS与TS通过。只认证该快照的有限输入。"
         },
         "visual_interaction": {
-          "status": "not_verified",
-          "scope": "本轮新消费者，须分别核验当前原生、WASM、浏览器及线上产物。",
-          "evidence": []
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/direct-owners-20261205.json"
+            }
+          ],
+          "build_ref": "direct-owners-53f5c9d",
+          "scope": "固定代码53f5c9d：115例226预设/920随机原生-WASM对照；公网Chrome21组、121例242预设/605随机、363复制JS与TS通过。只认证该快照的有限输入。"
         },
         "pages_online": {
-          "status": "not_verified",
-          "scope": "本轮新消费者，须分别核验当前原生、WASM、浏览器及线上产物。",
-          "evidence": []
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/direct-owners-20261205.json"
+            }
+          ],
+          "build_ref": "direct-owners-53f5c9d",
+          "scope": "固定代码53f5c9d：115例226预设/920随机原生-WASM对照；公网Chrome21组、121例242预设/605随机、363复制JS与TS通过。只认证该快照的有限输入。"
         }
       },
       "description": "Curve站位、Core向量和Mesh OBB网格的同一配方；显示生成网格，未接资产模型或GPU LOD。 / Shared Curve stationing and Mesh OBB tessellation; no asset instancing or GPU LOD.",
@@ -18834,6 +18942,17 @@
         }
       ],
       "scope": "原AABB/BVH直接消费；113例220预设/904随机原生-WASM一致；公开2751ed2三CI，真实公网8组119例236预设/595随机、355复制JS与TS通过。LBVH两帧更新匹配原始盒穷举。不是全库或性能认证。"
+    },
+    {
+      "id": "direct-owners-53f5c9d",
+      "status": "passed",
+      "scope": "公开代码53f5c9d的三CI及当前线上Chrome21组；115例226预设/920随机原生-WASM、121例242预设/605随机、363份复制JS执行与TS严格编译。仅该固定快照和有限输入。",
+      "evidence": [
+        {
+          "root": "rcmg",
+          "path": "docs/examples/evidence/direct-owners-20261205.json"
+        }
+      ]
     }
   ],
   "problem_groups": [

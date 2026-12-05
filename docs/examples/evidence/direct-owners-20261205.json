@@ -1,0 +1,121 @@
+{
+  "status": "passed",
+  "public_revision": "53f5c9d0007ee7d7c8c1b0cf71c99109bc6427c4",
+  "source_revision": "a8fe589d15c432df7d51bb47211cbf9cf3532d10",
+  "workflows": [
+    {
+      "id": 47492544386,
+      "name": "Independent Rust and Web",
+      "conclusion": "success"
+    },
+    {
+      "id": 47492544269,
+      "name": "rcmg documentation and browser demos",
+      "conclusion": "success"
+    },
+    {
+      "id": 47492544291,
+      "name": "Prepare verified RCMG npm inputs",
+      "conclusion": "success"
+    }
+  ],
+  "browser": {
+    "groups": 21,
+    "cases": 121,
+    "presets": 242,
+    "random_inputs": 605,
+    "copied_js": 363,
+    "copied_ts": 363,
+    "errors": [],
+    "verified_presets": {
+      "graph-path": 2,
+      "curve-segment": 4,
+      "railway-track": 2
+    }
+  },
+  "native_wasm": {
+    "status": "passed",
+    "cases": 115,
+    "presets": 226
+  },
+  "native_wasm_random": {
+    "status": "passed",
+    "seeds": [
+      0,
+      1,
+      2,
+      7,
+      42,
+      137,
+      65535,
+      4294967295
+    ],
+    "records": 920
+  },
+  "online_artifacts": [
+    {
+      "path": "index.html",
+      "bytes": 76461,
+      "sha256": "88cde10215fdd8b418a42544130176b6d57c540d8a0c11e370144f42b20e50b2",
+      "online_matches": true
+    },
+    {
+      "path": "labs.html",
+      "bytes": 35756,
+      "sha256": "41407c76ed05d14a145a4a82c1937876497930cfc307b7b34f7daa0d381643fe",
+      "online_matches": true
+    },
+    {
+      "path": "catalog.html",
+      "bytes": 861570,
+      "sha256": "3b1800b29fcf3cf6cc9ceac248e3127b0d45aad316922a4a78a57ca0d01bcf3a",
+      "online_matches": true
+    },
+    {
+      "path": "docs/examples/catalog.json",
+      "bytes": 810645,
+      "sha256": "8bb9ad9fc10014011ee963c2a332f99c2cc301397773944d29fd2c5083c6cb87",
+      "online_matches": true
+    },
+    {
+      "path": "demos/pkg/rcmg_ffi.js",
+      "bytes": 13472,
+      "sha256": "aa54ce3e85a02d171447272db95a7e436e1a47e5b8484c038f4e78d8e6acd21c",
+      "online_matches": true
+    },
+    {
+      "path": "demos/pkg/rcmg_ffi_bg.wasm",
+      "bytes": 300779,
+      "sha256": "7fb8b01dbabd6f7ac10c0ba6b94cf6ff29b107d58be8f8e72d9722bf73b886bd",
+      "online_matches": true
+    },
+    {
+      "path": "demos/showcase/rcmg_showcase.js",
+      "bytes": 8231,
+      "sha256": "22e66436c69b26e1d5bd5b5c21586733adeeb84f624cd28236a947798540b129",
+      "online_matches": true
+    },
+    {
+      "path": "demos/showcase/rcmg_showcase_bg.wasm",
+      "bytes": 7799712,
+      "sha256": "7f313a796c87a12886a9a8c54232ea81dc796bfc29e6ee102c93a5acd30212cc",
+      "online_matches": true
+    },
+    {
+      "path": "build.json",
+      "bytes": 1904285,
+      "sha256": "4a5588ed9862b79f1a4811e200853fb5e1c262a0c2bae3649aadc552ac1a59d2",
+      "online_matches": true
+    }
+  ],
+  "browser_archive": {
+    "path": "public-browser.zip",
+    "sha256": "37a339f5394aca8cd3f1384fb8198ebbf98d7bedd7b451640d1384bb26a9d184",
+    "bytes": 3965459
+  },
+  "scope": "只认证指定提交、有限输入和本机Chrome；不证明全数学库、物理替代、资产实例化、GPU LOD或性能完成",
+  "raw_results": {
+    "private_archive": "process/reviews/evidence/rcmg-direct-migration-2026-12-05/raw-validation.zip",
+    "note": "逐输入原生/WASM回执在私有原始验收附件，不随公共文档复制。"
+  }
+}
