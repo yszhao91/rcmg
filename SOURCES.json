@@ -1,7 +1,7 @@
 {
   "source_state": "committed",
-  "source_commit": "ccb1cacd2cf90ce68502d5aa45255d17be88de6f",
-  "base_commit": "ccb1cacd2cf90ce68502d5aa45255d17be88de6f",
+  "source_commit": "46d8eb226fe968055c981b332486174ecbb825e0",
+  "base_commit": "46d8eb226fe968055c981b332486174ecbb825e0",
   "recipe": {
     "inputs": [
       {
@@ -20117,8 +20117,8 @@
     {
       "source": "rcmg/docs/examples/catalog.json",
       "path": "docs/examples/catalog.json",
-      "source_sha256": "8932bb62b1046ce865fb2ab0d1093e2ae1d0b8cda0d06a8f8855b7a2937b7705",
-      "sha256": "8932bb62b1046ce865fb2ab0d1093e2ae1d0b8cda0d06a8f8855b7a2937b7705",
+      "source_sha256": "0cd1a35584743d9b5364b141e88e81290a886efbc4150525bd983a0b487c1379",
+      "sha256": "0cd1a35584743d9b5364b141e88e81290a886efbc4150525bd983a0b487c1379",
       "transformed": false
     },
     {
@@ -20145,8 +20145,8 @@
     {
       "source": "rcmg/docs/examples/README.md",
       "path": "docs/examples/README.md",
-      "source_sha256": "8be7c0375c61235e3a988e0850047ce5776d373651bbf3b234907354f5fef092",
-      "sha256": "8be7c0375c61235e3a988e0850047ce5776d373651bbf3b234907354f5fef092",
+      "source_sha256": "dbdbf37d8616fee258c0182cecf6174c113c9ee06ba65e33fa0879cbf10f4a95",
+      "sha256": "dbdbf37d8616fee258c0182cecf6174c113c9ee06ba65e33fa0879cbf10f4a95",
       "transformed": false
     },
     {
@@ -21006,8 +21006,8 @@
     {
       "source": "rcmg/RCMG_PROFESSIONAL_MATH_ARCHITECTURE.md",
       "path": "RCMG_PROFESSIONAL_MATH_ARCHITECTURE.md",
-      "source_sha256": "eca7ad9cd3430b7b3156da44a1e1e181c598f12764729ffed77ab40b4c17fb78",
-      "sha256": "eca7ad9cd3430b7b3156da44a1e1e181c598f12764729ffed77ab40b4c17fb78",
+      "source_sha256": "ed9fc661a0eb2e835698bed3ccaf182203b375025c4f8263dad714690c6274db",
+      "sha256": "ed9fc661a0eb2e835698bed3ccaf182203b375025c4f8263dad714690c6274db",
       "transformed": false
     },
     {

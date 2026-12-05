@@ -26,8 +26,8 @@
 | Rust 运行 | 114 | 10 | 0 | 0 | 6 |
 | WASM 编译 | 120 | 10 | 0 | 0 | 0 |
 | WASM 实际运行 | 119 | 11 | 0 | 0 | 0 |
-| 可视化交互 | 118 | 12 | 0 | 0 | 0 |
-| 线上 | 118 | 12 | 0 | 0 | 0 |
+| 可视化交互 | 119 | 11 | 0 | 0 | 0 |
+| 线上 | 119 | 11 | 0 | 0 | 0 |
 
 ## 共享构建与验收边界
 
@@ -57,6 +57,7 @@
 - `workflow-online-20261204-r1`（通过）：公开64c74b3/Pages47250251246真实Chrome：115例226预设/575随机与重放、341复制JS执行与341TS严格检查、20组通过，10文件与CI同字节。只认证该快照及有限输入，不推断全算法、任意几何或性能完备。
 - `plate-edges-20261204`（通过）：公开8e6b9e9/Pages47262072560：Topo17及消费者54、两处strict通过；109例210预设/872随机原生-WASM一致；10组定向公网与10文件同CI。贯穿孔无盖底/四壁、真实孔口边、原96边及网格不变、32分片边的显示开关均验；未执行共面合面，不认证全库/全部App/性能。
 - `plate-merge-20261204`（通过）：真实聚面已验：公开08d2919，CI47289897598/47289897666/47289897696成功；本地Topo340、CAD门禁8/布尔推拉16、消费者29及三处strict通过；独立110例212预设/880随机原生-WASM一致，公网7组/12文件同CI。三槽18面64边、两整面6孔环，无隐藏分片边；原生曲线/来源与XDM分区政策保留。不是全库/全部App或八孔性能认证。
+- `spatial-direct-2751ed2`（通过）：原AABB/BVH直接消费；113例220预设/904随机原生-WASM一致；公开2751ed2三CI，真实公网8组119例236预设/595随机、355复制JS与TS通过。LBVH两帧更新匹配原始盒穷举。不是全库或性能认证。
 
 ## 按问题查找 / Browse by task
 
@@ -131,7 +132,7 @@
 | `showcase-spatial-kd` · KD树近邻与重平衡 | `web_lab` | rcmg-spatial | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
 | `showcase-spatial-vp` · VP树精确度量近邻 | `web_lab` | rcmg-spatial | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
 | `showcase-spatial-packed` · Packed R树静态范围 | `web_lab` | rcmg-spatial | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
-| `showcase-spatial-lbvh` · Morton LBVH建树查询 | `web_lab` | rcmg-spatial | 通过 / 通过 / 通过 / 通过 / 未验 / 未验 |
+| `showcase-spatial-lbvh` · Morton LBVH建树查询 | `web_lab` | rcmg-spatial | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
 | `showcase-spatial-dynamic` · 动态AABB树移动与删除 | `web_lab` | rcmg-spatial | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
 | `showcase-spatial-rstar` · R星树增量范围 | `web_lab` | rcmg-spatial | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
 | `showcase-spatial-octree` · 松散八叉树范围与更新 | `web_lab` | rcmg-spatial | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |

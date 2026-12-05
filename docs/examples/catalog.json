@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "title": "RCMG 示例与数据/算法入口目录",
-  "updated": "2026-12-04",
+  "updated": "2026-12-05",
   "roots": {
     "rcmg": "独立 RCMG 根；Xor 源树为 rcmg/",
     "xor": "Xor 源树根，仅 --layout xor 访问；standalone 只将 examples/oss-rcmg-* 映射到包内同路径，验收原件标 recorded_external"
@@ -6762,14 +6762,26 @@
           "scope": "直接原AABB/BVH；113消费者220预设/904随机原生-WASM一致，含精确重叠和原拓扑refit。不是浏览器或全库覆盖认证。"
         },
         "visual_interaction": {
-          "status": "not_verified",
-          "evidence": [],
-          "scope": "2026-12-05直接Owner/精确查询/refit修订后重新验收，不沿用旧实现签收。"
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-spatial-2026-12-05/public-rcmg-acceptance.json"
+            }
+          ],
+          "build_ref": "spatial-direct-2751ed2",
+          "scope": "公开2751ed2/Pages47472736935：真实Chrome8组、119例236预设/595随机及355复制JS和TS通过；精确盒/refit原生回执匹配独立盒穷举。只认证该快照和有限输入。"
         },
         "pages_online": {
-          "status": "not_verified",
-          "evidence": [],
-          "scope": "2026-12-05直接Owner/精确查询/refit修订后重新验收，不沿用旧实现签收。"
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-spatial-2026-12-05/public-rcmg-acceptance.json"
+            }
+          ],
+          "build_ref": "spatial-direct-2751ed2",
+          "scope": "公开2751ed2/Pages47472736935：真实Chrome8组、119例236预设/595随机及355复制JS和TS通过；精确盒/refit原生回执匹配独立盒穷举。只认证该快照和有限输入。"
         }
       },
       "description": "原RCMG BVH唯一保存primitive AABB；保守叶候选与精确盒查询分列，移动首盒后refit保持原序号，不重建拓扑。 / Original BVH with exact AABB queries and stable-ordinal refit.",
@@ -18582,6 +18594,17 @@
         }
       ],
       "scope": "真实聚面已验：公开08d2919，CI47289897598/47289897666/47289897696成功；本地Topo340、CAD门禁8/布尔推拉16、消费者29及三处strict通过；独立110例212预设/880随机原生-WASM一致，公网7组/12文件同CI。三槽18面64边、两整面6孔环，无隐藏分片边；原生曲线/来源与XDM分区政策保留。不是全库/全部App或八孔性能认证。"
+    },
+    {
+      "id": "spatial-direct-2751ed2",
+      "status": "passed",
+      "evidence": [
+        {
+          "root": "xor",
+          "path": "process/reviews/evidence/rcmg-spatial-2026-12-05/public-rcmg-acceptance.json"
+        }
+      ],
+      "scope": "原AABB/BVH直接消费；113例220预设/904随机原生-WASM一致；公开2751ed2三CI，真实公网8组119例236预设/595随机、355复制JS与TS通过。LBVH两帧更新匹配原始盒穷举。不是全库或性能认证。"
     }
   ],
   "problem_groups": [
