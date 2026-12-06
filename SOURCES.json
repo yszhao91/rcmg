@@ -1,7 +1,7 @@
 {
   "source_state": "committed",
-  "source_commit": "92aa195e6ad024fa86ff87ac0fedfa81c7bb80fe",
-  "base_commit": "92aa195e6ad024fa86ff87ac0fedfa81c7bb80fe",
+  "source_commit": "04bd8014fc13c0ad335fbbecec1013a33706cfcb",
+  "base_commit": "04bd8014fc13c0ad335fbbecec1013a33706cfcb",
   "recipe": {
     "inputs": [
       {
@@ -397,7 +397,7 @@
     "rcmg-topo",
     "rcmg-traits"
   ],
-  "files": 2965,
+  "files": 2966,
   "resources": [
     {
       "source": "rcmg/crates/rcmg-algo/tests/boolean_material_contract.rs",
@@ -20722,8 +20722,8 @@
     {
       "source": "rcmg/docs/examples/catalog.json",
       "path": "docs/examples/catalog.json",
-      "source_sha256": "06bccd30576a73739cc89e935538835ade5c98eb0828f40bdb7fd2290525647a",
-      "sha256": "06bccd30576a73739cc89e935538835ade5c98eb0828f40bdb7fd2290525647a",
+      "source_sha256": "fcd4dc986efb2f99da379eecee68f12b8ddb1eb59059a3a0ee05fab37493905f",
+      "sha256": "fcd4dc986efb2f99da379eecee68f12b8ddb1eb59059a3a0ee05fab37493905f",
       "transformed": false
     },
     {
@@ -20738,6 +20738,13 @@
       "path": "docs/examples/evidence/cad-common-local-20261205.json",
       "source_sha256": "3ec31b3805976472c766634a8f6446db4095c9be9b6d2d5968f73d30438dde0f",
       "sha256": "3ec31b3805976472c766634a8f6446db4095c9be9b6d2d5968f73d30438dde0f",
+      "transformed": false
+    },
+    {
+      "source": "rcmg/docs/examples/evidence/curve-numeric-20261205.json",
+      "path": "docs/examples/evidence/curve-numeric-20261205.json",
+      "source_sha256": "3ed30cefb6d97a3c756c2572bc886e6b2497907479b12dcdf3faa5d242ab16ae",
+      "sha256": "3ed30cefb6d97a3c756c2572bc886e6b2497907479b12dcdf3faa5d242ab16ae",
       "transformed": false
     },
     {
@@ -20771,8 +20778,8 @@
     {
       "source": "rcmg/docs/examples/README.md",
       "path": "docs/examples/README.md",
-      "source_sha256": "6c4a76e557f94998357ecd4e0ed13f74b579ae54f724f488a69cc40e9151e3d8",
-      "sha256": "6c4a76e557f94998357ecd4e0ed13f74b579ae54f724f488a69cc40e9151e3d8",
+      "source_sha256": "fba1ae29ef12029529d58e89cd1d98cad243a69d53581ac1fe2f4c10bd20661a",
+      "sha256": "fba1ae29ef12029529d58e89cd1d98cad243a69d53581ac1fe2f4c10bd20661a",
       "transformed": false
     },
     {

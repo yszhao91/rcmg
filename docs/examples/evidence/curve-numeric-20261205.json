@@ -1,0 +1,66 @@
+{
+  "status": "passed",
+  "qualified_revision": "ad96f96678e63fcfdac082be9e15a3463cab06ed",
+  "source_revision": "92aa195e6ad024fa86ff87ac0fedfa81c7bb80fe",
+  "qualified_on": "2026-12-06",
+  "browser_revision": "ad96f96678e63fcfdac082be9e15a3463cab06ed",
+  "scope": "本片原生共享常量、13处Geometry/Curve精度及独立示例JSON往返；非全库完成",
+  "ci": [
+    {
+      "id": 47599045994,
+      "name": "Independent Rust and Web",
+      "conclusion": "success"
+    },
+    {
+      "id": 47599046056,
+      "name": "documentation and browser demos",
+      "conclusion": "success"
+    },
+    {
+      "id": 47599046125,
+      "name": "Prepare verified RCMG npm inputs",
+      "conclusion": "success"
+    }
+  ],
+  "public_native_ci": {
+    "programs": 82,
+    "passed": 2788,
+    "failed": 0,
+    "old_ignored": 4,
+    "original_owner_guard": "passed"
+  },
+  "native_wasm": {
+    "cases": 118,
+    "presets": 235,
+    "random_inputs": 944
+  },
+  "browser": {
+    "groups": 8,
+    "entries": 124,
+    "presets": 251,
+    "random_inputs": 620,
+    "actual_copied_js": 375,
+    "strict_typescript": 375,
+    "new_case_presets": 4,
+    "errors": [],
+    "online_files_matching_actual_ci": 9
+  },
+  "archives": {
+    "browser": {
+      "zip_sha256": "976eb13cb5bf1477db8db69ff8fd7a1440069a64ac685e8fe0b8e211be2671b8",
+      "zip_bytes": 2688046
+    },
+    "runtime": {
+      "zip_sha256": "1a8175a37f3a9f0e81f36abbdad0a00a1f9a6705910e0dcd6dcb3072d1c43fcf",
+      "zip_bytes": 2451168
+    }
+  },
+  "first_public_failure": "d541553 native CI lacked original guard manifest/source; exact3-file closure corrected without removing guard checks",
+  "reproduction": "使用已验收提交的原测试入口和实际CI制品；归档mjs及新增oracle供逐字节对照，不把归档本身称为独立安装包",
+  "remaining": [
+    "Surface球/环面及CAD齿轮六处源码候选",
+    "规范曲线/偏移和全仓直接Owner迁移",
+    "N1约12%中位性能回退",
+    "全部算法/CLI/MCP与物理替代"
+  ]
+}

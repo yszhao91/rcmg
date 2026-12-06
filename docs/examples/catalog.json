@@ -19034,34 +19034,64 @@
       "visual_url": "labs.html#showcase-analytic-precision",
       "checks": {
         "rust_compile": {
-          "status": "not_verified",
-          "evidence": [],
-          "scope": "N2-a新消费者；原生/WASM/实际页面分别验收。"
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/curve-numeric-20261205.json"
+            }
+          ],
+          "scope": "固定ad96f96公开CI与本地原生编译；自定义标量API迁移另按原Owner说明。"
         },
         "rust_native": {
-          "status": "not_verified",
-          "evidence": [],
-          "scope": "N2-a新消费者；原生/WASM/实际页面分别验收。"
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/curve-numeric-20261205.json"
+            }
+          ],
+          "scope": "多尺度原生量/角度/闭合及十进制位模式回归；不是全有限数值域认证。"
         },
         "wasm_compile": {
-          "status": "not_verified",
-          "evidence": [],
-          "scope": "N2-a新消费者；原生/WASM/实际页面分别验收。"
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/curve-numeric-20261205.json"
+            }
+          ],
+          "scope": "该提交实际CI编译产物，非旧pkg或CPU模拟。"
         },
         "wasm_run": {
-          "status": "not_verified",
-          "evidence": [],
-          "scope": "N2-a新消费者；原生/WASM/实际页面分别验收。"
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/curve-numeric-20261205.json"
+            }
+          ],
+          "scope": "118例235预设/944随机对照；本例四预设及严格原生精度oracle。"
         },
         "visual_interaction": {
-          "status": "not_verified",
-          "evidence": [],
-          "scope": "N2-a新消费者；原生/WASM/实际页面分别验收。"
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/curve-numeric-20261205.json"
+            }
+          ],
+          "scope": "实际Chrome四预设、种子变化、复制JS执行及TS严格编译；通用拖动/恢复另用原integration消费者核验。"
         },
         "pages_online": {
-          "status": "not_verified",
-          "evidence": [],
-          "scope": "N2-a新消费者；原生/WASM/实际页面分别验收。"
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/curve-numeric-20261205.json"
+            }
+          ],
+          "scope": "公网九个交付文件与该提交实际CI制品逐字节一致，本例实际运行；性能未测。"
         }
       },
       "description": "同一原类型按f32/f64计算完整圆/椭圆闭合、球/圆柱面积体积及角关系；常量只有Traits一个Owner。 / Shared native scalar contract and analytic consumers.",
