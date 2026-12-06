@@ -22,12 +22,12 @@
 
 | 阶段 | 通过 | 未验 | 失败 | 阻碍 | 不适用 |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Rust 编译 | 124 | 5 | 0 | 0 | 6 |
-| Rust 运行 | 118 | 11 | 0 | 0 | 6 |
-| WASM 编译 | 124 | 11 | 0 | 0 | 0 |
-| WASM 实际运行 | 123 | 12 | 0 | 0 | 0 |
-| 可视化交互 | 123 | 12 | 0 | 0 | 0 |
-| 线上 | 123 | 12 | 0 | 0 | 0 |
+| Rust 编译 | 125 | 4 | 0 | 0 | 6 |
+| Rust 运行 | 119 | 10 | 0 | 0 | 6 |
+| WASM 编译 | 125 | 10 | 0 | 0 | 0 |
+| WASM 实际运行 | 124 | 11 | 0 | 0 | 0 |
+| 可视化交互 | 124 | 11 | 0 | 0 | 0 |
+| 线上 | 124 | 11 | 0 | 0 | 0 |
 
 ## 共享构建与验收边界
 
@@ -218,7 +218,7 @@
 | `showcase-railway-track` · 米制轨道、轨枕与分块 | `web_lab` | rcmg-game | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
 | `showcase-segment-distance-2d` · 二维边界最近距离与双精度 | `web_lab` | rcmg-spatial | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
 | `showcase-inner-boundary-assignment` · 材料孔与点边界的原身份归属 | `web_lab` | rcmg-topo | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
-| `showcase-analytic-precision` · 原生精度与解析几何 | `web_lab` | rcmg-geometry, rcmg-curve | 未验 / 未验 / 未验 / 未验 / 未验 / 未验 |
+| `showcase-analytic-precision` · 原生精度与解析几何 | `web_lab` | rcmg-geometry, rcmg-curve | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
 
 ## 数据结构与算法模块
 

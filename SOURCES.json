@@ -1,7 +1,7 @@
 {
   "source_state": "committed",
-  "source_commit": "a0caa2d5b4144369930068f8ba69fdd91c888918",
-  "base_commit": "a0caa2d5b4144369930068f8ba69fdd91c888918",
+  "source_commit": "7a18e2ba1040fddafe5d1b5b4ef056c6c88a52ee",
+  "base_commit": "7a18e2ba1040fddafe5d1b5b4ef056c6c88a52ee",
   "recipe": {
     "inputs": [
       {
@@ -397,7 +397,7 @@
     "rcmg-topo",
     "rcmg-traits"
   ],
-  "files": 2976,
+  "files": 2977,
   "resources": [
     {
       "source": "rcmg/crates/rcmg-algo/tests/boolean_material_contract.rs",
@@ -20827,8 +20827,8 @@
     {
       "source": "rcmg/docs/examples/catalog.json",
       "path": "docs/examples/catalog.json",
-      "source_sha256": "870407babe029db3313114f0c34a9bc0ba539b28201ff1e3f0e71c8a58a6215a",
-      "sha256": "870407babe029db3313114f0c34a9bc0ba539b28201ff1e3f0e71c8a58a6215a",
+      "source_sha256": "cf253034e1cc375c64e661c20f58afd1249dad763fe18823a55210d373351c77",
+      "sha256": "cf253034e1cc375c64e661c20f58afd1249dad763fe18823a55210d373351c77",
       "transformed": false
     },
     {
@@ -20843,6 +20843,13 @@
       "path": "docs/examples/evidence/cad-common-local-20261205.json",
       "source_sha256": "3ec31b3805976472c766634a8f6446db4095c9be9b6d2d5968f73d30438dde0f",
       "sha256": "3ec31b3805976472c766634a8f6446db4095c9be9b6d2d5968f73d30438dde0f",
+      "transformed": false
+    },
+    {
+      "source": "rcmg/docs/examples/evidence/curve-data-20261206.json",
+      "path": "docs/examples/evidence/curve-data-20261206.json",
+      "source_sha256": "17413af0aa0387b3999028fbe75b69eb6a63eaefde10c4c7981c898999e39fde",
+      "sha256": "17413af0aa0387b3999028fbe75b69eb6a63eaefde10c4c7981c898999e39fde",
       "transformed": false
     },
     {
@@ -20883,8 +20890,8 @@
     {
       "source": "rcmg/docs/examples/README.md",
       "path": "docs/examples/README.md",
-      "source_sha256": "6c4a76e557f94998357ecd4e0ed13f74b579ae54f724f488a69cc40e9151e3d8",
-      "sha256": "6c4a76e557f94998357ecd4e0ed13f74b579ae54f724f488a69cc40e9151e3d8",
+      "source_sha256": "fba1ae29ef12029529d58e89cd1d98cad243a69d53581ac1fe2f4c10bd20661a",
+      "sha256": "fba1ae29ef12029529d58e89cd1d98cad243a69d53581ac1fe2f4c10bd20661a",
       "transformed": false
     },
     {
@@ -21807,8 +21814,8 @@
     {
       "source": "rcmg/RCMG_PROFESSIONAL_MATH_ARCHITECTURE.md",
       "path": "RCMG_PROFESSIONAL_MATH_ARCHITECTURE.md",
-      "source_sha256": "ce53672592cf3620758c5c8bb5aab43e01ce1155d785d0752873ea619eae8246",
-      "sha256": "ce53672592cf3620758c5c8bb5aab43e01ce1155d785d0752873ea619eae8246",
+      "source_sha256": "3998124f4a35719287bee8926f997ba877894abae2265257202f866c2dd1c7e6",
+      "sha256": "3998124f4a35719287bee8926f997ba877894abae2265257202f866c2dd1c7e6",
       "transformed": false
     },
     {

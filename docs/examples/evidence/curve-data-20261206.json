@@ -1,0 +1,92 @@
+{
+  "status": "passed",
+  "qualified_revision": "23947e55a71a737a9675b32dff24b3edc19c7aa7",
+  "source_revision": "a0caa2d5b4144369930068f8ba69fdd91c888918",
+  "qualified_on": "2026-12-06",
+  "scope": "N2-b1曲线控制与原生微分数据归Curve、原CAD数值交线闭环/预测漂移/连续覆盖及全域控制盒；不代表完整曲线/全数学库完成",
+  "ci": [
+    {
+      "id": 47638964754,
+      "name": "Prepare verified RCMG npm inputs",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 37,
+      "jobs_url": "https://api.github.com/repos/yszhao91/rcmg/actions/runs/47638964754/jobs",
+      "logs_url": "https://api.github.com/repos/yszhao91/rcmg/actions/runs/47638964754/logs",
+      "workflow_id": 439109316
+    },
+    {
+      "id": 47638964823,
+      "name": "Independent Rust and Web",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 38,
+      "jobs_url": "https://api.github.com/repos/yszhao91/rcmg/actions/runs/47638964823/jobs",
+      "logs_url": "https://api.github.com/repos/yszhao91/rcmg/actions/runs/47638964823/logs",
+      "workflow_id": 439082820
+    },
+    {
+      "id": 47638964796,
+      "name": "rcmg documentation and browser demos",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 38,
+      "jobs_url": "https://api.github.com/repos/yszhao91/rcmg/actions/runs/47638964796/jobs",
+      "logs_url": "https://api.github.com/repos/yszhao91/rcmg/actions/runs/47638964796/logs",
+      "workflow_id": 439082821
+    }
+  ],
+  "public_native_ci": {
+    "programs": 82,
+    "passed": 2796,
+    "failed": 0,
+    "old_ignored": 4,
+    "original_owner_guard": "passed"
+  },
+  "native_wasm": {
+    "cases": 118,
+    "presets": 235,
+    "random_inputs": 944,
+    "seeds": [
+      0,
+      1,
+      2,
+      7,
+      42,
+      137,
+      65535,
+      4294967295
+    ]
+  },
+  "browser": {
+    "groups": 8,
+    "entries": 124,
+    "presets": 251,
+    "random_inputs": 620,
+    "actual_copied_js": 375,
+    "strict_typescript": 375,
+    "new_case_presets": 4,
+    "errors": [],
+    "online_files_matching_actual_ci": 9
+  },
+  "archives": {
+    "browser": {
+      "zip_sha256": "40628256b489129100ebdf72b659a65446215ff75fc05ff393bff5b4a5c9d787",
+      "zip_bytes": 2569968
+    },
+    "runtime": {
+      "zip_sha256": "01907919c608d2190fcd8b06c0c39e3c1d4942f4b07fe7be7519ea3b3bcc50b6",
+      "zip_bytes": 2455611
+    }
+  },
+  "publication_followup": "文档签回后重新验3CI/运行字节/当前页面；随后三库固定同一已验RCMG Git身份，Renderer/UI各自CI及实际WebGPU单验。",
+  "infrastructure_notices": "原日志保留Actions旧Node运行时提示；源码strict通过不等于CI全部文本零提示。",
+  "remaining": [
+    "完整ParametricCurve泛型/求值/编辑/交点归集、AD和Topo适配",
+    "偏移量纲与预算终止",
+    "一般曲面连续误差证明和全f64 B-Rep",
+    "六处数值候选、全仓/全CLI/MCP及完整物理",
+    "N1约12%中位性能回退"
+  ],
+  "registry_publication": "本节点未发布crates.io或npm新包，仅源仓、CI制品及Pages实际验证"
+}

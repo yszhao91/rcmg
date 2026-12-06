@@ -19034,34 +19034,64 @@
       "visual_url": "labs.html#showcase-analytic-precision",
       "checks": {
         "rust_compile": {
-          "status": "not_verified",
-          "evidence": [],
-          "scope": "N2-b1共享Jet/控制Owner迁移，原生NURBS数据oracle新增；本片各阶段分别验收。"
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/curve-data-20261206.json"
+            }
+          ],
+          "scope": "固定23947e5公开CI及本地编译；原CurveJet默认f32并支持原生f64数据，完整参数曲线仍另验。"
         },
         "rust_native": {
-          "status": "not_verified",
-          "evidence": [],
-          "scope": "N2-b1共享Jet/控制Owner迁移，原生NURBS数据oracle新增；本片各阶段分别验收。"
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/curve-data-20261206.json"
+            }
+          ],
+          "scope": "公开2796项有限合同；本例NURBS位置/一二阶导数用独立二次多项式核对，不认证全数值域。"
         },
         "wasm_compile": {
-          "status": "not_verified",
-          "evidence": [],
-          "scope": "N2-b1共享Jet/控制Owner迁移，原生NURBS数据oracle新增；本片各阶段分别验收。"
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/curve-data-20261206.json"
+            }
+          ],
+          "scope": "本提交实际CI产物，非旧pkg或CPU模拟。"
         },
         "wasm_run": {
-          "status": "not_verified",
-          "evidence": [],
-          "scope": "N2-b1共享Jet/控制Owner迁移，原生NURBS数据oracle新增；本片各阶段分别验收。"
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/curve-data-20261206.json"
+            }
+          ],
+          "scope": "118例235预设/944随机原生-WASM，本例四预设及原精度oracle保留，并核对新增Jet。"
         },
         "visual_interaction": {
-          "status": "not_verified",
-          "evidence": [],
-          "scope": "N2-b1共享Jet/控制Owner迁移，原生NURBS数据oracle新增；本片各阶段分别验收。"
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/curve-data-20261206.json"
+            }
+          ],
+          "scope": "真实Chrome四预设及全站375份实际复制JS/严格TS；通用界面/GPU恢复不在本片范围。"
         },
         "pages_online": {
-          "status": "not_verified",
-          "evidence": [],
-          "scope": "N2-b1共享Jet/控制Owner迁移，原生NURBS数据oracle新增；本片各阶段分别验收。"
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/curve-data-20261206.json"
+            }
+          ],
+          "scope": "公网9交付文件与本提交真实CI制品同字节，实际运行及复制程序通过；性能未测。"
         }
       },
       "description": "同一原类型按f32/f64计算完整圆/椭圆闭合、球/圆柱面积体积及角关系；常量只有Traits一个Owner。 / Shared native scalar contract and analytic consumers. 共用CurveJet<T>承接原生NURBS位置/前两阶导数，CAD控制选择直接使用Curve Owner。 / Shared native curve differential data.",

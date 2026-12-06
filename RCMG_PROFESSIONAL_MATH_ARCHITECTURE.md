@@ -93,7 +93,7 @@ rcmg::numerics::tensor
 
 <a id="algorithm-adapter-migration"></a>
 
-2026-12-06沿ALG-04原依赖顺序推进N2-b1：`CurveControl`与`CurveJet<T = f32>`归原Curve Owner，CAD/Xor直接消费；本地Owner/宿主/原生-WASM/实际CLI-MCP已验，公开三库依赖身份及发行验收中。完整ParametricCurve、求解状态/Topo适配与偏移仍开放，见[数据合同](../process/reviews/CURVE_DATA_CONTRACT_2026-12-06.md)。前置N2-a已完成本地与公开RCMG ad96f96/da4ba04及适用消费者发行验收，实际范围仍以原签收为准。
+2026-12-06沿ALG-04原依赖顺序推进N2-b1：原`CurveControl`与`CurveJet<T = f32>`归Curve，CAD/Xor直接消费；本地Owner1318/宿主1111、原生-WASM及真实CLI/MCP通过。公开23947e5三CI、2796项原生合同、Chrome八组及375份实际复制JS/严格TS已验，见[公开证据](docs/examples/evidence/curve-data-20261206.json)与[Curve数据合同](crates/rcmg-curve/README.md)。三库运行时必须共用同一已验固定Git身份，Renderer/UI依赖发行各自单验；完整ParametricCurve/AD/Topo、偏移及一般曲面连续误差认证继续开放，不因两个数据叶归集关闭完整N2。
 
 ### 3.2 既有算法审计迁移清单（2026-10-19起执行）
 
