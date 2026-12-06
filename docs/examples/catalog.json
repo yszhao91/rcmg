@@ -19038,27 +19038,27 @@
           "evidence": [
             {
               "root": "rcmg",
-              "path": "docs/examples/evidence/curve-data-20261206.json"
+              "path": "docs/examples/evidence/parametric-owner-20261206.json"
             }
           ],
-          "scope": "固定23947e5公开CI及本地编译；原CurveJet默认f32并支持原生f64数据，完整参数曲线仍另验。"
+          "scope": "本节点固定公开CI与本地编译；原十种f32参数曲线Owner已迁移，原生f64/AD及通用Curve适配另验。"
         },
         "rust_native": {
           "status": "passed",
           "evidence": [
             {
               "root": "rcmg",
-              "path": "docs/examples/evidence/curve-data-20261206.json"
+              "path": "docs/examples/evidence/parametric-owner-20261206.json"
             }
           ],
-          "scope": "公开2796项有限合同；本例NURBS位置/一二阶导数用独立二次多项式核对，不认证全数值域。"
+          "scope": "本节点全部原生有限合同及直接Curve/CAD/Topo适配；本例NURBS独立二次多项式核对，不认证全数值域。"
         },
         "wasm_compile": {
           "status": "passed",
           "evidence": [
             {
               "root": "rcmg",
-              "path": "docs/examples/evidence/curve-data-20261206.json"
+              "path": "docs/examples/evidence/parametric-owner-20261206.json"
             }
           ],
           "scope": "本提交实际CI产物，非旧pkg或CPU模拟。"
@@ -19068,17 +19068,17 @@
           "evidence": [
             {
               "root": "rcmg",
-              "path": "docs/examples/evidence/curve-data-20261206.json"
+              "path": "docs/examples/evidence/parametric-owner-20261206.json"
             }
           ],
-          "scope": "118例235预设/944随机原生-WASM，本例四预设及原精度oracle保留，并核对新增Jet。"
+          "scope": "118例235预设/944随机原生-WASM及原235份完整JSON逐字段一致；本例四预设与原精度oracle保留。"
         },
         "visual_interaction": {
           "status": "passed",
           "evidence": [
             {
               "root": "rcmg",
-              "path": "docs/examples/evidence/curve-data-20261206.json"
+              "path": "docs/examples/evidence/parametric-owner-20261206.json"
             }
           ],
           "scope": "真实Chrome四预设及全站375份实际复制JS/严格TS；通用界面/GPU恢复不在本片范围。"
@@ -19088,7 +19088,7 @@
           "evidence": [
             {
               "root": "rcmg",
-              "path": "docs/examples/evidence/curve-data-20261206.json"
+              "path": "docs/examples/evidence/parametric-owner-20261206.json"
             }
           ],
           "scope": "公网9交付文件与本提交真实CI制品同字节，实际运行及复制程序通过；性能未测。"

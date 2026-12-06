@@ -61,3 +61,5 @@ Rust：crate 自身为 no_std+alloc，但依赖闭包需另核，不能由根属
 [节点/权重尺度](tests/spline_numeric_contract.rs)、[拟合真实残差](tests/fitting_contract.rs)、[求交覆盖合同](tests/intersection_checked_contract.rs)、[保守界合同](tests/intersection_bounding_contract.rs)。这些是实现或测试源码入口，存在测试不等于本次已执行；实际 Native、WASM、Node、浏览器证据按 [示例目录](https://github.com/yszhao91/rcmg/blob/main/docs/examples/catalog.json) 分项记录。没有演示也不等于对应 Rust 能力未实现。
 
 许可见根 [MIT](https://github.com/yszhao91/rcmg/blob/main/LICENSE-MIT) / [Apache-2.0](https://github.com/yszhao91/rcmg/blob/main/LICENSE-APACHE)；第三方依赖按发布包所附原许可另核。
+
+原十种f32参数曲线Owner迁移的独立编译、实际WASM、Chrome及复制程序验收见[本节点公开证据](../../docs/examples/evidence/parametric-owner-20261206.json)。当前证据限定该提交与有限输入，原生f64/AD/通用Curve适配和连续误差证明仍开放。

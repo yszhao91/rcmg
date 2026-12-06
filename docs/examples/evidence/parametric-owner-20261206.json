@@ -1,0 +1,93 @@
+{
+  "status": "passed",
+  "qualified_revision": "beb419276279b4f98a19e237d593c4dc7a00f912",
+  "source_revision": "d0c0d38c72ce2a9d9c26f42196c2446798940a6c",
+  "qualified_on": "2026-12-06",
+  "scope": "N2-b2a原十种f32参数曲线/数学及结果归Curve，CAD仅保求解状态，Topo拥有trait，Xor/Showcase直用；不代表原生f64/AD/通用Curve适配或全数学库完成",
+  "ci": [
+    {
+      "id": 47662321514,
+      "name": "Independent Rust and Web",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 40,
+      "jobs_url": "https://api.github.com/repos/yszhao91/rcmg/actions/runs/47662321514/jobs",
+      "logs_url": "https://api.github.com/repos/yszhao91/rcmg/actions/runs/47662321514/logs",
+      "workflow_id": 439082820
+    },
+    {
+      "id": 47662321501,
+      "name": "Prepare verified RCMG npm inputs",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 39,
+      "jobs_url": "https://api.github.com/repos/yszhao91/rcmg/actions/runs/47662321501/jobs",
+      "logs_url": "https://api.github.com/repos/yszhao91/rcmg/actions/runs/47662321501/logs",
+      "workflow_id": 439109316
+    },
+    {
+      "id": 47662321577,
+      "name": "rcmg documentation and browser demos",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 40,
+      "jobs_url": "https://api.github.com/repos/yszhao91/rcmg/actions/runs/47662321577/jobs",
+      "logs_url": "https://api.github.com/repos/yszhao91/rcmg/actions/runs/47662321577/logs",
+      "workflow_id": 439082821
+    }
+  ],
+  "public_native_ci": {
+    "programs": 83,
+    "passed": 2804,
+    "failed": 0,
+    "old_ignored": 4,
+    "original_owner_guard": "passed"
+  },
+  "native_wasm": {
+    "cases": 118,
+    "presets": 235,
+    "random_inputs": 944,
+    "seeds": [
+      0,
+      1,
+      2,
+      7,
+      42,
+      137,
+      65535,
+      4294967295
+    ]
+  },
+  "native_ci_selection": "公开原生CI按原命令选择83程序2804通过；新CAD策略和Topo直接Owner的两个集成测试在本地1713项中实际执行。公开CI对CAD/Topo仅运行lib及既有gear集成，不能把本地新增集成测试算入公开原生数。",
+  "browser": {
+    "groups": 8,
+    "entries": 124,
+    "presets": 251,
+    "random_inputs": 620,
+    "actual_copied_js": 375,
+    "strict_typescript": 375,
+    "existing_precision_presets": 4,
+    "errors": [],
+    "online_files_matching_actual_ci": 9
+  },
+  "archives": {
+    "browser": {
+      "zip_sha256": "32f619e61e1808fa64d081e01c3f850117f7e6916f4a4e72ea99e882b1f8ba35",
+      "zip_bytes": 2569693
+    },
+    "runtime": {
+      "zip_sha256": "5a8385f7864a5e74a3b127da377244703eea75fada7dddb04b567b6df462a307",
+      "zip_bytes": 2433550
+    }
+  },
+  "publication_followup": "文档签回后重新验3CI/运行字节/当前页面；随后三库固定同一已验RCMG Git身份，Renderer/UI各自CI及实际WebGPU单验。",
+  "infrastructure_notices": "原日志保留Actions旧Node运行时提示；源码strict通过不等于CI全部文本零提示。",
+  "remaining": [
+    "原生f64参数曲线、私有AD与operations::Curve通用能力适配",
+    "一般偏移/轮廓连接量纲、连续误差认证及旧f32数值阈值",
+    "一般曲面连续误差证明和全f64 B-Rep",
+    "六处数值候选、全仓/全CLI/MCP及完整物理",
+    "N1约12%中位性能回退"
+  ],
+  "registry_publication": "本节点未发布crates.io或npm新包，仅源仓、CI制品及Pages实际验证"
+}

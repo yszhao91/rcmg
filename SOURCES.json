@@ -1,7 +1,7 @@
 {
   "source_state": "committed",
-  "source_commit": "d0c0d38c72ce2a9d9c26f42196c2446798940a6c",
-  "base_commit": "d0c0d38c72ce2a9d9c26f42196c2446798940a6c",
+  "source_commit": "1e35d0c44664cbfabb3739110c48a0754e20b747",
+  "base_commit": "1e35d0c44664cbfabb3739110c48a0754e20b747",
   "recipe": {
     "inputs": [
       {
@@ -397,7 +397,7 @@
     "rcmg-topo",
     "rcmg-traits"
   ],
-  "files": 2995,
+  "files": 2996,
   "resources": [
     {
       "source": "rcmg/crates/rcmg-algo/tests/boolean_material_contract.rs",
@@ -12399,8 +12399,8 @@
     {
       "source": "rcmg/crates/rcmg-curve/README.md",
       "path": "crates/rcmg-curve/README.md",
-      "source_sha256": "ce2bcb8e2d3c4a276285970387024f9e7e8cf8f6f24343b6c35e0cb4f6bbb503",
-      "sha256": "ce2bcb8e2d3c4a276285970387024f9e7e8cf8f6f24343b6c35e0cb4f6bbb503",
+      "source_sha256": "06dc3dc896a6d9edb2383963c2d23171d4d90a92716c51b6f8f85b07c6810978",
+      "sha256": "06dc3dc896a6d9edb2383963c2d23171d4d90a92716c51b6f8f85b07c6810978",
       "transformed": false
     },
     {
@@ -20953,8 +20953,8 @@
     {
       "source": "rcmg/docs/examples/catalog.json",
       "path": "docs/examples/catalog.json",
-      "source_sha256": "cf253034e1cc375c64e661c20f58afd1249dad763fe18823a55210d373351c77",
-      "sha256": "cf253034e1cc375c64e661c20f58afd1249dad763fe18823a55210d373351c77",
+      "source_sha256": "c9b8b631b5478896c8afe0f78272a6508da93eb50eab115ad758ee0580583f89",
+      "sha256": "c9b8b631b5478896c8afe0f78272a6508da93eb50eab115ad758ee0580583f89",
       "transformed": false
     },
     {
@@ -20997,6 +20997,13 @@
       "path": "docs/examples/evidence/math-adaptation-20261204.json",
       "source_sha256": "ad1f69fa41b37fad38da46ed0760b6f2b41612b13f71414d1c28d1c96551abcc",
       "sha256": "ad1f69fa41b37fad38da46ed0760b6f2b41612b13f71414d1c28d1c96551abcc",
+      "transformed": false
+    },
+    {
+      "source": "rcmg/docs/examples/evidence/parametric-owner-20261206.json",
+      "path": "docs/examples/evidence/parametric-owner-20261206.json",
+      "source_sha256": "fddfe77ea5800e0822a3b92a7b6ecc65a2b7461f3fd670245442b2154872d364",
+      "sha256": "fddfe77ea5800e0822a3b92a7b6ecc65a2b7461f3fd670245442b2154872d364",
       "transformed": false
     },
     {
@@ -21940,8 +21947,8 @@
     {
       "source": "rcmg/RCMG_PROFESSIONAL_MATH_ARCHITECTURE.md",
       "path": "RCMG_PROFESSIONAL_MATH_ARCHITECTURE.md",
-      "source_sha256": "c19020deb14ed7a05b73e7d8dac4975e7740c8f533376d48e7f25c399b2f6727",
-      "sha256": "c19020deb14ed7a05b73e7d8dac4975e7740c8f533376d48e7f25c399b2f6727",
+      "source_sha256": "f75c56504c91260e18f386271ec9cddf8129bd8b5b5a5d23efe8ef44300d3ea3",
+      "sha256": "f75c56504c91260e18f386271ec9cddf8129bd8b5b5a5d23efe8ef44300d3ea3",
       "transformed": false
     },
     {
