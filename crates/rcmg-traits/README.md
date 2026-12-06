@@ -9,12 +9,15 @@
 | 能力 | 公开类型、行为与数据合同 | 唯一实现入口 |
 | --- | --- | --- |
 | 数值与代数 | `Zero`、`One`、`Num`，以及 `VectorSpace`、`InnerProduct`、`CrossProduct`、`Matrix`、`SquareMatrix`。 | [源码](src/lib.rs) |
+| 原生浮点常量 | `FloatConstants`唯一拥有无量纲π/τ/e；f32/f64使用各自标准常量，Core/Scalar共享该合同。 | [源码](src/num/constants.rs) |
 | 几何与拓扑 | `Transform`、`Interpolate`、`BoundingVolume`、`Topology`、`Mesh` 定义适配端口，不复制几何实现。 | [源码](src/geometry.rs) |
 | 优化 | `Objective`、`Constraint` 定义目标与约束接口，求解器由上层数学库实现。 | [源码](src/optim.rs) |
 | 结构能力目录 | `LeafStructureBackend`、`LeafStructureCatalog`、`StructureCapability`、`StructureDimensionality`、`StructureUpdateModel` 和成熟度描述。 | [源码](src/structure.rs) |
 | 结构选择策略 | `StructureRequirement`、`StructureBackendGuarantees`、`StructureScenarioAdapter`、`StructureSelectionPolicy`、`CapabilityFirstStructurePolicy` 和兼容性诊断。 | [源码](src/structure_policy.rs) |
 
 ## 适用边界
+
+`FloatConstants`从既有Scalar常量归集而来，不增加数值包装、动态状态或高精度框架。泛型`T: FloatScalar`或`T: rcmg_scalar::Scalar`可使用`T::PI/TAU/E`；读取具体类型的trait常量时导入`rcmg_traits::FloatConstants`，或写`<f64 as rcmg_traits::FloatConstants>::PI`。旧全限定`<T as rcmg_scalar::Scalar>::PI`应迁移到这一原Owner。自定义浮点类型须以自身精度实现三个常量，再实现Core/Scalar；这属于0.1源码API变化。Core整数Scalar不增加此要求。π/τ用于rad角，不是长度或领域容差。
 
 - trait/能力描述存在，不表示每个后端都满足全部策略要求；必须检查具体后端注册与能力保证。
 - 本库不拥有 BVH、Octree、网格或求解器的重复实现；领域适配应实现原接口并复用原 Owner。

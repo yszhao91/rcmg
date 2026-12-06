@@ -27,6 +27,7 @@ jobs:
         run: |
           cargo generate-lockfile
           cargo generate-lockfile --manifest-path examples/oss-rcmg-rust/Cargo.toml
+          cargo generate-lockfile --manifest-path scripts/check_deps/Cargo.toml
       - name: Native contracts
         run: |
           python - <<'PY'
@@ -42,16 +43,20 @@ jobs:
           print(f'Actual target {target}: {free} free bytes; requested budget {required}')
           if free < required: raise SystemExit('Insufficient storage for requested build budget')
           PY
+          cargo run --locked --manifest-path scripts/check_deps/Cargo.toml
           cargo test --locked -p rcmg -p rcmg-ffi --no-default-features --features rcmg/algorithm,rcmg-ffi/javascript --lib
           cargo test --locked --manifest-path examples/oss-rcmg-rust/Cargo.toml
           cargo test --locked -p rcmg --no-default-features --features core --test core_structure_facade
+          cargo test --locked -p rcmg --no-default-features --features core --test float_constants_contract --test architecture_boundaries
           cargo test --locked -p rcmg --no-default-features --features geometry,algorithm,cad --test spatial_catalog_facade
           cargo test --locked -p rcmg-game --test noise_texture_contract
-          cargo test --locked -p rcmg-core -p rcmg-geometry -p rcmg-spatial --lib --tests
+          cargo test --locked -p rcmg-traits -p rcmg-core -p rcmg-scalar -p rcmg-geometry -p rcmg-curve -p rcmg-spatial --lib --tests
+          cargo test --locked -p rcmg-traits --doc
           cargo test --locked -p rcmg-cad -p rcmg-mesh -p rcmg-surface -p rcmg-topo --lib
           cargo test --locked -p rcmg-cad --test gear_boolean_precision
           cargo clippy --locked -p rcmg-cad --lib --test gear_boolean_precision -- -D warnings
           cargo clippy --locked -p rcmg-core -p rcmg-geometry -p rcmg-spatial --all-targets -- -D warnings
+          cargo clippy --locked -p rcmg-traits -p rcmg-curve --lib --tests -- -D warnings
           cargo check --locked -p rcmg-scalar --lib
           cargo test --locked -p rcmg-calculus --features fft --test fourier_contract
           cargo test --locked -p rcmg-calculus --features fft --doc

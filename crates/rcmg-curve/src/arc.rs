@@ -27,9 +27,9 @@ use rcmg_core::{FloatScalar, XYZ};
 /// ```
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct CircleArc<T: FloatScalar> {
-    /// 圆心
+    /// 圆心（m）
     pub center: XYZ<T>,
-    /// 半径
+    /// 半径（m）
     pub radius: T,
     /// 起始角度（弧度）
     pub start_angle: T,
@@ -62,7 +62,7 @@ impl<T: FloatScalar> CircleArc<T> {
 
     /// 创建完整圆
     pub fn full_circle(center: XYZ<T>, radius: T, normal: XYZ<T>) -> Self {
-        let two_pi = T::from_f32(2.0 * core::f32::consts::PI);
+        let two_pi = T::TAU;
         Self::new(center, radius, T::zero(), two_pi, normal)
     }
 
@@ -193,7 +193,7 @@ impl<T: FloatScalar> EllipseArc<T> {
 
     /// 创建完整椭圆
     pub fn full_ellipse(center: XYZ<T>, major_radius: T, minor_radius: T, normal: XYZ<T>) -> Self {
-        let two_pi = T::from_f32(2.0 * core::f32::consts::PI);
+        let two_pi = T::TAU;
         Self::new(
             center,
             major_radius,

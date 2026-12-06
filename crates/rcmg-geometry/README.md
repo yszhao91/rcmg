@@ -21,6 +21,7 @@
 
 ## 适用边界
 
+- 本轮解析量合同：`Sphere<T>`的球心/半径，以及`Cylinder<T>`的底面中心/半径/高度按m传递；轴向是无量纲单位向量。`surface_area/lateral_area`返回m²，`volume`返回m³。`Axis2/Direction2/Direction3`的平行/正交判定容差按rad；方向分量无量纲。泛型π与4/3在目标精度计算；构造器仍保原合法域前置，不把本轮常量修订当作新增checked准入或全有限数值域认证。
 - 原 `AABB::try_from_min_max` / `validate` 返回 `AabbInputError`，区分非有限输入和反向范围；允许零厚度与点盒。沿用原公开字段和 `AABB::EMPTY` 累积哨兵，修改字段后须重新校验；不另加宿主包围盒模型。
 - 根导出的 `Ray` 是 f32 便捷类型，`ray_query::Ray3` 是 checked f64 查询类型，二者构造/方向/参数合同不同。批查询距离沿用输入坐标单位；Xor 调用链以 m 传入。
 - 距离及其误差证书不等于拓扑相交证书；近乎平行的最近参数可不唯一。

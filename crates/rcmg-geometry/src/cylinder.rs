@@ -58,7 +58,7 @@ impl<T: Scalar> Cylinder<T> {
     where
         T: FloatScalar,
     {
-        let pi = T::from_f32(core::f32::consts::PI);
+        let pi = T::PI;
         pi * self.radius * self.radius * self.height
     }
 
@@ -67,7 +67,7 @@ impl<T: Scalar> Cylinder<T> {
     where
         T: FloatScalar,
     {
-        let pi = T::from_f32(core::f32::consts::PI);
+        let pi = T::PI;
         let two = T::one() + T::one();
         two * pi * self.radius * self.height
     }
@@ -77,7 +77,7 @@ impl<T: Scalar> Cylinder<T> {
     where
         T: FloatScalar,
     {
-        let pi = T::from_f32(core::f32::consts::PI);
+        let pi = T::PI;
         let two = T::one() + T::one();
         two * pi * self.radius * (self.radius + self.height)
     }

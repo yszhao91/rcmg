@@ -20,7 +20,8 @@ use crate::{ExpLog, Root, Round, Sign, Trig};
 /// let result = compute(2.0_f64);
 /// ```
 pub trait Scalar:
-    Copy
+    rcmg_traits::FloatConstants
+    + Copy
     + PartialEq
     + PartialOrd
     + Trig
@@ -42,15 +43,6 @@ pub trait Scalar:
 
     /// 二值常量
     const TWO: Self;
-
-    /// π 常量
-    const PI: Self;
-
-    /// 2π 常量
-    const TAU: Self;
-
-    /// e 常量（自然对数的底）
-    const E: Self;
 
     /// 从 f64 转换
     fn from_f64(value: f64) -> Self;
@@ -81,9 +73,6 @@ impl Scalar for f32 {
     const ZERO: Self = 0.0;
     const ONE: Self = 1.0;
     const TWO: Self = 2.0;
-    const PI: Self = core::f32::consts::PI;
-    const TAU: Self = core::f32::consts::TAU;
-    const E: Self = core::f32::consts::E;
 
     #[inline]
     fn from_f64(value: f64) -> Self {
@@ -136,9 +125,6 @@ impl Scalar for f64 {
     const ZERO: Self = 0.0;
     const ONE: Self = 1.0;
     const TWO: Self = 2.0;
-    const PI: Self = core::f64::consts::PI;
-    const TAU: Self = core::f64::consts::TAU;
-    const E: Self = core::f64::consts::E;
 
     #[inline]
     fn from_f64(value: f64) -> Self {
@@ -190,6 +176,7 @@ impl Scalar for f64 {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use rcmg_traits::FloatConstants;
 
     #[test]
     fn test_constants() {

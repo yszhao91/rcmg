@@ -6,6 +6,9 @@ pub use rcmg_core::{
 };
 pub use rcmg_traits::{BoundingVolume, Matrix, SquareMatrix, Topology, VectorSpace};
 
+#[doc(inline)]
+pub use rcmg_traits::FloatConstants;
+
 /// 通用图、连通结构和离线区间调度；计算仍由唯一的rcmg-core实现。
 pub mod graph {
     pub use rcmg_core::directed_graph::*;

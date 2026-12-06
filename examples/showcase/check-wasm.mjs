@@ -5,6 +5,7 @@ import { resolve, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import assert from 'node:assert/strict';
 import { compareResults } from './compare-results.mjs';
+import { assertAnalyticPrecision } from './analytic-oracle.mjs';
 const here = dirname(fileURLToPath(import.meta.url)), args = {};
 for (let i = 2; i < process.argv.length; i += 2) args[process.argv[i].slice(2)] = process.argv[i + 1];
 if (!args.native || !args.report) throw new Error('Use --native <current CLI executable> --report <JSON>');
@@ -20,6 +21,7 @@ for (const entry of catalog.examples.filter(entry => entry.runtime?.kind === 'sh
     assert.equal(native.status, 0, native.stderr);
     const expected = JSON.parse(native.stdout), actual = JSON.parse(api.runExample(entry.runtime.case_id, JSON.stringify(input)));
     compareResults(actual, expected, `${entry.id}/${preset}`);
+    if(entry.runtime.case_id==='analytic-precision')assertAnalyticPrecision(actual,input);
     if (entry.runtime.case_id === 'inner-boundary-assignment') {
       const summary = actual.summary;
       assert.deepEqual(summary.captured_loop_ids, input.separator_uv[0] < input.point_uv[0] ? [1,2] : [1]);
@@ -47,6 +49,11 @@ for (const entry of catalog.examples.filter(entry => entry.runtime?.kind === 'sh
 }
 assert.throws(() => api.runExample('solid-boolean', '{"operation":"unsupported"}'));
 assert.throws(() => api.runExample('unknown-example', '{}'));
+// 合法范围及精度拒绝合同也穿过真正WASM入口。
+for(const input of [
+  {precision:'f16',scale_m:1}, {precision:'f64',scale_m:0},
+  {precision:'f32',scale_m:1e100}, {precision:'f64',scale_m:1,wrong_unit_cm:true},
+]) assert.throws(()=>api.runExample('analytic-precision',JSON.stringify(input)));
 for(const ids of [[],[4294967297],[-1],[1.5]]) {
   const template=catalog.examples.find(e=>e.runtime?.case_id==='constraint-system-local-region');
   const input={...Object.values(template.runtime.presets)[0],affected_entities:ids};

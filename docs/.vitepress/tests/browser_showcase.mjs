@@ -1,4 +1,5 @@
 import {selectExample} from './browser_select.mjs';
+import {assertAnalyticPrecision} from '../../../examples/showcase/analytic-oracle.mjs';
 // 全部交互入口的真实预设、剪贴板 JS 执行及 TS 类型检查输入；不复制算法。
 import assert from 'node:assert/strict';
 import { writeFile, mkdir, copyFile } from 'node:fs/promises';
@@ -58,6 +59,7 @@ export async function checkShowcase({ page, url, catalog, run, returned, pixels,
         if(entry.runtime?.case_id?.startsWith('constraint-'))assert.equal(receipt.output.summary.converged,receipt.input.expected_converged??true,`${entry.id}: preset feasibility`);
         const { js, actual } = await executeCopiedJS(page,lab);
         assert.deepEqual(actual, receipt.output, `${entry.id}: copied JS must match the page result`);
+        if(entry.runtime?.case_id==='analytic-precision')assertAnalyticPrecision(actual,receipt.input);
         if(entry.runtime?.case_id==='inner-boundary-assignment') {
           const summary=actual.summary;
           assert.deepEqual(summary.captured_loop_ids,receipt.input.separator_uv[0]<receipt.input.point_uv[0]?[1,2]:[1]);
@@ -161,6 +163,7 @@ export async function checkShowcase({ page, url, catalog, run, returned, pixels,
         if(entry.runtime?.case_id?.startsWith('constraint-'))assert.equal(replay.output.summary.converged,replay.input.expected_converged??true,`${entry.id}/${seed}: feasibility`);
         assert.deepEqual(first.input,replay.input,`${entry.id}/${seed}: input replay`);
         assert.deepEqual(first.output,replay.output,`${entry.id}/${seed}: output replay`);
+        if(entry.runtime?.case_id==='analytic-precision')assertAnalyticPrecision(replay.output,replay.input);
         generated.add(JSON.stringify(first.input)); records.push({id:entry.id,seed,input:first.input,output:first.output});
       }
       assert.ok(generated.size > 1,`${entry.id}: generated inputs must vary`);
@@ -172,6 +175,7 @@ export async function checkShowcase({ page, url, catalog, run, returned, pixels,
       assert.deepEqual(replay.input,fresh.input); assert.deepEqual(replay.output,fresh.output);
       const {js,actual} = await executeCopiedJS(page,lab);
       assert.deepEqual(actual,fresh.output,`${entry.id}: random input copied JS`);
+      if(entry.runtime?.case_id==='analytic-precision')assertAnalyticPrecision(actual,fresh.input);
       await lab.locator('.rcmg-code-language select').selectOption('ts');
       await lab.getByRole('button',{name:'复制 / Copy',exact:true}).click();
       const ts = await page.evaluate(()=>navigator.clipboard.readText());

@@ -14,7 +14,7 @@
 - 构建、运行、交互与线上分别记录；页面生成和 Rustdoc 不作为交互证据。
 - 27个Owner分组不是算法数量；所有真实算法与结构须逐项关联示例，未覆盖保持可检索；别名、错误与辅助接口不计作算法。。
 
-当前 134 条入口：10 个 Cargo Rust 示例（其中 4 个性能测量程序）、1 个独立 Rust 消费者、123 个 Web 算法实验室。27 个子库中 2 个尚无直接示例；已有例子也只覆盖所列合同。
+当前 135 条入口：10 个 Cargo Rust 示例（其中 4 个性能测量程序）、1 个独立 Rust 消费者、124 个 Web 算法实验室。27 个子库中 2 个尚无直接示例；已有例子也只覆盖所列合同。
 
 ## 分阶段进度
 
@@ -22,12 +22,12 @@
 
 | 阶段 | 通过 | 未验 | 失败 | 阻碍 | 不适用 |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Rust 编译 | 124 | 4 | 0 | 0 | 6 |
-| Rust 运行 | 118 | 10 | 0 | 0 | 6 |
-| WASM 编译 | 124 | 10 | 0 | 0 | 0 |
-| WASM 实际运行 | 123 | 11 | 0 | 0 | 0 |
-| 可视化交互 | 123 | 11 | 0 | 0 | 0 |
-| 线上 | 123 | 11 | 0 | 0 | 0 |
+| Rust 编译 | 124 | 5 | 0 | 0 | 6 |
+| Rust 运行 | 118 | 11 | 0 | 0 | 6 |
+| WASM 编译 | 124 | 11 | 0 | 0 | 0 |
+| WASM 实际运行 | 123 | 12 | 0 | 0 | 0 |
+| 可视化交互 | 123 | 12 | 0 | 0 | 0 |
+| 线上 | 123 | 12 | 0 | 0 | 0 |
 
 ## 共享构建与验收边界
 
@@ -69,9 +69,9 @@
 | 问题 / Task | 范围 / Scope | 原模块 / Owners | 直接示例 / Examples |
 | --- | --- | --- | --- |
 | 数据类型与变换 / Data types and transforms | 向量、矩阵、四元数、标量、张量及公共合同 | `rcmg-core`, `rcmg-traits`, `rcmg-scalar`, `rcmg-linalg`, `rcmg-tensor`, `rcmg-simd` | `math_advanced`, `web-transform`, `web-bezier`, `web-bvh`, `web-roots`, `showcase-linear-solve`, `showcase-tensor-matmul`, `showcase-graph-path`, `showcase-simd-lanes`, `showcase-disjoint-set`, `showcase-rollback-set`, `showcase-dependency-graph`, `showcase-stable-arena`, `showcase-segment-schedule`, `showcase-dynamic-connectivity`, `showcase-sparse-storage`, `showcase-interval-arithmetic` |
-| 距离、求交与选取 / Distance, intersection and picking | 最近点、射线、投影及容差查询；按具体输入域查接口 | `rcmg-geometry`, `rcmg-spatial`, `rcmg-collision` | `collision_detection`, `segment_pair_checked_measure`, `segment_pair_measure`, `rust_consumer`, `web_segment_pair`, `web-bvh`, `showcase-sat-collision`, `showcase-ray-batch`, `showcase-spatial-kd`, `showcase-spatial-vp`, `showcase-spatial-packed`, `showcase-spatial-lbvh`, `showcase-spatial-dynamic`, `showcase-spatial-rstar`, `showcase-spatial-octree`, `showcase-spatial-grid`, `showcase-spatial-sweep`, `showcase-spatial-morton`, `showcase-spatial-interval`, `showcase-spatial-events`, `showcase-segment-distance-2d` |
-| 平面区域与网格生成 / Planar regions and mesh generation | 多边形、孔洞、剖分及布尔；偏移与描边须单独核对支持域 | `rcmg-geometry`, `rcmg-mesh`, `rcmg-algo` | `segment_pair_checked_measure`, `segment_pair_measure`, `polygon_public_profile`, `subdivision_profile`, `rust_consumer`, `web_segment_pair`, `web_polygon`, `showcase-solid-boolean`, `showcase-ray-batch`, `showcase-loop-subdivision` |
-| 曲线与曲面 / Curves and surfaces | 参数曲线、NURBS、曲面求值、导数与几何分析 | `rcmg-curve`, `rcmg-surface` | `web-bezier`, `showcase-polyline-stationing`, `showcase-nurbs-surface`, `showcase-curve-segment` |
+| 距离、求交与选取 / Distance, intersection and picking | 最近点、射线、投影及容差查询；按具体输入域查接口 | `rcmg-geometry`, `rcmg-spatial`, `rcmg-collision` | `collision_detection`, `segment_pair_checked_measure`, `segment_pair_measure`, `rust_consumer`, `web_segment_pair`, `web-bvh`, `showcase-sat-collision`, `showcase-ray-batch`, `showcase-spatial-kd`, `showcase-spatial-vp`, `showcase-spatial-packed`, `showcase-spatial-lbvh`, `showcase-spatial-dynamic`, `showcase-spatial-rstar`, `showcase-spatial-octree`, `showcase-spatial-grid`, `showcase-spatial-sweep`, `showcase-spatial-morton`, `showcase-spatial-interval`, `showcase-spatial-events`, `showcase-segment-distance-2d`, `showcase-analytic-precision` |
+| 平面区域与网格生成 / Planar regions and mesh generation | 多边形、孔洞、剖分及布尔；偏移与描边须单独核对支持域 | `rcmg-geometry`, `rcmg-mesh`, `rcmg-algo` | `segment_pair_checked_measure`, `segment_pair_measure`, `polygon_public_profile`, `subdivision_profile`, `rust_consumer`, `web_segment_pair`, `web_polygon`, `showcase-solid-boolean`, `showcase-ray-batch`, `showcase-loop-subdivision`, `showcase-analytic-precision` |
+| 曲线与曲面 / Curves and surfaces | 参数曲线、NURBS、曲面求值、导数与几何分析 | `rcmg-curve`, `rcmg-surface` | `web-bezier`, `showcase-polyline-stationing`, `showcase-nurbs-surface`, `showcase-curve-segment`, `showcase-analytic-precision` |
 | 拓扑与模型修改 / Topology and model operations | 边面关系、建模与约束适配；具体操作以前置条件为准 | `rcmg-topo`, `rcmg-cad`, `rcmg-mesh`, `rcmg-constraints`, `rcmg-algo` | `cad_features`, `geometric_constraints`, `polygon_public_profile`, `subdivision_profile`, `rust_consumer`, `web_polygon`, `showcase-bounded-lcp`, `showcase-solid-boolean`, `showcase-loop-subdivision`, `showcase-cad-extrusion`, `showcase-constraint-distance`, `showcase-constraint-distance-x`, `showcase-constraint-distance-y`, `showcase-constraint-point-line-distance-points`, `showcase-constraint-parallel-distance-points`, `showcase-constraint-distance-z`, `showcase-constraint-angle`, `showcase-constraint-parallel`, `showcase-constraint-perpendicular`, `showcase-constraint-coincident`, `showcase-constraint-tangent`, `showcase-constraint-circle-tangent`, `showcase-constraint-horizontal`, `showcase-constraint-vertical`, `showcase-constraint-horizontal-points`, `showcase-constraint-vertical-points`, `showcase-constraint-collinear`, `showcase-constraint-symmetric`, `showcase-constraint-equal-length`, `showcase-constraint-equal-radius`, `showcase-constraint-equal-distance`, `showcase-constraint-radius`, `showcase-constraint-diameter`, `showcase-constraint-arc-length`, `showcase-constraint-lock-coordinate`, `showcase-constraint-fixed`, `showcase-constraint-point-on-line`, `showcase-constraint-point-on-circle`, `showcase-constraint-midpoint`, `showcase-constraint-concentric`, `showcase-constraint-angle-points`, `showcase-constraint-parallel-points`, `showcase-constraint-perpendicular-points`, `showcase-constraint-point-on-line-points`, `showcase-constraint-point-on-ray-points`, `showcase-constraint-point-on-circle-points`, `showcase-constraint-midpoint-points`, `showcase-constraint-symmetric-points`, `showcase-constraint-planar-symmetric-points`, `showcase-constraint-tangent-line-circle-points`, `showcase-constraint-tangent-circles-points`, `showcase-constraint-arc-length-points`, `showcase-constraint-arc-sweep-angle-points`, `showcase-constraint-point-on-curve`, `showcase-constraint-point-curve-distance`, `showcase-constraint-curve-coincident`, `showcase-constraint-curve-tangent`, `showcase-constraint-curve-continuity`, `showcase-constraint-curve-length`, `showcase-constraint-curve-control-point`, `showcase-constraint-system-rectangle`, `showcase-constraint-system-local-region`, `showcase-constraint-system-drag`, `showcase-constraint-system-redundant`, `showcase-constraint-system-conflict`, `showcase-constraint-system-budget`, `showcase-constraint-system-trilateration`, `showcase-model-line-loop`, `showcase-model-nested-loops`, `showcase-model-self-crossing`, `showcase-model-cross-faces`, `showcase-model-patch-pull`, `showcase-model-scene-scope`, `showcase-boolean-exact-relations`, `showcase-boolean-exact-rotated`, `showcase-boolean-exact-cutters`, `showcase-boolean-exact-cavity`, `showcase-boolean-exact-cylinder`, `showcase-constraint-system-four-bar`, `showcase-project-parametric-plate`, `showcase-inner-boundary-assignment` |
 | 空间索引与碰撞 / Spatial indexing and collision | BVH、树结构、邻域、宽相与窄相；不是同一个查询后端 | `rcmg-spatial`, `rcmg-collision` | `collision_detection`, `web-bvh`, `showcase-sat-collision`, `showcase-spatial-kd`, `showcase-spatial-vp`, `showcase-spatial-packed`, `showcase-spatial-lbvh`, `showcase-spatial-dynamic`, `showcase-spatial-rstar`, `showcase-spatial-octree`, `showcase-spatial-grid`, `showcase-spatial-sweep`, `showcase-spatial-morton`, `showcase-spatial-interval`, `showcase-spatial-events`, `showcase-segment-distance-2d` |
 | 数值计算与求解 / Numerical methods and solvers | 线性代数、积分、求根、优化、统计与张量计算 | `rcmg-scalar`, `rcmg-linalg`, `rcmg-calculus`, `rcmg-optim`, `rcmg-stats`, `rcmg-tensor` | `math_advanced`, `web-roots`, `showcase-linear-solve`, `showcase-integration`, `showcase-normal-distribution`, `showcase-tensor-matmul`, `showcase-optimization`, `showcase-sparse-storage`, `showcase-interval-arithmetic` |
@@ -218,6 +218,7 @@
 | `showcase-railway-track` · 米制轨道、轨枕与分块 | `web_lab` | rcmg-game | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
 | `showcase-segment-distance-2d` · 二维边界最近距离与双精度 | `web_lab` | rcmg-spatial | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
 | `showcase-inner-boundary-assignment` · 材料孔与点边界的原身份归属 | `web_lab` | rcmg-topo | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
+| `showcase-analytic-precision` · 原生精度与解析几何 | `web_lab` | rcmg-geometry, rcmg-curve | 未验 / 未验 / 未验 / 未验 / 未验 / 未验 |
 
 ## 数据结构与算法模块
 
@@ -235,8 +236,8 @@
 | [rcmg-calculus](../../crates/rcmg-calculus/README.md) / L2 | OdeOptions / OdeSample / OdeSolution / OdeEvent / FourierPlan<T> / FftDirection / FourierBudget | finite_difference / integrate / ode / dae / autodiff / fourier (optional fft feature) | `showcase-integration` |
 | [rcmg-stats](../../crates/rcmg-stats/README.md) / L2 | Normal / Uniform / Poisson / MonteCarlo / ImportanceSampling | 分布、统计量及采样 | `showcase-normal-distribution` |
 | [rcmg-tensor](../../crates/rcmg-tensor/README.md) / L2 | Shape / Tensor（数据、形状、步长） | 索引、广播与张量运算 | `showcase-tensor-matmul` |
-| [rcmg-geometry](../../crates/rcmg-geometry/README.md) / L3 | Point3 / Segment3 / AABB / Plane / Triangle3 / AabbInputError (original AABB checked input) | distance / projection / intersection / segment_pair / winding | `segment_pair_checked_measure`, `segment_pair_measure`, `rust_consumer`, `web_segment_pair`, `showcase-ray-batch` |
-| [rcmg-curve](../../crates/rcmg-curve/README.md) / L3 | CubicBezier / QuadraticBezier / BSpline / NurbsCurve / CircleArc / PolylinePath<'a,T> / PolylineSample<T> | 原生参数求值、微分、fitting / intersection / offset | `web-bezier`, `showcase-polyline-stationing`, `showcase-curve-segment` |
+| [rcmg-geometry](../../crates/rcmg-geometry/README.md) / L3 | Point3 / Segment3 / AABB / Plane / Triangle3 / AabbInputError (original AABB checked input) | distance / projection / intersection / segment_pair / winding | `segment_pair_checked_measure`, `segment_pair_measure`, `rust_consumer`, `web_segment_pair`, `showcase-ray-batch`, `showcase-analytic-precision` |
+| [rcmg-curve](../../crates/rcmg-curve/README.md) / L3 | CubicBezier / QuadraticBezier / BSpline / NurbsCurve / CircleArc / PolylinePath<'a,T> / PolylineSample<T> | 原生参数求值、微分、fitting / intersection / offset | `web-bezier`, `showcase-polyline-stationing`, `showcase-curve-segment`, `showcase-analytic-precision` |
 | [rcmg-surface](../../crates/rcmg-surface/README.md) / L3 | NurbsSurface / PlaneSurface / TrimmedSurface / TrimLoop | nurbs_differential / analysis / intersection / operations | `showcase-nurbs-surface` |
 | [rcmg-mesh](../../crates/rcmg-mesh/README.md) / L3 | HalfedgeMesh / HalfEdgeMesh / PlanarPolygonVertex / PolygonTriangulationOptions | triangulation / constrained / subdivision / simplification / neighborhood | `polygon_public_profile`, `subdivision_profile`, `rust_consumer`, `web_polygon`, `showcase-loop-subdivision` |
 | [rcmg-topo](../../crates/rcmg-topo/README.md) / L3 | BRep / TopoMesh / EdgeIndex / FaceIndex / PreparedParameterLoop | exact_brep / pcurve_domain / planar_arrangement / tessellation / validation | `showcase-inner-boundary-assignment` |

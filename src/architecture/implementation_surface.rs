@@ -1,14 +1,14 @@
-//! 具体基础结构的源码与公共 API 所有权。
+//! 基础类型、公共数值合同的源码与公共 API 所有权。
 //!
 //! 能力目录回答“谁负责哪类能力”，本表进一步保护容易被复制或经兼容门面泄漏的
 //! 具体实现类型。领域 crate 应公开场景语义和能力接口，不应重新声明或重导出这些类型。
 
 use super::crate_boundary;
 
-/// 一个受保护具体实现类型的唯一 owner。
+/// 一个受保护基础类型或公共合同的唯一 owner。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct ImplementationSurfaceBoundary {
-    /// Rust 类型标识符。
+    /// Rust 类型或trait标识符。
     pub symbol: &'static str,
     /// 唯一允许声明和公开导出该类型的 crate。
     pub owner: &'static str,
@@ -23,10 +23,11 @@ pub enum ImplementationSurfaceRegistryError {
     UnknownOwner(&'static str, &'static str),
 }
 
-/// 容易被领域层复制或泄漏的基础结构类型。
+/// 容易被领域层复制或泄漏的基础类型与公共合同。
 ///
 /// 新增通用结构时，应与能力 owner 和叶级结构目录在同一变更中登记。
 pub const IMPLEMENTATION_SURFACE_BOUNDARIES: &[ImplementationSurfaceBoundary] = &[
+    owned("FloatConstants", "rcmg-traits"),
     owned("DisjointSet", "rcmg-core"),
     owned("RollbackDisjointSet", "rcmg-core"),
     owned("GenerationalArena", "rcmg-core"),

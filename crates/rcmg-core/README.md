@@ -19,6 +19,7 @@
 ## 适用边界
 
 - Mat3/Mat4 以列组织；XYZ 的 .x 字段与 Vec3 的 .x() 方法不同。归一化便捷方法和 checked 查询不是同一数值准入级别。
+- `FloatScalar`继承原Owner `rcmg_traits::FloatConstants`，泛型角常量直接使用`T::PI/TAU`，不先经f32再提升。自定义浮点后端须补齐原生π/τ/e；整数Scalar保持原约束，具体迁移见[Traits合同](../rcmg-traits/README.md)。
 - `Mat4Simd` 在 x86 使用原 SSE 路径，其余目标使用标量实现；存在该类型不表示所有矩阵默认启用 SIMD。
 - 缩放范数避免可表示范数的中间平方溢出，但非有限输入或最终结果超域仍需调用方处理。
 - 结构目录描述的是家族/后端合同，不是自动发现所有 Rust 公共符号，也不构成全部算法完成率。

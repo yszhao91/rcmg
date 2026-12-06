@@ -73,7 +73,7 @@ pub trait Scalar:
 /// 浮点数标量（支持超越函数）
 ///
 /// 浮点数类型（f32, f64）需要实现此 trait。
-pub trait FloatScalar: Scalar {
+pub trait FloatScalar: Scalar + rcmg_traits::FloatConstants {
     /// 平方根
     fn sqrt(self) -> Self;
 

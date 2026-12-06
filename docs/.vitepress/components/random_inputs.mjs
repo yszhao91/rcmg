@@ -26,6 +26,11 @@ export async function randomInput(id, seed, template) {
     return value;
   }
   switch (id) {
+    case 'analytic-precision': {
+      value.precision=integer(0,1)?'f64':'f32';
+      value.scale_m=10**real(-6,3);
+      break;
+    }
     case 'inner-boundary-assignment': {
       // native UV保持原参数域；世界Frame仅在Rust源数据构造边界使用m。
       value.point_uv = [real(.15,.6),real(.25,.75)];

@@ -6,6 +6,7 @@ import { resolve, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import assert from 'node:assert/strict';
 import { compareResults } from './compare-results.mjs';
+import { assertAnalyticPrecision } from './analytic-oracle.mjs';
 const here = dirname(fileURLToPath(import.meta.url)), args = {};
 for (let i = 2; i < process.argv.length; i += 2) args[process.argv[i].slice(2)] = process.argv[i + 1];
 if (!args.native || !args.report) throw new Error('Use --native <CLI executable> --report <JSON>');
@@ -28,7 +29,9 @@ try {
       const native = spawnSync(resolve(args.native), [id, JSON.stringify(input)], { encoding: 'utf8' });
       assert.equal(native.status, 0, `${id}/${seed}: ${native.stderr}`);
       const actual = JSON.parse(api.runExample(id, JSON.stringify(input))), expected = JSON.parse(native.stdout);
-      compareResults(actual,expected,`${id}/${seed}`); record.summary = actual.summary; record.status = 'passed';
+      compareResults(actual,expected,`${id}/${seed}`);
+      if(id==='analytic-precision')assertAnalyticPrecision(actual,input);
+      record.summary = actual.summary; record.status = 'passed';
       if(id==='inner-boundary-assignment') {
         assert.deepEqual(actual.summary.captured_loop_ids,input.separator_uv[0]<input.point_uv[0]?[1,2]:[1]);
         assert.equal(actual.summary.raw_inner_boundary_count,2);

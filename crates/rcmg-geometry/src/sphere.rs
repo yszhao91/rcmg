@@ -28,20 +28,16 @@ impl<T: FloatScalar> Sphere<T> {
         }
     }
 
-    /// 计算表面积
+    /// 计算表面积（m²；半径以m传入）
     #[inline]
     pub fn surface_area(&self) -> T {
-        T::from_f32(4.0) * T::from_f32(core::f32::consts::PI) * self.radius * self.radius
+        T::from_f32(4.0) * T::PI * self.radius * self.radius
     }
 
-    /// 计算体积
+    /// 计算体积（m³；半径以m传入）
     #[inline]
     pub fn volume(&self) -> T {
-        T::from_f32(4.0 / 3.0)
-            * T::from_f32(core::f32::consts::PI)
-            * self.radius
-            * self.radius
-            * self.radius
+        (T::from_f32(4.0) / T::from_f32(3.0)) * T::PI * self.radius * self.radius * self.radius
     }
 
     /// 判断点是否在球内

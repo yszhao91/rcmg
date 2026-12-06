@@ -40,6 +40,7 @@
 
 | 层 | crate | 唯一职责 | 禁止内容 |
 |---|---|---|---|
+| L0 公共数值合同 | `rcmg-traits` | 公共数值/结构trait；原生精度的无量纲浮点常量合同及f32/f64实现 | 几何模型、容差政策、领域算法；Core/Scalar不得重复声明同义常量合同 |
 | L1 数据原语 | `rcmg-core` | 固定维向量、矩阵、四元数、ABI 数据布局、基础标量及既有通用集合/图关系 | 容差策略、几何谓词、动态矩阵分解、领域算法 |
 | L1 数值原语 | `rcmg-scalar` | 标量函数、统一容差、区间、浮点展开式、单变量多项式和数值分类 | 点线面语义、CAD 拓扑、求解器业务流程 |
 | L2 线性代数 | `rcmg-linalg` | 动态/固定维稠密与稀疏矩阵、分解、秩、条件数和线性求解 | 几何实体、约束类型、优化策略 |
@@ -98,6 +99,7 @@ rcmg::numerics::tensor
 
 | 原责任线 | 本次确认的现状/消费者 | 迁移或保留决定；仅逐项列明证据的范围已验 |
 | --- | --- | --- |
+| ALG-03/04/float-constants | Scalar已有原生f32/f64的PI/TAU/E；Core FloatScalar只提供from_f32。Curve/Geometry13处先算f32角常量再提升T，另有球体积4/3的相同问题。 | N2-a先将原常量归集至Traits唯一`FloatConstants`合同，Core/Scalar共同继承；保持既有Foundation依赖方向，迁移实际消费者并保f32数值行为。Owner1116/根6/文档17/案例67、Xor AI19/工具158、严格检查、全工作区、新产品、32实际CLI/MCP及118例235预设/944随机原生-WASM通过；独立发行另验。Surface球/环面及CAD齿轮另6处窄化候选继续核对，保原数据/参数语义并先归集Owner，不据此宣称全仓清空。后续规范曲线及偏移沿N2推进，见[合同节点](../process/reviews/CURVE_NUMERIC_CONTRACT_2026-12-05.md)。 |
 | ALG-03/04 | 原`xor-math`基础类型/几何/噪声/流/网格转发已撤销，`xor-base::math`同步删除。 | 26个原依赖crate与184个原引用文件直达Core/Geometry/Curve/Mesh/Game/Spatial；保持XYZ别名与语义向量区别，清空Rust实际旧引用。工作区、feature、产品协议与独立发行验收见[本轮](../process/reviews/RCMG_DIRECT_MIGRATION_2026-12-05.md)，不能外推全仓已归集。 |
 | ALG-03/07 | `xor-animation/src/indexed/tracks.rs::slerp` 原本在宿主重复实现四元数最短弧球面插值；RCMG 已有泛型 `Quat<T>::slerp`。 | 现由宿主保留有限输入归一化、数组与 RCMG 类型适配、结果校验；插值核调用 `rcmg_core::Quat<f64>::slerp`。保留 glTF f64 中间值、f32 导入/窄化和失败传播；宿主生产构建已通过；动画实际资源与产品链验收仍未完成。 |
 | ALG-03/audio-spectrum | 原Xor直接DFT已改调用`rcmg-calculus::fourier`；Scalar统一采用`Complex<T>`，Calculus拥有f32/f64计划、方向和scratch，根`fft`特性及`FourierTransforms`同步。 | Xor只保留Hz、矩形窗、N/2半谱除N、分带/尾部与校验。宿主147、类型兼容2、Owner3、根feature1通过；修复错误套用65536默认上限拒绝原合法65537窗长。严格检查、独立WASM及公开c7d0969通过，有限CPU实验按[适配节点](../process/reviews/XOR_RCMG_ADAPTATION_2026-12-04.md)回填；FFT专用JS和可视化、完整产品面板性能仍开放。 |

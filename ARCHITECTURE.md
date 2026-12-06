@@ -55,6 +55,7 @@ RCMG 采用“实现唯一归属、稳定门面访问、领域只做适配、边
 
 ## 唯一能力归属
 
+- 无量纲浮点常量的公共合同与原生f32/f64实现归`rcmg-traits`；Core/Scalar共同继承同一合同，保持现有Foundation依赖方向。迁移与实际消费者验收见[数值合同节点](../process/reviews/CURVE_NUMERIC_CONTRACT_2026-12-05.md)。
 - 标量容差、区间、展开式、认证数值原语只属于 `rcmg-scalar`。
 - 稠密、稀疏、分块线性代数和线性求解只属于 `rcmg-linalg`。
 - 自动微分、数值微分、积分、ODE/DAE 只属于 `rcmg-calculus`。

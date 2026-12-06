@@ -4,7 +4,7 @@
 //!
 //! # 核心 Trait 模块
 //!
-//! - [`num`] - 数值 traits（Zero, One, Num, Float）
+//! - [`num`] - 数值 traits（Zero, One, Num, FloatConstants）
 //! - [`vector`] - 向量 traits（VectorSpace, InnerProduct, CrossProduct）
 //! - [`matrix`] - 矩阵 traits（Matrix, SquareMatrix）
 //! - [`geometry`] - 几何 traits（Transform, Interpolate, BoundingVolume）
@@ -45,7 +45,7 @@ pub mod vector;
 
 pub use geometry::{BoundingVolume, Interpolate, Transform};
 pub use matrix::{Matrix, SquareMatrix};
-pub use num::{Num, One, Zero};
+pub use num::{FloatConstants, Num, One, Zero};
 pub use optim::{Constraint, Objective};
 pub use structure::{
     LeafBackendMaturity, LeafStructureBackend, LeafStructureCatalog, StructureCapability,

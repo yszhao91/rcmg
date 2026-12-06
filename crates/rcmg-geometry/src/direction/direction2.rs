@@ -154,7 +154,7 @@ impl<T: FloatScalar> Direction2<T> {
     #[inline]
     pub fn is_parallel(&self, other: &Self, tolerance: T) -> bool {
         let angle = self.angle(other);
-        let pi = T::from_f32(core::f32::consts::PI);
+        let pi = T::PI;
         angle < tolerance || (pi - angle).abs() < tolerance
     }
 
@@ -167,7 +167,7 @@ impl<T: FloatScalar> Direction2<T> {
     #[inline]
     pub fn is_perpendicular(&self, other: &Self, tolerance: T) -> bool {
         let angle = self.angle(other);
-        let half_pi = T::from_f32(core::f32::consts::FRAC_PI_2);
+        let half_pi = T::PI / T::from_f32(2.0);
         (angle - half_pi).abs() < tolerance
     }
 

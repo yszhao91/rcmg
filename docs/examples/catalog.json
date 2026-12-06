@@ -253,7 +253,8 @@
         "segment_pair_measure",
         "rust_consumer",
         "web_segment_pair",
-        "showcase-ray-batch"
+        "showcase-ray-batch",
+        "showcase-analytic-precision"
       ],
       "gap": "仅所列入口的有限合同；源码/原生/WASM/网页验收分别记录，不表示该库全部算法已展示。",
       "scope": "代表性公开入口导航，不是逐函数能力认证或完整性声明"
@@ -273,7 +274,8 @@
       "example_ids": [
         "web-bezier",
         "showcase-polyline-stationing",
-        "showcase-curve-segment"
+        "showcase-curve-segment",
+        "showcase-analytic-precision"
       ],
       "gap": "仅所列入口的有限合同；源码/原生/WASM/网页验收分别记录，不表示该库全部算法已展示。",
       "scope": "代表性公开入口导航，不是逐函数能力认证或完整性声明"
@@ -19009,6 +19011,130 @@
       ],
       "structure_ids": [],
       "navigation_group": "modeling"
+    },
+    {
+      "id": "showcase-analytic-precision",
+      "title": "原生精度与解析几何",
+      "category": "geometry",
+      "kind": "web_lab",
+      "source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/cases/analytic_precision.rs"
+      },
+      "source_present": true,
+      "entry_selector": "analytic-precision",
+      "modules": [
+        "rcmg-geometry",
+        "rcmg-curve"
+      ],
+      "support_modules": [
+        "rcmg-traits",
+        "rcmg-core"
+      ],
+      "visual_url": "labs.html#showcase-analytic-precision",
+      "checks": {
+        "rust_compile": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "N2-a新消费者；原生/WASM/实际页面分别验收。"
+        },
+        "rust_native": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "N2-a新消费者；原生/WASM/实际页面分别验收。"
+        },
+        "wasm_compile": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "N2-a新消费者；原生/WASM/实际页面分别验收。"
+        },
+        "wasm_run": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "N2-a新消费者；原生/WASM/实际页面分别验收。"
+        },
+        "visual_interaction": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "N2-a新消费者；原生/WASM/实际页面分别验收。"
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "N2-a新消费者；原生/WASM/实际页面分别验收。"
+        }
+      },
+      "description": "同一原类型按f32/f64计算完整圆/椭圆闭合、球/圆柱面积体积及角关系；常量只有Traits一个Owner。 / Shared native scalar contract and analytic consumers.",
+      "units": "长度m、面积m²、体积m³、角度rad；π/τ/e无量纲 / m, m², m³, rad; constants dimensionless",
+      "web_adaptation": "源回执保留原生精度；两条曲线只作绘图平移，尺度覆盖1e-6m、1m、1km。 / Original native values with display-only translations.",
+      "capability_ids": [
+        "MathematicalTraits",
+        "GeometryPrimitives",
+        "Curves"
+      ],
+      "runtime": {
+        "kind": "showcase",
+        "case_id": "analytic-precision",
+        "presets": {
+          "f64 metre": {
+            "precision": "f64",
+            "scale_m": 1
+          },
+          "f64 micrometre": {
+            "precision": "f64",
+            "scale_m": 1e-06
+          },
+          "f64 kilometre": {
+            "precision": "f64",
+            "scale_m": 1000
+          },
+          "f32 metre": {
+            "precision": "f32",
+            "scale_m": 1
+          }
+        }
+      },
+      "rust_command": "cargo run --manifest-path examples/showcase/Cargo.toml --bin rcmg-showcase-cli -- analytic-precision '<JSON>'",
+      "title_en": "Native precision and analytic geometry",
+      "binding_source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/runtime.rs"
+      },
+      "kernel_sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-traits/src/num/constants.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-curve/src/arc.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-geometry/src/sphere.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-geometry/src/cylinder.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-geometry/src/axis/axis2.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-geometry/src/direction/direction2.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-geometry/src/direction/direction3.rs"
+        }
+      ],
+      "rustdoc_paths": [
+        "core/trait.FloatConstants.html",
+        "geometry/curve/arc/struct.CircleArc.html"
+      ],
+      "navigation_group": "numerics"
     }
   ],
   "library_checks": [

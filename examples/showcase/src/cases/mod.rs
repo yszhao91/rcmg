@@ -1,4 +1,5 @@
 //! 每个例子只构造输入、调用原库和整理回执。
+mod analytic_precision;
 mod constraints;
 mod direct_owners;
 mod domains;
@@ -21,6 +22,7 @@ use crate::model::Output;
 use serde_json::Value;
 pub fn run(id: &str, input: &Value) -> Result<Output, String> {
     match id {
+        "analytic-precision" => analytic_precision::run(input),
         "linear-solve" => numerics::linear_solve(input),
         "integration" => numerics::integration(input),
         "normal-distribution" => numerics::normal(input),

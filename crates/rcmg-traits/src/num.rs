@@ -2,6 +2,9 @@
 //!
 //! 提供基础的数值类型抽象。
 
+mod constants;
+pub use constants::FloatConstants;
+
 /// 零元素 trait
 ///
 /// 表示具有加法单位元的类型。
