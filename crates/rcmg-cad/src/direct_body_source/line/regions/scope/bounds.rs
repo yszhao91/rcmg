@@ -1,6 +1,8 @@
 //! 唯一公共Spatial索引的数据投影；AABB只授权候选查询，不授权touched或身份。
+
 use super::*;
-use crate::constraints::ParametricCurve;
+use rcmg_curve::ParametricCurve;
+
 use rcmg_geometry::AABB;
 use rcmg_spatial::{
     AdaptiveBoundsIndex, AdaptiveBoundsOptions, SpatialOptimizationPriority, SpatialWorkloadProfile,

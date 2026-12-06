@@ -22,6 +22,7 @@ mod location;
 mod query_receipt;
 pub use query_receipt::{PlanarPairRelation, PlanarQueryError, PlanarQueryReceipt};
 mod owners;
+mod parametric;
 pub use owners::{PlanarFaceOwnerError, label_planar_face_owners};
 mod sources;
 mod types;

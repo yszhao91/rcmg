@@ -1,6 +1,8 @@
 //! 双operand以同Key的stored Vertex构图；native资格只读，求交与证书仍走原Owner。
+
 use super::*;
-use crate::constraints::ParametricCurve;
+use rcmg_curve::ParametricCurve;
+
 use crate::direct_body_source::{
     line::RepartitionParameters,
     planar_lines::{self, NativeLine, Pinned},

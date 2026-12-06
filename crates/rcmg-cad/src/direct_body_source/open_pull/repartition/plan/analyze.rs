@@ -1,7 +1,9 @@
 //! 从同一次旧域/挤出工具构完整相反覆盖证书；未全覆盖不授权跳过扫掠。
+
 use super::super::*;
 use super::{Analysis, coverage_error, senses};
-use crate::constraints::ParametricCurve;
+use rcmg_curve::ParametricCurve;
+
 use crate::direct_body_source::planar_labels;
 use rcmg_topo::planar_arrangement::{
     PlanarArrangementCache, PlanarArrangementOptions, PlanarCurveInput, PlanarDiagnosticCode,

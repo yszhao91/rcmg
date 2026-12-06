@@ -1,5 +1,7 @@
 //! 几何实体与通用最小二乘接口之间的状态适配。
 
+use rcmg_curve::ParametricCurve;
+
 extern crate alloc;
 
 use alloc::vec;
@@ -18,7 +20,7 @@ use super::guidance::TransientSolveGoal;
 use super::objective::TransientParameterGoal;
 use super::scaling::{characteristic_length, extend_scale};
 use super::{ConstraintError, analytic_residual, residual};
-use crate::constraints::types::{Constraint, EntityId, GeometricEntity, ParametricCurve};
+use crate::constraints::types::{Constraint, EntityId, GeometricEntity};
 
 #[derive(Debug, Clone, Copy, Default)]
 struct JacobianStatistics {

@@ -87,7 +87,7 @@ pub(super) fn certify(
         .inputs
         .iter()
         .map(|input| {
-            let crate::constraints::ParametricCurve::Line { start, end } = &input.curve else {
+            let rcmg_curve::ParametricCurve::Line { start, end } = &input.curve else {
                 return Err(Error::UnsupportedIntersection);
             };
             Ok((input.source_id, [[start.x, start.y], [end.x, end.y]]))

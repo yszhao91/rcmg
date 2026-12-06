@@ -1,6 +1,7 @@
 //! 新区间证书的三态和完整片段语义；仅 After，不把旧 API 编译红当 Before。
 
-use rcmg_cad::constraints::ParametricCurve;
+use rcmg_curve::ParametricCurve;
+
 use rcmg_core::XYZ;
 use rcmg_topo::planar_arrangement::PlanarArrangementCurve;
 
@@ -138,7 +139,8 @@ fn interval_identity_invalid_native_ranges_and_projected_unknown_stay_unknown() 
         weights: vec![1.0; 3],
         closed: false,
     };
-    assert!(nonfinite_last_knot.is_valid());
+    // 原基础校验漏查末尾节点；修回唯一Owner后，非法输入应在结构准入被拒绝。
+    assert!(!nonfinite_last_knot.is_valid());
     assert_eq!(
         nonfinite_last_knot.coincident_interval(
             &nonfinite_last_knot,

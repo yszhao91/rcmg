@@ -100,7 +100,7 @@ pub(super) fn insert(
 fn boundaries(
     inputs: &[rcmg_topo::planar_arrangement::PlanarCurveInput<
         usize,
-        crate::constraints::ParametricCurve,
+        rcmg_curve::ParametricCurve,
     >],
     graph: &rcmg_topo::planar_arrangement::PlanarArrangement<usize>,
     budget: Budget,

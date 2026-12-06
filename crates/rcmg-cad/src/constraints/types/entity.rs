@@ -1,11 +1,12 @@
 //! 可优化几何实体及状态展开。
 
+use super::CurveSolverState;
+use rcmg_curve::ParametricCurve;
+
 extern crate alloc;
 
 use alloc::vec::Vec;
 use rcmg_core::XYZ;
-
-use super::ParametricCurve;
 
 /// 参数曲线上的可优化参数。
 #[derive(Debug, Clone, Copy)]
@@ -32,8 +33,15 @@ impl CurveParameter {
 #[derive(Debug, Clone)]
 pub enum GeometricEntity {
     Point(XYZ<f32>),
-    Line { start: XYZ<f32>, end: XYZ<f32> },
-    Circle { center: XYZ<f32>, radius: f32, normal: XYZ<f32> },
+    Line {
+        start: XYZ<f32>,
+        end: XYZ<f32>,
+    },
+    Circle {
+        center: XYZ<f32>,
+        radius: f32,
+        normal: XYZ<f32>,
+    },
     Arc {
         center: XYZ<f32>,
         radius: f32,
@@ -51,16 +59,39 @@ impl GeometricEntity {
         match self {
             Self::Point(point) => finite_xyz(*point),
             Self::Line { start, end } => finite_xyz(*start) && finite_xyz(*end) && start != end,
-            Self::Circle { center, radius, normal } => finite_xyz(*center)
-                && finite_xyz(*normal) && radius.is_finite() && *radius > 1.0e-6
-                && normal.length() > 1.0e-6,
-            Self::Arc { center, radius, start_angle, end_angle, normal } => finite_xyz(*center)
-                && finite_xyz(*normal) && radius.is_finite() && *radius > 1.0e-6
-                && start_angle.is_finite() && end_angle.is_finite() && normal.length() > 1.0e-6,
-            Self::Curve(curve) => curve.is_valid(),
-            Self::Parameter(parameter) => parameter.value.is_finite()
-                && parameter.minimum.is_finite() && parameter.maximum.is_finite()
-                && parameter.minimum < parameter.maximum,
+            Self::Circle {
+                center,
+                radius,
+                normal,
+            } => {
+                finite_xyz(*center)
+                    && finite_xyz(*normal)
+                    && radius.is_finite()
+                    && *radius > 1.0e-6
+                    && normal.length() > 1.0e-6
+            }
+            Self::Arc {
+                center,
+                radius,
+                start_angle,
+                end_angle,
+                normal,
+            } => {
+                finite_xyz(*center)
+                    && finite_xyz(*normal)
+                    && radius.is_finite()
+                    && *radius > 1.0e-6
+                    && start_angle.is_finite()
+                    && end_angle.is_finite()
+                    && normal.length() > 1.0e-6
+            }
+            Self::Curve(curve) => curve.is_solver_valid(),
+            Self::Parameter(parameter) => {
+                parameter.value.is_finite()
+                    && parameter.minimum.is_finite()
+                    && parameter.maximum.is_finite()
+                    && parameter.minimum < parameter.maximum
+            }
         }
     }
 
@@ -80,10 +111,26 @@ impl GeometricEntity {
     pub fn to_params(&self) -> Vec<f32> {
         match self {
             Self::Point(p) => alloc::vec![p.x, p.y, p.z],
-            Self::Line { start, end } => alloc::vec![start.x, start.y, start.z, end.x, end.y, end.z],
-            Self::Circle { center, radius, .. } => alloc::vec![center.x, center.y, center.z, *radius],
-            Self::Arc { center, radius, start_angle, end_angle, .. } =>
-                alloc::vec![center.x, center.y, center.z, *radius, *start_angle, *end_angle],
+            Self::Line { start, end } => {
+                alloc::vec![start.x, start.y, start.z, end.x, end.y, end.z]
+            }
+            Self::Circle { center, radius, .. } => {
+                alloc::vec![center.x, center.y, center.z, *radius]
+            }
+            Self::Arc {
+                center,
+                radius,
+                start_angle,
+                end_angle,
+                ..
+            } => alloc::vec![
+                center.x,
+                center.y,
+                center.z,
+                *radius,
+                *start_angle,
+                *end_angle
+            ],
             Self::Curve(curve) => curve.to_params(),
             Self::Parameter(parameter) => alloc::vec![parameter.value],
         }
@@ -93,13 +140,27 @@ impl GeometricEntity {
     pub fn from_params(&mut self, params: &[f32]) {
         match self {
             Self::Point(p) => *p = xyz(params, 0),
-            Self::Line { start, end } => { *start = xyz(params, 0); *end = xyz(params, 3); }
-            Self::Circle { center, radius, .. } => { *center = xyz(params, 0); *radius = params[3]; }
-            Self::Arc { center, radius, start_angle, end_angle, .. } => {
-                *center = xyz(params, 0); *radius = params[3];
-                *start_angle = params[4]; *end_angle = params[5];
+            Self::Line { start, end } => {
+                *start = xyz(params, 0);
+                *end = xyz(params, 3);
             }
-            Self::Curve(curve) => curve.from_params(params),
+            Self::Circle { center, radius, .. } => {
+                *center = xyz(params, 0);
+                *radius = params[3];
+            }
+            Self::Arc {
+                center,
+                radius,
+                start_angle,
+                end_angle,
+                ..
+            } => {
+                *center = xyz(params, 0);
+                *radius = params[3];
+                *start_angle = params[4];
+                *end_angle = params[5];
+            }
+            Self::Curve(curve) => curve.apply_solver_params(params),
             Self::Parameter(parameter) => parameter.value = params[0],
         }
     }

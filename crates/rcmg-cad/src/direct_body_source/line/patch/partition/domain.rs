@@ -1,6 +1,8 @@
 //! 唯一原面域/精确中点见证；边界只凭已核证的原边关联准入。
+
 use super::*;
-use crate::constraints::ParametricCurve;
+use rcmg_curve::ParametricCurve;
+
 use rcmg_topo::planar_arrangement::{PlanarArrangementCurve, PlanarHalfEdge};
 
 pub(super) fn on_loop(
@@ -86,7 +88,7 @@ pub(super) fn span_face(
         + prepared.plane.u_axis * midpoint[0]
         + prepared.plane.v_axis * midpoint[1];
     junctions::points::within(exact, represented, tolerance)?;
-    let crate::constraints::ParametricCurve::Line { start, end } = curve else {
+    let rcmg_curve::ParametricCurve::Line { start, end } = curve else {
         return Err(Error::UnsupportedIntersection);
     };
     let uv_interval = rcmg_geometry::point_distance::line_point_interval_f32(

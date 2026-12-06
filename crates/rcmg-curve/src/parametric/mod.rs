@@ -1,7 +1,7 @@
-//! 参数曲线数据、合法性与优化状态展开。
-
-extern crate alloc;
-
+//! 原生参数曲线的唯一数据与数学Owner；位置m，角度rad，参数域见各表示。
+mod certification;
+mod circular;
+mod control;
 mod definition;
 mod editing;
 mod endpoint;
@@ -10,14 +10,14 @@ mod evaluation;
 mod evaluation_tests;
 mod identity;
 mod intersection;
+mod metric;
 mod offset;
-mod parameters;
-mod planar;
+mod planar_interval;
 mod spline;
 mod state;
+mod validation;
 
+pub use definition::ParametricCurve;
 pub use editing::{ClosedCurveSegment, CurveEditError};
 pub use intersection::{CurveIntersection, LineParameterDomain};
 pub use offset::CurveOffsetApproximation;
-
-pub use definition::ParametricCurve;

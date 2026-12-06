@@ -1,6 +1,8 @@
 //! 同一原图、多来源代表换序和镜像Frame；不拿coverage自己的DSU作独立oracle。
+
 use super::*;
-use crate::constraints::ParametricCurve;
+use rcmg_curve::ParametricCurve;
+
 use rcmg_core::XYZ;
 use rcmg_surface::PlaneSurface;
 use rcmg_topo::planar_arrangement::{

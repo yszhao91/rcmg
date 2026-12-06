@@ -1,6 +1,7 @@
 //! 同端点的不同轨迹必须保留，真实重合线段仍按原诊断去重。
 
-use rcmg_cad::constraints::ParametricCurve;
+use rcmg_curve::ParametricCurve;
+
 use rcmg_core::XYZ;
 use rcmg_topo::planar_arrangement::{
     PlanarArrangement, PlanarArrangementCurve, PlanarArrangementOptions, PlanarCurveInput,

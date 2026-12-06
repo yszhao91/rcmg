@@ -1,6 +1,6 @@
 # rcmg-curve：曲线作者、拟合与有覆盖报告的求交
 
-更新：2026-12-04。曲线原生159项测试通过，包含9项折线站位合同；以下继续明确接口和适用边界，不表示生产成熟度或全部网页能力完成。
+更新：2026-12-06。本片Curve/CAD/Topo合计1713项本地合同通过，原生曲线数据、求解状态与拓扑适配分开验证；独立案例235预设/944随机原生-WASM通过。以下继续明确适用边界，不表示全数学库、生产成熟度或本片公网发行已完成。
 
 当前实现包括 Bezier/B-spline/NURBS、圆弧/椭圆弧、渐开线、曲线标架/截面对应、拟合和带未决区域报告的求交。采样偏移存在，但不应描述成已完成任意精确偏置和拓扑修复。
 
@@ -11,6 +11,7 @@
 | 作者与求值 | `QuadraticBezier`、`CubicBezier`、`BSpline`、`NurbsCurve<T>`、`CircleArc`、`EllipseArc`、`Involute`；公共 `spline_basis` 复用原基函数。 | [源码](src/lib.rs) |
 | 通用曲线接口 | `operations::Curve` 提供原生参数域、求值、导数及可选保守界；采样、长度、投影入口复用它。 | [源码](src/operations/curve.rs) |
 | 共享控制与微分数据 | `CurveControl`为七种原控制选择语义，`CurveJet<T = f32>`按值保存同一原生参数处的XYZ位置/前两阶导数；直接支持f32/f64，不含求解状态或作者ID。 | [选择器](src/control.rs) · [Jet](src/jet.rs) |
+| 原生曲线共同数据 | `ParametricCurve`归集原十种f32表示、求值/编辑、交点与偏移结果；数学合法域与CAD求解准入分离，Topo拥有平面排列适配。本地Owner与真实Xor已验，独立发行另签。 | [完整合同](PARAMETRIC_CONTRACT.md) · [源码](src/parametric/mod.rs) |
 | 拟合 | `fit_interpolation`、`fit_bezier_least_squares`、`fit_approximation` 返回 `Result<FitResult<T>,FitError<T>>`；保请求次数、真实 RMS 和最大样本残差。 | [源码](src/fitting.rs) |
 | 求交覆盖 | `curve_curve_intersection_with_options` 返回 `CurveIntersectionReport`，区分残差通过的交点与 `UnresolvedCurveRegion`；保原生参数和世界容差单位。 | [源码](src/intersection/types.rs) |
 | 标架与截面 | `rotation_minimizing_frames`、闭截面的重采样/对齐/对应、`ClosedSectionOptions` 和错误报告。 | [源码](src/frame.rs) |
@@ -47,7 +48,7 @@ assert_eq!(point.position_m, XYZ::new(3., 2., 0.));
 
 `CurveControl`及`CurveJet`从CAD归集到`rcmg_curve::{CurveControl, CurveJet}`；CAD约束入口不再兼容导出。既有默认`CurveJet`仍是三个`XYZ<f32>`，显式`CurveJet<f64>`使用原生双精度。位置使用m，导数的参数单位由原曲线声明；单位切向不是一阶导数。具体选择器在某表示不存在或控制索引越界时，原曲线接口返回`None`。
 
-CAD原`ParametricCurve`当前仍为f32，求解状态和完整模型迁移继续；数据类型支持f64不能证明该求解器已双精度。原生精度案例用现有`NurbsCurve<T>`的三项运算直接组成同一Jet，并用二次多项式独立核对导数；四预设、原生/WASM和当前线上状态见示例目录，正在按本片单独验收。
+原`ParametricCurve`及其编辑/交点/偏移结果从CAD归入`rcmg_curve`，旧CAD数据导出撤销；CAD仅保留`CurveSolverState`优化布局与准入，Topo拥有原trait实现。当前曲线本体仍为f32，原生f64及AD数值归集继续；详见[原生曲线合同](PARAMETRIC_CONTRACT.md)。已有精度案例用`NurbsCurve<T>`组成同一Jet并以独立二次多项式核对；数据叶节点的四预设与本片Owner迁移须分别验收。
 
 Rust：crate 自身为 no_std+alloc，但依赖闭包需另核，不能由根属性推断全部可无 std。FFI/Web：sampleBezier3 复用 f64 NURBS 求值仅覆盖四控制点三次 Bezier；不是通用 NURBS 作者、拟合或求交 JS API。
 

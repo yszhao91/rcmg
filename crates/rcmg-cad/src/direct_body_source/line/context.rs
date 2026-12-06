@@ -3,9 +3,10 @@ use super::super::{
     DecodedDirectBody, DirectBodySource, DirectBodySourceError as SourceError, index,
 };
 use super::{DirectBodyLineError as Error, input};
-use crate::{constraints::ParametricCurve, exact_planar_pcurve::PlanarCoordinates};
+use crate::exact_planar_pcurve::PlanarCoordinates;
 use alloc::vec::Vec;
 use rcmg_core::XYZ;
+use rcmg_curve::ParametricCurve;
 use rcmg_surface::PlaneSurface;
 use rcmg_topo::{
     EdgeId, ExactParameterFaceDomain, ExactTopologyEntity, FaceId, PCurveDomainOptions,
@@ -94,7 +95,7 @@ impl Context {
         let mut inputs = Vec::with_capacity(self.input_capacity);
         for id in &self.loose {
             let curve = self.edge_input(*id, tolerance, &mut check_junction)?;
-            let crate::constraints::ParametricCurve::Line { start, end } = &curve.curve else {
+            let rcmg_curve::ParametricCurve::Line { start, end } = &curve.curve else {
                 return Err(Error::UnsupportedSource);
             };
             let pair = [[start.x, start.y], [end.x, end.y]];

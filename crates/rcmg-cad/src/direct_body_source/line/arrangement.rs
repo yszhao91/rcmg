@@ -126,10 +126,10 @@ pub(super) fn plan(prepared: &input::Prepared, budget: Budget) -> Result<Plan, E
 pub(super) fn initial(
     inputs: &[rcmg_topo::planar_arrangement::PlanarCurveInput<
         usize,
-        crate::constraints::ParametricCurve,
+        rcmg_curve::ParametricCurve,
     >],
     tolerance: f32,
-) -> Result<PlanarArrangementCache<usize, crate::constraints::ParametricCurve>, Error> {
+) -> Result<PlanarArrangementCache<usize, rcmg_curve::ParametricCurve>, Error> {
     let cache = PlanarArrangementCache::build(
         inputs.iter().cloned(),
         PlanarArrangementOptions {

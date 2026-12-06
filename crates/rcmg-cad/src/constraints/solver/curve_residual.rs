@@ -1,5 +1,7 @@
 //! 参数曲线约束的独立残差实现。
 
+use rcmg_curve::ParametricCurve;
+
 extern crate alloc;
 
 use alloc::vec;
@@ -8,7 +10,7 @@ use rcmg_core::XYZ;
 
 use super::ConstraintError;
 use crate::constraints::types::{
-    Constraint, ContinuityOrder, EntityId, GeometricEntity, ParametricCurve, TangentAlignment,
+    Constraint, ContinuityOrder, EntityId, GeometricEntity, TangentAlignment,
 };
 
 pub(crate) fn one(

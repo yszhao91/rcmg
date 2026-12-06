@@ -1,6 +1,6 @@
 //! 常用二维解析曲线对的闭式交点。
 
-use alloc::vec::Vec;
+use alloc::{vec, vec::Vec};
 use rcmg_core::XYZ;
 
 use super::{CurveIntersection, ParametricCurve};

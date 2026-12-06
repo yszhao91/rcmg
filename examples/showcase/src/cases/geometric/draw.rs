@@ -1,7 +1,8 @@
 //! 只对原求解器实体采样显示；约束满足性不由画图函数判断。
 use crate::model::{Label, Scene, line, xyz};
-use rcmg_cad::constraints::{GeometricEntity as E, ParametricCurve as Curve};
+use rcmg_cad::constraints::GeometricEntity as E;
 use rcmg_core::XYZ;
+use rcmg_curve::ParametricCurve as Curve;
 
 pub fn scene(entities: &[E], color: &'static str) -> Scene {
     let mut lines = vec![];

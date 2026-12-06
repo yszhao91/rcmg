@@ -7,7 +7,7 @@ use rcmg_core::XYZ;
 
 use super::ParametricCurve;
 
-/// 偏移曲线的分段三次 Bezier 表示及实测误差。
+/// 偏移曲线的分段三次Bezier及四分样点最大实测误差（m），不是连续误差证明。
 #[derive(Debug, Clone)]
 pub struct CurveOffsetApproximation {
     pub segments: Vec<ParametricCurve>,
@@ -23,7 +23,8 @@ struct OffsetApproximationContext<'a> {
 impl ParametricCurve {
     /// 在 XY 草图平面内按左法向生成容差控制的光滑偏移曲线。
     pub fn offset_2d(&self, distance: f32, tolerance: f32) -> Option<CurveOffsetApproximation> {
-        if !distance.is_finite()
+        if !self.is_valid()
+            || !distance.is_finite()
             || distance.abs() <= 1.0e-8
             || !tolerance.is_finite()
             || tolerance <= 0.0
@@ -90,10 +91,24 @@ fn approximate_interval(
         let parameter = start + interval * ratio;
         let actual = offset_jet(context.curve, parameter, context.distance)?.0;
         let estimated = cubic_point(&controls, ratio);
-        error = error.max((actual - estimated).length());
+        let residual = (actual - estimated).length();
+        if !residual.is_finite() {
+            return None;
+        }
+        error = error.max(residual);
     }
-    if error > context.tolerance && depth < 16 {
+    if !error.is_finite() {
+        return None;
+    }
+    if error > context.tolerance {
+        // 预算耗尽或参数已不能再二分时必须失败，不能以超差结果冒充成功。
+        if depth >= 16 {
+            return None;
+        }
         let middle = (start + end) * 0.5;
+        if middle <= start || middle >= end {
+            return None;
+        }
         approximate_interval(context, start, middle, depth + 1, output, maximum_error)?;
         approximate_interval(context, middle, end, depth + 1, output, maximum_error)?;
     } else {
@@ -126,9 +141,9 @@ fn offset_jet(
 }
 
 fn cubic_point(points: &[XYZ<f32>], parameter: f32) -> XYZ<f32> {
-    let inverse = 1.0 - parameter;
-    points[0] * (inverse * inverse * inverse)
-        + points[1] * (3.0 * inverse * inverse * parameter)
-        + points[2] * (3.0 * inverse * parameter * parameter)
-        + points[3] * (parameter * parameter * parameter)
+    crate::interpolation::bezier_cubic(points[0], points[1], points[2], points[3], parameter)
 }
+
+#[cfg(test)]
+#[path = "offset_tests.rs"]
+mod tests;

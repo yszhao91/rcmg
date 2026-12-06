@@ -71,15 +71,31 @@ pub(crate) fn basis_recurrence<V>(
 where
     V: Copy + core::ops::Add<Output = V> + core::ops::Mul<Output = V>,
 {
+    basis_accumulation(degree, zero, one, |column, row, previous| {
+        let (right, left) = ratios(column, row);
+        (previous * right, previous * left)
+    })
+}
+
+/// 唯一局部基递推遍历；策略负责零分母门槛及乘除算序，保原消费者数值合同。
+pub(crate) fn basis_accumulation<V>(
+    degree: usize,
+    zero: V,
+    one: V,
+    mut contributions: impl FnMut(usize, usize, V) -> (V, V),
+) -> Vec<V>
+where
+    V: Copy + core::ops::Add<Output = V>,
+{
     let mut values = vec![zero; degree + 1];
     values[0] = one;
     for column in 1..=degree {
         let mut saved = zero;
         for (row, value) in values.iter_mut().enumerate().take(column) {
             let previous = *value;
-            let (right, left) = ratios(column, row);
-            *value = saved + previous * right;
-            saved = previous * left;
+            let (right, left) = contributions(column, row, previous);
+            *value = saved + right;
+            saved = left;
         }
         values[column] = saved;
     }

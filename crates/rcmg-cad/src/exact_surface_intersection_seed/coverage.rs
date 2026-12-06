@@ -1,6 +1,8 @@
 //! 种子对已有连续交线的覆盖判定；边界与投影均复用原Owner，不能把稀疏样点当曲线。
+
 use crate::ExactIntersectionSpline3;
-use crate::constraints::ParametricCurve;
+use rcmg_curve::ParametricCurve;
+
 use rcmg_core::XYZ;
 use rcmg_curve::{CubicBezier, Curve, interpolation::bezier_cubic};
 

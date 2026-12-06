@@ -1,12 +1,14 @@
 //! 参数曲线在可微标量上的求值、Jet、弧长和控制元素。
 
+use rcmg_curve::{ParametricCurve};
+
 use alloc::vec::Vec;
 use core::f64::consts::TAU;
 use rcmg_calculus::DifferentiableScalar;
 
 use super::geometry::{EntityState, Vector3, normalize};
 use crate::constraints::solver::ConstraintError;
-use crate::constraints::types::{EntityId, GeometricEntity, ParametricCurve};
+use crate::constraints::types::{EntityId, GeometricEntity};
 use rcmg_curve::CurveControl;
 
 pub(super) struct ScalarCurveJet<S> { pub point:Vector3<S>, pub first:Vector3<S>, pub second:Vector3<S> }

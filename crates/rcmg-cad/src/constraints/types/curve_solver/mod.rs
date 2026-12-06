@@ -1,0 +1,6 @@
+//! CAD曲线求解策略；不拥有或重导出通用曲线。
+mod admission;
+mod contract;
+mod parameters;
+mod state;
+pub use contract::CurveSolverState;

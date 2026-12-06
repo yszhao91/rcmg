@@ -97,12 +97,7 @@ impl Context {
         tolerance: f32,
         mut check: impl FnMut([XYZ<f32>; 2]) -> Result<(), Error>,
     ) -> Result<
-        Vec<
-            rcmg_topo::planar_arrangement::PlanarCurveInput<
-                usize,
-                crate::constraints::ParametricCurve,
-            >,
-        >,
+        Vec<rcmg_topo::planar_arrangement::PlanarCurveInput<usize, rcmg_curve::ParametricCurve>>,
         Error,
     > {
         self.loose

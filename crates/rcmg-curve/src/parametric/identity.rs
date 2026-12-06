@@ -37,12 +37,6 @@ fn valid_interval(curve: &ParametricCurve, range: (f32, f32)) -> bool {
     if !curve.is_valid() || !range.0.is_finite() || !range.1.is_finite() || range.0 == range.1 {
         return false;
     }
-    // 原 is_valid 逐 window 首项检查不能排除 BSpline 最后一项 Infinity。
-    if let ParametricCurve::BSpline { knots, .. } = curve
-        && knots.iter().any(|knot| !knot.is_finite())
-    {
-        return false;
-    }
     let domain = curve.domain();
     domain.0.is_finite()
         && domain.1.is_finite()

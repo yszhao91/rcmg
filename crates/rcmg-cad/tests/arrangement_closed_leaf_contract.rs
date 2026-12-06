@@ -1,5 +1,7 @@
 //! 原生Bezier→原求交适配→唯一DCEL的闭叶合同；不手工注入self hits。
-use rcmg_cad::constraints::ParametricCurve;
+
+use rcmg_curve::ParametricCurve;
+
 use rcmg_core::XYZ;
 use rcmg_topo::planar_arrangement::{
     PlanarArrangement, PlanarArrangementCache, PlanarArrangementCurve, PlanarArrangementOptions,

@@ -1,8 +1,8 @@
 //! 仅构造作者几何与原约束；没有方程、迭代或雅可比的第二实现。
-use rcmg_cad::constraints::{
-    Constraint, ConstraintAxis, EntityId, GeometricEntity as Entity, ParametricCurve,
-};
+
+use rcmg_cad::constraints::{Constraint, ConstraintAxis, EntityId, GeometricEntity as Entity};
 use rcmg_core::XYZ;
+use rcmg_curve::ParametricCurve;
 
 pub struct Fixture {
     pub entities: Vec<Entity>,

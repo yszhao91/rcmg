@@ -1,7 +1,9 @@
 //! 真实Line支撑/稳定端点/Plane投影的唯一薄适配，Face与Root共用。
+
 use super::super::DirectBodyLineError as Error;
 use super::LineLengthPolicy;
-use crate::constraints::ParametricCurve;
+use rcmg_curve::ParametricCurve;
+
 use crate::direct_body_source::{DecodedDirectBody, DirectBodySourceError as SourceError};
 use crate::exact_planar_pcurve::PlanarCoordinates;
 use rcmg_core::XYZ;

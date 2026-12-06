@@ -28,7 +28,7 @@
 //! ```
 
 extern crate alloc;
-#[cfg(test)]
+#[cfg(any(test, feature = "std"))]
 extern crate std;
 
 pub mod arc;
@@ -47,6 +47,11 @@ pub use segment::{CurveKind, CurveSegment};
 pub mod nurbs;
 pub mod offset;
 pub mod operations;
+pub mod parametric;
+pub use parametric::{
+    ClosedCurveSegment, CurveEditError, CurveIntersection, CurveOffsetApproximation,
+    LineParameterDomain, ParametricCurve,
+};
 pub mod polyline;
 pub mod profile;
 

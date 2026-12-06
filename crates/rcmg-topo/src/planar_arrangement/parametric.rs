@@ -1,19 +1,15 @@
-//! CAD 参数曲线到通用 RCMG 平面排列能力的适配。
+//! Curve原类型到Topo平面排列的唯一适配；当前trait合同为f32。
 
 use alloc::vec::Vec;
 
+use super::{PlanarArrangementCurve, PlanarCurveIntersection, PlanarCurveProjection};
 use rcmg_core::XYZ;
-use rcmg_topo::planar_arrangement::{
-    PlanarArrangementCurve, PlanarCurveIntersection, PlanarCurveProjection,
-};
 
-use super::ParametricCurve;
-#[path = "planar_interval.rs"]
-mod interval;
+use rcmg_curve::ParametricCurve;
 
 impl PlanarArrangementCurve for ParametricCurve {
     fn interval_is_degenerate(&self, range: (f32, f32), tolerance: f32) -> Option<bool> {
-        interval::is_degenerate(self, range, tolerance)
+        self.planar_interval_is_degenerate(range, tolerance)
     }
 
     fn parameter_range(&self) -> (f32, f32) {
@@ -102,7 +98,7 @@ impl PlanarArrangementCurve for ParametricCurve {
         other_range: (f32, f32),
         tolerance: f32,
     ) -> Option<bool> {
-        super::identity::coincident_interval(self, other, range, other_range, tolerance)
+        self.coincident_interval(other, range, other_range, tolerance)
     }
 
     fn project_interval(

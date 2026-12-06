@@ -1,7 +1,9 @@
 //! 同一目录的手势解析与最终K投影；输入UV只取得一次资格，作者只移动一次。
+
 use super::super::{connections::Connections, domains::Domains};
 use super::*;
-use crate::constraints::ParametricCurve;
+use rcmg_curve::ParametricCurve;
+
 use alloc::collections::BTreeSet;
 use rcmg_topo::planar_arrangement::{PlanarArrangementCache, PlanarCurveInput};
 

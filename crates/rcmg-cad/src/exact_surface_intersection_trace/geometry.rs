@@ -119,7 +119,13 @@ pub(super) fn segment_error(
     ];
     let mut maximum: f32 = 0.0;
     for parameter in [0.25_f32, 0.5, 0.75] {
-        let point = bezier(controls, parameter);
+        let point = rcmg_curve::interpolation::bezier_cubic(
+            controls[0],
+            controls[1],
+            controls[2],
+            controls[3],
+            parameter,
+        );
         for surface in [first, second] {
             let uv = surface
                 .project(point, options.singular_tolerance)
@@ -128,14 +134,6 @@ pub(super) fn segment_error(
         }
     }
     Ok(maximum)
-}
-
-fn bezier(points: [XYZ<f32>; 4], parameter: f32) -> XYZ<f32> {
-    let inverse = 1.0 - parameter;
-    points[0] * inverse.powi(3)
-        + points[1] * (3.0 * inverse * inverse * parameter)
-        + points[2] * (3.0 * inverse * parameter * parameter)
-        + points[3] * parameter.powi(3)
 }
 
 pub(super) fn aligned(value: XYZ<f32>, reference: XYZ<f32>) -> XYZ<f32> {

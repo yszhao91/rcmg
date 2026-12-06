@@ -51,7 +51,6 @@ pub use solver::{
     SolverParams, TerminationReason,
 };
 pub use types::{
-    AngleBranch, ClosedCurveSegment, Constraint, ConstraintAxis, ContinuityOrder, CurveEditError,
-    CurveIntersection, CurveOffsetApproximation, CurveParameter, DistanceSide, EntityId,
-    GeometricEntity, LineParameterDomain, ParametricCurve, TangentAlignment, TangentMode,
+    AngleBranch, Constraint, ConstraintAxis, ContinuityOrder, CurveParameter, CurveSolverState,
+    DistanceSide, EntityId, GeometricEntity, TangentAlignment, TangentMode,
 };

@@ -1,5 +1,7 @@
 //! 实际 OS 非二进制分数端点：公共曲线入口的方向、身份与重合负控。
-use rcmg_cad::constraints::ParametricCurve;
+
+use rcmg_curve::ParametricCurve;
+
 use rcmg_core::XYZ;
 use rcmg_geometry::line_incidence::{LineIncidence, certify_line_incidence_f32};
 use rcmg_topo::planar_arrangement::PlanarArrangementCurve;

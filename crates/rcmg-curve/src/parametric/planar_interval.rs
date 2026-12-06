@@ -49,8 +49,7 @@ pub(super) fn is_degenerate(
             {
                 return Some(true); // 保原XY恒定快路；有限z不属于二维尺寸。
             }
-            let (minimum, maximum) =
-                rcmg_curve::bezier::interval_control_bounds(control_points, range)?;
+            let (minimum, maximum) = crate::bezier::interval_control_bounds(control_points, range)?;
             // 子区间界是一般f64向外端点，不套仅已证f32升f64指数域的EFT平方。
             // 宽度/平方/和取向外上界，原f32容差平方取下界；跨阈值保持未知。
             let point = |value| rcmg_scalar::Interval64::point(value).ok();
@@ -67,7 +66,7 @@ pub(super) fn is_degenerate(
             weights,
             closed,
         } => {
-            let (mut minimum, mut maximum) = rcmg_curve::nurbs::interval_control_bounds(
+            let (mut minimum, mut maximum) = crate::nurbs::interval_control_bounds(
                 control_points,
                 weights,
                 knots,
@@ -93,9 +92,8 @@ pub(super) fn is_degenerate(
         }
         ParametricCurve::CircularArc { .. } if curve.is_valid() => {
             // 复用point_at唯一显式端点plateau；普通微弧没有完整界则仍未知。
-            let first = super::super::endpoint::arc_endpoint(range.0);
-            (first.is_some() && first == super::super::endpoint::arc_endpoint(range.1))
-                .then_some(true)
+            let first = super::endpoint::arc_endpoint(range.0);
+            (first.is_some() && first == super::endpoint::arc_endpoint(range.1)).then_some(true)
         }
         _ => None,
     }

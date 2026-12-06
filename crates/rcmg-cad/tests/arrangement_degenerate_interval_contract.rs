@@ -1,6 +1,9 @@
 //! 正权局部控制证书/原Arc端点策略的真实Arrangement消费者；不手造self hit。
+
 #![cfg(feature = "std")]
-use rcmg_cad::constraints::ParametricCurve;
+
+use rcmg_curve::ParametricCurve;
+
 use rcmg_core::XYZ;
 use rcmg_topo::planar_arrangement::{
     PlanarArrangementCurve, PlanarArrangementOptions, PlanarCurveInput, build_planar_arrangement,

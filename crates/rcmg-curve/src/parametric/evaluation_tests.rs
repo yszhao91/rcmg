@@ -2,7 +2,7 @@
 
 use rcmg_core::XYZ;
 
-use super::super::ParametricCurve;
+use super::ParametricCurve;
 
 #[test]
 fn circular_arc_preserves_explicit_endpoints_within_solver_tolerance() {

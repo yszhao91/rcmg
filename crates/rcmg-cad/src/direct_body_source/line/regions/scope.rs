@@ -43,7 +43,7 @@ impl Catalog {
         tolerance: f32,
         check: impl FnMut([XYZ<f32>; 2]) -> Result<(), Error>,
     ) -> Result<
-        rcmg_topo::planar_arrangement::PlanarCurveInput<usize, crate::constraints::ParametricCurve>,
+        rcmg_topo::planar_arrangement::PlanarCurveInput<usize, rcmg_curve::ParametricCurve>,
         Error,
     > {
         let e = &self.decoded.topology.edges[id.0];

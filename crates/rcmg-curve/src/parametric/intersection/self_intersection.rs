@@ -72,7 +72,7 @@ fn requires_search(curve: &ParametricCurve) -> bool {
     match curve {
         // 仅原Curve Owner获证单射才免自交搜索；未知不是无交，原Metric正文继续处理。
         ParametricCurve::Bezier { control_points } => {
-            rcmg_curve::bezier::monotone_coordinate(control_points).is_none()
+            crate::bezier::monotone_coordinate(control_points).is_none()
         }
         ParametricCurve::RationalQuadratic { .. } | ParametricCurve::BSpline { .. } => true,
         _ => false,

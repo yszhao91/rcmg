@@ -1,6 +1,8 @@
 //! 已获Frame/原Vertex资格的working Line中性投影；无求交/排列算法或作者引用缓存。
+
 use super::super::{DirectBodyLineBudget as Budget, DirectBodyLineError as Error};
-use crate::constraints::ParametricCurve;
+use rcmg_curve::ParametricCurve;
+
 use alloc::collections::BTreeMap;
 use rcmg_topo::{
     BRepTopology, VertexId,

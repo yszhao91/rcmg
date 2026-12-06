@@ -1,6 +1,8 @@
 //! 同一米制原生齿形的测试输入与排列适配，不实现第二套生产算法。
+
 use super::*;
 use rcmg_curve::NurbsCurve;
+use rcmg_curve::ParametricCurve;
 
 pub(super) fn tooth_edges(
     specification: SpurGearSpecification<f32>,
@@ -38,7 +40,6 @@ pub(super) fn tooth_edges(
 }
 
 pub(super) fn prepare_tooth(supports: Vec<ExactProfileEdge>) -> Vec<ExactProfileEdge> {
-    use rcmg_cad::constraints::ParametricCurve;
     use rcmg_topo::planar_arrangement::{
         PlanarArrangementOptions, PlanarCurveInput, build_planar_arrangement,
     };

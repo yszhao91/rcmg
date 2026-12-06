@@ -1,7 +1,9 @@
 //! 约束求解器集成测试。
 
+use rcmg_curve::ParametricCurve;
+
 use super::*;
-use crate::constraints::{AngleBranch, Constraint, GeometricEntity, ParametricCurve};
+use crate::constraints::{AngleBranch, Constraint, GeometricEntity};
 use rcmg_core::XYZ;
 use rcmg_curve::CurveControl;
 

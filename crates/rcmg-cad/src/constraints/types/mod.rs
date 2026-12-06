@@ -3,7 +3,7 @@
 #![allow(missing_docs)]
 
 mod constraint;
-mod curve;
+mod curve_solver;
 mod entity;
 mod metadata;
 mod policy;
@@ -11,10 +11,7 @@ mod remap;
 mod validation;
 
 pub use constraint::Constraint;
-pub use curve::{
-    ClosedCurveSegment, CurveEditError, CurveIntersection, CurveOffsetApproximation,
-    LineParameterDomain, ParametricCurve,
-};
+pub use curve_solver::CurveSolverState;
 pub use entity::{CurveParameter, GeometricEntity};
 pub use policy::{
     AngleBranch, ConstraintAxis, ContinuityOrder, DistanceSide, EntityId, TangentAlignment,

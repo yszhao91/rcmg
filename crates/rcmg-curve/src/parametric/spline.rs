@@ -6,7 +6,7 @@ use alloc::vec::Vec;
 use rcmg_core::XYZ;
 
 use super::ParametricCurve;
-use rcmg_curve::CurveJet;
+use crate::CurveJet;
 
 pub(super) fn bezier_jet(points: &[XYZ<f32>], t: f32) -> CurveJet {
     let first = derivative_polygon(points);
@@ -96,47 +96,20 @@ fn derivative_polygon(points: &[XYZ<f32>]) -> Vec<XYZ<f32>> {
 }
 
 fn knot_span(degree: usize, count: usize, knots: &[f32], parameter: f32) -> usize {
-    let last = count - 1;
-    if parameter >= knots[count] {
-        return last;
-    }
-    if parameter <= knots[degree] {
-        return degree;
-    }
-    let mut low = degree;
-    let mut high = count;
-    let mut middle = (low + high) / 2;
-    while parameter < knots[middle] || parameter >= knots[middle + 1] {
-        if parameter < knots[middle] {
-            high = middle;
-        } else {
-            low = middle;
-        }
-        middle = (low + high) / 2;
-    }
-    middle
+    crate::spline_basis::knot_span(count, degree, knots, parameter)
 }
 
 fn local_basis(span: usize, degree: usize, knots: &[f32], parameter: f32) -> Vec<f32> {
-    let mut values = vec![0.0; degree + 1];
-    let mut left = vec![0.0; degree + 1];
-    let mut right = vec![0.0; degree + 1];
-    values[0] = 1.0;
-    for column in 1..=degree {
-        left[column] = parameter - knots[span + 1 - column];
-        right[column] = knots[span + column] - parameter;
-        let mut saved = 0.0;
-        for row in 0..column {
-            let denominator = right[row + 1] + left[column - row];
-            let temporary = if denominator.abs() <= 1.0e-8 {
-                0.0
-            } else {
-                values[row] / denominator
-            };
-            values[row] = saved + right[row + 1] * temporary;
-            saved = left[column - row] * temporary;
-        }
-        values[column] = saved;
-    }
-    values
+    // 原CAD分母门槛与先除后乘算序保留为策略；遍历只走原Curve一份。
+    crate::spline_basis::basis_accumulation(degree, 0.0, 1.0, |column, row, previous| {
+        let left = parameter - knots[span + 1 - column + row];
+        let right = knots[span + row + 1] - parameter;
+        let denominator = right + left;
+        let temporary = if denominator.abs() <= 1.0e-8 {
+            0.0
+        } else {
+            previous / denominator
+        };
+        (right * temporary, left * temporary)
+    })
 }

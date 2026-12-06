@@ -1,8 +1,10 @@
 //! 作者表/根/面准入与中性数据投影；不实现求交或坐标逆基。
+
 use super::super::{DecodedDirectBody, DirectBodySource, DirectBodySourceError as SourceError};
 use super::context::Context;
 use super::{DirectBodyLineBudget as Budget, DirectBodyLineError as Error};
-use crate::constraints::ParametricCurve;
+use rcmg_curve::ParametricCurve;
+
 use alloc::vec::Vec;
 use rcmg_core::XYZ;
 use rcmg_geometry::point_distance::{PointDistanceRelation, classify_point_distance_f32};
