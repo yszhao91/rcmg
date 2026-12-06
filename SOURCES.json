@@ -1,7 +1,7 @@
 {
   "source_state": "committed",
-  "source_commit": "71bd106ec5c0e456c0f23820ba4deaae87837a1b",
-  "base_commit": "71bd106ec5c0e456c0f23820ba4deaae87837a1b",
+  "source_commit": "92aa195e6ad024fa86ff87ac0fedfa81c7bb80fe",
+  "base_commit": "92aa195e6ad024fa86ff87ac0fedfa81c7bb80fe",
   "recipe": {
     "inputs": [
       {
@@ -155,6 +155,11 @@
         "sha256": "00228fb8a1d2e51fbc326c50b44ab75415d69222a4e770e67aad98d69687c2fa"
       },
       {
+        "path": "rcmg/scripts/check_deps/Cargo.toml",
+        "kind": "workspace",
+        "sha256": "e8a40c178c6dce455a9dc94995f97ca4d8bba84c03ff9e74f2cf7bdc33c44002"
+      },
+      {
         "path": "scripts/export_open_source.py",
         "kind": "generator",
         "sha256": "d1e29c448cfebfa8c27c923d7935f618971f2d55fea3609e3067c99684fecf20"
@@ -177,7 +182,7 @@
       {
         "path": "scripts/oss_release/committed_snapshot.py",
         "kind": "generator",
-        "sha256": "04a662c5c0e4f75d19325eea4ec0857e014acb17cc286b77795ec4ddbf3be1ae"
+        "sha256": "25988edcfbe3c3a487b114ef66ca5836a8e0d411976c2ddb0d917de2fea87a89"
       },
       {
         "path": "scripts/oss_release/documentation.py",
@@ -197,7 +202,7 @@
       {
         "path": "scripts/oss_release/inventory.py",
         "kind": "generator",
-        "sha256": "d14af4c5dafae0af84a59d56d2b6a22242f355ffe5a219bcc6dcb87eba681525"
+        "sha256": "d7593e1519c94444a13078fef3d7388a27c557c98142cc011ee7f62f4375059d"
       },
       {
         "path": "scripts/oss_release/legal.py",
@@ -292,7 +297,7 @@
       {
         "path": "scripts/oss_release/publishing.py",
         "kind": "generator",
-        "sha256": "dd97582d52e6f4a2cdc31b376ec25db7b4b4d855b77db0a73d982e8588d9e5e4"
+        "sha256": "51e4e921546ef64a5de30665660528aacbd7ae4218ce1fe874e7198c48f54b6f"
       },
       {
         "path": "scripts/oss_release/registry.py",
@@ -356,7 +361,7 @@
       "dependency_revisions": {},
       "distribution": "git"
     },
-    "sha256": "90f23f158a1af7760a7274ba029d137b3dd536d5cb86db3fce309f435b152b9c"
+    "sha256": "878272ff6eee8fdd3fa517561e4fc6407a68bbf0cd41cb760e6762262873c0b5"
   },
   "repository": "rcmg",
   "mode": "release",
@@ -392,7 +397,7 @@
     "rcmg-topo",
     "rcmg-traits"
   ],
-  "files": 2962,
+  "files": 2965,
   "resources": [
     {
       "source": "rcmg/crates/rcmg-algo/tests/boolean_material_contract.rs",
@@ -21707,6 +21712,27 @@
       "source_sha256": "6f4d3dae57a8382ebb686cc7ac7a380083419658a3ec1d9211edb153ad094db4",
       "sha256": "7d7e90f8ae4a93a2be34471cb8fb2dfc5313d826ef80fe634b7d0ba9fa98c361",
       "transformed": true
+    },
+    {
+      "source": "rcmg/scripts/check_deps/Cargo.toml",
+      "path": "scripts/check_deps/Cargo.toml",
+      "source_sha256": "e8a40c178c6dce455a9dc94995f97ca4d8bba84c03ff9e74f2cf7bdc33c44002",
+      "sha256": "e8a40c178c6dce455a9dc94995f97ca4d8bba84c03ff9e74f2cf7bdc33c44002",
+      "transformed": false
+    },
+    {
+      "source": "rcmg/scripts/check_deps/README.md",
+      "path": "scripts/check_deps/README.md",
+      "source_sha256": "4f3f8e411432ff5537baf51b84f93ee4d59be447e86392033b27aa3ddb7c1d8e",
+      "sha256": "4f3f8e411432ff5537baf51b84f93ee4d59be447e86392033b27aa3ddb7c1d8e",
+      "transformed": false
+    },
+    {
+      "source": "rcmg/scripts/check_deps/src/main.rs",
+      "path": "scripts/check_deps/src/main.rs",
+      "source_sha256": "dbe0e646362efa30a77ed80c22045f0b4fd53ff9fc5aead8a8847a9e67ab51d4",
+      "sha256": "dbe0e646362efa30a77ed80c22045f0b4fd53ff9fc5aead8a8847a9e67ab51d4",
+      "transformed": false
     },
     {
       "source": "rcmg/src/algorithmic.rs",

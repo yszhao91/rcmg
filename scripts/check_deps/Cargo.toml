@@ -1,0 +1,19 @@
+[package]
+name = "check_deps"
+version = "0.1.0"
+edition = "2024"
+
+[workspace]
+
+[dependencies]
+rcmg = { path = "../..", default-features = false }
+toml = "0.8"
+
+# 独立工具沿用仓库构建纪律；正式符号需求由调用者显式覆盖。
+[profile.dev]
+debug = 0
+incremental = false
+
+[profile.test]
+debug = 0
+incremental = false
