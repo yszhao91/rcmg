@@ -1,9 +1,10 @@
 use super::fixture::Fixture;
 use rcmg_cad::constraints::{
-    Constraint as C, ContinuityOrder, CurveControl, CurveParameter, GeometricEntity,
-    ParametricCurve as Curve, TangentAlignment,
+    Constraint as C, ContinuityOrder, CurveParameter, GeometricEntity, ParametricCurve as Curve,
+    TangentAlignment,
 };
 use rcmg_core::XYZ;
+use rcmg_curve::CurveControl;
 
 /// 曲线仅作为原求解器输入；求值与微分仍由ParametricCurve执行。
 pub fn curve(name: &str, s: f32) -> Result<Curve, String> {

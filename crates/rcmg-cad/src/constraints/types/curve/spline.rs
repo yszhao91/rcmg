@@ -5,7 +5,8 @@ extern crate alloc;
 use alloc::vec::Vec;
 use rcmg_core::XYZ;
 
-use super::{CurveJet, ParametricCurve};
+use super::ParametricCurve;
+use rcmg_curve::CurveJet;
 
 pub(super) fn bezier_jet(points: &[XYZ<f32>], t: f32) -> CurveJet {
     let first = derivative_polygon(points);

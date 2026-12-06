@@ -6,7 +6,10 @@ use alloc::vec::Vec;
 use core::fmt;
 use rcmg_core::XYZ;
 
-/// 一条带近似误差证明的分段三次空间交线。
+/// 一条带调用方声明偏差的分段三次空间交线。
+///
+/// 控制点和偏差均使用m；构造器只核对有限性与连接/闭合，
+/// 不验证连续曲面偏差，调用方的采样误差也不能当成连续数学证书。
 #[derive(Debug, Clone, PartialEq)]
 pub struct ExactIntersectionSpline3 {
     segments: Vec<[XYZ<f32>; 4]>,
@@ -58,7 +61,7 @@ impl ExactIntersectionSpline3 {
         self.closed
     }
 
-    /// 返回曲线相对真实曲面交线的最大已证明偏差。
+    /// 返回调用方声明的最大偏差（m）；本类型未独立认证连续曲面误差。
     pub fn max_deviation(&self) -> f32 {
         self.max_deviation
     }

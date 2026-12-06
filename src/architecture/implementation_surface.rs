@@ -28,6 +28,8 @@ pub enum ImplementationSurfaceRegistryError {
 /// 新增通用结构时，应与能力 owner 和叶级结构目录在同一变更中登记。
 pub const IMPLEMENTATION_SURFACE_BOUNDARIES: &[ImplementationSurfaceBoundary] = &[
     owned("FloatConstants", "rcmg-traits"),
+    owned("CurveControl", "rcmg-curve"),
+    owned("CurveJet", "rcmg-curve"),
     owned("DisjointSet", "rcmg-core"),
     owned("RollbackDisjointSet", "rcmg-core"),
     owned("GenerationalArena", "rcmg-core"),

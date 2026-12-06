@@ -2,26 +2,36 @@
 
 extern crate alloc;
 
+#[path = "exact_surface_intersection_trace/geometry.rs"]
+mod geometry;
+#[path = "exact_surface_intersection_trace/march.rs"]
+mod march;
+#[path = "exact_surface_intersection_trace/spline.rs"]
+mod spline;
+use geometry::{correct, inside, tangent};
+use march::march;
+use spline::spline;
+
 use alloc::vec::Vec;
 use core::fmt;
 use rcmg_core::XYZ;
-use rcmg_topo::{ParameterFaceLocation, TessellatedParameterFace};
+use rcmg_topo::TessellatedParameterFace;
 
 use crate::{
     ExactAnalyticSurface, ExactIntersectionSpline3, ExactIntersectionSplineError,
-    ExactSurfaceImplicitError, sample_analytic_surface_implicit,
+    ExactSurfaceImplicitError,
 };
 
 /// 曲面交线追踪选项。
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct ExactSurfaceIntersectionTraceOptions {
-    /// 曲面校正与曲线逼近最大几何误差。
+    /// 曲面校正与曲线采样逼近的几何误差（m）；不是连续曲面偏差证书。
     pub geometric_tolerance: f32,
-    /// 初始和允许的最大弧长步长。
+    /// 初始和允许的最大弧长步长（m）。
     pub maximum_step: f32,
-    /// 步长回退下限。
+    /// 步长回退下限（m）。
     pub minimum_step: f32,
-    /// 闭环首尾合并距离。
+    /// 闭环首尾合并距离（m）。
     pub closure_tolerance: f32,
     /// 梯度和切向叉积奇点阈值。
     pub singular_tolerance: f32,
@@ -54,7 +64,7 @@ pub enum ExactSurfaceIntersectionTraceError {
     Singular(ExactSurfaceImplicitError),
     /// Newton 校正没有在迭代预算内收敛。
     CorrectionNotConverged,
-    /// 自适应步长已降至下限仍无法满足误差。
+    /// 允许的步长不能满足误差，或不能产生可表示的坐标推进。
     StepSizeExhausted,
     /// 未到达修剪边界或闭环便耗尽追踪步数。
     TraversalLimit,
@@ -139,251 +149,6 @@ pub fn refine_analytic_surface_intersection_seed(
 ) -> Result<XYZ<f32>, ExactSurfaceIntersectionTraceError> {
     validate(seed, options)?;
     correct(first, second, seed, XYZ::new(1.0, 0.0, 0.0), options, false)
-}
-
-struct MarchResult {
-    points: Vec<XYZ<f32>>,
-    closed: bool,
-}
-
-fn march(
-    first: ExactAnalyticSurface,
-    first_domain: &TessellatedParameterFace,
-    second: ExactAnalyticSurface,
-    second_domain: &TessellatedParameterFace,
-    seed: XYZ<f32>,
-    initial: XYZ<f32>,
-    options: ExactSurfaceIntersectionTraceOptions,
-) -> Result<MarchResult, ExactSurfaceIntersectionTraceError> {
-    let mut points = alloc::vec![seed];
-    let mut direction = initial;
-    let mut step = options.maximum_step;
-    for _ in 0..options.maximum_steps {
-        let current = *points
-            .last()
-            .ok_or(ExactSurfaceIntersectionTraceError::InvalidInput)?;
-        let mut accepted = None;
-        while step >= options.minimum_step {
-            let predictor = current + direction * step;
-            let candidate = match correct(first, second, predictor, direction, options, true) {
-                Ok(candidate) => candidate,
-                Err(ExactSurfaceIntersectionTraceError::CorrectionNotConverged) => {
-                    step *= 0.5;
-                    continue;
-                }
-                Err(error) => return Err(error),
-            };
-            let next_tangent = aligned(tangent(first, second, candidate, options)?, direction);
-            if segment_error(
-                first,
-                second,
-                current,
-                candidate,
-                direction,
-                next_tangent,
-                options,
-            )? <= options.geometric_tolerance
-            {
-                accepted = Some((candidate, next_tangent));
-                break;
-            }
-            step *= 0.5;
-        }
-        let (candidate, next_tangent) =
-            accepted.ok_or(ExactSurfaceIntersectionTraceError::StepSizeExhausted)?;
-        points.push(candidate);
-        if points.len() > 4 && (candidate - seed).length() <= options.closure_tolerance {
-            *points
-                .last_mut()
-                .ok_or(ExactSurfaceIntersectionTraceError::InvalidInput)? = seed;
-            return Ok(MarchResult {
-                points,
-                closed: true,
-            });
-        }
-        if !inside(first, first_domain, candidate, options)?
-            || !inside(second, second_domain, candidate, options)?
-        {
-            return Ok(MarchResult {
-                points,
-                closed: false,
-            });
-        }
-        direction = next_tangent;
-        step = (step * 1.5).min(options.maximum_step);
-    }
-    Err(ExactSurfaceIntersectionTraceError::TraversalLimit)
-}
-
-fn correct(
-    first: ExactAnalyticSurface,
-    second: ExactAnalyticSurface,
-    predictor: XYZ<f32>,
-    plane_normal: XYZ<f32>,
-    options: ExactSurfaceIntersectionTraceOptions,
-    constrain_plane: bool,
-) -> Result<XYZ<f32>, ExactSurfaceIntersectionTraceError> {
-    let mut point = predictor;
-    for _ in 0..options.correction_iterations {
-        let a = implicit(first, point, options)?;
-        let b = implicit(second, point, options)?;
-        let plane = if constrain_plane {
-            (point - predictor).dot(plane_normal)
-        } else {
-            0.0
-        };
-        if a.value.abs() / a.gradient.length() <= options.geometric_tolerance
-            && b.value.abs() / b.gradient.length() <= options.geometric_tolerance
-            && plane.abs() <= options.geometric_tolerance
-        {
-            return Ok(point);
-        }
-        let normal = if constrain_plane {
-            plane_normal
-        } else {
-            let crossing = a.gradient.cross(b.gradient);
-            if crossing.length() <= options.singular_tolerance {
-                return Err(ExactSurfaceIntersectionTraceError::Singular(
-                    ExactSurfaceImplicitError::SingularGradient,
-                ));
-            }
-            crossing.normalize()
-        };
-        let determinant = a.gradient.dot(b.gradient.cross(normal));
-        if determinant.abs() <= options.singular_tolerance {
-            return Err(ExactSurfaceIntersectionTraceError::Singular(
-                ExactSurfaceImplicitError::SingularGradient,
-            ));
-        }
-        point += (b.gradient.cross(normal) * -a.value
-            + normal.cross(a.gradient) * -b.value
-            + a.gradient.cross(b.gradient) * -plane)
-            / determinant;
-    }
-    Err(ExactSurfaceIntersectionTraceError::CorrectionNotConverged)
-}
-
-fn tangent(
-    first: ExactAnalyticSurface,
-    second: ExactAnalyticSurface,
-    point: XYZ<f32>,
-    options: ExactSurfaceIntersectionTraceOptions,
-) -> Result<XYZ<f32>, ExactSurfaceIntersectionTraceError> {
-    let value = implicit(first, point, options)?
-        .gradient
-        .cross(implicit(second, point, options)?.gradient);
-    if value.length() <= options.singular_tolerance {
-        Err(ExactSurfaceIntersectionTraceError::Singular(
-            ExactSurfaceImplicitError::SingularGradient,
-        ))
-    } else {
-        Ok(value.normalize())
-    }
-}
-
-fn implicit(
-    surface: ExactAnalyticSurface,
-    point: XYZ<f32>,
-    options: ExactSurfaceIntersectionTraceOptions,
-) -> Result<crate::ExactSurfaceImplicitSample, ExactSurfaceIntersectionTraceError> {
-    sample_analytic_surface_implicit(surface, point, options.singular_tolerance)
-        .map_err(ExactSurfaceIntersectionTraceError::Singular)
-}
-
-fn inside(
-    surface: ExactAnalyticSurface,
-    domain: &TessellatedParameterFace,
-    point: XYZ<f32>,
-    options: ExactSurfaceIntersectionTraceOptions,
-) -> Result<bool, ExactSurfaceIntersectionTraceError> {
-    let uv = surface
-        .project(point, options.singular_tolerance)
-        .map_err(|_| ExactSurfaceIntersectionTraceError::InvalidInput)?;
-    Ok(domain.classify_periodic(uv, surface.u_period()) != ParameterFaceLocation::Outside)
-}
-
-fn segment_error(
-    first: ExactAnalyticSurface,
-    second: ExactAnalyticSurface,
-    start: XYZ<f32>,
-    end: XYZ<f32>,
-    start_tangent: XYZ<f32>,
-    end_tangent: XYZ<f32>,
-    options: ExactSurfaceIntersectionTraceOptions,
-) -> Result<f32, ExactSurfaceIntersectionTraceError> {
-    let length = (end - start).length() / 3.0;
-    let controls = [
-        start,
-        start + start_tangent * length,
-        end - end_tangent * length,
-        end,
-    ];
-    let mut maximum: f32 = 0.0;
-    for parameter in [0.25_f32, 0.5, 0.75] {
-        let point = bezier(controls, parameter);
-        for surface in [first, second] {
-            let uv = surface
-                .project(point, options.singular_tolerance)
-                .map_err(|_| ExactSurfaceIntersectionTraceError::InvalidInput)?;
-            maximum = maximum.max((surface.evaluate(uv) - point).length());
-        }
-    }
-    Ok(maximum)
-}
-
-fn spline(
-    first: ExactAnalyticSurface,
-    second: ExactAnalyticSurface,
-    points: Vec<XYZ<f32>>,
-    closed: bool,
-    options: ExactSurfaceIntersectionTraceOptions,
-) -> Result<ExactIntersectionSpline3, ExactSurfaceIntersectionTraceError> {
-    if points.len() < 2 {
-        return Err(ExactSurfaceIntersectionTraceError::InvalidInput);
-    }
-    let mut tangents = Vec::with_capacity(points.len());
-    for index in 0..points.len() {
-        let chord = if index + 1 < points.len() {
-            points[index + 1] - points[index]
-        } else {
-            points[index] - points[index - 1]
-        };
-        tangents.push(aligned(
-            tangent(first, second, points[index], options)?,
-            chord,
-        ));
-    }
-    let segments = points
-        .windows(2)
-        .enumerate()
-        .map(|(index, pair)| {
-            let length = (pair[1] - pair[0]).length() / 3.0;
-            [
-                pair[0],
-                pair[0] + tangents[index] * length,
-                pair[1] - tangents[index + 1] * length,
-                pair[1],
-            ]
-        })
-        .collect();
-    ExactIntersectionSpline3::new(segments, closed, options.geometric_tolerance)
-        .map_err(ExactSurfaceIntersectionTraceError::Spline)
-}
-
-fn bezier(points: [XYZ<f32>; 4], parameter: f32) -> XYZ<f32> {
-    let inverse = 1.0 - parameter;
-    points[0] * inverse.powi(3)
-        + points[1] * (3.0 * inverse * inverse * parameter)
-        + points[2] * (3.0 * inverse * parameter * parameter)
-        + points[3] * parameter.powi(3)
-}
-
-fn aligned(value: XYZ<f32>, reference: XYZ<f32>) -> XYZ<f32> {
-    if value.dot(reference) < 0.0 {
-        -value
-    } else {
-        value
-    }
 }
 
 fn validate(

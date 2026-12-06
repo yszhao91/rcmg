@@ -1,7 +1,7 @@
 //! 原生精度、解析几何及角关系的多尺度消费者；不复制几何算法。
 use crate::model::{Output, line};
 use rcmg_core::{FloatScalar, Vec3, XY, XYZ};
-use rcmg_curve::{CircleArc, EllipseArc};
+use rcmg_curve::{CircleArc, CurveJet, EllipseArc, NurbsCurve};
 use rcmg_geometry::{Axis2, Cylinder, Direction2, Direction3, Point3, Sphere};
 use serde::Deserialize;
 use serde_json::{Value, json};
@@ -70,10 +70,15 @@ fn evaluate<T: FloatScalar + Into<f64>>(
     let direction = Direction2::new(one, zero);
     let spatial = Direction3::new(one, zero, zero);
     let axis = Axis2::new(XY::ZERO, XY::new(one, zero));
+    let jet = quadratic_jet(scale_m);
+    let vector = |v: XYZ<T>| [Into::<f64>::into(v.x), v.y.into(), v.z.into()];
     let summary = json!({
         "precision":precision,"scale_m":Into::<f64>::into(scale_m),
         "radius_m":Into::<f64>::into(radius_m),"tolerance_rad":Into::<f64>::into(tolerance_rad),
         "constants":{"pi":Into::<f64>::into(T::PI),"tau":Into::<f64>::into(T::TAU),"e":Into::<f64>::into(T::E)},
+        "nurbs_jet":{"parameter":0.5,"parameter_unit":"1",
+            "point_m":vector(jet.point),"first_m_per_parameter":vector(jet.first),
+            "second_m_per_parameter2":vector(jet.second)},
         "circle_gap_m":circle_gap_m,"ellipse_gap_m":ellipse_gap_m,
         "sphere_area_m2":quantities[0],"sphere_volume_m3":quantities[1],
         "cylinder_area_m2":quantities[2],"cylinder_volume_m3":quantities[3],
@@ -102,4 +107,26 @@ fn evaluate<T: FloatScalar + Into<f64>>(
             line(ellipse_points, "#148563"),
         ],
     ))
+}
+
+/// 同一公共Jet直接承接已有原生NURBS运算；不复制求值或导数算法。
+fn quadratic_jet<T: FloatScalar>(scale_m: T) -> CurveJet<T> {
+    let zero = T::ZERO;
+    let one = T::ONE;
+    let curve = NurbsCurve::new(
+        vec![
+            XYZ::ZERO,
+            XYZ::new(scale_m * T::from_f32(0.5), scale_m, zero),
+            XYZ::new(scale_m, zero, zero),
+        ],
+        vec![one; 3],
+        vec![zero, zero, zero, one, one, one],
+        2,
+    );
+    let t = T::from_f32(0.5);
+    CurveJet {
+        point: curve.evaluate(t),
+        first: curve.derivative(t, 1),
+        second: curve.derivative(t, 2),
+    }
 }

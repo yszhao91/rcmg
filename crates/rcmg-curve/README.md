@@ -10,6 +10,7 @@
 | --- | --- | --- |
 | 作者与求值 | `QuadraticBezier`、`CubicBezier`、`BSpline`、`NurbsCurve<T>`、`CircleArc`、`EllipseArc`、`Involute`；公共 `spline_basis` 复用原基函数。 | [源码](src/lib.rs) |
 | 通用曲线接口 | `operations::Curve` 提供原生参数域、求值、导数及可选保守界；采样、长度、投影入口复用它。 | [源码](src/operations/curve.rs) |
+| 共享控制与微分数据 | `CurveControl`为七种原控制选择语义，`CurveJet<T = f32>`按值保存同一原生参数处的XYZ位置/前两阶导数；直接支持f32/f64，不含求解状态或作者ID。 | [选择器](src/control.rs) · [Jet](src/jet.rs) |
 | 拟合 | `fit_interpolation`、`fit_bezier_least_squares`、`fit_approximation` 返回 `Result<FitResult<T>,FitError<T>>`；保请求次数、真实 RMS 和最大样本残差。 | [源码](src/fitting.rs) |
 | 求交覆盖 | `curve_curve_intersection_with_options` 返回 `CurveIntersectionReport`，区分残差通过的交点与 `UnresolvedCurveRegion`；保原生参数和世界容差单位。 | [源码](src/intersection/types.rs) |
 | 标架与截面 | `rotation_minimizing_frames`、闭截面的重采样/对齐/对应、`ClosedSectionOptions` 和错误报告。 | [源码](src/frame.rs) |
@@ -41,6 +42,12 @@ assert_eq!(point.position_m, XYZ::new(3., 2., 0.));
 同一实现支持`XYZ<f32>`与`XYZ<f64>`，默认标量为f64；不新增宿主专用坐标包装。`new`复制点列、`from_owned`接管Vec、`borrowed`借用不可变点列；构建O(n)、查询O(log n)、裁剪O(log n+k)、按段数均分O(n+k)。自有路径常驻约4n个标量，借用仅额外n个累计距离。最大间距采样还核对实际舍入后的相邻站位差，必要时在输出预算内继续细分，不保证最少样本数。它是浮点接口；无法表示的源段长度与无法区分的输出样本分别报告，不宣称认证弧长或连续曲线误差界。
 
 ## Rust、FFI 与 Web
+
+### 0.1源码API迁移：直接使用Curve数据Owner
+
+`CurveControl`及`CurveJet`从CAD归集到`rcmg_curve::{CurveControl, CurveJet}`；CAD约束入口不再兼容导出。既有默认`CurveJet`仍是三个`XYZ<f32>`，显式`CurveJet<f64>`使用原生双精度。位置使用m，导数的参数单位由原曲线声明；单位切向不是一阶导数。具体选择器在某表示不存在或控制索引越界时，原曲线接口返回`None`。
+
+CAD原`ParametricCurve`当前仍为f32，求解状态和完整模型迁移继续；数据类型支持f64不能证明该求解器已双精度。原生精度案例用现有`NurbsCurve<T>`的三项运算直接组成同一Jet，并用二次多项式独立核对导数；四预设、原生/WASM和当前线上状态见示例目录，正在按本片单独验收。
 
 Rust：crate 自身为 no_std+alloc，但依赖闭包需另核，不能由根属性推断全部可无 std。FFI/Web：sampleBezier3 复用 f64 NURBS 求值仅覆盖四控制点三次 Bezier；不是通用 NURBS 作者、拟合或求交 JS API。
 

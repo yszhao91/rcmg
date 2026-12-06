@@ -93,6 +93,8 @@ rcmg::numerics::tensor
 
 <a id="algorithm-adapter-migration"></a>
 
+2026-12-06沿ALG-04原依赖顺序推进N2-b1：`CurveControl`与`CurveJet<T = f32>`归原Curve Owner，CAD/Xor直接消费；本地Owner/宿主/原生-WASM/实际CLI-MCP已验，公开三库依赖身份及发行验收中。完整ParametricCurve、求解状态/Topo适配与偏移仍开放，见[数据合同](../process/reviews/CURVE_DATA_CONTRACT_2026-12-06.md)。前置N2-a已完成本地与公开RCMG ad96f96/da4ba04及适用消费者发行验收，实际范围仍以原签收为准。
+
 ### 3.2 既有算法审计迁移清单（2026-10-19起执行）
 
 2026-12-03 用户要求进一步明确 `xor-*` 数学/几何能力的下沉与 RCMG 独立 SDK 边界。现行规则补充在[RCMG 与 Xor 宿主边界](ARCHITECTURE.md#rcmg-sdk-与-xor-宿主边界)；它不代表下表既有实现已经迁移。下列是本次串行读源定位，复用 ALG 责任线，不新建算法目录或扩大完成数。

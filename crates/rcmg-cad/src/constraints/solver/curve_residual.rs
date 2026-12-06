@@ -16,7 +16,11 @@ pub(crate) fn one(
     entities: &[GeometricEntity],
 ) -> Result<Vec<f64>, ConstraintError> {
     Ok(match constraint {
-        Constraint::PointOnCurve { point: point_id, curve: curve_id, parameter: parameter_id } => {
+        Constraint::PointOnCurve {
+            point: point_id,
+            curve: curve_id,
+            parameter: parameter_id,
+        } => {
             vector(point(entities, *point_id)? - sample(entities, *curve_id, *parameter_id)?.point)
         }
         Constraint::PointCurveDistance {
@@ -33,11 +37,22 @@ pub(crate) fn one(
                 f64::from(delta.dot(tangent)),
             ]
         }
-        Constraint::CurveCoincident { curve_a, parameter_a, curve_b, parameter_b } => {
-            vector(sample(entities, *curve_a, *parameter_a)?.point - sample(entities, *curve_b, *parameter_b)?.point)
-        }
+        Constraint::CurveCoincident {
+            curve_a,
+            parameter_a,
+            curve_b,
+            parameter_b,
+        } => vector(
+            sample(entities, *curve_a, *parameter_a)?.point
+                - sample(entities, *curve_b, *parameter_b)?.point,
+        ),
         Constraint::CurveTangent {
-            curve_a, parameter_a, curve_b, parameter_b, alignment, coincident,
+            curve_a,
+            parameter_a,
+            curve_b,
+            parameter_b,
+            alignment,
+            coincident,
         } => {
             let a = sample(entities, *curve_a, *parameter_a)?;
             let b = sample(entities, *curve_b, *parameter_b)?;
@@ -48,7 +63,12 @@ pub(crate) fn one(
             values
         }
         Constraint::CurveContinuity {
-            curve_a, parameter_a, curve_b, parameter_b, order, alignment,
+            curve_a,
+            parameter_a,
+            curve_b,
+            parameter_b,
+            order,
+            alignment,
         } => {
             let a = sample(entities, *curve_a, *parameter_a)?;
             let b = sample(entities, *curve_b, *parameter_b)?;
@@ -57,15 +77,25 @@ pub(crate) fn one(
                 values.extend(tangent_residual(a.first, b.first, *alignment)?);
             }
             if *order == ContinuityOrder::G2 {
-                values.extend(vector(curvature(a.first, a.second)? - curvature(b.first, b.second)?));
+                values.extend(vector(
+                    curvature(a.first, a.second)? - curvature(b.first, b.second)?,
+                ));
             }
             values
         }
-        Constraint::CurveLength { curve: curve_id, length } => {
+        Constraint::CurveLength {
+            curve: curve_id,
+            length,
+        } => {
             vec![f64::from(curve(entities, *curve_id)?.length() - length)]
         }
-        Constraint::CurveControlPoint { curve: curve_id, control, point: point_id } => {
-            let control_point = curve(entities, *curve_id)?.control_point(*control)
+        Constraint::CurveControlPoint {
+            curve: curve_id,
+            control,
+            point: point_id,
+        } => {
+            let control_point = curve(entities, *curve_id)?
+                .control_point(*control)
                 .ok_or(ConstraintError::InvalidConstraint("曲线不存在指定控制元素"))?;
             vector(point(entities, *point_id)? - control_point)
         }
@@ -77,26 +107,35 @@ fn sample(
     entities: &[GeometricEntity],
     curve_id: EntityId,
     parameter_id: EntityId,
-) -> Result<crate::constraints::CurveJet, ConstraintError> {
+) -> Result<rcmg_curve::CurveJet, ConstraintError> {
     Ok(curve(entities, curve_id)?.jet(parameter(entities, parameter_id)?))
 }
 
 fn curve(entities: &[GeometricEntity], id: EntityId) -> Result<&ParametricCurve, ConstraintError> {
-    match entities.get(id.0).ok_or(ConstraintError::InvalidEntity(id))? {
+    match entities
+        .get(id.0)
+        .ok_or(ConstraintError::InvalidEntity(id))?
+    {
         GeometricEntity::Curve(value) => Ok(value),
         _ => Err(ConstraintError::InvalidConstraint("实体不是参数曲线")),
     }
 }
 
 fn parameter(entities: &[GeometricEntity], id: EntityId) -> Result<f32, ConstraintError> {
-    match entities.get(id.0).ok_or(ConstraintError::InvalidEntity(id))? {
+    match entities
+        .get(id.0)
+        .ok_or(ConstraintError::InvalidEntity(id))?
+    {
         GeometricEntity::Parameter(value) => Ok(value.resolved()),
         _ => Err(ConstraintError::InvalidConstraint("实体不是曲线参数")),
     }
 }
 
 fn point(entities: &[GeometricEntity], id: EntityId) -> Result<XYZ<f32>, ConstraintError> {
-    match entities.get(id.0).ok_or(ConstraintError::InvalidEntity(id))? {
+    match entities
+        .get(id.0)
+        .ok_or(ConstraintError::InvalidEntity(id))?
+    {
         GeometricEntity::Point(value) => Ok(*value),
         _ => Err(ConstraintError::InvalidConstraint("实体不是点")),
     }
@@ -129,7 +168,9 @@ fn curvature(first: XYZ<f32>, second: XYZ<f32>) -> Result<XYZ<f32>, ConstraintEr
 fn unit(value: XYZ<f32>) -> Result<XYZ<f32>, ConstraintError> {
     let length = value.length();
     if length <= 1.0e-8 {
-        Err(ConstraintError::InvalidConstraint("曲线在约束参数处无有效切向"))
+        Err(ConstraintError::InvalidConstraint(
+            "曲线在约束参数处无有效切向",
+        ))
     } else {
         Ok(value / length)
     }

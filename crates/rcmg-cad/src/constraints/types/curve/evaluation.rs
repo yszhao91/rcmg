@@ -3,11 +3,11 @@
 use core::f32::consts::TAU;
 use rcmg_core::XYZ;
 
+use super::ParametricCurve;
 use super::spline::{
     bezier_jet, de_casteljau, numerical_jet, rational_bspline, rational_quadratic,
 };
-use super::{CurveJet, ParametricCurve};
-use crate::constraints::types::CurveControl;
+use rcmg_curve::{CurveControl, CurveJet};
 
 impl ParametricCurve {
     pub fn point_at(&self, parameter: f32) -> XYZ<f32> {

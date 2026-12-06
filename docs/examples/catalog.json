@@ -19034,67 +19034,37 @@
       "visual_url": "labs.html#showcase-analytic-precision",
       "checks": {
         "rust_compile": {
-          "status": "passed",
-          "evidence": [
-            {
-              "root": "rcmg",
-              "path": "docs/examples/evidence/curve-numeric-20261205.json"
-            }
-          ],
-          "scope": "固定ad96f96公开CI与本地原生编译；自定义标量API迁移另按原Owner说明。"
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "N2-b1共享Jet/控制Owner迁移，原生NURBS数据oracle新增；本片各阶段分别验收。"
         },
         "rust_native": {
-          "status": "passed",
-          "evidence": [
-            {
-              "root": "rcmg",
-              "path": "docs/examples/evidence/curve-numeric-20261205.json"
-            }
-          ],
-          "scope": "多尺度原生量/角度/闭合及十进制位模式回归；不是全有限数值域认证。"
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "N2-b1共享Jet/控制Owner迁移，原生NURBS数据oracle新增；本片各阶段分别验收。"
         },
         "wasm_compile": {
-          "status": "passed",
-          "evidence": [
-            {
-              "root": "rcmg",
-              "path": "docs/examples/evidence/curve-numeric-20261205.json"
-            }
-          ],
-          "scope": "该提交实际CI编译产物，非旧pkg或CPU模拟。"
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "N2-b1共享Jet/控制Owner迁移，原生NURBS数据oracle新增；本片各阶段分别验收。"
         },
         "wasm_run": {
-          "status": "passed",
-          "evidence": [
-            {
-              "root": "rcmg",
-              "path": "docs/examples/evidence/curve-numeric-20261205.json"
-            }
-          ],
-          "scope": "118例235预设/944随机对照；本例四预设及严格原生精度oracle。"
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "N2-b1共享Jet/控制Owner迁移，原生NURBS数据oracle新增；本片各阶段分别验收。"
         },
         "visual_interaction": {
-          "status": "passed",
-          "evidence": [
-            {
-              "root": "rcmg",
-              "path": "docs/examples/evidence/curve-numeric-20261205.json"
-            }
-          ],
-          "scope": "实际Chrome四预设、种子变化、复制JS执行及TS严格编译；通用拖动/恢复另用原integration消费者核验。"
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "N2-b1共享Jet/控制Owner迁移，原生NURBS数据oracle新增；本片各阶段分别验收。"
         },
         "pages_online": {
-          "status": "passed",
-          "evidence": [
-            {
-              "root": "rcmg",
-              "path": "docs/examples/evidence/curve-numeric-20261205.json"
-            }
-          ],
-          "scope": "公网九个交付文件与该提交实际CI制品逐字节一致，本例实际运行；性能未测。"
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "N2-b1共享Jet/控制Owner迁移，原生NURBS数据oracle新增；本片各阶段分别验收。"
         }
       },
-      "description": "同一原类型按f32/f64计算完整圆/椭圆闭合、球/圆柱面积体积及角关系；常量只有Traits一个Owner。 / Shared native scalar contract and analytic consumers.",
+      "description": "同一原类型按f32/f64计算完整圆/椭圆闭合、球/圆柱面积体积及角关系；常量只有Traits一个Owner。 / Shared native scalar contract and analytic consumers. 共用CurveJet<T>承接原生NURBS位置/前两阶导数，CAD控制选择直接使用Curve Owner。 / Shared native curve differential data.",
       "units": "长度m、面积m²、体积m³、角度rad；π/τ/e无量纲 / m, m², m³, rad; constants dimensionless",
       "web_adaptation": "源回执保留原生精度；两条曲线只作绘图平移，尺度覆盖1e-6m、1m、1km。 / Original native values with display-only translations.",
       "capability_ids": [
@@ -19158,11 +19128,24 @@
         {
           "root": "rcmg",
           "path": "crates/rcmg-geometry/src/direction/direction3.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-curve/src/jet.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-curve/src/nurbs.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-curve/src/nurbs/derivative.rs"
         }
       ],
       "rustdoc_paths": [
         "core/trait.FloatConstants.html",
-        "geometry/curve/arc/struct.CircleArc.html"
+        "geometry/curve/arc/struct.CircleArc.html",
+        "geometry/curve/jet/struct.CurveJet.html"
       ],
       "navigation_group": "numerics"
     }

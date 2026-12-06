@@ -2,8 +2,12 @@
 
 #![allow(missing_docs)]
 
-use super::{AngleBranch, ConstraintAxis, ContinuityOrder, CurveControl, DistanceSide, EntityId, TangentAlignment, TangentMode};
+use super::{
+    AngleBranch, ConstraintAxis, ContinuityOrder, DistanceSide, EntityId, TangentAlignment,
+    TangentMode,
+};
 use rcmg_core::XYZ;
+use rcmg_curve::CurveControl;
 
 /// 尺寸、几何关系、曲线关系和定位约束的统一枚举。
 #[derive(Debug, Clone)]
@@ -281,7 +285,10 @@ pub enum Constraint {
         alignment: TangentAlignment,
     },
     /// 参数曲线弧长尺寸。
-    CurveLength { curve: EntityId, length: f32 },
+    CurveLength {
+        curve: EntityId,
+        length: f32,
+    },
     /// 将可选择控制点与曲线内部参数双向绑定。
     CurveControlPoint {
         curve: EntityId,

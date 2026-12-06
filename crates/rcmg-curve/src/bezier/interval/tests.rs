@@ -73,8 +73,33 @@ fn invalid_or_over_budget_input_has_no_bounds_before_workspace_allocation() {
     assert!(interval_control_bounds(&[], (0.0, 1.0)).is_none());
     assert!(interval_control_bounds(&points[..1], (0.0, 1.0)).is_none());
     let budget = alloc::vec![points[0]; MAX_INTERVAL_CONTROL_POINTS + 1];
-    assert!(interval_control_bounds(&budget, (0.0, 1.0)).is_none());
+    assert!(interval_control_bounds(&budget, (0.25, 0.75)).is_none());
     let mut invalid = points;
     invalid[1].z = f32::NAN;
     assert!(interval_control_bounds(&invalid, (0.0, 1.0)).is_none());
+}
+
+#[test]
+fn full_span_finite_extremes_need_no_interval_arithmetic() {
+    let points = [
+        XYZ::new(-f64::MAX, f64::from_bits(1), 0.0),
+        XYZ::new(f64::MAX, f64::MIN_POSITIVE, 0.0),
+    ];
+    let expected = Some((points[0], points[1]));
+    assert_eq!(interval_control_bounds(&points, (0.0, 1.0)), expected);
+    assert_eq!(interval_control_bounds(&points, (1.0, 0.0)), expected);
+}
+
+#[test]
+fn full_hull_is_linear_and_does_not_inherit_subinterval_workspace_budget() {
+    let points: Vec<_> = (0..=MAX_INTERVAL_CONTROL_POINTS)
+        .map(|i| XYZ::new(i as f64, -(i as f64), 0.0))
+        .collect();
+    let (low, high) = interval_control_bounds(&points, (0.0, 1.0)).unwrap();
+    assert_eq!(
+        low,
+        XYZ::new(0.0, -(MAX_INTERVAL_CONTROL_POINTS as f64), 0.0)
+    );
+    assert_eq!(high, XYZ::new(MAX_INTERVAL_CONTROL_POINTS as f64, 0.0, 0.0));
+    assert!(interval_control_bounds(&points, (0.25, 0.75)).is_none());
 }

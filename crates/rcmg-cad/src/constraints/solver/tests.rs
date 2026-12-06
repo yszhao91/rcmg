@@ -1,10 +1,9 @@
 //! 约束求解器集成测试。
 
 use super::*;
-use crate::constraints::{
-    AngleBranch, Constraint, CurveControl, GeometricEntity, ParametricCurve,
-};
+use crate::constraints::{AngleBranch, Constraint, GeometricEntity, ParametricCurve};
 use rcmg_core::XYZ;
+use rcmg_curve::CurveControl;
 
 #[test]
 fn dog_leg_solves_disconnected_regions() {

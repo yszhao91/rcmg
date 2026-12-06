@@ -11,29 +11,42 @@ pub const MAX_INTERVAL_CONTROL_POINTS: usize = 64;
 /// 返回完整闭区间的保守XYZ控制盒；反向范围得到同一几何界。
 ///
 /// 输入为原生[0,1]域的有限f32/f64控制点，不接受零跨度/域外/非有限参数。
-/// 工作量至多两次O(n²)分割，四个长度n的XYZ<Interval64>工作数组；先验预算后分配。
+/// 完整[0,1]域直接取控制凸包，O(n)且不分配；子区间最多两次O(n²)分割，
+/// 四个长度n的XYZ<Interval64>工作数组。64点预算仅限制子区间，不限制全域凸包。
 /// 界包住表示的数学子曲线，不宣称覆盖求值/jet舍入、长度或求交误差。
 /// 无法给出有限界时返回None；盒过宽也不能推断曲线非退化。
 pub fn interval_control_bounds<T: FloatScalar + Into<f64>>(
     controls: &[XYZ<T>],
     range: (T, T),
 ) -> Option<(XYZ<f64>, XYZ<f64>)> {
-    if !(2..=MAX_INTERVAL_CONTROL_POINTS).contains(&controls.len())
+    if controls.len() < 2
         || !range.0.into().is_finite()
         || !range.1.into().is_finite()
         || range.0 == range.1
         || range.0.min(range.1) < T::zero()
         || range.0.max(range.1) > T::one()
-        || controls.iter().any(|point| {
-            !point.x.into().is_finite()
-                || !point.y.into().is_finite()
-                || !point.z.into().is_finite()
-        })
     {
         return None;
     }
     let start = range.0.min(range.1).into();
     let end = range.0.max(range.1).into();
+    let whole = start == 0.0 && end == 1.0;
+    if !whole && controls.len() > MAX_INTERVAL_CONTROL_POINTS {
+        return None;
+    }
+    if controls.iter().any(|point| {
+        !point.x.into().is_finite() || !point.y.into().is_finite() || !point.z.into().is_finite()
+    }) {
+        return None;
+    }
+    if whole {
+        // 全域Bezier位于原控制凸包内；只做有限原值选择，不需要在0/1上分割，
+        // 也不会因不必要的区间乘加把有限极值扩成无穷。
+        return finite_bounds(controls.iter().map(|p| {
+            let value = XYZ::new(p.x.into(), p.y.into(), p.z.into());
+            (value, value)
+        }));
+    }
     let mut original: Vec<_> = controls
         .iter()
         .map(|point| XYZ {
@@ -56,22 +69,35 @@ pub fn interval_control_bounds<T: FloatScalar + Into<f64>>(
         interpolate(a, b, ratio)
     })
     .ok()?;
+    finite_bounds(right.into_iter().map(|p| {
+        (
+            XYZ::new(p.x.lower(), p.y.lower(), p.z.lower()),
+            XYZ::new(p.x.upper(), p.y.upper(), p.z.upper()),
+        )
+    }))
+}
+
+fn finite_bounds(
+    values: impl Iterator<Item = (XYZ<f64>, XYZ<f64>)>,
+) -> Option<(XYZ<f64>, XYZ<f64>)> {
     let mut minimum = XYZ::new(f64::INFINITY, f64::INFINITY, f64::INFINITY);
     let mut maximum = XYZ::new(f64::NEG_INFINITY, f64::NEG_INFINITY, f64::NEG_INFINITY);
-    for point in right {
-        for (value, low, high) in [
-            (point.x, &mut minimum.x, &mut maximum.x),
-            (point.y, &mut minimum.y, &mut maximum.y),
-            (point.z, &mut minimum.z, &mut maximum.z),
+    let mut present = false;
+    for (lower, upper) in values {
+        for (a, b, low, high) in [
+            (lower.x, upper.x, &mut minimum.x, &mut maximum.x),
+            (lower.y, upper.y, &mut minimum.y, &mut maximum.y),
+            (lower.z, upper.z, &mut minimum.z, &mut maximum.z),
         ] {
-            if !value.lower().is_finite() || !value.upper().is_finite() {
+            if !a.is_finite() || !b.is_finite() {
                 return None;
             }
-            *low = (*low).min(value.lower());
-            *high = (*high).max(value.upper());
+            *low = (*low).min(a);
+            *high = (*high).max(b);
         }
+        present = true;
     }
-    Some((minimum, maximum))
+    present.then_some((minimum, maximum))
 }
 
 fn interpolate(a: XYZ<Interval64>, b: XYZ<Interval64>, t: Interval64) -> XYZ<Interval64> {

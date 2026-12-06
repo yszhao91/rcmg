@@ -64,4 +64,54 @@ fn torus_plane_trace_respects_coordinate_scale_roundoff_floor() {
         intersect_analytic_face_pair(&torus, torus_face, &slab, plane_face, options).unwrap();
     assert_eq!(intersection.relation, ExactFacePairRelation::Transverse);
     assert!(intersection.curves.len() >= 2);
+    // z=1与R=10/r=2环面只有两个圆形支撑分支；参数缝可能切成多个区间，
+    // 但不能把同一支撑交线因稀疏样点漏判反复追踪成数十个不同样条。
+    let mut supports: Vec<&rcmg_cad::ExactIntersectionCurve3> = Vec::new();
+    for entry in &intersection.curves {
+        if !supports.contains(&&entry.curve) {
+            supports.push(&entry.curve);
+        }
+    }
+    assert_eq!(supports.len(), 2);
+    // 两个不同存储对象不能代替两个物理分支：z=1时必须分别位于R=10内外。
+    let mut physical_branches = Vec::new();
+    for support in &supports {
+        let rcmg_cad::ExactIntersectionCurve3::Spline(spline) = support else {
+            panic!("本夹具必须实际进入通用数值交线追踪路径");
+        };
+        let start = spline.segments()[0][0];
+        let outside = (f64::from(start.x) - 128.0).hypot(f64::from(start.y)) > 10.0;
+        for segment in spline.segments() {
+            for point in [segment[0], segment[3]] {
+                let radius = (f64::from(point.x) - 128.0).hypot(f64::from(point.y));
+                assert_eq!(radius > 10.0, outside, "同一闭环不能混合内外两个物理分支");
+                assert!(
+                    (f64::from(point.z) - 1.0).abs()
+                        <= f64::from(options.numerical.trace.geometric_tolerance)
+                );
+            }
+        }
+        physical_branches.push(outside);
+    }
+    physical_branches.sort_unstable();
+    assert_eq!(physical_branches, [false, true]);
+    for support in supports {
+        if let rcmg_cad::ExactIntersectionCurve3::Spline(spline) = support {
+            assert!(spline.is_closed());
+            for segment in spline.segments() {
+                for point in [segment[0], segment[3]] {
+                    // 原生f32存储精确提升到f64，以环面的解析管道距离独立核对漂移。
+                    let x = f64::from(point.x) - 128.0;
+                    let y = f64::from(point.y);
+                    let z = f64::from(point.z);
+                    let radial = (x * x + y * y).sqrt() - 10.0;
+                    let deviation = ((radial * radial + z * z).sqrt() - 2.0).abs();
+                    assert!(
+                        deviation <= f64::from(options.numerical.deduplication_tolerance),
+                        "追踪端点偏差{deviation}m不得超过原种子去重容差"
+                    );
+                }
+            }
+        }
+    }
 }

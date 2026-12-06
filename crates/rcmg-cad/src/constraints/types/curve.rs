@@ -20,4 +20,4 @@ pub use editing::{ClosedCurveSegment, CurveEditError};
 pub use intersection::{CurveIntersection, LineParameterDomain};
 pub use offset::CurveOffsetApproximation;
 
-pub use definition::{CurveJet, ParametricCurve};
+pub use definition::ParametricCurve;

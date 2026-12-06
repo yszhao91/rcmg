@@ -34,12 +34,14 @@ extern crate std;
 pub mod arc;
 pub mod bezier;
 pub mod bspline;
+pub mod control;
 pub mod fillet;
 pub mod fitting;
 pub mod frame;
 pub mod interpolation;
 pub mod intersection;
 pub mod involute;
+pub mod jet;
 pub mod segment;
 pub use segment::{CurveKind, CurveSegment};
 pub mod nurbs;
@@ -54,6 +56,7 @@ pub mod spline_basis;
 pub use arc::{CircleArc, EllipseArc};
 pub use bezier::{CubicBezier, QuadraticBezier};
 pub use bspline::BSpline;
+pub use control::CurveControl;
 pub use fitting::{
     FitError, FitResult, fit_approximation, fit_bezier_least_squares, fit_interpolation,
 };
@@ -64,6 +67,7 @@ pub use intersection::{
     curve_curve_intersection_with_options, curve_plane_intersection, curve_self_intersection,
 };
 pub use involute::{Involute, InvoluteError};
+pub use jet::CurveJet;
 pub use nurbs::NurbsCurve;
 pub use offset::{
     OffsetCurve, fillet_offset, offset_curve_2d, offset_curve_3d, offset_curve_variable,

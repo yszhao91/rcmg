@@ -2,6 +2,10 @@
 
 extern crate alloc;
 
+#[path = "exact_surface_intersection_seed/coverage.rs"]
+mod coverage;
+use coverage::point_near_curve;
+
 use alloc::vec::Vec;
 use core::fmt;
 use rcmg_core::XYZ;
@@ -265,7 +269,7 @@ fn search_cell(
         coverage_radius = coverage_radius.max((world_extent.1 - world_extent.0).length());
         if depth < options.maximum_depth
             && minimum_residual
-            <= (world_extent.1 - world_extent.0).length() + options.residual_tolerance
+                <= (world_extent.1 - world_extent.0).length() + options.residual_tolerance
         {
             for (cell_minimum, cell_maximum) in [
                 (minimum, center),
@@ -289,12 +293,7 @@ fn search_cell(
         }
     }
     for candidate in candidates {
-        add_seed(
-            context,
-            candidate,
-            coverage_radius,
-            clusters,
-        )?;
+        add_seed(context, candidate, coverage_radius, clusters)?;
     }
     Ok(())
 }
@@ -326,8 +325,9 @@ fn add_seed(
     {
         return Ok(());
     }
-    let first_sample = sample_analytic_surface_implicit(first, point, options.trace.singular_tolerance)
-        .map_err(ExactSurfaceIntersectionSeedError::Implicit)?;
+    let first_sample =
+        sample_analytic_surface_implicit(first, point, options.trace.singular_tolerance)
+            .map_err(ExactSurfaceIntersectionSeedError::Implicit)?;
     let second_sample =
         sample_analytic_surface_implicit(second, point, options.trace.singular_tolerance)
             .map_err(ExactSurfaceIntersectionSeedError::Implicit)?;
@@ -341,8 +341,7 @@ fn add_seed(
     let tangent = tangent.normalize();
     let coverage_radius = coverage_radius.max(options.deduplication_tolerance);
     if let Some(cluster) = clusters.iter_mut().find(|cluster| {
-        (cluster.point - point).length()
-            <= cluster.coverage_radius.max(coverage_radius)
+        (cluster.point - point).length() <= cluster.coverage_radius.max(coverage_radius)
             && cluster.tangent.dot(tangent).abs() >= 0.5
     }) {
         cluster.coverage_radius = cluster.coverage_radius.max(coverage_radius);
@@ -370,15 +369,6 @@ fn inside(
         .is_ok_and(|uv| {
             domain.classify_periodic(uv, surface.u_period()) != ParameterFaceLocation::Outside
         })
-}
-
-fn point_near_curve(point: XYZ<f32>, curve: &ExactIntersectionSpline3, tolerance: f32) -> bool {
-    let range = curve.parameter_range();
-    let sample_count = curve.segments().len() * 4;
-    (0..=sample_count).any(|index| {
-        let parameter = range.0 + (range.1 - range.0) * index as f32 / sample_count as f32;
-        (curve.evaluate(parameter) - point).length() <= tolerance
-    })
 }
 
 fn parameter_bounds(domain: &TessellatedParameterFace) -> Option<([f32; 2], [f32; 2])> {

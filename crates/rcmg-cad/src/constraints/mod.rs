@@ -38,22 +38,20 @@
 
 extern crate alloc;
 
-pub mod sketch;
 pub mod measurement;
+pub mod sketch;
 pub mod solver;
 pub mod types;
 
 pub use sketch::{Sketch, SketchEntity, SketchError, SketchPlane};
 pub use solver::{
     ConstraintError, ConstraintGraph, ConstraintGraphEditError, ConstraintRegion,
-    ConstraintResidual, ConstraintSolver,
-    DOFAnalysis, DOFStatus, JacobianDegradationReason, JacobianDiagnostic,
-    JacobianEvaluationSource, RegionSolveResult, SolveResult, SolverMethod, SolverParams,
-    TerminationReason,
+    ConstraintResidual, ConstraintSolver, DOFAnalysis, DOFStatus, JacobianDegradationReason,
+    JacobianDiagnostic, JacobianEvaluationSource, RegionSolveResult, SolveResult, SolverMethod,
+    SolverParams, TerminationReason,
 };
 pub use types::{
-    AngleBranch, ClosedCurveSegment, Constraint, ConstraintAxis, ContinuityOrder, CurveControl, CurveEditError,
-    DistanceSide,
-    CurveIntersection, CurveJet, CurveOffsetApproximation, CurveParameter, EntityId,
+    AngleBranch, ClosedCurveSegment, Constraint, ConstraintAxis, ContinuityOrder, CurveEditError,
+    CurveIntersection, CurveOffsetApproximation, CurveParameter, DistanceSide, EntityId,
     GeometricEntity, LineParameterDomain, ParametricCurve, TangentAlignment, TangentMode,
 };

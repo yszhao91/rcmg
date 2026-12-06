@@ -26,6 +26,16 @@ export function assertAnalyticPrecision(output,input){
   for(const name of ['axis_parallel','axis_perpendicular','direction2_parallel','direction2_perpendicular','direction3_parallel','direction3_perpendicular'])assert.equal(s[name],true,name);
   assert.deepEqual(s.units,{length:'m',area:'m²',volume:'m³',angle:'rad'});
   assert.equal(output.scene.dimension,2);assert.equal(output.scene.lines.length,2);
+  // 同一数据合同承载NURBS原生导数：x=s*t，y=2*s*t*(1-t)，参数无量纲。
+  const jet=s.nurbs_jet,scale=s.scale_m;
+  assert.equal(jet.parameter,0.5);assert.equal(jet.parameter_unit,'1');
+  const expectedJet={point_m:[scale*0.5,scale*0.5,0],
+    first_m_per_parameter:[scale,0,0],second_m_per_parameter2:[0,-4*scale,0]};
+  for(const [key,target] of Object.entries(expectedJet)){
+    assert.equal(jet[key].length,3,key);
+    for(let i=0;i<3;i++)assert.ok(Number.isFinite(jet[key][i])
+      &&Math.abs(jet[key][i]-target[i])<=Math.abs(scale)*64*epsilon,`${key}[${i}]`);
+  }
   for(const line of output.scene.lines){
     assert.equal(line.points.length,65);
     assert.ok(line.points.every(point=>point.length===3&&point.every(Number.isFinite)));

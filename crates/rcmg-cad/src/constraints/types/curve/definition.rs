@@ -1,15 +1,7 @@
-//! 原参数曲线数据与微分结果定义，保持公开路径。
+//! 原求解器参数曲线数据；公共控制选择与微分结果直接消费Curve Owner。
 
 use alloc::vec::Vec;
 use rcmg_core::XYZ;
-
-/// 曲线在参数处的位置、一阶导数和二阶导数。
-#[derive(Debug, Clone, Copy)]
-pub struct CurveJet {
-    pub point: XYZ<f32>,
-    pub first: XYZ<f32>,
-    pub second: XYZ<f32>,
-}
 
 /// 求解器原生参数曲线。
 #[derive(Debug, Clone, PartialEq)]

@@ -27,7 +27,7 @@ pub enum ExactIntersectionCurve3 {
     Circle(ExactCircle3),
     /// 完整空间椭圆。
     Ellipse(ExactEllipse3),
-    /// 带误差证明的一般曲面交线 NURBS 前身。
+    /// 带调用方声明偏差的一般曲面分段三次交线；连续误差认证另列。
     Spline(ExactIntersectionSpline3),
 }
 
