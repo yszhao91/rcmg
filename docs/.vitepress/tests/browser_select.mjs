@@ -12,7 +12,7 @@ export async function openFilters(page) {
 export async function selectExample(page,id) {
   await openDirectory(page);
   const button=page.locator(`[data-select-example="${id}"]`);
-  if(!await button.count())await page.getByRole('button',{name:'全部实验 / All labs',exact:true}).click();
+  if(!await button.count())throw new Error(`Example excluded by active filters: ${id}`);
   for(const group of await button.locator('xpath=ancestor::details').all()) {
     if(await group.getAttribute('open')===null)await group.locator(':scope > summary').click();
   }

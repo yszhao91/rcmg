@@ -57,7 +57,7 @@ export async function prepareContent(paths) {
   }
   for (const [name, content] of [
     ['catalog.md', '# 示例与验证目录\n\n<ExampleCatalog />\n'],
-    ['labs.md', '---\noutline: false\nsidebar: false\npageClass: rcmg-labs-page\n---\n# 综合演示 / Demos\n\n先看综合工作流，再按需查单项算法。 / Explore workflows, then individual algorithms. [完整目录](./examples) · [文档导航](./start)\n\n<AlgorithmLabs />\n'],
+    ['labs.md', '---\noutline: false\nsidebar: false\npageClass: rcmg-labs-page\n---\n# 算法演示 / Algorithm demos\n\n选一个案例，改参数，看变化。 / Choose a case, change inputs, inspect the result. [完整目录](./examples)\n\n<AlgorithmLabs />\n'],
   ]) await writeFile(resolve(paths.generated, name), content, 'utf8');
   return hashes;
 }

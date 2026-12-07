@@ -2,6 +2,20 @@
 
 固定使用 VitePress 1.6.4，发布基路径为 `/rcmg/`。配置、Vue 组件和构建脚本属于呈现层；算法、示例预设与绘图继续消费原 Owner。正文从根 README、原接入说明、模块索引生成至忽略的 `generated/`，完成状态直接读取 `docs/examples/catalog.json`。不要手改生成正文或另建完成度表。
 
+## 演示与测试要求
+
+demo首先展示算法特点，其次提供测试与复现路径。新增或修改能力时同步维护原catalog与案例，不用固定装饰图或统一“成功”标签代替真实计算。
+
+- 观察：说明本例改变了什么；约束对照求解前后，建模/布尔展示原步骤与材料/拓扑变化，数值计算对照真实结果或误差。不得在显示层补算生产算法或改变原回执。
+- 操作：保留常用参数、完整JSON、典型/边界预设和随机输入；种子能重放同一输入。失败须可见、可复制、可修正重试。
+- 核验：成功返回、原核报告状态、独立oracle及性能认证分别描述。有独立判定才报告相应检查通过；没有就明确范围，不能根据画面好看推定正确。
+- 复用：实际复制JS/TS可执行/编译，原Rust计算源码可查；同案例/输入的网页、WASM和原生结果按已有验收链核对。新算法须随Owner节点补例，不能由本次页面调整替代算法验收。
+- 呈现：目录按任务分类，默认图形与关键结果优先；完整调试和代码按需打开。浏览器同页案例历史复用原KeepAlive，跨文档仍走VitePress公开路由；不再维护一份平行会话缓存。
+
+Demos show algorithm behavior first and support testing second: observable changes, editable and replayable inputs, explicit failures, raw receipts and runnable code. Returned results, native solver status, independent checks and benchmarks are separate claims. Presentation must never replace or silently recompute the original algorithm.
+
+## 构建与验收
+
 从独立 RCMG 根运行；需要 Node 和 Python 3.12+（仅使用标准库读取编译器文档）：
 
 ```text

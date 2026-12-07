@@ -15,7 +15,7 @@ RCMG provides reusable mathematics, data structures and geometry. Start with a t
 
 ## 示例怎么读 / Reading an example
 
-综合演示优先展示可连续操作的工作流；单项实验用于深入查看某个算法合同，源码样例另列。
+算法演示从可修改尺寸的约束案例开始，按任务分类直接查找单项算法、综合工作流和源码样例。先看变化，再改参数检查；需要复现时展开完整输入、种子与原始数据。
 
 Workflows demonstrate a connected task; atomic labs explore individual contracts, while source-only entries remain separate.
 

@@ -135,7 +135,7 @@ try {
     const previous = JSON.parse(await matrix.locator('.rcmg-result').textContent()).output;
     input.matrix[12] += 9;
     await matrix.locator('textarea').fill(JSON.stringify(input));
-    await matrix.getByRole('button', { name: '运行 WASM / Run', exact: true }).click(); await returned(matrix);
+    await matrix.getByRole('button', { name: '更新结果 / Run', exact: true }).click(); await returned(matrix);
     item.changed = JSON.parse(await matrix.locator('.rcmg-result').textContent()).output;
     assert.notDeepEqual(item.changed, previous);
     await selectExample(page,'web_polygon');
@@ -144,11 +144,11 @@ try {
     const original = await polygon.locator('textarea').inputValue();
     const rejected = JSON.parse(original); rejected.budget = 0;
     await polygon.locator('textarea').fill(JSON.stringify(rejected));
-    await polygon.getByRole('button', { name: '运行 WASM / Run', exact: true }).click();
+    await polygon.getByRole('button', { name: '更新结果 / Run', exact: true }).click();
     assert.equal(await polygon.getAttribute('data-state'), 'error');
     item.expected_rejection = await polygon.locator('.rcmg-result').textContent();
     await polygon.locator('textarea').fill(original);
-    await polygon.getByRole('button', { name: '运行 WASM / Run', exact: true }).click(); await returned(polygon);
+    await polygon.getByRole('button', { name: '更新结果 / Run', exact: true }).click(); await returned(polygon);
   });
   await run('目录原JSON、筛选与实验链接', async item => {
     await page.goto(url + 'catalog.html');
@@ -175,7 +175,7 @@ try {
   });
   await run('分类、原源码与默认可见代码；复制和键盘视图',async item=>{
     await page.setViewportSize({width:1400,height:1000});await page.goto(url+'labs.html');
-    const sidebar=page.locator('.rcmg-example-sidebar');await openFilters(page);await page.getByRole('button',{name:'全部实验 / All labs',exact:true}).click();
+    const sidebar=page.locator('.rcmg-example-sidebar');await openFilters(page);
     assert.equal(await sidebar.locator('[data-select-example]').count(),catalog.examples.length);
     const group=sidebar.locator('select').nth(0),mode=sidebar.locator('select').nth(1);
     assert.equal(await group.locator('option').count(),10);
@@ -196,7 +196,7 @@ try {
     await selectExample(page,'web-transform');
     await sidebar.getByRole('searchbox').fill('');
     const lab=page.locator('[data-lab=transform]');await returned(lab);
-    await lab.getByRole('tab',{name:'对照 / Compare',exact:true}).click();
+    await lab.getByRole('tab',{name:'图形与代码 / View + code',exact:true}).click();
     await lab.locator('.rcmg-code-highlight .shiki').waitFor();
     assert.ok(await lab.locator('canvas').isVisible());assert.ok(await lab.locator('.rcmg-code').isVisible());
     assert.equal(await lab.locator('details .rcmg-code').count(),0);
@@ -209,9 +209,9 @@ try {
     const js=await page.evaluate(()=>navigator.clipboard.readText());assert.ok(!js.includes('ReturnType<'));assert.ok(js.includes('new Float64Array'));
     await lab.getByRole('tab',{name:'代码 / Code',exact:true}).click();assert.equal(await lab.locator('canvas').isVisible(),false);
     await lab.getByRole('tab',{name:'结果 / Result',exact:true}).click();assert.ok(await lab.locator('.rcmg-result').isVisible());
-    await lab.getByRole('tab',{name:'对照 / Compare',exact:true}).focus();await page.keyboard.press('ArrowRight');
+    await lab.getByRole('tab',{name:'图形与代码 / View + code',exact:true}).focus();await page.keyboard.press('ArrowRight');
     assert.equal(await lab.getByRole('tab',{name:'预览 / Preview',exact:true}).getAttribute('aria-selected'),'true');
-    await page.keyboard.press('Home');assert.equal(await lab.getByRole('tab',{name:'对照 / Compare',exact:true}).getAttribute('aria-selected'),'true');
+    await page.keyboard.press('Home');assert.equal(await lab.getByRole('tab',{name:'预览 / Preview',exact:true}).getAttribute('aria-selected'),'true');
     await page.screenshot({path:resolve(output,'explorer-desktop.png'),fullPage:true});
     await page.locator('.VPSwitchAppearance:visible').click();
     assert.ok((await page.locator('html').getAttribute('class')).split(' ').includes('dark'));

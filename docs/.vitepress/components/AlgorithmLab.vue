@@ -28,7 +28,7 @@ function editControl(control, event) {
 }
 const facts = computed(() => resultFacts(visual.value?.output?.summary));
 const dirty = computed(() => submitted.value !== '' && input.value !== submitted.value);
-const views = { compare: '对照 / Compare', preview: '预览 / Preview', code: '代码 / Code', result: '结果 / Result' };
+const views = { preview: '预览 / Preview', code: '代码 / Code', result: '结果 / Result', compare: '图形与代码 / View + code' };
 const nativeCommand = computed(() => {
   try { return props.experiment.entry?.rust_command?.replace("'<JSON>'", "'" + JSON.stringify(JSON.parse(input.value)).replaceAll("'", "''") + "'"); }
   catch { return '修正 JSON 后生成命令 / Fix JSON first'; }
@@ -101,15 +101,11 @@ onMounted(() => { ready.value = true; run(); });
 
 <template>
   <section :id="experiment.id" class="rcmg-lab" :data-lab="experiment.id" :data-state="state" :aria-busy="busy">
-    <header class="rcmg-lab-title"><div><h2>{{ experiment.title }}</h2><small v-if="experiment.entry?.title_en">{{ experiment.entry.title_en }}</small></div>
-      <span class="rcmg-runtime-tag">Rust → WASM</span></header>
-    <details class="rcmg-scope"><summary>用途与计算边界 / Scope</summary><p>{{ experiment.description }}</p><p>{{ experiment.entry?.units }}</p></details>
-    <details class="rcmg-observation"><summary>{{ guide.question }}</summary>
-      <p><strong>观察重点 / Observe</strong>{{ guide.observe }}</p>
-      <p><strong>动手试试 / Try</strong>{{ guide.experiment }}</p>
-    </details>
+    <header class="rcmg-lab-title"><div><h2>{{ experiment.title }}</h2><small v-if="experiment.entry?.title_en">{{ experiment.entry.title_en }}</small></div></header>
+    <p class="rcmg-observation">{{ guide.observe }}</p>
 
     <div class="rcmg-lab-workspace"><aside class="rcmg-lab-controls"><form novalidate @submit.prevent="run">
+      <h3>动手试试 <small>Try it</small></h3><p class="rcmg-try">{{ guide.experiment }}</p>
       <div v-if="controls.length" class="rcmg-parameter-controls">
         <label v-for="control in controls" :key="control.key">{{ control.label }}
           <select v-if="control.type === 'select'" :data-parameter="control.key" :value="controlValue(control.key)" :disabled="!ready || busy" @change="editControl(control,$event)">
@@ -120,22 +116,20 @@ onMounted(() => { ready.value = true; run(); });
       <div class="rcmg-actions rcmg-presets"><span>预设 / Presets</span>
         <button v-for="(value, label) in experiment.presets" :key="label" type="button" :disabled="busy || !ready"
           @click="preset(value)">{{ label }}<template v-if="presetNames[label]"> / {{ presetNames[label] }}</template></button>
-        <button class="primary" type="submit" :disabled="busy || !ready">{{ busy ? '运行中 / Running…' : '运行 WASM / Run' }}</button></div>
+        </div>
+      <div class="rcmg-actions rcmg-run-actions"><button class="primary" type="submit" :disabled="busy || !ready">{{ busy ? '计算中 / Running…' : '更新结果 / Run' }}</button>
+        <button type="button" :disabled="busy || !ready" @click="randomize(true)">随机参数 / Randomize</button></div>
       <div class="rcmg-actions rcmg-random">
-        <button type="button" :disabled="busy || !ready" @click="randomize(true)">随机参数 / Randomize</button>
+        <details class="rcmg-seed-replay"><summary>种子重放 / Replay a seed</summary>
         <label>种子 / Seed <input v-model="seed" inputmode="numeric" :disabled="busy || !ready" aria-label="随机种子 / Random seed" /></label>
         <button type="button" :disabled="busy || !ready" @click="randomize(false)">按种子生成 / Replay seed</button>
-        <small>生成有效域内的输入；仍可编辑完整 JSON / Bounded inputs; JSON remains editable.</small>
+        <small>相同种子重放相同输入；随机覆盖不等于穷举证明。 / Reproducible inputs, not exhaustive verification.</small></details>
       </div>
       <details class="rcmg-input"><summary>编辑输入 / Edit input · JSON</summary>
         <label :for="`input-${experiment.id}`">完整输入 / Complete input</label>
         <textarea :id="`input-${experiment.id}`" v-model="input" :disabled="!ready || busy" spellcheck="false" /></details>
     </form></aside><div class="rcmg-lab-output">
     <p v-if="dirty" class="rcmg-dirty" role="status">输入已修改；预览仍对应上次运行 / Input changed; preview shows the last run.</p>
-    <p v-if="visual?.output?.summary?.dof_status && typeof visual.output.summary.converged === 'boolean'" class="rcmg-solver-state" :data-converged="visual.output.summary.converged" role="status">
-      {{ visual.output.summary.converged ? '约束已满足 / Constraints satisfied' : '约束尚未满足 / Constraints unresolved' }}
-    </p>
-    <MatrixReceipt :experiment="experiment" :value="visual" />
     <div class="rcmg-view-tabs" role="tablist" aria-label="案例视图 / Example views" @keydown="tabKey">
       <button v-for="(label, key) in views" :id="`tab-${experiment.id}-${key}`" :key="key" type="button" role="tab"
         :data-view-tab="key"
@@ -144,6 +138,7 @@ onMounted(() => { ready.value = true; run(); });
     <div :id="`panel-${experiment.id}`" class="rcmg-lab-grid" :data-view="view" role="tabpanel"
       :aria-labelledby="`tab-${experiment.id}-${view}`">
       <div v-show="view === 'preview' || view === 'compare'" class="rcmg-preview">
+        <MatrixReceipt :experiment="experiment" :value="visual" />
         <RasterReceipt :summary="visual?.output?.summary" />
         <ScenarioPreview :experiment="experiment" :value="visual" /></div>
       <div v-show="view === 'code' || view === 'compare'" class="rcmg-code-pane">
@@ -154,6 +149,9 @@ onMounted(() => { ready.value = true; run(); });
       <div v-show="view === 'result'" class="rcmg-result-pane"><p>原始输入、返回值与耗时 / Exact input, output and elapsed time</p>
         <pre class="rcmg-result" tabindex="0">{{ output }}</pre></div>
     </div>
+    <p v-if="visual?.output?.summary?.dof_status && typeof visual.output.summary.converged === 'boolean'" class="rcmg-solver-state" :data-converged="visual.output.summary.converged" role="status">
+      {{ visual.output.summary.converged ? '约束已满足 / Constraints satisfied' : '约束尚未满足 / Constraints unresolved' }}
+    </p>
     <p v-if="facts.length" class="rcmg-list-count">本次计算的最终结果 / Final result</p>
     <dl v-if="facts.length" class="rcmg-result-facts"><div v-for="fact in facts" :key="fact.label"><dt>{{ fact.label }}</dt><dd>{{ fact.value }}</dd></div></dl>
     <details v-if="visual?.output?.summary" class="rcmg-metrics"><summary>全部原生诊断 / All native diagnostics</summary>
@@ -164,6 +162,10 @@ onMounted(() => { ready.value = true; run(); });
       <ResidualChart :values="visual.output.summary.residual_history" /></details>
     <ResidualChart v-else :values="visual?.output?.summary?.residual_history" />
     <p class="rcmg-status" role="status" aria-live="polite">{{ status }}</p>
+    <details class="rcmg-scope"><summary>用途、单位与验证边界 / Scope and verification</summary>
+      <p>{{ guide.question }}</p><p>{{ experiment.description }}</p><p>{{ experiment.entry?.units }}</p>
+      <p>图形和数值来自 Rust/WASM 原计算。成功返回不等于正确性或性能认证；结合步骤、残差和原始结果核对。独立自动判定尚未覆盖全部案例。 / A returned result is not a correctness or performance certificate; independent checks do not cover every case.</p>
+    </details>
     </div></div>
     <footer class="rcmg-source-links"><a v-if="experiment.entry?.binding_source" :href="sourceUrl(experiment.entry.binding_source)">Rust 绑定 / Binding ↗</a>
       <a v-for="source in experiment.entry?.kernel_sources || []" :key="source.path" :href="sourceUrl(source)">原算法 / Kernel: {{ source.path.split('/').pop() }} ↗</a>

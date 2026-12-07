@@ -153,6 +153,8 @@ export async function checkShowcase({ page, url, catalog, run, returned, pixels,
       await selectExample(page,entry.id);
       const lab = page.locator(`[data-lab="${entry.visual_url.split('#')[1]}"]`); await returned(lab);
       const generated = new Set();
+      const replayPanel=lab.locator('.rcmg-seed-replay');
+      if(await replayPanel.getAttribute('open')===null)await replayPanel.locator('summary').click();
       for (const seed of ['0','42','137','4294967295']) {
         item.active_case = entry.id; item.active_seed = seed;
         await lab.getByRole('textbox', { name: '随机种子 / Random seed', exact: true }).fill(seed);
@@ -196,7 +198,7 @@ export async function checkRecovery({page,run,returned,pixels,output}) {
     const lab = page.locator('[data-lab=showcase-integration]'); await returned(lab);
     await lab.locator('.rcmg-input summary').click();
     await lab.locator('textarea').fill(JSON.stringify({a:-.7345,b:1.2345,intervals:22}));
-    await lab.getByRole('button',{name:'运行 WASM / Run',exact:true}).click();await returned(lab);
+    await lab.getByRole('button',{name:'更新结果 / Run',exact:true}).click();await returned(lab);
     const receipt = await lab.locator('.rcmg-result').textContent();
     const canvas = lab.locator('canvas'); const before = await pixels(lab), bounds = await canvas.boundingBox();
     await page.mouse.move(bounds.x + bounds.width * .4, bounds.y + bounds.height * .5);
@@ -204,9 +206,9 @@ export async function checkRecovery({page,run,returned,pixels,output}) {
     assert.notEqual(await pixels(lab), before);
     assert.equal(await lab.locator('.rcmg-result').textContent(), receipt);
     const valid = await lab.locator('textarea').inputValue();
-    await lab.locator('textarea').fill('{invalid'); await lab.getByRole('button', { name: '运行 WASM / Run', exact: true }).click();
+    await lab.locator('textarea').fill('{invalid'); await lab.getByRole('button', { name: '更新结果 / Run', exact: true }).click();
     assert.equal(await lab.getAttribute('data-state'), 'error');
-    await lab.locator('textarea').fill(valid); await lab.getByRole('button', { name: '运行 WASM / Run', exact: true }).click(); await returned(lab);
+    await lab.locator('textarea').fill(valid); await lab.getByRole('button', { name: '更新结果 / Run', exact: true }).click(); await returned(lab);
     await selectExample(page,'showcase-solid-boolean');
     const solid = page.locator('[data-lab=showcase-solid-boolean]'); await returned(solid);
     await solid.locator('canvas[data-renderer="three@0.187.0"]').waitFor();

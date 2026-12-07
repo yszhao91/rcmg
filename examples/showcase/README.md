@@ -94,7 +94,9 @@ Input is bounded to 64KiB plus per-case budgets. Returned diagnostics and termin
 
 ## 综合工作流 / Integrated workflows
 
-默认工作台将连续工作流、单项算法实验与源码样例分开。6项精选不是全库完整性或产品成熟度声明；全部条目与状态仍由原catalog管理。
+工作台按任务分类直接列出全部入口，默认先展示可修改尺寸的矩形约束。综合工作流与单项算法共享目录，不再切换另一套目录；6项精选不是全库完整性或产品成熟度声明。原catalog继续管理全部条目与状态，完整输入、随机/种子重放、步骤、代码和诊断保持可用。
+
+The browser lists all entries by task and starts with an editable dimensioned rectangle. Integrated workflows and individual algorithms share one directory. The six workflow selections do not certify completeness or production readiness; full input, randomization and replay, steps, code and diagnostics remain available.
 
 - [安装底板](https://yszhao91.github.io/rcmg/labs.html#showcase-project-parametric-plate)：原约束解驱动毛坯，再逐次精确加工通槽；核对边框、壳体与体积。长度m、体积m³，比例无量纲。/ Native constrained dimensions feed the blank, sequential exact slot cuts and mass properties.
 - [四连杆](https://yszhao91.github.io/rcmg/labs.html#showcase-constraint-system-four-bar)：两个固定铰点、三条硬杆长和两个平面锁；临时驱动目标由原求解器求出闭环构型。角度rad，基准长度m。/ Two ground anchors and hard link lengths are preserved while a transient goal drives a joint.

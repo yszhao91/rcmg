@@ -43,7 +43,7 @@ watch(() => props.value, render, { flush: 'post' });
     <div v-if="spatial" class="rcmg-visual-help">
       <span>三维拖动旋转 · 二维拖动平移 · 滚轮缩放 / 3D orbit · 2D pan · Zoom</span>
       <button type="button" :disabled="!value" @click="view?.reset()">重置视角 / Reset view</button>
-      <small>Three.js 仅显示；中性色面用于辨认形体，彩色线表达本例数据；坐标归一不改写原结果。<br />Display only. Neutral surfaces and native line data; original coordinates and results remain unchanged.</small>
+      <details><summary>图形说明 / About this view</summary><small>Three.js 仅显示；中性色面用于辨认形体，彩色线表达本例数据；坐标归一不改写原结果。<br />Display only. Neutral surfaces and native line data; original coordinates and results remain unchanged.</small></details>
     </div>
   </div>
 </template>

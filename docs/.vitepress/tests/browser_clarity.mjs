@@ -1,7 +1,34 @@
 import assert from 'node:assert/strict';
 import {resolve} from 'node:path';
 import {selectExample} from './browser_select.mjs';
-export async function checkDirectory({page,url,run,returned,catalog}) {
+export async function checkDirectory({page,url,run,returned,catalog,output}) {
+  await run('首屏直接展示单项能力，全部案例可查且历史导航保留输入',async item=>{
+    await page.goto(url+'labs.html');
+    const lab=page.locator('[data-lab=showcase-constraint-system-rectangle]');await returned(lab);
+    assert.equal(await page.locator('[data-select-example]').count(),catalog.examples.length);
+    assert.equal(await page.locator('.rcmg-example-list details').count(),10);
+    assert.equal(await lab.locator('.rcmg-seed-replay').getAttribute('open'),null);
+    assert.equal(await lab.locator('.rcmg-input').getAttribute('open'),null);
+    assert.ok((await lab.locator('canvas').boundingBox()).y<400,'actual algorithm output should appear in the first screen');
+    if(output)await page.screenshot({path:resolve(output,'default-demo-desktop.png'),fullPage:false});
+    await lab.locator('[data-parameter=target_width_m]').fill('3.1');
+    await lab.getByRole('button',{name:'更新结果 / Run',exact:true}).click();await returned(lab);
+    const receipt=await lab.locator('.rcmg-result').textContent();
+    await selectExample(page,'showcase-boolean-exact-rotated');
+    await returned(page.locator('[data-lab=showcase-boolean-exact-rotated]'));
+    await page.goBack();await returned(lab);
+    assert.equal(await lab.locator('[data-parameter=target_width_m]').inputValue(),'3.1');
+    assert.equal(await lab.locator('.rcmg-result').textContent(),receipt);
+    assert.equal(await page.locator('canvas').count(),1);
+    await page.goForward();await returned(page.locator('[data-lab=showcase-boolean-exact-rotated]'));
+    await page.goBack();await returned(lab);
+    assert.equal(await lab.locator('.rcmg-result').textContent(),receipt);
+    await page.getByRole('link',{name:'完整目录',exact:true}).click();
+    await page.waitForURL('**/examples.html');
+    assert.equal(await page.locator('.rcmg-directory-group li>a').count(),catalog.examples.length);
+    await page.goBack();await returned(lab);
+    item.entries=catalog.examples.length;item.saved_input_width_m=3.1;
+  });
   await run('文档分层导航、完整示例目录与站内模块阅读',async item=>{
     await page.goto(url+'start.html');
     await page.getByRole('heading',{name:/文档与示例导航/}).waitFor();
@@ -28,9 +55,9 @@ export async function checkClarity(context) {
   await checkDirectory(context);
   const {page,url,run,returned,pixels,output}=context;
   await run('综合演示入口、参数化开槽与四连杆驱动',async item=>{
-    await page.goto(url+'labs.html');
+    await page.goto(url+'labs.html#showcase-project-parametric-plate');
     const plate=page.locator('[data-lab=showcase-project-parametric-plate]');await returned(plate);
-    assert.equal(await page.locator('[data-select-example]').count(),6);
+    assert.equal(await page.locator('[data-select-example]').count(),context.catalog.examples.length);
     const receipt=JSON.parse(await plate.locator('.rcmg-result').textContent());
     assert.equal(receipt.output.summary.steps.at(-1).solids,1);
     const canvas=await plate.locator('canvas').boundingBox(),controls=await plate.locator('.rcmg-lab-controls').boundingBox();
@@ -59,7 +86,7 @@ export async function checkClarity(context) {
       assert.equal(await anchor.getAttribute('style'),anchorPosition,'driving the mechanism must preserve the user view and fixed anchor projection');
     } finally {await page.mouse.up();}
     item.plate=receipt.output.summary;item.linkage=after.summary;
-    await page.setViewportSize({width:390,height:844});await page.goto(url+'labs.html');
+    await page.setViewportSize({width:390,height:844});await page.goto(url+'labs.html#showcase-project-parametric-plate');
     const mobile=page.locator('[data-lab=showcase-project-parametric-plate]');await returned(mobile);await page.evaluate(()=>scrollTo(0,0));
     assert.equal(await page.locator('.rcmg-mobile-directory').getAttribute('open'),null);
     await page.screenshot({path:resolve(output,'workflow-plate-mobile-before.png'),fullPage:true});
@@ -74,7 +101,7 @@ export async function checkClarity(context) {
       await selectExample(page,entry.id);
       const lab=page.locator(`[data-lab="${entry.visual_url.split('#')[1]}"]`);await returned(lab);
       assert.ok(await lab.locator('form').evaluate(form=>form.noValidate && form.checkValidity()),entry.id);
-      await lab.getByRole('button',{name:'运行 WASM / Run',exact:true}).click();await returned(lab);
+      await lab.getByRole('button',{name:'更新结果 / Run',exact:true}).click();await returned(lab);
     }
     item.submitted_examples=entries.length;
   });
@@ -85,13 +112,13 @@ export async function checkClarity(context) {
     await lab.locator('[data-parameter=target_height_m]').fill('0.8');
     await lab.locator('[data-parameter=target_height_m]').blur();
     assert.ok(await lab.locator('form').evaluate(form=>form.checkValidity()),'continuous geometric dimensions must not be quantized by an HTML step grid');
-    await lab.getByRole('button',{name:'运行 WASM / Run',exact:true}).click();await returned(lab);
+    await lab.getByRole('button',{name:'更新结果 / Run',exact:true}).click();await returned(lab);
     const raw=await lab.locator('.rcmg-result').textContent(),receipt=JSON.parse(raw);
     const p=receipt.output.summary.after_parameters;
     assert.ok(Math.abs(p[2][0]-3.6)<1e-4&&Math.abs(p[2][1]-.8)<1e-4);
     assert.ok((await lab.locator('.rcmg-point-labels').textContent()).includes('target 3.600'));
     assert.ok(await lab.locator('.rcmg-residual-chart svg').isVisible());
-    const before=await pixels(lab);await lab.getByRole('checkbox',{name:/叠加初始轮廓/}).check();
+    const before=await pixels(lab);await lab.getByRole('checkbox',{name:/叠加初始轮廓/}).uncheck();
     assert.notEqual(await pixels(lab),before);
     assert.equal(await lab.locator('.rcmg-result').textContent(),raw);
     assert.equal(await page.locator('canvas').count(),1);
@@ -107,9 +134,9 @@ export async function checkClarity(context) {
     await page.goto(url+'labs.html#showcase-integration');
     const lab=page.locator('[data-lab=showcase-integration]');await returned(lab);
     const intervals=lab.locator('[data-parameter=intervals]');await intervals.fill('2');await intervals.blur();
-    await lab.getByRole('button',{name:'运行 WASM / Run',exact:true}).click();await returned(lab);
+    await lab.getByRole('button',{name:'更新结果 / Run',exact:true}).click();await returned(lab);
     const a=JSON.parse(await lab.locator('.rcmg-result').textContent());const before=await pixels(lab);
-    await intervals.fill('4');await intervals.blur();await lab.getByRole('button',{name:'运行 WASM / Run',exact:true}).click();await returned(lab);
+    await intervals.fill('4');await intervals.blur();await lab.getByRole('button',{name:'更新结果 / Run',exact:true}).click();await returned(lab);
     const b=JSON.parse(await lab.locator('.rcmg-result').textContent());
     assert.ok(Math.abs(a.output.summary.trapezoid_error-4*b.output.summary.trapezoid_error)<1e-12);
     assert.notEqual(await pixels(lab),before);item.integration=b.output.summary;
