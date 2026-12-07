@@ -11,6 +11,9 @@ def license_file(path):
     if path.suffix.lower() in {".rs", ".svg", ".png", ".jpg", ".ttf", ".otf", ".wasm"}:
         return False
     return (name.startswith(("LICENSE", "NOTICE", "COPYING", "COPYRIGHT", "THIRD_PARTY_NOTICES", "OFL"))
+            # 成熟源码常把原名文本保存在licenses/；署名正文不能因文件名不含LICENSE而漏发。
+            or (any(part.lower() == "licenses" for part in path.parts[:-1])
+                and path.suffix.lower() in {"", ".txt", ".md", ".rst"})
             or re.search(r"(?:^|[.\-_])(?:LICENSE|COPYRIGHT)(?:[.\-_]|$)", name) is not None)
 
 

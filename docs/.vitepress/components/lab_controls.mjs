@@ -19,6 +19,12 @@ const controls = [
 ];
 export function inputControls(experiment, input) {
   const id = experiment.entry?.runtime?.case_id || experiment.id;
+  if(id==='polygon-material')return [
+    select('operation','材料集合操作 / Set operation',['union','intersection','difference','xor']),
+    select('fill_rule','轮廓填充规则 / Fill rule',['evenodd','nonzero','positive','negative']),
+    number('tolerance_m','焊接容差 m / Weld tolerance',1e-14,.001,1e-9),
+    number('max_work','工作预算 / Work budget',1,10000000,1),
+  ];
   if(id==='parametric-native')return [
     select('family','曲线族 / Curve',['line','circle','circular-arc','parabola','hyperbola','rational-quadratic','ellipse','elliptic-arc','bezier','bspline']),
     number('origin_m','世界 X 原点 m / X origin',-1e9,1e9,.125),number('scale_m','特征尺寸 m / Size',1e-8,1e4,.0001),

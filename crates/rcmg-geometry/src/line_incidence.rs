@@ -6,10 +6,12 @@ mod exact_parameter;
 pub use evidence::{
     CertifiedLineIntersection, LineIncidenceExact, certify_line_incidence_exact_f32,
 };
+mod linear64;
 mod overlap;
 mod parameter;
 mod spatial;
 pub use exact_parameter::{ExactLineParameter, exact_line_parameters_f32};
+pub use linear64::{SegmentIntersection2, intersect_segments_2d};
 pub use overlap::CertifiedLineOverlap;
 pub use parameter::round_line_parameter_f32;
 pub use spatial::{

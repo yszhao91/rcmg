@@ -5,7 +5,9 @@
 extern crate alloc;
 
 mod aabb;
+mod angular_nearest;
 mod axis;
+pub use angular_nearest::{AngularNearest2, AngularQueryError};
 mod box2;
 mod box3;
 mod convex_clip;
@@ -93,4 +95,4 @@ pub use certified_predicates::{
 };
 pub use primitives::{Circle3, Line3, Plane3};
 
-pub use winding::{SignedWinding, WindingError, winding_number};
+pub use winding::{SignedWinding, WindingError, winding_edges, winding_number};

@@ -18,13 +18,25 @@ const input = ref(JSON.stringify(Object.values(props.experiment.presets)[0], nul
 const submitted = ref(''), output = ref(''), state = ref('loading');
 const status = ref('准备加载 / Loading WASM…');
 const seed = ref('42');
+// 数值输入草稿保留“-”/指数等中间态；规范JSON只接收完整数值。
+const controlDraft = ref({});
 const guide = computed(() => labGuide(props.experiment));
 const controls = computed(() => { try { return inputControls(props.experiment, JSON.parse(input.value)); } catch { return []; } });
-const controlValue = key => { try { return JSON.parse(input.value)[key]; } catch { return ''; } };
+const controlValue = key => { try { return Object.hasOwn(controlDraft.value,key) ? controlDraft.value[key] : JSON.parse(input.value)[key]; } catch { return ''; } };
 function editControl(control, event) {
   const value = JSON.parse(input.value);
-  value[control.key] = control.type !== 'select' ? Number(event.target.value) : event.target.value;
+  const next = control.type === 'select' ? event.target.value : event.target.valueAsNumber;
+  if (control.type !== 'select') controlDraft.value[control.key] = event.target.value;
+  // 数字的“-”/指数/清空是正常编辑中间态，不强制重写为0，也不能提交旧数值。
+  if (control.type !== 'select' && !Number.isFinite(next)) return;
+  value[control.key] = next;
   input.value = JSON.stringify(value, null, 2);
+}
+function requireCompleteNumbers() {
+  if (controls.value.some(control => control.type === 'number' && Object.hasOwn(controlDraft.value,control.key)
+    && (controlDraft.value[control.key] === '' || !Number.isFinite(Number(controlDraft.value[control.key]))))) {
+    throw new Error('请补全数值输入 / Complete the numeric input before running');
+  }
 }
 const facts = computed(() => resultFacts(visual.value?.output?.summary));
 const dirty = computed(() => submitted.value !== '' && input.value !== submitted.value);
@@ -43,6 +55,7 @@ const splinePresets = { 'unclamped-end':'未夹持端点 / Unclamped end',
 const code = computed(() => {
   try {
     if (language.value === 'rust') return sources[props.experiment.entry.id].code;
+    requireCompleteNumbers();
     if (input.value.length > 65536) throw new Error('Input exceeds 65,536 characters');
     return exampleCode(props.experiment, JSON.parse(input.value), language.value);
   } catch (error) { return `// 请先修正输入 / Fix input before copying a runnable example.\n// ${String(error)}`; }
@@ -53,6 +66,7 @@ async function run() {
   busy.value = true;
   state.value = 'running'; status.value = '原核计算中 / Running…';
   try {
+    requireCompleteNumbers();
     const api = await (props.experiment.load || loadWasm)();
     if (input.value.length > 65536) throw new Error('页面 JSON 输入最多 65,536 字符 / Input too large');
     const value = JSON.parse(input.value);
@@ -72,7 +86,7 @@ async function run() {
     visual.value = null;
   } finally { busy.value = false; }
 }
-function preset(value) { input.value = JSON.stringify(value, null, 2); run(); }
+function preset(value) { controlDraft.value = {}; input.value = JSON.stringify(value, null, 2); run(); }
 async function randomize(fresh = false) {
   if (busy.value || !ready.value) return;
   busy.value = true;
@@ -82,6 +96,7 @@ async function randomize(fresh = false) {
     if (!/^\d+$/.test(seed.value.trim())) throw new Error('种子须为整数 / Integer seed required');
     const { randomInput } = await import('./random_inputs.mjs');
     const id = props.experiment.entry?.runtime?.case_id || props.experiment.id;
+    controlDraft.value = {};
     input.value = JSON.stringify(await randomInput(id, Number(seed.value), Object.values(props.experiment.presets)[0]), null, 2);
   } catch (error) {
     state.value = 'error'; status.value = `参数生成失败 / Input generation failed: ${error}`;
@@ -113,15 +128,15 @@ onMounted(() => { ready.value = true; run(); });
         <label v-for="control in controls" :key="control.key">{{ control.label }}
           <select v-if="control.type === 'select'" :data-parameter="control.key" :value="controlValue(control.key)" :disabled="!ready || busy" @change="editControl(control,$event)">
             <option v-for="option in control.options" :key="option">{{ option }}</option></select>
-          <input v-else :data-parameter="control.key" :type="control.type" :value="controlValue(control.key)" :min="control.min" :max="control.max" :step="control.type === 'range' || Number.isInteger(control.step) ? control.step : 'any'" :disabled="!ready || (busy && control.type !== 'range')" @input="control.type === 'range' && (editControl(control,$event),run())" @change="control.type !== 'range' && editControl(control,$event)" />
+          <input v-else :data-parameter="control.key" :type="control.type" :value="controlValue(control.key)" :min="control.min" :max="control.max" :step="control.type === 'range' || Number.isInteger(control.step) ? control.step : 'any'" :disabled="!ready || (busy && control.type !== 'range')" @input="editControl(control,$event); control.type === 'range' && run()" />
         </label>
       </div>
-      <div class="rcmg-actions rcmg-presets"><span>预设 / Presets</span>
+      <div class="rcmg-actions rcmg-run-actions"><button class="primary" type="submit" :disabled="busy || !ready">{{ busy ? '计算中 / Running…' : '更新结果 / Run' }}</button>
+        <button type="button" :disabled="busy || !ready" @click="randomize(true)">随机参数 / Randomize</button></div>
+      <div class="rcmg-actions rcmg-presets" :class="{'rcmg-scroll-presets':Object.keys(experiment.presets).length > 6}"><span>预设 / Presets · {{ Object.keys(experiment.presets).length }}</span>
         <button v-for="(value, label) in experiment.presets" :key="label" :data-preset="label" type="button" :disabled="busy || !ready"
           @click="preset(value)">{{ splinePresets[label] || label }}<template v-if="presetNames[label]"> / {{ presetNames[label] }}</template></button>
         </div>
-      <div class="rcmg-actions rcmg-run-actions"><button class="primary" type="submit" :disabled="busy || !ready">{{ busy ? '计算中 / Running…' : '更新结果 / Run' }}</button>
-        <button type="button" :disabled="busy || !ready" @click="randomize(true)">随机参数 / Randomize</button></div>
       <div class="rcmg-actions rcmg-random">
         <details class="rcmg-seed-replay"><summary>种子重放 / Replay a seed</summary>
         <label>种子 / Seed <input v-model="seed" inputmode="numeric" :disabled="busy || !ready" aria-label="随机种子 / Random seed" /></label>
@@ -130,7 +145,7 @@ onMounted(() => { ready.value = true; run(); });
       </div>
       <details class="rcmg-input"><summary>编辑输入 / Edit input · JSON</summary>
         <label :for="`input-${experiment.id}`">完整输入 / Complete input</label>
-        <textarea :id="`input-${experiment.id}`" v-model="input" :disabled="!ready || busy" spellcheck="false" /></details>
+        <textarea :id="`input-${experiment.id}`" v-model="input" :disabled="!ready || busy" spellcheck="false" @input="controlDraft = {}" /></details>
     </form></aside><div class="rcmg-lab-output">
     <p v-if="dirty" class="rcmg-dirty" role="status">输入已修改；预览仍对应上次运行 / Input changed; preview shows the last run.</p>
     <div class="rcmg-view-tabs" role="tablist" aria-label="案例视图 / Example views" @keydown="tabKey">
@@ -178,4 +193,5 @@ onMounted(() => { ready.value = true; run(); });
 <style scoped>
 .rcmg-solver-state { border-left:3px solid #b67810; padding:6px 10px; font-size:12px; background:var(--vp-c-bg-soft); }
 .rcmg-solver-state[data-converged=true] { border-left-color:#148563; }
+.rcmg-scroll-presets { max-height:180px; overflow-y:auto; align-content:flex-start; }
 </style>

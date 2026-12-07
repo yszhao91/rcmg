@@ -5,8 +5,12 @@
   "licenses": [
     "LICENSE-APACHE",
     "LICENSE-MIT",
+    "crates/rcmg-geometry/NOTICE",
+    "crates/rcmg-geometry/licenses/iOverlay-MIT.txt",
     "crates/rcmg-mesh/src/isosurface/LICENSE-PyMCubes",
     "crates/rcmg-mesh/src/isosurface/NOTICE.md",
+    "crates/rcmg-topo/NOTICE",
+    "crates/rcmg-topo/licenses/iOverlay-MIT.txt",
     "vendor/cadcraft-dxf/LICENSE-APACHE",
     "vendor/cadcraft-dxf/LICENSE-MIT"
   ],

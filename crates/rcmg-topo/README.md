@@ -22,6 +22,7 @@ assert_eq!(prepared.classify([1.0, 1.0]), ParameterFaceLocation::Inside);
 
 | 用途 | 数据结构 / API | 实现范围 | Owner |
 |---|---|---|---|
+| 直边平面材料域 | `Polygon2<f64>`、`PolygonSet`、`polygon_boolean` / `normalize_polygons` | 并/交/差/对称差、孔、自交、共线/共边及原边参数来源；原生f64与显式m容差 | [源码](src/polygon/mod.rs) |
 | 精确拓扑 | `BRepTopology`、`BRepVertex/Edge/Loop/Face/Shell/Solid`、类型化 ID | 携带 `CurveGeometry`、`SurfaceGeometry`、pcurve 与定向边关系 | [源码](src/exact_brep.rs) |
 | 原子编辑与检查 | `ExactBRepTransaction`、编辑批次/报告 | 批量修改、验证、压缩、提取和来源 ID 映射 | [源码](src/lib.rs) |
 | 线面组织 | 边投影/分割、面边界锚点、开放链/闭环分割 | 保来源的拓扑拆分与平面材料域装配 | [源码](src/edge_split.rs) |
@@ -31,6 +32,18 @@ assert_eq!(prepared.classify([1.0, 1.0]), ParameterFaceLocation::Inside);
 | 径向边与旧拓扑 | `RadialEdgeTopology`；旧 `BRep`/`VertexIndex` | 径向邻接；旧半边/Euler 入口仍独立存在 | [源码](src/lib.rs) |
 
 ## 输入、结果与能力边界
+
+二维与三维共用原集合操作类型`rcmg_topo::BooleanOp`；旧Algo定义/导出已经归集，调用方直接引用该Owner。`polygon_boolean`借用原`Polygon2<f64>`轮廓，返回多连通外环/孔及每条边的输入来源；`polygon_boolean_with`提供累计工作/取消回调。空材料集是正常成功，预算、取消及数值不可分辨分别返回错误，不修改输入。位置/距离m，面积m²；面积估计和舍入参数不是精确构造证书。任意平面适配复用原`PlaneSurface<f64>`正交单位框。
+
+`BooleanOp` is the shared set-operation type for 2D and 3D consumers. The planar API borrows native `Polygon2<f64>` contours and returns material regions, holes and original edge parameters. Empty sets, budget exhaustion, cancellation and unresolved numerical cases remain distinct. Coordinates are metres, areas square metres. This is a straight-edge material kernel; it does not replace curved B-Rep certificates or implement contour offsets.
+
+[交互：布尔、孔与自交 / Interactive example](https://yszhao91.github.io/rcmg/labs.html#showcase-polygon-material) · [完整Rust消费者 / Rust consumer](../../examples/showcase/src/cases/polygon_material.rs)。轮廓、集合操作、填充规则、预算与随机种子均可调整；JS/TS复制代码调用同一WASM，不在网页复制内核。
+
+### 成熟实现的吸收 / Upstream integration
+
+净边界追踪吸收 [iOverlay 9.2.1](https://github.com/iShape-Rust/iOverlay/tree/88895f195236a07a501cc6ef0e5abf67e4dc6c7d) 的单出口快路径与半平面旋向选择。方向选择归 Geometry 的 `AngularNearest2`，沿原认证方向谓词和 `XY<f64>`；材料/孔组织归本库，空间候选归 Spatial。上游复杂孔接触测试输入保留在 `tests/polygon_upstream.rs`，原 MIT 许可和署名见 [NOTICE](NOTICE)。固定上游的独立整数后端用于面积/集合差分，不在宿主再实现一套布尔。
+
+Boundary traversal adapts iOverlay's single-exit and nearest-direction strategy. RCMG keeps canonical data and source-edge lineage; the independent upstream float-to-integer engine is a differential reference, not a claim of exact f64 construction or equivalent cancellation/performance contracts. All four winding rules are explicit: even-odd, nonzero, positive and negative. Offsets remain a separate unfinished capability.
 
 - `BRepTopology` 的类型化 ID 属于对应对象存储；重建/压缩后须使用返回的映射，不能仅以旧 `FaceId` 当作跨编辑缓存身份。
 - 基础健康摘要及几何表示分类直接使用 `rcmg_topo::diagnostics`，原CAD转发入口已移除。[实现与规范报告](src/exact_brep/diagnostics.rs)复用原边使用索引；`declared_degenerate_edges`保留前序Owner明确标记的元数据，`degenerate_edges`报告未声明的疑似几何退化或非法参数。原生角参数不与世界长度门槛比较；该摘要不替代`validate_exact_brep`、完整曲线资格或实体材料审计。

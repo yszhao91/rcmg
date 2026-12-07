@@ -1,0 +1,7 @@
+The material traversal in src/polygon/boundary.rs adopts the Bridge/Cross
+single-exit and nearest-angle strategy from iShape-Rust/iOverlay core/extract.rs.
+Tests in tests/polygon_upstream.rs adapt geometries from
+hierarchy_touch_tests.rs, commit 88895f195236a07a501cc6ef0e5abf67e4dc6c7d.
+Copyright (c) 2023 iShape-Rust, MIT; see licenses/iOverlay-MIT.txt.
+The canonical data, f64 source-edge lineage and budget/cancellation contract
+belong to RCMG; iOverlay is used separately as a differential reference.

@@ -16,7 +16,7 @@ pub mod offset;
 pub mod structure_catalog;
 
 // 重新导出布尔运算模块
-pub use boolean::{BooleanError, BooleanOp};
+pub use boolean::BooleanError;
 
 // 重新导出偏移算法
 pub use offset::{

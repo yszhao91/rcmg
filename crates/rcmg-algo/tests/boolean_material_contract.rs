@@ -1,6 +1,7 @@
 //! 解析长方体的材料域 oracle；独立验证体积与每个输出面的两侧占据。
-use rcmg_algo::boolean::{BooleanEngine, BooleanOp, Triangle};
+use rcmg_algo::boolean::{BooleanEngine, Triangle};
 use rcmg_core::XYZ;
+use rcmg_topo::BooleanOp;
 #[path = "boolean_material_contract/placement.rs"]
 mod placement;
 #[path = "boolean_material_contract/winding.rs"]

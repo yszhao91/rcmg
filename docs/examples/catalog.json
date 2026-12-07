@@ -246,7 +246,7 @@
         "path": "crates/rcmg-geometry/src/lib.rs"
       },
       "module_doc": "crates/rcmg-geometry/README.md",
-      "data_structures": "Point3 / Segment3 / AABB / Plane / Triangle3 / AabbInputError (original AABB checked input)",
+      "data_structures": "Point3 / Segment3 / AABB / Plane / Triangle3 / AabbInputError (original AABB checked input) / Polygon2 (f32/f64) / AngularNearest2",
       "algorithm_entrypoints": "distance / projection / intersection / segment_pair / winding",
       "example_ids": [
         "segment_pair_checked_measure",
@@ -331,12 +331,14 @@
         "path": "crates/rcmg-topo/src/lib.rs"
       },
       "module_doc": "crates/rcmg-topo/README.md",
-      "data_structures": "BRep / TopoMesh / EdgeIndex / FaceIndex / PreparedParameterLoop",
-      "algorithm_entrypoints": "exact_brep / pcurve_domain / planar_arrangement / tessellation / validation",
+      "data_structures": "BRepTopology / PreparedParameterLoop / PolygonSet / PolygonRegion / PolygonBoundary / PolygonEdgeSource / BooleanOp",
+      "algorithm_entrypoints": "polygon（平面材料集合） / exact_brep / pcurve_domain / planar_arrangement / tessellation / validation",
       "example_ids": [
-        "showcase-inner-boundary-assignment"
+        "showcase-inner-boundary-assignment",
+        "showcase-polygon-material",
+        "polygon_scaling"
       ],
-      "gap": "本例仅覆盖平面内边界投影、原身份和归属；不能代表全部拓扑编辑、曲面或实体材料审计。",
+      "gap": "示例覆盖直边f64平面材料、孔/自交与平面原身份归属；轮廓offset/stroke、全部曲面/实体审计和生产性能未完成。",
       "scope": "代表性公开入口导航，不是逐函数能力认证或完整性声明"
     },
     {
@@ -349,7 +351,7 @@
         "path": "crates/rcmg-algo/src/lib.rs"
       },
       "module_doc": "crates/rcmg-algo/README.md",
-      "data_structures": "BooleanEngine / BooleanOp / MeshVertex / MeshTriangle",
+      "data_structures": "BooleanEngine / MeshVertex / MeshTriangle；集合操作直接用Topo的BooleanOp",
       "algorithm_entrypoints": "boolean / offset / fillet / mesh_processing",
       "example_ids": [
         "showcase-solid-boolean"
@@ -19236,6 +19238,907 @@
         "geometry/curve/enum.ParametricCurve.html"
       ],
       "navigation_group": "numerics"
+    },
+    {
+      "id": "showcase-polygon-material",
+      "title": "多边形材料域：布尔、孔与自交",
+      "category": "topology",
+      "kind": "web_lab",
+      "source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/cases/polygon_material.rs"
+      },
+      "source_present": true,
+      "entry_selector": "polygon-material",
+      "modules": [
+        "rcmg-topo"
+      ],
+      "support_modules": [
+        "rcmg-geometry",
+        "rcmg-spatial",
+        "rcmg-mesh"
+      ],
+      "visual_url": "labs.html#showcase-polygon-material",
+      "checks": {
+        "rust_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/polygon-material-20261207/local.json"
+            }
+          ],
+          "scope": "本节点有限验收；性能仍未达标，公开发行另验。 / Bounded local acceptance, performance and publication separate."
+        },
+        "rust_native": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/polygon-material-20261207/local.json"
+            }
+          ],
+          "scope": "本节点有限验收；性能仍未达标，公开发行另验。 / Bounded local acceptance, performance and publication separate."
+        },
+        "wasm_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/polygon-material-20261207/local.json"
+            }
+          ],
+          "scope": "本节点有限验收；性能仍未达标，公开发行另验。 / Bounded local acceptance, performance and publication separate."
+        },
+        "wasm_run": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/polygon-material-20261207/local.json"
+            }
+          ],
+          "scope": "本节点有限验收；性能仍未达标，公开发行另验。 / Bounded local acceptance, performance and publication separate."
+        },
+        "visual_interaction": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/polygon-material-20261207/local.json"
+            }
+          ],
+          "scope": "本节点有限验收；性能仍未达标，公开发行另验。 / Bounded local acceptance, performance and publication separate."
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "新材料域入口，各阶段独立验收，不继承其它例子结果。 / New consumer, independently verified."
+        }
+      },
+      "description": "蓝A、橙B是输入轮廓；绿外环、红孔与填充面是Rust材料域结果。切换并/交/差/XOR，查看共享边、点接触、自交、嵌套和合法空集。 / Native regularized material sets, not display-only clipping.",
+      "units": "位置/距离 m，面积 m²；原生 f64与显式焊接容差，无整数网格量化。 / m, m², native f64 and explicit weld tolerance.",
+      "web_adaptation": "布尔/正规化只调用Topo原API，含孔显示三角化复用Mesh的f64输入；Three.js只呈现回执。 / One Rust kernel; display triangulation by Mesh.",
+      "capability_ids": [
+        "PlanarArrangementTopology",
+        "TopologyAlgorithms"
+      ],
+      "runtime": {
+        "kind": "showcase",
+        "case_id": "polygon-material",
+        "presets": {
+          "凹形裁剪 / Concave": {
+            "subject": [
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  4,
+                  0
+                ],
+                [
+                  4,
+                  1
+                ],
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  4
+                ],
+                [
+                  0,
+                  4
+                ]
+              ]
+            ],
+            "clip": [
+              [
+                [
+                  0.5,
+                  0.5
+                ],
+                [
+                  2.5,
+                  0.5
+                ],
+                [
+                  2.5,
+                  2.5
+                ],
+                [
+                  0.5,
+                  2.5
+                ]
+              ]
+            ],
+            "operation": "intersection",
+            "fill_rule": "evenodd",
+            "tolerance_m": 1e-09,
+            "max_work": 1000000
+          },
+          "孔与分裂 / Hole split": {
+            "subject": [
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  10,
+                  0
+                ],
+                [
+                  10,
+                  10
+                ],
+                [
+                  0,
+                  10
+                ]
+              ],
+              [
+                [
+                  2,
+                  2
+                ],
+                [
+                  8,
+                  2
+                ],
+                [
+                  8,
+                  8
+                ],
+                [
+                  2,
+                  8
+                ]
+              ]
+            ],
+            "clip": [
+              [
+                [
+                  4,
+                  -1
+                ],
+                [
+                  6,
+                  -1
+                ],
+                [
+                  6,
+                  11
+                ],
+                [
+                  4,
+                  11
+                ]
+              ]
+            ],
+            "operation": "difference",
+            "fill_rule": "evenodd",
+            "tolerance_m": 1e-09,
+            "max_work": 1000000
+          },
+          "蝴蝶自交 / Self-crossing": {
+            "subject": [
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  4,
+                  4
+                ],
+                [
+                  0,
+                  4
+                ],
+                [
+                  4,
+                  0
+                ]
+              ]
+            ],
+            "clip": [],
+            "operation": "union",
+            "fill_rule": "evenodd",
+            "tolerance_m": 1e-09,
+            "max_work": 1000000
+          },
+          "共享边 / Shared edge": {
+            "subject": [
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  2,
+                  0
+                ],
+                [
+                  2,
+                  2
+                ],
+                [
+                  0,
+                  2
+                ]
+              ]
+            ],
+            "clip": [
+              [
+                [
+                  2,
+                  0
+                ],
+                [
+                  4,
+                  0
+                ],
+                [
+                  4,
+                  2
+                ],
+                [
+                  2,
+                  2
+                ]
+              ]
+            ],
+            "operation": "union",
+            "fill_rule": "evenodd",
+            "tolerance_m": 1e-09,
+            "max_work": 1000000
+          },
+          "仅点接触 / Point touch": {
+            "subject": [
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  2,
+                  0
+                ],
+                [
+                  2,
+                  2
+                ],
+                [
+                  0,
+                  2
+                ]
+              ]
+            ],
+            "clip": [
+              [
+                [
+                  2,
+                  2
+                ],
+                [
+                  4,
+                  2
+                ],
+                [
+                  4,
+                  4
+                ],
+                [
+                  2,
+                  4
+                ]
+              ]
+            ],
+            "operation": "union",
+            "fill_rule": "evenodd",
+            "tolerance_m": 1e-09,
+            "max_work": 1000000
+          },
+          "嵌套岛 / Nested island": {
+            "subject": [
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  10,
+                  0
+                ],
+                [
+                  10,
+                  10
+                ],
+                [
+                  0,
+                  10
+                ]
+              ],
+              [
+                [
+                  2,
+                  2
+                ],
+                [
+                  8,
+                  2
+                ],
+                [
+                  8,
+                  8
+                ],
+                [
+                  2,
+                  8
+                ]
+              ],
+              [
+                [
+                  4,
+                  4
+                ],
+                [
+                  6,
+                  4
+                ],
+                [
+                  6,
+                  6
+                ],
+                [
+                  4,
+                  6
+                ]
+              ]
+            ],
+            "clip": [],
+            "operation": "union",
+            "fill_rule": "evenodd",
+            "tolerance_m": 1e-09,
+            "max_work": 1000000
+          },
+          "相等相消 / Empty XOR": {
+            "subject": [
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  3,
+                  0
+                ],
+                [
+                  3,
+                  3
+                ],
+                [
+                  0,
+                  3
+                ]
+              ]
+            ],
+            "clip": [
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  3,
+                  0
+                ],
+                [
+                  3,
+                  3
+                ],
+                [
+                  0,
+                  3
+                ]
+              ]
+            ],
+            "operation": "xor",
+            "fill_rule": "evenodd",
+            "tolerance_m": 1e-09,
+            "max_work": 1000000
+          },
+          "重复有向环 / Nonzero": {
+            "subject": [
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  3,
+                  0
+                ],
+                [
+                  3,
+                  3
+                ],
+                [
+                  0,
+                  3
+                ]
+              ],
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  3,
+                  0
+                ],
+                [
+                  3,
+                  3
+                ],
+                [
+                  0,
+                  3
+                ]
+              ]
+            ],
+            "clip": [],
+            "operation": "union",
+            "fill_rule": "nonzero",
+            "tolerance_m": 1e-09,
+            "max_work": 1000000
+          },
+          "五角星：奇偶 / Star even-odd": {
+            "subject": [
+              [
+                [
+                  0,
+                  3
+                ],
+                [
+                  2,
+                  -3
+                ],
+                [
+                  -3,
+                  1
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  -2,
+                  -3
+                ]
+              ]
+            ],
+            "clip": [],
+            "operation": "union",
+            "fill_rule": "evenodd",
+            "tolerance_m": 1e-09,
+            "max_work": 1000000
+          },
+          "五角星：非零 / Star nonzero": {
+            "subject": [
+              [
+                [
+                  0,
+                  3
+                ],
+                [
+                  2,
+                  -3
+                ],
+                [
+                  -3,
+                  1
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  -2,
+                  -3
+                ]
+              ]
+            ],
+            "clip": [],
+            "operation": "union",
+            "fill_rule": "nonzero",
+            "tolerance_m": 1e-09,
+            "max_work": 1000000
+          },
+          "负绕数 / Negative winding": {
+            "subject": [
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  3
+                ],
+                [
+                  3,
+                  3
+                ],
+                [
+                  3,
+                  0
+                ]
+              ]
+            ],
+            "clip": [],
+            "operation": "union",
+            "fill_rule": "negative",
+            "tolerance_m": 1e-09,
+            "max_work": 1000000
+          },
+          "孔边界接触岛 / Hole touching island": {
+            "subject": [
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  20,
+                  0
+                ],
+                [
+                  20,
+                  20
+                ],
+                [
+                  0,
+                  20
+                ]
+              ],
+              [
+                [
+                  2,
+                  2
+                ],
+                [
+                  2,
+                  18
+                ],
+                [
+                  18,
+                  18
+                ],
+                [
+                  18,
+                  2
+                ]
+              ],
+              [
+                [
+                  2,
+                  10
+                ],
+                [
+                  6,
+                  8
+                ],
+                [
+                  8,
+                  10
+                ],
+                [
+                  6,
+                  12
+                ]
+              ]
+            ],
+            "clip": [],
+            "operation": "union",
+            "fill_rule": "nonzero",
+            "tolerance_m": 1e-09,
+            "max_work": 1000000
+          },
+          "四孔接触与岛 / Four touching holes": {
+            "subject": [
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  40,
+                  0
+                ],
+                [
+                  40,
+                  40
+                ],
+                [
+                  0,
+                  40
+                ]
+              ],
+              [
+                [
+                  20,
+                  20
+                ],
+                [
+                  14,
+                  28
+                ],
+                [
+                  20,
+                  36
+                ],
+                [
+                  26,
+                  28
+                ]
+              ],
+              [
+                [
+                  19,
+                  27
+                ],
+                [
+                  21,
+                  27
+                ],
+                [
+                  21,
+                  29
+                ],
+                [
+                  19,
+                  29
+                ]
+              ],
+              [
+                [
+                  20,
+                  20
+                ],
+                [
+                  12,
+                  14
+                ],
+                [
+                  4,
+                  20
+                ],
+                [
+                  12,
+                  26
+                ]
+              ],
+              [
+                [
+                  13,
+                  19
+                ],
+                [
+                  13,
+                  21
+                ],
+                [
+                  11,
+                  21
+                ],
+                [
+                  11,
+                  19
+                ]
+              ],
+              [
+                [
+                  20,
+                  20
+                ],
+                [
+                  26,
+                  12
+                ],
+                [
+                  20,
+                  4
+                ],
+                [
+                  14,
+                  12
+                ]
+              ],
+              [
+                [
+                  21,
+                  13
+                ],
+                [
+                  19,
+                  13
+                ],
+                [
+                  19,
+                  11
+                ],
+                [
+                  21,
+                  11
+                ]
+              ],
+              [
+                [
+                  20,
+                  20
+                ],
+                [
+                  28,
+                  26
+                ],
+                [
+                  36,
+                  20
+                ],
+                [
+                  28,
+                  14
+                ]
+              ],
+              [
+                [
+                  27,
+                  21
+                ],
+                [
+                  27,
+                  19
+                ],
+                [
+                  29,
+                  19
+                ],
+                [
+                  29,
+                  21
+                ]
+              ]
+            ],
+            "clip": [],
+            "operation": "union",
+            "fill_rule": "nonzero",
+            "tolerance_m": 1e-09,
+            "max_work": 1000000
+          }
+        }
+      },
+      "rust_command": "cargo run --manifest-path examples/showcase/Cargo.toml --bin rcmg-showcase-cli -- polygon-material '<JSON>'",
+      "title_en": "Polygon material: Boolean sets, holes and self-crossings",
+      "binding_source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/runtime.rs"
+      },
+      "kernel_sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-topo/src/polygon/overlay.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-topo/src/polygon/index.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-geometry/src/line_incidence/linear64.rs"
+        }
+      ],
+      "navigation_group": "planar"
+    },
+    {
+      "id": "polygon_scaling",
+      "title": "材料域布尔规模测量",
+      "category": "geometry",
+      "kind": "performance_probe",
+      "source": {
+        "root": "rcmg",
+        "path": "crates/rcmg-topo/examples/polygon_scaling.rs"
+      },
+      "source_present": true,
+      "modules": [
+        "rcmg-topo"
+      ],
+      "support_modules": [
+        "rcmg-core"
+      ],
+      "visual_url": null,
+      "checks": {
+        "rust_native": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/polygon-material-20261207/local.json"
+            }
+          ],
+          "scope": "本节点有限验收；性能仍未达标，公开发行另验。 / Bounded local acceptance, performance and publication separate."
+        },
+        "wasm_compile": {
+          "status": "not_applicable",
+          "evidence": [],
+          "scope": "原生性能探针；交互及WASM由同核showcase-polygon-material覆盖。"
+        },
+        "wasm_run": {
+          "status": "not_applicable",
+          "evidence": [],
+          "scope": "原生性能探针；交互及WASM由同核showcase-polygon-material覆盖。"
+        },
+        "visual_interaction": {
+          "status": "not_applicable",
+          "evidence": [],
+          "scope": "原生性能探针；交互及WASM由同核showcase-polygon-material覆盖。"
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "本目录尚未登记该示例在此阶段的真实验收"
+        },
+        "rust_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/polygon-material-20261207/local.json"
+            }
+          ],
+          "scope": "本节点有限验收；性能仍未达标，公开发行另验。 / Bounded local acceptance, performance and publication separate."
+        }
+      },
+      "description": "同一f64布尔64–4096顶点的固定release性能探针；与成熟后端存在差距，不是整体CAD性能。配套同源交互：showcase-polygon-material。",
+      "units": "位置m，面积m²，时间ms；不是整体CAD性能。",
+      "web_adaptation": "需 Web 时钟、输入规模控制和材料域绘图；复用已有多边形实验室。",
+      "cargo": {
+        "manifest": {
+          "root": "rcmg",
+          "path": "crates/rcmg-topo/Cargo.toml"
+        },
+        "package": "rcmg-topo",
+        "target": "polygon_scaling",
+        "features": [],
+        "default_features": true
+      },
+      "rust_command": "cargo run --manifest-path Cargo.toml -p rcmg-topo --example polygon_scaling --release",
+      "navigation_group": "planar"
     }
   ],
   "library_checks": [

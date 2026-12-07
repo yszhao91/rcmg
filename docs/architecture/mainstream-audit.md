@@ -8,20 +8,20 @@
 
 | 源码状态 | 检查项 | 含义 |
 | --- | ---: | --- |
-| 实现存在 / implemented | 34 | 实现正文及入口存在，仅限本行合同，不等于生产/性能已达标 |
+| 实现存在 / implemented | 35 | 实现正文及入口存在，仅限本行合同，不等于生产/性能已达标 |
 | 部分/有缺口 / partial | 38 | 有实现，但合同/完整度/效率/唯一Owner或验证有明确缺口 |
-| 冻结候选 / candidate | 3 | 冻结的未验收候选，不是可用能力或已交付 |
+| 冻结候选 / candidate | 2 | 冻结的未验收候选，不是可用能力或已交付 |
 | 未定位公共实现 / not_located | 32 | 在所审Owner导出/源码及多名称检索中未定位公共实现；不把依赖能力/注释当实现 |
 | 占位计算 / placeholder | 1 | 接口/名字存在，但关键计算为空或返回初值等替身；不能当算法可用 |
 
-本轮不重跑Rust/GPU/WASM，不以旧有限验收替代本次全库认证。相关示例关系也不是逐算法覆盖。
+审计基线不重跑全库。后续实现仅按各条目的实际证据更新，相关示例关系不是逐算法覆盖。
 
 ## 先看这些结论
 
 - 经典MC、二维CDT、BVH/KD、QEM、线段距离、稀疏线代和前向一/二阶AD已有，不能重复列为全部缺失。
 - 体积密度ray march已有；通用SDF构建/安全步长命中、MC歧义处理、DC/DMC/Surface Nets及LOD缝合未交付。
 - 普通点集DT与Voronoi的公共对偶合同未交付；既有Spade CDT与宿主破碎体算法不能代替。
-- 二维布尔/轮廓偏移仅有冻结首稿；公共Curve AD仍部分完成。它们都不是新可用接口。
+- 直边f64多轮廓并/交/差/XOR与正规化已实现，含孔/自交/共边/点接触及原边参数；数值未决显式失败，不等于连续曲线BRep或性能达标；轮廓偏移和公共Curve AD继续按各自条目保留未完成范围。
 - 旧Euler假修改、GJK耗尽当未命中、Sobol名下用Halton，以及另一NDT/ICP占位须先处理。
 
 ## 目录与使用
@@ -112,7 +112,7 @@ P0是下阶段算法修复顺序，本轮不靠修掉少量错误冒充全面补
 | G06 · `rcmg-surface` | [NURBS/解析曲面与微分](../../crates/rcmg-surface/src/nurbs_differential) | 实现存在 | P1 · 已有原生域/Jet/曲率；参数曲面曲率不等于离散网格曲率场 |
 | G07 · `rcmg-surface` | [全局曲线/曲面求交与逆投影](../../crates/rcmg-surface/src/intersection) | 部分/有缺口 | P1 · 局部追踪及有限搜索存在；全分支发现/周期接缝/重合域未整体认证 |
 | G08 · `rcmg-curve` | [拟合、插值、节点和次数编辑](../../crates/rcmg-curve/src/fitting.rs) | 部分/有缺口 | P2 · 有若干入口；拟合误差/权重/节点升降阶不能从求值接口推断齐全 |
-| G09 · `rcmg-topo` | [一般二维多多边形布尔](../../crates/rcmg-topo/src/planar_arrangement) | 冻结候选 | P1 · 既有排列真实；新双输入并交差XOR首稿冻结未验，不计已实现 |
+| G09 · `rcmg-topo` | [一般二维多多边形布尔](../../crates/rcmg-topo/src/polygon) | 实现存在 | P1 · 直边f64多轮廓并/交/差/XOR与正规化已实现，含孔/自交/共边/点接触及原边参数；数值未决显式失败，不等于连续曲线BRep或性能达标 |
 | G10 · `rcmg-topo` | [闭轮廓内外偏移与开放stroke](../../crates/rcmg-curve/src/offset.rs) | 冻结候选 | P1 · 首稿未验，必须覆盖孔/自交/内缩消失/分裂合并/连接与端帽，不是平均法向位移 |
 | G11 · `rcmg-topo` | [轮廓清理与简化/材料保持](../../crates/rcmg-topo/src/planar_arrangement) | 未定位公共实现 | P1 · 未定位独立满足上述合同的公共清理/简化；已有局部去退化不能自动充当完整能力 |
 | G12 · `rcmg-algo` | [直骨架、加权骨架和中轴](../../crates/rcmg-algo/src/structure_catalog.rs) | 未定位公共实现 | P2 · 只有邻近剖分规划；骨架是单独查询能力，轮廓偏移可选择其它合法后端 |
@@ -492,7 +492,7 @@ P0是下阶段算法修复顺序，本轮不靠修掉少量错误冒充全面补
 
 ## 下一阶段顺序
 
-1. 本轮审计/合同设计封存，算法暂停；未验AD/Polygon原件保存
+1. 审计/合同基线已封存；AD/offset未验原件继续封存，G09按实际有限验收推进，未暂停整个算法队列。
 2. 修/退役P0假成功及身份错误；核真实消费者与最小反例
 3. 数据合同和原类型扩展、公共Curve f64/AD与取消/预算语义按依赖收口
 4. 二维材料布尔/正规化/偏移/清理；普通DT+Voronoi同一对偶及裁剪
@@ -517,6 +517,7 @@ P0是下阶段算法修复顺序，本轮不靠修掉少量错误冒充全面补
 - [Dual Contouring of Hermite Data](https://people.eecs.berkeley.edu/~jrs/meshpapers/JuLosassoSchaeferWarren.pdf)：Ju/Losasso/Schaefer/Warren 2002。
 - [cga.js 作者项目](https://github.com/yszhao91/cga.js/tree/75d64283f6a03d3da369733bd135eefd1d8e2ccf)：75d64283f6a03d3da369733bd135eefd1d8e2ccf。
 - [Dual Marching Cubes](https://doi.org/10.1109/VISUAL.2004.28)：Nielson 2004，DOI核对；出版页机器人检查，未完整读取该页正文。
+- [iOverlay official source](https://github.com/iShape-Rust/iOverlay/tree/88895f195236a07a501cc6ef0e5abf67e4dc6c7d)：9.2.1 / 88895f195236a07a501cc6ef0e5abf67e4dc6c7d。
 
 ## English reading note
 

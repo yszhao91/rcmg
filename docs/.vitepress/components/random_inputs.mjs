@@ -26,6 +26,15 @@ export async function randomInput(id, seed, template) {
     return value;
   }
   switch (id) {
+    case 'polygon-material': {
+      const rect=(x,y,w,h)=>[[x,y],[x+w,y],[x+w,y+h],[x,y+h]];
+      const w=real(2,8),h=real(2,8),x=real(-2,2),y=real(-2,2);
+      value.subject=[rect(x,y,w,h)];
+      if(integer(0,1))value.subject.push(rect(x+w*.25,y+h*.25,w*.5,h*.5));
+      value.clip=[rect(real(x-w*.5,x+w*.8),real(y-h*.5,y+h*.8),real(w*.2,w*.9),real(h*.2,h*.9))];
+      value.operation=['union','intersection','difference','xor'][integer(0,3)];
+      value.fill_rule='evenodd';break;
+    }
     case 'parametric-native': {
       value.family=['line','circle','circular-arc','parabola','hyperbola','rational-quadratic','ellipse','elliptic-arc','bezier','bspline'][integer(0,9)];
       value.origin_m=integer(0,1)?16777216:real(-10,10);

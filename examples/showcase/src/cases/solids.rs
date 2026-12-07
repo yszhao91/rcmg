@@ -42,7 +42,8 @@ pub fn cube(origin: [f32; 3], side: f32) -> Vec<Triangle> {
 
 /// 原闭合三角实体 BooleanEngine，保留真实拓扑重建和诊断。
 pub fn boolean(v: &Value) -> Result<Output, String> {
-    use rcmg_algo::boolean::{BooleanEngine, BooleanOp};
+    use rcmg_algo::boolean::BooleanEngine;
+    use rcmg_topo::BooleanOp;
     let offset = array(v, "offset", 3)?;
     let side = number(v, "side", 0.1, 4.)? as f32;
     let op = match v.get("operation").and_then(Value::as_str) {

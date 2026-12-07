@@ -32,19 +32,6 @@ pub use rcmg_spatial::triangle_split::{SplitResult, split_triangle};
 // 从 rcmg-topo 重新导出
 pub use rcmg_topo::{PointLocation, TopologyMesh, TopologyValidation, classify_point};
 
-/// 布尔运算类型
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum BooleanOp {
-    /// 并集（A ∪ B）
-    Union,
-    /// 交集（A ∩ B）
-    Intersection,
-    /// 差集（A - B）
-    Difference,
-    /// 对称差（A ⊕ B）
-    SymmetricDifference,
-}
-
 /// 布尔运算错误
 #[derive(Debug, Clone)]
 pub enum BooleanError {
@@ -72,38 +59,6 @@ impl core::fmt::Display for BooleanError {
 #[cfg(test)]
 mod tests {
     use super::*;
-
-    #[test]
-    fn test_boolean_op_types() {
-        assert_eq!(BooleanOp::Union, BooleanOp::Union);
-        assert_ne!(BooleanOp::Union, BooleanOp::Intersection);
-    }
-
-    #[test]
-    fn test_boolean_op_all_variants() {
-        let ops = [
-            BooleanOp::Union,
-            BooleanOp::Intersection,
-            BooleanOp::Difference,
-            BooleanOp::SymmetricDifference,
-        ];
-        for (i, op1) in ops.iter().enumerate() {
-            for (j, op2) in ops.iter().enumerate() {
-                if i == j {
-                    assert_eq!(op1, op2);
-                } else {
-                    assert_ne!(op1, op2);
-                }
-            }
-        }
-    }
-
-    #[test]
-    fn test_boolean_op_clone() {
-        let op = BooleanOp::Union;
-        let cloned = op;
-        assert_eq!(op, cloned);
-    }
 
     #[test]
     fn test_boolean_error_display() {

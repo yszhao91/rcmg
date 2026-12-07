@@ -1,6 +1,7 @@
 //! 仅验证布尔输入、清理和真实BSP的尺度合同；关闭关联拓扑以隔离二次清理。
-use rcmg_algo::boolean::{BooleanEngine, BooleanError, BooleanOp, Triangle};
+use rcmg_algo::boolean::{BooleanEngine, BooleanError, Triangle};
 use rcmg_core::XYZ;
+use rcmg_topo::BooleanOp;
 
 #[test]
 fn invalid_tolerance_is_not_silently_replaced_by_a_successful_configuration() {

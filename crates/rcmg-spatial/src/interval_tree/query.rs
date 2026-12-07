@@ -40,27 +40,69 @@ pub(super) fn point<I: Ord>(tree: &IntervalTree<I>, parameter: f64) -> Vec<&I> {
 }
 
 pub(super) fn overlap<I: Ord>(tree: &IntervalTree<I>, query: Interval64) -> Vec<&I> {
+    overlap_with(tree, query, &mut |_| Ok::<_, core::convert::Infallible>(()))
+        .expect("无预算回调不会失败")
+}
+pub(super) fn overlap_with<'a, I: Ord, E>(
+    tree: &'a IntervalTree<I>,
+    query: Interval64,
+    work: &mut impl FnMut(usize) -> Result<(), E>,
+) -> Result<Vec<&'a I>, E> {
     let mut result = Vec::new();
+    let complete = visit_overlap_with(tree, query, work, &mut |id| {
+        result.push(id);
+        core::ops::ControlFlow::<core::convert::Infallible>::Continue(())
+    })?;
+    match complete {
+        core::ops::ControlFlow::Continue(()) => {}
+        core::ops::ControlFlow::Break(never) => match never {},
+    }
+    result.sort_unstable();
+    Ok(result)
+}
+pub(super) fn visit_overlap_with<'a, I: Ord, E, B>(
+    tree: &'a IntervalTree<I>,
+    query: Interval64,
+    work: &mut impl FnMut(usize) -> Result<(), E>,
+    visit: &mut impl FnMut(&'a I) -> core::ops::ControlFlow<B>,
+) -> Result<core::ops::ControlFlow<B>, E> {
     let mut stack = tree.root.into_iter().collect::<Vec<_>>();
     while let Some(index) = stack.pop() {
+        work(1)?;
         let node = &tree.nodes[index];
         if node.hull.intersection(query).is_none() {
             continue;
         }
-        result.extend(node.by_lower.iter().filter_map(|entry| {
-            tree.entries[*entry]
-                .1
-                .intersection(query)
-                .is_some()
-                .then_some(&tree.entries[*entry].0)
-        }));
-        if let Some(left) = node.left {
+        let right_side = query.lower() > node.center;
+        let entries = if right_side {
+            &node.by_upper
+        } else {
+            &node.by_lower
+        };
+        for &entry in entries {
+            work(1)?;
+            let (id, interval) = &tree.entries[entry];
+            if (right_side && interval.upper() < query.lower())
+                || (!right_side && interval.lower() > query.upper())
+            {
+                break;
+            }
+            if interval.upper() >= query.lower()
+                && let core::ops::ControlFlow::Break(value) = visit(id)
+            {
+                return Ok(core::ops::ControlFlow::Break(value));
+            }
+        }
+        if query.lower() <= node.center
+            && let Some(left) = node.left
+        {
             stack.push(left);
         }
-        if let Some(right) = node.right {
+        if query.upper() >= node.center
+            && let Some(right) = node.right
+        {
             stack.push(right);
         }
     }
-    result.sort_unstable();
-    result
+    Ok(core::ops::ControlFlow::Continue(()))
 }

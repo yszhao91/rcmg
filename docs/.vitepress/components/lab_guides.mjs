@@ -2,6 +2,9 @@
 import {constraintObservations} from './constraint_guides.mjs';
 const guide = (question, observe, experiment) => ({ question, observe, experiment });
 const specific = {
+  'polygon-material':guide('相交、自交与孔怎样变成真正的材料区域？ / From contours to material',
+    '输入步骤：蓝A、橙B。结果步骤：绿外环、红孔，填充只覆盖真实材料。点/边接触不造零面积面；空集是正常结果。回执保原边来源/参数、面积和工作数；不是精确曲线BRep布尔。',
+    '先比较八种预设，再切换并/交/差/XOR与填充规则；可编辑JSON坐标、孔与多轮廓。生成输入按种子重放，查看输入/结果步骤、复制代码与原始回执。'),
   'constraint-point-on-curve':guide('指定位置的点能否准确落回复杂样条？ / Constrain a point to a spline',
     'point模式固定曲线和参数，只移动点；parameter模式固定曲线和目标点，反求原生参数，实际执行曲线AD。灰色为求解前，绿色为求解后；原始结果可查Jacobian/Hessian来源与降级次数。',
     '选择 bspline-open 检查未夹持端点，bspline-repeated 检查非均匀重复节点，bspline-large 检查64控制点；fraction沿原生域定位，0/1为两端。对比point/parameter与Newton/自动方法，再按种子重放。'),
@@ -80,6 +83,8 @@ const names = { normalized_residual:'归一残差 / Residual', residual:'残差 
   vertices:'顶点 / Vertices', edges:'边 / Edges', area_m2:'面积 m² / Area', converged:'收敛 / Converged' };
 Object.assign(names,{trapezoid:'梯形积分 / Trapezoid',simpson:'Simpson 积分',gauss5:'Gauss 5 积分',analytic:'解析积分 / Analytic',
   trapezoid_error:'梯形绝对误差 / Trapezoid error',simpson_error:'Simpson 绝对误差',gauss5_error:'Gauss 绝对误差',intervals:'分区数 / Intervals'});
+Object.assign(names,{regions:'材料区域 / Regions',holes:'孔 / Holes',input_vertices:'输入点 / Input vertices',
+  output_vertices:'结果点 / Output vertices',work_units:'工作数 / Work',operation:'操作 / Operation',fill_rule:'填充规则 / Fill rule'});
 export function resultFacts(summary) {
   if (!summary) return [];
   if(summary.precision==='native f64' && summary.f32_comparison)return [

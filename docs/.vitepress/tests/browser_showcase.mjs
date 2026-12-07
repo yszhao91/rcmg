@@ -5,7 +5,7 @@ import {assertAnalyticPrecision} from '../../../examples/showcase/analytic-oracl
 import assert from 'node:assert/strict';
 import { writeFile, mkdir, copyFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
-async function executeCopiedJS(page, lab) {
+export async function executeCopiedJS(page, lab) {
   await lab.getByRole('tab',{name:'代码 / Code',exact:true}).click();
   await lab.locator('.rcmg-code-language select').selectOption('js');
   await lab.getByRole('button', { name: '复制 / Copy', exact: true }).click();

@@ -1,6 +1,7 @@
 //! 布尔三角输出与关联拓扑必须表达同一有向边界；独立体积和边连接oracle。
-use rcmg_algo::boolean::{BooleanEngine, BooleanError, BooleanOp, Triangle};
+use rcmg_algo::boolean::{BooleanEngine, BooleanError, Triangle};
 use rcmg_core::XYZ;
+use rcmg_topo::BooleanOp;
 use rcmg_topo::TopologyMesh;
 use std::collections::BTreeMap;
 

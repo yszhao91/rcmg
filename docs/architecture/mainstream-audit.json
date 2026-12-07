@@ -2,13 +2,15 @@
   "schema_version": 1,
   "audit_date": "2026-12-07",
   "scope": "主流能力合同反向审查，不是每一公开函数等价性或全行业穷尽证明",
-  "implementation_phase": "本快照核查与设计完整框架/公共合同，不包括缺失算法实现；冻结候选不算交付",
+  "implementation_phase": "审计/11组合同基线已封存，按收益逐节点实施；G09直边材料域完成有限功能验收，性能与公开发行分别记录。",
   "execution_policy": {
     "current": "最新执行要求：审计封存后按收益串行实现，算法与同源可交互demo同节点交付；先多边形材料域布尔/正规化，继而偏移、DT/Voronoi与SDF。各项状态只有实际验收后才更新。",
     "delivery": "每节点分别记录Owner、规范数据、真实消费者、独立oracle、native/WASM、复杂输入/预设/随机种子、复制代码及性能；Git/CI/Pages/注册包分开签收",
-    "p0": "产品非预期错误优先；相关P0优先修复，不把无关P0全量清理作为高收益功能的前置"
+    "p0": "产品非预期错误优先；相关P0优先修复，不把无关P0全量清理作为高收益功能的前置",
+    "reuse": "优先直接吸收成熟开源实现：固定源码/版本，保规范原类型与唯一Owner，来源许可、退化域、性能差分和同源demo同节点验证。",
+    "next_node": "G09性能：优先吸收成熟图/面绕数传播，减少逐边重复侧向定位，保f64、来源与预算/取消合同；然后G10偏移、DT/Voronoi及SDF。"
   },
-  "source_snapshot": "Xor 5f6c1c0a8，加冻结AD接口本地候选；公开RCMG仍为bfdc064，不能混用为同一交付",
+  "source_snapshot": "原108项审计基线为Xor 97a8506；后续G09按本文件实际源码及独立节点原件更新，不反写基线结论。",
   "source_file_search_count": 11697,
   "owner_crate_count": 27,
   "entries_count": 108,
@@ -80,6 +82,14 @@
       "name": "Dual Marching Cubes",
       "version": "Nielson 2004，DOI核对；出版页机器人检查，未完整读取该页正文",
       "url": "https://doi.org/10.1109/VISUAL.2004.28"
+    },
+    {
+      "id": "ioverlay",
+      "name": "iOverlay official source",
+      "version": "9.2.1 / 88895f195236a07a501cc6ef0e5abf67e4dc6c7d",
+      "url": "https://github.com/iShape-Rust/iOverlay/tree/88895f195236a07a501cc6ef0e5abf67e4dc6c7d",
+      "license": "MIT OR Apache-2.0; this adaptation retains the MIT notice",
+      "role": "actual nearest-direction/traversal adaptation and independent differential reference"
     }
   ],
   "exclusions": [
@@ -1642,26 +1652,29 @@
       "id": "G09",
       "category": "基础与参数几何",
       "title": "一般二维多多边形布尔",
-      "status": "candidate",
+      "status": "implemented",
       "owner": "rcmg-topo",
       "priority": "P1",
       "sources": [
         {
           "root": "rcmg",
-          "path": "crates/rcmg-topo/src/planar_arrangement"
+          "path": "crates/rcmg-topo/src/polygon"
         },
         {
           "root": "rcmg",
-          "path": "crates/rcmg-topo/src/lib.rs"
+          "path": "crates/rcmg-geometry/src/angular_nearest.rs"
         }
       ],
-      "findings": "既有排列真实；新双输入并交差XOR首稿冻结未验，不计已实现",
-      "implementation_verification": "source_contract_review_only",
-      "native": "not_rerun_in_this_audit",
-      "wasm": "not_rerun_in_this_audit",
-      "performance": "not_certified_by_presence",
-      "demo_ids": [],
-      "binding": "not_implied_by_module_or_demo",
+      "findings": "直边f64多轮廓并/交/差/XOR与正规化已实现，含孔/自交/共边/点接触及原边参数；数值未决显式失败，不等于连续曲线BRep或性能达标",
+      "implementation_verification": "bounded_native_wasm_host_browser_oracles_verified",
+      "native": "verified_bounded_cases",
+      "wasm": "same_kernel_showcase_verified",
+      "performance": "measured_gap_open",
+      "demo_ids": [
+        "showcase-polygon-material",
+        "polygon_scaling"
+      ],
+      "binding": "public_Rust; showcase_browser_WASM; Xor_CLI_MCP; formal_npm_FFI_not_added",
       "owner_status": "existing_or_proposed_with_existing_capability_family",
       "required_backends": "semantic_capability; alternative paper backends are not all mandatory",
       "acceptance": [
@@ -1672,12 +1685,13 @@
         "真实消费者及规模分布/峰值内存/长尾"
       ],
       "data_contract": "见原权威规划的本轮接口设计；不得为本项另造同义数据",
-      "reuse": "先复用所列原Owner及已存在后端；新后端须审查数值域、输出语义和效率，不能原样堆入第二套引擎",
+      "reuse": "吸收iOverlay 9.2.1的旋向与单出口策略，复用Geometry认证谓词/原Polygon2和Spatial区间树；固定上游原后端独立差分，不另造公开坐标模型。",
       "benchmark_refs": [
         "cgal",
         "libigl",
         "open3d",
-        "vtk"
+        "vtk",
+        "ioverlay"
       ],
       "depends_on": [
         "N02",
@@ -5194,7 +5208,7 @@
   "next_stage_order": [
     {
       "stage": 0,
-      "scope": "本轮审计/合同设计封存，算法暂停；未验AD/Polygon原件保存"
+      "scope": "审计/合同基线已封存；AD/offset未验原件继续封存，G09按实际有限验收推进，未暂停整个算法队列。"
     },
     {
       "stage": 1,
@@ -5444,5 +5458,12 @@
       "rcmg-cad"
     ]
   ],
-  "dependency_scope": "Cargo normal依赖声明，含可选依赖、排除dev；不是某次features解析的活动运行图"
+  "dependency_scope": "Cargo normal依赖声明，含可选依赖、排除dev；不是某次features解析的活动运行图",
+  "audit_baseline_counts": {
+    "implemented": 34,
+    "partial": 38,
+    "candidate": 3,
+    "not_located": 32,
+    "placeholder": 1
+  }
 }

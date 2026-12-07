@@ -24,7 +24,7 @@ assert_eq!(shifted.points[0], XYZ::new(0.0, 2.0, 0.0));
 
 | 用途 | 数据结构 / API | 实现范围 | Owner |
 |---|---|---|---|
-| 三角实体布尔 | `BooleanEngine`、`BooleanOp`、`BooleanResult` | 双向 BSP 分类、共面处理、边界清理、可选拓扑重建 | [源码](src/boolean/engine.rs) |
+| 三角实体布尔 | `BooleanEngine`、`BooleanResult`；集合操作直接用 `rcmg_topo::BooleanOp` | 双向 BSP 分类、共面处理、边界清理、可选拓扑重建 | [源码](src/boolean/engine.rs) |
 | 曲线/曲面关系 | 布尔子模块的求交与曲面求交接口 | 组合现有曲线、曲面和空间核；支持范围随几何族及终止报告区分 | [源码](src/boolean/mod.rs) |
 | 点列偏移 | `OffsetCurve<T>`、`offset_curve` | 沿给定法向常量平移；另有基于局部切线的平面点列偏移 | [源码](src/offset.rs) |
 | 圆角点列 | `FilletParams`、`fillet_edge`、`variable_radius_fillet` | 恒半径拐角圆弧采样与有限的变半径采样 | [源码](src/fillet.rs) |

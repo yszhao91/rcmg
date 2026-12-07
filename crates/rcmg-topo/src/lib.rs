@@ -12,6 +12,9 @@
 extern crate alloc;
 
 mod brep;
+pub mod polygon;
+mod set_operation;
+pub use set_operation::BooleanOp;
 mod brep_picking;
 mod classify;
 mod compound;

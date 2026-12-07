@@ -4,11 +4,11 @@ extern crate alloc;
 
 use alloc::vec::Vec;
 use rcmg_spatial::bsp_tree::{BSPTree, Triangle};
-use rcmg_topo::{TopologyBuilder, TopologyMesh};
+use rcmg_topo::{BooleanOp, TopologyBuilder, TopologyMesh};
 
+use super::BooleanError;
 use super::cleanup;
 use super::clip::{self, CoplanarPolicy};
-use super::{BooleanError, BooleanOp};
 
 /// 布尔运算清理与规模诊断。
 #[derive(Debug, Clone, Copy, Default)]

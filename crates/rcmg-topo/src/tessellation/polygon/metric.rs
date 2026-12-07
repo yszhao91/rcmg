@@ -1,5 +1,6 @@
 //! 旧度量策略的量化点清理；不将正长度来源边视为相同身份。
 use super::Vertex;
+use alloc::vec::Vec;
 pub(super) fn ring_tolerance(outer: &[Vertex], holes: &[Vec<Vertex>]) -> f64 {
     let mut minimum = [f32::INFINITY; 2];
     let mut maximum = [f32::NEG_INFINITY; 2];

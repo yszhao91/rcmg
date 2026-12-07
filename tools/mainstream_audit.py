@@ -80,12 +80,12 @@ def render(data):
             "", "| 源码状态 | 检查项 | 含义 |", "| --- | ---: | --- |"]
     rows.extend(f"| {LABELS[key]} / {key} | {counts[key]} | {data['status_contract'][key]} |"
                 for key in LABELS if counts[key])
-    rows += ["", "本轮不重跑Rust/GPU/WASM，不以旧有限验收替代本次全库认证。相关示例关系也不是逐算法覆盖。",
+    rows += ["", "审计基线不重跑全库。后续实现仅按各条目的实际证据更新，相关示例关系不是逐算法覆盖。",
              "", "## 先看这些结论", "",
              "- 经典MC、二维CDT、BVH/KD、QEM、线段距离、稀疏线代和前向一/二阶AD已有，不能重复列为全部缺失。",
              "- 体积密度ray march已有；通用SDF构建/安全步长命中、MC歧义处理、DC/DMC/Surface Nets及LOD缝合未交付。",
              "- 普通点集DT与Voronoi的公共对偶合同未交付；既有Spade CDT与宿主破碎体算法不能代替。",
-             "- 二维布尔/轮廓偏移仅有冻结首稿；公共Curve AD仍部分完成。它们都不是新可用接口。",
+             f"- {next(item for item in items if item['id']=='G09')['findings']}；轮廓偏移和公共Curve AD继续按各自条目保留未完成范围。",
              "- 旧Euler假修改、GJK耗尽当未命中、Sobol名下用Halton，以及另一NDT/ICP占位须先处理。",
              "", "## 目录与使用", "",
              "下面按问题展开；每项只指定一个主Owner。完整输入/结果/错误/预算/单位/寿命与宿主关系见",

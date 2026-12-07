@@ -54,6 +54,28 @@ impl<I: Ord + Clone> IntervalTree<I> {
         query::overlap(self, interval)
     }
 
+    /// 查询同一闭区间索引，逐节点/条目向调用方计费；回调错误立即终止，不返回部分结果。
+    /// 区间单位沿调用方原合同；ID借用到本树，不复制payload。预算/取消均由回调定义。
+    pub fn query_interval_with<E>(
+        &self,
+        interval: Interval64,
+        mut work: impl FnMut(usize) -> Result<(), E>,
+    ) -> Result<Vec<&I>, E> {
+        query::overlap_with(self, interval, &mut work)
+    }
+
+    /// 借用流式访问命中ID，回调Continue表示继续、Break表示主动结束，Err仅表示工作回调失败。
+    /// 顺序由树决定，不保证ID排序；主动结束得到的是前缀，不能当作完整查询或无命中。
+    /// 逐节点/条目计费且不收集命中向量；ID寿命绑定本树，不复制payload。
+    pub fn visit_interval_with<'a, E, B>(
+        &'a self,
+        interval: Interval64,
+        mut work: impl FnMut(usize) -> Result<(), E>,
+        mut visit: impl FnMut(&'a I) -> core::ops::ControlFlow<B>,
+    ) -> Result<core::ops::ControlFlow<B>, E> {
+        query::visit_overlap_with(self, interval, &mut work, &mut visit)
+    }
+
     pub fn interval(&self, id: &I) -> Option<Interval64> {
         self.locations.get(id).map(|index| self.entries[*index].1)
     }

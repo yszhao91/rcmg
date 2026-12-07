@@ -9,17 +9,24 @@ use alloc::{vec, vec::Vec};
 
 /// 二维多边形
 #[derive(Debug, Clone, PartialEq)]
-pub struct Polygon2 {
+pub struct Polygon2<T = f32> {
     /// 顶点列表（逆时针顺序）
-    pub vertices: Vec<XY<f32>>,
+    pub vertices: Vec<XY<T>>,
 }
 
-impl Polygon2 {
+impl<T> Polygon2<T> {
     /// 创建多边形
-    pub fn new(vertices: Vec<XY<f32>>) -> Self {
+    pub fn new(vertices: Vec<XY<T>>) -> Self {
         Self { vertices }
     }
 
+    /// 顶点数量，与坐标精度无关。
+    pub fn vertex_count(&self) -> usize {
+        self.vertices.len()
+    }
+}
+
+impl Polygon2 {
     /// 创建矩形
     pub fn rectangle(min: XY<f32>, max: XY<f32>) -> Self {
         Self::new(vec![
@@ -43,11 +50,6 @@ impl Polygon2 {
         }
 
         Self::new(vertices)
-    }
-
-    /// 顶点数量
-    pub fn vertex_count(&self) -> usize {
-        self.vertices.len()
     }
 
     /// 离散边界代数面积的绝对值；共享精确 f32 有向面积核，最后舍入为 f32。
@@ -202,8 +204,10 @@ impl Polygon2 {
                 .collect(),
         )
     }
+}
 
-    /// 反转顶点顺序
+impl<T: Clone> Polygon2<T> {
+    /// 复制并反转原顶点顺序，不计算新坐标或改变精度。
     pub fn reverse(&self) -> Self {
         let mut vertices = self.vertices.clone();
         vertices.reverse();

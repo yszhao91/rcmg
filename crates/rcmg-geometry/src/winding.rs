@@ -70,6 +70,22 @@ pub fn winding_number(
     }
     result.checked_add(edge(point, previous, first)?)
 }
+/// 对借用的有向边集合累计同一半开射线绕数，可消费空间索引筛出的水平候选。
+/// 未提供的边必须不跨查询水平线且不含查询点；本函数不替调用方证明候选完整性。
+/// 点与端点为同一坐标系的有限f64；工作O(E)，不复制/排序边，不引入第二套谓词。
+pub fn winding_edges(
+    point: [f64; 2],
+    edges: impl IntoIterator<Item = ([f64; 2], [f64; 2])>,
+) -> Result<SignedWinding, WindingError> {
+    finite(point)?;
+    let mut result = SignedWinding::default();
+    for (a, b) in edges {
+        finite(a)?;
+        finite(b)?;
+        result = result.checked_add(edge(point, a, b)?)?;
+    }
+    Ok(result)
+}
 fn finite(point: [f64; 2]) -> Result<(), WindingError> {
     if point.into_iter().all(f64::is_finite) {
         Ok(())

@@ -1,0 +1,9 @@
+Angular nearest-ray selection in src/angular_nearest.rs is adapted from
+iShape-Rust/iOverlay core/nearest_vector.rs and the graph traversal strategy
+in core/extract.rs, commit 88895f195236a07a501cc6ef0e5abf67e4dc6c7d (9.2.1).
+Copyright (c) 2023 iShape-Rust.
+The original MIT license is included in licenses/iOverlay-MIT.txt.
+
+RCMG uses its own certified f64 orientation predicates and canonical XY data,
+adds explicit invalid-ray handling and stable same-direction/zero-angle rules,
+and does not introduce iOverlay's integer coordinate model into the public API.
