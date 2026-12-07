@@ -1,16 +1,16 @@
 //! 原生参数域；数据合法性不包含CAD求解器的尺度门槛。
 use super::ParametricCurve;
-use core::f32::consts::TAU;
+use rcmg_core::FloatScalar;
 
-impl ParametricCurve {
+impl<T: FloatScalar> ParametricCurve<T> {
     /// 返回原生参数范围；须先确认is_valid，畸形B-Spline不能直接索引。
-    pub fn domain(&self) -> (f32, f32) {
+    pub fn domain(&self) -> (T, T) {
         match self {
             Self::Line { .. }
             | Self::CircularArc { .. }
             | Self::EllipticArc { .. }
-            | Self::RationalQuadratic { .. } => (0.0, 1.0),
-            Self::Circle { .. } | Self::Ellipse { .. } => (0.0, TAU),
+            | Self::RationalQuadratic { .. } => (T::ZERO, T::ONE),
+            Self::Circle { .. } | Self::Ellipse { .. } => (T::ZERO, T::TAU),
             Self::Parabola {
                 min_parameter,
                 max_parameter,
@@ -21,7 +21,7 @@ impl ParametricCurve {
                 max_parameter,
                 ..
             } => (*min_parameter, *max_parameter),
-            Self::Bezier { .. } => (0.0, 1.0),
+            Self::Bezier { .. } => (T::ZERO, T::ONE),
             Self::BSpline {
                 degree,
                 control_points,

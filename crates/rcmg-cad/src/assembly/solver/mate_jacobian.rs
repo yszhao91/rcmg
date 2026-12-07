@@ -7,7 +7,7 @@ use super::*;
 /// 计算配合约束对组件位姿的偏导数
 ///
 /// 雅可比矩阵 J 的每一行对应一个约束方程，每一列对应一个自由度（6 DOF per component）
-/// J[i,j] = ∂C_i/∂q_j，其中 C_i 是第 i 个约束，q_j 是第 j 个自由度
+/// `J[i,j]` = ∂C_i/∂q_j，其中 C_i 是第 i 个约束，q_j 是第 j 个自由度
 pub struct MateJacobian {
     /// 雅可比矩阵数据（行优先存储）
     /// 维度: num_constraints × (6 * num_components)
@@ -34,7 +34,7 @@ impl MateJacobian {
     /// 计算雅可比矩阵
     ///
     /// 使用数值微分方法计算偏导数：
-    /// J[i,j] ≈ (C(q + ε*e_j) - C(q)) / ε
+    /// `J[i,j]` ≈ (C(q + ε*e_j) - C(q)) / ε
     pub fn compute(&mut self, assembly: &Assembly, mate: &MateConstraint) -> AssemblyResult<()> {
         // 数值微分步长
         const EPSILON: f32 = 1e-6;

@@ -1,8 +1,12 @@
 //! 公开几何约束的真实求解消费者；使用原求解器与原诊断，不能用残差展示冒充求解。
 mod arcs;
 mod circles;
+mod curve_options;
+mod curve_splines;
 mod curves;
+mod derivative_diagnostics;
 mod draw;
+mod draw_curve_probe;
 mod fixture;
 mod lines;
 mod points;

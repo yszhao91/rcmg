@@ -1,6 +1,6 @@
 # rcmg-curve：曲线作者、拟合与有覆盖报告的求交
 
-更新：2026-12-06。本片Curve/CAD/Topo合计1713项本地合同通过，原生曲线数据、求解状态与拓扑适配分开验证；独立案例235预设/944随机原生-WASM通过。以下继续明确适用边界，不表示全数学库、生产成熟度或本片公网发行已完成。
+更新：2026-12-07。原生参数曲线在同一 `ParametricCurve<T = f32>` 上扩展 f64 与统一 `Curve<T>`；当前能力/限制见下表和完整合同。原 f32 Owner 迁移证据仍属此前快照，新 f64 节点的运行、WASM和公开发行按新回执分别签收，不表示全数学库或生产成熟度已完成。 / Native f64 extends the existing representation; platform and release verification remain separate.
 
 当前实现包括 Bezier/B-spline/NURBS、圆弧/椭圆弧、渐开线、曲线标架/截面对应、拟合和带未决区域报告的求交。采样偏移存在，但不应描述成已完成任意精确偏置和拓扑修复。
 
@@ -10,8 +10,9 @@
 | --- | --- | --- |
 | 作者与求值 | `QuadraticBezier`、`CubicBezier`、`BSpline`、`NurbsCurve<T>`、`CircleArc`、`EllipseArc`、`Involute`；公共 `spline_basis` 复用原基函数。 | [源码](src/lib.rs) |
 | 通用曲线接口 | `operations::Curve` 提供原生参数域、求值、导数及可选保守界；采样、长度、投影入口复用它。 | [源码](src/operations/curve.rs) |
-| 共享控制与微分数据 | `CurveControl`为七种原控制选择语义，`CurveJet<T = f32>`按值保存同一原生参数处的XYZ位置/前两阶导数；直接支持f32/f64，不含求解状态或作者ID。 | [选择器](src/control.rs) · [Jet](src/jet.rs) |
-| 原生曲线共同数据 | `ParametricCurve`归集原十种f32表示、求值/编辑、交点与偏移结果；数学合法域与CAD求解准入分离，Topo拥有平面排列适配。本地Owner与真实Xor已验，独立发行另签。 | [完整合同](PARAMETRIC_CONTRACT.md) · [源码](src/parametric/mod.rs) |
+| 共享控制与微分数据 | `CurveControl`为七种原控制选择语义，`CurveJet<T = f32>`按值保存同一原生参数处的原XYZ位置/前两阶导数；可承载f32/f64及非Copy的Dual，不含求解状态或作者ID。 | [选择器](src/control.rs) · [Jet](src/jet.rs) |
+| 局部样条与AD基函数 | `knot_span`借用节点比较并可显式提升f32节点；原`basis_accumulation`以Clone和标准加法支持可微标量，共用一份局部递推。低层策略入口，须先验证节点布局；不是完整曲线AD API。 | [同一内核](src/spline_basis.rs) · [Jacobian/Hessian与预算测试](tests/ad_spline_basis.rs) |
+| 原生曲线共同数据 | `ParametricCurve<T = f32>`归集十种原表示；f32/f64共享数据、求值/Jet、控制点、近似长度、投影候选和Curve接口。精确编辑/偏移/交点证书暂仅f32；AD及CAD双精度作者仍开放。数学合法域与CAD准入分离。 | [完整合同](PARAMETRIC_CONTRACT.md) · [源码](src/parametric/mod.rs) |
 | 拟合 | `fit_interpolation`、`fit_bezier_least_squares`、`fit_approximation` 返回 `Result<FitResult<T>,FitError<T>>`；保请求次数、真实 RMS 和最大样本残差。 | [源码](src/fitting.rs) |
 | 求交覆盖 | `curve_curve_intersection_with_options` 返回 `CurveIntersectionReport`，区分残差通过的交点与 `UnresolvedCurveRegion`；保原生参数和世界容差单位。 | [源码](src/intersection/types.rs) |
 | 标架与截面 | `rotation_minimizing_frames`、闭截面的重采样/对齐/对应、`ClosedSectionOptions` 和错误报告。 | [源码](src/frame.rs) |
@@ -27,6 +28,25 @@
 - 曲线偏移输出为采样折线；旧自交检查/裁剪按 XY 投影扫描，不能证明一般 3D、自接触、嵌套环或共线重叠拓扑已正确处理。
 - 旧 operations::offset_curve 假定 XY 平面法向，不能与更明确的 offset 模块入口混称精确空间偏置。
 - 路径不改变拓扑作者，不自动闭合或焊点；内部拐角通过`PolylineVertexSide`选择入段/出段，终点取入段。样本段索引只属于原路径快照，坐标/长度/间距使用m，重复段拒绝。闭截面及两处CAD路径阵列已消费同一内核；WASM、产品进程与性能须按各自证据核验，不能由归集源码推断整个Path能力完成。
+
+## 原生双精度与公共 Curve / Native f64 and shared Curve
+
+```rust
+use rcmg_core::XYZ;
+use rcmg_curve::{Curve, ParametricCurve, sample_curve};
+let curve = ParametricCurve::<f64>::Line {
+    start: XYZ::new(16_777_216.0, 0.0, 0.0),
+    end: XYZ::new(16_777_216.125, 0.25, 0.0),
+};
+assert!(curve.is_valid());
+assert_eq!(Curve::derivative(&curve, 0.5), XYZ::new(0.125, 0.25, 0.0));
+assert_eq!(sample_curve(&curve, 3)[1].x, 16_777_216.0625);
+```
+
+[十种原生曲线交互示例 / Ten native curves](https://yszhao91.github.io/rcmg/labs.html#showcase-parametric-native)
+显示同一原类型的f64求值、原生域导数和显式窄化f32后的差异；可改曲线族、原点、尺寸、采样位置、权重并按种子重放。
+该链接以实际部署状态为准；数值/平台签收仍查示例目录，不把窄化对比当作正确性证明。
+See the [full contract](PARAMETRIC_CONTRACT.md) for native domains, units, legacy f32 policy and methods not yet available for f64/AD.
 
 ## 路径站位的泛型使用
 
@@ -48,7 +68,7 @@ assert_eq!(point.position_m, XYZ::new(3., 2., 0.));
 
 `CurveControl`及`CurveJet`从CAD归集到`rcmg_curve::{CurveControl, CurveJet}`；CAD约束入口不再兼容导出。既有默认`CurveJet`仍是三个`XYZ<f32>`，显式`CurveJet<f64>`使用原生双精度。位置使用m，导数的参数单位由原曲线声明；单位切向不是一阶导数。具体选择器在某表示不存在或控制索引越界时，原曲线接口返回`None`。
 
-原`ParametricCurve`及其编辑/交点/偏移结果从CAD归入`rcmg_curve`，旧CAD数据导出撤销；CAD仅保留`CurveSolverState`优化布局与准入，Topo拥有原trait实现。当前曲线本体仍为f32，原生f64及AD数值归集继续；详见[原生曲线合同](PARAMETRIC_CONTRACT.md)。已有精度案例用`NurbsCurve<T>`组成同一Jet并以独立二次多项式核对；数据叶节点的四预设与本片Owner迁移须分别验收。
+原`ParametricCurve`及其编辑/交点/偏移结果从CAD归入`rcmg_curve`，旧CAD数据导出撤销；CAD保留`CurveSolverState`优化布局与准入，Topo拥有原trait实现。原类型已支持f32/f64基础计算；f64编辑/偏移/证书、完整AD曲线数学仍开放，不能把CAD原f32作者状态当成整个数学类型的精度限制。详见[原生曲线合同](PARAMETRIC_CONTRACT.md)。已有精度案例用`NurbsCurve<T>`组成同一Jet并以独立二次多项式核对；数据叶节点的四预设与各次Owner迁移须分别验收。
 
 Rust：crate 自身为 no_std+alloc，但依赖闭包需另核，不能由根属性推断全部可无 std。FFI/Web：sampleBezier3 复用 f64 NURBS 求值仅覆盖四控制点三次 Bezier；不是通用 NURBS 作者、拟合或求交 JS API。
 
@@ -62,4 +82,4 @@ Rust：crate 自身为 no_std+alloc，但依赖闭包需另核，不能由根属
 
 许可见根 [MIT](https://github.com/yszhao91/rcmg/blob/main/LICENSE-MIT) / [Apache-2.0](https://github.com/yszhao91/rcmg/blob/main/LICENSE-APACHE)；第三方依赖按发布包所附原许可另核。
 
-原十种f32参数曲线Owner迁移的独立编译、实际WASM、Chrome及复制程序验收见[本节点公开证据](../../docs/examples/evidence/parametric-owner-20261206.json)。当前证据限定该提交与有限输入，原生f64/AD/通用Curve适配和连续误差证明仍开放。
+原十种f32参数曲线Owner迁移的独立编译、实际WASM、Chrome及复制程序验收见[本节点公开证据](../../docs/examples/evidence/parametric-owner-20261206.json)。该证据限定此前提交与有限输入；本轮原生f64/统一Curve适配不继承旧快照的平台验收，AD与连续误差证明仍开放。

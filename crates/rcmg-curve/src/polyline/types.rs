@@ -53,7 +53,7 @@ pub struct PolylineSample<T: FloatScalar = f64> {
     pub distance_m: T,
     /// 原始点列中的段起点索引。
     pub segment_index: usize,
-    /// 段内归一化参数，位于 [0,1]。
+    /// 段内归一化参数，位于 `[0,1]`。
     pub segment_parameter: T,
 }
 
@@ -74,7 +74,7 @@ pub enum PolylinePathError {
     UnrepresentableLength { index: usize },
     /// 指定输出样本的距离无法与前一样本区分；不是源路径段错误。
     UnrepresentableSampling { sample_index: usize },
-    /// 查询距离不是 [0,total_length] 内的有限值；不默默夹取。
+    /// 查询距离不是 `[0,total_length]` 内的有限值；不默默夹取。
     InvalidDistance,
     /// 区间倒置，或采样段数/最大间距无效。
     InvalidSamplingRange,

@@ -5,7 +5,7 @@ mod port_limit;
 pub(super) use port_limit::PortLimit;
 pub(super) mod plan;
 
-/// 当前Arrangement Line域必须为[0,1]，points必须是该Line的原两端；不填BRep trim域。
+/// 当前Arrangement Line域必须为`[0,1]`，points必须是该Line的原两端；不填BRep trim域。
 #[derive(Debug, Clone)]
 pub struct PlanarLineInput<K> {
     /// 原有限UV两端，不能把近点吸附结果伪装为作者端点。

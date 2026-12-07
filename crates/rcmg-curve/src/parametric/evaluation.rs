@@ -1,20 +1,21 @@
 //! 参数曲线解析求值、导数、弧长与最近点投影。
 
-use rcmg_core::XYZ;
+use rcmg_core::{FloatScalar, XYZ};
 
 use super::ParametricCurve;
 use super::circular::{circular_arc_span, circular_jet, circular_point, directed_span};
 use super::spline::{
-    bezier_jet, de_casteljau, numerical_jet, rational_bspline, rational_quadratic,
+    bezier_jet, de_casteljau, native_rational_jet, numerical_jet, rational_bspline,
+    rational_quadratic,
 };
 use crate::{CurveControl, CurveJet};
 
-impl ParametricCurve {
+impl<T: FloatScalar> ParametricCurve<T> {
     /// 按原生参数求值；开放曲线夹域，闭合曲线回绕，显式圆弧端点保真。
-    pub fn point_at(&self, parameter: f32) -> XYZ<f32> {
+    pub fn point_at(&self, parameter: T) -> XYZ<T> {
         let t = self.normalized_parameter(parameter);
         match self {
-            Self::Line { start, end } => *start * (1.0 - t) + *end * t,
+            Self::Line { start, end } => *start * (T::ONE - t) + *end * t,
             Self::Circle {
                 center,
                 rim,
@@ -53,7 +54,9 @@ impl ParametricCurve {
                 minor,
                 branch,
                 ..
-            } => *center + *major * (f32::from(*branch) * t.cosh()) + *minor * t.sinh(),
+            } => {
+                *center + *major * (T::from_f64(f64::from(*branch)) * t.cosh()) + *minor * t.sinh()
+            }
             Self::RationalQuadratic {
                 start,
                 control,
@@ -87,20 +90,20 @@ impl ParametricCurve {
         }
     }
 
-    /// 位置及相对于原生参数的一、二阶导数；有理二次/样条保原有限差分策略。
-    pub fn jet(&self, parameter: f32) -> CurveJet {
+    /// 位置及原生参数一、二阶导数；f64有理曲线解析求导，f32保原作者差分策略。
+    pub fn jet(&self, parameter: T) -> CurveJet<T> {
         let t = self.normalized_parameter(parameter);
         match self {
             Self::Line { start, end } => CurveJet {
-                point: *start * (1.0 - t) + *end * t,
+                point: *start * (T::ONE - t) + *end * t,
                 first: *end - *start,
-                second: XYZ::new(0.0, 0.0, 0.0),
+                second: XYZ::new(T::ZERO, T::ZERO, T::ZERO),
             },
             Self::Circle {
                 center,
                 rim,
                 normal,
-            } => circular_jet(*center, *rim, *normal, t, 1.0),
+            } => circular_jet(*center, *rim, *normal, t, T::ONE),
             Self::CircularArc {
                 center,
                 start,
@@ -118,8 +121,8 @@ impl ParametricCurve {
                 ..
             } => CurveJet {
                 point: *vertex + *axis * (t * t) + *lateral * t,
-                first: *axis * (2.0 * t) + *lateral,
-                second: *axis * 2.0,
+                first: *axis * (T::from_f64(2.0) * t) + *lateral,
+                second: *axis * T::from_f64(2.0),
             },
             Self::Hyperbola {
                 center,
@@ -128,14 +131,20 @@ impl ParametricCurve {
                 branch,
                 ..
             } => {
-                let side = f32::from(*branch);
+                let side = T::from_f64(f64::from(*branch));
                 CurveJet {
                     point: *center + *major * (side * t.cosh()) + *minor * t.sinh(),
                     first: *major * (side * t.sinh()) + *minor * t.cosh(),
                     second: *major * (side * t.cosh()) + *minor * t.sinh(),
                 }
             }
-            Self::RationalQuadratic { .. } | Self::BSpline { .. } => numerical_jet(self, t),
+            Self::RationalQuadratic { .. } | Self::BSpline { .. } => {
+                if T::MANTISSA_DIGITS == f32::MANTISSA_DIGITS {
+                    numerical_jet(self, t)
+                } else {
+                    native_rational_jet(self, t)
+                }
+            }
             Self::Ellipse {
                 center,
                 major,

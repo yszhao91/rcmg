@@ -5,6 +5,7 @@ import AlgorithmLabs from '../components/AlgorithmLabs.vue';
 import ExampleDirectory from '../components/ExampleDirectory.vue';
 import './style.css';
 import './clarity.css';
+import './audit.css';
 
 export default {
   extends: DefaultTheme,

@@ -8,6 +8,7 @@ RCMG 提供数据结构和计算算法。查找接口先看源码与 Rustdoc；�
 | 直观查找示例 / Example directory | [按能力分类的完整目录](EXAMPLE_DIRECTORY.md) | 每个入口唯一归类，交互与源码明确区分 |
 | 快速接入 / Getting started | [中文 README](../README.md) · [English README](../README.en.md) | 定位、feature、Rust / WASM / TypeScript 调用 |
 | 按问题选模块 | [27 个子库分类](modules/README.md) | 每个子库的职责、源码入口及设计说明 |
+| 主流缺口与接口设计 / Capability audit | [按问题核查](architecture/mainstream-audit.md) | 实现、部分、候选、占位和未定位分开；不以示例数估计完整度 |
 | 示例及完成度 | [统一示例目录](examples/catalog.json) | 唯一当前状态：用例、调用面、覆盖、待验项及证据引用 |
 | 平台与调用合同 | [Rust / Web 接入边界](WEB_AND_RUST_USAGE.md) | Rust/WASM 与显式 JS 绑定、宿主职责、复验方法 |
 | 查询具体 API | [API 速查](RCMG-API-REFERENCE.md)及对应 crate 的 `src/lib.rs` / Rustdoc | 速查不是完整 API 清单；签名和前置条件以源码为准 |

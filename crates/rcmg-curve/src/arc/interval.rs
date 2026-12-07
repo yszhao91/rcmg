@@ -2,7 +2,7 @@
 use rcmg_core::XYZ;
 use rcmg_scalar::Interval64 as I;
 
-/// 包围 center + axes[0]*radii[0]*cos(t) + axes[1]*radii[1]*sin(t)。
+/// 包围 `center + axes[0]*radii[0]*cos(t) + axes[1]*radii[1]*sin(t)`。
 /// 输入角度为弧度；两条轴是原作者固定坐标架，不在这里重新归一化。
 /// 返回数学曲线的向外界，不认证外部libm的求值误差；超出三角证书预算返回None。
 pub fn frame_interval_bounds(

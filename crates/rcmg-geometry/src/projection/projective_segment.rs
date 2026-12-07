@@ -1,7 +1,7 @@
 //! 屏幕线段参数还原到原三维线段参数；不持有相机、作者、像素半径或业务容差。
 
-/// `screen_fraction`是两个已除clip.w端点间的[0,1]参数；clip_w须来自同次投影。
-/// 返回原三维线段的[0,1]参数，不是曲线native t，也不认证拓扑关系。
+/// `screen_fraction`是两个已除clip.w端点间的`[0,1]`参数；clip_w须来自同次投影。
+/// 返回原三维线段的`[0,1]`参数，不是曲线native t，也不认证拓扑关系。
 /// f32正权重转f64后避免溢出；中间比例无法保持正值时拒绝，不夹成端点。
 pub fn perspective_correct_segment_fraction(
     screen_fraction: f64,

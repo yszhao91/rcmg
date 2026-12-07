@@ -158,7 +158,7 @@ pub fn line_point_interval_f32(
     Ok(result)
 }
 
-/// 原Plane表达式origin+u*uv[0]+v*uv[1]的数学区间；不提供几何相交资格。
+/// 原Plane表达式`origin+u*uv[0]+v*uv[1]`的数学区间；不提供几何相交资格。
 pub fn plane_point_interval_f32(
     origin: XYZ<f32>,
     u: XYZ<f32>,

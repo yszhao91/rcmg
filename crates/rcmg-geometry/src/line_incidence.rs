@@ -29,7 +29,7 @@ pub enum LineIncidenceError {
 /// 单个真实交点的参数与坐标区间；不认证任何给定f32存储点的误差。
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct CertifiedLinePoint {
-    /// 按输入线段顺序的局部[0,1]参数包围。
+    /// 按输入线段顺序的局部`[0,1]`参数包围。
     pub parameters: [Interval64; 2],
     /// 同一个数学交点的二维包围。
     pub point: [Interval64; 2],

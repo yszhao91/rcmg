@@ -6,7 +6,7 @@ use rcmg_core::XYZ;
 use rcmg_curve::CurveControl;
 use rcmg_curve::ParametricCurve as Curve;
 
-/// 曲线仅作为原求解器输入；求值与微分仍由ParametricCurve执行。
+/// 只构造原曲线作者输入；求值与微分由原Curve/CAD求解链执行。
 pub fn curve(name: &str, s: f32) -> Result<Curve, String> {
     let p = |x, y| XYZ::new(x * s, y * s, 0.);
     let z = XYZ::new(0., 0., 1.);
@@ -71,7 +71,10 @@ pub fn curve(name: &str, s: f32) -> Result<Curve, String> {
             weights: vec![1.; 3],
             closed: false,
         },
-        _ => return Err("Unknown curve representation".into()),
+        _ => {
+            return super::curve_splines::build(name, s)
+                .ok_or_else(|| "Unknown curve representation".into());
+        }
     })
 }
 fn parameter(f: &mut Fixture, value: f32) -> rcmg_cad::constraints::EntityId {
@@ -89,20 +92,23 @@ pub fn build(
     kind: &str,
     s: f32,
     j: f32,
-    shape: &str,
+    input: super::curve_options::Input<'_>,
     order: ContinuityOrder,
     alignment: TangentAlignment,
 ) -> Result<Option<Fixture>, String> {
+    if input.solve_parameter && kind != "PointOnCurve" {
+        return Err("solve_for=parameter is only supported by PointOnCurve".into());
+    }
     let mut f = Fixture::new();
     let c = match kind {
         "PointOnCurve" | "PointCurveDistance" | "CurveControlPoint" => {
             let curve = if kind == "PointCurveDistance" {
                 curve("line", s)?
             } else {
-                curve(shape, s)?
+                curve(input.shape, s)?
             };
             let (lo, hi) = curve.domain();
-            let t = lo + (hi - lo) * 0.4;
+            let t = lo + (hi - lo) * input.fraction;
             let control = if matches!(&curve, Curve::Bezier { .. } | Curve::BSpline { .. }) {
                 CurveControl::Control(0)
             } else {
@@ -119,24 +125,33 @@ pub fn build(
             let param = (kind != "CurveControlPoint").then(|| {
                 f.entity(
                     GeometricEntity::Parameter(CurveParameter {
-                        value: t,
+                        value: if input.solve_parameter {
+                            // 初始扰动为参数域跨度的比例，不混入m坐标。
+                            let delta =
+                                0.25 * j / s * if input.fraction < 0.5 { 1.0 } else { -1.0 };
+                            lo + (hi - lo) * (input.fraction + delta).clamp(0.0, 1.0)
+                        } else {
+                            t
+                        },
                         minimum: lo,
                         maximum: hi,
                         periodic: false,
                     }),
-                    true,
+                    !input.solve_parameter,
                 )
             });
             let p = f.point(
-                target.x + j,
+                target.x + if input.solve_parameter { 0.0 } else { j },
                 target.y
-                    + if kind == "PointCurveDistance" {
+                    + if input.solve_parameter {
+                        0.0
+                    } else if kind == "PointCurveDistance" {
                         s + j
                     } else {
                         j
                     },
                 target.z,
-                false,
+                input.solve_parameter,
             );
             match kind {
                 "PointOnCurve" => C::PointOnCurve {

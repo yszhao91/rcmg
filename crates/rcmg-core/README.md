@@ -1,6 +1,6 @@
 # rcmg-core：数学类型与通用结构基础
 
-更新：2026-12-03。以下是当前源码入口与合同核对，不是全库完成率或本次重新运行测试的声明。
+更新：2026-12-07。以下是当前源码入口与合同核对，不是全库完成率或本次重新运行测试的声明。
 
 本库不仅包含向量、矩阵与四元数，还维护通用图、并查集、带代句柄、修订及派生缓存和结构工厂。它依赖 rcmg-simd、rcmg-traits，不是零依赖库。
 
@@ -15,10 +15,12 @@
 | 修订与派生缓存 | `RevisionDag`、分支/修订元数据和 `RevisionDerivedCache`；缓存地址、晋升和失效有明确身份模型。 | [源码](src/revision/mod.rs) |
 | 结构策略与工厂 | `StructureBackendFactory`、`StructureFactoryRegistry` 和后端注册复用 traits 中的能力/兼容性合同。 | [源码](src/structure_factory.rs) |
 | 公共数值归约 | `reduction::norm` 先缩放再平方，`reduction::sum` 补偿累加；复用同一数值正文。 | [源码](src/reduction.rs) |
+| 非 Copy 标量的数据与代数 | 原 `XYZ<T>` 的构造、映射、分量访问与按值迭代不要求 `Scalar/Copy`；加减、点积、叉积等只要求实际标准运算及必要的 `Clone`。可直接承载 Calculus 原 Dual，不引入另一套微分向量。 | [原数据](src/xyz.rs)、[基础代数](src/xyz/algebra.rs) |
 
 ## 适用边界
 
 - Mat3/Mat4 以列组织；XYZ 的 .x 字段与 Vec3 的 .x() 方法不同。归一化便捷方法和 checked 查询不是同一数值准入级别。
+- `XYZ<T>` 的 `Copy/Clone`、布局及分配成本取决于 `T`：Dual 拥有稀疏梯度，不能直接作为GPU顶点或假定复制免费。坐标索引合法域为0、1、2，越界读写会panic，不静默访问z。常量、浮点几何与原地算术仍保各自原有标量约束；本片不把 `Vec3/Mat4` 等其它结构宣称为全部可微。
 - `FloatScalar`继承原Owner `rcmg_traits::FloatConstants`，泛型角常量直接使用`T::PI/TAU`，不先经f32再提升。自定义浮点后端须补齐原生π/τ/e；整数Scalar保持原约束，具体迁移见[Traits合同](../rcmg-traits/README.md)。
 - `Mat4Simd` 在 x86 使用原 SSE 路径，其余目标使用标量实现；存在该类型不表示所有矩阵默认启用 SIMD。
 - 缩放范数避免可表示范数的中间平方溢出，但非有限输入或最终结果超域仍需调用方处理。

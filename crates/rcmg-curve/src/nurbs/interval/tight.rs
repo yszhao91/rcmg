@@ -18,8 +18,8 @@ pub fn interval_evaluation_bounds<T: FloatScalar + Into<f64>>(
     let coarse = super::interval_control_bounds(controls, weights, knots, degree, range)?;
     let low = range.0.min(range.1);
     let high = range.0.max(range.1);
-    let first = crate::spline_basis::knot_span(controls.len(), degree, knots, low);
-    let last = crate::spline_basis::knot_span(controls.len(), degree, knots, high);
+    let first = crate::spline_basis::knot_span::<T, T>(controls.len(), degree, knots, low);
+    let last = crate::spline_basis::knot_span::<T, T>(controls.len(), degree, knots, high);
     if last - first > 4095 {
         return None;
     }

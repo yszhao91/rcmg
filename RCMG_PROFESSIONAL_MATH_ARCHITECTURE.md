@@ -40,7 +40,7 @@
 
 | 层 | crate | 唯一职责 | 禁止内容 |
 |---|---|---|---|
-| L0 公共数值合同 | `rcmg-traits` | 公共数值/结构trait；原生精度的无量纲浮点常量合同及f32/f64实现 | 几何模型、容差政策、领域算法；Core/Scalar不得重复声明同义常量合同 |
+| L0 公共数值合同 | `rcmg-traits` | 公共数值/结构trait及原生浮点常量；共同`DifferentiableScalar`归此Owner的接口候选尚待全链签收 | 几何模型、容差政策、领域算法、Dual存储与求导调度；Core/Scalar不得重复声明同义合同 |
 | L1 数据原语 | `rcmg-core` | 固定维向量、矩阵、四元数、ABI 数据布局、基础标量及既有通用集合/图关系 | 容差策略、几何谓词、动态矩阵分解、领域算法 |
 | L1 数值原语 | `rcmg-scalar` | 标量函数、统一容差、区间、浮点展开式、单变量多项式和数值分类 | 点线面语义、CAD 拓扑、求解器业务流程 |
 | L2 线性代数 | `rcmg-linalg` | 动态/固定维稠密与稀疏矩阵、分解、秩、条件数和线性求解 | 几何实体、约束类型、优化策略 |
@@ -92,6 +92,8 @@ rcmg::numerics::tensor
 既有实现依原任务清单审计迁移；本节不是全仓已迁移或所有领域均已达标的完成声明。
 
 <a id="algorithm-adapter-migration"></a>
+
+2026-12-07 N2原生f64开发节点：原ParametricCurve<T=f32>及Curve<T>承接十种表示的原生f64数据/校验/求值/解析Jet/控制/估计长度和最近参数候选，Core原标量补齐原生常量与双曲函数；有理核与NURBS共用，原f32作者行为保持。曲线编辑/偏移/交点证书的f64扩展、私有AD归集、CAD精度迁移、完整N2与性能证明仍开放；平台/发行按本节点实际回执另验，见[当前合同](crates/rcmg-curve/PARAMETRIC_CONTRACT.md)。
 
 2026-12-06沿ALG-04原依赖顺序推进N2-b1：原`CurveControl`与`CurveJet<T = f32>`归Curve，CAD/Xor直接消费；本地Owner1318/宿主1111、原生-WASM及真实CLI/MCP通过。公开23947e5三CI、2796项原生合同、Chrome八组及375份实际复制JS/严格TS已验，见[公开证据](docs/examples/evidence/curve-data-20261206.json)与[Curve数据合同](crates/rcmg-curve/README.md)。三库运行时必须共用同一已验固定Git身份，Renderer/UI依赖发行各自单验；完整ParametricCurve/AD/Topo、偏移及一般曲面连续误差认证继续开放，不因两个数据叶归集关闭完整N2。
 
@@ -221,28 +223,28 @@ CAD tree.rs先按依赖图、作者树、重算和测试职责拆分，原公开
 | 能力 | 归属 | 当前状态 | 专业验收 |
 |---|---|---|---|
 | 尺度感知容差 | `rcmg-scalar` | 已建立统一类型 | 替换 CAD 内匿名 epsilon，并完成模型尺度回归 |
-| 保守区间算术 | `rcmg-scalar` | 已有基础四则运算 | 增加三角区间、区间 Newton 和舍入模式验证 |
+| 保守区间算术 | `rcmg-scalar` | 已有向外四则与有限域三角包络 | 全范围包络、区间Newton、构造误差和舍入验证分开 |
 | 浮点展开式 | `rcmg-scalar` | 已下沉统一实现 | 随机高动态范围与任意精度参考对比 |
 | `orient2d/3d`、`incircle/insphere` | `rcmg-geometry` | 机器指数域内认证，越域显式Err；二维/三维方向覆盖完整有限f32提升，扫描成本已独立测量 | 全finite f64精确符号后备、圆/球全域和退化近退化；不能把拒绝当精确Zero或Outside |
 | 单变量多项式 | `rcmg-scalar` | 已统一归属，具备平方自由化、Sturm 计数、区间报告与重数估计 | 增加区间算术认证、任意精度参考对比和极端条件数回归 |
-| 动态稠密矩阵 | `rcmg-linalg` | 已建立统一矩阵、向量、带主元 LU、Householder QR、Cholesky、最小二乘和诊断报告 | 增加动态 SVD、精确条件数估计与规模基准 |
-| 稀疏矩阵 | `rcmg-linalg` | 已建立 COO、CSR/CSC、块 CSR、矩阵自由算子与块对角 Schur 局部消元 | 增加稀疏 QR/Cholesky 和百万非零元基准 |
-| 迭代线性求解 | `rcmg-linalg` | 已建立 CG、BiCGSTAB、重启 GMRES、Jacobi 预条件器与统一报告 | 增加 MINRES、ILU/IC 和收敛基准 |
-| 自动微分 | `rcmg-calculus` | 已建立动态稀疏前向 Dual、可微标量契约、梯度与 CSR Jacobian；机构、解析草图、Bezier、B-Spline/NURBS 和 G0/G1/G2 已接入 AD | 增加反向模式、着色压缩与有限差分交叉验证 |
+| 动态稠密矩阵 | `rcmg-linalg` | 已建立统一矩阵、向量、带主元 LU、Householder QR、Cholesky、最小二乘和诊断报告 | 固定/动态SVD和Eigen已有；继续条件诊断及规模基准，不重复列为算法缺失 |
+| 稀疏矩阵 | `rcmg-linalg` | 已建立 COO、CSR/CSC、块 CSR、矩阵自由算子与块对角 Schur 局部消元 | 已有SparseLDLT、ILU0/IC0和符号分析；稀疏QR/更广分解域与大规模基准仍需单列 |
+| 迭代线性求解 | `rcmg-linalg` | 已建立 CG、BiCGSTAB、重启 GMRES、Jacobi 预条件器与统一报告 | ILU0/IC0已有；MINRES等后端按负载决定，收敛与长尾另验 |
+| 自动微分 | `rcmg-calculus` | 动态稀疏前向Dual、梯度与CSR Jacobian/Hessian；纯接口归Traits为本地待全链签收候选。机构与解析草图已接AD；样条局部基同Curve复用，旧其它曲线私有数学仍在归集 | 公共十族Curve AD、反向模式、着色压缩与交叉验证；不能将旧CAD私有AD当作公共Curve已完成 |
 | 有限差分 Jacobian | `rcmg-calculus` | 已建立格式、尺度步长、评估计数和结构化错误的统一接口，机构与草图已迁移 | 增加高阶模板和误差估计 |
-| 非线性最小二乘 | `rcmg-optim` | 已统一可失败问题、变量/残差尺度、Huber/Cauchy/Tukey、秩/条件诊断、Newton、Dog-Leg、LM、线搜索与信赖域 | 增加块稀疏 Schur 补与超大规模策略 |
-| 约束优化 | `rcmg-optim` | 缺失 | SQP、增广拉格朗日、活动集与边界约束 |
-| ODE/DAE | `rcmg-calculus` | 已建立 Dormand-Prince RK45、自适应误差控制、Hermite 事件定位和方向/终止事件 | 增加 BDF、质量矩阵 DAE、约束稳定化与机构迁移 |
+| 非线性最小二乘 | `rcmg-optim` | 已统一可失败问题、变量/残差尺度、Huber/Cauchy/Tukey、秩/条件诊断、Newton、Dog-Leg、LM、线搜索与信赖域 | 块Schur原核已有；逐项追踪真实NLP接入与超大规模策略 |
+| 约束优化 | `rcmg-optim` | SQP、增广拉格朗日、边界投影和结构化终止报告已有 | 合法域、退化、大规模与真实消费者继续核验；不再写成全部缺失 |
+| ODE/DAE | `rcmg-calculus` | 已建立 Dormand-Prince RK45、自适应误差控制、Hermite 事件定位和方向/终止事件 | BDF/DAE已有；质量矩阵/稳定化/机构迁移及长期实际负载继续核验 |
 
 ## 5. 实施顺序
 
 1. 统一 `Tolerance`、`Interval64`、`Expansion64` 和认证谓词。
 2. 把 `rcmg-cad::exact_polynomial_roots` 下沉为统一多项式模块。已完成结构迁移，下一步补齐区间算术认证。
 3. 建立动态稠密矩阵和统一分解报告。基础接口、机构求解、LM 与旧装配求解已迁移，继续处理曲线拟合中的泛型消元。
-4. 建立 CSR/CSC、稀疏分解和 Krylov 求解器。基础存储、块 CSR、矩阵自由算子、CG、BiCGSTAB 与 GMRES 已完成，继续稀疏分解和高级预条件器。
+4. 建立 CSR/CSC、稀疏分解和 Krylov 求解器。基础存储、块 CSR、矩阵自由算子、CG、BiCGSTAB 与 GMRES 已完成，LDLT与ILU0/IC0已有原接口，继续同合同消费者与规模验收。
 5. 建立自动微分并接入草图、装配、机构和曲面求解。稀疏前向内核已完成，下一步泛化领域残差标量并逐层接入。
 6. 统一 `rcmg-optim` 的 Newton、Dog-Leg、LM、线搜索和信赖域接口。
-7. 建立 ODE/DAE 与事件系统，替换领域层私有时间积分。RK45 与事件内核已完成，继续 BDF/DAE 和机构动力迁移。
+7. 建立 ODE/DAE 与事件系统，替换领域层私有时间积分。RK45事件与BDF/DAE已有，继续机构动力迁移及实际刚性/长期负载验收。
 8. 持续迁移 CAD、碰撞、曲线和曲面中的重复数学实现。
 
 ## 6. 防碎片化门禁
@@ -260,3 +262,65 @@ CAD tree.rs先按依赖图、作者树、重算和测试职责拆分，原公开
 对标 OCCT 时重点验证精度上下文、解析几何、变换、曲线曲面和拓扑稳定性；对标 CGAL 时重点验证认证谓词、精确构造、退化处理和算法前置条件；对标成熟线性代数库时验证分解残差、秩、条件数和性能。RCMG 不复制其 API，而是建立可验证的 Rust 类型安全接口。
 
 2026-10-24 ALG04/05有限接续：原排列完整区间退化端口与正权NURBS借用活动控制界接真实CAD消费者，Line/EFT与原Arc端点政策复用；原根/所有权校验扩展嵌套v2。旧CAD basis/求值重复、一般曲线认证、求交/积分及复杂度仍未迁移/未达标，不关闭整族；[真实验收](../process/reviews/DIRECT_MODEL_SOURCE_ROOTS_2026-10-24.md)。
+
+
+<a id="mainstream-contract-design"></a>
+
+## 8. 主流能力核查与公共接口设计（2026-12-07）
+
+本节延续原分类与唯一Owner规范，不建立另一套数学框架。此快照**先完成审查及框架/接口设计，不包含缺失算法正文**。用户随后授权按收益进入算法与demo同步实现，执行顺序记录于同一机器清单；每片验收后更新状态，不据接口名登记算法可用。冻结的AD接口和Polygon首稿仍是候选。
+
+[主流审查与11组合同](docs/architecture/mainstream-audit.md)由[同一机器清单](docs/architecture/mainstream-audit.json)投影。清单按CGAL、libigl、Open3D、VTK、cga.js及相关论文反向核对当前源代码，区分实现、部分、候选、占位与未定位。它不等于逐函数证明，不把论文替代后端数当强制缺口数；本节负责规范边界，具体事实与设计字段只维护于清单。
+
+### 8.1 依赖和数据关系
+
+```text
+Traits / SIMD → Core数学数据；Traits / Core / Scalar → Linalg与Geometry
+Geometry纯原语/距离协议 → Curve / Surface / Spatial的实现
+Geometry / Spatial / Linalg → Mesh计算与规范网格
+Curve / Surface / Mesh / Spatial → Topo材料域与精确拓扑
+Mesh / Topo / Spatial / Geometry → Algo复合计算（DT/Voronoi、模型→SDF）
+通用数值/几何/约束 → CAD、Game、AI、Physics、Robot等专有数学
+原RCMG结果 → Xor作者 / ECS / 资源 / 设备 / 交互适配
+```
+
+箭头表达被复用到消费者，不是允许任意跨层依赖。当前Cargo normal依赖声明（含可选、排除dev）及本设计拟增关系记录于同一JSON，并检查无环。特别禁止Core→Calculus、Geometry→Spatial/Mesh、Mesh→Topo/AI、Constraints→CAD：
+
+- Geometry的距离/追踪只接收低层数学数据或静态采样回调，不能为用BVH而反向依赖Spatial。模型到SDF的构建由Algo组合Mesh/Topo/Spatial；Geometry只算原距离、符号与追踪。
+- Mesh重建接收原坐标/法向借用；AI负责准备数据和调用，不让Mesh依赖AI的点云对象。需Topo语义的复合事务放到Algo或更高Owner，不令Mesh反向依赖Topo。
+- CAD提供残差/状态投影，Constraints/Optim/Calculus只接数学合同，不能读取CAD作者、Xor文档或UI。Renderer/XSL的设备、Shader/PSO和帧图仍归原渲染Owner，不搬入数学库。
+
+### 8.2 规范数据优先
+
+1. 坐标、变换、矩阵、曲线/曲面、半边/索引网格、体场及身份首先复用原Owner。原`Polygon2`当前只有f32单环；设计是在原类型扩展`T=f32`并由Topo组合多材料/孔环，不再定义另一份Loop坐标模型。原`IndexedTriangleMesh`当前f32，必要f64/借用能力先扩展原类型，不默默窄化，也不为同一算法各建一套Mesh。
+2. 复用原`GenerationalHandle/ScopedGenerationalHandle`和`RevisionId`。算法局部索引绑定同一输入快照，不当作永久作者ID；重复点保完整来源cohort，生成结果保原边参数、面/单元来源与old→new映射。
+3. 原`ScalarGrid`是借用视图，SparseVoxelField/SVO拥有相应存储，不另起体素仓库。若采样有效性/符号/梯度等纯数据需要低层共享，扩展并归集原样本合同到Geometry；Spatial复用，不能在Geometry反向引用Spatial类型或复制同义Sample。
+4. 数值和单位按字段定义：Xor位置/距离m、面积m²、体积m³，角rad，时间s，质量kg；参数/权重/法向等无量纲。光线`p(t)=o+d*t`中，只有单位方向时t才是世界长度；相机DIP→世界容差仍在原产品边界。统计/数值张量不强行假定都是长度。
+5. 不承诺Rust结构体序列化ABI；存档/协议由原边界带版本。预览API归集时同步实际消费者/脚本/CLI/MCP/绑定和示例，迁移完成后撤去无用旧导出，不能无限累积兼容包。
+
+### 8.3 接口和结果语义
+
+每个检查项已关联11组原Owner合同之一，包含输入、结果、原数据复用、单位/合法域、寿命、预算/取消和平台边界。具体设计入口名称不是已新增函数；不为证明框架存在加入`todo!`、`unimplemented!`或空/成功替身。
+
+- 数值/AD继续复用原`DifferentiableScalar`、Dual和稀疏导数。Core只依赖纯Traits。非Copy标量不能因接口泛化而复制整份控制网；借用描述符与原变量切片，明确字段槽、冻结字段和原生参数。参数一二阶Jet与控制变量Jacobian/Hessian不同；数值差分必须显式报告，不能默认伪装解析导数。
+- 多边形输出是有面积的正规材料集；合法空集、仅点/边接触与算法失败分开。填充规则、孔方向、任意工作平面、连接/端帽及内缩消失/分裂/合并明确。布尔共用Topo重建，不在偏移、Voronoi或宿主里复制另一个裁剪器。
+- DT/Voronoi使用同一站点快照、三角/半边邻接及对偶关系。有限边与无界射线分型，不用巨大包围盒伪装无界；不jitter作者点。共线/共圆/重复点、零长对偶边与ID映射明确；CDT不是一般欧氏Voronoi。Spade只是既有后端，不公开其句柄作为RCMG身份。
+- SDF图元/组合、模型距离构建、体积积分和sphere tracing是不同合同。未采样或符号未知不能当0；安全步长需要可信距离下界/Lipschitz条件。追踪结果区分Hit、Miss、Unresolved与错误/取消，耗尽不能冒充未命中。
+- 经典MC、歧义正确MC、DC、DMC、Surface Nets及多标签/LOD转接分别声明保证。共用场采样和Mesh结果，不为每篇论文造新trait；QEF复用Linalg。输出f32的现实现不可宣称f64薄特征保真或精确BRep，未知/缺邻块不能假装无裂缝。
+- 网格算子、连续测地、参数化/Atlas、形变/重建分别有边界/约束和属性映射。边图最短路不是连续曲面距离，点列参数化不是网格UV，控制点位移不是严格等距曲面，半径族点采样不是完整变半径实体圆角。
+
+### 8.4 所有权、错误、预算与效率
+
+默认流程为借用输入→准入/计划→计算→checked结果→宿主提交。只在接口声明允许时原地修改；否则失败保输入和旧缓存。异步任务沿原Arc快照及修订维持寿命，算法不持有App/ECS/作者服务。
+
+复用各Owner现有`limits`和`FnMut(usize) -> Result<(), E>`工作/取消模式，不再制造万能Algorithm或JSON执行器。计费单位按操作解释，覆盖真正昂贵的谓词、曲线/场求值、细分和暂存；容量乘加checked。批量接口、迭代器/视图、工作区和缓存版本优先，按真实规模测建立/查询/更新、峰值内存与p95/长尾，不能用外层循环次数声称全部成本受控。
+
+错误保留Owner语义。非法输入、容量、数值/不支持域、未解决和取消不能合成空结果；普通合法空集/无命中也不能误报错误。旧Euler假修改、GJK耗尽返回false、Sobol用Halton、NDT/另一ICP返回初值等列为P0；本轮不将这些既有公共入口当新框架的正确后端。
+
+### 8.5 宿主、语言与交付
+
+Xor保留资源/设备、作者/实例/权限/历史、ECS/Actor、交互和命令装配。RCMG定义数据和计算；高层不能复制内核、偷偷改变单位/输入域，或以一次数据映射造同义公共模型。CPU采样闭包不会自动成为GPU Shader；GPU由原后端实现同一ABI/数值合同，并独立测量与验收。
+
+Rust、WASM/TS和Python映射同一checked入口。索引宽度、数组布局、借用寿命及内存增长边界明确；u64身份用BigInt或十进制串，不能通过JS Number丢位。`runExample`的JSON接口不是每个算法都已有强类型TS API。设计/候选只登记Planned/不可用，不导出假成功函数或宣称绑定完成。
+
+下一阶段按原P0和依赖顺序处理，不按用户临时举例重复造核；每个有限节点同步独立oracle、实际消费者、原生/WASM、可调示例/种子、复制代码和同负载性能。Git、CI、Pages与注册包分别签收，Renderer/UI固定同一RCMG完整Git身份。完成设计不等于算法已补齐，现有108项状态仍以清单为准。

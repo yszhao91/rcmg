@@ -18,6 +18,9 @@
 #![allow(clippy::assign_op_pattern)]
 
 mod derivative;
+mod evaluation;
+pub(crate) use derivative::jet_parts as rational_jet;
+pub(crate) use evaluation::evaluate as evaluate_rational;
 mod interval;
 pub(crate) use derivative::polynomial as polynomial_derivative;
 pub use interval::{interval_control_bounds, interval_evaluation_bounds};
@@ -131,26 +134,17 @@ impl<T: FloatScalar> NurbsCurve<T> {
     ///
     /// # 参数
     ///
-    /// - `t`: 参数值，范围 [knots[p], knots[n]]
+    /// - `t`: 参数值，范围 `[knots[p], knots[n]]`
     ///
     /// 齐次权重统一缩放不改变结果；权重分母必须非零，极点不回退为控制点。
     pub fn evaluate(&self, t: T) -> XYZ<T> {
-        let span =
-            crate::spline_basis::knot_span(self.control_points.len(), self.degree, &self.knots, t);
-        let basis = crate::spline_basis::local_basis(span, self.degree, &self.knots, t);
-        let first = span - self.degree;
-        let scale = self.weights[first..=span]
-            .iter()
-            .fold(T::zero(), |m, &w| m.max(w.abs()));
-        let mut numerator = XYZ::new(T::zero(), T::zero(), T::zero());
-        let mut denominator = T::zero();
-        for (local, value) in basis.into_iter().enumerate() {
-            let index = first + local;
-            let weighted_basis = value * (self.weights[index] / scale);
-            numerator = numerator + self.control_points[index] * weighted_basis;
-            denominator = denominator + weighted_basis;
-        }
-        numerator / denominator
+        evaluation::evaluate(
+            &self.control_points,
+            &self.weights,
+            &self.knots,
+            self.degree,
+            t,
+        )
     }
 
     /// 计算 k 阶导数

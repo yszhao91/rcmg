@@ -97,7 +97,8 @@ export function createThreeView(canvas, host, upAxis='y', viewFrame) {
         scene.add(new AmbientLight(0xffffff,1.7));
         const light=new DirectionalLight(0xffffff,2);light.position.set(2,4,6);scene.add(light);
       }
-      scene.add(new AxesHelper(0.35));
+      // 三维方向辅助不作为二维算法数据，避免其颜色被误读为计算结果曲线。
+      if (dimension === 3) scene.add(new AxesHelper(0.35));
       canvas.dataset.objects = String(scene.children.length);
       resize();if(!preserveView)reset();frameKey=data.frameKey;
     },

@@ -55,6 +55,9 @@ pub trait Scalar:
     /// 从 f32 转换（用于常量）
     fn from_f32(v: f32) -> Self;
 
+    /// 从原生f64构造；等同对应Rust标量转换，不先经过f32，也不承诺无损窄化。
+    fn from_f64(v: f64) -> Self;
+
     /// 绝对值
     fn abs(self) -> Self;
 
@@ -73,7 +76,31 @@ pub trait Scalar:
 /// 浮点数标量（支持超越函数）
 ///
 /// 浮点数类型（f32, f64）需要实现此 trait。
-pub trait FloatScalar: Scalar + rcmg_traits::FloatConstants {
+pub trait FloatScalar:
+    SignedScalar
+    + rcmg_traits::FloatConstants
+    + core::ops::Rem<Output = Self>
+    + core::ops::Neg<Output = Self>
+{
+    /// 原生尾数有效位数，用于明确数值后端的精度合同。
+    const MANTISSA_DIGITS: u32;
+    /// 1附近相邻可表示数的间距，不是世界长度容差。
+    const EPSILON: Self;
+
+    /// 原生双曲正弦。
+    fn sinh(self) -> Self;
+    /// 原生双曲余弦。
+    fn cosh(self) -> Self;
+    /// 与原生浮点相同的欧几里得余数；舍入结果可能等于模数绝对值。
+    fn rem_euclid(self, modulus: Self) -> Self {
+        let remainder = self % modulus;
+        if remainder < Self::ZERO {
+            remainder + modulus.abs()
+        } else {
+            remainder
+        }
+    }
+
     /// 平方根
     fn sqrt(self) -> Self;
 

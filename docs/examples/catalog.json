@@ -275,7 +275,8 @@
         "web-bezier",
         "showcase-polyline-stationing",
         "showcase-curve-segment",
-        "showcase-analytic-precision"
+        "showcase-analytic-precision",
+        "showcase-parametric-native"
       ],
       "gap": "仅所列入口的有限合同；源码/原生/WASM/网页验收分别记录，不表示该库全部算法已展示。",
       "scope": "代表性公开入口导航，不是逐函数能力认证或完整性声明"
@@ -14317,124 +14318,54 @@
             "mode": "external",
             "curve": "bezier",
             "continuity": "G1",
-            "alignment": "same"
+            "alignment": "same",
+            "fraction": 0.4,
+            "solve_for": "point"
           },
-          "line": {
+          "unclamped-end": {
             "scale": 1,
             "perturbation": 0.15,
             "angle": 0.8,
             "iterations": 200,
-            "method": "auto",
+            "method": "newton",
             "branch": "minor",
             "side": "left",
             "mode": "external",
-            "curve": "line",
+            "curve": "bspline-open",
             "continuity": "G1",
-            "alignment": "same"
+            "alignment": "same",
+            "fraction": 1,
+            "solve_for": "parameter"
           },
-          "circle": {
+          "nonuniform-repeated-knot": {
             "scale": 1,
             "perturbation": 0.15,
             "angle": 0.8,
             "iterations": 200,
-            "method": "auto",
+            "method": "newton",
             "branch": "minor",
             "side": "left",
             "mode": "external",
-            "curve": "circle",
+            "curve": "bspline-repeated",
             "continuity": "G1",
-            "alignment": "same"
+            "alignment": "same",
+            "fraction": 0.37,
+            "solve_for": "parameter"
           },
-          "arc": {
+          "active-span-64-controls": {
             "scale": 1,
             "perturbation": 0.15,
             "angle": 0.8,
             "iterations": 200,
-            "method": "auto",
+            "method": "newton",
             "branch": "minor",
             "side": "left",
             "mode": "external",
-            "curve": "arc",
+            "curve": "bspline-large",
             "continuity": "G1",
-            "alignment": "same"
-          },
-          "parabola": {
-            "scale": 1,
-            "perturbation": 0.15,
-            "angle": 0.8,
-            "iterations": 200,
-            "method": "auto",
-            "branch": "minor",
-            "side": "left",
-            "mode": "external",
-            "curve": "parabola",
-            "continuity": "G1",
-            "alignment": "same"
-          },
-          "hyperbola": {
-            "scale": 1,
-            "perturbation": 0.15,
-            "angle": 0.8,
-            "iterations": 200,
-            "method": "auto",
-            "branch": "minor",
-            "side": "left",
-            "mode": "external",
-            "curve": "hyperbola",
-            "continuity": "G1",
-            "alignment": "same"
-          },
-          "rational": {
-            "scale": 1,
-            "perturbation": 0.15,
-            "angle": 0.8,
-            "iterations": 200,
-            "method": "auto",
-            "branch": "minor",
-            "side": "left",
-            "mode": "external",
-            "curve": "rational",
-            "continuity": "G1",
-            "alignment": "same"
-          },
-          "ellipse": {
-            "scale": 1,
-            "perturbation": 0.15,
-            "angle": 0.8,
-            "iterations": 200,
-            "method": "auto",
-            "branch": "minor",
-            "side": "left",
-            "mode": "external",
-            "curve": "ellipse",
-            "continuity": "G1",
-            "alignment": "same"
-          },
-          "elliptic-arc": {
-            "scale": 1,
-            "perturbation": 0.15,
-            "angle": 0.8,
-            "iterations": 200,
-            "method": "auto",
-            "branch": "minor",
-            "side": "left",
-            "mode": "external",
-            "curve": "elliptic-arc",
-            "continuity": "G1",
-            "alignment": "same"
-          },
-          "bspline": {
-            "scale": 1,
-            "perturbation": 0.15,
-            "angle": 0.8,
-            "iterations": 200,
-            "method": "auto",
-            "branch": "minor",
-            "side": "left",
-            "mode": "external",
-            "curve": "bspline",
-            "continuity": "G1",
-            "alignment": "same"
+            "alignment": "same",
+            "fraction": 0.63,
+            "solve_for": "parameter"
           }
         }
       },
@@ -14452,6 +14383,10 @@
         {
           "root": "rcmg",
           "path": "crates/rcmg-cad/src/constraints/types/constraint.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-curve/src/spline_basis.rs"
         }
       ],
       "rustdoc_paths": [
@@ -19176,6 +19111,129 @@
         "core/trait.FloatConstants.html",
         "geometry/curve/arc/struct.CircleArc.html",
         "geometry/curve/jet/struct.CurveJet.html"
+      ],
+      "navigation_group": "numerics"
+    },
+    {
+      "id": "showcase-parametric-native",
+      "title": "十种曲线：原生 f64 与精度损失",
+      "category": "geometry",
+      "kind": "web_lab",
+      "source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/cases/parametric_native.rs"
+      },
+      "source_present": true,
+      "entry_selector": "parametric-native",
+      "modules": [
+        "rcmg-curve"
+      ],
+      "support_modules": [
+        "rcmg-core"
+      ],
+      "visual_url": "labs.html#showcase-parametric-native",
+      "checks": {
+        "rust_compile": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "原生f64节点开发中；此新入口不继承旧例的运行或线上结果。 / New native f64 consumer; not inherited from another example."
+        },
+        "rust_native": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "原生f64节点开发中；此新入口不继承旧例的运行或线上结果。 / New native f64 consumer; not inherited from another example."
+        },
+        "wasm_compile": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "原生f64节点开发中；此新入口不继承旧例的运行或线上结果。 / New native f64 consumer; not inherited from another example."
+        },
+        "wasm_run": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "原生f64节点开发中；此新入口不继承旧例的运行或线上结果。 / New native f64 consumer; not inherited from another example."
+        },
+        "visual_interaction": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "原生f64节点开发中；此新入口不继承旧例的运行或线上结果。 / New native f64 consumer; not inherited from another example."
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "原生f64节点开发中；此新入口不继承旧例的运行或线上结果。 / New native f64 consumer; not inherited from another example."
+        }
+      },
+      "description": "选择曲线族，移动世界原点并改变尺寸，观察原生 f64 曲线、采样点和切向，以及显式窄化 f32 后的变化。 / Choose a curve, world origin and size; compare native f64 with explicit f32 narrowing.",
+      "units": "位置和长度 m，圆/椭圆参数 rad，其余按原生参数域；权重无量纲。 / m, native parameter domain, dimensionless weights.",
+      "web_adaptation": "只将绘图转换为局部坐标并除以名义尺度；回执保留原世界 m 值。 / Display-only local normalization; receipts retain world values.",
+      "capability_ids": [
+        "Curves"
+      ],
+      "runtime": {
+        "kind": "showcase",
+        "case_id": "parametric-native",
+        "presets": {
+          "大原点直线 / Large-origin line": {
+            "family": "line",
+            "origin_m": 16777216,
+            "scale_m": 0.125,
+            "fraction": 0.5,
+            "weight": 2,
+            "segments": 48
+          },
+          "窄化退化 / Degenerate f32 circle": {
+            "family": "circle",
+            "origin_m": 16777216,
+            "scale_m": 0.125,
+            "fraction": 0.5,
+            "weight": 2,
+            "segments": 48
+          },
+          "有理样条 / Native-knot NURBS": {
+            "family": "bspline",
+            "origin_m": 16777216,
+            "scale_m": 0.125,
+            "fraction": 0.5,
+            "weight": 2,
+            "segments": 48
+          },
+          "微小圆弧 / Tiny arc": {
+            "family": "circular-arc",
+            "origin_m": 0,
+            "scale_m": 1e-08,
+            "fraction": 0.25,
+            "weight": 1,
+            "segments": 48
+          }
+        }
+      },
+      "rust_command": "cargo run --manifest-path examples/showcase/Cargo.toml --bin rcmg-showcase-cli -- parametric-native '<JSON>'",
+      "title_en": "Ten curves: native f64 and precision loss",
+      "binding_source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/runtime.rs"
+      },
+      "kernel_sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-curve/src/parametric/definition.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-curve/src/parametric/evaluation.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-curve/src/nurbs/derivative.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-curve/src/operations/adapters.rs"
+        }
+      ],
+      "rustdoc_paths": [
+        "geometry/curve/enum.ParametricCurve.html"
       ],
       "navigation_group": "numerics"
     }

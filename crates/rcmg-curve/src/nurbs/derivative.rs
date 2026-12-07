@@ -4,6 +4,7 @@ use alloc::vec::Vec;
 use rcmg_core::{FloatScalar, XYZ};
 
 use super::NurbsCurve;
+mod quotient;
 use crate::spline_basis::{knot_span, local_basis};
 
 #[derive(Clone, Copy)]
@@ -17,25 +18,37 @@ pub(super) fn evaluate<T: FloatScalar>(
     parameter: T,
     order: usize,
 ) -> XYZ<T> {
-    let homogeneous = homogeneous_derivatives(curve, parameter, order.min(curve.degree()));
-    let denominator = homogeneous[0].weight;
-    // 有理商的高阶导数不受齐次多项式次数限制；只保最近p+1阶，空间不随order增长。
-    let slots = homogeneous.len();
-    let mut rational = alloc::vec![XYZ::ZERO; slots];
-    rational[0] = homogeneous[0].numerator / denominator;
-    for derivative_order in 1..=order {
-        let mut numerator = homogeneous
-            .get(derivative_order)
-            .map_or(XYZ::ZERO, |v| v.numerator);
-        for weight_order in 1..=derivative_order.min(curve.degree()) {
-            let coefficient = binomial::<T>(derivative_order, weight_order);
-            numerator = numerator
-                - rational[(derivative_order - weight_order) % slots]
-                    * (coefficient * homogeneous[weight_order].weight);
-        }
-        rational[derivative_order % slots] = numerator / denominator;
+    let (origin, homogeneous) = homogeneous_derivatives(
+        curve.control_points(),
+        curve.weights(),
+        curve.knots(),
+        curve.degree(),
+        parameter,
+        order.min(curve.degree()),
+    );
+    let derivative = quotient::derivative(&homogeneous, order);
+    if order == 0 && T::MANTISSA_DIGITS > f32::MANTISSA_DIGITS {
+        derivative + origin
+    } else {
+        derivative
     }
-    rational[order % slots]
+}
+
+/// 同一次齐次导数计算产生原生位置、一阶及二阶Jet。
+pub(crate) fn jet_parts<T: FloatScalar>(
+    points: &[XYZ<T>],
+    weights: &[T],
+    knots: &[T],
+    degree: usize,
+    parameter: T,
+) -> crate::CurveJet<T> {
+    let (origin, homogeneous) =
+        homogeneous_derivatives(points, weights, knots, degree, parameter, degree.min(2));
+    let mut jet = quotient::jet(&homogeneous);
+    if T::MANTISSA_DIGITS > f32::MANTISSA_DIGITS {
+        jet.point = jet.point + origin;
+    }
+    jet
 }
 
 pub(super) fn regular_tangent<T: FloatScalar>(curve: &NurbsCurve<T>, parameter: T) -> XYZ<T> {
@@ -62,32 +75,39 @@ pub(super) fn regular_tangent<T: FloatScalar>(curve: &NurbsCurve<T>, parameter: 
 }
 
 fn homogeneous_derivatives<T: FloatScalar>(
-    curve: &NurbsCurve<T>,
+    points: &[XYZ<T>],
+    weights: &[T],
+    knots: &[T],
+    degree: usize,
     parameter: T,
     order: usize,
-) -> Vec<HomogeneousPoint<T>> {
+) -> (XYZ<T>, Vec<HomogeneousPoint<T>>) {
     // 非零基仅涉及当前span的p+1点；远端权重不得改变本地齐次尺度。
-    let degree = curve.degree();
-    let span = knot_span(
-        curve.control_points().len(),
-        degree,
-        curve.knots(),
-        parameter,
-    );
+    let span = knot_span(points.len(), degree, knots, parameter);
     let first = span - degree;
-    let weights = &curve.weights()[first..=span];
-    let knots = &curve.knots()[first..=span + degree + 1];
+    let high_precision = T::MANTISSA_DIGITS > f32::MANTISSA_DIGITS;
+    let basis = local_basis(span, degree, knots, parameter);
+    let weights = &weights[first..=span];
+    let knots = &knots[first..=span + degree + 1];
     let scale = weights.iter().fold(T::zero(), |m, &w| m.max(w.abs()));
-    let controls = curve.control_points()[first..=span]
+    let origin = super::evaluation::active_origin(&points[first..=span], weights, &basis, scale);
+    let controls = points[first..=span]
         .iter()
         .copied()
         .zip(weights.iter().copied())
         .map(|(point, weight)| HomogeneousPoint {
-            numerator: point * (weight / scale),
+            numerator: (if high_precision {
+                point - origin
+            } else {
+                point
+            }) * (weight / scale),
             weight: weight / scale,
         })
         .collect::<Vec<_>>();
-    derivatives(controls, knots, degree, parameter, order)
+    (
+        origin,
+        derivatives(controls, knots, degree, parameter, order, Some(&basis)),
+    )
 }
 
 /// 普通B样条是单位权重特例，复用同一导数控制点与节点裁剪。
@@ -105,7 +125,7 @@ pub(crate) fn polynomial<T: FloatScalar>(
             weight: T::one(),
         })
         .collect();
-    derivatives(controls, knots, degree, parameter, order)[order].numerator
+    derivatives(controls, knots, degree, parameter, order, None)[order].numerator
 }
 
 fn derivatives<T: FloatScalar>(
@@ -114,10 +134,18 @@ fn derivatives<T: FloatScalar>(
     mut degree: usize,
     parameter: T,
     order: usize,
+    first_basis: Option<&[T]>,
 ) -> Vec<HomogeneousPoint<T>> {
     let mut derivatives = Vec::with_capacity(order + 1);
     for derivative_order in 0..=order {
-        derivatives.push(evaluate_bspline(&controls, knots, degree, parameter));
+        derivatives.push(if derivative_order == 0 {
+            first_basis.map_or_else(
+                || evaluate_bspline(&controls, knots, degree, parameter),
+                |basis| accumulate(&controls, basis),
+            )
+        } else {
+            evaluate_bspline(&controls, knots, degree, parameter)
+        });
         if derivative_order == order {
             break;
         }
@@ -133,7 +161,7 @@ fn derivative_controls<T: FloatScalar>(
     knots: &[T],
     degree: usize,
 ) -> Vec<HomogeneousPoint<T>> {
-    let factor = T::from_f32(degree as f32);
+    let factor = T::from_f64(degree as f64);
     controls
         .windows(2)
         .enumerate()
@@ -162,23 +190,21 @@ fn evaluate_bspline<T: FloatScalar>(
     let span = knot_span(controls.len(), degree, knots, parameter);
     let basis = local_basis(span, degree, knots, parameter);
     let first = span - degree;
-    basis.into_iter().enumerate().fold(
+    accumulate(&controls[first..], &basis)
+}
+
+fn accumulate<T: FloatScalar>(
+    controls: &[HomogeneousPoint<T>],
+    basis: &[T],
+) -> HomogeneousPoint<T> {
+    basis.iter().copied().enumerate().fold(
         HomogeneousPoint {
             numerator: XYZ::ZERO,
             weight: T::zero(),
         },
         |sum, (local, value)| HomogeneousPoint {
-            numerator: sum.numerator + controls[first + local].numerator * value,
-            weight: sum.weight + controls[first + local].weight * value,
+            numerator: sum.numerator + controls[local].numerator * value,
+            weight: sum.weight + controls[local].weight * value,
         },
     )
-}
-
-fn binomial<T: FloatScalar>(n: usize, k: usize) -> T {
-    let reduced = k.min(n - k);
-    let mut value = T::one();
-    for index in 1..=reduced {
-        value = value * T::from_f32((n - (index - 1)) as f32) / T::from_f32(index as f32);
-    }
-    value
 }

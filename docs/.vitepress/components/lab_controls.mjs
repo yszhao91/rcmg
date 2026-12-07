@@ -13,9 +13,17 @@ const controls = [
   select('method','求解方法 / Solver',['auto','lm','dogleg','gauss-newton','newton','gradient']),
   select('branch','角度分支 / Branch',['minor','reflex','ccw','cw']),
   select('continuity','连续性 / Continuity',['G0','G1','G2']),
+  select('curve','曲线表示 / Curve',['line','circle','arc','parabola','hyperbola','rational','ellipse','elliptic-arc','bezier','bspline','bspline-open','bspline-repeated','bspline-large']),
+  {...number('fraction','域内相对位置 / Fraction',0,1,.01),type:'range'},
+  select('solve_for','求解对象 / Solve for',['point','parameter']),
 ];
 export function inputControls(experiment, input) {
   const id = experiment.entry?.runtime?.case_id || experiment.id;
+  if(id==='parametric-native')return [
+    select('family','曲线族 / Curve',['line','circle','circular-arc','parabola','hyperbola','rational-quadratic','ellipse','elliptic-arc','bezier','bspline']),
+    number('origin_m','世界 X 原点 m / X origin',-1e9,1e9,.125),number('scale_m','特征尺寸 m / Size',1e-8,1e4,.0001),
+    {...number('fraction','域内相对位置 / Fraction',0,1,.01),type:'range'},
+    ...(['bspline','rational-quadratic'].includes(input.family)?[number('weight','中间权重 / Weight',.01,10,.05)]:[])];
   if(id==='project-parametric-plate')return [number('width_m','底板宽 m / Width',.4,2,.01),number('height_m','底板高 m / Height',.3,1.5,.01),
     number('thickness_m','厚度 m / Thickness',.01,.1,.001),number('slot_count','加工槽数 / Slots',1,4,1),
     number('border_fraction','边框比例 / Border',.1,.25,.01),number('slot_width_fraction','槽宽比例 / Slot width',.03,.08,.01)];
@@ -34,6 +42,7 @@ export function inputControls(experiment, input) {
     && (control.key !== 'relation' || id === 'boolean-exact-relations')
     && (control.key !== 'branch' || /(?:^|-)angle(?:-|$)|-arc-/.test(id))
     && (control.key !== 'continuity' || id === 'constraint-curve-continuity')
+    && (!['curve','fraction','solve_for'].includes(control.key) || id === 'constraint-point-on-curve')
     && (control.key !== 'distance' || ['model-line-loop','model-patch-pull','model-scene-scope'].includes(id)))
     .map(control => control.key==='scale' && id==='constraint-system-rectangle' ? {...control,label:'初值尺度 / Initial scale'}
       : control.key==='angle' && id==='boolean-exact-rotated' ? {...control,max:1}

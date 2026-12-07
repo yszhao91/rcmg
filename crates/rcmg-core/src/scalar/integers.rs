@@ -17,6 +17,11 @@ macro_rules! impl_scalar_int {
             }
 
             #[inline]
+            fn from_f64(v: f64) -> Self {
+                v as $t
+            }
+
+            #[inline]
             fn abs(self) -> Self {
                 <$t>::abs(self)
             }
@@ -59,6 +64,11 @@ macro_rules! impl_scalar_uint {
 
             #[inline]
             fn from_f32(v: f32) -> Self {
+                v as $t
+            }
+
+            #[inline]
+            fn from_f64(v: f64) -> Self {
                 v as $t
             }
 

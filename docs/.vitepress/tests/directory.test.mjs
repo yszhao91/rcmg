@@ -4,7 +4,17 @@ import {readFile} from 'node:fs/promises';
 import {exampleDirectory} from '../components/example_directory.mjs';
 import {inputControls} from '../components/lab_controls.mjs';
 import {constraintObservations} from '../components/constraint_guides.mjs';
+import {labGuide} from '../components/lab_guides.mjs';
 const catalog=JSON.parse(await readFile(new URL('../../examples/catalog.json',import.meta.url),'utf8'));
+
+test('专用曲线说明不被通用约束说明覆盖',()=>{
+  const entry=catalog.examples.find(e=>e.id==='showcase-constraint-point-on-curve');
+  const guide=labGuide({entry});
+  assert.match(guide.observe,/parameter模式固定曲线和目标点/);
+  assert.match(guide.experiment,/bspline-repeated/);
+  const fallback=catalog.examples.find(e=>e.id==='showcase-constraint-parallel');
+  if(fallback) assert.match(labGuide({entry:fallback}).observe,/平行/);
+});
 test('50 种原生约束均有专属观察说明，组合系统不冒充单个约束',()=>{
   const entries=catalog.examples.filter(e=>e.constraint_variants?.length===1);
   const variants=new Set(entries.flatMap(e=>e.constraint_variants));

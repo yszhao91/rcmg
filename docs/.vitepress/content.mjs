@@ -10,6 +10,7 @@ export async function prepareContent(paths) {
     ['docs/modules/README.md', 'modules.md'],
     ['docs/START_HERE.md', 'start.md'],
     ['docs/EXAMPLE_DIRECTORY.md', 'examples.md'],
+    ['docs/architecture/mainstream-audit.md', 'capabilities.md'],
   ];
   const catalog = JSON.parse(await readFile(resolve(paths.docs, 'examples/catalog.json'), 'utf8'));
   for (const module of catalog.capability_groups) pages.push([module.module_doc, `reference/${module.id}.md`]);

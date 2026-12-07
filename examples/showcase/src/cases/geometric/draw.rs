@@ -228,5 +228,6 @@ pub fn constraints(
         for curve in curves {
             scene.lines.push(line(sample(&curve), color));
         }
+        super::draw_curve_probe::append(scene, entities, c, color);
     }
 }

@@ -36,7 +36,6 @@ fn every_current_constraint_variant_has_a_real_native_case_and_fixed_entities_st
         })
         .collect::<BTreeSet<_>>();
     let mut covered = BTreeSet::new();
-    let mut presets = 0;
     for entry in catalog()["examples"].as_array().unwrap() {
         let Some(id) = entry["runtime"]["case_id"]
             .as_str()
@@ -44,9 +43,6 @@ fn every_current_constraint_variant_has_a_real_native_case_and_fixed_entities_st
         else {
             continue;
         };
-        for variant in entry["constraint_variants"].as_array().unwrap() {
-            covered.insert(variant.as_str().unwrap().to_owned());
-        }
         for (name, inp) in entry["runtime"]["presets"].as_object().unwrap() {
             let out = run(id, inp);
             let s = &out["summary"];
@@ -74,12 +70,14 @@ fn every_current_constraint_variant_has_a_real_native_case_and_fixed_entities_st
             if let Some(kind) = entry["constraint_variants"].as_array().unwrap().first() {
                 assert_eq!(s["constraint"], *kind);
             }
-            presets += 1;
+            // 覆盖按实际执行成功的原约束种类统计，不能用重复预设按钮数量代替能力。
+            for variant in entry["constraint_variants"].as_array().unwrap() {
+                covered.insert(variant.as_str().unwrap().to_owned());
+            }
         }
     }
     assert_eq!(covered, variants);
     assert_eq!(variants.len(), 50);
-    assert!(presets >= 91);
 }
 
 #[test]

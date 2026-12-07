@@ -40,7 +40,7 @@ use rcmg_core::FloatScalar;
 #[derive(Debug, Clone)]
 pub struct NumericalJacobian<T: FloatScalar, const M: usize, const N: usize> {
     /// 雅可比矩阵（M 行 N 列）
-    /// matrix[i][j] = ∂f_i/∂x_j
+    /// `matrix[i][j]` = ∂f_i/∂x_j
     matrix: [[T; N]; M],
 }
 
@@ -146,7 +146,7 @@ impl<T: FloatScalar, const M: usize, const N: usize> NumericalJacobian<T, M, N> 
 
     /// 获取雅可比矩阵
     ///
-    /// 返回 M×N 矩阵，其中 matrix[i][j] = ∂f_i/∂x_j
+    /// 返回 M×N 矩阵，其中 `matrix[i][j]` = ∂f_i/∂x_j
     #[inline]
     pub fn matrix(&self) -> &[[T; N]; M] {
         &self.matrix

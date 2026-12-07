@@ -2,10 +2,11 @@
 //!
 //! 提供离散几何表示：
 //! - 数据结构（半边结构、邻接表、索引网格）
-//! - 细分算法（Loop、Catmull-Clark、Doo-Sabin）
+//! - 已实现的Loop、Catmull-Clark及部分属性细分
 //! - 简化算法（二次误差度量、边折叠）
 //! - 平滑算法（拉普拉斯、双边滤波）
-//! - 查询操作（最近点、射线相交、测地距离）
+//! - 基本邻域与法向处理；几何查询复用Geometry/Spatial
+//! 通用连续测地、UV展开、重网格化和Doo-Sabin未由本包当前导出实现。
 
 #![cfg_attr(not(feature = "std"), no_std)]
 #![warn(missing_docs)]

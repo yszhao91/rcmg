@@ -9,7 +9,7 @@ use core::fmt;
 pub struct CatmullClarkAttributes {
     /// 每面一个离散材质编号；子面原样继承，None 表示没有此通道。
     pub face_materials: Option<Vec<u32>>,
-    /// 各 UV 通道按面顺序、面内顶点顺序扁平展开；允许超出 [0,1]。
+    /// 各 UV 通道按面顺序、面内顶点顺序扁平展开；允许超出 `[0,1]`。
     pub corner_uvs: Vec<Vec<[f32; 2]>>,
 }
 

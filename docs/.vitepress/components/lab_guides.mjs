@@ -2,6 +2,12 @@
 import {constraintObservations} from './constraint_guides.mjs';
 const guide = (question, observe, experiment) => ({ question, observe, experiment });
 const specific = {
+  'constraint-point-on-curve':guide('指定位置的点能否准确落回复杂样条？ / Constrain a point to a spline',
+    'point模式固定曲线和参数，只移动点；parameter模式固定曲线和目标点，反求原生参数，实际执行曲线AD。灰色为求解前，绿色为求解后；原始结果可查Jacobian/Hessian来源与降级次数。',
+    '选择 bspline-open 检查未夹持端点，bspline-repeated 检查非均匀重复节点，bspline-large 检查64控制点；fraction沿原生域定位，0/1为两端。对比point/parameter与Newton/自动方法，再按种子重放。'),
+  'parametric-native':guide('同一条曲线在大坐标、小尺寸下还能保留多少信息？ / Precision at world scale',
+    '绿线为原生 f64，橙线为显式窄化 f32，蓝线为采样点单位切向。图形仅转到局部坐标；展开结果看原世界 m 数值。橙线消失会说明窄化后结构已退化，不会偷偷修复输入。',
+    '先切换十种曲线，再改 origin_m、scale_m 与采样位置 fraction；BSpline 的原生域是 [2,5]。随机种子可重放；精度对比不代替独立正确性判定。'),
   'project-parametric-plate':guide('从尺寸设计到开槽加工，几何如何保持一致？ / From constrained design to machining',
     '先解算尺寸草图，再生成毛坯并逐次挖出长方形贯穿孔。布尔内核真正聚合共面分片，上下整面各自保留全部孔环；孔口、孔壁和外轮廓是真实拓扑边。默认三槽为18面、64边；共线边段仍保留身份，不额外焊接。',
     '改宽、高、厚度或槽数，重算后切换步骤，观察设计变化怎样传递到最终实体。'),
@@ -57,6 +63,7 @@ const family = {
 };
 export function labGuide(experiment) {
   const id = experiment.entry?.runtime?.case_id || experiment.id;
+  if (specific[id]) return specific[id];
   const variant=experiment.entry?.constraint_variants?.[0];
   if(!id.startsWith('constraint-system-') && variant && constraintObservations[variant]) return guide(
     `${experiment.title} / ${experiment.entry.title_en}`,constraintObservations[variant],
@@ -75,6 +82,12 @@ Object.assign(names,{trapezoid:'梯形积分 / Trapezoid',simpson:'Simpson 积�
   trapezoid_error:'梯形绝对误差 / Trapezoid error',simpson_error:'Simpson 绝对误差',gauss5_error:'Gauss 绝对误差',intervals:'分区数 / Intervals'});
 export function resultFacts(summary) {
   if (!summary) return [];
+  if(summary.precision==='native f64' && summary.f32_comparison)return [
+    {label:'曲线族 / Curve',value:summary.family},
+    {label:'尺寸 m / Size',value:summary.scale_m},
+    {label:'原生参数 / Parameter',value:summary.parameter},
+    {label:'f32 结构 / Structure',value:summary.f32_comparison.valid?'有效 / Valid':'窄化退化 / Degenerate'},
+    {label:'窄化坐标差 m / Difference',value:summary.f32_comparison.point_difference_m?.join(', ') || '—'}];
   if(summary.parameter_dof)return [
     {label:'剩余自由度 / DOF',value:summary.parameter_dof.remaining},
     {label:'迭代次数 / Iterations',value:summary.iterations},

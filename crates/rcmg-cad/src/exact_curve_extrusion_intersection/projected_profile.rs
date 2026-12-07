@@ -1,4 +1,4 @@
-//! 母线原数据到Curve<f64>的准备适配；热路径复用原泛型NURBS，不复制求值算法。
+//! 母线原数据到`Curve<f64>`的准备适配；热路径复用原泛型NURBS，不复制求值算法。
 use crate::{ExactFacePairIntersectionError, exact_surface_parameter::widen};
 use alloc::vec::Vec;
 #[cfg(not(feature = "std"))]

@@ -4,7 +4,7 @@ import re
 
 def validate_runtime(data, root):
     """只检查已声明入口与原分派的一致性，不从文件数量推断算法完成度。"""
-    source = (root / 'examples/showcase/src/cases/mod.rs').read_text(encoding='utf-8')
+    source = (root / 'examples/showcase/src/cases/routing.rs').read_text(encoding='utf-8')
     dispatched = set(re.findall(r'^\s*"([a-z0-9-]+)"\s*=>', source, re.M))
     configured = set()
     for entry in data['examples']:

@@ -42,7 +42,7 @@ impl PolygonBoundarySide {
     }
 }
 
-/// 原三角化的同次payload和边界来源；side[i]为与corner[i]相对的侧。
+/// 原三角化的同次payload和边界来源；`side[i]`为与`corner[i]`相对的侧。
 #[derive(Debug, Clone, PartialEq)]
 pub struct PolygonBoundaryTriangle<T> {
     /// 与旧入口完全同序的三个payload。

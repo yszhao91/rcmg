@@ -1,11 +1,13 @@
 //! 参数曲线约束的可微残差。
+use core::ops::{Add, Mul, Sub};
+use rcmg_core::XYZ;
 
 use alloc::vec::Vec;
 use rcmg_calculus::DifferentiableScalar;
 
 use super::{
     curve,
-    geometry::{EntityState, Vector3, normalize},
+    geometry::{EntityState, normalize},
 };
 use crate::constraints::solver::ConstraintError;
 use crate::constraints::types::{Constraint, ContinuityOrder, TangentAlignment};
@@ -22,7 +24,8 @@ pub(super) fn one<S: DifferentiableScalar>(
         } => view
             .point(*point)?
             .sub(curve::sample(view, *curve_id, *parameter)?.point)
-            .values(),
+            .into_iter()
+            .collect::<Vec<_>>(),
         Constraint::PointCurveDistance {
             point,
             curve: curve_id,
@@ -33,8 +36,8 @@ pub(super) fn one<S: DifferentiableScalar>(
             let delta = view.point(*point)?.sub(jet.point);
             let tangent = unit(jet.first)?;
             alloc::vec![
-                delta.length() - S::constant(f64::from(*target)),
-                delta.dot(&tangent)
+                delta.clone().length_squared().sqrt() - S::constant(f64::from(*target)),
+                delta.dot(tangent)
             ]
         }
         Constraint::CurveCoincident {
@@ -45,7 +48,8 @@ pub(super) fn one<S: DifferentiableScalar>(
         } => curve::sample(view, *curve_a, *parameter_a)?
             .point
             .sub(curve::sample(view, *curve_b, *parameter_b)?.point)
-            .values(),
+            .into_iter()
+            .collect::<Vec<_>>(),
         Constraint::CurveTangent {
             curve_a,
             parameter_a,
@@ -58,7 +62,7 @@ pub(super) fn one<S: DifferentiableScalar>(
             let b = curve::sample(view, *curve_b, *parameter_b)?;
             let mut values = tangent(a.first, b.first, *alignment)?;
             if *coincident {
-                values.extend(a.point.sub(b.point).values());
+                values.extend(a.point.sub(b.point));
             }
             values
         }
@@ -72,16 +76,12 @@ pub(super) fn one<S: DifferentiableScalar>(
         } => {
             let a = curve::sample(view, *curve_a, *parameter_a)?;
             let b = curve::sample(view, *curve_b, *parameter_b)?;
-            let mut values = a.point.sub(b.point).values();
+            let mut values = a.point.sub(b.point).into_iter().collect::<Vec<_>>();
             if matches!(order, ContinuityOrder::G1 | ContinuityOrder::G2) {
                 values.extend(tangent(a.first.clone(), b.first.clone(), *alignment)?);
             }
             if *order == ContinuityOrder::G2 {
-                values.extend(
-                    curvature(a.first, a.second)?
-                        .sub(curvature(b.first, b.second)?)
-                        .values(),
-                );
+                values.extend(curvature(a.first, a.second)?.sub(curvature(b.first, b.second)?));
             }
             values
         }
@@ -96,40 +96,42 @@ pub(super) fn one<S: DifferentiableScalar>(
         } => view
             .point(*point)?
             .sub(curve::control_point(view, *curve_id, *control)?)
-            .values(),
+            .into_iter()
+            .collect::<Vec<_>>(),
         _ => return Err(ConstraintError::InvalidConstraint("实体不是参数曲线约束")),
     })
 }
 
 fn tangent<S: DifferentiableScalar>(
-    first: Vector3<S>,
-    second: Vector3<S>,
+    first: XYZ<S>,
+    second: XYZ<S>,
     alignment: TangentAlignment,
 ) -> Result<Vec<S>, ConstraintError> {
     let first = unit(first)?;
     let second = unit(second)?;
     Ok(match alignment {
         // 与数值残差保持同一最小表达，防止闭合连续链的自动微分雅可比退化。
-        TangentAlignment::Any => first.cross(&second).values(),
-        TangentAlignment::Same => first.sub(second).values(),
-        TangentAlignment::Opposite => first.add(second).values(),
+        TangentAlignment::Any => first.cross(second).into_iter().collect::<Vec<_>>(),
+        TangentAlignment::Same => first.sub(second).into_iter().collect::<Vec<_>>(),
+        TangentAlignment::Opposite => first.add(second).into_iter().collect::<Vec<_>>(),
     })
 }
 fn curvature<S: DifferentiableScalar>(
-    first: Vector3<S>,
-    second: Vector3<S>,
-) -> Result<Vector3<S>, ConstraintError> {
-    let speed = first.dot(&first);
+    first: XYZ<S>,
+    second: XYZ<S>,
+) -> Result<XYZ<S>, ConstraintError> {
+    let speed = first.clone().length_squared();
     if speed.value() <= 1.0e-12 {
         return Err(ConstraintError::InvalidConstraint("曲线在约束参数处退化"));
     }
     Ok(first
-        .cross(&second)
-        .cross(&first)
-        .scale(S::constant(1.0) / (speed.clone() * speed)))
+        .clone()
+        .cross(second)
+        .cross(first)
+        .mul(S::constant(1.0) / (speed.clone() * speed)))
 }
-fn unit<S: DifferentiableScalar>(value: Vector3<S>) -> Result<Vector3<S>, ConstraintError> {
-    if value.length().value() <= 1.0e-8 {
+fn unit<S: DifferentiableScalar>(value: XYZ<S>) -> Result<XYZ<S>, ConstraintError> {
+    if value.clone().length_squared().sqrt().value() <= 1.0e-8 {
         Err(ConstraintError::InvalidConstraint(
             "曲线在约束参数处无有效切向",
         ))

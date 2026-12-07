@@ -26,6 +26,12 @@ export async function randomInput(id, seed, template) {
     return value;
   }
   switch (id) {
+    case 'parametric-native': {
+      value.family=['line','circle','circular-arc','parabola','hyperbola','rational-quadratic','ellipse','elliptic-arc','bezier','bspline'][integer(0,9)];
+      value.origin_m=integer(0,1)?16777216:real(-10,10);
+      value.scale_m=10**real(-5,3);value.fraction=real(.05,.95);
+      value.weight=real(.05,4);value.segments=integer(16,80);break;
+    }
     case 'analytic-precision': {
       value.precision=integer(0,1)?'f64':'f32';
       value.scale_m=10**real(-6,3);

@@ -41,7 +41,7 @@ pub struct DirectBodyPlanarEdgeParameter {
     pub plane_id: String,
     /// 首片仅Line；复用Face pcurve原数据类型，不创建假Face出现位置。
     pub geometry: DirectBodyPCurveGeometry,
-    /// 原Edge native trim，逐值保持；Source仍服从原Topo升序门，不重置[0,1]。
+    /// 原Edge native trim，逐值保持；Source仍服从原Topo升序门，不重置`[0,1]`。
     pub parameter_range: [f32; 2],
 }
 

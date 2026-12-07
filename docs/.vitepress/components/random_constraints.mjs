@@ -16,7 +16,11 @@ export function constraintInput(id, value, real, integer) {
   }
   if(id.includes('distance-points'))value.side=['left','right','unsigned'][integer(0,2)];
   if(id.includes('tangent'))value.mode=['external','internal'][integer(0,1)];
-  if(id==='constraint-point-on-curve')value.curve=['line','circle','arc','parabola','hyperbola','rational','ellipse','elliptic-arc','bezier','bspline'][integer(0,9)];
+  if(id==='constraint-point-on-curve') {
+    value.curve=['line','circle','arc','parabola','hyperbola','rational','ellipse','elliptic-arc','bezier','bspline','bspline-open','bspline-repeated','bspline-large'][integer(0,12)];
+    value.fraction=real(0,1);
+    value.solve_for=integer(0,1)?'parameter':'point';
+  }
   if(id==='constraint-curve-continuity')value.continuity=['G0','G1','G2'][integer(0,2)];
   if(id==='constraint-curve-continuity'||id==='constraint-curve-tangent')value.alignment=['same','opposite'][integer(0,1)];
   return value;

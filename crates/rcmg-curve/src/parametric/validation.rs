@@ -1,8 +1,8 @@
 //! 曲线数学结构准入；不引入求解器的m尺度门槛。
 use super::ParametricCurve;
-use rcmg_core::XYZ;
+use rcmg_core::{FloatScalar, XYZ};
 
-impl ParametricCurve {
+impl<T: FloatScalar> ParametricCurve<T> {
     /// 验证有限数据与原生参数域。允许常量线/Bezier及微小合法几何。
     ///
     /// 这是数学结构合同，不保证给定浮点范围内所有运算都无溢出，也不证明
@@ -51,8 +51,8 @@ impl ParametricCurve {
                 finite(*start)
                     && finite(*control)
                     && finite(*end)
-                    && weight.is_finite()
-                    && *weight > -1.0
+                    && crate::scalar::is_finite(*weight)
+                    && *weight > -T::ONE
             }
             Self::Ellipse {
                 center,
@@ -68,8 +68,8 @@ impl ParametricCurve {
                 ..
             } => {
                 axes(*center, *major, *minor)
-                    && start_angle.is_finite()
-                    && end_angle.is_finite()
+                    && crate::scalar::is_finite(*start_angle)
+                    && crate::scalar::is_finite(*end_angle)
                     && start_angle != end_angle
             }
             Self::Bezier { control_points } => {
@@ -91,8 +91,10 @@ impl ParametricCurve {
                         == Some(knots.len())
                     && weights.len() == control_points.len()
                     && control_points.iter().copied().all(finite)
-                    && weights.iter().all(|v| v.is_finite() && *v > 0.0)
-                    && knots.iter().all(|v| v.is_finite())
+                    && weights
+                        .iter()
+                        .all(|v| crate::scalar::is_finite(*v) && *v > T::ZERO)
+                    && knots.iter().all(|v| crate::scalar::is_finite(*v))
                     && knots.windows(2).all(|v| v[0] <= v[1])
                     && knots[*degree] < knots[control_points.len()]
             }
@@ -100,22 +102,24 @@ impl ParametricCurve {
     }
 }
 
-fn finite(value: XYZ<f32>) -> bool {
-    value.x.is_finite() && value.y.is_finite() && value.z.is_finite()
+fn finite<T: FloatScalar>(value: XYZ<T>) -> bool {
+    crate::scalar::is_finite(value.x)
+        && crate::scalar::is_finite(value.y)
+        && crate::scalar::is_finite(value.z)
 }
-fn range(start: f32, end: f32) -> bool {
-    start.is_finite() && end.is_finite() && start < end
+fn range<T: FloatScalar>(start: T, end: T) -> bool {
+    crate::scalar::is_finite(start) && crate::scalar::is_finite(end) && start < end
 }
-fn direction(value: XYZ<f32>) -> Option<XYZ<f32>> {
+fn direction<T: FloatScalar>(value: XYZ<T>) -> Option<XYZ<T>> {
     let scale = value.x.abs().max(value.y.abs()).max(value.z.abs());
-    (finite(value) && scale > 0.0).then(|| value / scale)
+    (finite(value) && scale > T::ZERO).then(|| value / scale)
 }
-fn axes(origin: XYZ<f32>, first: XYZ<f32>, second: XYZ<f32>) -> bool {
+fn axes<T: FloatScalar>(origin: XYZ<T>, first: XYZ<T>, second: XYZ<T>) -> bool {
     let (Some(a), Some(b)) = (direction(first), direction(second)) else {
         return false;
     };
     finite(origin) && a.cross(b) != XYZ::ZERO
 }
-fn circular(center: XYZ<f32>, rim: XYZ<f32>, normal: XYZ<f32>) -> bool {
+fn circular<T: FloatScalar>(center: XYZ<T>, rim: XYZ<T>, normal: XYZ<T>) -> bool {
     finite(center) && finite(rim) && axes(center, rim - center, normal)
 }

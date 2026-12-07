@@ -2,7 +2,8 @@ import {selectExample,openFilters} from './browser_select.mjs';
 // 原生步骤、空集、约束诊断与主题筛选的真实网页交互；不重做算法。
 import assert from 'node:assert/strict';
 import {resolve} from 'node:path';
-export async function checkGeometry({page,url,run,returned,pixels,output}){
+export async function checkGeometry(context){
+  const {page,url,run,returned,pixels,output}=context;
   await run('几何约束分组、前后快照与诊断不改变原回执',async item=>{
     await page.goto(url+'labs.html');
     await openFilters(page);
@@ -49,5 +50,46 @@ export async function checkGeometry({page,url,run,returned,pixels,output}){
     assert.equal(await boolean.locator('.rcmg-visual').getAttribute('data-preview-state'),'ready');
     assert.equal(await page.locator('canvas').count(),1);
     item.empty_result=result.output.summary;
+  });
+  await checkSplineProjection(context);
+}
+
+export async function checkSplineProjection({page,url,run,returned,pixels,output}) {
+  await run('复杂样条反求参数实际执行AD/Hessian，控件与种子可重放',async item=>{
+    await page.goto(url+'labs.html');await selectExample(page,'showcase-constraint-point-on-curve');
+    const lab=page.locator('[data-lab="showcase-constraint-point-on-curve"]');await returned(lab);
+    const receipt=async()=>{await returned(lab);return JSON.parse(await lab.locator('.rcmg-result').textContent());};
+    item.presets=[];
+    for(const name of ['unclamped-end','nonuniform-repeated-knot','active-span-64-controls']) {
+      await lab.locator(`[data-preset="${name}"]`).click();
+      const r=await receipt(),s=r.output.summary;
+      assert.equal(s.converged,true);assert.equal(r.input.solve_for,'parameter');
+      assert.ok(s.jacobian_diagnostics.some(d=>d.automatic_evaluations>0));
+      assert.ok(s.jacobian_diagnostics.every(d=>d.finite_difference_evaluations===0));
+      assert.ok(s.hessian_diagnostics.some(d=>d.exact_evaluations>0));
+      assert.ok(s.hessian_diagnostics.every(d=>d.finite_difference_evaluations===0));
+      const probe=i=>r.output.frames[i].scene.labels.find(l=>l.text.startsWith('q(')).point;
+      assert.notDeepEqual(probe(0),probe(1));
+      const step=lab.getByRole('combobox',{name:'操作步骤 / Operation step'});
+      await step.selectOption('0');const before=await pixels(lab);await step.selectOption('1');
+      assert.notEqual(await pixels(lab),before);item.presets.push({name,...r});
+      await lab.screenshot({path:resolve(output,name+'.png')});
+    }
+    assert.equal(await lab.locator('[data-parameter="curve"] option').count(),13);
+    assert.equal(await lab.locator('.rcmg-presets button').count(),4);
+    await lab.locator('[data-parameter="solve_for"]').selectOption('point');
+    await lab.getByRole('button',{name:'更新结果 / Run',exact:true}).click();
+    let r=await receipt();assert.equal(r.input.solve_for,'point');assert.deepEqual(r.output.summary.fixed_entities,[0,1]);
+    const slider=lab.locator('[data-parameter="fraction"]');await slider.press('Home');await receipt();
+    for(let i=0;i<25;i++){await slider.press('ArrowRight');await receipt();}
+    r=await receipt();assert.equal(r.input.fraction,.25);item.control=r;
+    await lab.locator('.rcmg-seed-replay summary').click();item.random=[];
+    for(const seed of ['42','42','7']){
+      await lab.getByLabel('随机种子 / Random seed',{exact:true}).fill(seed);
+      await lab.getByRole('button',{name:'按种子生成 / Replay seed',exact:true}).click();
+      const r=await receipt();assert.equal(r.output.summary.converged,true);item.random.push(r);
+    }
+    assert.deepEqual(item.random[0].input,item.random[1].input);
+    assert.notDeepEqual(item.random[1].input,item.random[2].input);
   });
 }

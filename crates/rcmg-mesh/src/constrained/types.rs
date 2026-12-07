@@ -6,7 +6,7 @@ use alloc::vec::Vec;
 pub struct PlanarConstraint<R> {
     /// 原输入点索引；同几何位置必须先有唯一、明确的来源cohort，禁止隐式焊接。
     pub vertices: [usize; 2],
-    /// 沿vertices[0]→vertices[1]的[左域,右域]；None域为外部/孔。
+    /// 沿`vertices[0]→vertices[1]`的`[左域,右域]`；None域为外部/孔。
     /// 整个字段None为面内作者线：约束三角化，但不改变材料域。
     pub regions: Option<[Option<R>; 2]>,
 }
@@ -38,7 +38,7 @@ pub struct PlanarConstrainedTriangle<R> {
     pub vertices: [usize; 3],
     /// 原调用者材料域身份；不等于后端临时三角/Face编号。
     pub region: R,
-    /// side[i]与vertices[i]相对；未约束内部对角为空。
+    /// `side[i]`与`vertices[i]`相对；未约束内部对角为空。
     pub sides: [Vec<PlanarConstraintUse>; 3],
 }
 

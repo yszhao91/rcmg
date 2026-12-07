@@ -23,12 +23,14 @@ export default defineConfig({
     nav: [
       { text: '文档导航', link: '/start' }, { text: '入门', link: '/' }, { text: '模块', link: '/modules' },
       { text: '示例目录', link: '/examples' }, { text: '在线实验', link: '/labs' },
+      { text: '能力与缺口', link: '/capabilities' },
       { text: 'Rust API', link: '/api/rcmg/index.html', target: '_self' },
     ],
     sidebar: [
       { text: '使用 RCMG', items: [
         { text: '阅读路线', link: '/start' }, { text: '概览与接入', link: '/' }, { text: 'Rust / Web 边界', link: '/guide' },
         { text: '模块与算法分类', link: '/modules' }, { text: 'WASM 调用合同', link: '/web-guide' },
+        { text: '能力、缺口与接口设计', link: '/capabilities' },
       ] },
       { text: '验证与实践', items: [
         { text: '按能力查找示例', link: '/examples' }, { text: '验证记录', link: '/catalog' }, { text: '交互式算法实验', link: '/labs' },

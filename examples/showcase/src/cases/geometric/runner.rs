@@ -53,7 +53,7 @@ pub fn run(kind: &str, v: &Value) -> Result<Output, String> {
             kind,
             s,
             j,
-            v["curve"].as_str().unwrap_or("bezier"),
+            super::curve_options::parse(v)?,
             order,
             alignment,
         )?
@@ -193,6 +193,7 @@ pub(super) fn solve_fixture(
         "before_parameters":f.entities.iter().map(|e|e.to_params()).collect::<Vec<_>>(),"after_parameters":after.iter().map(|e|e.to_params()).collect::<Vec<_>>(),
         "constraint_types":f.constraints.iter().map(|c|c.kind_name()).collect::<Vec<_>>(),"scope":"Native parameter DOF; one finite input is not proof of global solver completeness"});
     let mut summary = summary;
+    super::derivative_diagnostics::append(&mut summary, &result);
     summary["fixed_entities"] = json!(f.fixed.iter().map(|id| id.0).collect::<Vec<_>>());
     summary["solve_scope"] = json!(if v.get("drag_target").is_some() {
         "guided-affected"

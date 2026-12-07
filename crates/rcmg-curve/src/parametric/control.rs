@@ -1,11 +1,11 @@
 //! 原控制选择：轴返回世界控制点；越界或未定义选择返回None。
 use super::ParametricCurve;
 use crate::CurveControl;
-use rcmg_core::XYZ;
+use rcmg_core::{FloatScalar, XYZ};
 
-impl ParametricCurve {
+impl<T: FloatScalar> ParametricCurve<T> {
     /// 获取具名世界控制点（m）；不把轴向量当点，未定义选择返回None。
-    pub fn control_point(&self, control: CurveControl) -> Option<XYZ<f32>> {
+    pub fn control_point(&self, control: CurveControl) -> Option<XYZ<T>> {
         match (self, control) {
             (Self::Line { start, .. }, CurveControl::Start)
             | (Self::CircularArc { start, .. }, CurveControl::Start)

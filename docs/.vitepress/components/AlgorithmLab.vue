@@ -37,6 +37,9 @@ const presetNames = { 平行: 'Parallel', 相交: 'Crossing', 异面: 'Skew', �
   凸多边形: 'Convex', 凹多边形: 'Concave', 单孔: 'One hole', 双孔: 'Two holes',
   平移: 'Translation', 旋转: 'Rotation', 拱形: 'Arch', 空间曲线: '3D curve',
   局部查询: 'Local query', 无命中: 'No hits', 三互异根: 'Distinct roots', 重复根: 'Repeated root' };
+const splinePresets = { 'unclamped-end':'未夹持端点 / Unclamped end',
+  'nonuniform-repeated-knot':'非均匀重复节点 / Repeated knots',
+  'active-span-64-controls':'64控制点 / 64 control points' };
 const code = computed(() => {
   try {
     if (language.value === 'rust') return sources[props.experiment.entry.id].code;
@@ -114,8 +117,8 @@ onMounted(() => { ready.value = true; run(); });
         </label>
       </div>
       <div class="rcmg-actions rcmg-presets"><span>预设 / Presets</span>
-        <button v-for="(value, label) in experiment.presets" :key="label" type="button" :disabled="busy || !ready"
-          @click="preset(value)">{{ label }}<template v-if="presetNames[label]"> / {{ presetNames[label] }}</template></button>
+        <button v-for="(value, label) in experiment.presets" :key="label" :data-preset="label" type="button" :disabled="busy || !ready"
+          @click="preset(value)">{{ splinePresets[label] || label }}<template v-if="presetNames[label]"> / {{ presetNames[label] }}</template></button>
         </div>
       <div class="rcmg-actions rcmg-run-actions"><button class="primary" type="submit" :disabled="busy || !ready">{{ busy ? '计算中 / Running…' : '更新结果 / Run' }}</button>
         <button type="button" :disabled="busy || !ready" @click="randomize(true)">随机参数 / Randomize</button></div>

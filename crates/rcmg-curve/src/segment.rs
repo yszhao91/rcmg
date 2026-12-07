@@ -46,7 +46,7 @@ impl<T: FloatScalar> CurveSegment<T> {
         })
     }
 
-    /// t必须在[0,1]；参数采样不是等弧长、等速运动或避障路径。
+    /// t必须在`[0,1]`；参数采样不是等弧长、等速运动或避障路径。
     /// 均匀Catmull–Rom允许过冲/自交，不能宣称具有向心参数化保证。
     pub fn evaluate(&self, t: T) -> Result<XYZ<T>, String> {
         if !is_finite(t) || !(T::ZERO..=T::ONE).contains(&t) {

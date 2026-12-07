@@ -3,7 +3,7 @@ use crate::PlaneBspBuildError;
 use rcmg_core::{XYZ, reduction::norm};
 use rcmg_geometry::Plane;
 
-/// `normal·(point-origin)=0`；唯一权威表示沿用Geometry Plane<f64>。
+/// `normal·(point-origin)=0`；唯一权威表示沿用Geometry `Plane<f64>`。
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct BspPlane {
     plane: Plane<f64>,
