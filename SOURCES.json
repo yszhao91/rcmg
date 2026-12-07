@@ -1,7 +1,7 @@
 {
   "source_state": "committed",
-  "source_commit": "a5675e45b5071923a2eaec4c4bbd7960ea738b26",
-  "base_commit": "a5675e45b5071923a2eaec4c4bbd7960ea738b26",
+  "source_commit": "cbcee06e13efc2ab0bf4a26d87208cbfd959cc13",
+  "base_commit": "cbcee06e13efc2ab0bf4a26d87208cbfd959cc13",
   "recipe": {
     "inputs": [
       {
@@ -177,7 +177,7 @@
       {
         "path": "scripts/oss_release/ci.py",
         "kind": "generator",
-        "sha256": "c1f81281d22b30438bf4aec5ed06da051d5f0d96c2b6c9aea43a865088fdaf71"
+        "sha256": "89206a3bd81869948cf01f7f7632092c658175dd6b88a5a7f0daaefc9b4d6356"
       },
       {
         "path": "scripts/oss_release/committed_snapshot.py",
@@ -332,7 +332,7 @@
       {
         "path": "scripts/oss_release/site.py",
         "kind": "generator",
-        "sha256": "780c3cb7e44da91dfca2cf21e9568691008c1ac941fc77ce09ff2da2de295dbd"
+        "sha256": "48a7da01f075e7c4f6d1a994156f8880e6271ac7732fd0109b27a009fc2a4cb8"
       },
       {
         "path": "scripts/oss_release/site_builder.py",
@@ -361,7 +361,7 @@
       "dependency_revisions": {},
       "distribution": "git"
     },
-    "sha256": "c11372a7c9feb9cde072aa926b04dc753a8f5ae7363de5c532ef27065bb1065e"
+    "sha256": "9a2643919de3c46fb209cbfbaaac5869f4e00943d7b03c893c9ecf53772b754c"
   },
   "repository": "rcmg",
   "mode": "release",
@@ -397,7 +397,7 @@
     "rcmg-topo",
     "rcmg-traits"
   ],
-  "files": 3077,
+  "files": 3097,
   "resources": [
     {
       "source": "rcmg/crates/rcmg-algo/tests/boolean_material_contract.rs",
@@ -12584,6 +12584,27 @@
       "transformed": true
     },
     {
+      "source": "rcmg/crates/rcmg-curve/licenses/Clipper2-Boost.txt",
+      "path": "crates/rcmg-curve/licenses/Clipper2-Boost.txt",
+      "source_sha256": "c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566",
+      "sha256": "c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566",
+      "transformed": false
+    },
+    {
+      "source": "rcmg/crates/rcmg-curve/licenses/iOverlay-MIT.txt",
+      "path": "crates/rcmg-curve/licenses/iOverlay-MIT.txt",
+      "source_sha256": "260cc580f53a756821a0f35475e2cd6da790f8fed0efc058252fe1bed8f2689e",
+      "sha256": "260cc580f53a756821a0f35475e2cd6da790f8fed0efc058252fe1bed8f2689e",
+      "transformed": false
+    },
+    {
+      "source": "rcmg/crates/rcmg-curve/NOTICE",
+      "path": "crates/rcmg-curve/NOTICE",
+      "source_sha256": "eeaf4783b087e5738c27f0ebe8b7e6aca56849315b1ddc380772dc14faaf73ba",
+      "sha256": "eeaf4783b087e5738c27f0ebe8b7e6aca56849315b1ddc380772dc14faaf73ba",
+      "transformed": false
+    },
+    {
       "source": "rcmg/crates/rcmg-curve/PARAMETRIC_CONTRACT.md",
       "path": "crates/rcmg-curve/PARAMETRIC_CONTRACT.md",
       "source_sha256": "4b28831e9e6692782f796736042d1ef5badd61382406b0617bbe305ae82e0ab6",
@@ -12593,8 +12614,8 @@
     {
       "source": "rcmg/crates/rcmg-curve/README.md",
       "path": "crates/rcmg-curve/README.md",
-      "source_sha256": "495f394e630221030bedb01360848589581ccdddf8d0a830cf77a078f5e4eae7",
-      "sha256": "495f394e630221030bedb01360848589581ccdddf8d0a830cf77a078f5e4eae7",
+      "source_sha256": "585791ddc94980b4f0446ca79c15abb6e02ec8441b350c9deafd5795b2ca77b7",
+      "sha256": "585791ddc94980b4f0446ca79c15abb6e02ec8441b350c9deafd5795b2ca77b7",
       "transformed": false
     },
     {
@@ -12962,6 +12983,41 @@
       "transformed": false
     },
     {
+      "source": "rcmg/crates/rcmg-curve/src/offset/stroke/build.rs",
+      "path": "crates/rcmg-curve/src/offset/stroke/build.rs",
+      "source_sha256": "144b0c5ab5fb863ee7fbfa5ddd23f40b074977c0dfbeedab47e8aa2de6dfe33f",
+      "sha256": "144b0c5ab5fb863ee7fbfa5ddd23f40b074977c0dfbeedab47e8aa2de6dfe33f",
+      "transformed": false
+    },
+    {
+      "source": "rcmg/crates/rcmg-curve/src/offset/stroke/corner.rs",
+      "path": "crates/rcmg-curve/src/offset/stroke/corner.rs",
+      "source_sha256": "d8e2de71b9915cd94e44b91d9bb726342109ea056b57cdfcb401c01bc2e1f182",
+      "sha256": "d8e2de71b9915cd94e44b91d9bb726342109ea056b57cdfcb401c01bc2e1f182",
+      "transformed": false
+    },
+    {
+      "source": "rcmg/crates/rcmg-curve/src/offset/stroke/mod.rs",
+      "path": "crates/rcmg-curve/src/offset/stroke/mod.rs",
+      "source_sha256": "e21126a8d3bbaff258b06c1c528a224c8f44b4cc1e685234187b0980896366a9",
+      "sha256": "e21126a8d3bbaff258b06c1c528a224c8f44b4cc1e685234187b0980896366a9",
+      "transformed": false
+    },
+    {
+      "source": "rcmg/crates/rcmg-curve/src/offset/stroke/outline.rs",
+      "path": "crates/rcmg-curve/src/offset/stroke/outline.rs",
+      "source_sha256": "3e258dcf282f5db110bdc6e48fbb6957ab89ccf746ea01ecf22dc944fbf73815",
+      "sha256": "3e258dcf282f5db110bdc6e48fbb6957ab89ccf746ea01ecf22dc944fbf73815",
+      "transformed": false
+    },
+    {
+      "source": "rcmg/crates/rcmg-curve/src/offset/stroke/types.rs",
+      "path": "crates/rcmg-curve/src/offset/stroke/types.rs",
+      "source_sha256": "edd4d33fae3e81ae96dc00db7adfa7c0835e0d996c9918aebfe6a85b931538f5",
+      "sha256": "edd4d33fae3e81ae96dc00db7adfa7c0835e0d996c9918aebfe6a85b931538f5",
+      "transformed": false
+    },
+    {
       "source": "rcmg/crates/rcmg-curve/src/offset/tests.rs",
       "path": "crates/rcmg-curve/src/offset/tests.rs",
       "source_sha256": "059e84f12867c6842128a759d34a23ea90063c120920be21ca9381e29531ad5a",
@@ -12971,8 +13027,8 @@
     {
       "source": "rcmg/crates/rcmg-curve/src/offset.rs",
       "path": "crates/rcmg-curve/src/offset.rs",
-      "source_sha256": "ed46c8dd923dc302587f2eff83c7824119423e07b0cbfe8bd7f5ec5da8279d91",
-      "sha256": "ed46c8dd923dc302587f2eff83c7824119423e07b0cbfe8bd7f5ec5da8279d91",
+      "source_sha256": "ad9c43afd1b23d32ba1c37eb3bd99e91b90328b098fb3e2ca8baf3f9bd282827",
+      "sha256": "ad9c43afd1b23d32ba1c37eb3bd99e91b90328b098fb3e2ca8baf3f9bd282827",
       "transformed": false
     },
     {
@@ -13379,6 +13435,13 @@
       "path": "crates/rcmg-curve/tests/spline_numeric_contract.rs",
       "source_sha256": "3b11b10a305cf043ddb864dbd504e8432cd567d777bd01ffb4e53cc3bfbb39da",
       "sha256": "3b11b10a305cf043ddb864dbd504e8432cd567d777bd01ffb4e53cc3bfbb39da",
+      "transformed": false
+    },
+    {
+      "source": "rcmg/crates/rcmg-curve/tests/stroke_contract.rs",
+      "path": "crates/rcmg-curve/tests/stroke_contract.rs",
+      "source_sha256": "4c04e24f1fad38d2662fc40e0f12c9bd5a45dac3912073a1b63ab633cd91c326",
+      "sha256": "4c04e24f1fad38d2662fc40e0f12c9bd5a45dac3912073a1b63ab633cd91c326",
       "transformed": false
     },
     {
@@ -18744,6 +18807,13 @@
       "transformed": true
     },
     {
+      "source": "rcmg/crates/rcmg-topo/examples/polygon_offset_scaling.rs",
+      "path": "crates/rcmg-topo/examples/polygon_offset_scaling.rs",
+      "source_sha256": "454d652ae831f8f5b5b57581065babcf0c3e83596f7fb03f558ec9d9052d3910",
+      "sha256": "454d652ae831f8f5b5b57581065babcf0c3e83596f7fb03f558ec9d9052d3910",
+      "transformed": false
+    },
+    {
       "source": "rcmg/crates/rcmg-topo/examples/polygon_scaling.rs",
       "path": "crates/rcmg-topo/examples/polygon_scaling.rs",
       "source_sha256": "9c4e686188e5dc6c3a9c912404b704293e8744c2a61d4cb3548071be72b2fd31",
@@ -18767,8 +18837,8 @@
     {
       "source": "rcmg/crates/rcmg-topo/README.md",
       "path": "crates/rcmg-topo/README.md",
-      "source_sha256": "50b0049e20d6df12f8879d35bdc311975f0dab2eda3f3ddfdc8aecf3590d2711",
-      "sha256": "50b0049e20d6df12f8879d35bdc311975f0dab2eda3f3ddfdc8aecf3590d2711",
+      "source_sha256": "d65624daebe4a01b1eb1475cce47715adcdfddf736e134e06e0bb4fa0eb110c0",
+      "sha256": "d65624daebe4a01b1eb1475cce47715adcdfddf736e134e06e0bb4fa0eb110c0",
       "transformed": false
     },
     {
@@ -20314,15 +20384,15 @@
     {
       "source": "rcmg/crates/rcmg-topo/src/polygon/classify.rs",
       "path": "crates/rcmg-topo/src/polygon/classify.rs",
-      "source_sha256": "18aa19f298477f0e61caacfd1e2feb40805241be59b3a0f53e8a563d2125600a",
-      "sha256": "18aa19f298477f0e61caacfd1e2feb40805241be59b3a0f53e8a563d2125600a",
+      "source_sha256": "4045e5c51a387a904990cea88d3611c8bd89bb3cd13ca470d0e6f98aaa79f01e",
+      "sha256": "4045e5c51a387a904990cea88d3611c8bd89bb3cd13ca470d0e6f98aaa79f01e",
       "transformed": false
     },
     {
       "source": "rcmg/crates/rcmg-topo/src/polygon/diagnostics.rs",
       "path": "crates/rcmg-topo/src/polygon/diagnostics.rs",
-      "source_sha256": "82f3b2311f9cb197d9ccdddc487b1f40daacc6cecb0101e29c957f5e422de0a8",
-      "sha256": "82f3b2311f9cb197d9ccdddc487b1f40daacc6cecb0101e29c957f5e422de0a8",
+      "source_sha256": "4c064b3826fbd4edd84732ba0e7295fa0a3b122d9c91a2071a46701a50f5866f",
+      "sha256": "4c064b3826fbd4edd84732ba0e7295fa0a3b122d9c91a2071a46701a50f5866f",
       "transformed": false
     },
     {
@@ -20335,15 +20405,29 @@
     {
       "source": "rcmg/crates/rcmg-topo/src/polygon/mod.rs",
       "path": "crates/rcmg-topo/src/polygon/mod.rs",
-      "source_sha256": "3214c5d442e63952655657e4ae424f97c8c4a692e27e2fae209686acb07a6c1f",
-      "sha256": "3214c5d442e63952655657e4ae424f97c8c4a692e27e2fae209686acb07a6c1f",
+      "source_sha256": "aacecdf01774ecd5db7791d9c2c6baa843712a54b7a45bbe0912c1ef83985d25",
+      "sha256": "aacecdf01774ecd5db7791d9c2c6baa843712a54b7a45bbe0912c1ef83985d25",
+      "transformed": false
+    },
+    {
+      "source": "rcmg/crates/rcmg-topo/src/polygon/offset.rs",
+      "path": "crates/rcmg-topo/src/polygon/offset.rs",
+      "source_sha256": "33157ce6ccbd643df1d5682385dd74768a331677d6155108cd7fab14a65585e7",
+      "sha256": "33157ce6ccbd643df1d5682385dd74768a331677d6155108cd7fab14a65585e7",
+      "transformed": false
+    },
+    {
+      "source": "rcmg/crates/rcmg-topo/src/polygon/offset_types.rs",
+      "path": "crates/rcmg-topo/src/polygon/offset_types.rs",
+      "source_sha256": "7a29b20a6a5196d86d84b47bc20e2c33d3bc83c43952e107278af87c8209abe5",
+      "sha256": "7a29b20a6a5196d86d84b47bc20e2c33d3bc83c43952e107278af87c8209abe5",
       "transformed": false
     },
     {
       "source": "rcmg/crates/rcmg-topo/src/polygon/overlay.rs",
       "path": "crates/rcmg-topo/src/polygon/overlay.rs",
-      "source_sha256": "a9275f5ef656061dce6dc4299a7484b9173bc020dcb969c7297448533c1e8624",
-      "sha256": "a9275f5ef656061dce6dc4299a7484b9173bc020dcb969c7297448533c1e8624",
+      "source_sha256": "6bf6e8ae401fd65c670b17593e3d9a81d2e69d0c5bb90c3d26b9869145a51109",
+      "sha256": "6bf6e8ae401fd65c670b17593e3d9a81d2e69d0c5bb90c3d26b9869145a51109",
       "transformed": false
     },
     {
@@ -20356,15 +20440,15 @@
     {
       "source": "rcmg/crates/rcmg-topo/src/polygon/selection.rs",
       "path": "crates/rcmg-topo/src/polygon/selection.rs",
-      "source_sha256": "49c82873ae0f51f01ba7f2929769414a3c7d7a73037370646fcba8cdf764c9f1",
-      "sha256": "49c82873ae0f51f01ba7f2929769414a3c7d7a73037370646fcba8cdf764c9f1",
+      "source_sha256": "c74db26d6badb2280c3eb54c940688f54cfda5cb59a77db478ceacb754df3990",
+      "sha256": "c74db26d6badb2280c3eb54c940688f54cfda5cb59a77db478ceacb754df3990",
       "transformed": false
     },
     {
       "source": "rcmg/crates/rcmg-topo/src/polygon/split.rs",
       "path": "crates/rcmg-topo/src/polygon/split.rs",
-      "source_sha256": "d8a20282204bc9bc28d8545d9f2334f35055a51688b8ba688e98f642f55138b7",
-      "sha256": "d8a20282204bc9bc28d8545d9f2334f35055a51688b8ba688e98f642f55138b7",
+      "source_sha256": "81f41cda5b4ea24bb58871ca0113407d676ff0ada2c1a2e8ba28e8132d5f858c",
+      "sha256": "81f41cda5b4ea24bb58871ca0113407d676ff0ada2c1a2e8ba28e8132d5f858c",
       "transformed": false
     },
     {
@@ -20886,6 +20970,34 @@
       "transformed": false
     },
     {
+      "source": "rcmg/crates/rcmg-topo/tests/polygon_offset.rs",
+      "path": "crates/rcmg-topo/tests/polygon_offset.rs",
+      "source_sha256": "f4a6eb26f16d7e3f5b70acd928d27aeafc1e29ebe08b71f55c2fc3f9ee03e9a3",
+      "sha256": "f4a6eb26f16d7e3f5b70acd928d27aeafc1e29ebe08b71f55c2fc3f9ee03e9a3",
+      "transformed": false
+    },
+    {
+      "source": "rcmg/crates/rcmg-topo/tests/polygon_offset_errors.rs",
+      "path": "crates/rcmg-topo/tests/polygon_offset_errors.rs",
+      "source_sha256": "3d59eb2e53daf4d707c0f3302446f281acb44a780106f3dde21f9849445a8cd9",
+      "sha256": "3d59eb2e53daf4d707c0f3302446f281acb44a780106f3dde21f9849445a8cd9",
+      "transformed": false
+    },
+    {
+      "source": "rcmg/crates/rcmg-topo/tests/polygon_offset_oracle.rs",
+      "path": "crates/rcmg-topo/tests/polygon_offset_oracle.rs",
+      "source_sha256": "441bb617ac74a6b8caaf7cb5fd2eb37e2bb5b14cc1ef09fe1ca0ded3129b562e",
+      "sha256": "441bb617ac74a6b8caaf7cb5fd2eb37e2bb5b14cc1ef09fe1ca0ded3129b562e",
+      "transformed": false
+    },
+    {
+      "source": "rcmg/crates/rcmg-topo/tests/polygon_offset_scaling_contract.rs",
+      "path": "crates/rcmg-topo/tests/polygon_offset_scaling_contract.rs",
+      "source_sha256": "4130f8f8b038207f570ff5cd7d516b49059d67156f5c1c50afe335d434ce71d8",
+      "sha256": "4130f8f8b038207f570ff5cd7d516b49059d67156f5c1c50afe335d434ce71d8",
+      "transformed": false
+    },
+    {
       "source": "rcmg/crates/rcmg-topo/tests/polygon_plane.rs",
       "path": "crates/rcmg-topo/tests/polygon_plane.rs",
       "source_sha256": "f7fa6e502cada707de2fb1d8a3fef983669be9d7b5c5be4a4f3cff249da7f4fc",
@@ -21119,15 +21231,15 @@
     {
       "source": "rcmg/docs/.vitepress/components/lab_controls.mjs",
       "path": "docs/.vitepress/components/lab_controls.mjs",
-      "source_sha256": "18d856ff4fd958f9adc945f0d1f56f49e3bd3f2efcb68000af33a94c685c59ff",
-      "sha256": "18d856ff4fd958f9adc945f0d1f56f49e3bd3f2efcb68000af33a94c685c59ff",
+      "source_sha256": "1f9807d26c0abe2a9b3e58f97ef0ac6580c8af8b3b06d02b33003e9afd6afac1",
+      "sha256": "1f9807d26c0abe2a9b3e58f97ef0ac6580c8af8b3b06d02b33003e9afd6afac1",
       "transformed": false
     },
     {
       "source": "rcmg/docs/.vitepress/components/lab_guides.mjs",
       "path": "docs/.vitepress/components/lab_guides.mjs",
-      "source_sha256": "506b69278b118bfede5c87bfaeb0a4e608738310f51b23809bd84318a6a13be6",
-      "sha256": "506b69278b118bfede5c87bfaeb0a4e608738310f51b23809bd84318a6a13be6",
+      "source_sha256": "5a5b1185fb4d0c6dcbf3597bd21ee34a66b93e49b34283787ef8ce84fb37cb23",
+      "sha256": "5a5b1185fb4d0c6dcbf3597bd21ee34a66b93e49b34283787ef8ce84fb37cb23",
       "transformed": false
     },
     {
@@ -21154,8 +21266,8 @@
     {
       "source": "rcmg/docs/.vitepress/components/random_inputs.mjs",
       "path": "docs/.vitepress/components/random_inputs.mjs",
-      "source_sha256": "523a6a9a9d682c75d0212439348a1cd710856e7eb17f7570adce3e5fe7e1d0f8",
-      "sha256": "523a6a9a9d682c75d0212439348a1cd710856e7eb17f7570adce3e5fe7e1d0f8",
+      "source_sha256": "2df5000d4cf4c2a98a97eee72d06dc1e59d5e529796d2f3f0d7148183934e7e2",
+      "sha256": "2df5000d4cf4c2a98a97eee72d06dc1e59d5e529796d2f3f0d7148183934e7e2",
       "transformed": false
     },
     {
@@ -21196,8 +21308,8 @@
     {
       "source": "rcmg/docs/.vitepress/components/ScenarioPreview.vue",
       "path": "docs/.vitepress/components/ScenarioPreview.vue",
-      "source_sha256": "85677a184b451924cdeb419ef6fe722c07219579da76c238d6716a2b5b36410f",
-      "sha256": "85677a184b451924cdeb419ef6fe722c07219579da76c238d6716a2b5b36410f",
+      "source_sha256": "6fc8b9a2e8f5e33d6be45237ad8633bdcb30b41629fbbeb6e81732cf0bf433a7",
+      "sha256": "6fc8b9a2e8f5e33d6be45237ad8633bdcb30b41629fbbeb6e81732cf0bf433a7",
       "transformed": false
     },
     {
@@ -21287,8 +21399,8 @@
     {
       "source": "rcmg/docs/.vitepress/tests/browser.mjs",
       "path": "docs/.vitepress/tests/browser.mjs",
-      "source_sha256": "3a1c4534c8fb9c2841e69f83d99ced1388b276d3afc69db4d1ef03c3133e9fef",
-      "sha256": "3a1c4534c8fb9c2841e69f83d99ced1388b276d3afc69db4d1ef03c3133e9fef",
+      "source_sha256": "89ab02873f2ac7258d515560890462aab274b74bed95524e23cbcefd13e716d2",
+      "sha256": "89ab02873f2ac7258d515560890462aab274b74bed95524e23cbcefd13e716d2",
       "transformed": false
     },
     {
@@ -21303,6 +21415,13 @@
       "path": "docs/.vitepress/tests/browser_geometry.mjs",
       "source_sha256": "53c07dec98d9fa7fcf7b10c16d5f73a30b5109a98ae589bcaacf4c0225a40902",
       "sha256": "53c07dec98d9fa7fcf7b10c16d5f73a30b5109a98ae589bcaacf4c0225a40902",
+      "transformed": false
+    },
+    {
+      "source": "rcmg/docs/.vitepress/tests/browser_offset.mjs",
+      "path": "docs/.vitepress/tests/browser_offset.mjs",
+      "source_sha256": "50d099951d926ab37740e91b787037aad75cc1d68d774b00a3bcc2004b9e77f4",
+      "sha256": "50d099951d926ab37740e91b787037aad75cc1d68d774b00a3bcc2004b9e77f4",
       "transformed": false
     },
     {
@@ -21399,15 +21518,15 @@
     {
       "source": "rcmg/docs/architecture/mainstream-audit.json",
       "path": "docs/architecture/mainstream-audit.json",
-      "source_sha256": "dfd0af7476b0aa88ee8a3ea3c3f43a5d84c7920db723db2c851c84b813599dbe",
-      "sha256": "dfd0af7476b0aa88ee8a3ea3c3f43a5d84c7920db723db2c851c84b813599dbe",
+      "source_sha256": "56e7b2438f8d60b89ae8a4f424d0c5936bee20547043d6ed93f64c1209cf646f",
+      "sha256": "56e7b2438f8d60b89ae8a4f424d0c5936bee20547043d6ed93f64c1209cf646f",
       "transformed": false
     },
     {
       "source": "rcmg/docs/architecture/mainstream-audit.md",
       "path": "docs/architecture/mainstream-audit.md",
-      "source_sha256": "4fa3a65b7dde0ddbccc62cac37a1b7b4e91eaa26c53e77ea6edd59e89d8137ad",
-      "sha256": "4fa3a65b7dde0ddbccc62cac37a1b7b4e91eaa26c53e77ea6edd59e89d8137ad",
+      "source_sha256": "e6775247bcce4b7fae3a424606ca877c66c2e8496328e6655dcca21754c89731",
+      "sha256": "e6775247bcce4b7fae3a424606ca877c66c2e8496328e6655dcca21754c89731",
       "transformed": false
     },
     {
@@ -21434,8 +21553,8 @@
     {
       "source": "rcmg/docs/examples/catalog.json",
       "path": "docs/examples/catalog.json",
-      "source_sha256": "83323e177b9854794477650fe1cb91a6625ac1cf30029dfda9febcceb337a427",
-      "sha256": "83323e177b9854794477650fe1cb91a6625ac1cf30029dfda9febcceb337a427",
+      "source_sha256": "1ec9c30f7568a6dcfd0a7ebd51eff3cd21225534c749e278628ec59dd8c8378e",
+      "sha256": "1ec9c30f7568a6dcfd0a7ebd51eff3cd21225534c749e278628ec59dd8c8378e",
       "transformed": false
     },
     {
@@ -21509,10 +21628,17 @@
       "transformed": false
     },
     {
+      "source": "rcmg/docs/examples/evidence/polygon-offset-20261207.json",
+      "path": "docs/examples/evidence/polygon-offset-20261207.json",
+      "source_sha256": "6d8d53616e872dbc32a04addf0e0e97e9602004ddab644c8f276e4c4c3bd0b50",
+      "sha256": "6d8d53616e872dbc32a04addf0e0e97e9602004ddab644c8f276e4c4c3bd0b50",
+      "transformed": false
+    },
+    {
       "source": "rcmg/docs/examples/README.md",
       "path": "docs/examples/README.md",
-      "source_sha256": "f75f74174a7c8d24bb88b103a75ebc28f25b9b9a0e3ea667ea6d2189d4ade995",
-      "sha256": "f75f74174a7c8d24bb88b103a75ebc28f25b9b9a0e3ea667ea6d2189d4ade995",
+      "source_sha256": "ad3a811a1e4c6a2ef06e0e9fa067a6312d353ee9b4f3f37d5a5e9e528e5a02cc",
+      "sha256": "ad3a811a1e4c6a2ef06e0e9fa067a6312d353ee9b4f3f37d5a5e9e528e5a02cc",
       "transformed": false
     },
     {
@@ -21819,15 +21945,15 @@
     {
       "source": "rcmg/examples/showcase/check-random.mjs",
       "path": "examples/showcase/check-random.mjs",
-      "source_sha256": "3fba7a0862ddfc87b87edeb2d779fa4d6b96a3ed730b8d3108f9e36d864fd122",
-      "sha256": "3fba7a0862ddfc87b87edeb2d779fa4d6b96a3ed730b8d3108f9e36d864fd122",
+      "source_sha256": "b2ab1d39d6550d8c15f39552b8523e4fb84dda101a5b054bf01b9e4520940903",
+      "sha256": "b2ab1d39d6550d8c15f39552b8523e4fb84dda101a5b054bf01b9e4520940903",
       "transformed": false
     },
     {
       "source": "rcmg/examples/showcase/check-wasm.mjs",
       "path": "examples/showcase/check-wasm.mjs",
-      "source_sha256": "268993d60f3cda33b7bb896292af073b928271ed1f30222268cf63c61889e741",
-      "sha256": "268993d60f3cda33b7bb896292af073b928271ed1f30222268cf63c61889e741",
+      "source_sha256": "757f49d3e9aaacf4639167b1df57bf3ea6dea27f17db96a1baa873bbc5225835",
+      "sha256": "757f49d3e9aaacf4639167b1df57bf3ea6dea27f17db96a1baa873bbc5225835",
       "transformed": false
     },
     {
@@ -21835,6 +21961,13 @@
       "path": "examples/showcase/compare-results.mjs",
       "source_sha256": "c81ddee8e6f7b04280675a0bf61cb51706cca38b9fa544dda1fc2d2b88d8b194",
       "sha256": "c81ddee8e6f7b04280675a0bf61cb51706cca38b9fa544dda1fc2d2b88d8b194",
+      "transformed": false
+    },
+    {
+      "source": "rcmg/examples/showcase/offset-oracle.mjs",
+      "path": "examples/showcase/offset-oracle.mjs",
+      "source_sha256": "20ee312ec6dc7716c48b9dc14f5e2cfdad3ab6f0e2e5042d2415a5f73835c119",
+      "sha256": "20ee312ec6dc7716c48b9dc14f5e2cfdad3ab6f0e2e5042d2415a5f73835c119",
       "transformed": false
     },
     {
@@ -22050,8 +22183,8 @@
     {
       "source": "rcmg/examples/showcase/src/cases/mod.rs",
       "path": "examples/showcase/src/cases/mod.rs",
-      "source_sha256": "d4bb2704ccbaa5026171fc61db5195909054cf10665d519341b74b407444dae6",
-      "sha256": "d4bb2704ccbaa5026171fc61db5195909054cf10665d519341b74b407444dae6",
+      "source_sha256": "c9541d0f77afe1dcf0cea23c0523a04cb5f5344b9e38e7aea0a34b5436f5360e",
+      "sha256": "c9541d0f77afe1dcf0cea23c0523a04cb5f5344b9e38e7aea0a34b5436f5360e",
       "transformed": false
     },
     {
@@ -22162,8 +22295,15 @@
     {
       "source": "rcmg/examples/showcase/src/cases/polygon_material.rs",
       "path": "examples/showcase/src/cases/polygon_material.rs",
-      "source_sha256": "f05ae4f1c0517bc1a2c10120511b57bc50916ea3b28f59b6927ec56e68aafa10",
-      "sha256": "f05ae4f1c0517bc1a2c10120511b57bc50916ea3b28f59b6927ec56e68aafa10",
+      "source_sha256": "d7c46c2399fd78c0a0bcad71527f9b19e1eae7dbe7d35db79e59f9d8033cf29e",
+      "sha256": "d7c46c2399fd78c0a0bcad71527f9b19e1eae7dbe7d35db79e59f9d8033cf29e",
+      "transformed": false
+    },
+    {
+      "source": "rcmg/examples/showcase/src/cases/polygon_offset.rs",
+      "path": "examples/showcase/src/cases/polygon_offset.rs",
+      "source_sha256": "a1be88767b9c4c4c2564361bc43ab67876582f40fa777955d6be6fecdd50eb51",
+      "sha256": "a1be88767b9c4c4c2564361bc43ab67876582f40fa777955d6be6fecdd50eb51",
       "transformed": false
     },
     {
@@ -22190,8 +22330,8 @@
     {
       "source": "rcmg/examples/showcase/src/cases/routing.rs",
       "path": "examples/showcase/src/cases/routing.rs",
-      "source_sha256": "dc7282ef34916571a83b25d6dd19927a8d8b2b529af27f01a8832857acda5dca",
-      "sha256": "dc7282ef34916571a83b25d6dd19927a8d8b2b529af27f01a8832857acda5dca",
+      "source_sha256": "5d568b050070593b00604de65157697014011cb0187111adb4e1deed6a26ba69",
+      "sha256": "5d568b050070593b00604de65157697014011cb0187111adb4e1deed6a26ba69",
       "transformed": false
     },
     {
@@ -23072,7 +23212,7 @@
     {
       "source": null,
       "path": ".github/workflows/ci.yml",
-      "sha256": "e1eeb91fb39b70bc96a8489e39bcf0afce48c08078dd03de025e8b7ea563ec98",
+      "sha256": "a18511fdd9a4789252ef395b033938c2f4c075e8db651a08a54fdfeb97588b4b",
       "transformed": true
     },
     {
@@ -23084,7 +23224,7 @@
     {
       "source": null,
       "path": "site.json",
-      "sha256": "6598c4c2445ef6580a8a2c7256a417a3e2282d817ba962d55830c216faf3115a",
+      "sha256": "9573e8954a4725986ec004c62153071b6e3b61f0f4e35b7c4e5e3f4c60bb8ebd",
       "transformed": true
     },
     {

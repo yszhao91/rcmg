@@ -26,6 +26,16 @@ export async function randomInput(id, seed, template) {
     return value;
   }
   switch (id) {
+    case 'polygon-offset': {
+      const w=real(3,8),h=real(3,8),x=real(-2,2),y=real(-2,2);
+      const rect=(a,b,c,d)=>[[a,b],[a+c,b],[a+c,b+d],[a,b+d]];
+      value.mode=['offset','open-stroke','closed-stroke'][integer(0,2)];
+      value.paths_m=value.mode==='offset'?[rect(x,y,w,h),rect(x+w*.25,y+h*.25,w*.5,h*.5)]:[
+        [[x,y],[x+w,y+h],[x,y+h],[x+w,y]]];
+      value.distance_m=value.mode==='offset'?real(-1,1):real(.1,.9);
+      value.join=['miter','bevel','square','round'][integer(0,3)];
+      value.cap=['butt','square','round'][integer(0,2)];value.miter_limit=real(1.5,4);break;
+    }
     case 'polygon-material': {
       const rect=(x,y,w,h)=>[[x,y],[x+w,y],[x+w,y+h],[x,y+h]];
       const w=real(2,8),h=real(2,8),x=real(-2,2),y=real(-2,2);

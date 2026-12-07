@@ -13,6 +13,7 @@ mod parametric_native;
 mod path_stationing;
 mod physics_data;
 mod polygon_material;
+mod polygon_offset;
 mod procedural;
 mod project_plate;
 mod ray_batch;

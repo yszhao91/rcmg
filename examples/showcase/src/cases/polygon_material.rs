@@ -18,20 +18,20 @@ struct Input {
     tolerance_m: f64,
     max_work: usize,
 }
-fn contours(input: &[Vec<[f64; 2]>]) -> Vec<Polygon2<f64>> {
+pub(super) fn contours(input: &[Vec<[f64; 2]>]) -> Vec<Polygon2<f64>> {
     input
         .iter()
         .map(|ring| Polygon2::new(ring.iter().map(|p| XY::new(p[0], p[1])).collect()))
         .collect()
 }
-fn path(ring: &Polygon2<f64>, color: &'static str) -> crate::model::Path {
+pub(super) fn path(ring: &Polygon2<f64>, color: &'static str) -> crate::model::Path {
     let mut points: Vec<Point> = ring.vertices.iter().map(|p| [p.x, p.y, 0.]).collect();
     if let Some(first) = points.first().copied() {
         points.push(first);
     }
     line(points, color)
 }
-fn result_scene(result: &PolygonSet, tolerance: f64) -> Result<Scene, String> {
+pub(super) fn result_scene(result: &PolygonSet, tolerance: f64) -> Result<Scene, String> {
     let mut lines = Vec::new();
     let mut triangles = Vec::new();
     let vertex = |ring: &Polygon2<f64>| {
@@ -62,7 +62,7 @@ fn result_scene(result: &PolygonSet, tolerance: f64) -> Result<Scene, String> {
                 },
             )
             .map_err(|error| {
-                format!("Owner boolean succeeded; display triangulation failed: {error}")
+                format!("Owner material operation succeeded; display triangulation failed: {error}")
             })?,
         );
     }

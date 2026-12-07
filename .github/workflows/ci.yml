@@ -54,6 +54,7 @@ jobs:
           cargo test --locked -p rcmg-traits --doc
           cargo test --locked -p rcmg-cad -p rcmg-mesh -p rcmg-surface -p rcmg-topo --lib
           cargo test --locked -p rcmg-topo --test polygon_material --test polygon_upstream --test polygon_convex_oracle --test polygon_plane --test polygon_scaling_contract
+          cargo test --locked -p rcmg-topo --test polygon_offset --test polygon_offset_errors --test polygon_offset_oracle --test polygon_offset_scaling_contract
           cargo test --locked -p rcmg-cad --test gear_boolean_precision
           cargo clippy --locked -p rcmg-cad --lib --test gear_boolean_precision -- -D warnings
           cargo clippy --locked -p rcmg-core -p rcmg-geometry -p rcmg-spatial --all-targets -- -D warnings

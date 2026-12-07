@@ -2,6 +2,9 @@
 import {constraintObservations} from './constraint_guides.mjs';
 const guide = (question, observe, experiment) => ({ question, observe, experiment });
 const specific = {
+  'polygon-offset':guide('轮廓外扩、内缩，与线条加宽有什么不同？ / Offset or stroke?',
+    '输入步骤蓝线是原材料/路径；结果步骤默认灰色叠加原轮廓，绿外环、红孔及填色是Rust净结果。正偏移外扩并缩孔，负偏移内缩并扩孔；线笔划用正半宽。构造步骤的橙色有向轮廓尚未裁剪，不能当作最后结果。圆连接按m弦高离散，不是解析BRep。',
+    '比较孔消失、内缩分裂、外扩合并、自交及空集预设；切换四种连接和三种端帽，修改JSON路径并按种子重放。回执保留生成片到原路径、净边到生成片/原材料的来源链。'),
   'polygon-material':guide('相交、自交与孔怎样变成真正的材料区域？ / From contours to material',
     '输入步骤：蓝A、橙B。结果步骤：绿外环、红孔，填充只覆盖真实材料。点/边接触不造零面积面；空集是正常结果。回执保原边来源/参数、面积和工作数；不是精确曲线BRep布尔。',
     '先比较八种预设，再切换并/交/差/XOR与填充规则；可编辑JSON坐标、孔与多轮廓。生成输入按种子重放，查看输入/结果步骤、复制代码与原始回执。'),

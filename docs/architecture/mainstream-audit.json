@@ -2,15 +2,15 @@
   "schema_version": 1,
   "audit_date": "2026-12-07",
   "scope": "主流能力合同反向审查，不是每一公开函数等价性或全行业穷尽证明",
-  "implementation_phase": "审计/11组合同基线已封存，按收益逐节点实施；G09直边材料域完成有限功能验收，性能与公开发行分别记录。",
+  "implementation_phase": "审计/11组合同基线保留；G09/G10按本文件后续有限实现和验收更新，不把实现存在当生产/性能成熟。",
   "execution_policy": {
     "current": "最新执行要求：审计封存后按收益串行实现，算法与同源可交互demo同节点交付；先多边形材料域布尔/正规化，继而偏移、DT/Voronoi与SDF。各项状态只有实际验收后才更新。",
     "delivery": "每节点分别记录Owner、规范数据、真实消费者、独立oracle、native/WASM、复杂输入/预设/随机种子、复制代码及性能；Git/CI/Pages/注册包分开签收",
     "p0": "产品非预期错误优先；相关P0优先修复，不把无关P0全量清理作为高收益功能的前置",
     "reuse": "优先直接吸收成熟开源实现：固定源码/版本，保规范原类型与唯一Owner，来源许可、退化域、性能差分和同源demo同节点验证。",
-    "next_node": "G09性能：优先吸收成熟图/面绕数传播，减少逐边重复侧向定位，保f64、来源与预算/取消合同；然后G10偏移、DT/Voronoi及SDF。"
+    "next_node": "先处理G09分割图/索引一致性修复带来的性能回归及原有错误，再接普通DT/Voronoi对偶、材料清理和SDF；每节点算法与真实demo同步。"
   },
-  "source_snapshot": "原108项审计基线为Xor 97a8506；后续G09按本文件实际源码及独立节点原件更新，不反写基线结论。",
+  "source_snapshot": "原108项审计基线为Xor97a8506；G09/G10按后续真实源码/节点原件更新，不反写历史基线计数。",
   "source_file_search_count": 11697,
   "owner_crate_count": 27,
   "entries_count": 108,
@@ -90,6 +90,14 @@
       "url": "https://github.com/iShape-Rust/iOverlay/tree/88895f195236a07a501cc6ef0e5abf67e4dc6c7d",
       "license": "MIT OR Apache-2.0; this adaptation retains the MIT notice",
       "role": "actual nearest-direction/traversal adaptation and independent differential reference"
+    },
+    {
+      "id": "clipper2",
+      "name": "Clipper2 official offset source",
+      "version": "2.0.1 / 21ebba05db8894f0c7217ad35ea518080f324946",
+      "url": "https://github.com/AngusJohnson/Clipper2/blob/21ebba05db8894f0c7217ad35ea518080f324946/CPP/Clipper2Lib/src/clipper.offset.cpp",
+      "license": "Boost Software License 1.0",
+      "role": "actual continuous contour, join/cap and concave cleanup adaptation"
     }
   ],
   "exclusions": [
@@ -1669,7 +1677,7 @@
       "implementation_verification": "bounded_native_wasm_host_browser_oracles_verified",
       "native": "verified_bounded_cases",
       "wasm": "same_kernel_showcase_verified",
-      "performance": "measured_gap_open",
+      "performance": "历史节点性能单独保留；本轮同机4096点配对旧31.97–34.15ms、新36.51–39.89ms，面积不变；一致性修复有回归，未宣称生产性能达标。",
       "demo_ids": [
         "showcase-polygon-material",
         "polygon_scaling"
@@ -1704,26 +1712,29 @@
       "id": "G10",
       "category": "基础与参数几何",
       "title": "闭轮廓内外偏移与开放stroke",
-      "status": "candidate",
+      "status": "implemented",
       "owner": "rcmg-topo",
       "priority": "P1",
       "sources": [
         {
           "root": "rcmg",
-          "path": "crates/rcmg-curve/src/offset.rs"
+          "path": "crates/rcmg-topo/src/polygon/offset.rs"
         },
         {
           "root": "rcmg",
-          "path": "crates/rcmg-topo/src/lib.rs"
+          "path": "crates/rcmg-curve/src/offset/stroke"
         }
       ],
-      "findings": "首稿未验，必须覆盖孔/自交/内缩消失/分裂合并/连接与端帽，不是平均法向位移",
-      "implementation_verification": "source_contract_review_only",
-      "native": "not_rerun_in_this_audit",
-      "wasm": "not_rerun_in_this_audit",
-      "performance": "not_certified_by_presence",
-      "demo_ids": [],
-      "binding": "not_implied_by_module_or_demo",
+      "findings": "常距直边材料外扩/内缩、开放/闭线笔划、四连接/三端帽及来源链已有限验收；孔消失/分裂/合并、自交、默认容量4096点正负偏移通过。不是一般曲线/变宽或3D实体偏移。",
+      "implementation_verification": "bounded_source_native_wasm_browser_and_Xor_CLI_MCP_accepted",
+      "native": "631 Owner /160 tools; independent distance and set oracles",
+      "wasm": "121 consumers/265 presets/968 seeded inputs; new18+192 with exact identities and bounded f64 differences",
+      "performance": "64–4096点、正负偏移/两连接，固定release三进程各7采样；完整数据见节点证据，非p95或生产认证",
+      "demo_ids": [
+        "showcase-polygon-offset",
+        "polygon_offset_scaling"
+      ],
+      "binding": "Rust原API及同源showcase JSON/WASM；正式通用npm/FFI未在本节点新增",
       "owner_status": "existing_or_proposed_with_existing_capability_family",
       "required_backends": "semantic_capability; alternative paper backends are not all mandatory",
       "acceptance": [
@@ -1733,13 +1744,15 @@
         "相关demo修改/种子/原始回执/复制代码",
         "真实消费者及规模分布/峰值内存/长尾"
       ],
-      "data_contract": "见原权威规划的本轮接口设计；不得为本项另造同义数据",
-      "reuse": "先复用所列原Owner及已存在后端；新后端须审查数值域、输出语义和效率，不能原样堆入第二套引擎",
+      "data_contract": "原Polygon2<f64>/XY、PolygonSet；Curve StrokeOptions/有向轮廓逐边来源，Topo PolygonOffsetResult；m/m²、显式弦高/焊接、全阶段累计预算与取消",
+      "reuse": "直接适配Clipper2连续轮廓与Positive清理；复用G09及原Geometry/Spatial Owner。不保留逐边矩形带低效候选为第二内核。",
       "benchmark_refs": [
         "cgal",
         "libigl",
         "open3d",
-        "vtk"
+        "vtk",
+        "ioverlay",
+        "clipper2"
       ],
       "depends_on": [
         "G09",
@@ -5064,17 +5077,17 @@
       "id": "regions",
       "title": "二维材料域、布尔、轮廓和偏移",
       "owners": "Topo区域事务；Geometry谓词/环；Curve侧边与连接",
-      "reuse_data": "扩展原Polygon2<T=f32>，保持其单环职责；Topo仅新增必需的多连通材料/孔环聚合，坐标仍引用原XY，不复制Loop/Scene模型；若需共享BooleanOp，将Algo原纯枚举归Topo一次并迁消费者，禁止Topo反向依赖Algo或再声明同义枚举",
-      "operations": "设计region_boolean(A,B,operation,fill_rule,...)/normalize_regions/offset_regions/stroke_path；这是合同名称，当前无新可用函数",
+      "reuse_data": "原Polygon2<T=f32>/XY承担单环；Topo PolygonSet/Region/Boundary/EdgeSource承担材料/孔与来源，BooleanOp已由Algo归Topo。Curve只持有向构造轮廓及逐边来源，不另造Scene/坐标模型。",
+      "operations": "后续G09/G10已提供polygon_boolean[_with]/normalize_polygons/offset_polygons[_with]/stroke_polylines[_with]；本设计审计本身不算实现。",
       "domain_units": "闭环不重复尾点；自交/嵌套按EvenOdd或NonZero正规化；正负偏移、miter/bevel/square/round与butt/square/round合同分开；任意平面复用PlaneSurface<f64>",
       "outcome_lifetime_budget": "空区域合法；边/点接触与有面积结果分别表示。输出孔与外环方向、生成片及原边参数谱系保留；不随意epsilon焊接。内缩消失/分裂/合并及工作预算必须报告",
       "design_status": "specified_not_implemented_by_this_audit",
       "new_crates": 0,
       "public_api_design": {
-        "entrypoints": "设计region_boolean / normalize_regions / offset_regions / stroke_path",
+        "entrypoints": "Topo polygon::{polygon_boolean, polygon_boolean_with, normalize_polygons, offset_polygons, offset_polygons_with, stroke_polylines, stroke_polylines_with}",
         "inputs": "借用环与来源、操作、填充规则、距离m/弦高m/连接端帽、limits和取消",
         "outputs": "多连通材料集、孔/外环与全来源映射、接触关系；合法空集与失败区分",
-        "availability": "设计说明，未新增可调用算法；现有入口按各自既有合同"
+        "availability": "后续有限G09/G10实现已验收；本设计基线自身不是算法完成。直边常距范围及平台/性能/FFI限制以相关检查项和原始节点记录为准。"
       }
     },
     {
@@ -5208,7 +5221,7 @@
   "next_stage_order": [
     {
       "stage": 0,
-      "scope": "审计/合同基线已封存；AD/offset未验原件继续封存，G09按实际有限验收推进，未暂停整个算法队列。"
+      "scope": "设计审计基线保留；旧AD/offset候选原件保留，G09/G10按后续真实源码和独立节点推进，不把候选/接口数当算法完成。"
     },
     {
       "stage": 1,

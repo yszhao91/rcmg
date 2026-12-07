@@ -8,9 +8,9 @@
 
 | 源码状态 | 检查项 | 含义 |
 | --- | ---: | --- |
-| 实现存在 / implemented | 35 | 实现正文及入口存在，仅限本行合同，不等于生产/性能已达标 |
+| 实现存在 / implemented | 36 | 实现正文及入口存在，仅限本行合同，不等于生产/性能已达标 |
 | 部分/有缺口 / partial | 38 | 有实现，但合同/完整度/效率/唯一Owner或验证有明确缺口 |
-| 冻结候选 / candidate | 2 | 冻结的未验收候选，不是可用能力或已交付 |
+| 冻结候选 / candidate | 1 | 冻结的未验收候选，不是可用能力或已交付 |
 | 未定位公共实现 / not_located | 32 | 在所审Owner导出/源码及多名称检索中未定位公共实现；不把依赖能力/注释当实现 |
 | 占位计算 / placeholder | 1 | 接口/名字存在，但关键计算为空或返回初值等替身；不能当算法可用 |
 
@@ -113,7 +113,7 @@ P0是下阶段算法修复顺序，本轮不靠修掉少量错误冒充全面补
 | G07 · `rcmg-surface` | [全局曲线/曲面求交与逆投影](../../crates/rcmg-surface/src/intersection) | 部分/有缺口 | P1 · 局部追踪及有限搜索存在；全分支发现/周期接缝/重合域未整体认证 |
 | G08 · `rcmg-curve` | [拟合、插值、节点和次数编辑](../../crates/rcmg-curve/src/fitting.rs) | 部分/有缺口 | P2 · 有若干入口；拟合误差/权重/节点升降阶不能从求值接口推断齐全 |
 | G09 · `rcmg-topo` | [一般二维多多边形布尔](../../crates/rcmg-topo/src/polygon) | 实现存在 | P1 · 直边f64多轮廓并/交/差/XOR与正规化已实现，含孔/自交/共边/点接触及原边参数；数值未决显式失败，不等于连续曲线BRep或性能达标；后续连续链/共享索引切片在限定两圆4096点负载中配对中位约25ms，整体性能仍开放，见polygon-arc-20261207示例原件 |
-| G10 · `rcmg-topo` | [闭轮廓内外偏移与开放stroke](../../crates/rcmg-curve/src/offset.rs) | 冻结候选 | P1 · 首稿未验，必须覆盖孔/自交/内缩消失/分裂合并/连接与端帽，不是平均法向位移 |
+| G10 · `rcmg-topo` | [闭轮廓内外偏移与开放stroke](../../crates/rcmg-topo/src/polygon/offset.rs) | 实现存在 | P1 · 常距直边材料外扩/内缩、开放/闭线笔划、四连接/三端帽及来源链已有限验收；孔消失/分裂/合并、自交、默认容量4096点正负偏移通过。不是一般曲线/变宽或3D实体偏移。 |
 | G11 · `rcmg-topo` | [轮廓清理与简化/材料保持](../../crates/rcmg-topo/src/planar_arrangement) | 未定位公共实现 | P1 · 未定位独立满足上述合同的公共清理/简化；已有局部去退化不能自动充当完整能力 |
 | G12 · `rcmg-algo` | [直骨架、加权骨架和中轴](../../crates/rcmg-algo/src/structure_catalog.rs) | 未定位公共实现 | P2 · 只有邻近剖分规划；骨架是单独查询能力，轮廓偏移可选择其它合法后端 |
 | G13 · `rcmg-geometry` | [认证几何谓词与数值域](../../crates/rcmg-geometry/src/certified_predicates.rs) | 实现存在 | P1 · 认证方向/共线等复用Scalar展开；受支持指数域明确，可靠判号不等于精确交点构造 |
@@ -334,15 +334,15 @@ P0是下阶段算法修复顺序，本轮不靠修掉少量错误冒充全面补
 
 **职责**：Topo区域事务；Geometry谓词/环；Curve侧边与连接
 
-**原数据与必要扩展**：扩展原Polygon2&lt;T=f32&gt;，保持其单环职责；Topo仅新增必需的多连通材料/孔环聚合，坐标仍引用原XY，不复制Loop/Scene模型；若需共享BooleanOp，将Algo原纯枚举归Topo一次并迁消费者，禁止Topo反向依赖Algo或再声明同义枚举
+**原数据与必要扩展**：原Polygon2&lt;T=f32&gt;/XY承担单环；Topo PolygonSet/Region/Boundary/EdgeSource承担材料/孔与来源，BooleanOp已由Algo归Topo。Curve只持有向构造轮廓及逐边来源，不另造Scene/坐标模型。
 
-**入口与关系**：设计region_boolean(A,B,operation,fill_rule,...)/normalize_regions/offset_regions/stroke_path；这是合同名称，当前无新可用函数
+**入口与关系**：后续G09/G10已提供polygon_boolean[_with]/normalize_polygons/offset_polygons[_with]/stroke_polylines[_with]；本设计审计本身不算实现。
 
 **精度、单位与合法域**：闭环不重复尾点；自交/嵌套按EvenOdd或NonZero正规化；正负偏移、miter/bevel/square/round与butt/square/round合同分开；任意平面复用PlaneSurface&lt;f64&gt;
 
 **结果、错误、寿命与预算**：空区域合法；边/点接触与有面积结果分别表示。输出孔与外环方向、生成片及原边参数谱系保留；不随意epsilon焊接。内缩消失/分裂/合并及工作预算必须报告
 
-**设计入口**：设计region_boolean / normalize_regions / offset_regions / stroke_path
+**设计入口**：Topo polygon::{polygon_boolean, polygon_boolean_with, normalize_polygons, offset_polygons, offset_polygons_with, stroke_polylines, stroke_polylines_with}
 
 **输入**：借用环与来源、操作、填充规则、距离m/弦高m/连接端帽、limits和取消
 
@@ -492,7 +492,7 @@ P0是下阶段算法修复顺序，本轮不靠修掉少量错误冒充全面补
 
 ## 下一阶段顺序
 
-1. 审计/合同基线已封存；AD/offset未验原件继续封存，G09按实际有限验收推进，未暂停整个算法队列。
+1. 设计审计基线保留；旧AD/offset候选原件保留，G09/G10按后续真实源码和独立节点推进，不把候选/接口数当算法完成。
 2. 修/退役P0假成功及身份错误；核真实消费者与最小反例
 3. 数据合同和原类型扩展、公共Curve f64/AD与取消/预算语义按依赖收口
 4. 二维材料布尔/正规化/偏移/清理；普通DT+Voronoi同一对偶及裁剪
@@ -518,6 +518,7 @@ P0是下阶段算法修复顺序，本轮不靠修掉少量错误冒充全面补
 - [cga.js 作者项目](https://github.com/yszhao91/cga.js/tree/75d64283f6a03d3da369733bd135eefd1d8e2ccf)：75d64283f6a03d3da369733bd135eefd1d8e2ccf。
 - [Dual Marching Cubes](https://doi.org/10.1109/VISUAL.2004.28)：Nielson 2004，DOI核对；出版页机器人检查，未完整读取该页正文。
 - [iOverlay official source](https://github.com/iShape-Rust/iOverlay/tree/88895f195236a07a501cc6ef0e5abf67e4dc6c7d)：9.2.1 / 88895f195236a07a501cc6ef0e5abf67e4dc6c7d。
+- [Clipper2 official offset source](https://github.com/AngusJohnson/Clipper2/blob/21ebba05db8894f0c7217ad35ea518080f324946/CPP/Clipper2Lib/src/clipper.offset.cpp)：2.0.1 / 21ebba05db8894f0c7217ad35ea518080f324946。
 
 ## English reading note
 

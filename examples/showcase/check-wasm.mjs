@@ -6,6 +6,7 @@ import { resolve, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import assert from 'node:assert/strict';
 import { compareResults } from './compare-results.mjs';
+import { comparePolygonOffset } from './offset-oracle.mjs';
 import { assertAnalyticPrecision } from './analytic-oracle.mjs';
 const here = dirname(fileURLToPath(import.meta.url)), args = {};
 for (let i = 2; i < process.argv.length; i += 2) args[process.argv[i].slice(2)] = process.argv[i + 1];
@@ -21,7 +22,8 @@ for (const entry of catalog.examples.filter(entry => entry.runtime?.kind === 'sh
     const native = spawnSync(resolve(args.native), [entry.runtime.case_id, JSON.stringify(input)], { encoding: 'utf8' });
     assert.equal(native.status, 0, native.stderr);
     const expected = JSON.parse(native.stdout), actual = JSON.parse(api.runExample(entry.runtime.case_id, JSON.stringify(input)));
-    compareResults(actual, expected, `${entry.id}/${preset}`);
+    if(entry.runtime.case_id==='polygon-offset')comparePolygonOffset(actual,expected,input);
+    else compareResults(actual, expected, `${entry.id}/${preset}`);
     if(entry.runtime.case_id==='analytic-precision')assertAnalyticPrecision(actual,input);
     if(entry.runtime.case_id==='parametric-native')assertParametricNative(actual,input);
     if (entry.runtime.case_id === 'inner-boundary-assignment') {

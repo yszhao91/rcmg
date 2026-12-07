@@ -2,14 +2,15 @@
 use super::{
     analytic_precision, constraints, direct_owners, domains, exact_boolean, geometric, geometry,
     inner_boundary, modeling, numerics, parametric_native, path_stationing, physics_data,
-    polygon_material, procedural, project_plate, ray_batch, segment_distance, solids, spatial,
-    structures,
+    polygon_material, polygon_offset, procedural, project_plate, ray_batch, segment_distance,
+    solids, spatial, structures,
 };
 use crate::model::Output;
 use serde_json::Value;
 pub fn run(id: &str, input: &Value) -> Result<Output, String> {
     match id {
         "polygon-material" => polygon_material::run(input),
+        "polygon-offset" => polygon_offset::run(input),
         "analytic-precision" => analytic_precision::run(input),
         "parametric-native" => parametric_native::run(input),
         "linear-solve" => numerics::linear_solve(input),

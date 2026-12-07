@@ -59,15 +59,9 @@ fn polygon_stage_cost() {
         let (nodes, atoms) = atoms::build(&edges, &mut work).unwrap();
         let atoms_ms = start.elapsed().as_secs_f64() * 1000.;
         let start = Instant::now();
-        let selected = selection::select(
-            &nodes,
-            atoms,
-            &edges,
-            &index,
-            crate::BooleanOp::Difference,
-            &mut work,
-        )
-        .unwrap();
+        drop(index);
+        let selected =
+            selection::select(&nodes, atoms, crate::BooleanOp::Difference, &mut work).unwrap();
         let selection_ms = start.elapsed().as_secs_f64() * 1000.;
         let start = Instant::now();
         let result = boundary::assemble(&nodes, selected, &mut work).unwrap();

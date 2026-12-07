@@ -18,6 +18,7 @@
 | 标架与截面 | `rotation_minimizing_frames`、闭截面的重采样/对齐/对应、`ClosedSectionOptions` 和错误报告。 | [源码](src/frame.rs) |
 | 折线站位 | `PolylinePath<'a, T = f64>`复用`XYZ<T>`/`FloatScalar`；支持自有/借用点列、累计米距离、源段参数/切向、裁剪与等弧长采样。 | [数据](src/polyline/types.rs) · [算法](src/polyline/sample.rs) |
 | 偏移与圆角 | `offset_curve_2d/3d`、变距偏移返回采样点/参数；`fillet_offset_checked` 为单独的 checked 圆角入口。 | [源码](src/offset.rs) |
+| 直边笔划构造 | `offset::stroke::{stroke_pieces, stroke_pieces_with}`；原生f64、Miter/Bevel/Square/Round连接及Butt/Square/Round端帽，连续有向轮廓含逐边原边/角/帽来源。净材料裁剪归Topo。 | [合同](src/offset/stroke/types.rs) · [构造](src/offset/stroke/build.rs) |
 
 ## 适用边界
 
@@ -26,6 +27,7 @@
 - 拟合 error 是 RMS，max_error 是输入采样参数处最大距离，均不是连续 Hausdorff 界。当前生成多项式曲线，weights 为 None。不能吞掉线性求解失败或未达容差。
 - 求交报告完整只指参数搜索区域在给定几何容差内被排除或覆盖，不是互异根数、接触重数或重合区间拓扑的完整认证；unresolved 非空不能解释为无交点。
 - 曲线偏移输出为采样折线；旧自交检查/裁剪按 XY 投影扫描，不能证明一般 3D、自接触、嵌套环或共线重叠拓扑已正确处理。
+- `stroke`不同于上述旧采样偏移：输入`XY<f64>`折线与正半宽m，生成的有向轮廓不是净材料。每次生成有输入/顶点/工作预算与取消；连续重复点忽略但保原索引，无非零段的路径为空。圆角按m弦高离散，尖角超限采用Square截角；不是解析BRep或完整曲线偏移。按Positive绕数裁剪后才是净材料，最终外扩/内缩/笔划统一调用`rcmg_topo::polygon`。成熟构造来源及许可见[NOTICE](NOTICE)。
 - 旧 operations::offset_curve 假定 XY 平面法向，不能与更明确的 offset 模块入口混称精确空间偏置。
 - 路径不改变拓扑作者，不自动闭合或焊点；内部拐角通过`PolylineVertexSide`选择入段/出段，终点取入段。样本段索引只属于原路径快照，坐标/长度/间距使用m，重复段拒绝。闭截面及两处CAD路径阵列已消费同一内核；WASM、产品进程与性能须按各自证据核验，不能由归集源码推断整个Path能力完成。
 

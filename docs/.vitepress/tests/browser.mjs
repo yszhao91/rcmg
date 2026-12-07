@@ -12,6 +12,7 @@ import { here } from '../paths.mjs';
 import { checkShowcase,checkRecovery } from './browser_showcase.mjs';
 import { checkGeometry } from './browser_geometry.mjs';
 import { checkPolygonMaterial } from './browser_polygon.mjs';
+import { checkPolygonOffset } from './browser_offset.mjs';
 
 const args = {};
 for (let i = 2; i < process.argv.length; i += 2) args[process.argv[i].replace(/^--/, '')] = process.argv[i + 1];
@@ -24,6 +25,7 @@ await writeFile(resolve(output,'browser_geometry.mjs'),await readFile(new URL('.
 for(const file of ['browser_clarity.mjs','browser_select.mjs']) await writeFile(resolve(output,file),await readFile(new URL('./'+file,import.meta.url)));
 const directory = args['site-directory'] ? resolve(args['site-directory']) : resolve(here, 'dist');
 await writeFile(resolve(output,'browser_polygon.mjs'),await readFile(new URL('./browser_polygon.mjs',import.meta.url)));
+await writeFile(resolve(output,'browser_offset.mjs'),await readFile(new URL('./browser_offset.mjs',import.meta.url)));
 const catalog = JSON.parse(await readFile(resolve(directory, 'docs/examples/catalog.json'), 'utf8'));
 const requestFailures = [];
 const mime = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.json': 'application/json',
@@ -92,7 +94,8 @@ async function returned(lab) { await lab.locator('.rcmg-status').waitFor(); awai
 try {
   if(args.checks==='navigation') {await checkDirectory({page,url,run,returned,catalog});}
   else if(args.checks==='polygon') {await checkPolygonMaterial({page,url,catalog,run,returned,pixels,output,directory});}
-  else if(args.checks==='runtime') {await checkShowcase({page,url,catalog,run,returned,pixels,output,directory});await checkGeometry({page,url,run,returned,pixels,output});if(catalog.examples.some(e=>e.id==='showcase-polygon-material'))await checkPolygonMaterial({page,url,catalog,run,returned,pixels,output,directory});}
+  else if(args.checks==='offset') {await checkPolygonOffset({page,url,catalog,run,returned,pixels,output,directory});}
+  else if(args.checks==='runtime') {await checkShowcase({page,url,catalog,run,returned,pixels,output,directory});await checkGeometry({page,url,run,returned,pixels,output});if(catalog.examples.some(e=>e.id==='showcase-polygon-material'))await checkPolygonMaterial({page,url,catalog,run,returned,pixels,output,directory});if(catalog.examples.some(e=>e.id==='showcase-polygon-offset'))await checkPolygonOffset({page,url,catalog,run,returned,pixels,output,directory});}
   else if(args.checks==='clarity') {await page.goto(url+'labs.html');await checkRecovery({page,run,returned,pixels,output});await checkGeometry({page,url,run,returned,pixels,output});await checkClarity({page,url,run,returned,pixels,output,catalog});}
   else {
   await checkClarity({page,url,run,returned,pixels,output,catalog});

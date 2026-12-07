@@ -19,6 +19,19 @@ const controls = [
 ];
 export function inputControls(experiment, input) {
   const id = experiment.entry?.runtime?.case_id || experiment.id;
+  if(id==='polygon-offset')return [
+    select('mode','材料偏移或线笔划 / Mode',['offset','open-stroke','closed-stroke']),
+    number('distance_m',input.mode==='offset'?'有符号偏移 m / Signed offset':'笔划半宽 m（正值） / Positive half-width',-5,5,.05),
+    select('join','角点连接 / Join',['miter','bevel','square','round']),
+    select('cap','开放端帽 / Open cap',['butt','square','round']),
+    number('miter_limit','尖长/半宽比上限 / Miter limit',1,20,.1),
+    number('arc_tolerance_m','圆弧弦高 m / Arc chord error',1e-6,.1,.0001),
+    select('fill_rule','原材料填充 / Fill rule',['evenodd','nonzero']),
+    number('max_work','总工作预算 / Total work budget',1,10000000,1),
+  ].filter(c=>c.key!=='cap'||input.mode==='open-stroke')
+   .filter(c=>c.key!=='miter_limit'||input.join==='miter')
+   .filter(c=>c.key!=='arc_tolerance_m'||input.join==='round'||(input.mode==='open-stroke'&&input.cap==='round'))
+   .filter(c=>c.key!=='fill_rule'||input.mode==='offset');
   if(id==='polygon-material')return [
     select('operation','材料集合操作 / Set operation',['union','intersection','difference','xor']),
     select('fill_rule','轮廓填充规则 / Fill rule',['evenodd','nonzero','positive','negative']),

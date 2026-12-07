@@ -1,0 +1,13 @@
+The continuous contour construction in src/offset/stroke adapts OffsetPolygon,
+OffsetOpenPath, OffsetPoint and the miter/square/round construction from Angus
+Johnson, Clipper2 2.0.1, CPP/Clipper2Lib/src/clipper.offset.cpp, commit
+21ebba05db8894f0c7217ad35ea518080f324946, Copyright Angus Johnson 2010-2025.
+Boost Software License 1.0; see licenses/Clipper2-Boost.txt.
+The section/join/cap organization also follows iShape-Rust/iOverlay 9.2.1,
+commit 88895f195236a07a501cc6ef0e5abf67e4dc6c7d, Copyright (c) 2023 iShape-Rust.
+MIT; see licenses/iOverlay-MIT.txt.
+RCMG uses its own unquantized f64 XY/Polygon2 data, explicit chord tolerance,
+per-edge source lineage, bounded cancellable construction and short-segment
+admission for direct inner joins. The referenced integer engines are not
+runtime dependencies of this implementation. Positive material cleanup is
+performed only by the existing RCMG Topo owner.

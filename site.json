@@ -5,6 +5,9 @@
   "licenses": [
     "LICENSE-APACHE",
     "LICENSE-MIT",
+    "crates/rcmg-curve/NOTICE",
+    "crates/rcmg-curve/licenses/Clipper2-Boost.txt",
+    "crates/rcmg-curve/licenses/iOverlay-MIT.txt",
     "crates/rcmg-geometry/NOTICE",
     "crates/rcmg-geometry/licenses/iOverlay-MIT.txt",
     "crates/rcmg-mesh/src/isosurface/LICENSE-PyMCubes",

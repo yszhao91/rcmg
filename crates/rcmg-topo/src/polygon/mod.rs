@@ -6,11 +6,15 @@ mod classify;
 #[cfg(all(test, feature = "std"))]
 mod diagnostics;
 mod index;
+mod offset;
+mod offset_types;
 mod overlay;
 mod projection;
 mod selection;
 mod split;
 mod types;
+pub use offset::{offset_polygons, offset_polygons_with, stroke_polylines, stroke_polylines_with};
+pub use offset_types::{PolygonOffsetResult, PolygonStrokePiece};
 pub use overlay::{normalize_polygons, polygon_boolean, polygon_boolean_with};
 pub use projection::{project_polygon_contours, restore_polygon_boundaries};
 pub use types::*;

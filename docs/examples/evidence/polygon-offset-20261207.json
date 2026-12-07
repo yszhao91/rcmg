@@ -1,0 +1,367 @@
+{
+  "status": "bounded_local_acceptance_passed",
+  "owner": "rcmg-topo; Curve contour construction; Geometry predicates/metrics; Spatial interval index",
+  "scope": "constant-distance straight-edge planar material offsets and positive-half-width open/closed strokes; not analytic curved BRep/variable-width/3D solid offset",
+  "implementation": "continuous directed contours adapted from Clipper2 2.0.1; Positive winding cleanup by the existing Topo kernel; no integer quantization",
+  "data": "canonical XY<f64>/Polygon2<f64>, PolygonSet and per-generated-edge source chain; m, m²; explicit chord and weld tolerance; shared cumulative budget/cancellation",
+  "tests": {
+    "owner_programs": 34,
+    "owner_passed": 631,
+    "manual_diagnostic_ignored": 1,
+    "tool_passed": 160,
+    "strict_clippy": "Curve+Topo all-targets; xor-tools lib/tests passed",
+    "no_default_features": "Curve/Topo check passed",
+    "rustdoc": "current root, Scalar and Calculus with fft, -D warnings passed",
+    "license_gate_tests": 8
+  },
+  "native_wasm": {
+    "consumers": 121,
+    "presets": 265,
+    "seed_inputs": 968,
+    "new_presets": 18,
+    "additional_generated": 192,
+    "negative_controls": 4,
+    "comparison": "identities/counts exact; floats within 2e-12*max(1,abs); nonunique triangulation checked by independent area and coverage",
+    "max_actual_numeric_difference": 7.105427357601002e-15,
+    "display_membership_samples": 183872,
+    "binding_scope": "same-source showcase runExample JSON/TS declarations; no new general-purpose npm/FFI API claim"
+  },
+  "oracle": {
+    "native_signed_distance_samples_lower_bound": 81000,
+    "upstream_boolean_cases": 398,
+    "upstream_and_display_samples": 48158
+  },
+  "browser": {
+    "groups": 3,
+    "presets": 18,
+    "copied_js_executed": 18,
+    "copied_typescript_strict": 18,
+    "mobile_width_px": 390,
+    "default_original_overlay": true,
+    "only_relevant_controls": true,
+    "unexpected_errors": 0
+  },
+  "host": {
+    "actual_Xor_CLI": 23,
+    "actual_MCP": 23,
+    "expected_rejections": 3,
+    "project": "examples/.test-runs/rcmg-polygon-offset-20261207",
+    "project_and_persistent_authors_unchanged": true,
+    "positive_stderr_errors": 0
+  },
+  "performance": {
+    "utc": "2026-12-07T14:34:29.779879+00:00",
+    "profile": "existing release; opt3, thin LTO, one CGU; no RUSTFLAGS override",
+    "scope": "Same-host paired Boolean and new regular-contour offset; not eight-hole CAD, p95 or production certification",
+    "sampling": "one warmup and seven timed calls per process; three processes per variant",
+    "offset_summary": [
+      {
+        "vertices": 64,
+        "distance_m": 0.5,
+        "join": "miter",
+        "median_ms_range": [
+          0.4307,
+          0.7276
+        ],
+        "max_ms": 0.9007000000000001,
+        "generated_contours": 1,
+        "work_units_range": [
+          4878,
+          4878
+        ]
+      },
+      {
+        "vertices": 64,
+        "distance_m": 0.5,
+        "join": "round",
+        "median_ms_range": [
+          0.9093,
+          1.3171000000000002
+        ],
+        "max_ms": 1.9333,
+        "generated_contours": 1,
+        "work_units_range": [
+          7554,
+          7554
+        ]
+      },
+      {
+        "vertices": 64,
+        "distance_m": -0.5,
+        "join": "miter",
+        "median_ms_range": [
+          0.5117,
+          0.5683
+        ],
+        "max_ms": 1.295,
+        "generated_contours": 1,
+        "work_units_range": [
+          4888,
+          4888
+        ]
+      },
+      {
+        "vertices": 64,
+        "distance_m": -0.5,
+        "join": "round",
+        "median_ms_range": [
+          0.4507,
+          0.6174000000000001
+        ],
+        "max_ms": 0.7176,
+        "generated_contours": 1,
+        "work_units_range": [
+          4888,
+          4888
+        ]
+      },
+      {
+        "vertices": 256,
+        "distance_m": 0.5,
+        "join": "miter",
+        "median_ms_range": [
+          2.6367000000000003,
+          4.0607999999999995
+        ],
+        "max_ms": 5.900200000000001,
+        "generated_contours": 1,
+        "work_units_range": [
+          21668,
+          21668
+        ]
+      },
+      {
+        "vertices": 256,
+        "distance_m": 0.5,
+        "join": "round",
+        "median_ms_range": [
+          3.3625,
+          5.7097
+        ],
+        "max_ms": 7.4632,
+        "generated_contours": 1,
+        "work_units_range": [
+          33447,
+          33447
+        ]
+      },
+      {
+        "vertices": 256,
+        "distance_m": -0.5,
+        "join": "miter",
+        "median_ms_range": [
+          2.1472,
+          3.5815
+        ],
+        "max_ms": 5.3641000000000005,
+        "generated_contours": 1,
+        "work_units_range": [
+          21668,
+          21668
+        ]
+      },
+      {
+        "vertices": 256,
+        "distance_m": -0.5,
+        "join": "round",
+        "median_ms_range": [
+          1.8753000000000002,
+          3.4387
+        ],
+        "max_ms": 5.2534,
+        "generated_contours": 1,
+        "work_units_range": [
+          21668,
+          21668
+        ]
+      },
+      {
+        "vertices": 1024,
+        "distance_m": 0.5,
+        "join": "miter",
+        "median_ms_range": [
+          9.6151,
+          15.7301
+        ],
+        "max_ms": 20.94,
+        "generated_contours": 1,
+        "work_units_range": [
+          95188,
+          95188
+        ]
+      },
+      {
+        "vertices": 1024,
+        "distance_m": 0.5,
+        "join": "round",
+        "median_ms_range": [
+          14.4847,
+          21.5595
+        ],
+        "max_ms": 25.6078,
+        "generated_contours": 1,
+        "work_units_range": [
+          146336,
+          146336
+        ]
+      },
+      {
+        "vertices": 1024,
+        "distance_m": -0.5,
+        "join": "miter",
+        "median_ms_range": [
+          11.0472,
+          14.3097
+        ],
+        "max_ms": 15.561200000000001,
+        "generated_contours": 1,
+        "work_units_range": [
+          95188,
+          95188
+        ]
+      },
+      {
+        "vertices": 1024,
+        "distance_m": -0.5,
+        "join": "round",
+        "median_ms_range": [
+          10.093100000000002,
+          13.9582
+        ],
+        "max_ms": 14.903599999999999,
+        "generated_contours": 1,
+        "work_units_range": [
+          95188,
+          95188
+        ]
+      },
+      {
+        "vertices": 4096,
+        "distance_m": 0.5,
+        "join": "miter",
+        "median_ms_range": [
+          49.1239,
+          56.7271
+        ],
+        "max_ms": 61.4372,
+        "generated_contours": 1,
+        "work_units_range": [
+          413616,
+          413616
+        ]
+      },
+      {
+        "vertices": 4096,
+        "distance_m": 0.5,
+        "join": "round",
+        "median_ms_range": [
+          72.59440000000001,
+          82.1727
+        ],
+        "max_ms": 96.0459,
+        "generated_contours": 1,
+        "work_units_range": [
+          634791,
+          634791
+        ]
+      },
+      {
+        "vertices": 4096,
+        "distance_m": -0.5,
+        "join": "miter",
+        "median_ms_range": [
+          43.958400000000005,
+          65.6741
+        ],
+        "max_ms": 98.1224,
+        "generated_contours": 1,
+        "work_units_range": [
+          413578,
+          413578
+        ]
+      },
+      {
+        "vertices": 4096,
+        "distance_m": -0.5,
+        "join": "round",
+        "median_ms_range": [
+          43.822199999999995,
+          63.7972
+        ],
+        "max_ms": 74.7521,
+        "generated_contours": 1,
+        "work_units_range": [
+          413578,
+          413578
+        ]
+      }
+    ],
+    "paired_boolean_4096": [
+      {
+        "variant": "accepted-before-offset",
+        "median_ms": 38.7411,
+        "max_ms": 44.746,
+        "vertices_per_operand": 4096
+      },
+      {
+        "variant": "current",
+        "median_ms": 46.879799999999996,
+        "max_ms": 51.1925,
+        "vertices_per_operand": 4096
+      },
+      {
+        "variant": "current",
+        "median_ms": 44.3273,
+        "max_ms": 47.4125,
+        "vertices_per_operand": 4096
+      },
+      {
+        "variant": "accepted-before-offset",
+        "median_ms": 33.3747,
+        "max_ms": 36.5594,
+        "vertices_per_operand": 4096
+      },
+      {
+        "variant": "accepted-before-offset",
+        "median_ms": 33.9215,
+        "max_ms": 37.5796,
+        "vertices_per_operand": 4096
+      },
+      {
+        "variant": "current",
+        "median_ms": 42.0075,
+        "max_ms": 46.705200000000005,
+        "vertices_per_operand": 4096
+      }
+    ],
+    "remaining": "Boolean index/fragment rebuilding regression remains open; raw seven-sample values archived privately"
+  },
+  "rejected_prototype": "per-edge bands: ~0.9s at1024 vertices and BudgetExceeded at4096/100M work; rejected code and original receipts preserved, not kept as a second backend",
+  "reuse": [
+    {
+      "project": "Clipper2",
+      "version": "2.0.1",
+      "commit": "21ebba05db8894f0c7217ad35ea518080f324946",
+      "license": "BSL-1.0"
+    },
+    {
+      "project": "iOverlay",
+      "version": "9.2.1",
+      "commit": "88895f195236a07a501cc6ef0e5abf67e4dc6c7d",
+      "license": "MIT retained"
+    }
+  ],
+  "publication": "Private/GitHub/CI/Pages verified separately from committed snapshot; this receipt is local only; no npm/crates.io upload in this node",
+  "remaining": [
+    "Boolean index/fragment performance regression",
+    "legacy Algo point-displacement public APIs and Curve sample trimming cleanup",
+    "variable-width/analytic-curve/3D offsets",
+    "full general-purpose FFI/registry release",
+    "ordinary DT/Voronoi and other audit gaps"
+  ],
+  "numerical_integrity": {
+    "extreme_diagonal_width": "1e30 m diagonal with 1 m half-width explicitly NumericResolution; no silent triangle",
+    "negative_repro_and_fix_logs_preserved": true
+  },
+  "refreshed_at_utc": "2026-12-07T14:34:40.280676+00:00"
+}

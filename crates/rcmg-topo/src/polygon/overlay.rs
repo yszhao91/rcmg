@@ -26,11 +26,21 @@ pub fn polygon_boolean_with(
     control: impl FnMut(usize) -> bool,
 ) -> Result<PolygonSet, PolygonError> {
     let mut work = Work::new(options, control)?;
+    run(a, b, operation, options.max_input_vertices, &mut work)
+}
+// 组合操作复用同一Work，不为正规化/笔划裁剪重置预算或取消状态。
+pub(super) fn run(
+    a: &[Polygon2<f64>],
+    b: &[Polygon2<f64>],
+    operation: BooleanOp,
+    input_limit: usize,
+    work: &mut Work<impl FnMut(usize) -> bool>,
+) -> Result<PolygonSet, PolygonError> {
     let count = a.iter().chain(b).try_fold(0usize, |n, r| {
         n.checked_add(r.vertices.len())
             .ok_or(PolygonError::BudgetExceeded)
     })?;
-    if count > options.max_input_vertices {
+    if count > input_limit {
         return Err(PolygonError::BudgetExceeded);
     }
     work.capacity(
@@ -101,10 +111,11 @@ pub fn polygon_boolean_with(
     }
     // 原边几何在分割中不变，切点/来源另存；同一索引供求交、材料射线与种子净空复用。
     let index = EdgeIndex::new(edges.iter().map(|e| (e.a, e.b)))?;
-    split::run(&mut edges, &index, &mut work)?;
-    let (nodes, atoms) = atoms::build(&edges, &mut work)?;
-    let selected = selection::select(&nodes, atoms, &edges, &index, operation, &mut work)?;
-    let mut result = boundary::assemble(&nodes, selected, &mut work)?;
+    split::run(&mut edges, &index, work)?;
+    let (nodes, atoms) = atoms::build(&edges, work)?;
+    drop(index);
+    let selected = selection::select(&nodes, atoms, operation, work)?;
+    let mut result = boundary::assemble(&nodes, selected, work)?;
     for region in &mut result.regions {
         for ring in core::iter::once(&mut region.outer).chain(&mut region.holes) {
             for point in &mut ring.polygon.vertices {

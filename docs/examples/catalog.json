@@ -336,7 +336,9 @@
       "example_ids": [
         "showcase-inner-boundary-assignment",
         "showcase-polygon-material",
-        "polygon_scaling"
+        "showcase-polygon-offset",
+        "polygon_scaling",
+        "polygon_offset_scaling"
       ],
       "gap": "示例覆盖直边f64平面材料、孔/自交与平面原身份归属；轮廓offset/stroke、全部曲面/实体审计和生产性能未完成。",
       "scope": "代表性公开入口导航，不是逐函数能力认证或完整性声明"
@@ -20849,6 +20851,731 @@
       "navigation_group": "planar"
     },
     {
+      "id": "showcase-polygon-offset",
+      "title": "轮廓偏移与笔划：孔、分裂和端帽",
+      "category": "topology",
+      "kind": "web_lab",
+      "source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/cases/polygon_offset.rs"
+      },
+      "source_present": true,
+      "entry_selector": "polygon-offset",
+      "modules": [
+        "rcmg-topo"
+      ],
+      "support_modules": [
+        "rcmg-curve",
+        "rcmg-geometry",
+        "rcmg-spatial",
+        "rcmg-mesh"
+      ],
+      "visual_url": "labs.html#showcase-polygon-offset",
+      "checks": {
+        "rust_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/polygon-offset-20261207.json"
+            }
+          ],
+          "scope": "常距直边材料/笔划有限签收；生产性能、正式FFI和线上发行另验。 / Bounded constant-distance straight-edge slice; publication and production readiness separate."
+        },
+        "rust_native": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/polygon-offset-20261207.json"
+            }
+          ],
+          "scope": "常距直边材料/笔划有限签收；生产性能、正式FFI和线上发行另验。 / Bounded constant-distance straight-edge slice; publication and production readiness separate."
+        },
+        "wasm_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/polygon-offset-20261207.json"
+            }
+          ],
+          "scope": "常距直边材料/笔划有限签收；生产性能、正式FFI和线上发行另验。 / Bounded constant-distance straight-edge slice; publication and production readiness separate."
+        },
+        "wasm_run": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/polygon-offset-20261207.json"
+            }
+          ],
+          "scope": "常距直边材料/笔划有限签收；生产性能、正式FFI和线上发行另验。 / Bounded constant-distance straight-edge slice; publication and production readiness separate."
+        },
+        "visual_interaction": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/polygon-offset-20261207.json"
+            }
+          ],
+          "scope": "常距直边材料/笔划有限签收；生产性能、正式FFI和线上发行另验。 / Bounded constant-distance straight-edge slice; publication and production readiness separate."
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "常距直边材料/笔划有限签收；生产性能、正式FFI和线上发行另验。 / Bounded constant-distance straight-edge slice; publication and production readiness separate."
+        }
+      },
+      "description": "蓝色原材料/路径，绿色净外环与红色孔。区分填充材料外扩/内缩和开放/闭合笔划；比较消失、分裂、合并、自交、四种角连接及三种端帽。 / Signed material offset and real regularized stroke, including topology changes.",
+      "units": "位置/距离 m，面积 m²；原生 f64与显式焊接容差，无整数网格量化。 / m, m², native f64 and explicit weld tolerance.",
+      "web_adaptation": "Curve生成原生f64边段/连接/端帽，Topo同一布尔形成净材料，Mesh生成含孔展示三角。JS只构造输入和显示回执。 / One native/WASM kernel, no JS geometry implementation.",
+      "capability_ids": [
+        "PlanarArrangementTopology",
+        "TopologyAlgorithms"
+      ],
+      "runtime": {
+        "kind": "showcase",
+        "case_id": "polygon-offset",
+        "presets": {
+          "外扩 / Expand": {
+            "paths_m": [
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  10,
+                  0
+                ],
+                [
+                  10,
+                  6
+                ],
+                [
+                  0,
+                  6
+                ]
+              ]
+            ],
+            "mode": "offset",
+            "distance_m": 1.0,
+            "join": "miter",
+            "cap": "butt",
+            "miter_limit": 2.0,
+            "arc_tolerance_m": 0.001,
+            "fill_rule": "evenodd",
+            "tolerance_m": 1e-09,
+            "max_work": 10000000
+          },
+          "内缩 / Erode": {
+            "paths_m": [
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  10,
+                  0
+                ],
+                [
+                  10,
+                  6
+                ],
+                [
+                  0,
+                  6
+                ]
+              ]
+            ],
+            "mode": "offset",
+            "distance_m": -1.0,
+            "join": "miter",
+            "cap": "butt",
+            "miter_limit": 2.0,
+            "arc_tolerance_m": 0.001,
+            "fill_rule": "evenodd",
+            "tolerance_m": 1e-09,
+            "max_work": 10000000
+          },
+          "孔缩小 / Shrinking hole": {
+            "paths_m": [
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  10,
+                  0
+                ],
+                [
+                  10,
+                  10
+                ],
+                [
+                  0,
+                  10
+                ]
+              ],
+              [
+                [
+                  3,
+                  3
+                ],
+                [
+                  7,
+                  3
+                ],
+                [
+                  7,
+                  7
+                ],
+                [
+                  3,
+                  7
+                ]
+              ]
+            ],
+            "mode": "offset",
+            "distance_m": 1.0,
+            "join": "miter",
+            "cap": "butt",
+            "miter_limit": 2.0,
+            "arc_tolerance_m": 0.001,
+            "fill_rule": "evenodd",
+            "tolerance_m": 1e-09,
+            "max_work": 10000000
+          },
+          "孔消失 / Hole disappears": {
+            "paths_m": [
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  10,
+                  0
+                ],
+                [
+                  10,
+                  10
+                ],
+                [
+                  0,
+                  10
+                ]
+              ],
+              [
+                [
+                  3,
+                  3
+                ],
+                [
+                  7,
+                  3
+                ],
+                [
+                  7,
+                  7
+                ],
+                [
+                  3,
+                  7
+                ]
+              ]
+            ],
+            "mode": "offset",
+            "distance_m": 2.0,
+            "join": "miter",
+            "cap": "butt",
+            "miter_limit": 2.0,
+            "arc_tolerance_m": 0.001,
+            "fill_rule": "evenodd",
+            "tolerance_m": 1e-09,
+            "max_work": 10000000
+          },
+          "内缩空集 / Eroded away": {
+            "paths_m": [
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  10,
+                  0
+                ],
+                [
+                  10,
+                  6
+                ],
+                [
+                  0,
+                  6
+                ]
+              ]
+            ],
+            "mode": "offset",
+            "distance_m": -3.0,
+            "join": "miter",
+            "cap": "butt",
+            "miter_limit": 2.0,
+            "arc_tolerance_m": 0.001,
+            "fill_rule": "evenodd",
+            "tolerance_m": 1e-09,
+            "max_work": 10000000
+          },
+          "窄颈分裂 / Neck splits": {
+            "paths_m": [
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  4,
+                  0
+                ],
+                [
+                  4,
+                  1.5
+                ],
+                [
+                  6,
+                  1.5
+                ],
+                [
+                  6,
+                  0
+                ],
+                [
+                  10,
+                  0
+                ],
+                [
+                  10,
+                  4
+                ],
+                [
+                  6,
+                  4
+                ],
+                [
+                  6,
+                  2.5
+                ],
+                [
+                  4,
+                  2.5
+                ],
+                [
+                  4,
+                  4
+                ],
+                [
+                  0,
+                  4
+                ]
+              ]
+            ],
+            "mode": "offset",
+            "distance_m": -0.6,
+            "join": "miter",
+            "cap": "butt",
+            "miter_limit": 2.0,
+            "arc_tolerance_m": 0.001,
+            "fill_rule": "evenodd",
+            "tolerance_m": 1e-09,
+            "max_work": 10000000
+          },
+          "邻域合并 / Islands merge": {
+            "paths_m": [
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  2,
+                  0
+                ],
+                [
+                  2,
+                  2
+                ],
+                [
+                  0,
+                  2
+                ]
+              ],
+              [
+                [
+                  2.5,
+                  0
+                ],
+                [
+                  4.5,
+                  0
+                ],
+                [
+                  4.5,
+                  2
+                ],
+                [
+                  2.5,
+                  2
+                ]
+              ]
+            ],
+            "mode": "offset",
+            "distance_m": 0.4,
+            "join": "miter",
+            "cap": "butt",
+            "miter_limit": 2.0,
+            "arc_tolerance_m": 0.001,
+            "fill_rule": "evenodd",
+            "tolerance_m": 1e-09,
+            "max_work": 10000000
+          },
+          "自交先正规化 / Self-crossing material": {
+            "paths_m": [
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  4,
+                  4
+                ],
+                [
+                  0,
+                  4
+                ],
+                [
+                  4,
+                  0
+                ]
+              ]
+            ],
+            "mode": "offset",
+            "distance_m": 0.3,
+            "join": "round",
+            "cap": "butt",
+            "miter_limit": 2.0,
+            "arc_tolerance_m": 0.001,
+            "fill_rule": "evenodd",
+            "tolerance_m": 1e-09,
+            "max_work": 10000000
+          },
+          "交叉开放笔划 / Crossing stroke": {
+            "paths_m": [
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  4,
+                  4
+                ],
+                [
+                  0,
+                  4
+                ],
+                [
+                  4,
+                  0
+                ]
+              ]
+            ],
+            "mode": "open-stroke",
+            "distance_m": 0.3,
+            "join": "round",
+            "cap": "round",
+            "miter_limit": 2.0,
+            "arc_tolerance_m": 0.001,
+            "fill_rule": "evenodd",
+            "tolerance_m": 1e-09,
+            "max_work": 10000000
+          },
+          "闭线环带 / Closed stroke": {
+            "paths_m": [
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  10,
+                  0
+                ],
+                [
+                  10,
+                  6
+                ],
+                [
+                  0,
+                  6
+                ]
+              ]
+            ],
+            "mode": "closed-stroke",
+            "distance_m": 1.0,
+            "join": "miter",
+            "cap": "butt",
+            "miter_limit": 2.0,
+            "arc_tolerance_m": 0.001,
+            "fill_rule": "evenodd",
+            "tolerance_m": 1e-09,
+            "max_work": 10000000
+          },
+          "尖角限长 / Limited miter": {
+            "paths_m": [
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  5,
+                  0
+                ],
+                [
+                  0.1,
+                  0.2
+                ]
+              ]
+            ],
+            "mode": "open-stroke",
+            "distance_m": 0.4,
+            "join": "miter",
+            "cap": "butt",
+            "miter_limit": 2.0,
+            "arc_tolerance_m": 0.001,
+            "fill_rule": "evenodd",
+            "tolerance_m": 1e-09,
+            "max_work": 10000000
+          },
+          "平端帽 / Butt cap": {
+            "paths_m": [
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  10,
+                  0
+                ]
+              ]
+            ],
+            "mode": "open-stroke",
+            "distance_m": 1.0,
+            "join": "miter",
+            "cap": "butt",
+            "miter_limit": 2.0,
+            "arc_tolerance_m": 0.001,
+            "fill_rule": "evenodd",
+            "tolerance_m": 1e-09,
+            "max_work": 10000000
+          },
+          "方端帽 / Square cap": {
+            "paths_m": [
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  10,
+                  0
+                ]
+              ]
+            ],
+            "mode": "open-stroke",
+            "distance_m": 1.0,
+            "join": "miter",
+            "cap": "square",
+            "miter_limit": 2.0,
+            "arc_tolerance_m": 0.001,
+            "fill_rule": "evenodd",
+            "tolerance_m": 1e-09,
+            "max_work": 10000000
+          },
+          "圆端帽 / Round cap": {
+            "paths_m": [
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  10,
+                  0
+                ]
+              ]
+            ],
+            "mode": "open-stroke",
+            "distance_m": 1.0,
+            "join": "miter",
+            "cap": "round",
+            "miter_limit": 2.0,
+            "arc_tolerance_m": 0.001,
+            "fill_rule": "evenodd",
+            "tolerance_m": 1e-09,
+            "max_work": 10000000
+          },
+          "斜角连接 / Bevel join": {
+            "paths_m": [
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  10,
+                  0
+                ],
+                [
+                  10,
+                  6
+                ],
+                [
+                  0,
+                  6
+                ]
+              ]
+            ],
+            "mode": "offset",
+            "distance_m": 1.0,
+            "join": "bevel",
+            "cap": "butt",
+            "miter_limit": 2.0,
+            "arc_tolerance_m": 0.001,
+            "fill_rule": "evenodd",
+            "tolerance_m": 1e-09,
+            "max_work": 10000000
+          },
+          "方角连接 / Square join": {
+            "paths_m": [
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  10,
+                  0
+                ],
+                [
+                  10,
+                  6
+                ],
+                [
+                  0,
+                  6
+                ]
+              ]
+            ],
+            "mode": "offset",
+            "distance_m": 1.0,
+            "join": "square",
+            "cap": "butt",
+            "miter_limit": 2.0,
+            "arc_tolerance_m": 0.001,
+            "fill_rule": "evenodd",
+            "tolerance_m": 1e-09,
+            "max_work": 10000000
+          },
+          "圆角连接 / Round join": {
+            "paths_m": [
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  10,
+                  0
+                ],
+                [
+                  10,
+                  6
+                ],
+                [
+                  0,
+                  6
+                ]
+              ]
+            ],
+            "mode": "offset",
+            "distance_m": 1.0,
+            "join": "round",
+            "cap": "butt",
+            "miter_limit": 2.0,
+            "arc_tolerance_m": 0.001,
+            "fill_rule": "evenodd",
+            "tolerance_m": 1e-09,
+            "max_work": 10000000
+          },
+          "折返路径 / Reversal": {
+            "paths_m": [
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  10,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ]
+            ],
+            "mode": "open-stroke",
+            "distance_m": 1.0,
+            "join": "round",
+            "cap": "round",
+            "miter_limit": 2.0,
+            "arc_tolerance_m": 0.001,
+            "fill_rule": "evenodd",
+            "tolerance_m": 1e-09,
+            "max_work": 10000000
+          }
+        }
+      },
+      "rust_command": "cargo run --manifest-path examples/showcase/Cargo.toml --bin rcmg-showcase-cli -- polygon-offset '<JSON>'",
+      "title_en": "Offsets and strokes: holes, splitting and caps",
+      "binding_source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/runtime.rs"
+      },
+      "kernel_sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-topo/src/polygon/offset.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-curve/src/offset/stroke/build.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-curve/src/offset/stroke/corner.rs"
+        }
+      ],
+      "navigation_group": "planar"
+    },
+    {
       "id": "polygon_scaling",
       "title": "材料域布尔规模测量",
       "category": "geometry",
@@ -20922,6 +21649,82 @@
       },
       "rust_command": "cargo run --manifest-path Cargo.toml -p rcmg-topo --example polygon_scaling --release",
       "navigation_group": "planar"
+    },
+    {
+      "id": "polygon_offset_scaling",
+      "title": "直边材料偏移规模探针",
+      "category": "geometry",
+      "kind": "performance_probe",
+      "source": {
+        "root": "rcmg",
+        "path": "crates/rcmg-topo/examples/polygon_offset_scaling.rs"
+      },
+      "source_present": true,
+      "modules": [
+        "rcmg-topo"
+      ],
+      "support_modules": [
+        "rcmg-core"
+      ],
+      "visual_url": null,
+      "checks": {
+        "rust_native": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/polygon-offset-20261207.json"
+            }
+          ],
+          "scope": "原生规模/性能探针；交互及WASM由同核showcase-polygon-offset另验。 / Native timing probe, not browser timing."
+        },
+        "wasm_compile": {
+          "status": "not_applicable",
+          "evidence": [],
+          "scope": "原生规模/性能探针；交互及WASM由同核showcase-polygon-offset另验。 / Native timing probe, not browser timing."
+        },
+        "wasm_run": {
+          "status": "not_applicable",
+          "evidence": [],
+          "scope": "原生规模/性能探针；交互及WASM由同核showcase-polygon-offset另验。 / Native timing probe, not browser timing."
+        },
+        "visual_interaction": {
+          "status": "not_applicable",
+          "evidence": [],
+          "scope": "原生规模/性能探针；交互及WASM由同核showcase-polygon-offset另验。 / Native timing probe, not browser timing."
+        },
+        "pages_online": {
+          "status": "not_applicable",
+          "evidence": [],
+          "scope": "原生规模/性能探针；交互及WASM由同核showcase-polygon-offset另验。 / Native timing probe, not browser timing."
+        },
+        "rust_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/polygon-offset-20261207.json"
+            }
+          ],
+          "scope": "原生规模/性能探针；交互及WASM由同核showcase-polygon-offset另验。 / Native timing probe, not browser timing."
+        }
+      },
+      "description": "同一原生f64偏移64–4096点的固定profile测量；角点/生成片/布尔均计时，不包含进程启动或显示三角化。不是CAD整体或商业软件基准。",
+      "units": "位置m，面积m²，时间ms；不是整体CAD性能。",
+      "web_adaptation": "原生性能探针；对应可修改同源交互为showcase-polygon-offset，网页时钟不是内核基准。 / Native probe; interactive consumer separately verified.",
+      "cargo": {
+        "manifest": {
+          "root": "rcmg",
+          "path": "crates/rcmg-topo/Cargo.toml"
+        },
+        "package": "rcmg-topo",
+        "target": "polygon_offset_scaling",
+        "features": [],
+        "default_features": true
+      },
+      "rust_command": "cargo run --release -p rcmg-topo --example polygon_offset_scaling",
+      "navigation_group": "planar",
+      "title_en": "Planar offset scaling probe"
     }
   ],
   "library_checks": [

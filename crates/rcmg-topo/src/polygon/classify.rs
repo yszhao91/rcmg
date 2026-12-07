@@ -1,16 +1,17 @@
 //! 定位与面积均消费Geometry原数值合同，不重复绕数/方向谓词。
 use super::{
     index::EdgeIndex,
-    types::{Edge, PolygonError, PolygonFillRule, Work},
+    types::{Atom, PolygonError, PolygonFillRule, Work},
 };
 use rcmg_core::XY;
 use rcmg_geometry::{oriented_line_area_interval, winding_edges};
 use rcmg_scalar::Interval64;
 
-/// 使用同一原边索引查询向右射线；两输入的绕数共享一次候选查询。
+/// 对同一已分割图查询向右射线；原边来源只贡献方向/次数，不再混用旧坐标。
 pub(super) fn material_winding(
     p: XY<f64>,
-    edges: &[Edge],
+    nodes: &[XY<f64>],
+    atoms: &[Atom],
     index: &EdgeIndex,
     work: &mut Work<impl FnMut(usize) -> bool>,
 ) -> Result<[i64; 2], PolygonError> {
@@ -22,13 +23,27 @@ pub(super) fn material_winding(
     }
     let candidates = index.query([[p.x, index.upper_x()], [p.y, p.y]], work)?;
     let mut counts = [0; 2];
+    work.add(candidates.iter().try_fold(0usize, |n, &id| {
+        n.checked_add(atoms[id].sources.len())
+            .ok_or(PolygonError::BudgetExceeded)
+    })?)?;
     for (operand, count) in counts.iter_mut().enumerate() {
         work.add(candidates.len())?;
         let result = winding_edges(
             [p.x, p.y],
-            candidates.iter().filter_map(|&id| {
-                let e = &edges[id];
-                (e.source.operand as usize == operand).then_some(([e.a.x, e.a.y], [e.b.x, e.b.y]))
+            candidates.iter().flat_map(|&id| {
+                let e = &atoms[id];
+                let (a, b) = (nodes[e.from], nodes[e.to]);
+                e.sources.iter().filter_map(move |s| {
+                    if s.operand as usize != operand {
+                        return None;
+                    }
+                    Some(if s.parameters[1] > s.parameters[0] {
+                        ([a.x, a.y], [b.x, b.y])
+                    } else {
+                        ([b.x, b.y], [a.x, a.y])
+                    })
+                })
             }),
         )
         .map_err(|_| PolygonError::NumericResolution)?;

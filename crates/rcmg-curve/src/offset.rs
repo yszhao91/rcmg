@@ -1,10 +1,11 @@
 //! 曲线偏移模块
 //!
-//! 提供专业级曲线偏移算法：
+//! 历史曲线采样偏移（不是净材料域偏移）：
 //! - 2D 平面曲线偏移
 //! - 3D 空间曲线偏移
 //! - 变距偏移
-//! - 自相交处理
+//! - 历史自交启发式；净轮廓请使用Topo材料域运算
+//! - `stroke`提供有预算/取消的f64直边笔划片，Topo负责最终并集与闭合材料偏移
 
 use crate::operations::Curve;
 use rcmg_core::{FloatScalar, XYZ};
@@ -22,13 +23,13 @@ pub struct OffsetCurve<T: FloatScalar> {
     pub has_self_intersection: bool,
 }
 
-/// 2D 平面曲线偏移（专业算法）
+/// 历史2D采样偏移；不构造连接/端帽，不消解材料自交。
 ///
 /// 使用自适应采样 + 自相交检测
 ///
 /// # 参数
 /// - `curve`: 原始曲线
-/// - `distance`: 偏移距离（正值向外，负值向内）
+/// - `distance`: 沿`plane_normal × tangent`的有向距离（m），不表示统一向外
 /// - `plane_normal`: 平面法向量（用于确定偏移方向）
 /// - `tolerance`: 容差
 ///
@@ -73,7 +74,7 @@ pub fn offset_curve_2d<T: FloatScalar>(
 
 /// 3D 空间曲线偏移
 ///
-/// 使用 Frenet 标架计算偏移方向
+/// 使用固定参考向量投影到切线正交平面；不是Frenet标架，也不做曲面相交裁剪。
 ///
 /// # 参数
 /// - `curve`: 原始曲线
@@ -165,6 +166,7 @@ where
 }
 
 mod fillet;
+pub mod stroke;
 mod intersection;
 mod sampling;
 #[cfg(test)]

@@ -35,7 +35,7 @@ assert_eq!(prepared.classify([1.0, 1.0]), ParameterFaceLocation::Inside);
 
 二维与三维共用原集合操作类型`rcmg_topo::BooleanOp`；旧Algo定义/导出已经归集，调用方直接引用该Owner。`polygon_boolean`借用原`Polygon2<f64>`轮廓，返回多连通外环/孔及每条边的输入来源；`polygon_boolean_with`提供累计工作/取消回调。空材料集是正常成功，预算、取消及数值不可分辨分别返回错误，不修改输入。位置/距离m，面积m²；面积估计和舍入参数不是精确构造证书。任意平面适配复用原`PlaneSurface<f64>`正交单位框。
 
-`BooleanOp` is the shared set-operation type for 2D and 3D consumers. The planar API borrows native `Polygon2<f64>` contours and returns material regions, holes and original edge parameters. Empty sets, budget exhaustion, cancellation and unresolved numerical cases remain distinct. Coordinates are metres, areas square metres. This is a straight-edge material kernel; it does not replace curved B-Rep certificates or implement contour offsets.
+`BooleanOp` is the shared set-operation type for 2D and 3D consumers. The planar API borrows native `Polygon2<f64>` contours and returns material regions, holes and original edge parameters. Empty sets, budget exhaustion, cancellation and unresolved numerical cases remain distinct. Coordinates are metres, areas square metres. This is a straight-edge material kernel; it does not replace curved B-Rep certificates.
 
 [交互：布尔、孔与自交 / Interactive example](https://yszhao91.github.io/rcmg/labs.html#showcase-polygon-material) · [完整Rust消费者 / Rust consumer](../../examples/showcase/src/cases/polygon_material.rs)。轮廓、集合操作、填充规则、预算与随机种子均可调整；JS/TS复制代码调用同一WASM，不在网页复制内核。
 
@@ -72,3 +72,27 @@ Winding counts are reused along unbranched chains of the split graph, with indep
 ## 许可
 
 [MIT](https://github.com/yszhao91/rcmg/blob/HEAD/LICENSE-MIT) 或 [Apache-2.0](https://github.com/yszhao91/rcmg/blob/HEAD/LICENSE-APACHE)；第三方资料保留各自声明。
+
+## 轮廓偏移与笔划 / Contour offsets and strokes
+
+`polygon::{offset_polygons, offset_polygons_with}`对闭合材料执行有符号偏移；`stroke_polylines[_with]`对开放/闭线生成净笔划。Curve生成连续有向轮廓，Topo负责同一正规化/Positive绕数裁剪；位置、距离、弦高和焊接容差均为m。正偏移扩外环并缩孔，负偏移内缩并扩孔；笔划距离是正半宽。结果可分裂、合并、消失，合法空集不报错。
+
+```rust
+use rcmg_core::XY;
+use rcmg_geometry::Polygon2;
+use rcmg_curve::offset::stroke::{OffsetJoin, StrokeOptions};
+use rcmg_topo::polygon::{offset_polygons, PolygonOptions};
+let contours = [Polygon2::new(vec![XY::new(0_f64,0.), XY::new(10.,0.),
+    XY::new(10.,6.), XY::new(0.,6.)])];
+let result = offset_polygons(&contours, 1.0,
+    StrokeOptions { join: OffsetJoin::Miter { limit: 2. }, ..Default::default() },
+    PolygonOptions::default())?;
+assert!((result.polygons.area_m2()? - 96.).abs() < 1e-8);
+# Ok::<(), rcmg_topo::polygon::PolygonError>(())
+```
+
+每阶段共用累计工作/容量预算和取消，失败不返回部分结果。零偏移直接返回正规化原材料；非零偏移/笔划的结果边`operand=1`指向`generated`，其逐边来源再指向原路径/正规边界，再沿各级原边参数追溯输入。生成轮廓逐边区分原边、角点、端帽，不能伪装成跨编辑永久身份。
+
+All stages share one bounded cancellable operation. Signed offsets support holes and topology changes; strokes use positive half-width. Miter/Bevel/Square/Round joins and Butt/Square/Round caps are explicit. Arc tessellation has an explicit chord tolerance; this is not an analytic curved B-Rep offset certificate. The weld tolerance also nodes endpoints near edges, and winding is classified on the resulting single graph rather than mixing welded vertices with old edge coordinates.
+
+[18项可修改预设 / Editable presets](https://yszhao91.github.io/rcmg/labs.html#showcase-polygon-offset) · [真实Rust调用 / Rust consumer](../../examples/showcase/src/cases/polygon_offset.rs)。平台、交互及线上状态以[目录](../../docs/examples/catalog.json)逐项记录为准；此链接和源码存在不代表已发布或生产成熟。
