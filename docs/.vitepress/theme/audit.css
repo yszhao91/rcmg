@@ -1,0 +1,19 @@
+/* 能力详表在窄屏内滚动；保留正文列宽，避免逐字挤成竖排。 */
+.rcmg-audit-table {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+
+.rcmg-audit-table table {
+  display: table;
+  width: 100%;
+  min-width: 660px;
+  table-layout: fixed;
+}
+
+.rcmg-audit-table th:nth-child(1) { width: 140px; }
+.rcmg-audit-table th:nth-child(2) { width: 165px; }
+.rcmg-audit-table th:nth-child(3) { width: 90px; }
+.rcmg-audit-table td:nth-child(3) { white-space: nowrap; }
+.rcmg-audit-table td { overflow-wrap: anywhere; }

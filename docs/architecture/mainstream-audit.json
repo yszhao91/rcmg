@@ -1,0 +1,5448 @@
+{
+  "schema_version": 1,
+  "audit_date": "2026-12-07",
+  "scope": "主流能力合同反向审查，不是每一公开函数等价性或全行业穷尽证明",
+  "implementation_phase": "本快照核查与设计完整框架/公共合同，不包括缺失算法实现；冻结候选不算交付",
+  "execution_policy": {
+    "current": "最新执行要求：审计封存后按收益串行实现，算法与同源可交互demo同节点交付；先多边形材料域布尔/正规化，继而偏移、DT/Voronoi与SDF。各项状态只有实际验收后才更新。",
+    "delivery": "每节点分别记录Owner、规范数据、真实消费者、独立oracle、native/WASM、复杂输入/预设/随机种子、复制代码及性能；Git/CI/Pages/注册包分开签收",
+    "p0": "产品非预期错误优先；相关P0优先修复，不把无关P0全量清理作为高收益功能的前置"
+  },
+  "source_snapshot": "Xor 5f6c1c0a8，加冻结AD接口本地候选；公开RCMG仍为bfdc064，不能混用为同一交付",
+  "source_file_search_count": 11697,
+  "owner_crate_count": 27,
+  "entries_count": 108,
+  "status_contract": {
+    "implemented": "实现正文及入口存在，仅限本行合同，不等于生产/性能已达标",
+    "partial": "有实现，但合同/完整度/效率/唯一Owner或验证有明确缺口",
+    "candidate": "冻结的未验收候选，不是可用能力或已交付",
+    "not_located": "在所审Owner导出/源码及多名称检索中未定位公共实现；不把依赖能力/注释当实现",
+    "needs_audit": "尚需进一步核实；本清单当前没有用此状态代替已读源码结论，后续可继续登记",
+    "placeholder": "接口/名字存在，但关键计算为空或返回初值等替身；不能当算法可用"
+  },
+  "counting_rules": [
+    "每个检查项仅计一种实现状态；不按函数、文件、测试、示例或论文数量计算法数",
+    "本清单检查项是本轮有限基准清单，类别/变体不等于强制新增算法数量",
+    "已有31项等历史队列与本清单有交叠，不相加或直接相减",
+    "证据分实现、接口、测试、WASM、性能、demo和真实消费者；本轮不重新执行库测试"
+  ],
+  "references": [
+    {
+      "id": "cgal",
+      "name": "CGAL Package Overview",
+      "version": "6.2.1",
+      "url": "https://doc.cgal.org/latest/Manual/packages.html"
+    },
+    {
+      "id": "libigl",
+      "name": "libigl Tutorial",
+      "version": "在线教程，检索2026-12-07；不猜发行标签",
+      "url": "https://libigl.github.io/tutorial/"
+    },
+    {
+      "id": "open3d",
+      "name": "Open3D Geometry/Pipelines",
+      "version": "0.19.0",
+      "url": "https://www.open3d.org/docs/release/tutorial/geometry/index.html"
+    },
+    {
+      "id": "vtk",
+      "name": "VTK Flying Edges/Surface Nets/Delaunay APIs",
+      "version": "nightly各页分别9.7.20261206/9.7.20261204；首页缓存9.7.20261027，不伪装同一制品",
+      "url": "https://vtk.org/doc/nightly/html/classvtkFlyingEdges3D.html"
+    },
+    {
+      "id": "spade",
+      "name": "Spade",
+      "version": "2.15.1（既有Cargo锁）",
+      "url": "https://docs.rs/spade/2.15.1/spade/"
+    },
+    {
+      "id": "hart",
+      "name": "Sphere Tracing",
+      "version": "Hart 1996",
+      "url": "https://experts.illinois.edu/en/publications/sphere-tracing-a-geometric-method-for-the-antialiased-ray-tracing/"
+    },
+    {
+      "id": "dc",
+      "name": "Dual Contouring of Hermite Data",
+      "version": "Ju/Losasso/Schaefer/Warren 2002",
+      "url": "https://people.eecs.berkeley.edu/~jrs/meshpapers/JuLosassoSchaeferWarren.pdf"
+    },
+    {
+      "id": "cga",
+      "name": "cga.js 作者项目",
+      "version": "75d64283f6a03d3da369733bd135eefd1d8e2ccf",
+      "url": "https://github.com/yszhao91/cga.js/tree/75d64283f6a03d3da369733bd135eefd1d8e2ccf"
+    },
+    {
+      "id": "dmc",
+      "name": "Dual Marching Cubes",
+      "version": "Nielson 2004，DOI核对；出版页机器人检查，未完整读取该页正文",
+      "url": "https://doi.org/10.1109/VISUAL.2004.28"
+    }
+  ],
+  "exclusions": [
+    "不将CGAL/VTK所有平台、渲染窗口/影像专有IO/所有可选论文后端强制纳入RCMG",
+    "每个cga.js公开方法/225查询组合的严格逐方法等价仍独立开放",
+    "高维/代数几何/医学影像/CAE专有能力按需求归类，不据未出现同名断言完整数学覆盖"
+  ],
+  "items": [
+    {
+      "id": "N01",
+      "category": "数值与求解",
+      "title": "原生标量、向量、矩阵与四元数",
+      "status": "implemented",
+      "owner": "rcmg-core",
+      "priority": "P1",
+      "sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-core/src/scalar.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-core/src/xyz.rs"
+        }
+      ],
+      "findings": "f32/f64原生基础存在；全CAD数据域不因此已经f64化",
+      "implementation_verification": "source_contract_review_only",
+      "native": "not_rerun_in_this_audit",
+      "wasm": "not_rerun_in_this_audit",
+      "performance": "not_certified_by_presence",
+      "demo_ids": [
+        "web-transform"
+      ],
+      "binding": "not_implied_by_module_or_demo",
+      "owner_status": "existing_or_proposed_with_existing_capability_family",
+      "required_backends": "semantic_capability; alternative paper backends are not all mandatory",
+      "acceptance": [
+        "独立解析/集合/距离或守恒oracle",
+        "退化与错误/取消/预算",
+        "同源原生/WASM及实际绑定",
+        "相关demo修改/种子/原始回执/复制代码",
+        "真实消费者及规模分布/峰值内存/长尾"
+      ],
+      "data_contract": "见原权威规划的本轮接口设计；不得为本项另造同义数据",
+      "reuse": "先复用所列原Owner及已存在后端；新后端须审查数值域、输出语义和效率，不能原样堆入第二套引擎",
+      "benchmark_refs": [
+        "cgal",
+        "libigl",
+        "open3d",
+        "vtk"
+      ],
+      "depends_on": [],
+      "consumer_boundary": "Xor只作作者/ECS/资源/设备/交互适配，不复制公共内核",
+      "demo_scope": "仅相关代表性子能力；不等于本行全部算法/状态/输入已覆盖",
+      "contract_group": "numerics"
+    },
+    {
+      "id": "N02",
+      "category": "数值与求解",
+      "title": "向外区间与浮点展开数值核",
+      "status": "implemented",
+      "owner": "rcmg-scalar",
+      "priority": "P1",
+      "sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-scalar/src/interval"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-scalar/src/expansion.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-geometry/src/certified_predicates.rs"
+        }
+      ],
+      "findings": "提供明确机器指数域的符号/向外界；不是任意精确几何构造",
+      "implementation_verification": "source_contract_review_only",
+      "native": "not_rerun_in_this_audit",
+      "wasm": "not_rerun_in_this_audit",
+      "performance": "not_certified_by_presence",
+      "demo_ids": [
+        "showcase-interval-arithmetic"
+      ],
+      "binding": "not_implied_by_module_or_demo",
+      "owner_status": "existing_or_proposed_with_existing_capability_family",
+      "required_backends": "semantic_capability; alternative paper backends are not all mandatory",
+      "acceptance": [
+        "独立解析/集合/距离或守恒oracle",
+        "退化与错误/取消/预算",
+        "同源原生/WASM及实际绑定",
+        "相关demo修改/种子/原始回执/复制代码",
+        "真实消费者及规模分布/峰值内存/长尾"
+      ],
+      "data_contract": "见原权威规划的本轮接口设计；不得为本项另造同义数据",
+      "reuse": "先复用所列原Owner及已存在后端；新后端须审查数值域、输出语义和效率，不能原样堆入第二套引擎",
+      "benchmark_refs": [
+        "cgal",
+        "libigl",
+        "open3d",
+        "vtk"
+      ],
+      "depends_on": [],
+      "consumer_boundary": "Xor只作作者/ECS/资源/设备/交互适配，不复制公共内核",
+      "demo_scope": "仅相关代表性子能力；不等于本行全部算法/状态/输入已覆盖",
+      "contract_group": "numerics"
+    },
+    {
+      "id": "N03",
+      "category": "数值与求解",
+      "title": "稠密LU、QR、SVD、Eigen",
+      "status": "implemented",
+      "owner": "rcmg-linalg",
+      "priority": "P1",
+      "sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-linalg/src/dynamic"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-linalg/src/svd.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-linalg/src/eigen.rs"
+        }
+      ],
+      "findings": "固定/动态入口已有；精度、秩与失败合同逐接口；不表示任意规模高效",
+      "implementation_verification": "source_contract_review_only",
+      "native": "not_rerun_in_this_audit",
+      "wasm": "not_rerun_in_this_audit",
+      "performance": "not_certified_by_presence",
+      "demo_ids": [
+        "showcase-linear-solve"
+      ],
+      "binding": "not_implied_by_module_or_demo",
+      "owner_status": "existing_or_proposed_with_existing_capability_family",
+      "required_backends": "semantic_capability; alternative paper backends are not all mandatory",
+      "acceptance": [
+        "独立解析/集合/距离或守恒oracle",
+        "退化与错误/取消/预算",
+        "同源原生/WASM及实际绑定",
+        "相关demo修改/种子/原始回执/复制代码",
+        "真实消费者及规模分布/峰值内存/长尾"
+      ],
+      "data_contract": "见原权威规划的本轮接口设计；不得为本项另造同义数据",
+      "reuse": "先复用所列原Owner及已存在后端；新后端须审查数值域、输出语义和效率，不能原样堆入第二套引擎",
+      "benchmark_refs": [
+        "cgal",
+        "libigl",
+        "open3d",
+        "vtk"
+      ],
+      "depends_on": [],
+      "consumer_boundary": "Xor只作作者/ECS/资源/设备/交互适配，不复制公共内核",
+      "demo_scope": "仅相关代表性子能力；不等于本行全部算法/状态/输入已覆盖",
+      "contract_group": "numerics"
+    },
+    {
+      "id": "N04",
+      "category": "数值与求解",
+      "title": "COO/CSR/CSC、稀疏迭代与预条件",
+      "status": "implemented",
+      "owner": "rcmg-linalg",
+      "priority": "P1",
+      "sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-linalg/src/sparse/mod.rs"
+        }
+      ],
+      "findings": "CG/BiCGSTAB/GMRES/LSQR、ILU0/IC0与LDLT已有；不可再列为全部缺失",
+      "implementation_verification": "source_contract_review_only",
+      "native": "not_rerun_in_this_audit",
+      "wasm": "not_rerun_in_this_audit",
+      "performance": "not_certified_by_presence",
+      "demo_ids": [
+        "showcase-sparse-storage"
+      ],
+      "binding": "not_implied_by_module_or_demo",
+      "owner_status": "existing_or_proposed_with_existing_capability_family",
+      "required_backends": "semantic_capability; alternative paper backends are not all mandatory",
+      "acceptance": [
+        "独立解析/集合/距离或守恒oracle",
+        "退化与错误/取消/预算",
+        "同源原生/WASM及实际绑定",
+        "相关demo修改/种子/原始回执/复制代码",
+        "真实消费者及规模分布/峰值内存/长尾"
+      ],
+      "data_contract": "见原权威规划的本轮接口设计；不得为本项另造同义数据",
+      "reuse": "先复用所列原Owner及已存在后端；新后端须审查数值域、输出语义和效率，不能原样堆入第二套引擎",
+      "benchmark_refs": [
+        "cgal",
+        "libigl",
+        "open3d",
+        "vtk"
+      ],
+      "depends_on": [],
+      "consumer_boundary": "Xor只作作者/ECS/资源/设备/交互适配，不复制公共内核",
+      "demo_scope": "仅相关代表性子能力；不等于本行全部算法/状态/输入已覆盖",
+      "contract_group": "numerics"
+    },
+    {
+      "id": "N05",
+      "category": "数值与求解",
+      "title": "稀疏块、Schur与符号分解复用",
+      "status": "implemented",
+      "owner": "rcmg-linalg",
+      "priority": "P1",
+      "sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-linalg/src/sparse/variable_block_schur.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-linalg/src/sparse/symbolic.rs"
+        }
+      ],
+      "findings": "结构已有；真实求解负载峰值与尾部另验",
+      "implementation_verification": "source_contract_review_only",
+      "native": "not_rerun_in_this_audit",
+      "wasm": "not_rerun_in_this_audit",
+      "performance": "not_certified_by_presence",
+      "demo_ids": [],
+      "binding": "not_implied_by_module_or_demo",
+      "owner_status": "existing_or_proposed_with_existing_capability_family",
+      "required_backends": "semantic_capability; alternative paper backends are not all mandatory",
+      "acceptance": [
+        "独立解析/集合/距离或守恒oracle",
+        "退化与错误/取消/预算",
+        "同源原生/WASM及实际绑定",
+        "相关demo修改/种子/原始回执/复制代码",
+        "真实消费者及规模分布/峰值内存/长尾"
+      ],
+      "data_contract": "见原权威规划的本轮接口设计；不得为本项另造同义数据",
+      "reuse": "先复用所列原Owner及已存在后端；新后端须审查数值域、输出语义和效率，不能原样堆入第二套引擎",
+      "benchmark_refs": [
+        "cgal",
+        "libigl",
+        "open3d",
+        "vtk"
+      ],
+      "depends_on": [],
+      "consumer_boundary": "Xor只作作者/ECS/资源/设备/交互适配，不复制公共内核",
+      "contract_group": "numerics"
+    },
+    {
+      "id": "N06",
+      "category": "数值与求解",
+      "title": "多项式求根与根隔离",
+      "status": "partial",
+      "owner": "rcmg-scalar",
+      "priority": "P2",
+      "sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-scalar/src/polynomial"
+        }
+      ],
+      "findings": "已有多项式/认证入口；任意代数曲面系统和精确构造未形成同一完备内核",
+      "implementation_verification": "source_contract_review_only",
+      "native": "not_rerun_in_this_audit",
+      "wasm": "not_rerun_in_this_audit",
+      "performance": "not_certified_by_presence",
+      "demo_ids": [],
+      "binding": "not_implied_by_module_or_demo",
+      "owner_status": "existing_or_proposed_with_existing_capability_family",
+      "required_backends": "semantic_capability; alternative paper backends are not all mandatory",
+      "acceptance": [
+        "独立解析/集合/距离或守恒oracle",
+        "退化与错误/取消/预算",
+        "同源原生/WASM及实际绑定",
+        "相关demo修改/种子/原始回执/复制代码",
+        "真实消费者及规模分布/峰值内存/长尾"
+      ],
+      "data_contract": "见原权威规划的本轮接口设计；不得为本项另造同义数据",
+      "reuse": "先复用所列原Owner及已存在后端；新后端须审查数值域、输出语义和效率，不能原样堆入第二套引擎",
+      "benchmark_refs": [
+        "cgal",
+        "libigl",
+        "open3d",
+        "vtk"
+      ],
+      "depends_on": [],
+      "consumer_boundary": "Xor只作作者/ECS/资源/设备/交互适配，不复制公共内核",
+      "contract_group": "numerics"
+    },
+    {
+      "id": "N07",
+      "category": "数值与求解",
+      "title": "可失败有限差分与方向导数",
+      "status": "implemented",
+      "owner": "rcmg-calculus",
+      "priority": "P1",
+      "sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-calculus/src/finite_difference.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-calculus/src/hessian.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-calculus/src/directional.rs"
+        }
+      ],
+      "findings": "可表示步长、错误和报告已有；不能当解析AD",
+      "implementation_verification": "source_contract_review_only",
+      "native": "not_rerun_in_this_audit",
+      "wasm": "not_rerun_in_this_audit",
+      "performance": "not_certified_by_presence",
+      "demo_ids": [],
+      "binding": "not_implied_by_module_or_demo",
+      "owner_status": "existing_or_proposed_with_existing_capability_family",
+      "required_backends": "semantic_capability; alternative paper backends are not all mandatory",
+      "acceptance": [
+        "独立解析/集合/距离或守恒oracle",
+        "退化与错误/取消/预算",
+        "同源原生/WASM及实际绑定",
+        "相关demo修改/种子/原始回执/复制代码",
+        "真实消费者及规模分布/峰值内存/长尾"
+      ],
+      "data_contract": "见原权威规划的本轮接口设计；不得为本项另造同义数据",
+      "reuse": "先复用所列原Owner及已存在后端；新后端须审查数值域、输出语义和效率，不能原样堆入第二套引擎",
+      "benchmark_refs": [
+        "cgal",
+        "libigl",
+        "open3d",
+        "vtk"
+      ],
+      "depends_on": [],
+      "consumer_boundary": "Xor只作作者/ECS/资源/设备/交互适配，不复制公共内核",
+      "contract_group": "numerics"
+    },
+    {
+      "id": "N08",
+      "category": "数值与求解",
+      "title": "稀疏前向一/二阶自动微分",
+      "status": "implemented",
+      "owner": "rcmg-calculus",
+      "priority": "P1",
+      "sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-calculus/src/autodiff"
+        }
+      ],
+      "findings": "Dual、Jacobian、Hessian真实存在；可微原语范围与奇点分别检查",
+      "implementation_verification": "source_contract_review_only",
+      "native": "not_rerun_in_this_audit",
+      "wasm": "not_rerun_in_this_audit",
+      "performance": "not_certified_by_presence",
+      "demo_ids": [
+        "showcase-constraint-point-on-curve"
+      ],
+      "binding": "not_implied_by_module_or_demo",
+      "owner_status": "existing_or_proposed_with_existing_capability_family",
+      "required_backends": "semantic_capability; alternative paper backends are not all mandatory",
+      "acceptance": [
+        "独立解析/集合/距离或守恒oracle",
+        "退化与错误/取消/预算",
+        "同源原生/WASM及实际绑定",
+        "相关demo修改/种子/原始回执/复制代码",
+        "真实消费者及规模分布/峰值内存/长尾"
+      ],
+      "data_contract": "见原权威规划的本轮接口设计；不得为本项另造同义数据",
+      "reuse": "先复用所列原Owner及已存在后端；新后端须审查数值域、输出语义和效率，不能原样堆入第二套引擎",
+      "benchmark_refs": [
+        "cgal",
+        "libigl",
+        "open3d",
+        "vtk"
+      ],
+      "depends_on": [],
+      "consumer_boundary": "Xor只作作者/ECS/资源/设备/交互适配，不复制公共内核",
+      "demo_scope": "仅相关代表性子能力；不等于本行全部算法/状态/输入已覆盖",
+      "contract_group": "numerics"
+    },
+    {
+      "id": "N09",
+      "category": "数值与求解",
+      "title": "共用普通浮点/AD接口",
+      "status": "candidate",
+      "owner": "rcmg-traits",
+      "priority": "P1",
+      "sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-traits/src/lib.rs"
+        }
+      ],
+      "findings": "接口已实现，583项与CAD910/七库strict通过；宿主/WASM/320行保真仍待验，源码冻结",
+      "implementation_verification": "source_contract_review_only",
+      "native": "not_rerun_in_this_audit",
+      "wasm": "not_rerun_in_this_audit",
+      "performance": "not_certified_by_presence",
+      "demo_ids": [],
+      "binding": "not_implied_by_module_or_demo",
+      "owner_status": "existing_or_proposed_with_existing_capability_family",
+      "required_backends": "semantic_capability; alternative paper backends are not all mandatory",
+      "acceptance": [
+        "独立解析/集合/距离或守恒oracle",
+        "退化与错误/取消/预算",
+        "同源原生/WASM及实际绑定",
+        "相关demo修改/种子/原始回执/复制代码",
+        "真实消费者及规模分布/峰值内存/长尾"
+      ],
+      "data_contract": "见原权威规划的本轮接口设计；不得为本项另造同义数据",
+      "reuse": "先复用所列原Owner及已存在后端；新后端须审查数值域、输出语义和效率，不能原样堆入第二套引擎",
+      "benchmark_refs": [
+        "cgal",
+        "libigl",
+        "open3d",
+        "vtk"
+      ],
+      "depends_on": [],
+      "consumer_boundary": "Xor只作作者/ECS/资源/设备/交互适配，不复制公共内核",
+      "contract_group": "numerics"
+    },
+    {
+      "id": "N10",
+      "category": "数值与求解",
+      "title": "反向AD、tape与着色压缩",
+      "status": "not_located",
+      "owner": "rcmg-calculus",
+      "priority": "P3",
+      "sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-calculus/src/lib.rs"
+        }
+      ],
+      "findings": "公开文档明确无反向tape；不是已有前向AD的同义词",
+      "implementation_verification": "source_contract_review_only",
+      "native": "not_rerun_in_this_audit",
+      "wasm": "not_rerun_in_this_audit",
+      "performance": "not_certified_by_presence",
+      "demo_ids": [],
+      "binding": "not_implied_by_module_or_demo",
+      "owner_status": "existing_or_proposed_with_existing_capability_family",
+      "required_backends": "semantic_capability; alternative paper backends are not all mandatory",
+      "acceptance": [
+        "独立解析/集合/距离或守恒oracle",
+        "退化与错误/取消/预算",
+        "同源原生/WASM及实际绑定",
+        "相关demo修改/种子/原始回执/复制代码",
+        "真实消费者及规模分布/峰值内存/长尾"
+      ],
+      "data_contract": "见原权威规划的本轮接口设计；不得为本项另造同义数据",
+      "reuse": "先复用所列原Owner及已存在后端；新后端须审查数值域、输出语义和效率，不能原样堆入第二套引擎",
+      "benchmark_refs": [
+        "cgal",
+        "libigl",
+        "open3d",
+        "vtk"
+      ],
+      "depends_on": [],
+      "consumer_boundary": "Xor只作作者/ECS/资源/设备/交互适配，不复制公共内核",
+      "contract_group": "numerics"
+    },
+    {
+      "id": "N11",
+      "category": "数值与求解",
+      "title": "数值积分与误差/预算终止",
+      "status": "partial",
+      "owner": "rcmg-calculus",
+      "priority": "P0",
+      "sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-calculus/src/integrate.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-curve/src/operations.rs"
+        }
+      ],
+      "findings": "Calculus使用epsilon但深度耗尽不报告；Curve另一adaptive_simpson不以tolerance终止，须分开归集",
+      "implementation_verification": "source_contract_review_only",
+      "native": "not_rerun_in_this_audit",
+      "wasm": "not_rerun_in_this_audit",
+      "performance": "not_certified_by_presence",
+      "demo_ids": [
+        "showcase-integration"
+      ],
+      "binding": "not_implied_by_module_or_demo",
+      "owner_status": "existing_or_proposed_with_existing_capability_family",
+      "required_backends": "semantic_capability; alternative paper backends are not all mandatory",
+      "acceptance": [
+        "独立解析/集合/距离或守恒oracle",
+        "退化与错误/取消/预算",
+        "同源原生/WASM及实际绑定",
+        "相关demo修改/种子/原始回执/复制代码",
+        "真实消费者及规模分布/峰值内存/长尾"
+      ],
+      "data_contract": "见原权威规划的本轮接口设计；不得为本项另造同义数据",
+      "reuse": "先复用所列原Owner及已存在后端；新后端须审查数值域、输出语义和效率，不能原样堆入第二套引擎",
+      "benchmark_refs": [
+        "cgal",
+        "libigl",
+        "open3d",
+        "vtk"
+      ],
+      "depends_on": [],
+      "consumer_boundary": "Xor只作作者/ECS/资源/设备/交互适配，不复制公共内核",
+      "demo_scope": "仅相关代表性子能力；不等于本行全部算法/状态/输入已覆盖",
+      "contract_group": "numerics"
+    },
+    {
+      "id": "N12",
+      "category": "数值与求解",
+      "title": "ODE事件与BDF DAE",
+      "status": "implemented",
+      "owner": "rcmg-calculus",
+      "priority": "P2",
+      "sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-calculus/src/ode"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-calculus/src/dae"
+        }
+      ],
+      "findings": "自适应RK45/事件及BDF有状态报告；不等于通用FEM/PDE场求解器",
+      "implementation_verification": "source_contract_review_only",
+      "native": "not_rerun_in_this_audit",
+      "wasm": "not_rerun_in_this_audit",
+      "performance": "not_certified_by_presence",
+      "demo_ids": [],
+      "binding": "not_implied_by_module_or_demo",
+      "owner_status": "existing_or_proposed_with_existing_capability_family",
+      "required_backends": "semantic_capability; alternative paper backends are not all mandatory",
+      "acceptance": [
+        "独立解析/集合/距离或守恒oracle",
+        "退化与错误/取消/预算",
+        "同源原生/WASM及实际绑定",
+        "相关demo修改/种子/原始回执/复制代码",
+        "真实消费者及规模分布/峰值内存/长尾"
+      ],
+      "data_contract": "见原权威规划的本轮接口设计；不得为本项另造同义数据",
+      "reuse": "先复用所列原Owner及已存在后端；新后端须审查数值域、输出语义和效率，不能原样堆入第二套引擎",
+      "benchmark_refs": [
+        "cgal",
+        "libigl",
+        "open3d",
+        "vtk"
+      ],
+      "depends_on": [],
+      "consumer_boundary": "Xor只作作者/ECS/资源/设备/交互适配，不复制公共内核",
+      "contract_group": "numerics"
+    },
+    {
+      "id": "N13",
+      "category": "数值与求解",
+      "title": "频域FFT与复数规范数据",
+      "status": "implemented",
+      "owner": "rcmg-calculus",
+      "priority": "P2",
+      "sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-calculus/src/fourier.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-scalar/src/lib.rs"
+        }
+      ],
+      "findings": "FFT可选后端RustFFT与原Complex已归集；专用Web绑定/演示待补",
+      "implementation_verification": "source_contract_review_only",
+      "native": "not_rerun_in_this_audit",
+      "wasm": "not_rerun_in_this_audit",
+      "performance": "not_certified_by_presence",
+      "demo_ids": [],
+      "binding": "not_implied_by_module_or_demo",
+      "owner_status": "existing_or_proposed_with_existing_capability_family",
+      "required_backends": "semantic_capability; alternative paper backends are not all mandatory",
+      "acceptance": [
+        "独立解析/集合/距离或守恒oracle",
+        "退化与错误/取消/预算",
+        "同源原生/WASM及实际绑定",
+        "相关demo修改/种子/原始回执/复制代码",
+        "真实消费者及规模分布/峰值内存/长尾"
+      ],
+      "data_contract": "见原权威规划的本轮接口设计；不得为本项另造同义数据",
+      "reuse": "先复用所列原Owner及已存在后端；新后端须审查数值域、输出语义和效率，不能原样堆入第二套引擎",
+      "benchmark_refs": [
+        "cgal",
+        "libigl",
+        "open3d",
+        "vtk"
+      ],
+      "depends_on": [],
+      "consumer_boundary": "Xor只作作者/ECS/资源/设备/交互适配，不复制公共内核",
+      "contract_group": "numerics"
+    },
+    {
+      "id": "N14",
+      "category": "数值与求解",
+      "title": "概率分布、统计与采样",
+      "status": "partial",
+      "owner": "rcmg-stats",
+      "priority": "P2",
+      "sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-stats/src/lib.rs"
+        }
+      ],
+      "findings": "当前仅Normal/Uniform/Poisson及MonteCarlo/importance接口；未形成多元统计/估计器完整框架，不能称通用统计全覆盖",
+      "implementation_verification": "source_contract_review_only",
+      "native": "not_rerun_in_this_audit",
+      "wasm": "not_rerun_in_this_audit",
+      "performance": "not_certified_by_presence",
+      "demo_ids": [
+        "showcase-normal-distribution"
+      ],
+      "binding": "not_implied_by_module_or_demo",
+      "owner_status": "existing_or_proposed_with_existing_capability_family",
+      "required_backends": "semantic_capability; alternative paper backends are not all mandatory",
+      "acceptance": [
+        "独立解析/集合/距离或守恒oracle",
+        "退化与错误/取消/预算",
+        "同源原生/WASM及实际绑定",
+        "相关demo修改/种子/原始回执/复制代码",
+        "真实消费者及规模分布/峰值内存/长尾"
+      ],
+      "data_contract": "见原权威规划的本轮接口设计；不得为本项另造同义数据",
+      "reuse": "先复用所列原Owner及已存在后端；新后端须审查数值域、输出语义和效率，不能原样堆入第二套引擎",
+      "benchmark_refs": [
+        "cgal",
+        "libigl",
+        "open3d",
+        "vtk"
+      ],
+      "depends_on": [],
+      "consumer_boundary": "Xor只作作者/ECS/资源/设备/交互适配，不复制公共内核",
+      "demo_scope": "仅相关代表性子能力；不等于本行全部算法/状态/输入已覆盖",
+      "contract_group": "numerics"
+    },
+    {
+      "id": "N15",
+      "category": "数值与求解",
+      "title": "局部非线性优化与约束最小二乘",
+      "status": "implemented",
+      "owner": "rcmg-optim",
+      "priority": "P1",
+      "sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-optim/src/least_squares"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-optim/src/constrained"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-optim/src/bfgs.rs"
+        }
+      ],
+      "findings": "LM/Newton/信赖域等原核已有；全局最优不属于其保证",
+      "implementation_verification": "source_contract_review_only",
+      "native": "not_rerun_in_this_audit",
+      "wasm": "not_rerun_in_this_audit",
+      "performance": "not_certified_by_presence",
+      "demo_ids": [
+        "showcase-optimization"
+      ],
+      "binding": "not_implied_by_module_or_demo",
+      "owner_status": "existing_or_proposed_with_existing_capability_family",
+      "required_backends": "semantic_capability; alternative paper backends are not all mandatory",
+      "acceptance": [
+        "独立解析/集合/距离或守恒oracle",
+        "退化与错误/取消/预算",
+        "同源原生/WASM及实际绑定",
+        "相关demo修改/种子/原始回执/复制代码",
+        "真实消费者及规模分布/峰值内存/长尾"
+      ],
+      "data_contract": "见原权威规划的本轮接口设计；不得为本项另造同义数据",
+      "reuse": "先复用所列原Owner及已存在后端；新后端须审查数值域、输出语义和效率，不能原样堆入第二套引擎",
+      "benchmark_refs": [
+        "cgal",
+        "libigl",
+        "open3d",
+        "vtk"
+      ],
+      "depends_on": [],
+      "consumer_boundary": "Xor只作作者/ECS/资源/设备/交互适配，不复制公共内核",
+      "demo_scope": "仅相关代表性子能力；不等于本行全部算法/状态/输入已覆盖",
+      "contract_group": "numerics"
+    },
+    {
+      "id": "N16",
+      "category": "数值与求解",
+      "title": "通用LP/MILP与全局优化",
+      "status": "not_located",
+      "owner": "rcmg-optim",
+      "priority": "P3",
+      "sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-optim/src/lib.rs"
+        }
+      ],
+      "findings": "未定位独立通用LP/MILP求解器；点在面内部interior_point不能算内点优化法",
+      "implementation_verification": "source_contract_review_only",
+      "native": "not_rerun_in_this_audit",
+      "wasm": "not_rerun_in_this_audit",
+      "performance": "not_certified_by_presence",
+      "demo_ids": [],
+      "binding": "not_implied_by_module_or_demo",
+      "owner_status": "existing_or_proposed_with_existing_capability_family",
+      "required_backends": "semantic_capability; alternative paper backends are not all mandatory",
+      "acceptance": [
+        "独立解析/集合/距离或守恒oracle",
+        "退化与错误/取消/预算",
+        "同源原生/WASM及实际绑定",
+        "相关demo修改/种子/原始回执/复制代码",
+        "真实消费者及规模分布/峰值内存/长尾"
+      ],
+      "data_contract": "见原权威规划的本轮接口设计；不得为本项另造同义数据",
+      "reuse": "先复用所列原Owner及已存在后端；新后端须审查数值域、输出语义和效率，不能原样堆入第二套引擎",
+      "benchmark_refs": [
+        "cgal",
+        "libigl",
+        "open3d",
+        "vtk"
+      ],
+      "depends_on": [],
+      "consumer_boundary": "Xor只作作者/ECS/资源/设备/交互适配，不复制公共内核",
+      "contract_group": "numerics"
+    },
+    {
+      "id": "D01",
+      "category": "数据与空间结构",
+      "title": "稳定身份、持久版本和依赖缓存",
+      "status": "implemented",
+      "owner": "rcmg-core",
+      "priority": "P1",
+      "sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-core/src/generational_arena"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-core/src/revision"
+        }
+      ],
+      "findings": "代际ID/结构共享/DAG和依赖缓存存在；业务历史仍归宿主",
+      "implementation_verification": "source_contract_review_only",
+      "native": "not_rerun_in_this_audit",
+      "wasm": "not_rerun_in_this_audit",
+      "performance": "not_certified_by_presence",
+      "demo_ids": [
+        "showcase-stable-arena",
+        "showcase-dependency-graph"
+      ],
+      "binding": "not_implied_by_module_or_demo",
+      "owner_status": "existing_or_proposed_with_existing_capability_family",
+      "required_backends": "semantic_capability; alternative paper backends are not all mandatory",
+      "acceptance": [
+        "独立解析/集合/距离或守恒oracle",
+        "退化与错误/取消/预算",
+        "同源原生/WASM及实际绑定",
+        "相关demo修改/种子/原始回执/复制代码",
+        "真实消费者及规模分布/峰值内存/长尾"
+      ],
+      "data_contract": "见原权威规划的本轮接口设计；不得为本项另造同义数据",
+      "reuse": "先复用所列原Owner及已存在后端；新后端须审查数值域、输出语义和效率，不能原样堆入第二套引擎",
+      "benchmark_refs": [
+        "cgal",
+        "libigl",
+        "open3d",
+        "vtk"
+      ],
+      "depends_on": [],
+      "consumer_boundary": "Xor只作作者/ECS/资源/设备/交互适配，不复制公共内核",
+      "demo_scope": "仅相关代表性子能力；不等于本行全部算法/状态/输入已覆盖",
+      "contract_group": "structures"
+    },
+    {
+      "id": "D02",
+      "category": "数据与空间结构",
+      "title": "图搜索、拓扑、连通与网络流",
+      "status": "implemented",
+      "owner": "rcmg-core",
+      "priority": "P1",
+      "sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-core/src/graph.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-core/src/directed_graph.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-core/src/capacity_flow.rs"
+        }
+      ],
+      "findings": "已有最短路/MST/拓扑等；图路径不是连续曲面测地线",
+      "implementation_verification": "source_contract_review_only",
+      "native": "not_rerun_in_this_audit",
+      "wasm": "not_rerun_in_this_audit",
+      "performance": "not_certified_by_presence",
+      "demo_ids": [
+        "showcase-graph-path"
+      ],
+      "binding": "not_implied_by_module_or_demo",
+      "owner_status": "existing_or_proposed_with_existing_capability_family",
+      "required_backends": "semantic_capability; alternative paper backends are not all mandatory",
+      "acceptance": [
+        "独立解析/集合/距离或守恒oracle",
+        "退化与错误/取消/预算",
+        "同源原生/WASM及实际绑定",
+        "相关demo修改/种子/原始回执/复制代码",
+        "真实消费者及规模分布/峰值内存/长尾"
+      ],
+      "data_contract": "见原权威规划的本轮接口设计；不得为本项另造同义数据",
+      "reuse": "先复用所列原Owner及已存在后端；新后端须审查数值域、输出语义和效率，不能原样堆入第二套引擎",
+      "benchmark_refs": [
+        "cgal",
+        "libigl",
+        "open3d",
+        "vtk"
+      ],
+      "depends_on": [],
+      "consumer_boundary": "Xor只作作者/ECS/资源/设备/交互适配，不复制公共内核",
+      "demo_scope": "仅相关代表性子能力；不等于本行全部算法/状态/输入已覆盖",
+      "contract_group": "structures"
+    },
+    {
+      "id": "D03",
+      "category": "数据与空间结构",
+      "title": "BVH、KD、四八叉树、R树等",
+      "status": "implemented",
+      "owner": "rcmg-spatial",
+      "priority": "P1",
+      "sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-spatial/src/lib.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-spatial/src/bvh"
+        }
+      ],
+      "findings": "实际后端存在；机器目录的Planned后端不得算实现",
+      "implementation_verification": "source_contract_review_only",
+      "native": "not_rerun_in_this_audit",
+      "wasm": "not_rerun_in_this_audit",
+      "performance": "not_certified_by_presence",
+      "demo_ids": [
+        "web-bvh",
+        "showcase-spatial-kd"
+      ],
+      "binding": "not_implied_by_module_or_demo",
+      "owner_status": "existing_or_proposed_with_existing_capability_family",
+      "required_backends": "semantic_capability; alternative paper backends are not all mandatory",
+      "acceptance": [
+        "独立解析/集合/距离或守恒oracle",
+        "退化与错误/取消/预算",
+        "同源原生/WASM及实际绑定",
+        "相关demo修改/种子/原始回执/复制代码",
+        "真实消费者及规模分布/峰值内存/长尾"
+      ],
+      "data_contract": "见原权威规划的本轮接口设计；不得为本项另造同义数据",
+      "reuse": "先复用所列原Owner及已存在后端；新后端须审查数值域、输出语义和效率，不能原样堆入第二套引擎",
+      "benchmark_refs": [
+        "cgal",
+        "libigl",
+        "open3d",
+        "vtk"
+      ],
+      "depends_on": [],
+      "consumer_boundary": "Xor只作作者/ECS/资源/设备/交互适配，不复制公共内核",
+      "demo_scope": "仅相关代表性子能力；不等于本行全部算法/状态/输入已覆盖",
+      "contract_group": "structures"
+    },
+    {
+      "id": "D04",
+      "category": "数据与空间结构",
+      "title": "动态范围、扫掠与时空索引",
+      "status": "implemented",
+      "owner": "rcmg-spatial",
+      "priority": "P2",
+      "sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-spatial/src/dynamic_aabb_tree"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-spatial/src/swept_bvh"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-spatial/src/sweep_and_prune"
+        }
+      ],
+      "findings": "构建/更新/查询合同不同，不能仅按结构名称选型",
+      "implementation_verification": "source_contract_review_only",
+      "native": "not_rerun_in_this_audit",
+      "wasm": "not_rerun_in_this_audit",
+      "performance": "not_certified_by_presence",
+      "demo_ids": [
+        "showcase-spatial-dynamic",
+        "showcase-spatial-sweep"
+      ],
+      "binding": "not_implied_by_module_or_demo",
+      "owner_status": "existing_or_proposed_with_existing_capability_family",
+      "required_backends": "semantic_capability; alternative paper backends are not all mandatory",
+      "acceptance": [
+        "独立解析/集合/距离或守恒oracle",
+        "退化与错误/取消/预算",
+        "同源原生/WASM及实际绑定",
+        "相关demo修改/种子/原始回执/复制代码",
+        "真实消费者及规模分布/峰值内存/长尾"
+      ],
+      "data_contract": "见原权威规划的本轮接口设计；不得为本项另造同义数据",
+      "reuse": "先复用所列原Owner及已存在后端；新后端须审查数值域、输出语义和效率，不能原样堆入第二套引擎",
+      "benchmark_refs": [
+        "cgal",
+        "libigl",
+        "open3d",
+        "vtk"
+      ],
+      "depends_on": [],
+      "consumer_boundary": "Xor只作作者/ECS/资源/设备/交互适配，不复制公共内核",
+      "demo_scope": "仅相关代表性子能力；不等于本行全部算法/状态/输入已覆盖",
+      "contract_group": "structures"
+    },
+    {
+      "id": "D05",
+      "category": "数据与空间结构",
+      "title": "DCEL、半边、B-Rep与radial-edge",
+      "status": "implemented",
+      "owner": "rcmg-topo",
+      "priority": "P1",
+      "sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-topo/src/planar_arrangement"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-topo/src/exact_brep"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-topo/src/radial_edge"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-mesh/src/halfedge"
+        }
+      ],
+      "findings": "数据存在；旧BRep与新Exact事务成熟度不同",
+      "implementation_verification": "source_contract_review_only",
+      "native": "not_rerun_in_this_audit",
+      "wasm": "not_rerun_in_this_audit",
+      "performance": "not_certified_by_presence",
+      "demo_ids": [],
+      "binding": "not_implied_by_module_or_demo",
+      "owner_status": "existing_or_proposed_with_existing_capability_family",
+      "required_backends": "semantic_capability; alternative paper backends are not all mandatory",
+      "acceptance": [
+        "独立解析/集合/距离或守恒oracle",
+        "退化与错误/取消/预算",
+        "同源原生/WASM及实际绑定",
+        "相关demo修改/种子/原始回执/复制代码",
+        "真实消费者及规模分布/峰值内存/长尾"
+      ],
+      "data_contract": "见原权威规划的本轮接口设计；不得为本项另造同义数据",
+      "reuse": "先复用所列原Owner及已存在后端；新后端须审查数值域、输出语义和效率，不能原样堆入第二套引擎",
+      "benchmark_refs": [
+        "cgal",
+        "libigl",
+        "open3d",
+        "vtk"
+      ],
+      "depends_on": [],
+      "consumer_boundary": "Xor只作作者/ECS/资源/设备/交互适配，不复制公共内核",
+      "contract_group": "structures"
+    },
+    {
+      "id": "D06",
+      "category": "数据与空间结构",
+      "title": "广义胞腔/体单元及规范化索引",
+      "status": "partial",
+      "owner": "rcmg-topo",
+      "priority": "P2",
+      "sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-topo/src/structure.rs"
+        }
+      ],
+      "findings": "结构登记含规划；任意体单元邻接/容差规范化未因有BRep而完成",
+      "implementation_verification": "source_contract_review_only",
+      "native": "not_rerun_in_this_audit",
+      "wasm": "not_rerun_in_this_audit",
+      "performance": "not_certified_by_presence",
+      "demo_ids": [],
+      "binding": "not_implied_by_module_or_demo",
+      "owner_status": "existing_or_proposed_with_existing_capability_family",
+      "required_backends": "semantic_capability; alternative paper backends are not all mandatory",
+      "acceptance": [
+        "独立解析/集合/距离或守恒oracle",
+        "退化与错误/取消/预算",
+        "同源原生/WASM及实际绑定",
+        "相关demo修改/种子/原始回执/复制代码",
+        "真实消费者及规模分布/峰值内存/长尾"
+      ],
+      "data_contract": "见原权威规划的本轮接口设计；不得为本项另造同义数据",
+      "reuse": "先复用所列原Owner及已存在后端；新后端须审查数值域、输出语义和效率，不能原样堆入第二套引擎",
+      "benchmark_refs": [
+        "cgal",
+        "libigl",
+        "open3d",
+        "vtk"
+      ],
+      "depends_on": [],
+      "consumer_boundary": "Xor只作作者/ECS/资源/设备/交互适配，不复制公共内核",
+      "contract_group": "structures"
+    },
+    {
+      "id": "D07",
+      "category": "数据与空间结构",
+      "title": "稀疏brick、窄带与固定叶SVO",
+      "status": "implemented",
+      "owner": "rcmg-spatial",
+      "priority": "P2",
+      "sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-spatial/src/sparse_voxel"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-spatial/src/sparse_voxel_octree"
+        }
+      ],
+      "findings": "存储/采样存在；不等于模型到SDF或自适应平衡网格",
+      "implementation_verification": "source_contract_review_only",
+      "native": "not_rerun_in_this_audit",
+      "wasm": "not_rerun_in_this_audit",
+      "performance": "not_certified_by_presence",
+      "demo_ids": [],
+      "binding": "not_implied_by_module_or_demo",
+      "owner_status": "existing_or_proposed_with_existing_capability_family",
+      "required_backends": "semantic_capability; alternative paper backends are not all mandatory",
+      "acceptance": [
+        "独立解析/集合/距离或守恒oracle",
+        "退化与错误/取消/预算",
+        "同源原生/WASM及实际绑定",
+        "相关demo修改/种子/原始回执/复制代码",
+        "真实消费者及规模分布/峰值内存/长尾"
+      ],
+      "data_contract": "见原权威规划的本轮接口设计；不得为本项另造同义数据",
+      "reuse": "先复用所列原Owner及已存在后端；新后端须审查数值域、输出语义和效率，不能原样堆入第二套引擎",
+      "benchmark_refs": [
+        "cgal",
+        "libigl",
+        "open3d",
+        "vtk"
+      ],
+      "depends_on": [],
+      "consumer_boundary": "Xor只作作者/ECS/资源/设备/交互适配，不复制公共内核",
+      "contract_group": "structures"
+    },
+    {
+      "id": "D08",
+      "category": "数据与空间结构",
+      "title": "渐进/可编辑多分辨率网格",
+      "status": "partial",
+      "owner": "rcmg-mesh",
+      "priority": "P2",
+      "sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-mesh/src/structure.rs"
+        }
+      ],
+      "findings": "QEM和渲染LOD已有，但渐进编辑及细分patch/crease结构未齐",
+      "implementation_verification": "source_contract_review_only",
+      "native": "not_rerun_in_this_audit",
+      "wasm": "not_rerun_in_this_audit",
+      "performance": "not_certified_by_presence",
+      "demo_ids": [],
+      "binding": "not_implied_by_module_or_demo",
+      "owner_status": "existing_or_proposed_with_existing_capability_family",
+      "required_backends": "semantic_capability; alternative paper backends are not all mandatory",
+      "acceptance": [
+        "独立解析/集合/距离或守恒oracle",
+        "退化与错误/取消/预算",
+        "同源原生/WASM及实际绑定",
+        "相关demo修改/种子/原始回执/复制代码",
+        "真实消费者及规模分布/峰值内存/长尾"
+      ],
+      "data_contract": "见原权威规划的本轮接口设计；不得为本项另造同义数据",
+      "reuse": "先复用所列原Owner及已存在后端；新后端须审查数值域、输出语义和效率，不能原样堆入第二套引擎",
+      "benchmark_refs": [
+        "cgal",
+        "libigl",
+        "open3d",
+        "vtk"
+      ],
+      "depends_on": [],
+      "consumer_boundary": "Xor只作作者/ECS/资源/设备/交互适配，不复制公共内核",
+      "contract_group": "structures"
+    },
+    {
+      "id": "D09",
+      "category": "数据与空间结构",
+      "title": "PCA/ICP等真实消费者使用索引",
+      "status": "partial",
+      "owner": "rcmg-spatial",
+      "priority": "P1",
+      "sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-ai/src/pointcloud/normal/neighborhood.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-ai/src/pointcloud/icp/pairing.rs"
+        }
+      ],
+      "findings": "KD/BVH已有，消费者仍见全扫/排序；不能重写索引代替接入",
+      "implementation_verification": "source_contract_review_only",
+      "native": "not_rerun_in_this_audit",
+      "wasm": "not_rerun_in_this_audit",
+      "performance": "not_certified_by_presence",
+      "demo_ids": [],
+      "binding": "not_implied_by_module_or_demo",
+      "owner_status": "existing_or_proposed_with_existing_capability_family",
+      "required_backends": "semantic_capability; alternative paper backends are not all mandatory",
+      "acceptance": [
+        "独立解析/集合/距离或守恒oracle",
+        "退化与错误/取消/预算",
+        "同源原生/WASM及实际绑定",
+        "相关demo修改/种子/原始回执/复制代码",
+        "真实消费者及规模分布/峰值内存/长尾"
+      ],
+      "data_contract": "见原权威规划的本轮接口设计；不得为本项另造同义数据",
+      "reuse": "先复用所列原Owner及已存在后端；新后端须审查数值域、输出语义和效率，不能原样堆入第二套引擎",
+      "benchmark_refs": [
+        "cgal",
+        "libigl",
+        "open3d",
+        "vtk"
+      ],
+      "depends_on": [],
+      "consumer_boundary": "Xor只作作者/ECS/资源/设备/交互适配，不复制公共内核",
+      "contract_group": "structures"
+    },
+    {
+      "id": "G01",
+      "category": "基础与参数几何",
+      "title": "基本图元距离、投影和线段对",
+      "status": "implemented",
+      "owner": "rcmg-geometry",
+      "priority": "P1",
+      "sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-geometry/src/segment_pair.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-geometry/src/distance"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-geometry/src/projection"
+        }
+      ],
+      "findings": "线段-线段及有限图元有实际公共核；cga.js全查询组合仍未逐项等价",
+      "implementation_verification": "source_contract_review_only",
+      "native": "not_rerun_in_this_audit",
+      "wasm": "not_rerun_in_this_audit",
+      "performance": "not_certified_by_presence",
+      "demo_ids": [
+        "web_segment_pair",
+        "showcase-segment-distance-2d"
+      ],
+      "binding": "not_implied_by_module_or_demo",
+      "owner_status": "existing_or_proposed_with_existing_capability_family",
+      "required_backends": "semantic_capability; alternative paper backends are not all mandatory",
+      "acceptance": [
+        "独立解析/集合/距离或守恒oracle",
+        "退化与错误/取消/预算",
+        "同源原生/WASM及实际绑定",
+        "相关demo修改/种子/原始回执/复制代码",
+        "真实消费者及规模分布/峰值内存/长尾"
+      ],
+      "data_contract": "见原权威规划的本轮接口设计；不得为本项另造同义数据",
+      "reuse": "先复用所列原Owner及已存在后端；新后端须审查数值域、输出语义和效率，不能原样堆入第二套引擎",
+      "benchmark_refs": [
+        "cgal",
+        "libigl",
+        "open3d",
+        "vtk"
+      ],
+      "depends_on": [],
+      "consumer_boundary": "Xor只作作者/ECS/资源/设备/交互适配，不复制公共内核",
+      "demo_scope": "仅相关代表性子能力；不等于本行全部算法/状态/输入已覆盖",
+      "contract_group": "analytic-geometry"
+    },
+    {
+      "id": "G02",
+      "category": "基础与参数几何",
+      "title": "射线、解析曲线和曲面求交",
+      "status": "partial",
+      "owner": "rcmg-geometry",
+      "priority": "P1",
+      "sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-geometry/src/intersection"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-geometry/src/ray_torus"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-geometry/src/line_incidence.rs"
+        }
+      ],
+      "findings": "分支/重合/切触、环面与尺度边界仍需专项；非空接口不证明全覆盖",
+      "implementation_verification": "source_contract_review_only",
+      "native": "not_rerun_in_this_audit",
+      "wasm": "not_rerun_in_this_audit",
+      "performance": "not_certified_by_presence",
+      "demo_ids": [],
+      "binding": "not_implied_by_module_or_demo",
+      "owner_status": "existing_or_proposed_with_existing_capability_family",
+      "required_backends": "semantic_capability; alternative paper backends are not all mandatory",
+      "acceptance": [
+        "独立解析/集合/距离或守恒oracle",
+        "退化与错误/取消/预算",
+        "同源原生/WASM及实际绑定",
+        "相关demo修改/种子/原始回执/复制代码",
+        "真实消费者及规模分布/峰值内存/长尾"
+      ],
+      "data_contract": "见原权威规划的本轮接口设计；不得为本项另造同义数据",
+      "reuse": "先复用所列原Owner及已存在后端；新后端须审查数值域、输出语义和效率，不能原样堆入第二套引擎",
+      "benchmark_refs": [
+        "cgal",
+        "libigl",
+        "open3d",
+        "vtk"
+      ],
+      "depends_on": [],
+      "consumer_boundary": "Xor只作作者/ECS/资源/设备/交互适配，不复制公共内核",
+      "contract_group": "analytic-geometry"
+    },
+    {
+      "id": "G03",
+      "category": "基础与参数几何",
+      "title": "2D/3D凸包构造",
+      "status": "not_located",
+      "owner": "rcmg-geometry",
+      "priority": "P1",
+      "sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-geometry/src/lib.rs"
+        }
+      ],
+      "findings": "未定位RCMG通用构造API；控制凸包界及宿主ConvexHull形状不能算构造器",
+      "implementation_verification": "source_contract_review_only",
+      "native": "not_rerun_in_this_audit",
+      "wasm": "not_rerun_in_this_audit",
+      "performance": "not_certified_by_presence",
+      "demo_ids": [],
+      "binding": "not_implied_by_module_or_demo",
+      "owner_status": "existing_or_proposed_with_existing_capability_family",
+      "required_backends": "semantic_capability; alternative paper backends are not all mandatory",
+      "acceptance": [
+        "独立解析/集合/距离或守恒oracle",
+        "退化与错误/取消/预算",
+        "同源原生/WASM及实际绑定",
+        "相关demo修改/种子/原始回执/复制代码",
+        "真实消费者及规模分布/峰值内存/长尾"
+      ],
+      "data_contract": "见原权威规划的本轮接口设计；不得为本项另造同义数据",
+      "reuse": "先复用所列原Owner及已存在后端；新后端须审查数值域、输出语义和效率，不能原样堆入第二套引擎",
+      "benchmark_refs": [
+        "cgal",
+        "libigl",
+        "open3d",
+        "vtk"
+      ],
+      "depends_on": [
+        "G13"
+      ],
+      "consumer_boundary": "Xor只作作者/ECS/资源/设备/交互适配，不复制公共内核",
+      "contract_group": "analytic-geometry"
+    },
+    {
+      "id": "G04",
+      "category": "基础与参数几何",
+      "title": "原十族参数曲线原生f32/f64",
+      "status": "implemented",
+      "owner": "rcmg-curve",
+      "priority": "P1",
+      "sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-curve/src/parametric/definition.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-curve/src/parametric/evaluation.rs"
+        }
+      ],
+      "findings": "私有有限节点已验原生求值/Jet；公开旧版本不同，f64编辑/偏移/证书未齐",
+      "implementation_verification": "source_contract_review_only",
+      "native": "not_rerun_in_this_audit",
+      "wasm": "not_rerun_in_this_audit",
+      "performance": "not_certified_by_presence",
+      "demo_ids": [
+        "showcase-parametric-native"
+      ],
+      "binding": "not_implied_by_module_or_demo",
+      "owner_status": "existing_or_proposed_with_existing_capability_family",
+      "required_backends": "semantic_capability; alternative paper backends are not all mandatory",
+      "acceptance": [
+        "独立解析/集合/距离或守恒oracle",
+        "退化与错误/取消/预算",
+        "同源原生/WASM及实际绑定",
+        "相关demo修改/种子/原始回执/复制代码",
+        "真实消费者及规模分布/峰值内存/长尾"
+      ],
+      "data_contract": "见原权威规划的本轮接口设计；不得为本项另造同义数据",
+      "reuse": "先复用所列原Owner及已存在后端；新后端须审查数值域、输出语义和效率，不能原样堆入第二套引擎",
+      "benchmark_refs": [
+        "cgal",
+        "libigl",
+        "open3d",
+        "vtk"
+      ],
+      "depends_on": [],
+      "consumer_boundary": "Xor只作作者/ECS/资源/设备/交互适配，不复制公共内核",
+      "demo_scope": "仅相关代表性子能力；不等于本行全部算法/状态/输入已覆盖",
+      "contract_group": "analytic-geometry"
+    },
+    {
+      "id": "G05",
+      "category": "基础与参数几何",
+      "title": "十族公共Curve AD与借用状态投影",
+      "status": "partial",
+      "owner": "rcmg-curve",
+      "priority": "P1",
+      "sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-curve/src/operations/curve.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-cad/src/constraints/solver/analytic_residual/curve"
+        }
+      ],
+      "findings": "局部样条共享已验；其余私有Bezier/Jet/积分仍在，公共Curve仍FloatScalar约束",
+      "implementation_verification": "source_contract_review_only",
+      "native": "not_rerun_in_this_audit",
+      "wasm": "not_rerun_in_this_audit",
+      "performance": "not_certified_by_presence",
+      "demo_ids": [
+        "showcase-constraint-point-on-curve"
+      ],
+      "binding": "not_implied_by_module_or_demo",
+      "owner_status": "existing_or_proposed_with_existing_capability_family",
+      "required_backends": "semantic_capability; alternative paper backends are not all mandatory",
+      "acceptance": [
+        "独立解析/集合/距离或守恒oracle",
+        "退化与错误/取消/预算",
+        "同源原生/WASM及实际绑定",
+        "相关demo修改/种子/原始回执/复制代码",
+        "真实消费者及规模分布/峰值内存/长尾"
+      ],
+      "data_contract": "见原权威规划的本轮接口设计；不得为本项另造同义数据",
+      "reuse": "先复用所列原Owner及已存在后端；新后端须审查数值域、输出语义和效率，不能原样堆入第二套引擎",
+      "benchmark_refs": [
+        "cgal",
+        "libigl",
+        "open3d",
+        "vtk"
+      ],
+      "depends_on": [
+        "N09",
+        "G04"
+      ],
+      "consumer_boundary": "Xor只作作者/ECS/资源/设备/交互适配，不复制公共内核",
+      "demo_scope": "仅相关代表性子能力；不等于本行全部算法/状态/输入已覆盖",
+      "contract_group": "analytic-geometry"
+    },
+    {
+      "id": "G06",
+      "category": "基础与参数几何",
+      "title": "NURBS/解析曲面与微分",
+      "status": "implemented",
+      "owner": "rcmg-surface",
+      "priority": "P1",
+      "sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-surface/src/nurbs_differential"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-surface/src/nurbs.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-surface/src/analysis/curvature.rs"
+        }
+      ],
+      "findings": "已有原生域/Jet/曲率；参数曲面曲率不等于离散网格曲率场",
+      "implementation_verification": "source_contract_review_only",
+      "native": "not_rerun_in_this_audit",
+      "wasm": "not_rerun_in_this_audit",
+      "performance": "not_certified_by_presence",
+      "demo_ids": [
+        "showcase-nurbs-surface"
+      ],
+      "binding": "not_implied_by_module_or_demo",
+      "owner_status": "existing_or_proposed_with_existing_capability_family",
+      "required_backends": "semantic_capability; alternative paper backends are not all mandatory",
+      "acceptance": [
+        "独立解析/集合/距离或守恒oracle",
+        "退化与错误/取消/预算",
+        "同源原生/WASM及实际绑定",
+        "相关demo修改/种子/原始回执/复制代码",
+        "真实消费者及规模分布/峰值内存/长尾"
+      ],
+      "data_contract": "见原权威规划的本轮接口设计；不得为本项另造同义数据",
+      "reuse": "先复用所列原Owner及已存在后端；新后端须审查数值域、输出语义和效率，不能原样堆入第二套引擎",
+      "benchmark_refs": [
+        "cgal",
+        "libigl",
+        "open3d",
+        "vtk"
+      ],
+      "depends_on": [],
+      "consumer_boundary": "Xor只作作者/ECS/资源/设备/交互适配，不复制公共内核",
+      "demo_scope": "仅相关代表性子能力；不等于本行全部算法/状态/输入已覆盖",
+      "contract_group": "analytic-geometry"
+    },
+    {
+      "id": "G07",
+      "category": "基础与参数几何",
+      "title": "全局曲线/曲面求交与逆投影",
+      "status": "partial",
+      "owner": "rcmg-surface",
+      "priority": "P1",
+      "sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-surface/src/intersection"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-curve/src/intersection"
+        }
+      ],
+      "findings": "局部追踪及有限搜索存在；全分支发现/周期接缝/重合域未整体认证",
+      "implementation_verification": "source_contract_review_only",
+      "native": "not_rerun_in_this_audit",
+      "wasm": "not_rerun_in_this_audit",
+      "performance": "not_certified_by_presence",
+      "demo_ids": [],
+      "binding": "not_implied_by_module_or_demo",
+      "owner_status": "existing_or_proposed_with_existing_capability_family",
+      "required_backends": "semantic_capability; alternative paper backends are not all mandatory",
+      "acceptance": [
+        "独立解析/集合/距离或守恒oracle",
+        "退化与错误/取消/预算",
+        "同源原生/WASM及实际绑定",
+        "相关demo修改/种子/原始回执/复制代码",
+        "真实消费者及规模分布/峰值内存/长尾"
+      ],
+      "data_contract": "见原权威规划的本轮接口设计；不得为本项另造同义数据",
+      "reuse": "先复用所列原Owner及已存在后端；新后端须审查数值域、输出语义和效率，不能原样堆入第二套引擎",
+      "benchmark_refs": [
+        "cgal",
+        "libigl",
+        "open3d",
+        "vtk"
+      ],
+      "depends_on": [],
+      "consumer_boundary": "Xor只作作者/ECS/资源/设备/交互适配，不复制公共内核",
+      "contract_group": "analytic-geometry"
+    },
+    {
+      "id": "G08",
+      "category": "基础与参数几何",
+      "title": "拟合、插值、节点和次数编辑",
+      "status": "partial",
+      "owner": "rcmg-curve",
+      "priority": "P2",
+      "sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-curve/src/fitting.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-curve/src/interpolation.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-curve/src/nurbs"
+        }
+      ],
+      "findings": "有若干入口；拟合误差/权重/节点升降阶不能从求值接口推断齐全",
+      "implementation_verification": "source_contract_review_only",
+      "native": "not_rerun_in_this_audit",
+      "wasm": "not_rerun_in_this_audit",
+      "performance": "not_certified_by_presence",
+      "demo_ids": [],
+      "binding": "not_implied_by_module_or_demo",
+      "owner_status": "existing_or_proposed_with_existing_capability_family",
+      "required_backends": "semantic_capability; alternative paper backends are not all mandatory",
+      "acceptance": [
+        "独立解析/集合/距离或守恒oracle",
+        "退化与错误/取消/预算",
+        "同源原生/WASM及实际绑定",
+        "相关demo修改/种子/原始回执/复制代码",
+        "真实消费者及规模分布/峰值内存/长尾"
+      ],
+      "data_contract": "见原权威规划的本轮接口设计；不得为本项另造同义数据",
+      "reuse": "先复用所列原Owner及已存在后端；新后端须审查数值域、输出语义和效率，不能原样堆入第二套引擎",
+      "benchmark_refs": [
+        "cgal",
+        "libigl",
+        "open3d",
+        "vtk"
+      ],
+      "depends_on": [],
+      "consumer_boundary": "Xor只作作者/ECS/资源/设备/交互适配，不复制公共内核",
+      "contract_group": "analytic-geometry"
+    },
+    {
+      "id": "G09",
+      "category": "基础与参数几何",
+      "title": "一般二维多多边形布尔",
+      "status": "candidate",
+      "owner": "rcmg-topo",
+      "priority": "P1",
+      "sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-topo/src/planar_arrangement"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-topo/src/lib.rs"
+        }
+      ],
+      "findings": "既有排列真实；新双输入并交差XOR首稿冻结未验，不计已实现",
+      "implementation_verification": "source_contract_review_only",
+      "native": "not_rerun_in_this_audit",
+      "wasm": "not_rerun_in_this_audit",
+      "performance": "not_certified_by_presence",
+      "demo_ids": [],
+      "binding": "not_implied_by_module_or_demo",
+      "owner_status": "existing_or_proposed_with_existing_capability_family",
+      "required_backends": "semantic_capability; alternative paper backends are not all mandatory",
+      "acceptance": [
+        "独立解析/集合/距离或守恒oracle",
+        "退化与错误/取消/预算",
+        "同源原生/WASM及实际绑定",
+        "相关demo修改/种子/原始回执/复制代码",
+        "真实消费者及规模分布/峰值内存/长尾"
+      ],
+      "data_contract": "见原权威规划的本轮接口设计；不得为本项另造同义数据",
+      "reuse": "先复用所列原Owner及已存在后端；新后端须审查数值域、输出语义和效率，不能原样堆入第二套引擎",
+      "benchmark_refs": [
+        "cgal",
+        "libigl",
+        "open3d",
+        "vtk"
+      ],
+      "depends_on": [
+        "N02",
+        "D05"
+      ],
+      "consumer_boundary": "Xor只作作者/ECS/资源/设备/交互适配，不复制公共内核",
+      "contract_group": "regions"
+    },
+    {
+      "id": "G10",
+      "category": "基础与参数几何",
+      "title": "闭轮廓内外偏移与开放stroke",
+      "status": "candidate",
+      "owner": "rcmg-topo",
+      "priority": "P1",
+      "sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-curve/src/offset.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-topo/src/lib.rs"
+        }
+      ],
+      "findings": "首稿未验，必须覆盖孔/自交/内缩消失/分裂合并/连接与端帽，不是平均法向位移",
+      "implementation_verification": "source_contract_review_only",
+      "native": "not_rerun_in_this_audit",
+      "wasm": "not_rerun_in_this_audit",
+      "performance": "not_certified_by_presence",
+      "demo_ids": [],
+      "binding": "not_implied_by_module_or_demo",
+      "owner_status": "existing_or_proposed_with_existing_capability_family",
+      "required_backends": "semantic_capability; alternative paper backends are not all mandatory",
+      "acceptance": [
+        "独立解析/集合/距离或守恒oracle",
+        "退化与错误/取消/预算",
+        "同源原生/WASM及实际绑定",
+        "相关demo修改/种子/原始回执/复制代码",
+        "真实消费者及规模分布/峰值内存/长尾"
+      ],
+      "data_contract": "见原权威规划的本轮接口设计；不得为本项另造同义数据",
+      "reuse": "先复用所列原Owner及已存在后端；新后端须审查数值域、输出语义和效率，不能原样堆入第二套引擎",
+      "benchmark_refs": [
+        "cgal",
+        "libigl",
+        "open3d",
+        "vtk"
+      ],
+      "depends_on": [
+        "G09",
+        "G04"
+      ],
+      "consumer_boundary": "Xor只作作者/ECS/资源/设备/交互适配，不复制公共内核",
+      "contract_group": "regions"
+    },
+    {
+      "id": "G11",
+      "category": "基础与参数几何",
+      "title": "轮廓清理与简化/材料保持",
+      "status": "not_located",
+      "owner": "rcmg-topo",
+      "priority": "P1",
+      "sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-topo/src/planar_arrangement"
+        }
+      ],
+      "findings": "未定位独立满足上述合同的公共清理/简化；已有局部去退化不能自动充当完整能力",
+      "implementation_verification": "source_contract_review_only",
+      "native": "not_rerun_in_this_audit",
+      "wasm": "not_rerun_in_this_audit",
+      "performance": "not_certified_by_presence",
+      "demo_ids": [],
+      "binding": "not_implied_by_module_or_demo",
+      "owner_status": "existing_or_proposed_with_existing_capability_family",
+      "required_backends": "semantic_capability; alternative paper backends are not all mandatory",
+      "acceptance": [
+        "独立解析/集合/距离或守恒oracle",
+        "退化与错误/取消/预算",
+        "同源原生/WASM及实际绑定",
+        "相关demo修改/种子/原始回执/复制代码",
+        "真实消费者及规模分布/峰值内存/长尾"
+      ],
+      "data_contract": "见原权威规划的本轮接口设计；不得为本项另造同义数据",
+      "reuse": "先复用所列原Owner及已存在后端；新后端须审查数值域、输出语义和效率，不能原样堆入第二套引擎",
+      "benchmark_refs": [
+        "cgal",
+        "libigl",
+        "open3d",
+        "vtk"
+      ],
+      "depends_on": [
+        "G09"
+      ],
+      "consumer_boundary": "Xor只作作者/ECS/资源/设备/交互适配，不复制公共内核",
+      "contract_group": "regions"
+    },
+    {
+      "id": "G12",
+      "category": "基础与参数几何",
+      "title": "直骨架、加权骨架和中轴",
+      "status": "not_located",
+      "owner": "rcmg-algo",
+      "priority": "P2",
+      "sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-algo/src/structure_catalog.rs"
+        }
+      ],
+      "findings": "只有邻近剖分规划；骨架是单独查询能力，轮廓偏移可选择其它合法后端",
+      "implementation_verification": "source_contract_review_only",
+      "native": "not_rerun_in_this_audit",
+      "wasm": "not_rerun_in_this_audit",
+      "performance": "not_certified_by_presence",
+      "demo_ids": [],
+      "binding": "not_implied_by_module_or_demo",
+      "owner_status": "existing_or_proposed_with_existing_capability_family",
+      "required_backends": "后续/替代实现选项；先满足族的语义合同，不要求所有替代后端同时开发",
+      "acceptance": [
+        "独立解析/集合/距离或守恒oracle",
+        "退化与错误/取消/预算",
+        "同源原生/WASM及实际绑定",
+        "相关demo修改/种子/原始回执/复制代码",
+        "真实消费者及规模分布/峰值内存/长尾"
+      ],
+      "data_contract": "见原权威规划的本轮接口设计；不得为本项另造同义数据",
+      "reuse": "先复用所列原Owner及已存在后端；新后端须审查数值域、输出语义和效率，不能原样堆入第二套引擎",
+      "benchmark_refs": [
+        "cgal",
+        "libigl",
+        "open3d",
+        "vtk"
+      ],
+      "depends_on": [],
+      "consumer_boundary": "Xor只作作者/ECS/资源/设备/交互适配，不复制公共内核",
+      "contract_group": "regions"
+    },
+    {
+      "id": "T01",
+      "category": "剖分与对偶",
+      "title": "带孔平面三角化和PSLG CDT",
+      "status": "implemented",
+      "owner": "rcmg-mesh",
+      "priority": "P1",
+      "sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-mesh/src/triangulation"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-mesh/src/constrained/backend.rs"
+        }
+      ],
+      "findings": "已有唯一Spade CDT及原子PSLG/来源/预算合同，不重写",
+      "implementation_verification": "source_contract_review_only",
+      "native": "not_rerun_in_this_audit",
+      "wasm": "not_rerun_in_this_audit",
+      "performance": "not_certified_by_presence",
+      "demo_ids": [],
+      "binding": "not_implied_by_module_or_demo",
+      "owner_status": "existing_or_proposed_with_existing_capability_family",
+      "required_backends": "semantic_capability; alternative paper backends are not all mandatory",
+      "acceptance": [
+        "独立解析/集合/距离或守恒oracle",
+        "退化与错误/取消/预算",
+        "同源原生/WASM及实际绑定",
+        "相关demo修改/种子/原始回执/复制代码",
+        "真实消费者及规模分布/峰值内存/长尾"
+      ],
+      "data_contract": "见原权威规划的本轮接口设计；不得为本项另造同义数据",
+      "reuse": "先复用所列原Owner及已存在后端；新后端须审查数值域、输出语义和效率，不能原样堆入第二套引擎",
+      "benchmark_refs": [
+        "cgal",
+        "spade",
+        "cga"
+      ],
+      "depends_on": [],
+      "consumer_boundary": "Xor只作作者/ECS/资源/设备/交互适配，不复制公共内核",
+      "contract_group": "proximity"
+    },
+    {
+      "id": "T02",
+      "category": "剖分与对偶",
+      "title": "普通点集二维Delaunay",
+      "status": "not_located",
+      "owner": "rcmg-algo",
+      "priority": "P1",
+      "sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-algo/src/structure_catalog.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-mesh/src/constrained/backend.rs"
+        }
+      ],
+      "findings": "未定位RCMG点集API；Spade后端可复用，CDT已有不代表点集合同已交付",
+      "implementation_verification": "source_contract_review_only",
+      "native": "not_rerun_in_this_audit",
+      "wasm": "not_rerun_in_this_audit",
+      "performance": "not_certified_by_presence",
+      "demo_ids": [],
+      "binding": "not_implied_by_module_or_demo",
+      "owner_status": "existing_or_proposed_with_existing_capability_family",
+      "required_backends": "semantic_capability; alternative paper backends are not all mandatory",
+      "acceptance": [
+        "独立解析/集合/距离或守恒oracle",
+        "退化与错误/取消/预算",
+        "同源原生/WASM及实际绑定",
+        "相关demo修改/种子/原始回执/复制代码",
+        "真实消费者及规模分布/峰值内存/长尾"
+      ],
+      "data_contract": "见原权威规划的本轮接口设计；不得为本项另造同义数据",
+      "reuse": "先复用所列原Owner及已存在后端；新后端须审查数值域、输出语义和效率，不能原样堆入第二套引擎",
+      "benchmark_refs": [
+        "cgal",
+        "spade",
+        "cga"
+      ],
+      "depends_on": [
+        "N02",
+        "G13"
+      ],
+      "consumer_boundary": "Xor只作作者/ECS/资源/设备/交互适配，不复制公共内核",
+      "contract_group": "proximity"
+    },
+    {
+      "id": "T03",
+      "category": "剖分与对偶",
+      "title": "二维Voronoi/无界单元与裁剪",
+      "status": "not_located",
+      "owner": "rcmg-algo",
+      "priority": "P1",
+      "sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-algo/src/structure_catalog.rs"
+        }
+      ],
+      "findings": "缺同一站点/三角/对偶边公共查询；宿主破碎体Voronoi命名另核，不能计本Owner完成",
+      "implementation_verification": "source_contract_review_only",
+      "native": "not_rerun_in_this_audit",
+      "wasm": "not_rerun_in_this_audit",
+      "performance": "not_certified_by_presence",
+      "demo_ids": [],
+      "binding": "not_implied_by_module_or_demo",
+      "owner_status": "existing_or_proposed_with_existing_capability_family",
+      "required_backends": "semantic_capability; alternative paper backends are not all mandatory",
+      "acceptance": [
+        "独立解析/集合/距离或守恒oracle",
+        "退化与错误/取消/预算",
+        "同源原生/WASM及实际绑定",
+        "相关demo修改/种子/原始回执/复制代码",
+        "真实消费者及规模分布/峰值内存/长尾"
+      ],
+      "data_contract": "见原权威规划的本轮接口设计；不得为本项另造同义数据",
+      "reuse": "先复用所列原Owner及已存在后端；新后端须审查数值域、输出语义和效率，不能原样堆入第二套引擎",
+      "benchmark_refs": [
+        "cgal",
+        "spade",
+        "cga"
+      ],
+      "depends_on": [
+        "T02",
+        "G09"
+      ],
+      "consumer_boundary": "Xor只作作者/ECS/资源/设备/交互适配，不复制公共内核",
+      "contract_group": "proximity"
+    },
+    {
+      "id": "T04",
+      "category": "剖分与对偶",
+      "title": "加权/正则剖分与Power Diagram",
+      "status": "not_located",
+      "owner": "rcmg-algo",
+      "priority": "P3",
+      "sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-algo/src/structure_catalog.rs"
+        }
+      ],
+      "findings": "未定位；属具体消费者驱动的扩展，不与普通DT重复加为首批必做",
+      "implementation_verification": "source_contract_review_only",
+      "native": "not_rerun_in_this_audit",
+      "wasm": "not_rerun_in_this_audit",
+      "performance": "not_certified_by_presence",
+      "demo_ids": [],
+      "binding": "not_implied_by_module_or_demo",
+      "owner_status": "existing_or_proposed_with_existing_capability_family",
+      "required_backends": "后续/替代实现选项；先满足族的语义合同，不要求所有替代后端同时开发",
+      "acceptance": [
+        "独立解析/集合/距离或守恒oracle",
+        "退化与错误/取消/预算",
+        "同源原生/WASM及实际绑定",
+        "相关demo修改/种子/原始回执/复制代码",
+        "真实消费者及规模分布/峰值内存/长尾"
+      ],
+      "data_contract": "见原权威规划的本轮接口设计；不得为本项另造同义数据",
+      "reuse": "先复用所列原Owner及已存在后端；新后端须审查数值域、输出语义和效率，不能原样堆入第二套引擎",
+      "benchmark_refs": [
+        "cgal",
+        "libigl",
+        "open3d",
+        "vtk"
+      ],
+      "depends_on": [],
+      "consumer_boundary": "Xor只作作者/ECS/资源/设备/交互适配，不复制公共内核",
+      "contract_group": "proximity"
+    },
+    {
+      "id": "T05",
+      "category": "剖分与对偶",
+      "title": "三维Delaunay/Voronoi",
+      "status": "not_located",
+      "owner": "rcmg-algo",
+      "priority": "P2",
+      "sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-algo/src/structure_catalog.rs"
+        }
+      ],
+      "findings": "无公开体剖分；二维CDT和四面体谓词均不能代替",
+      "implementation_verification": "source_contract_review_only",
+      "native": "not_rerun_in_this_audit",
+      "wasm": "not_rerun_in_this_audit",
+      "performance": "not_certified_by_presence",
+      "demo_ids": [],
+      "binding": "not_implied_by_module_or_demo",
+      "owner_status": "existing_or_proposed_with_existing_capability_family",
+      "required_backends": "semantic_capability; alternative paper backends are not all mandatory",
+      "acceptance": [
+        "独立解析/集合/距离或守恒oracle",
+        "退化与错误/取消/预算",
+        "同源原生/WASM及实际绑定",
+        "相关demo修改/种子/原始回执/复制代码",
+        "真实消费者及规模分布/峰值内存/长尾"
+      ],
+      "data_contract": "见原权威规划的本轮接口设计；不得为本项另造同义数据",
+      "reuse": "先复用所列原Owner及已存在后端；新后端须审查数值域、输出语义和效率，不能原样堆入第二套引擎",
+      "benchmark_refs": [
+        "cgal",
+        "libigl",
+        "open3d",
+        "vtk"
+      ],
+      "depends_on": [
+        "N02",
+        "T02",
+        "G13"
+      ],
+      "consumer_boundary": "Xor只作作者/ECS/资源/设备/交互适配，不复制公共内核",
+      "contract_group": "proximity"
+    },
+    {
+      "id": "T06",
+      "category": "剖分与对偶",
+      "title": "四面体网格、尺寸场与质量细化",
+      "status": "not_located",
+      "owner": "rcmg-mesh",
+      "priority": "P2",
+      "sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-mesh/src/structure.rs"
+        }
+      ],
+      "findings": "未定位体网格生成/材料分区/质量细化；需共享体单元及面邻接",
+      "implementation_verification": "source_contract_review_only",
+      "native": "not_rerun_in_this_audit",
+      "wasm": "not_rerun_in_this_audit",
+      "performance": "not_certified_by_presence",
+      "demo_ids": [],
+      "binding": "not_implied_by_module_or_demo",
+      "owner_status": "existing_or_proposed_with_existing_capability_family",
+      "required_backends": "semantic_capability; alternative paper backends are not all mandatory",
+      "acceptance": [
+        "独立解析/集合/距离或守恒oracle",
+        "退化与错误/取消/预算",
+        "同源原生/WASM及实际绑定",
+        "相关demo修改/种子/原始回执/复制代码",
+        "真实消费者及规模分布/峰值内存/长尾"
+      ],
+      "data_contract": "见原权威规划的本轮接口设计；不得为本项另造同义数据",
+      "reuse": "先复用所列原Owner及已存在后端；新后端须审查数值域、输出语义和效率，不能原样堆入第二套引擎",
+      "benchmark_refs": [
+        "cgal",
+        "libigl",
+        "open3d",
+        "vtk"
+      ],
+      "depends_on": [
+        "T05",
+        "D06"
+      ],
+      "consumer_boundary": "Xor只作作者/ECS/资源/设备/交互适配，不复制公共内核",
+      "contract_group": "proximity"
+    },
+    {
+      "id": "T07",
+      "category": "剖分与对偶",
+      "title": "Alpha shapes/alpha wrapping与高维剖分",
+      "status": "not_located",
+      "owner": "rcmg-algo",
+      "priority": "P3",
+      "sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-algo/src/structure_catalog.rs"
+        }
+      ],
+      "findings": "未定位；主流扩展列明但不是所有替代后端均须立即实现",
+      "implementation_verification": "source_contract_review_only",
+      "native": "not_rerun_in_this_audit",
+      "wasm": "not_rerun_in_this_audit",
+      "performance": "not_certified_by_presence",
+      "demo_ids": [],
+      "binding": "not_implied_by_module_or_demo",
+      "owner_status": "existing_or_proposed_with_existing_capability_family",
+      "required_backends": "后续/替代实现选项；先满足族的语义合同，不要求所有替代后端同时开发",
+      "acceptance": [
+        "独立解析/集合/距离或守恒oracle",
+        "退化与错误/取消/预算",
+        "同源原生/WASM及实际绑定",
+        "相关demo修改/种子/原始回执/复制代码",
+        "真实消费者及规模分布/峰值内存/长尾"
+      ],
+      "data_contract": "见原权威规划的本轮接口设计；不得为本项另造同义数据",
+      "reuse": "先复用所列原Owner及已存在后端；新后端须审查数值域、输出语义和效率，不能原样堆入第二套引擎",
+      "benchmark_refs": [
+        "cgal",
+        "libigl",
+        "open3d",
+        "vtk"
+      ],
+      "depends_on": [],
+      "consumer_boundary": "Xor只作作者/ECS/资源/设备/交互适配，不复制公共内核",
+      "contract_group": "proximity"
+    },
+    {
+      "id": "M01",
+      "category": "网格处理与重建",
+      "title": "QEM简化与边界/特征保护",
+      "status": "implemented",
+      "owner": "rcmg-mesh",
+      "priority": "P1",
+      "sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-mesh/src/simplification/qem.rs"
+        }
+      ],
+      "findings": "真实QEM已实现；每轮重建候选/特征等成本与规模长尾另查",
+      "implementation_verification": "source_contract_review_only",
+      "native": "not_rerun_in_this_audit",
+      "wasm": "not_rerun_in_this_audit",
+      "performance": "not_certified_by_presence",
+      "demo_ids": [],
+      "binding": "not_implied_by_module_or_demo",
+      "owner_status": "existing_or_proposed_with_existing_capability_family",
+      "required_backends": "semantic_capability; alternative paper backends are not all mandatory",
+      "acceptance": [
+        "独立解析/集合/距离或守恒oracle",
+        "退化与错误/取消/预算",
+        "同源原生/WASM及实际绑定",
+        "相关demo修改/种子/原始回执/复制代码",
+        "真实消费者及规模分布/峰值内存/长尾"
+      ],
+      "data_contract": "见原权威规划的本轮接口设计；不得为本项另造同义数据",
+      "reuse": "先复用所列原Owner及已存在后端；新后端须审查数值域、输出语义和效率，不能原样堆入第二套引擎",
+      "benchmark_refs": [
+        "cgal",
+        "libigl",
+        "open3d",
+        "vtk"
+      ],
+      "depends_on": [],
+      "consumer_boundary": "Xor只作作者/ECS/资源/设备/交互适配，不复制公共内核",
+      "contract_group": "mesh-processing"
+    },
+    {
+      "id": "M02",
+      "category": "网格处理与重建",
+      "title": "Loop/Catmull-Clark及属性接缝",
+      "status": "implemented",
+      "owner": "rcmg-mesh",
+      "priority": "P2",
+      "sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-mesh/src/subdivision"
+        }
+      ],
+      "findings": "原细分与部分属性存在；Doo-Sabin/crease/极限曲面不由模块说明自动完成",
+      "implementation_verification": "source_contract_review_only",
+      "native": "not_rerun_in_this_audit",
+      "wasm": "not_rerun_in_this_audit",
+      "performance": "not_certified_by_presence",
+      "demo_ids": [
+        "showcase-loop-subdivision"
+      ],
+      "binding": "not_implied_by_module_or_demo",
+      "owner_status": "existing_or_proposed_with_existing_capability_family",
+      "required_backends": "semantic_capability; alternative paper backends are not all mandatory",
+      "acceptance": [
+        "独立解析/集合/距离或守恒oracle",
+        "退化与错误/取消/预算",
+        "同源原生/WASM及实际绑定",
+        "相关demo修改/种子/原始回执/复制代码",
+        "真实消费者及规模分布/峰值内存/长尾"
+      ],
+      "data_contract": "见原权威规划的本轮接口设计；不得为本项另造同义数据",
+      "reuse": "先复用所列原Owner及已存在后端；新后端须审查数值域、输出语义和效率，不能原样堆入第二套引擎",
+      "benchmark_refs": [
+        "cgal",
+        "libigl",
+        "open3d",
+        "vtk"
+      ],
+      "depends_on": [],
+      "consumer_boundary": "Xor只作作者/ECS/资源/设备/交互适配，不复制公共内核",
+      "demo_scope": "仅相关代表性子能力；不等于本行全部算法/状态/输入已覆盖",
+      "contract_group": "mesh-processing"
+    },
+    {
+      "id": "M03",
+      "category": "网格处理与重建",
+      "title": "网格法向、邻域和平滑",
+      "status": "implemented",
+      "owner": "rcmg-mesh",
+      "priority": "P2",
+      "sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-mesh/src/neighborhood.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-mesh/src/halfedge"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-algo/src/mesh_processing.rs"
+        }
+      ],
+      "findings": "有均值/法向/局部清理；不同核和参数的保特征保证逐项核验",
+      "implementation_verification": "source_contract_review_only",
+      "native": "not_rerun_in_this_audit",
+      "wasm": "not_rerun_in_this_audit",
+      "performance": "not_certified_by_presence",
+      "demo_ids": [],
+      "binding": "not_implied_by_module_or_demo",
+      "owner_status": "existing_or_proposed_with_existing_capability_family",
+      "required_backends": "semantic_capability; alternative paper backends are not all mandatory",
+      "acceptance": [
+        "独立解析/集合/距离或守恒oracle",
+        "退化与错误/取消/预算",
+        "同源原生/WASM及实际绑定",
+        "相关demo修改/种子/原始回执/复制代码",
+        "真实消费者及规模分布/峰值内存/长尾"
+      ],
+      "data_contract": "见原权威规划的本轮接口设计；不得为本项另造同义数据",
+      "reuse": "先复用所列原Owner及已存在后端；新后端须审查数值域、输出语义和效率，不能原样堆入第二套引擎",
+      "benchmark_refs": [
+        "cgal",
+        "libigl",
+        "open3d",
+        "vtk"
+      ],
+      "depends_on": [],
+      "consumer_boundary": "Xor只作作者/ECS/资源/设备/交互适配，不复制公共内核",
+      "contract_group": "mesh-processing"
+    },
+    {
+      "id": "M04",
+      "category": "网格处理与重建",
+      "title": "cotan Laplacian、质量矩阵与离散微分",
+      "status": "not_located",
+      "owner": "rcmg-mesh",
+      "priority": "P2",
+      "sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-mesh/src/lib.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-mesh/src/neighborhood.rs"
+        }
+      ],
+      "findings": "未定位完整离散算子；解析曲面曲率及简单均值平滑不是此能力",
+      "implementation_verification": "source_contract_review_only",
+      "native": "not_rerun_in_this_audit",
+      "wasm": "not_rerun_in_this_audit",
+      "performance": "not_certified_by_presence",
+      "demo_ids": [],
+      "binding": "not_implied_by_module_or_demo",
+      "owner_status": "existing_or_proposed_with_existing_capability_family",
+      "required_backends": "semantic_capability; alternative paper backends are not all mandatory",
+      "acceptance": [
+        "独立解析/集合/距离或守恒oracle",
+        "退化与错误/取消/预算",
+        "同源原生/WASM及实际绑定",
+        "相关demo修改/种子/原始回执/复制代码",
+        "真实消费者及规模分布/峰值内存/长尾"
+      ],
+      "data_contract": "见原权威规划的本轮接口设计；不得为本项另造同义数据",
+      "reuse": "先复用所列原Owner及已存在后端；新后端须审查数值域、输出语义和效率，不能原样堆入第二套引擎",
+      "benchmark_refs": [
+        "cgal",
+        "libigl",
+        "open3d",
+        "vtk"
+      ],
+      "depends_on": [
+        "N04"
+      ],
+      "consumer_boundary": "Xor只作作者/ECS/资源/设备/交互适配，不复制公共内核",
+      "contract_group": "mesh-processing"
+    },
+    {
+      "id": "M05",
+      "category": "网格处理与重建",
+      "title": "Heat/连续曲面测地距离",
+      "status": "not_located",
+      "owner": "rcmg-mesh",
+      "priority": "P2",
+      "sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-mesh/src/lib.rs"
+        }
+      ],
+      "findings": "源码头部声称测地距离但未定位实现；图Dijkstra不能等同连续曲面距离",
+      "implementation_verification": "source_contract_review_only",
+      "native": "not_rerun_in_this_audit",
+      "wasm": "not_rerun_in_this_audit",
+      "performance": "not_certified_by_presence",
+      "demo_ids": [],
+      "binding": "not_implied_by_module_or_demo",
+      "owner_status": "existing_or_proposed_with_existing_capability_family",
+      "required_backends": "semantic_capability; alternative paper backends are not all mandatory",
+      "acceptance": [
+        "独立解析/集合/距离或守恒oracle",
+        "退化与错误/取消/预算",
+        "同源原生/WASM及实际绑定",
+        "相关demo修改/种子/原始回执/复制代码",
+        "真实消费者及规模分布/峰值内存/长尾"
+      ],
+      "data_contract": "见原权威规划的本轮接口设计；不得为本项另造同义数据",
+      "reuse": "先复用所列原Owner及已存在后端；新后端须审查数值域、输出语义和效率，不能原样堆入第二套引擎",
+      "benchmark_refs": [
+        "cgal",
+        "libigl",
+        "open3d",
+        "vtk"
+      ],
+      "depends_on": [
+        "M04"
+      ],
+      "consumer_boundary": "Xor只作作者/ECS/资源/设备/交互适配，不复制公共内核",
+      "contract_group": "mesh-processing"
+    },
+    {
+      "id": "M06",
+      "category": "网格处理与重建",
+      "title": "网格UV、LSCM、切缝与Atlas",
+      "status": "not_located",
+      "owner": "rcmg-mesh",
+      "priority": "P2",
+      "sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-surface/src/analysis/parameterization.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-mesh/src/lib.rs"
+        }
+      ],
+      "findings": "已有点列u参数化和线性UV传递，不是任意网格展开/打包",
+      "implementation_verification": "source_contract_review_only",
+      "native": "not_rerun_in_this_audit",
+      "wasm": "not_rerun_in_this_audit",
+      "performance": "not_certified_by_presence",
+      "demo_ids": [],
+      "binding": "not_implied_by_module_or_demo",
+      "owner_status": "existing_or_proposed_with_existing_capability_family",
+      "required_backends": "semantic_capability; alternative paper backends are not all mandatory",
+      "acceptance": [
+        "独立解析/集合/距离或守恒oracle",
+        "退化与错误/取消/预算",
+        "同源原生/WASM及实际绑定",
+        "相关demo修改/种子/原始回执/复制代码",
+        "真实消费者及规模分布/峰值内存/长尾"
+      ],
+      "data_contract": "见原权威规划的本轮接口设计；不得为本项另造同义数据",
+      "reuse": "先复用所列原Owner及已存在后端；新后端须审查数值域、输出语义和效率，不能原样堆入第二套引擎",
+      "benchmark_refs": [
+        "cgal",
+        "libigl",
+        "open3d",
+        "vtk"
+      ],
+      "depends_on": [
+        "M04",
+        "N15"
+      ],
+      "consumer_boundary": "Xor只作作者/ECS/资源/设备/交互适配，不复制公共内核",
+      "contract_group": "mesh-processing"
+    },
+    {
+      "id": "M07",
+      "category": "网格处理与重建",
+      "title": "各向同性/各向异性重网格化",
+      "status": "not_located",
+      "owner": "rcmg-mesh",
+      "priority": "P2",
+      "sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-algo/src/lib.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-mesh/src/lib.rs"
+        }
+      ],
+      "findings": "重网格化目前见于说明或相近名字，未定位公共算法正文",
+      "implementation_verification": "source_contract_review_only",
+      "native": "not_rerun_in_this_audit",
+      "wasm": "not_rerun_in_this_audit",
+      "performance": "not_certified_by_presence",
+      "demo_ids": [],
+      "binding": "not_implied_by_module_or_demo",
+      "owner_status": "existing_or_proposed_with_existing_capability_family",
+      "required_backends": "semantic_capability; alternative paper backends are not all mandatory",
+      "acceptance": [
+        "独立解析/集合/距离或守恒oracle",
+        "退化与错误/取消/预算",
+        "同源原生/WASM及实际绑定",
+        "相关demo修改/种子/原始回执/复制代码",
+        "真实消费者及规模分布/峰值内存/长尾"
+      ],
+      "data_contract": "见原权威规划的本轮接口设计；不得为本项另造同义数据",
+      "reuse": "先复用所列原Owner及已存在后端；新后端须审查数值域、输出语义和效率，不能原样堆入第二套引擎",
+      "benchmark_refs": [
+        "cgal",
+        "libigl",
+        "open3d",
+        "vtk"
+      ],
+      "depends_on": [],
+      "consumer_boundary": "Xor只作作者/ECS/资源/设备/交互适配，不复制公共内核",
+      "contract_group": "mesh-processing"
+    },
+    {
+      "id": "M08",
+      "category": "网格处理与重建",
+      "title": "ARAP、双调和与约束形变",
+      "status": "not_located",
+      "owner": "rcmg-mesh",
+      "priority": "P2",
+      "sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-mesh/src/lib.rs"
+        }
+      ],
+      "findings": "未定位；骨骼动画/双四元数和局部TRS不是几何形变求解器",
+      "implementation_verification": "source_contract_review_only",
+      "native": "not_rerun_in_this_audit",
+      "wasm": "not_rerun_in_this_audit",
+      "performance": "not_certified_by_presence",
+      "demo_ids": [],
+      "binding": "not_implied_by_module_or_demo",
+      "owner_status": "existing_or_proposed_with_existing_capability_family",
+      "required_backends": "semantic_capability; alternative paper backends are not all mandatory",
+      "acceptance": [
+        "独立解析/集合/距离或守恒oracle",
+        "退化与错误/取消/预算",
+        "同源原生/WASM及实际绑定",
+        "相关demo修改/种子/原始回执/复制代码",
+        "真实消费者及规模分布/峰值内存/长尾"
+      ],
+      "data_contract": "见原权威规划的本轮接口设计；不得为本项另造同义数据",
+      "reuse": "先复用所列原Owner及已存在后端；新后端须审查数值域、输出语义和效率，不能原样堆入第二套引擎",
+      "benchmark_refs": [
+        "cgal",
+        "libigl",
+        "open3d",
+        "vtk"
+      ],
+      "depends_on": [
+        "M04",
+        "N15"
+      ],
+      "consumer_boundary": "Xor只作作者/ECS/资源/设备/交互适配，不复制公共内核",
+      "contract_group": "mesh-processing"
+    },
+    {
+      "id": "M09",
+      "category": "网格处理与重建",
+      "title": "广义/快速绕数与三角汤内外",
+      "status": "not_located",
+      "owner": "rcmg-geometry",
+      "priority": "P2",
+      "sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-geometry/src/winding.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-topo/src/exact_validation"
+        }
+      ],
+      "findings": "平面绕数/闭实体判定已有；未定位广义三角汤/点云快速绕数核",
+      "implementation_verification": "source_contract_review_only",
+      "native": "not_rerun_in_this_audit",
+      "wasm": "not_rerun_in_this_audit",
+      "performance": "not_certified_by_presence",
+      "demo_ids": [],
+      "binding": "not_implied_by_module_or_demo",
+      "owner_status": "existing_or_proposed_with_existing_capability_family",
+      "required_backends": "semantic_capability; alternative paper backends are not all mandatory",
+      "acceptance": [
+        "独立解析/集合/距离或守恒oracle",
+        "退化与错误/取消/预算",
+        "同源原生/WASM及实际绑定",
+        "相关demo修改/种子/原始回执/复制代码",
+        "真实消费者及规模分布/峰值内存/长尾"
+      ],
+      "data_contract": "见原权威规划的本轮接口设计；不得为本项另造同义数据",
+      "reuse": "先复用所列原Owner及已存在后端；新后端须审查数值域、输出语义和效率，不能原样堆入第二套引擎",
+      "benchmark_refs": [
+        "cgal",
+        "libigl",
+        "open3d",
+        "vtk"
+      ],
+      "depends_on": [],
+      "consumer_boundary": "Xor只作作者/ECS/资源/设备/交互适配，不复制公共内核",
+      "contract_group": "mesh-processing"
+    },
+    {
+      "id": "M10",
+      "category": "网格处理与重建",
+      "title": "Poisson/滚球与点云表面重建",
+      "status": "not_located",
+      "owner": "rcmg-mesh",
+      "priority": "P2",
+      "sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-ai/src/pointcloud/mod.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-mesh/src/lib.rs"
+        }
+      ],
+      "findings": "PCA/ICP/神经占用MC存在，不等于Poisson或BPA重建",
+      "implementation_verification": "source_contract_review_only",
+      "native": "not_rerun_in_this_audit",
+      "wasm": "not_rerun_in_this_audit",
+      "performance": "not_certified_by_presence",
+      "demo_ids": [],
+      "binding": "not_implied_by_module_or_demo",
+      "owner_status": "existing_or_proposed_with_existing_capability_family",
+      "required_backends": "semantic_capability; alternative paper backends are not all mandatory",
+      "acceptance": [
+        "独立解析/集合/距离或守恒oracle",
+        "退化与错误/取消/预算",
+        "同源原生/WASM及实际绑定",
+        "相关demo修改/种子/原始回执/复制代码",
+        "真实消费者及规模分布/峰值内存/长尾"
+      ],
+      "data_contract": "见原权威规划的本轮接口设计；不得为本项另造同义数据",
+      "reuse": "先复用所列原Owner及已存在后端；新后端须审查数值域、输出语义和效率，不能原样堆入第二套引擎",
+      "benchmark_refs": [
+        "cgal",
+        "libigl",
+        "open3d",
+        "vtk"
+      ],
+      "depends_on": [
+        "P01",
+        "D03"
+      ],
+      "consumer_boundary": "Xor只作作者/ECS/资源/设备/交互适配，不复制公共内核",
+      "contract_group": "mesh-processing"
+    },
+    {
+      "id": "M11",
+      "category": "网格处理与重建",
+      "title": "Mesh自交、缝合与流形修复",
+      "status": "partial",
+      "owner": "rcmg-topo",
+      "priority": "P1",
+      "sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-topo/src/exact_validation"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-topo/src/validation.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-algo/src/boolean/cleanup.rs"
+        }
+      ],
+      "findings": "有检查/局部清理，旧验证器与全修复不完备；不得把名称当可靠认证",
+      "implementation_verification": "source_contract_review_only",
+      "native": "not_rerun_in_this_audit",
+      "wasm": "not_rerun_in_this_audit",
+      "performance": "not_certified_by_presence",
+      "demo_ids": [],
+      "binding": "not_implied_by_module_or_demo",
+      "owner_status": "existing_or_proposed_with_existing_capability_family",
+      "required_backends": "semantic_capability; alternative paper backends are not all mandatory",
+      "acceptance": [
+        "独立解析/集合/距离或守恒oracle",
+        "退化与错误/取消/预算",
+        "同源原生/WASM及实际绑定",
+        "相关demo修改/种子/原始回执/复制代码",
+        "真实消费者及规模分布/峰值内存/长尾"
+      ],
+      "data_contract": "见原权威规划的本轮接口设计；不得为本项另造同义数据",
+      "reuse": "先复用所列原Owner及已存在后端；新后端须审查数值域、输出语义和效率，不能原样堆入第二套引擎",
+      "benchmark_refs": [
+        "cgal",
+        "libigl",
+        "open3d",
+        "vtk"
+      ],
+      "depends_on": [],
+      "consumer_boundary": "Xor只作作者/ECS/资源/设备/交互适配，不复制公共内核",
+      "contract_group": "mesh-processing"
+    },
+    {
+      "id": "M12",
+      "category": "网格处理与重建",
+      "title": "网格布尔",
+      "status": "partial",
+      "owner": "rcmg-algo",
+      "priority": "P1",
+      "sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-algo/src/boolean"
+        }
+      ],
+      "findings": "四运算存在，闭合/流形准入及另一旧BSP入口不齐；与CAD精确事务分开验",
+      "implementation_verification": "source_contract_review_only",
+      "native": "not_rerun_in_this_audit",
+      "wasm": "not_rerun_in_this_audit",
+      "performance": "not_certified_by_presence",
+      "demo_ids": [
+        "showcase-solid-boolean"
+      ],
+      "binding": "not_implied_by_module_or_demo",
+      "owner_status": "existing_or_proposed_with_existing_capability_family",
+      "required_backends": "semantic_capability; alternative paper backends are not all mandatory",
+      "acceptance": [
+        "独立解析/集合/距离或守恒oracle",
+        "退化与错误/取消/预算",
+        "同源原生/WASM及实际绑定",
+        "相关demo修改/种子/原始回执/复制代码",
+        "真实消费者及规模分布/峰值内存/长尾"
+      ],
+      "data_contract": "见原权威规划的本轮接口设计；不得为本项另造同义数据",
+      "reuse": "先复用所列原Owner及已存在后端；新后端须审查数值域、输出语义和效率，不能原样堆入第二套引擎",
+      "benchmark_refs": [
+        "cgal",
+        "libigl",
+        "open3d",
+        "vtk"
+      ],
+      "depends_on": [],
+      "consumer_boundary": "Xor只作作者/ECS/资源/设备/交互适配，不复制公共内核",
+      "demo_scope": "仅相关代表性子能力；不等于本行全部算法/状态/输入已覆盖",
+      "contract_group": "mesh-processing"
+    },
+    {
+      "id": "B01",
+      "category": "实体建模与约束",
+      "title": "精确B-Rep布尔",
+      "status": "partial",
+      "owner": "rcmg-cad",
+      "priority": "P1",
+      "sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-cad/src/exact_brep_boolean.rs"
+        }
+      ],
+      "findings": "平面/受支持解析面及复合体有真实事务；一般NURBS及全退化域未齐",
+      "implementation_verification": "source_contract_review_only",
+      "native": "not_rerun_in_this_audit",
+      "wasm": "not_rerun_in_this_audit",
+      "performance": "not_certified_by_presence",
+      "demo_ids": [
+        "showcase-boolean-exact-relations"
+      ],
+      "binding": "not_implied_by_module_or_demo",
+      "owner_status": "existing_or_proposed_with_existing_capability_family",
+      "required_backends": "semantic_capability; alternative paper backends are not all mandatory",
+      "acceptance": [
+        "独立解析/集合/距离或守恒oracle",
+        "退化与错误/取消/预算",
+        "同源原生/WASM及实际绑定",
+        "相关demo修改/种子/原始回执/复制代码",
+        "真实消费者及规模分布/峰值内存/长尾"
+      ],
+      "data_contract": "见原权威规划的本轮接口设计；不得为本项另造同义数据",
+      "reuse": "先复用所列原Owner及已存在后端；新后端须审查数值域、输出语义和效率，不能原样堆入第二套引擎",
+      "benchmark_refs": [
+        "cgal",
+        "libigl",
+        "open3d",
+        "vtk"
+      ],
+      "depends_on": [
+        "G07",
+        "M11"
+      ],
+      "consumer_boundary": "Xor只作作者/ECS/资源/设备/交互适配，不复制公共内核",
+      "demo_scope": "仅相关代表性子能力；不等于本行全部算法/状态/输入已覆盖",
+      "contract_group": "cad-constraints"
+    },
+    {
+      "id": "B02",
+      "category": "实体建模与约束",
+      "title": "画线分区、删除与推拉",
+      "status": "partial",
+      "owner": "rcmg-cad",
+      "priority": "P1",
+      "sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-cad/src/direct_body_source"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-topo/src/exact_edit"
+        }
+      ],
+      "findings": "现代作者链有真实算法；跨曲面/复杂交互和产品验收不能从局部库测试外推",
+      "implementation_verification": "source_contract_review_only",
+      "native": "not_rerun_in_this_audit",
+      "wasm": "not_rerun_in_this_audit",
+      "performance": "not_certified_by_presence",
+      "demo_ids": [
+        "showcase-model-patch-pull",
+        "showcase-model-cross-faces"
+      ],
+      "binding": "not_implied_by_module_or_demo",
+      "owner_status": "existing_or_proposed_with_existing_capability_family",
+      "required_backends": "semantic_capability; alternative paper backends are not all mandatory",
+      "acceptance": [
+        "独立解析/集合/距离或守恒oracle",
+        "退化与错误/取消/预算",
+        "同源原生/WASM及实际绑定",
+        "相关demo修改/种子/原始回执/复制代码",
+        "真实消费者及规模分布/峰值内存/长尾"
+      ],
+      "data_contract": "见原权威规划的本轮接口设计；不得为本项另造同义数据",
+      "reuse": "先复用所列原Owner及已存在后端；新后端须审查数值域、输出语义和效率，不能原样堆入第二套引擎",
+      "benchmark_refs": [
+        "cgal",
+        "libigl",
+        "open3d",
+        "vtk"
+      ],
+      "depends_on": [],
+      "consumer_boundary": "Xor只作作者/ECS/资源/设备/交互适配，不复制公共内核",
+      "demo_scope": "仅相关代表性子能力；不等于本行全部算法/状态/输入已覆盖",
+      "contract_group": "cad-constraints"
+    },
+    {
+      "id": "B03",
+      "category": "实体建模与约束",
+      "title": "旧Euler删除/合并真实修改",
+      "status": "partial",
+      "owner": "rcmg-topo",
+      "priority": "P0",
+      "sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-topo/src/euler_ops.rs"
+        }
+      ],
+      "findings": "部分方法仅检查后返回true而未修改；不能混同现代CAD正式删除链",
+      "implementation_verification": "source_contract_review_only",
+      "native": "not_rerun_in_this_audit",
+      "wasm": "not_rerun_in_this_audit",
+      "performance": "not_certified_by_presence",
+      "demo_ids": [],
+      "binding": "not_implied_by_module_or_demo",
+      "owner_status": "existing_or_proposed_with_existing_capability_family",
+      "required_backends": "semantic_capability; alternative paper backends are not all mandatory",
+      "acceptance": [
+        "独立解析/集合/距离或守恒oracle",
+        "退化与错误/取消/预算",
+        "同源原生/WASM及实际绑定",
+        "相关demo修改/种子/原始回执/复制代码",
+        "真实消费者及规模分布/峰值内存/长尾"
+      ],
+      "data_contract": "见原权威规划的本轮接口设计；不得为本项另造同义数据",
+      "reuse": "先复用所列原Owner及已存在后端；新后端须审查数值域、输出语义和效率，不能原样堆入第二套引擎",
+      "benchmark_refs": [
+        "cgal",
+        "libigl",
+        "open3d",
+        "vtk"
+      ],
+      "depends_on": [],
+      "consumer_boundary": "Xor只作作者/ECS/资源/设备/交互适配，不复制公共内核",
+      "contract_group": "cad-constraints"
+    },
+    {
+      "id": "B04",
+      "category": "实体建模与约束",
+      "title": "挤压、旋转、放样与扫掠",
+      "status": "partial",
+      "owner": "rcmg-cad",
+      "priority": "P1",
+      "sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-cad/src/lib.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-surface/src/loft.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-surface/src/extrusion.rs"
+        }
+      ],
+      "findings": "多条能力已实现但输入域分开；一般截面/导引/复杂布尔耦合仍需核验",
+      "implementation_verification": "source_contract_review_only",
+      "native": "not_rerun_in_this_audit",
+      "wasm": "not_rerun_in_this_audit",
+      "performance": "not_certified_by_presence",
+      "demo_ids": [
+        "showcase-cad-extrusion"
+      ],
+      "binding": "not_implied_by_module_or_demo",
+      "owner_status": "existing_or_proposed_with_existing_capability_family",
+      "required_backends": "semantic_capability; alternative paper backends are not all mandatory",
+      "acceptance": [
+        "独立解析/集合/距离或守恒oracle",
+        "退化与错误/取消/预算",
+        "同源原生/WASM及实际绑定",
+        "相关demo修改/种子/原始回执/复制代码",
+        "真实消费者及规模分布/峰值内存/长尾"
+      ],
+      "data_contract": "见原权威规划的本轮接口设计；不得为本项另造同义数据",
+      "reuse": "先复用所列原Owner及已存在后端；新后端须审查数值域、输出语义和效率，不能原样堆入第二套引擎",
+      "benchmark_refs": [
+        "cgal",
+        "libigl",
+        "open3d",
+        "vtk"
+      ],
+      "depends_on": [],
+      "consumer_boundary": "Xor只作作者/ECS/资源/设备/交互适配，不复制公共内核",
+      "demo_scope": "仅相关代表性子能力；不等于本行全部算法/状态/输入已覆盖",
+      "contract_group": "cad-constraints"
+    },
+    {
+      "id": "B05",
+      "category": "实体建模与约束",
+      "title": "真正等距曲面/实体壳偏移",
+      "status": "partial",
+      "owner": "rcmg-surface",
+      "priority": "P1",
+      "sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-surface/src/operations/editing.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-algo/src/offset.rs"
+        }
+      ],
+      "findings": "控制点法向位移不保证原曲面等距；凹部/相交/裁剪/拓扑重建未完整",
+      "implementation_verification": "source_contract_review_only",
+      "native": "not_rerun_in_this_audit",
+      "wasm": "not_rerun_in_this_audit",
+      "performance": "not_certified_by_presence",
+      "demo_ids": [],
+      "binding": "not_implied_by_module_or_demo",
+      "owner_status": "existing_or_proposed_with_existing_capability_family",
+      "required_backends": "semantic_capability; alternative paper backends are not all mandatory",
+      "acceptance": [
+        "独立解析/集合/距离或守恒oracle",
+        "退化与错误/取消/预算",
+        "同源原生/WASM及实际绑定",
+        "相关demo修改/种子/原始回执/复制代码",
+        "真实消费者及规模分布/峰值内存/长尾"
+      ],
+      "data_contract": "见原权威规划的本轮接口设计；不得为本项另造同义数据",
+      "reuse": "先复用所列原Owner及已存在后端；新后端须审查数值域、输出语义和效率，不能原样堆入第二套引擎",
+      "benchmark_refs": [
+        "cgal",
+        "libigl",
+        "open3d",
+        "vtk"
+      ],
+      "depends_on": [
+        "G07",
+        "G10"
+      ],
+      "consumer_boundary": "Xor只作作者/ECS/资源/设备/交互适配，不复制公共内核",
+      "contract_group": "cad-constraints"
+    },
+    {
+      "id": "B06",
+      "category": "实体建模与约束",
+      "title": "恒半径圆角和倒角",
+      "status": "implemented",
+      "owner": "rcmg-curve",
+      "priority": "P1",
+      "sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-curve/src/fillet"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-cad/src/exact_prismatic_fillet_feature.rs"
+        }
+      ],
+      "findings": "恒半径两直边及有限实体特征已有；不能重复开发原核",
+      "implementation_verification": "source_contract_review_only",
+      "native": "not_rerun_in_this_audit",
+      "wasm": "not_rerun_in_this_audit",
+      "performance": "not_certified_by_presence",
+      "demo_ids": [],
+      "binding": "not_implied_by_module_or_demo",
+      "owner_status": "existing_or_proposed_with_existing_capability_family",
+      "required_backends": "semantic_capability; alternative paper backends are not all mandatory",
+      "acceptance": [
+        "独立解析/集合/距离或守恒oracle",
+        "退化与错误/取消/预算",
+        "同源原生/WASM及实际绑定",
+        "相关demo修改/种子/原始回执/复制代码",
+        "真实消费者及规模分布/峰值内存/长尾"
+      ],
+      "data_contract": "见原权威规划的本轮接口设计；不得为本项另造同义数据",
+      "reuse": "先复用所列原Owner及已存在后端；新后端须审查数值域、输出语义和效率，不能原样堆入第二套引擎",
+      "benchmark_refs": [
+        "cgal",
+        "libigl",
+        "open3d",
+        "vtk"
+      ],
+      "depends_on": [],
+      "consumer_boundary": "Xor只作作者/ECS/资源/设备/交互适配，不复制公共内核",
+      "contract_group": "cad-constraints"
+    },
+    {
+      "id": "B07",
+      "category": "实体建模与约束",
+      "title": "变半径、滚动球与角部过渡",
+      "status": "partial",
+      "owner": "rcmg-surface",
+      "priority": "P2",
+      "sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-algo/src/fillet.rs"
+        }
+      ],
+      "findings": "变半径旧入口只采若干半径族点；blend/交汇/裁剪不是完整实体过渡",
+      "implementation_verification": "source_contract_review_only",
+      "native": "not_rerun_in_this_audit",
+      "wasm": "not_rerun_in_this_audit",
+      "performance": "not_certified_by_presence",
+      "demo_ids": [],
+      "binding": "not_implied_by_module_or_demo",
+      "owner_status": "existing_or_proposed_with_existing_capability_family",
+      "required_backends": "semantic_capability; alternative paper backends are not all mandatory",
+      "acceptance": [
+        "独立解析/集合/距离或守恒oracle",
+        "退化与错误/取消/预算",
+        "同源原生/WASM及实际绑定",
+        "相关demo修改/种子/原始回执/复制代码",
+        "真实消费者及规模分布/峰值内存/长尾"
+      ],
+      "data_contract": "见原权威规划的本轮接口设计；不得为本项另造同义数据",
+      "reuse": "先复用所列原Owner及已存在后端；新后端须审查数值域、输出语义和效率，不能原样堆入第二套引擎",
+      "benchmark_refs": [
+        "cgal",
+        "libigl",
+        "open3d",
+        "vtk"
+      ],
+      "depends_on": [
+        "G07",
+        "B06"
+      ],
+      "consumer_boundary": "Xor只作作者/ECS/资源/设备/交互适配，不复制公共内核",
+      "contract_group": "cad-constraints"
+    },
+    {
+      "id": "B08",
+      "category": "实体建模与约束",
+      "title": "通用约束求解、秩与冲突诊断",
+      "status": "partial",
+      "owner": "rcmg-constraints",
+      "priority": "P1",
+      "sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-constraints/src/region_solver.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-cad/src/constraints"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-cad/src/assembly/mechanism"
+        }
+      ],
+      "findings": "真实求解/50变体和组合案例已有；公共数据/曲线AD及所有退化情景未整体完成",
+      "implementation_verification": "source_contract_review_only",
+      "native": "not_rerun_in_this_audit",
+      "wasm": "not_rerun_in_this_audit",
+      "performance": "not_certified_by_presence",
+      "demo_ids": [
+        "showcase-constraint-system-four-bar",
+        "showcase-constraint-system-conflict"
+      ],
+      "binding": "not_implied_by_module_or_demo",
+      "owner_status": "existing_or_proposed_with_existing_capability_family",
+      "required_backends": "semantic_capability; alternative paper backends are not all mandatory",
+      "acceptance": [
+        "独立解析/集合/距离或守恒oracle",
+        "退化与错误/取消/预算",
+        "同源原生/WASM及实际绑定",
+        "相关demo修改/种子/原始回执/复制代码",
+        "真实消费者及规模分布/峰值内存/长尾"
+      ],
+      "data_contract": "见原权威规划的本轮接口设计；不得为本项另造同义数据",
+      "reuse": "先复用所列原Owner及已存在后端；新后端须审查数值域、输出语义和效率，不能原样堆入第二套引擎",
+      "benchmark_refs": [
+        "cgal",
+        "libigl",
+        "open3d",
+        "vtk"
+      ],
+      "depends_on": [],
+      "consumer_boundary": "Xor只作作者/ECS/资源/设备/交互适配，不复制公共内核",
+      "demo_scope": "仅相关代表性子能力；不等于本行全部算法/状态/输入已覆盖",
+      "contract_group": "cad-constraints"
+    },
+    {
+      "id": "B09",
+      "category": "实体建模与约束",
+      "title": "装配实例、接头与运动学",
+      "status": "partial",
+      "owner": "rcmg-cad",
+      "priority": "P2",
+      "sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-cad/src/assembly"
+        }
+      ],
+      "findings": "规范层次/机构入口存在；完整生产装配接触、求解效率与各交互需分项验收",
+      "implementation_verification": "source_contract_review_only",
+      "native": "not_rerun_in_this_audit",
+      "wasm": "not_rerun_in_this_audit",
+      "performance": "not_certified_by_presence",
+      "demo_ids": [],
+      "binding": "not_implied_by_module_or_demo",
+      "owner_status": "existing_or_proposed_with_existing_capability_family",
+      "required_backends": "semantic_capability; alternative paper backends are not all mandatory",
+      "acceptance": [
+        "独立解析/集合/距离或守恒oracle",
+        "退化与错误/取消/预算",
+        "同源原生/WASM及实际绑定",
+        "相关demo修改/种子/原始回执/复制代码",
+        "真实消费者及规模分布/峰值内存/长尾"
+      ],
+      "data_contract": "见原权威规划的本轮接口设计；不得为本项另造同义数据",
+      "reuse": "先复用所列原Owner及已存在后端；新后端须审查数值域、输出语义和效率，不能原样堆入第二套引擎",
+      "benchmark_refs": [
+        "cgal",
+        "libigl",
+        "open3d",
+        "vtk"
+      ],
+      "depends_on": [],
+      "consumer_boundary": "Xor只作作者/ECS/资源/设备/交互适配，不复制公共内核",
+      "contract_group": "cad-constraints"
+    },
+    {
+      "id": "V01",
+      "category": "SDF与体数据",
+      "title": "原始SDF图元与CSG组合",
+      "status": "implemented",
+      "owner": "rcmg-geometry",
+      "priority": "P1",
+      "sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-game/src/volume/sdf.rs"
+        }
+      ],
+      "findings": "现实现位于Game，球/盒/柱/环及组合真实；需按通用距离Owner归集而非再复制",
+      "implementation_verification": "source_contract_review_only",
+      "native": "not_rerun_in_this_audit",
+      "wasm": "not_rerun_in_this_audit",
+      "performance": "not_certified_by_presence",
+      "demo_ids": [],
+      "binding": "not_implied_by_module_or_demo",
+      "owner_status": "proposed_migration; 当前Game实现保留直到等价Owner验收",
+      "required_backends": "semantic_capability; alternative paper backends are not all mandatory",
+      "acceptance": [
+        "独立解析/集合/距离或守恒oracle",
+        "退化与错误/取消/预算",
+        "同源原生/WASM及实际绑定",
+        "相关demo修改/种子/原始回执/复制代码",
+        "真实消费者及规模分布/峰值内存/长尾"
+      ],
+      "data_contract": "见原权威规划的本轮接口设计；不得为本项另造同义数据",
+      "reuse": "先复用所列原Owner及已存在后端；新后端须审查数值域、输出语义和效率，不能原样堆入第二套引擎",
+      "benchmark_refs": [
+        "cgal",
+        "libigl",
+        "open3d",
+        "vtk"
+      ],
+      "depends_on": [],
+      "consumer_boundary": "Xor只作作者/ECS/资源/设备/交互适配，不复制公共内核",
+      "current_owner": "rcmg-game",
+      "contract_group": "fields-contouring"
+    },
+    {
+      "id": "V02",
+      "category": "SDF与体数据",
+      "title": "稠密/稀疏场采样",
+      "status": "implemented",
+      "owner": "rcmg-spatial",
+      "priority": "P1",
+      "sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-game/src/volume.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-spatial/src/sparse_voxel/field.rs"
+        }
+      ],
+      "findings": "体素/brick与插值存在；局部索引和m尺寸边界须明确",
+      "implementation_verification": "source_contract_review_only",
+      "native": "not_rerun_in_this_audit",
+      "wasm": "not_rerun_in_this_audit",
+      "performance": "not_certified_by_presence",
+      "demo_ids": [],
+      "binding": "not_implied_by_module_or_demo",
+      "owner_status": "existing_or_proposed_with_existing_capability_family",
+      "required_backends": "semantic_capability; alternative paper backends are not all mandatory",
+      "acceptance": [
+        "独立解析/集合/距离或守恒oracle",
+        "退化与错误/取消/预算",
+        "同源原生/WASM及实际绑定",
+        "相关demo修改/种子/原始回执/复制代码",
+        "真实消费者及规模分布/峰值内存/长尾"
+      ],
+      "data_contract": "见原权威规划的本轮接口设计；不得为本项另造同义数据",
+      "reuse": "先复用所列原Owner及已存在后端；新后端须审查数值域、输出语义和效率，不能原样堆入第二套引擎",
+      "benchmark_refs": [
+        "cgal",
+        "libigl",
+        "open3d",
+        "vtk"
+      ],
+      "depends_on": [],
+      "consumer_boundary": "Xor只作作者/ECS/资源/设备/交互适配，不复制公共内核",
+      "contract_group": "fields-contouring"
+    },
+    {
+      "id": "V03",
+      "category": "SDF与体数据",
+      "title": "Mesh/B-Rep到有符号距离场",
+      "status": "not_located",
+      "owner": "rcmg-algo",
+      "priority": "P1",
+      "sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-spatial/src/sparse_voxel/sdf.rs"
+        }
+      ],
+      "findings": "窄带只接收已有距离；缺统一构建、内外未知/开壳政策与动态更新链",
+      "implementation_verification": "source_contract_review_only",
+      "native": "not_rerun_in_this_audit",
+      "wasm": "not_rerun_in_this_audit",
+      "performance": "not_certified_by_presence",
+      "demo_ids": [],
+      "binding": "not_implied_by_module_or_demo",
+      "owner_status": "proposed_under_GeometryAlgorithms; Geometry保距离内核，Algo组合Mesh/Topo/Spatial避免循环",
+      "required_backends": "semantic_capability; alternative paper backends are not all mandatory",
+      "acceptance": [
+        "独立解析/集合/距离或守恒oracle",
+        "退化与错误/取消/预算",
+        "同源原生/WASM及实际绑定",
+        "相关demo修改/种子/原始回执/复制代码",
+        "真实消费者及规模分布/峰值内存/长尾"
+      ],
+      "data_contract": "见原权威规划的本轮接口设计；不得为本项另造同义数据",
+      "reuse": "先复用所列原Owner及已存在后端；新后端须审查数值域、输出语义和效率，不能原样堆入第二套引擎",
+      "benchmark_refs": [
+        "cgal",
+        "libigl",
+        "open3d",
+        "vtk"
+      ],
+      "depends_on": [
+        "G01",
+        "D03",
+        "M11"
+      ],
+      "consumer_boundary": "Xor只作作者/ECS/资源/设备/交互适配，不复制公共内核",
+      "contract_group": "fields-contouring"
+    },
+    {
+      "id": "V04",
+      "category": "SDF与体数据",
+      "title": "距离重初始化与Fast Marching/Sweeping",
+      "status": "not_located",
+      "owner": "rcmg-calculus",
+      "priority": "P2",
+      "sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-calculus/src/lib.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-spatial/src/sparse_voxel"
+        }
+      ],
+      "findings": "未定位；存有距离样本不意味着距离场已满足欧氏距离/Eikonal合同",
+      "implementation_verification": "source_contract_review_only",
+      "native": "not_rerun_in_this_audit",
+      "wasm": "not_rerun_in_this_audit",
+      "performance": "not_certified_by_presence",
+      "demo_ids": [],
+      "binding": "not_implied_by_module_or_demo",
+      "owner_status": "existing_or_proposed_with_existing_capability_family",
+      "required_backends": "semantic_capability; alternative paper backends are not all mandatory",
+      "acceptance": [
+        "独立解析/集合/距离或守恒oracle",
+        "退化与错误/取消/预算",
+        "同源原生/WASM及实际绑定",
+        "相关demo修改/种子/原始回执/复制代码",
+        "真实消费者及规模分布/峰值内存/长尾"
+      ],
+      "data_contract": "见原权威规划的本轮接口设计；不得为本项另造同义数据",
+      "reuse": "先复用所列原Owner及已存在后端；新后端须审查数值域、输出语义和效率，不能原样堆入第二套引擎",
+      "benchmark_refs": [
+        "cgal",
+        "libigl",
+        "open3d",
+        "vtk"
+      ],
+      "depends_on": [
+        "V03",
+        "N12"
+      ],
+      "consumer_boundary": "Xor只作作者/ECS/资源/设备/交互适配，不复制公共内核",
+      "contract_group": "fields-contouring"
+    },
+    {
+      "id": "V05",
+      "category": "SDF与体数据",
+      "title": "体积ray march积分",
+      "status": "implemented",
+      "owner": "rcmg-game",
+      "priority": "P1",
+      "sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-game/src/volume/volume_sampling/ray.rs"
+        }
+      ],
+      "findings": "已有有界左端密度积分并饱和到1；方向不归一化，t单位不自动为m",
+      "implementation_verification": "source_contract_review_only",
+      "native": "not_rerun_in_this_audit",
+      "wasm": "not_rerun_in_this_audit",
+      "performance": "not_certified_by_presence",
+      "demo_ids": [],
+      "binding": "not_implied_by_module_or_demo",
+      "owner_status": "existing_or_proposed_with_existing_capability_family",
+      "required_backends": "semantic_capability; alternative paper backends are not all mandatory",
+      "acceptance": [
+        "独立解析/集合/距离或守恒oracle",
+        "退化与错误/取消/预算",
+        "同源原生/WASM及实际绑定",
+        "相关demo修改/种子/原始回执/复制代码",
+        "真实消费者及规模分布/峰值内存/长尾"
+      ],
+      "data_contract": "见原权威规划的本轮接口设计；不得为本项另造同义数据",
+      "reuse": "先复用所列原Owner及已存在后端；新后端须审查数值域、输出语义和效率，不能原样堆入第二套引擎",
+      "benchmark_refs": [
+        "cgal",
+        "libigl",
+        "open3d",
+        "vtk"
+      ],
+      "depends_on": [],
+      "consumer_boundary": "Xor只作作者/ECS/资源/设备/交互适配，不复制公共内核",
+      "contract_group": "fields-contouring"
+    },
+    {
+      "id": "V06",
+      "category": "SDF与体数据",
+      "title": "SDF sphere tracing与命中精化",
+      "status": "not_located",
+      "owner": "rcmg-geometry",
+      "priority": "P1",
+      "sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-game/src/volume/volume_sampling/ray.rs"
+        }
+      ],
+      "findings": "未定位通用安全距离步进/命中/内起点/迭代耗尽报告；体积积分和SSR不能代替",
+      "implementation_verification": "source_contract_review_only",
+      "native": "not_rerun_in_this_audit",
+      "wasm": "not_rerun_in_this_audit",
+      "performance": "not_certified_by_presence",
+      "demo_ids": [],
+      "binding": "not_implied_by_module_or_demo",
+      "owner_status": "existing_or_proposed_with_existing_capability_family",
+      "required_backends": "semantic_capability; alternative paper backends are not all mandatory",
+      "acceptance": [
+        "独立解析/集合/距离或守恒oracle",
+        "退化与错误/取消/预算",
+        "同源原生/WASM及实际绑定",
+        "相关demo修改/种子/原始回执/复制代码",
+        "真实消费者及规模分布/峰值内存/长尾"
+      ],
+      "data_contract": "见原权威规划的本轮接口设计；不得为本项另造同义数据",
+      "reuse": "先复用所列原Owner及已存在后端；新后端须审查数值域、输出语义和效率，不能原样堆入第二套引擎",
+      "benchmark_refs": [
+        "hart"
+      ],
+      "depends_on": [
+        "V03"
+      ],
+      "consumer_boundary": "Xor只作作者/ECS/资源/设备/交互适配，不复制公共内核",
+      "contract_group": "fields-contouring"
+    },
+    {
+      "id": "V07",
+      "category": "SDF与体数据",
+      "title": "经典Marching Cubes",
+      "status": "implemented",
+      "owner": "rcmg-mesh",
+      "priority": "P1",
+      "sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-mesh/src/isosurface/extraction.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-game/src/volume/marching_cubes.rs"
+        }
+      ],
+      "findings": "256表、共享边缓存/预算已实现，Game/AI复用；输出f32，不保证歧义拓扑",
+      "implementation_verification": "source_contract_review_only",
+      "native": "not_rerun_in_this_audit",
+      "wasm": "not_rerun_in_this_audit",
+      "performance": "not_certified_by_presence",
+      "demo_ids": [],
+      "binding": "not_implied_by_module_or_demo",
+      "owner_status": "existing_or_proposed_with_existing_capability_family",
+      "required_backends": "semantic_capability; alternative paper backends are not all mandatory",
+      "acceptance": [
+        "独立解析/集合/距离或守恒oracle",
+        "退化与错误/取消/预算",
+        "同源原生/WASM及实际绑定",
+        "相关demo修改/种子/原始回执/复制代码",
+        "真实消费者及规模分布/峰值内存/长尾"
+      ],
+      "data_contract": "见原权威规划的本轮接口设计；不得为本项另造同义数据",
+      "reuse": "先复用所列原Owner及已存在后端；新后端须审查数值域、输出语义和效率，不能原样堆入第二套引擎",
+      "benchmark_refs": [
+        "cgal",
+        "libigl",
+        "open3d",
+        "vtk"
+      ],
+      "depends_on": [],
+      "consumer_boundary": "Xor只作作者/ECS/资源/设备/交互适配，不复制公共内核",
+      "contract_group": "fields-contouring"
+    },
+    {
+      "id": "V08",
+      "category": "SDF与体数据",
+      "title": "歧义MC/MC33与拓扑正确提取",
+      "status": "not_located",
+      "owner": "rcmg-mesh",
+      "priority": "P1",
+      "sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-mesh/src/isosurface/extraction.rs"
+        }
+      ],
+      "findings": "文档明确未提供MC33保证；经典表不能代替",
+      "implementation_verification": "source_contract_review_only",
+      "native": "not_rerun_in_this_audit",
+      "wasm": "not_rerun_in_this_audit",
+      "performance": "not_certified_by_presence",
+      "demo_ids": [],
+      "binding": "not_implied_by_module_or_demo",
+      "owner_status": "existing_or_proposed_with_existing_capability_family",
+      "required_backends": "semantic_capability; alternative paper backends are not all mandatory",
+      "acceptance": [
+        "独立解析/集合/距离或守恒oracle",
+        "退化与错误/取消/预算",
+        "同源原生/WASM及实际绑定",
+        "相关demo修改/种子/原始回执/复制代码",
+        "真实消费者及规模分布/峰值内存/长尾"
+      ],
+      "data_contract": "见原权威规划的本轮接口设计；不得为本项另造同义数据",
+      "reuse": "先复用所列原Owner及已存在后端；新后端须审查数值域、输出语义和效率，不能原样堆入第二套引擎",
+      "benchmark_refs": [
+        "cgal",
+        "libigl",
+        "open3d",
+        "vtk"
+      ],
+      "depends_on": [
+        "V07"
+      ],
+      "consumer_boundary": "Xor只作作者/ECS/资源/设备/交互适配，不复制公共内核",
+      "contract_group": "fields-contouring"
+    },
+    {
+      "id": "V09",
+      "category": "SDF与体数据",
+      "title": "Dual Contouring与Hermite/QEF管线",
+      "status": "not_located",
+      "owner": "rcmg-mesh",
+      "priority": "P2",
+      "sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-mesh/src/isosurface"
+        }
+      ],
+      "findings": "未定位提取管线；复用Linalg求解QEF，不再造线代库",
+      "implementation_verification": "source_contract_review_only",
+      "native": "not_rerun_in_this_audit",
+      "wasm": "not_rerun_in_this_audit",
+      "performance": "not_certified_by_presence",
+      "demo_ids": [],
+      "binding": "not_implied_by_module_or_demo",
+      "owner_status": "existing_or_proposed_with_existing_capability_family",
+      "required_backends": "semantic_capability; alternative paper backends are not all mandatory",
+      "acceptance": [
+        "独立解析/集合/距离或守恒oracle",
+        "退化与错误/取消/预算",
+        "同源原生/WASM及实际绑定",
+        "相关demo修改/种子/原始回执/复制代码",
+        "真实消费者及规模分布/峰值内存/长尾"
+      ],
+      "data_contract": "见原权威规划的本轮接口设计；不得为本项另造同义数据",
+      "reuse": "先复用所列原Owner及已存在后端；新后端须审查数值域、输出语义和效率，不能原样堆入第二套引擎",
+      "benchmark_refs": [
+        "dc",
+        "cgal"
+      ],
+      "depends_on": [
+        "V03",
+        "N03",
+        "D07"
+      ],
+      "consumer_boundary": "Xor只作作者/ECS/资源/设备/交互适配，不复制公共内核",
+      "contract_group": "fields-contouring"
+    },
+    {
+      "id": "V10",
+      "category": "SDF与体数据",
+      "title": "Dual Marching Cubes",
+      "status": "not_located",
+      "owner": "rcmg-mesh",
+      "priority": "P2",
+      "sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-mesh/src/isosurface"
+        }
+      ],
+      "findings": "未定位；与Dual Contouring是不同方法，不混作一个实现",
+      "implementation_verification": "source_contract_review_only",
+      "native": "not_rerun_in_this_audit",
+      "wasm": "not_rerun_in_this_audit",
+      "performance": "not_certified_by_presence",
+      "demo_ids": [],
+      "binding": "not_implied_by_module_or_demo",
+      "owner_status": "existing_or_proposed_with_existing_capability_family",
+      "required_backends": "后续/替代实现选项；先满足族的语义合同，不要求所有替代后端同时开发",
+      "acceptance": [
+        "独立解析/集合/距离或守恒oracle",
+        "退化与错误/取消/预算",
+        "同源原生/WASM及实际绑定",
+        "相关demo修改/种子/原始回执/复制代码",
+        "真实消费者及规模分布/峰值内存/长尾"
+      ],
+      "data_contract": "见原权威规划的本轮接口设计；不得为本项另造同义数据",
+      "reuse": "先复用所列原Owner及已存在后端；新后端须审查数值域、输出语义和效率，不能原样堆入第二套引擎",
+      "benchmark_refs": [
+        "dmc"
+      ],
+      "depends_on": [
+        "V03",
+        "V07"
+      ],
+      "consumer_boundary": "Xor只作作者/ECS/资源/设备/交互适配，不复制公共内核",
+      "contract_group": "fields-contouring"
+    },
+    {
+      "id": "V11",
+      "category": "SDF与体数据",
+      "title": "Surface Nets与多材料标签面",
+      "status": "not_located",
+      "owner": "rcmg-mesh",
+      "priority": "P2",
+      "sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-mesh/src/isosurface"
+        }
+      ],
+      "findings": "未定位；连续标量与离散多标签表面须分别规定",
+      "implementation_verification": "source_contract_review_only",
+      "native": "not_rerun_in_this_audit",
+      "wasm": "not_rerun_in_this_audit",
+      "performance": "not_certified_by_presence",
+      "demo_ids": [],
+      "binding": "not_implied_by_module_or_demo",
+      "owner_status": "existing_or_proposed_with_existing_capability_family",
+      "required_backends": "后续/替代实现选项；先满足族的语义合同，不要求所有替代后端同时开发",
+      "acceptance": [
+        "独立解析/集合/距离或守恒oracle",
+        "退化与错误/取消/预算",
+        "同源原生/WASM及实际绑定",
+        "相关demo修改/种子/原始回执/复制代码",
+        "真实消费者及规模分布/峰值内存/长尾"
+      ],
+      "data_contract": "见原权威规划的本轮接口设计；不得为本项另造同义数据",
+      "reuse": "先复用所列原Owner及已存在后端；新后端须审查数值域、输出语义和效率，不能原样堆入第二套引擎",
+      "benchmark_refs": [
+        "cgal",
+        "libigl",
+        "open3d",
+        "vtk"
+      ],
+      "depends_on": [
+        "V15"
+      ],
+      "consumer_boundary": "Xor只作作者/ECS/资源/设备/交互适配，不复制公共内核",
+      "contract_group": "fields-contouring"
+    },
+    {
+      "id": "V12",
+      "category": "SDF与体数据",
+      "title": "自适应Octree提取与跨LOD接缝",
+      "status": "not_located",
+      "owner": "rcmg-mesh",
+      "priority": "P2",
+      "sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-spatial/src/sparse_voxel_octree"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-mesh/src/isosurface"
+        }
+      ],
+      "findings": "固定叶SVO已有，但平衡叶/转接格与无裂缝提取未交付",
+      "implementation_verification": "source_contract_review_only",
+      "native": "not_rerun_in_this_audit",
+      "wasm": "not_rerun_in_this_audit",
+      "performance": "not_certified_by_presence",
+      "demo_ids": [],
+      "binding": "not_implied_by_module_or_demo",
+      "owner_status": "existing_or_proposed_with_existing_capability_family",
+      "required_backends": "semantic_capability; alternative paper backends are not all mandatory",
+      "acceptance": [
+        "独立解析/集合/距离或守恒oracle",
+        "退化与错误/取消/预算",
+        "同源原生/WASM及实际绑定",
+        "相关demo修改/种子/原始回执/复制代码",
+        "真实消费者及规模分布/峰值内存/长尾"
+      ],
+      "data_contract": "见原权威规划的本轮接口设计；不得为本项另造同义数据",
+      "reuse": "先复用所列原Owner及已存在后端；新后端须审查数值域、输出语义和效率，不能原样堆入第二套引擎",
+      "benchmark_refs": [
+        "cgal",
+        "libigl",
+        "open3d",
+        "vtk"
+      ],
+      "depends_on": [
+        "D07",
+        "V08"
+      ],
+      "consumer_boundary": "Xor只作作者/ECS/资源/设备/交互适配，不复制公共内核",
+      "contract_group": "fields-contouring"
+    },
+    {
+      "id": "V13",
+      "category": "SDF与体数据",
+      "title": "大体数据多遍/并行提取",
+      "status": "not_located",
+      "owner": "rcmg-mesh",
+      "priority": "P2",
+      "sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-mesh/src/isosurface/extraction.rs"
+        }
+      ],
+      "findings": "当前缓存MC不等于Flying Edges/并行多遍；这是效率方案选择，不额外强制每一替代后端",
+      "implementation_verification": "source_contract_review_only",
+      "native": "not_rerun_in_this_audit",
+      "wasm": "not_rerun_in_this_audit",
+      "performance": "not_certified_by_presence",
+      "demo_ids": [],
+      "binding": "not_implied_by_module_or_demo",
+      "owner_status": "existing_or_proposed_with_existing_capability_family",
+      "required_backends": "后续/替代实现选项；先满足族的语义合同，不要求所有替代后端同时开发",
+      "acceptance": [
+        "独立解析/集合/距离或守恒oracle",
+        "退化与错误/取消/预算",
+        "同源原生/WASM及实际绑定",
+        "相关demo修改/种子/原始回执/复制代码",
+        "真实消费者及规模分布/峰值内存/长尾"
+      ],
+      "data_contract": "见原权威规划的本轮接口设计；不得为本项另造同义数据",
+      "reuse": "先复用所列原Owner及已存在后端；新后端须审查数值域、输出语义和效率，不能原样堆入第二套引擎",
+      "benchmark_refs": [
+        "vtk"
+      ],
+      "depends_on": [
+        "V07"
+      ],
+      "consumer_boundary": "Xor只作作者/ECS/资源/设备/交互适配，不复制公共内核",
+      "contract_group": "fields-contouring"
+    },
+    {
+      "id": "V14",
+      "category": "SDF与体数据",
+      "title": "TSDF融合与分块重建",
+      "status": "not_located",
+      "owner": "rcmg-spatial",
+      "priority": "P3",
+      "sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-spatial/src/sparse_voxel"
+        }
+      ],
+      "findings": "未定位TSDF融合/权重/观测更新与重建；普通稀疏体素不能代替",
+      "implementation_verification": "source_contract_review_only",
+      "native": "not_rerun_in_this_audit",
+      "wasm": "not_rerun_in_this_audit",
+      "performance": "not_certified_by_presence",
+      "demo_ids": [],
+      "binding": "not_implied_by_module_or_demo",
+      "owner_status": "existing_or_proposed_with_existing_capability_family",
+      "required_backends": "后续/替代实现选项；先满足族的语义合同，不要求所有替代后端同时开发",
+      "acceptance": [
+        "独立解析/集合/距离或守恒oracle",
+        "退化与错误/取消/预算",
+        "同源原生/WASM及实际绑定",
+        "相关demo修改/种子/原始回执/复制代码",
+        "真实消费者及规模分布/峰值内存/长尾"
+      ],
+      "data_contract": "见原权威规划的本轮接口设计；不得为本项另造同义数据",
+      "reuse": "先复用所列原Owner及已存在后端；新后端须审查数值域、输出语义和效率，不能原样堆入第二套引擎",
+      "benchmark_refs": [
+        "cgal",
+        "libigl",
+        "open3d",
+        "vtk"
+      ],
+      "depends_on": [
+        "V15",
+        "D07"
+      ],
+      "consumer_boundary": "Xor只作作者/ECS/资源/设备/交互适配，不复制公共内核",
+      "contract_group": "fields-contouring"
+    },
+    {
+      "id": "P01",
+      "category": "点云与过程生成",
+      "title": "PCA法向和ICP配准",
+      "status": "implemented",
+      "owner": "rcmg-ai",
+      "priority": "P1",
+      "sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-ai/src/pointcloud/normal"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-ai/src/pointcloud/icp"
+        }
+      ],
+      "findings": "实际数学存在；邻域/对应搜索效率与全局配准另列",
+      "implementation_verification": "source_contract_review_only",
+      "native": "not_rerun_in_this_audit",
+      "wasm": "not_rerun_in_this_audit",
+      "performance": "not_certified_by_presence",
+      "demo_ids": [
+        "showcase-pointcloud-normal"
+      ],
+      "binding": "not_implied_by_module_or_demo",
+      "owner_status": "existing_or_proposed_with_existing_capability_family",
+      "required_backends": "semantic_capability; alternative paper backends are not all mandatory",
+      "acceptance": [
+        "独立解析/集合/距离或守恒oracle",
+        "退化与错误/取消/预算",
+        "同源原生/WASM及实际绑定",
+        "相关demo修改/种子/原始回执/复制代码",
+        "真实消费者及规模分布/峰值内存/长尾"
+      ],
+      "data_contract": "见原权威规划的本轮接口设计；不得为本项另造同义数据",
+      "reuse": "先复用所列原Owner及已存在后端；新后端须审查数值域、输出语义和效率，不能原样堆入第二套引擎",
+      "benchmark_refs": [
+        "cgal",
+        "libigl",
+        "open3d",
+        "vtk"
+      ],
+      "depends_on": [],
+      "consumer_boundary": "Xor只作作者/ECS/资源/设备/交互适配，不复制公共内核",
+      "demo_scope": "仅相关代表性子能力；不等于本行全部算法/状态/输入已覆盖",
+      "contract_group": "pointcloud-procedural"
+    },
+    {
+      "id": "P02",
+      "category": "点云与过程生成",
+      "title": "点云滤波、聚类与全局配准",
+      "status": "partial",
+      "owner": "rcmg-ai",
+      "priority": "P2",
+      "sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-ai/src/pointcloud"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-autonomous/src/perception.rs"
+        }
+      ],
+      "findings": "PCA/ICP/采样和Autonomous欧氏聚类存在；GroundSegmentation实际仅高度阈值，未定位完整RANSAC/DBSCAN/FPFH/全局多路配准公共链",
+      "implementation_verification": "source_contract_review_only",
+      "native": "not_rerun_in_this_audit",
+      "wasm": "not_rerun_in_this_audit",
+      "performance": "not_certified_by_presence",
+      "demo_ids": [],
+      "binding": "not_implied_by_module_or_demo",
+      "owner_status": "existing_or_proposed_with_existing_capability_family",
+      "required_backends": "semantic_capability; alternative paper backends are not all mandatory",
+      "acceptance": [
+        "独立解析/集合/距离或守恒oracle",
+        "退化与错误/取消/预算",
+        "同源原生/WASM及实际绑定",
+        "相关demo修改/种子/原始回执/复制代码",
+        "真实消费者及规模分布/峰值内存/长尾"
+      ],
+      "data_contract": "见原权威规划的本轮接口设计；不得为本项另造同义数据",
+      "reuse": "先复用所列原Owner及已存在后端；新后端须审查数值域、输出语义和效率，不能原样堆入第二套引擎",
+      "benchmark_refs": [
+        "cgal",
+        "libigl",
+        "open3d",
+        "vtk"
+      ],
+      "depends_on": [],
+      "consumer_boundary": "Xor只作作者/ECS/资源/设备/交互适配，不复制公共内核",
+      "contract_group": "pointcloud-procedural"
+    },
+    {
+      "id": "P03",
+      "category": "点云与过程生成",
+      "title": "均匀、体素、Poisson与蓝噪声采样",
+      "status": "implemented",
+      "owner": "rcmg-game",
+      "priority": "P2",
+      "sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-ai/src/pointcloud/sampling.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-game/src/procgen.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-game/src/sampling.rs"
+        }
+      ],
+      "findings": "算法存在且多域；分布品质/尺度/不同合同和重复实现继续审计",
+      "implementation_verification": "source_contract_review_only",
+      "native": "not_rerun_in_this_audit",
+      "wasm": "not_rerun_in_this_audit",
+      "performance": "not_certified_by_presence",
+      "demo_ids": [],
+      "binding": "not_implied_by_module_or_demo",
+      "owner_status": "existing_or_proposed_with_existing_capability_family",
+      "required_backends": "semantic_capability; alternative paper backends are not all mandatory",
+      "acceptance": [
+        "独立解析/集合/距离或守恒oracle",
+        "退化与错误/取消/预算",
+        "同源原生/WASM及实际绑定",
+        "相关demo修改/种子/原始回执/复制代码",
+        "真实消费者及规模分布/峰值内存/长尾"
+      ],
+      "data_contract": "见原权威规划的本轮接口设计；不得为本项另造同义数据",
+      "reuse": "先复用所列原Owner及已存在后端；新后端须审查数值域、输出语义和效率，不能原样堆入第二套引擎",
+      "benchmark_refs": [
+        "cgal",
+        "libigl",
+        "open3d",
+        "vtk"
+      ],
+      "depends_on": [],
+      "consumer_boundary": "Xor只作作者/ECS/资源/设备/交互适配，不复制公共内核",
+      "contract_group": "pointcloud-procedural"
+    },
+    {
+      "id": "P04",
+      "category": "点云与过程生成",
+      "title": "真实Sobol低差异序列",
+      "status": "partial",
+      "owner": "rcmg-stats",
+      "priority": "P0",
+      "sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-game/src/sampling.rs"
+        }
+      ],
+      "findings": "SobolSequence明确用Halton替代，名称/算法身份错误；保已有Halton另名",
+      "implementation_verification": "source_contract_review_only",
+      "native": "not_rerun_in_this_audit",
+      "wasm": "not_rerun_in_this_audit",
+      "performance": "not_certified_by_presence",
+      "demo_ids": [],
+      "binding": "not_implied_by_module_or_demo",
+      "owner_status": "existing_or_proposed_with_existing_capability_family",
+      "required_backends": "semantic_capability; alternative paper backends are not all mandatory",
+      "acceptance": [
+        "独立解析/集合/距离或守恒oracle",
+        "退化与错误/取消/预算",
+        "同源原生/WASM及实际绑定",
+        "相关demo修改/种子/原始回执/复制代码",
+        "真实消费者及规模分布/峰值内存/长尾"
+      ],
+      "data_contract": "见原权威规划的本轮接口设计；不得为本项另造同义数据",
+      "reuse": "先复用所列原Owner及已存在后端；新后端须审查数值域、输出语义和效率，不能原样堆入第二套引擎",
+      "benchmark_refs": [
+        "cgal",
+        "libigl",
+        "open3d",
+        "vtk"
+      ],
+      "depends_on": [],
+      "consumer_boundary": "Xor只作作者/ECS/资源/设备/交互适配，不复制公共内核",
+      "contract_group": "pointcloud-procedural"
+    },
+    {
+      "id": "P05",
+      "category": "点云与过程生成",
+      "title": "噪声与纹理场批处理",
+      "status": "implemented",
+      "owner": "rcmg-game",
+      "priority": "P2",
+      "sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-game/src/noise_texture.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-game/src/noise_advanced.rs"
+        }
+      ],
+      "findings": "真实噪声/纹理输出已归集；瓦片拼接与频谱/统计品质分项测",
+      "implementation_verification": "source_contract_review_only",
+      "native": "not_rerun_in_this_audit",
+      "wasm": "not_rerun_in_this_audit",
+      "performance": "not_certified_by_presence",
+      "demo_ids": [
+        "showcase-noise-texture"
+      ],
+      "binding": "not_implied_by_module_or_demo",
+      "owner_status": "existing_or_proposed_with_existing_capability_family",
+      "required_backends": "semantic_capability; alternative paper backends are not all mandatory",
+      "acceptance": [
+        "独立解析/集合/距离或守恒oracle",
+        "退化与错误/取消/预算",
+        "同源原生/WASM及实际绑定",
+        "相关demo修改/种子/原始回执/复制代码",
+        "真实消费者及规模分布/峰值内存/长尾"
+      ],
+      "data_contract": "见原权威规划的本轮接口设计；不得为本项另造同义数据",
+      "reuse": "先复用所列原Owner及已存在后端；新后端须审查数值域、输出语义和效率，不能原样堆入第二套引擎",
+      "benchmark_refs": [
+        "cgal",
+        "libigl",
+        "open3d",
+        "vtk"
+      ],
+      "depends_on": [],
+      "consumer_boundary": "Xor只作作者/ECS/资源/设备/交互适配，不复制公共内核",
+      "demo_scope": "仅相关代表性子能力；不等于本行全部算法/状态/输入已覆盖",
+      "contract_group": "pointcloud-procedural"
+    },
+    {
+      "id": "S01",
+      "category": "碰撞与仿真",
+      "title": "GJK/EPA/SAT与支撑映射",
+      "status": "partial",
+      "owner": "rcmg-collision",
+      "priority": "P0",
+      "sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-collision/src/gjk.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-collision/src/epa.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-collision/src/sat.rs"
+        }
+      ],
+      "findings": "GJK固定32轮耗尽返回false，未解决与不相交混淆；不等于数学核不存在",
+      "implementation_verification": "source_contract_review_only",
+      "native": "not_rerun_in_this_audit",
+      "wasm": "not_rerun_in_this_audit",
+      "performance": "not_certified_by_presence",
+      "demo_ids": [
+        "showcase-sat-collision"
+      ],
+      "binding": "not_implied_by_module_or_demo",
+      "owner_status": "existing_or_proposed_with_existing_capability_family",
+      "required_backends": "semantic_capability; alternative paper backends are not all mandatory",
+      "acceptance": [
+        "独立解析/集合/距离或守恒oracle",
+        "退化与错误/取消/预算",
+        "同源原生/WASM及实际绑定",
+        "相关demo修改/种子/原始回执/复制代码",
+        "真实消费者及规模分布/峰值内存/长尾"
+      ],
+      "data_contract": "见原权威规划的本轮接口设计；不得为本项另造同义数据",
+      "reuse": "先复用所列原Owner及已存在后端；新后端须审查数值域、输出语义和效率，不能原样堆入第二套引擎",
+      "benchmark_refs": [
+        "cgal",
+        "libigl",
+        "open3d",
+        "vtk"
+      ],
+      "depends_on": [],
+      "consumer_boundary": "Xor只作作者/ECS/资源/设备/交互适配，不复制公共内核",
+      "demo_scope": "仅相关代表性子能力；不等于本行全部算法/状态/输入已覆盖",
+      "contract_group": "simulation"
+    },
+    {
+      "id": "S02",
+      "category": "碰撞与仿真",
+      "title": "CCD、接触流形与可失败查询",
+      "status": "partial",
+      "owner": "rcmg-collision",
+      "priority": "P1",
+      "sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-collision/src/ccd.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-collision/src/contact_manifold.rs"
+        }
+      ],
+      "findings": "有有限形状实现；旋转/一般凸体/退化/预算和一致结果合同未整体完成",
+      "implementation_verification": "source_contract_review_only",
+      "native": "not_rerun_in_this_audit",
+      "wasm": "not_rerun_in_this_audit",
+      "performance": "not_certified_by_presence",
+      "demo_ids": [],
+      "binding": "not_implied_by_module_or_demo",
+      "owner_status": "existing_or_proposed_with_existing_capability_family",
+      "required_backends": "semantic_capability; alternative paper backends are not all mandatory",
+      "acceptance": [
+        "独立解析/集合/距离或守恒oracle",
+        "退化与错误/取消/预算",
+        "同源原生/WASM及实际绑定",
+        "相关demo修改/种子/原始回执/复制代码",
+        "真实消费者及规模分布/峰值内存/长尾"
+      ],
+      "data_contract": "见原权威规划的本轮接口设计；不得为本项另造同义数据",
+      "reuse": "先复用所列原Owner及已存在后端；新后端须审查数值域、输出语义和效率，不能原样堆入第二套引擎",
+      "benchmark_refs": [
+        "cgal",
+        "libigl",
+        "open3d",
+        "vtk"
+      ],
+      "depends_on": [],
+      "consumer_boundary": "Xor只作作者/ECS/资源/设备/交互适配，不复制公共内核",
+      "contract_group": "simulation"
+    },
+    {
+      "id": "S03",
+      "category": "碰撞与仿真",
+      "title": "RCMG自有物理世界",
+      "status": "partial",
+      "owner": "rcmg-physics",
+      "priority": "P1",
+      "sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-physics/src/world.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-physics/src/contract"
+        }
+      ],
+      "findings": "规范数据和部分积分/约束存在，自动碰撞仍单位球/简化地面；Xor生产仍Rapier",
+      "implementation_verification": "source_contract_review_only",
+      "native": "not_rerun_in_this_audit",
+      "wasm": "not_rerun_in_this_audit",
+      "performance": "not_certified_by_presence",
+      "demo_ids": [
+        "showcase-physics-body-data",
+        "showcase-gravity-integration"
+      ],
+      "binding": "not_implied_by_module_or_demo",
+      "owner_status": "existing_or_proposed_with_existing_capability_family",
+      "required_backends": "semantic_capability; alternative paper backends are not all mandatory",
+      "acceptance": [
+        "独立解析/集合/距离或守恒oracle",
+        "退化与错误/取消/预算",
+        "同源原生/WASM及实际绑定",
+        "相关demo修改/种子/原始回执/复制代码",
+        "真实消费者及规模分布/峰值内存/长尾"
+      ],
+      "data_contract": "见原权威规划的本轮接口设计；不得为本项另造同义数据",
+      "reuse": "先复用所列原Owner及已存在后端；新后端须审查数值域、输出语义和效率，不能原样堆入第二套引擎",
+      "benchmark_refs": [
+        "cgal",
+        "libigl",
+        "open3d",
+        "vtk"
+      ],
+      "depends_on": [
+        "S01",
+        "S02"
+      ],
+      "consumer_boundary": "Xor只作作者/ECS/资源/设备/交互适配，不复制公共内核",
+      "demo_scope": "仅相关代表性子能力；不等于本行全部算法/状态/输入已覆盖",
+      "contract_group": "simulation"
+    },
+    {
+      "id": "S04",
+      "category": "碰撞与仿真",
+      "title": "SPH、软体、车辆与破坏",
+      "status": "partial",
+      "owner": "rcmg-physics",
+      "priority": "P2",
+      "sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-physics/src/lib.rs"
+        }
+      ],
+      "findings": "Xor有SPH核、质点软体/布料绳索、车辆与破坏实现，尚未作为RCMG规范后端归集并等价验收",
+      "implementation_verification": "source_contract_review_only",
+      "native": "not_rerun_in_this_audit",
+      "wasm": "not_rerun_in_this_audit",
+      "performance": "not_certified_by_presence",
+      "demo_ids": [],
+      "binding": "not_implied_by_module_or_demo",
+      "owner_status": "existing_or_proposed_with_existing_capability_family",
+      "required_backends": "semantic_capability; alternative paper backends are not all mandatory",
+      "acceptance": [
+        "独立解析/集合/距离或守恒oracle",
+        "退化与错误/取消/预算",
+        "同源原生/WASM及实际绑定",
+        "相关demo修改/种子/原始回执/复制代码",
+        "真实消费者及规模分布/峰值内存/长尾"
+      ],
+      "data_contract": "见原权威规划的本轮接口设计；不得为本项另造同义数据",
+      "reuse": "先复用所列原Owner及已存在后端；新后端须审查数值域、输出语义和效率，不能原样堆入第二套引擎",
+      "benchmark_refs": [
+        "cgal",
+        "libigl",
+        "open3d",
+        "vtk"
+      ],
+      "depends_on": [],
+      "consumer_boundary": "Xor只作作者/ECS/资源/设备/交互适配，不复制公共内核",
+      "contract_group": "simulation"
+    },
+    {
+      "id": "S05",
+      "category": "碰撞与仿真",
+      "title": "FEM/PDE与体积材料求解",
+      "status": "not_located",
+      "owner": "rcmg-physics",
+      "priority": "P3",
+      "sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-physics/src/lib.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-calculus/src/lib.rs"
+        }
+      ],
+      "findings": "未定位通用有限元装配/边界条件/材料本构/体网格闭环；Tensor和ODE不等于FEM",
+      "implementation_verification": "source_contract_review_only",
+      "native": "not_rerun_in_this_audit",
+      "wasm": "not_rerun_in_this_audit",
+      "performance": "not_certified_by_presence",
+      "demo_ids": [],
+      "binding": "not_implied_by_module_or_demo",
+      "owner_status": "existing_or_proposed_with_existing_capability_family",
+      "required_backends": "semantic_capability; alternative paper backends are not all mandatory",
+      "acceptance": [
+        "独立解析/集合/距离或守恒oracle",
+        "退化与错误/取消/预算",
+        "同源原生/WASM及实际绑定",
+        "相关demo修改/种子/原始回执/复制代码",
+        "真实消费者及规模分布/峰值内存/长尾"
+      ],
+      "data_contract": "见原权威规划的本轮接口设计；不得为本项另造同义数据",
+      "reuse": "先复用所列原Owner及已存在后端；新后端须审查数值域、输出语义和效率，不能原样堆入第二套引擎",
+      "benchmark_refs": [
+        "cgal",
+        "libigl",
+        "open3d",
+        "vtk"
+      ],
+      "depends_on": [
+        "T06",
+        "N04"
+      ],
+      "consumer_boundary": "Xor只作作者/ECS/资源/设备/交互适配，不复制公共内核",
+      "contract_group": "simulation"
+    },
+    {
+      "id": "S06",
+      "category": "碰撞与仿真",
+      "title": "机器人运动学/IK与RRT规划",
+      "status": "partial",
+      "owner": "rcmg-robot",
+      "priority": "P2",
+      "sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-robot/src/kinematics.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-robot/src/planning.rs"
+        }
+      ],
+      "findings": "有原接口，复杂关节/约束/碰撞耦合与性能继续核验",
+      "implementation_verification": "source_contract_review_only",
+      "native": "not_rerun_in_this_audit",
+      "wasm": "not_rerun_in_this_audit",
+      "performance": "not_certified_by_presence",
+      "demo_ids": [
+        "showcase-robot-forward"
+      ],
+      "binding": "not_implied_by_module_or_demo",
+      "owner_status": "existing_or_proposed_with_existing_capability_family",
+      "required_backends": "semantic_capability; alternative paper backends are not all mandatory",
+      "acceptance": [
+        "独立解析/集合/距离或守恒oracle",
+        "退化与错误/取消/预算",
+        "同源原生/WASM及实际绑定",
+        "相关demo修改/种子/原始回执/复制代码",
+        "真实消费者及规模分布/峰值内存/长尾"
+      ],
+      "data_contract": "见原权威规划的本轮接口设计；不得为本项另造同义数据",
+      "reuse": "先复用所列原Owner及已存在后端；新后端须审查数值域、输出语义和效率，不能原样堆入第二套引擎",
+      "benchmark_refs": [
+        "cgal",
+        "libigl",
+        "open3d",
+        "vtk"
+      ],
+      "depends_on": [],
+      "consumer_boundary": "Xor只作作者/ECS/资源/设备/交互适配，不复制公共内核",
+      "demo_scope": "仅相关代表性子能力；不等于本行全部算法/状态/输入已覆盖",
+      "contract_group": "simulation"
+    },
+    {
+      "id": "S07",
+      "category": "碰撞与仿真",
+      "title": "SLAM、定位控制与规划完整度",
+      "status": "partial",
+      "owner": "rcmg-autonomous",
+      "priority": "P3",
+      "sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-autonomous/src/lib.rs"
+        }
+      ],
+      "findings": "OccupancyGrid/控制等真实存在，但Pose只平移，NDT与另一ICP保占位，里程计只累加位移；不是完整SLAM",
+      "implementation_verification": "source_contract_review_only",
+      "native": "not_rerun_in_this_audit",
+      "wasm": "not_rerun_in_this_audit",
+      "performance": "not_certified_by_presence",
+      "demo_ids": [],
+      "binding": "not_implied_by_module_or_demo",
+      "owner_status": "existing_or_proposed_with_existing_capability_family",
+      "required_backends": "semantic_capability; alternative paper backends are not all mandatory",
+      "acceptance": [
+        "独立解析/集合/距离或守恒oracle",
+        "退化与错误/取消/预算",
+        "同源原生/WASM及实际绑定",
+        "相关demo修改/种子/原始回执/复制代码",
+        "真实消费者及规模分布/峰值内存/长尾"
+      ],
+      "data_contract": "见原权威规划的本轮接口设计；不得为本项另造同义数据",
+      "reuse": "先复用所列原Owner及已存在后端；新后端须审查数值域、输出语义和效率，不能原样堆入第二套引擎",
+      "benchmark_refs": [
+        "cgal",
+        "libigl",
+        "open3d",
+        "vtk"
+      ],
+      "depends_on": [],
+      "consumer_boundary": "Xor只作作者/ECS/资源/设备/交互适配，不复制公共内核",
+      "contract_group": "simulation"
+    },
+    {
+      "id": "X01",
+      "category": "平台与产品闭环",
+      "title": "BIM/IFC与数量、空间计算",
+      "status": "partial",
+      "owner": "rcmg-bim",
+      "priority": "P2",
+      "sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-bim/src/lib.rs"
+        }
+      ],
+      "findings": "IFC Parser明确只提墙柱梁板名称/GUID；输出零位置/单位旋转且不解几何/placement引用，数量计算与完整IFC支持分开",
+      "implementation_verification": "source_contract_review_only",
+      "native": "not_rerun_in_this_audit",
+      "wasm": "not_rerun_in_this_audit",
+      "performance": "not_certified_by_presence",
+      "demo_ids": [
+        "showcase-bim-quantities"
+      ],
+      "binding": "not_implied_by_module_or_demo",
+      "owner_status": "existing_or_proposed_with_existing_capability_family",
+      "required_backends": "semantic_capability; alternative paper backends are not all mandatory",
+      "acceptance": [
+        "独立解析/集合/距离或守恒oracle",
+        "退化与错误/取消/预算",
+        "同源原生/WASM及实际绑定",
+        "相关demo修改/种子/原始回执/复制代码",
+        "真实消费者及规模分布/峰值内存/长尾"
+      ],
+      "data_contract": "见原权威规划的本轮接口设计；不得为本项另造同义数据",
+      "reuse": "先复用所列原Owner及已存在后端；新后端须审查数值域、输出语义和效率，不能原样堆入第二套引擎",
+      "benchmark_refs": [
+        "cgal",
+        "libigl",
+        "open3d",
+        "vtk"
+      ],
+      "depends_on": [],
+      "consumer_boundary": "Xor只作作者/ECS/资源/设备/交互适配，不复制公共内核",
+      "demo_scope": "仅相关代表性子能力；不等于本行全部算法/状态/输入已覆盖",
+      "contract_group": "integration"
+    },
+    {
+      "id": "X02",
+      "category": "平台与产品闭环",
+      "title": "GPU计算及CPU/GPU一致合同",
+      "status": "partial",
+      "owner": "rcmg-gpu",
+      "priority": "P2",
+      "sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-gpu/src/lib.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-gpu/src/wgpu_impl.rs"
+        }
+      ],
+      "findings": "有真实wgpu入口，也有占位后端/旧kernel问题；无实测不能称设备执行和高效",
+      "implementation_verification": "source_contract_review_only",
+      "native": "not_rerun_in_this_audit",
+      "wasm": "not_rerun_in_this_audit",
+      "performance": "not_certified_by_presence",
+      "demo_ids": [],
+      "binding": "not_implied_by_module_or_demo",
+      "owner_status": "existing_or_proposed_with_existing_capability_family",
+      "required_backends": "semantic_capability; alternative paper backends are not all mandatory",
+      "acceptance": [
+        "独立解析/集合/距离或守恒oracle",
+        "退化与错误/取消/预算",
+        "同源原生/WASM及实际绑定",
+        "相关demo修改/种子/原始回执/复制代码",
+        "真实消费者及规模分布/峰值内存/长尾"
+      ],
+      "data_contract": "见原权威规划的本轮接口设计；不得为本项另造同义数据",
+      "reuse": "先复用所列原Owner及已存在后端；新后端须审查数值域、输出语义和效率，不能原样堆入第二套引擎",
+      "benchmark_refs": [
+        "cgal",
+        "libigl",
+        "open3d",
+        "vtk"
+      ],
+      "depends_on": [],
+      "consumer_boundary": "Xor只作作者/ECS/资源/设备/交互适配，不复制公共内核",
+      "contract_group": "integration"
+    },
+    {
+      "id": "X03",
+      "category": "平台与产品闭环",
+      "title": "Rust/WASM/Python/TS绑定与示例覆盖",
+      "status": "partial",
+      "owner": "rcmg-ffi",
+      "priority": "P1",
+      "sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-ffi/src/lib.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-ffi/src/javascript"
+        }
+      ],
+      "findings": "Rust/实际WASM与TS已有；119Showcase/136目录条目不是几百种算法逐项绑定/验证",
+      "implementation_verification": "source_contract_review_only",
+      "native": "not_rerun_in_this_audit",
+      "wasm": "not_rerun_in_this_audit",
+      "performance": "not_certified_by_presence",
+      "demo_ids": [],
+      "binding": "not_implied_by_module_or_demo",
+      "owner_status": "existing_or_proposed_with_existing_capability_family",
+      "required_backends": "semantic_capability; alternative paper backends are not all mandatory",
+      "acceptance": [
+        "独立解析/集合/距离或守恒oracle",
+        "退化与错误/取消/预算",
+        "同源原生/WASM及实际绑定",
+        "相关demo修改/种子/原始回执/复制代码",
+        "真实消费者及规模分布/峰值内存/长尾"
+      ],
+      "data_contract": "见原权威规划的本轮接口设计；不得为本项另造同义数据",
+      "reuse": "先复用所列原Owner及已存在后端；新后端须审查数值域、输出语义和效率，不能原样堆入第二套引擎",
+      "benchmark_refs": [
+        "cgal",
+        "libigl",
+        "open3d",
+        "vtk"
+      ],
+      "depends_on": [],
+      "consumer_boundary": "Xor只作作者/ECS/资源/设备/交互适配，不复制公共内核",
+      "contract_group": "integration"
+    },
+    {
+      "id": "X04",
+      "category": "平台与产品闭环",
+      "title": "建模/拾取/框选的真实消费路径",
+      "status": "partial",
+      "owner": "rcmg-geometry",
+      "priority": "P1",
+      "sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-geometry/src/ray_query"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-geometry/src/segment_pair.rs"
+        }
+      ],
+      "findings": "同一数学Owner需要产品Controller实际调用；资源参考查询不自动关闭普通CPU选择缺口",
+      "implementation_verification": "source_contract_review_only",
+      "native": "not_rerun_in_this_audit",
+      "wasm": "not_rerun_in_this_audit",
+      "performance": "not_certified_by_presence",
+      "demo_ids": [],
+      "binding": "not_implied_by_module_or_demo",
+      "owner_status": "existing_or_proposed_with_existing_capability_family",
+      "required_backends": "semantic_capability; alternative paper backends are not all mandatory",
+      "acceptance": [
+        "独立解析/集合/距离或守恒oracle",
+        "退化与错误/取消/预算",
+        "同源原生/WASM及实际绑定",
+        "相关demo修改/种子/原始回执/复制代码",
+        "真实消费者及规模分布/峰值内存/长尾"
+      ],
+      "data_contract": "见原权威规划的本轮接口设计；不得为本项另造同义数据",
+      "reuse": "先复用所列原Owner及已存在后端；新后端须审查数值域、输出语义和效率，不能原样堆入第二套引擎",
+      "benchmark_refs": [
+        "cgal",
+        "libigl",
+        "open3d",
+        "vtk"
+      ],
+      "depends_on": [],
+      "consumer_boundary": "Xor只作作者/ECS/资源/设备/交互适配，不复制公共内核",
+      "contract_group": "integration"
+    },
+    {
+      "id": "N17",
+      "category": "数值与求解",
+      "title": "标量接口和数学原语的残留重叠",
+      "status": "partial",
+      "owner": "rcmg-traits",
+      "priority": "P1",
+      "sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-core/src/scalar.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-scalar/src/scalar.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-scalar/src/trig.rs"
+        }
+      ],
+      "findings": "Core与Scalar尚有不同数学trait；共用AD接口归集不能掩盖剩余std/libm与适用域差异，先设计归属再删除",
+      "implementation_verification": "source_contract_review_only",
+      "native": "not_rerun_in_this_audit",
+      "wasm": "not_rerun_in_this_audit",
+      "performance": "not_certified_by_presence",
+      "demo_ids": [],
+      "binding": "not_implied_by_module_or_demo",
+      "owner_status": "existing_or_proposed_with_existing_capability_family",
+      "required_backends": "semantic_capability; alternative paper backends are not all mandatory",
+      "acceptance": [
+        "独立解析/集合/距离或守恒oracle",
+        "退化与错误/取消/预算",
+        "同源原生/WASM及实际绑定",
+        "相关demo修改/种子/原始回执/复制代码",
+        "真实消费者及规模分布/峰值内存/长尾"
+      ],
+      "data_contract": "见原权威规划的本轮接口设计；不得为本项另造同义数据",
+      "reuse": "先复用所列原Owner及已存在后端；新后端须审查数值域、输出语义和效率，不能原样堆入第二套引擎",
+      "benchmark_refs": [
+        "cgal",
+        "libigl",
+        "open3d",
+        "vtk"
+      ],
+      "depends_on": [],
+      "consumer_boundary": "Xor只作作者/ECS/资源/设备/交互适配，不复制公共内核",
+      "contract_group": "numerics"
+    },
+    {
+      "id": "T08",
+      "category": "剖分与对偶",
+      "title": "曲面内蕴Delaunay及连续度量",
+      "status": "not_located",
+      "owner": "rcmg-mesh",
+      "priority": "P3",
+      "sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-mesh/src/lib.rs"
+        }
+      ],
+      "findings": "未定位；平面点集DT/CDT不等于曲面内蕴剖分，作为后继选项单列",
+      "implementation_verification": "source_contract_review_only",
+      "native": "not_rerun_in_this_audit",
+      "wasm": "not_rerun_in_this_audit",
+      "performance": "not_certified_by_presence",
+      "demo_ids": [],
+      "binding": "not_implied_by_module_or_demo",
+      "owner_status": "existing_or_proposed_with_existing_capability_family",
+      "required_backends": "后续/替代实现选项；先满足族的语义合同，不要求所有替代后端同时开发",
+      "acceptance": [
+        "独立解析/集合/距离或守恒oracle",
+        "退化与错误/取消/预算",
+        "同源原生/WASM及实际绑定",
+        "相关demo修改/种子/原始回执/复制代码",
+        "真实消费者及规模分布/峰值内存/长尾"
+      ],
+      "data_contract": "见原权威规划的本轮接口设计；不得为本项另造同义数据",
+      "reuse": "先复用所列原Owner及已存在后端；新后端须审查数值域、输出语义和效率，不能原样堆入第二套引擎",
+      "benchmark_refs": [
+        "cgal",
+        "libigl",
+        "open3d",
+        "vtk"
+      ],
+      "depends_on": [
+        "M04",
+        "T02"
+      ],
+      "consumer_boundary": "Xor只作作者/ECS/资源/设备/交互适配，不复制公共内核",
+      "contract_group": "proximity"
+    },
+    {
+      "id": "B10",
+      "category": "实体建模与约束",
+      "title": "CAD交换与作者几何转换框架",
+      "status": "partial",
+      "owner": "rcmg-cad",
+      "priority": "P2",
+      "sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-cad/src/lib.rs"
+        }
+      ],
+      "findings": "STEP/IGES等已有入口，完整模式、来源/精度及真实文件兼容需独立审核，不从导出名推断完备",
+      "implementation_verification": "source_contract_review_only",
+      "native": "not_rerun_in_this_audit",
+      "wasm": "not_rerun_in_this_audit",
+      "performance": "not_certified_by_presence",
+      "demo_ids": [],
+      "binding": "not_implied_by_module_or_demo",
+      "owner_status": "existing_or_proposed_with_existing_capability_family",
+      "required_backends": "semantic_capability; alternative paper backends are not all mandatory",
+      "acceptance": [
+        "独立解析/集合/距离或守恒oracle",
+        "退化与错误/取消/预算",
+        "同源原生/WASM及实际绑定",
+        "相关demo修改/种子/原始回执/复制代码",
+        "真实消费者及规模分布/峰值内存/长尾"
+      ],
+      "data_contract": "见原权威规划的本轮接口设计；不得为本项另造同义数据",
+      "reuse": "先复用所列原Owner及已存在后端；新后端须审查数值域、输出语义和效率，不能原样堆入第二套引擎",
+      "benchmark_refs": [
+        "cgal",
+        "libigl",
+        "open3d",
+        "vtk"
+      ],
+      "depends_on": [],
+      "consumer_boundary": "Xor只作作者/ECS/资源/设备/交互适配，不复制公共内核",
+      "contract_group": "cad-constraints"
+    },
+    {
+      "id": "V15",
+      "category": "SDF与体数据",
+      "title": "点/单元关联的标量向量张量场",
+      "status": "partial",
+      "owner": "rcmg-spatial",
+      "priority": "P2",
+      "sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-mesh/src/isosurface/types.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-spatial/src/sparse_voxel/field.rs"
+        }
+      ],
+      "findings": "现有ScalarGrid/brick为不同用途；通用场关联、有效域、梯度与多材料元数据未贯通",
+      "implementation_verification": "source_contract_review_only",
+      "native": "not_rerun_in_this_audit",
+      "wasm": "not_rerun_in_this_audit",
+      "performance": "not_certified_by_presence",
+      "demo_ids": [],
+      "binding": "not_implied_by_module_or_demo",
+      "owner_status": "existing_or_proposed_with_existing_capability_family",
+      "required_backends": "semantic_capability; alternative paper backends are not all mandatory",
+      "acceptance": [
+        "独立解析/集合/距离或守恒oracle",
+        "退化与错误/取消/预算",
+        "同源原生/WASM及实际绑定",
+        "相关demo修改/种子/原始回执/复制代码",
+        "真实消费者及规模分布/峰值内存/长尾"
+      ],
+      "data_contract": "见原权威规划的本轮接口设计；不得为本项另造同义数据",
+      "reuse": "先复用所列原Owner及已存在后端；新后端须审查数值域、输出语义和效率，不能原样堆入第二套引擎",
+      "benchmark_refs": [
+        "cgal",
+        "libigl",
+        "open3d",
+        "vtk"
+      ],
+      "depends_on": [],
+      "consumer_boundary": "Xor只作作者/ECS/资源/设备/交互适配，不复制公共内核",
+      "contract_group": "fields-contouring"
+    },
+    {
+      "id": "V16",
+      "category": "SDF与体数据",
+      "title": "流线/路径线与向量场追踪",
+      "status": "not_located",
+      "owner": "rcmg-calculus",
+      "priority": "P2",
+      "sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-calculus/src/ode"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-spatial/src/sparse_voxel"
+        }
+      ],
+      "findings": "ODE已有，未定位含场插值、域边界、停滞和步数状态的通用场追踪API",
+      "implementation_verification": "source_contract_review_only",
+      "native": "not_rerun_in_this_audit",
+      "wasm": "not_rerun_in_this_audit",
+      "performance": "not_certified_by_presence",
+      "demo_ids": [],
+      "binding": "not_implied_by_module_or_demo",
+      "owner_status": "existing_or_proposed_with_existing_capability_family",
+      "required_backends": "semantic_capability; alternative paper backends are not all mandatory",
+      "acceptance": [
+        "独立解析/集合/距离或守恒oracle",
+        "退化与错误/取消/预算",
+        "同源原生/WASM及实际绑定",
+        "相关demo修改/种子/原始回执/复制代码",
+        "真实消费者及规模分布/峰值内存/长尾"
+      ],
+      "data_contract": "见原权威规划的本轮接口设计；不得为本项另造同义数据",
+      "reuse": "先复用所列原Owner及已存在后端；新后端须审查数值域、输出语义和效率，不能原样堆入第二套引擎",
+      "benchmark_refs": [
+        "cgal",
+        "libigl",
+        "open3d",
+        "vtk"
+      ],
+      "depends_on": [],
+      "consumer_boundary": "Xor只作作者/ECS/资源/设备/交互适配，不复制公共内核",
+      "contract_group": "fields-contouring"
+    },
+    {
+      "id": "V17",
+      "category": "SDF与体数据",
+      "title": "网格切片/裁剪/截线的通用查询",
+      "status": "partial",
+      "owner": "rcmg-mesh",
+      "priority": "P2",
+      "sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-algo/src/boolean"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-topo/src/tessellation"
+        }
+      ],
+      "findings": "局部三角/BRep分割已有，场关联、来源和退化完整切片管线待归集",
+      "implementation_verification": "source_contract_review_only",
+      "native": "not_rerun_in_this_audit",
+      "wasm": "not_rerun_in_this_audit",
+      "performance": "not_certified_by_presence",
+      "demo_ids": [],
+      "binding": "not_implied_by_module_or_demo",
+      "owner_status": "existing_or_proposed_with_existing_capability_family",
+      "required_backends": "semantic_capability; alternative paper backends are not all mandatory",
+      "acceptance": [
+        "独立解析/集合/距离或守恒oracle",
+        "退化与错误/取消/预算",
+        "同源原生/WASM及实际绑定",
+        "相关demo修改/种子/原始回执/复制代码",
+        "真实消费者及规模分布/峰值内存/长尾"
+      ],
+      "data_contract": "见原权威规划的本轮接口设计；不得为本项另造同义数据",
+      "reuse": "先复用所列原Owner及已存在后端；新后端须审查数值域、输出语义和效率，不能原样堆入第二套引擎",
+      "benchmark_refs": [
+        "cgal",
+        "libigl",
+        "open3d",
+        "vtk"
+      ],
+      "depends_on": [],
+      "consumer_boundary": "Xor只作作者/ECS/资源/设备/交互适配，不复制公共内核",
+      "contract_group": "fields-contouring"
+    },
+    {
+      "id": "V18",
+      "category": "SDF与体数据",
+      "title": "空间插值/自然邻居与重采样",
+      "status": "partial",
+      "owner": "rcmg-geometry",
+      "priority": "P2",
+      "sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-spatial/src/sparse_voxel/sdf.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-curve/src/interpolation.rs"
+        }
+      ],
+      "findings": "局部规则格/曲线插值已有；点集自然邻居、守恒重采样不能从依赖Spade推断交付",
+      "implementation_verification": "source_contract_review_only",
+      "native": "not_rerun_in_this_audit",
+      "wasm": "not_rerun_in_this_audit",
+      "performance": "not_certified_by_presence",
+      "demo_ids": [],
+      "binding": "not_implied_by_module_or_demo",
+      "owner_status": "existing_or_proposed_with_existing_capability_family",
+      "required_backends": "semantic_capability; alternative paper backends are not all mandatory",
+      "acceptance": [
+        "独立解析/集合/距离或守恒oracle",
+        "退化与错误/取消/预算",
+        "同源原生/WASM及实际绑定",
+        "相关demo修改/种子/原始回执/复制代码",
+        "真实消费者及规模分布/峰值内存/长尾"
+      ],
+      "data_contract": "见原权威规划的本轮接口设计；不得为本项另造同义数据",
+      "reuse": "先复用所列原Owner及已存在后端；新后端须审查数值域、输出语义和效率，不能原样堆入第二套引擎",
+      "benchmark_refs": [
+        "cgal",
+        "libigl",
+        "open3d",
+        "vtk"
+      ],
+      "depends_on": [],
+      "consumer_boundary": "Xor只作作者/ECS/资源/设备/交互适配，不复制公共内核",
+      "contract_group": "fields-contouring"
+    },
+    {
+      "id": "V19",
+      "category": "SDF与体数据",
+      "title": "体数据滤波/形态与距离变换",
+      "status": "not_located",
+      "owner": "rcmg-calculus",
+      "priority": "P3",
+      "sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-calculus/src/lib.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-tensor/src/lib.rs"
+        }
+      ],
+      "findings": "Tensor有索引/广播/归约/矩阵乘法，未定位通用三维滤波、形态和距离变换管线；基础采样另见V02",
+      "implementation_verification": "source_contract_review_only",
+      "native": "not_rerun_in_this_audit",
+      "wasm": "not_rerun_in_this_audit",
+      "performance": "not_certified_by_presence",
+      "demo_ids": [],
+      "binding": "not_implied_by_module_or_demo",
+      "owner_status": "existing_or_proposed_with_existing_capability_family",
+      "required_backends": "semantic_capability; alternative paper backends are not all mandatory",
+      "acceptance": [
+        "独立解析/集合/距离或守恒oracle",
+        "退化与错误/取消/预算",
+        "同源原生/WASM及实际绑定",
+        "相关demo修改/种子/原始回执/复制代码",
+        "真实消费者及规模分布/峰值内存/长尾"
+      ],
+      "data_contract": "见原权威规划的本轮接口设计；不得为本项另造同义数据",
+      "reuse": "先复用所列原Owner及已存在后端；新后端须审查数值域、输出语义和效率，不能原样堆入第二套引擎",
+      "benchmark_refs": [
+        "cgal",
+        "libigl",
+        "open3d",
+        "vtk"
+      ],
+      "depends_on": [],
+      "consumer_boundary": "Xor只作作者/ECS/资源/设备/交互适配，不复制公共内核",
+      "contract_group": "fields-contouring"
+    },
+    {
+      "id": "X05",
+      "category": "平台与产品闭环",
+      "title": "逐算法强类型TS/脚本API",
+      "status": "partial",
+      "owner": "rcmg-ffi",
+      "priority": "P2",
+      "sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-ffi/src/javascript"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-ffi/src/lib.rs"
+        }
+      ],
+      "findings": "已有部分强类型FFI及runExample JSON入口；后者不是每个算法的TS Input/Result类型覆盖",
+      "implementation_verification": "source_contract_review_only",
+      "native": "not_rerun_in_this_audit",
+      "wasm": "not_rerun_in_this_audit",
+      "performance": "not_certified_by_presence",
+      "demo_ids": [],
+      "binding": "not_implied_by_module_or_demo",
+      "owner_status": "existing_or_proposed_with_existing_capability_family",
+      "required_backends": "semantic_capability; alternative paper backends are not all mandatory",
+      "acceptance": [
+        "独立解析/集合/距离或守恒oracle",
+        "退化与错误/取消/预算",
+        "同源原生/WASM及实际绑定",
+        "相关demo修改/种子/原始回执/复制代码",
+        "真实消费者及规模分布/峰值内存/长尾"
+      ],
+      "data_contract": "见原权威规划的本轮接口设计；不得为本项另造同义数据",
+      "reuse": "先复用所列原Owner及已存在后端；新后端须审查数值域、输出语义和效率，不能原样堆入第二套引擎",
+      "benchmark_refs": [
+        "cgal",
+        "libigl",
+        "open3d",
+        "vtk"
+      ],
+      "depends_on": [],
+      "consumer_boundary": "Xor只作作者/ECS/资源/设备/交互适配，不复制公共内核",
+      "contract_group": "integration"
+    },
+    {
+      "id": "N18",
+      "category": "数值与求解",
+      "title": "CPU SIMD与标量一致入口",
+      "status": "implemented",
+      "owner": "rcmg-simd",
+      "priority": "P2",
+      "sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-simd/src/lib.rs"
+        }
+      ],
+      "findings": "现有F32x4/F64x2等向量与回退；不等于全算法SIMD优化或所有CPU后端实测",
+      "implementation_verification": "source_contract_review_only",
+      "native": "not_rerun_in_this_audit",
+      "wasm": "not_rerun_in_this_audit",
+      "performance": "not_certified_by_presence",
+      "demo_ids": [
+        "showcase-simd-lanes"
+      ],
+      "binding": "not_implied_by_module_or_demo",
+      "depends_on": [],
+      "acceptance": [
+        "原合同与独立oracle",
+        "退化/预算/平台/性能分项验收"
+      ],
+      "data_contract": "原Core/Owner数据；不新增同义包装",
+      "reuse": "复用原Owner，变体不重复实现",
+      "benchmark_refs": [
+        "cgal",
+        "libigl"
+      ],
+      "consumer_boundary": "宿主仅提供产品适配",
+      "owner_status": "existing",
+      "contract_group": "numerics",
+      "demo_scope": "仅清单已关联的代表性子能力，不是全行/每算法覆盖"
+    },
+    {
+      "id": "N19",
+      "category": "数值与求解",
+      "title": "张量索引、广播和矩阵批算",
+      "status": "implemented",
+      "owner": "rcmg-tensor",
+      "priority": "P2",
+      "sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-tensor/src/lib.rs"
+        }
+      ],
+      "findings": "张量基础存在；自动微分、PDE和设备执行不能由容器接口推断",
+      "implementation_verification": "source_contract_review_only",
+      "native": "not_rerun_in_this_audit",
+      "wasm": "not_rerun_in_this_audit",
+      "performance": "not_certified_by_presence",
+      "demo_ids": [
+        "showcase-tensor-matmul"
+      ],
+      "binding": "not_implied_by_module_or_demo",
+      "depends_on": [],
+      "acceptance": [
+        "原合同与独立oracle",
+        "退化/预算/平台/性能分项验收"
+      ],
+      "data_contract": "原Core/Owner数据；不新增同义包装",
+      "reuse": "复用原Owner，变体不重复实现",
+      "benchmark_refs": [
+        "cgal",
+        "libigl"
+      ],
+      "consumer_boundary": "宿主仅提供产品适配",
+      "owner_status": "existing",
+      "contract_group": "numerics",
+      "demo_scope": "仅清单已关联的代表性子能力，不是全行/每算法覆盖"
+    },
+    {
+      "id": "G13",
+      "category": "基础与参数几何",
+      "title": "认证几何谓词与数值域",
+      "status": "implemented",
+      "owner": "rcmg-geometry",
+      "priority": "P1",
+      "sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-geometry/src/certified_predicates.rs"
+        }
+      ],
+      "findings": "认证方向/共线等复用Scalar展开；受支持指数域明确，可靠判号不等于精确交点构造",
+      "implementation_verification": "source_contract_review_only",
+      "native": "not_rerun_in_this_audit",
+      "wasm": "not_rerun_in_this_audit",
+      "performance": "not_certified_by_presence",
+      "demo_ids": [],
+      "binding": "not_implied_by_module_or_demo",
+      "depends_on": [],
+      "acceptance": [
+        "原合同与独立oracle",
+        "退化/预算/平台/性能分项验收"
+      ],
+      "data_contract": "原Core/Owner数据；不新增同义包装",
+      "reuse": "复用原Owner，变体不重复实现",
+      "benchmark_refs": [
+        "cgal",
+        "libigl"
+      ],
+      "consumer_boundary": "宿主仅提供产品适配",
+      "owner_status": "existing",
+      "contract_group": "analytic-geometry"
+    },
+    {
+      "id": "S08",
+      "category": "碰撞与仿真",
+      "title": "占位NDT/另一ICP与位姿应用",
+      "status": "placeholder",
+      "owner": "rcmg-ai",
+      "priority": "P0",
+      "sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-autonomous/src/localization.rs"
+        }
+      ],
+      "findings": "NdtMatcher::align未读点云直接返回initial_guess；IcpMatcher未算变换；Pose::transform_point忽略旋转。与AI原真实ICP分开，禁止登记为NDT/ICP已实现",
+      "implementation_verification": "source_contract_review_only",
+      "native": "not_rerun_in_this_audit",
+      "wasm": "not_rerun_in_this_audit",
+      "performance": "not_certified_by_presence",
+      "demo_ids": [],
+      "binding": "not_implied_by_module_or_demo",
+      "owner_status": "proposed_migration; 先核消费者再修复/退役占位",
+      "required_backends": "semantic_capability; alternative paper backends are not all mandatory",
+      "acceptance": [
+        "独立解析/集合/距离或守恒oracle",
+        "退化与错误/取消/预算",
+        "同源原生/WASM及实际绑定",
+        "相关demo修改/种子/原始回执/复制代码",
+        "真实消费者及规模分布/峰值内存/长尾"
+      ],
+      "data_contract": "见原权威规划的本轮接口设计；不得为本项另造同义数据",
+      "reuse": "先复用所列原Owner及已存在后端；新后端须审查数值域、输出语义和效率，不能原样堆入第二套引擎",
+      "benchmark_refs": [
+        "cgal",
+        "libigl",
+        "open3d",
+        "vtk"
+      ],
+      "depends_on": [
+        "P01"
+      ],
+      "consumer_boundary": "Xor只作作者/ECS/资源/设备/交互适配，不复制公共内核",
+      "contract_group": "pointcloud-procedural"
+    }
+  ],
+  "contracts": [
+    {
+      "id": "numerics",
+      "title": "数值、线代、微分与优化",
+      "owners": "Core/Scalar/Linalg/Calculus/Optim/Stats/Tensor/SIMD各守原Owner",
+      "reuse_data": "XYZ<T>、DenseMatrix/Vector、CSR/COO/CSC、Complex<T>、Dual64/SecondOrderDual64、FloatConstants；已有数据不重建",
+      "operations": "直接复用solve_sparse_system/try_evaluate_*等原checked入口；缺的统一误差/耗尽报告在原Owner扩展，不包一层通用Solver",
+      "domain_units": "同一表达式原生f32/f64或非Copy可微标量；Jacobian/Hessian的变量身份和稀疏布局不得丢失",
+      "outcome_lifetime_budget": "每个误差字段写量纲；数值容差/秩阈值不同于世界长度。非有限、奇点、线性失败、耗尽/取消分开；不返回零向量冒充成功",
+      "design_status": "specified_not_implemented_by_this_audit",
+      "new_crates": 0,
+      "public_api_design": {
+        "entrypoints": "复用solve_sparse_system_with_workspace / try_evaluate_value_jacobian_hessians / solve_constrained",
+        "inputs": "原矩阵/算子、变量片、残差回调与Owner options",
+        "outputs": "原报告/稀疏导数；耗尽与数值失败保原状态",
+        "availability": "设计说明，未新增可调用算法；现有入口按各自既有合同"
+      }
+    },
+    {
+      "id": "structures",
+      "title": "身份、图、空间与拓扑结构",
+      "owners": "Core身份/图；Spatial查询索引；Topo拓扑；Mesh索引网格",
+      "reuse_data": "GenerationalHandle/ScopedGenerationalHandle、RevisionId、原AABB/BVH与各索引、HalfedgeMesh/PlanarArrangement/ExactBRep",
+      "operations": "使用原查询ports、checked构建/refit和工作回调；场景数据只投影原Bounds/索引/源版本，不复活BoundsIndex包装",
+      "domain_units": "索引不拥有宿主作者；查询必须绑定同一数据快照/修订，拓扑变更给完整来源cohort及映射",
+      "outcome_lifetime_budget": "持久句柄校验scope/generation/revision；查询候选与真实命中分开。构建、更新、查询容量与暂存计费；过期数据不能当未命中",
+      "design_status": "specified_not_implemented_by_this_audit",
+      "new_crates": 0,
+      "public_api_design": {
+        "entrypoints": "复用try_build_with_options / refit_checked / query ports",
+        "inputs": "原数据借用/Arc快照、原Bounds、源身份和修订",
+        "outputs": "原索引或源ID结果；更新成功才换代，拒绝不破坏旧索引",
+        "availability": "设计说明，未新增可调用算法；现有入口按各自既有合同"
+      }
+    },
+    {
+      "id": "analytic-geometry",
+      "title": "基础几何、曲线与曲面",
+      "owners": "Geometry原语/谓词；Curve曲线；Surface曲面",
+      "reuse_data": "原XY/XYZ、Ray/Line/Segment、ParametricCurve<T>、CurveJet<T>、PlaneSurface<T>及NURBS，不新建AD曲线镜像",
+      "operations": "保原point/jet/domain和Curve语义；公共Curve支持同一可微类型，参数导数必需，数值近似显式选择；借用描述符+按原字段槽读取变量",
+      "domain_units": "输入原生参数；位置m、角rad、方向/权重无量纲。开放夹域、周期回绕、端点单侧、重复节点及分段不可微状态写明",
+      "outcome_lifetime_budget": "几何合法与求解准入分离；原生f64不经f32。判号证书不等于构造精确。全分支未解决区与真空交集分别报告；最近点候选不冒充全局证书",
+      "design_status": "specified_not_implemented_by_this_audit",
+      "new_crates": 0,
+      "public_api_design": {
+        "entrypoints": "原ParametricCurve::point_at/jet、Curve::derivative及checked求交；设计借用字段投影",
+        "inputs": "原曲线/曲面、原生参数与只读变量片，不每次map出完整Dual控制网",
+        "outputs": "XYZ/CurveJet及原未解决区间报告；parameter-Jet与控制变量Jacobian分开",
+        "availability": "设计说明，未新增可调用算法；现有入口按各自既有合同"
+      }
+    },
+    {
+      "id": "regions",
+      "title": "二维材料域、布尔、轮廓和偏移",
+      "owners": "Topo区域事务；Geometry谓词/环；Curve侧边与连接",
+      "reuse_data": "扩展原Polygon2<T=f32>，保持其单环职责；Topo仅新增必需的多连通材料/孔环聚合，坐标仍引用原XY，不复制Loop/Scene模型；若需共享BooleanOp，将Algo原纯枚举归Topo一次并迁消费者，禁止Topo反向依赖Algo或再声明同义枚举",
+      "operations": "设计region_boolean(A,B,operation,fill_rule,...)/normalize_regions/offset_regions/stroke_path；这是合同名称，当前无新可用函数",
+      "domain_units": "闭环不重复尾点；自交/嵌套按EvenOdd或NonZero正规化；正负偏移、miter/bevel/square/round与butt/square/round合同分开；任意平面复用PlaneSurface<f64>",
+      "outcome_lifetime_budget": "空区域合法；边/点接触与有面积结果分别表示。输出孔与外环方向、生成片及原边参数谱系保留；不随意epsilon焊接。内缩消失/分裂/合并及工作预算必须报告",
+      "design_status": "specified_not_implemented_by_this_audit",
+      "new_crates": 0,
+      "public_api_design": {
+        "entrypoints": "设计region_boolean / normalize_regions / offset_regions / stroke_path",
+        "inputs": "借用环与来源、操作、填充规则、距离m/弦高m/连接端帽、limits和取消",
+        "outputs": "多连通材料集、孔/外环与全来源映射、接触关系；合法空集与失败区分",
+        "availability": "设计说明，未新增可调用算法；现有入口按各自既有合同"
+      }
+    },
+    {
+      "id": "proximity",
+      "title": "DT、Voronoi、凸包与体剖分",
+      "owners": "Algo邻近剖分原登记；Mesh提供唯一CDT/索引拓扑；Geometry提供谓词",
+      "reuse_data": "输入借用XY/XYZ与显式源ID；同坐标重复点保完整cohort；关系结果只存原点索引/邻接，不能拥有另一份坐标池或公开Spade句柄",
+      "operations": "设计build_delaunay_2d/dual_cells/clip_cells；普通DT和Voronoi共享同一修订的原边/面、对偶关系；凸包归Geometry原语构造合同",
+      "domain_units": "少于3点、共线/共圆、精确重复/正负零、无界单元合法关系显式表示；不随机jitter。受约束CDT与普通欧氏Voronoi不同",
+      "outcome_lifetime_budget": "有限边/射线分型，不用任意大框伪装无界；裁剪复用Topo区域内核。外心舍入及零长对偶边不隐瞒；3D/加权/内蕴剖分是后继合同，不能混算2D完成",
+      "design_status": "specified_not_implemented_by_this_audit",
+      "new_crates": 0,
+      "public_api_design": {
+        "entrypoints": "设计build_delaunay_2d / dual_cells / clip_cells",
+        "inputs": "借用XY<f64>及源ID；同一快照、重复cohort/退化政策、裁剪区域",
+        "outputs": "唯一三角/半边关系与Voronoi对偶索引视图，有限边/无界射线及单元；裁剪借Topo结果",
+        "availability": "设计说明，未新增可调用算法；现有入口按各自既有合同"
+      }
+    },
+    {
+      "id": "mesh-processing",
+      "title": "离散算子、网格处理与重建",
+      "owners": "Mesh规范网格/离散算子；Linalg求解；Topo边界验证；AI点云适配",
+      "reuse_data": "复用IndexedTriangleMesh、IndexedPolygonMesh、HalfedgeMesh、VertexNeighborhoods及属性结构；先在原类型扩展必要f64/借用能力，不保Algo第二网格模型",
+      "operations": "设计离散算子装配、参数化、形变、重网格与重建入口；QEM/Loop/Catmull-Clark等原入口保持，缺的只在对应Owner补",
+      "domain_units": "输入流形/开壳/三角汤合法域按算子声明；按面角UV、材料、crease、边界和来源不因焊接丢失。连续测地与边图最短路是不同方法",
+      "outcome_lifetime_budget": "原地操作若失败需保输入；更倾向借输入返回结果与old→new映射。误差是QEM/近似/认证分别注明，重建和简化不承诺原BRep精确形体。Mesh不可依赖Topo或AI；须依赖这些数据的复合事务由Algo/调用方装配，输入为原坐标/法向借用，不复制领域对象。",
+      "design_status": "specified_not_implemented_by_this_audit",
+      "new_crates": 0,
+      "public_api_design": {
+        "entrypoints": "复用简化/细分；设计离散算子、UV/形变/测地/重建的原Owner入口",
+        "inputs": "原索引/半边网格、按面角属性、边界/约束及工作区；f64扩展原类型",
+        "outputs": "规范网格/矩阵/场与old→new映射；不覆盖材料/UV接缝，不转成CAD作者",
+        "availability": "设计说明，未新增可调用算法；现有入口按各自既有合同"
+      }
+    },
+    {
+      "id": "cad-constraints",
+      "title": "建模、几何约束和装配",
+      "owners": "CAD作者数学事务；Constraints通用约束；Optim/Linalg/Calculus求解；Topo拓扑",
+      "reuse_data": "原ExactBRep/定义实例、约束图/自由度/接头、Curve/Suface和源ID；不将Xor文档、UI对象或ECS放入公共内核",
+      "operations": "现有checked事务与try残差/Jacobian/Hessian直接消费原Owner；作者层只映射数据、权限/active scope和历史提交",
+      "domain_units": "每操作先核输入版本/作用域，提交一次；三角显示边不等于拓扑边。距离m/角rad/面积m²/体积m³与方程归一化分别审计",
+      "outcome_lifetime_budget": "失败/未解决不写作者、不换Scope、不返回空成功；推拉/偏移/交线/修补的支持域/谱系/回滚写明；旧Euler与NDT式占位不能注册成可用工具",
+      "design_status": "specified_not_implemented_by_this_audit",
+      "new_crates": 0,
+      "public_api_design": {
+        "entrypoints": "复用原checked拓扑/作者数学事务及try残差/求解接口",
+        "inputs": "原定义/实例/拓扑、作用scope、修订、参数和显式权限策略",
+        "outputs": "候选拓扑/求解报告/来源变更；只有完成结果可由Xor一次提交历史",
+        "availability": "设计说明，未新增可调用算法；现有入口按各自既有合同"
+      }
+    },
+    {
+      "id": "fields-contouring",
+      "title": "标量/向量场、SDF、光线步进与等值面",
+      "owners": "Geometry距离/取样协议与追踪；Spatial场数据/采样；Algo模型→SDF构建；Mesh提取/接缝；Linalg QEF；Calculus重初始化/场积分",
+      "reuse_data": "复用ScalarGrid、VoxelGrid、SparseVoxelField/NarrowBandSdf、SVO及IndexedTriangleMesh；补必需的采样有效域/未知状态/梯度/误差和场关联，不造第二体素仓库；ScalarGrid仅借用视图，不是第二体素仓库。若原NarrowBandSdfSample需供更低层复用，只将纯取样数据归Geometry并扩展原类型，不复制同义Sample",
+      "operations": "设计原样本合同和静态回调驱动signed_distance/trace_distance/extract_isosurface；Geometry不依赖Spatial或Mesh，模型构建由Algo组合现有Owner。体积积分保原try_ray_march；不为各论文造同义trait",
+      "domain_units": "区分值/距离/密度/标签；origin/spacing为m，梯度按坐标frame正确变换。未观测不等于0；开壳只允许明确无符号/未知符号。距离下界/Lipschitz担保才能安全sphere trace",
+      "outcome_lifetime_budget": "Hit/Miss/Unresolved/错误与取消分开；MC/DC/DMC/SurfaceNets拓扑/尖锐/标签政策不同。Hermite与QEF退化有诊断；LOD共享全局采样身份、邻接与转接面，邻块缺失不能假装无裂缝",
+      "design_status": "specified_not_implemented_by_this_audit",
+      "new_crates": 0,
+      "public_api_design": {
+        "entrypoints": "设计模型距离构建、trace_distance及共用提取入口；保原try_ray_march",
+        "inputs": "原场借用/静态采样回调、有效域/误差/梯度、ray参数域、iso/标签、method与limits",
+        "outputs": "距离/命中或明确Miss/Unresolved；网格/来源/LOD诊断，不暴露GPU设备或后端句柄",
+        "availability": "设计说明，未新增可调用算法；现有入口按各自既有合同"
+      }
+    },
+    {
+      "id": "pointcloud-procedural",
+      "title": "点云、配准、采样和过程场",
+      "owners": "AI点云通用计算；Game过程场/专有策略；Spatial邻域；Stats随机序列",
+      "reuse_data": "复用XYZ点片、原PCA/ICP报告、源点索引、Core刚体变换；Autonomous重复Pose/ICP须适配原数值/配准Owner",
+      "operations": "复用实际ICP/PCA并设计checked滤波/特征/全局配准扩展；随机输入显式算法ID/版本/seed和域，Sobol不能以Halton替身实现",
+      "domain_units": "变换明确source→target及坐标frame；旋转必须参与。点法向/颜色/权重与来源绑定；半径/间距m，密度m^-2或m^-3",
+      "outcome_lifetime_budget": "预处理、索引建立/复用、对应、数值求解分阶段测量；输出未收敛/欠约束/超预算，禁止返回初始猜测伪装成功；场景规则仅为策略输入",
+      "design_status": "specified_not_implemented_by_this_audit",
+      "new_crates": 0,
+      "public_api_design": {
+        "entrypoints": "扩展原PCA/ICP为可失败/带诊断消费链，不另包同义配准器；设计缺的原Owner算子",
+        "inputs": "原XYZ点片及属性/源索引、邻域查询回调、frame、seed/算法版本、预算",
+        "outputs": "source→target的原Core刚体变换、残差/迭代/终止与来源；不返回初值假装完成",
+        "availability": "设计说明，未新增可调用算法；现有入口按各自既有合同"
+      }
+    },
+    {
+      "id": "simulation",
+      "title": "碰撞、动力学、机器人与连续场",
+      "owners": "Collision查询；Physics仿真；Constraints接触/关节；Robot/Autonomous专有控制",
+      "reuse_data": "复用Collider/RigidBodyDescriptor/State、稳定ID、接触/关节数据、原kinematic图与Core变换；Xor仅映射ECS/Rapier句柄",
+      "operations": "原可运行宿主后端保留；自有World按能力逐项完成再切换，不把Rapier引为RCMG运行依赖。FEM/软体等先定实际消费者和离散数据",
+      "domain_units": "m、s、kg及力/惯量等量纲成套；固定步/子步/热启动、事件及确定性范围明确；GJK/CCD耗尽不是分离证据",
+      "outcome_lifetime_budget": "查询先有可失败/未解决合同，再构造接触与仿真。批量/岛/缓存及非零工作量预算可观察；薄壳/混合姿态/大尺度与长期能量、实际负载单独验",
+      "design_status": "specified_not_implemented_by_this_audit",
+      "new_crates": 0,
+      "public_api_design": {
+        "entrypoints": "在原World/查询/关节入口设计checked step/batch query，不增加第二World",
+        "inputs": "原Collider/RigidBody/关节/场状态、m/s/kg参数、dt秒、子步与预算",
+        "outputs": "状态更新/事件和终止诊断；查询未解决不能生成虚假接触或直接判分离",
+        "availability": "设计说明，未新增可调用算法；现有入口按各自既有合同"
+      }
+    },
+    {
+      "id": "integration",
+      "title": "平台、绑定、注册与Xor边界",
+      "owners": "FFI只适配；GPU后端只计算；RCMG Owner判可用性；Xor管资源/设备/作者/交互",
+      "reuse_data": "复用原规范数据与能力目录，不另造每语言版本的几何模型；数组布局、索引宽度、u64身份与结果状态显式编码",
+      "operations": "Rust/wasm-bindgen/TS/Python入口薄映射同一checked函数；只有JSON runExample不算每算法强类型API。算法仅设计时不导出空实现函数",
+      "domain_units": "u64身份用BigInt或十进制串，不能静默过JS Number；借用不越任务/内存增长生命周期。CPU闭包不自动是GPU shader，GPU合同须独立ABI/采样一致性",
+      "outcome_lifetime_budget": "可用性必须有实际后端，设计/候选不可注册Available。统一验收Git包身份，三库外部消费者不混RCMG SHA；CI/Pages/注册包、性能与产品各自签收",
+      "design_status": "specified_not_implemented_by_this_audit",
+      "new_crates": 0,
+      "public_api_design": {
+        "entrypoints": "原Owner typed函数的Rust/WASM/TS/Python映射与实际可用性查询",
+        "inputs": "规范Input/Result、明确数值/索引/ID编码、生命周期与实际后端",
+        "outputs": "同一状态/错误；计划项无伪造可调用函数。不同语言共享同一语义而非各自算法",
+        "availability": "设计说明，未新增可调用算法；现有入口按各自既有合同"
+      }
+    }
+  ],
+  "shared_contract": {
+    "precision": "原数学类型与原生f32/f64；不默默窄化/量化。通用标量/AD只约束所需运算，不要求Copy或每采样复制整个控制网。",
+    "identity": "持久对象复用Core ScopedGenerationalHandle/RevisionId；算法局部索引绑定快照，生成结果给来源cohort/old→new映射，不将后端临时索引当作者身份。",
+    "work": "复用原limits及FnMut(usize)->Result<(),E>取消模式，逐入口解释计费单位，计贵的谓词/求值/细分/分配，不只计外层循环。",
+    "ownership": "借用输入→校验/计划→计算→checked结果；所有权/缓存寿命及失败不写输入明示。异步宿主用原Arc快照+修订，不由算法持有App。",
+    "errors": "Owner专有Result/Report保原错误；Invalid、Capacity、Numerical/UnsupportedDomain、Unresolved、Cancelled不混为空结果，普通合法空集/无命中仍可明确表示。",
+    "version": "现有预览API允许有证据迁移；序列化由所属协议/作者版本控制，不承诺Rust结构体ABI，不制造永久兼容包。"
+  },
+  "next_stage_order": [
+    {
+      "stage": 0,
+      "scope": "本轮审计/合同设计封存，算法暂停；未验AD/Polygon原件保存"
+    },
+    {
+      "stage": 1,
+      "scope": "修/退役P0假成功及身份错误；核真实消费者与最小反例"
+    },
+    {
+      "stage": 2,
+      "scope": "数据合同和原类型扩展、公共Curve f64/AD与取消/预算语义按依赖收口"
+    },
+    {
+      "stage": 3,
+      "scope": "二维材料布尔/正规化/偏移/清理；普通DT+Voronoi同一对偶及裁剪"
+    },
+    {
+      "stage": 4,
+      "scope": "模型距离/SDF、可失败追踪、可靠等值面与体数据规模，再按实际需求选DC/DMC等后端"
+    },
+    {
+      "stage": 5,
+      "scope": "离散算子/UV/重建/形变及体网格；物理内核和专有扩展按消费者推进"
+    },
+    {
+      "stage": 6,
+      "scope": "每个有限节点同步真实示例/绑定/外部消费者/性能并按归属双端发布，不等全库做完才提交"
+    }
+  ],
+  "runtime_dependencies": {
+    "rcmg-ai": [
+      "rcmg-core",
+      "rcmg-linalg",
+      "rcmg-mesh",
+      "rcmg-tensor",
+      "rcmg-traits"
+    ],
+    "rcmg-algo": [
+      "rcmg-core",
+      "rcmg-curve",
+      "rcmg-geometry",
+      "rcmg-linalg",
+      "rcmg-mesh",
+      "rcmg-spatial",
+      "rcmg-surface",
+      "rcmg-topo",
+      "rcmg-traits"
+    ],
+    "rcmg-autonomous": [
+      "rcmg-core",
+      "rcmg-linalg",
+      "rcmg-optim",
+      "rcmg-spatial"
+    ],
+    "rcmg-bim": [
+      "rcmg-core",
+      "rcmg-linalg",
+      "rcmg-mesh",
+      "rcmg-spatial"
+    ],
+    "rcmg-cad": [
+      "rcmg-calculus",
+      "rcmg-collision",
+      "rcmg-constraints",
+      "rcmg-core",
+      "rcmg-curve",
+      "rcmg-geometry",
+      "rcmg-linalg",
+      "rcmg-mesh",
+      "rcmg-optim",
+      "rcmg-scalar",
+      "rcmg-spatial",
+      "rcmg-surface",
+      "rcmg-topo",
+      "rcmg-traits"
+    ],
+    "rcmg-calculus": [
+      "rcmg-core",
+      "rcmg-linalg",
+      "rcmg-scalar",
+      "rcmg-traits"
+    ],
+    "rcmg-collision": [
+      "rcmg-core",
+      "rcmg-geometry",
+      "rcmg-spatial"
+    ],
+    "rcmg-constraints": [
+      "rcmg-collision",
+      "rcmg-core",
+      "rcmg-linalg",
+      "rcmg-optim"
+    ],
+    "rcmg-core": [
+      "rcmg-simd",
+      "rcmg-traits"
+    ],
+    "rcmg-curve": [
+      "rcmg-core",
+      "rcmg-geometry",
+      "rcmg-linalg",
+      "rcmg-optim",
+      "rcmg-scalar",
+      "rcmg-traits"
+    ],
+    "rcmg-ffi": [
+      "rcmg-core",
+      "rcmg-curve",
+      "rcmg-geometry",
+      "rcmg-mesh",
+      "rcmg-scalar",
+      "rcmg-spatial",
+      "rcmg-tensor"
+    ],
+    "rcmg-game": [
+      "rcmg-core",
+      "rcmg-curve",
+      "rcmg-geometry",
+      "rcmg-mesh"
+    ],
+    "rcmg-geometry": [
+      "rcmg-core",
+      "rcmg-scalar",
+      "rcmg-traits"
+    ],
+    "rcmg-gpu": [
+      "rcmg-core"
+    ],
+    "rcmg-linalg": [
+      "rcmg-core",
+      "rcmg-traits"
+    ],
+    "rcmg-mesh": [
+      "rcmg-core",
+      "rcmg-geometry",
+      "rcmg-linalg",
+      "rcmg-traits"
+    ],
+    "rcmg-optim": [
+      "rcmg-calculus",
+      "rcmg-core",
+      "rcmg-linalg",
+      "rcmg-traits"
+    ],
+    "rcmg-physics": [
+      "rcmg-calculus",
+      "rcmg-constraints",
+      "rcmg-core",
+      "rcmg-geometry",
+      "rcmg-linalg",
+      "rcmg-scalar",
+      "rcmg-spatial",
+      "rcmg-traits"
+    ],
+    "rcmg-robot": [
+      "rcmg-core",
+      "rcmg-linalg",
+      "rcmg-optim"
+    ],
+    "rcmg-scalar": [
+      "rcmg-traits"
+    ],
+    "rcmg-simd": [],
+    "rcmg-spatial": [
+      "rcmg-core",
+      "rcmg-geometry",
+      "rcmg-scalar",
+      "rcmg-traits"
+    ],
+    "rcmg-stats": [
+      "rcmg-core",
+      "rcmg-traits"
+    ],
+    "rcmg-surface": [
+      "rcmg-core",
+      "rcmg-curve",
+      "rcmg-linalg",
+      "rcmg-spatial",
+      "rcmg-traits"
+    ],
+    "rcmg-tensor": [
+      "rcmg-core",
+      "rcmg-traits"
+    ],
+    "rcmg-topo": [
+      "rcmg-core",
+      "rcmg-curve",
+      "rcmg-geometry",
+      "rcmg-mesh",
+      "rcmg-scalar",
+      "rcmg-spatial",
+      "rcmg-surface",
+      "rcmg-traits"
+    ],
+    "rcmg-traits": []
+  },
+  "proposed_runtime_dependencies": [
+    [
+      "rcmg-algo",
+      "rcmg-mesh"
+    ],
+    [
+      "rcmg-algo",
+      "rcmg-topo"
+    ],
+    [
+      "rcmg-algo",
+      "rcmg-spatial"
+    ],
+    [
+      "rcmg-algo",
+      "rcmg-geometry"
+    ],
+    [
+      "rcmg-mesh",
+      "rcmg-linalg"
+    ],
+    [
+      "rcmg-mesh",
+      "rcmg-spatial"
+    ],
+    [
+      "rcmg-topo",
+      "rcmg-curve"
+    ]
+  ],
+  "forbidden_dependency_directions": [
+    [
+      "rcmg-core",
+      "rcmg-calculus"
+    ],
+    [
+      "rcmg-geometry",
+      "rcmg-spatial"
+    ],
+    [
+      "rcmg-geometry",
+      "rcmg-mesh"
+    ],
+    [
+      "rcmg-mesh",
+      "rcmg-topo"
+    ],
+    [
+      "rcmg-mesh",
+      "rcmg-ai"
+    ],
+    [
+      "rcmg-constraints",
+      "rcmg-cad"
+    ]
+  ],
+  "dependency_scope": "Cargo normal依赖声明，含可选依赖、排除dev；不是某次features解析的活动运行图"
+}
