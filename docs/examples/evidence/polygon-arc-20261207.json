@@ -1,0 +1,73 @@
+{
+  "status": "bounded_local_acceptance",
+  "owner": "rcmg-topo::polygon; rcmg-geometry::line_incidence",
+  "scope": "原生f64直边材料域的连续边链绕数复用、过滤式端点/同侧求交、单一原边索引生命周期；不是曲线实体布尔或完整CAD性能签收。",
+  "tests": {
+    "geometry_topo_programs": 34,
+    "passed": 959,
+    "diagnostic_ignored": 1,
+    "strict": "passed",
+    "no_default_features": "passed"
+  },
+  "native_wasm": {
+    "cases": 120,
+    "presets": 247,
+    "generated_inputs": 960,
+    "exact_polygon_presets": 14,
+    "exact_polygon_generated": 256
+  },
+  "oracle": {
+    "fixed_upstream_cases": 398,
+    "material_and_display_samples": 48158
+  },
+  "browser": {
+    "groups": 3,
+    "presets": 14,
+    "copied_js": 14,
+    "strict_browser_ts": 14,
+    "mobile_width": 390
+  },
+  "host": {
+    "CLI": 14,
+    "MCP": 14,
+    "expected_negative_controls": 2,
+    "authors_unchanged": true
+  },
+  "performance": {
+    "profile": "release opt3 thinLTO oneCGU",
+    "load": "两圆轮廓，每输入4096顶点，半径10m，中心距7m，求差",
+    "paired_baseline_median_ms": [
+      68.1599,
+      68.9474,
+      77.6064
+    ],
+    "current_median_ms": [
+      25.0958,
+      25.0652,
+      24.9148
+    ],
+    "current_sample_max_ms": [
+      26.4851,
+      25.6931,
+      26.5053
+    ],
+    "work_units_before": 1392440,
+    "work_units_after": 412196,
+    "sampling": "每进程预热1次、7次样本；每版本3进程交错。环境非独占，不从中位数推算p95；旧轮次时钟/负载波动原件保留。",
+    "production_performance": "open"
+  },
+  "reuse": {
+    "upstream": "iShape-Rust/iOverlay 9.2.1 / 88895f195236a07a501cc6ef0e5abf67e4dc6c7d",
+    "actual_port": "前一节点吸收的NearestVector及单出口策略；本节点在同一原Atom图上扩展连续链复用，未宣称整套整数扫描线已移植。",
+    "precision": "canonical XY<f64>; no integer quantization; exact sign filter retained"
+  },
+  "publication": "pending final committed source CI and actual Pages verification",
+  "remaining": [
+    "offset/stroke",
+    "full face-winding sweep for dense junctions",
+    "curved/solid BRep certificates",
+    "full Curve AD",
+    "formal npm FFI expansion",
+    "product-wide performance"
+  ]
+}

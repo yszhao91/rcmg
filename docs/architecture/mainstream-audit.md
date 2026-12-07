@@ -21,7 +21,7 @@
 - 经典MC、二维CDT、BVH/KD、QEM、线段距离、稀疏线代和前向一/二阶AD已有，不能重复列为全部缺失。
 - 体积密度ray march已有；通用SDF构建/安全步长命中、MC歧义处理、DC/DMC/Surface Nets及LOD缝合未交付。
 - 普通点集DT与Voronoi的公共对偶合同未交付；既有Spade CDT与宿主破碎体算法不能代替。
-- 直边f64多轮廓并/交/差/XOR与正规化已实现，含孔/自交/共边/点接触及原边参数；数值未决显式失败，不等于连续曲线BRep或性能达标；轮廓偏移和公共Curve AD继续按各自条目保留未完成范围。
+- 直边f64多轮廓并/交/差/XOR与正规化已实现，含孔/自交/共边/点接触及原边参数；数值未决显式失败，不等于连续曲线BRep或性能达标；后续连续链/共享索引切片在限定两圆4096点负载中配对中位约25ms，整体性能仍开放，见polygon-arc-20261207示例原件；轮廓偏移和公共Curve AD继续按各自条目保留未完成范围。
 - 旧Euler假修改、GJK耗尽当未命中、Sobol名下用Halton，以及另一NDT/ICP占位须先处理。
 
 ## 目录与使用
@@ -112,7 +112,7 @@ P0是下阶段算法修复顺序，本轮不靠修掉少量错误冒充全面补
 | G06 · `rcmg-surface` | [NURBS/解析曲面与微分](../../crates/rcmg-surface/src/nurbs_differential) | 实现存在 | P1 · 已有原生域/Jet/曲率；参数曲面曲率不等于离散网格曲率场 |
 | G07 · `rcmg-surface` | [全局曲线/曲面求交与逆投影](../../crates/rcmg-surface/src/intersection) | 部分/有缺口 | P1 · 局部追踪及有限搜索存在；全分支发现/周期接缝/重合域未整体认证 |
 | G08 · `rcmg-curve` | [拟合、插值、节点和次数编辑](../../crates/rcmg-curve/src/fitting.rs) | 部分/有缺口 | P2 · 有若干入口；拟合误差/权重/节点升降阶不能从求值接口推断齐全 |
-| G09 · `rcmg-topo` | [一般二维多多边形布尔](../../crates/rcmg-topo/src/polygon) | 实现存在 | P1 · 直边f64多轮廓并/交/差/XOR与正规化已实现，含孔/自交/共边/点接触及原边参数；数值未决显式失败，不等于连续曲线BRep或性能达标 |
+| G09 · `rcmg-topo` | [一般二维多多边形布尔](../../crates/rcmg-topo/src/polygon) | 实现存在 | P1 · 直边f64多轮廓并/交/差/XOR与正规化已实现，含孔/自交/共边/点接触及原边参数；数值未决显式失败，不等于连续曲线BRep或性能达标；后续连续链/共享索引切片在限定两圆4096点负载中配对中位约25ms，整体性能仍开放，见polygon-arc-20261207示例原件 |
 | G10 · `rcmg-topo` | [闭轮廓内外偏移与开放stroke](../../crates/rcmg-curve/src/offset.rs) | 冻结候选 | P1 · 首稿未验，必须覆盖孔/自交/内缩消失/分裂合并/连接与端帽，不是平均法向位移 |
 | G11 · `rcmg-topo` | [轮廓清理与简化/材料保持](../../crates/rcmg-topo/src/planar_arrangement) | 未定位公共实现 | P1 · 未定位独立满足上述合同的公共清理/简化；已有局部去退化不能自动充当完整能力 |
 | G12 · `rcmg-algo` | [直骨架、加权骨架和中轴](../../crates/rcmg-algo/src/structure_catalog.rs) | 未定位公共实现 | P2 · 只有邻近剖分规划；骨架是单独查询能力，轮廓偏移可选择其它合法后端 |

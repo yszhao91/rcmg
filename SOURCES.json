@@ -1,7 +1,7 @@
 {
   "source_state": "committed",
-  "source_commit": "33acc12992c70a55a6d9e8ab0183240a0ef126aa",
-  "base_commit": "33acc12992c70a55a6d9e8ab0183240a0ef126aa",
+  "source_commit": "8a357027708fa615e2e8b87ea830a42d42b874e0",
+  "base_commit": "8a357027708fa615e2e8b87ea830a42d42b874e0",
   "recipe": {
     "inputs": [
       {
@@ -397,7 +397,7 @@
     "rcmg-topo",
     "rcmg-traits"
   ],
-  "files": 3074,
+  "files": 3077,
   "resources": [
     {
       "source": "rcmg/crates/rcmg-algo/tests/boolean_material_contract.rs",
@@ -14252,8 +14252,8 @@
     {
       "source": "rcmg/crates/rcmg-geometry/src/line_incidence/linear64.rs",
       "path": "crates/rcmg-geometry/src/line_incidence/linear64.rs",
-      "source_sha256": "0995bd2766d715a1bbb940ee161b26c2b56f8d8ce4738c516759a8fa237bbba0",
-      "sha256": "0995bd2766d715a1bbb940ee161b26c2b56f8d8ce4738c516759a8fa237bbba0",
+      "source_sha256": "7bbb39c3f42289aa082837f7e4b486b3d9d9a5e8fefa3b7b594fa226dcf4781b",
+      "sha256": "7bbb39c3f42289aa082837f7e4b486b3d9d9a5e8fefa3b7b594fa226dcf4781b",
       "transformed": false
     },
     {
@@ -14868,8 +14868,8 @@
     {
       "source": "rcmg/crates/rcmg-geometry/tests/native_segment_incidence.rs",
       "path": "crates/rcmg-geometry/tests/native_segment_incidence.rs",
-      "source_sha256": "99eb8bc171dd5f981b981cfabc4c198edfc2c4b583249f456170fced2ee01c4d",
-      "sha256": "99eb8bc171dd5f981b981cfabc4c198edfc2c4b583249f456170fced2ee01c4d",
+      "source_sha256": "7b0ae9b766b2fc3b43b34e9d012f5c4007bc98659e85c10fe93cc76573b8e6ff",
+      "sha256": "7b0ae9b766b2fc3b43b34e9d012f5c4007bc98659e85c10fe93cc76573b8e6ff",
       "transformed": false
     },
     {
@@ -18767,8 +18767,8 @@
     {
       "source": "rcmg/crates/rcmg-topo/README.md",
       "path": "crates/rcmg-topo/README.md",
-      "source_sha256": "639a9de6c4fa2cac8528c4c791deb57f805a131c7a02daf7386736d2ce750004",
-      "sha256": "639a9de6c4fa2cac8528c4c791deb57f805a131c7a02daf7386736d2ce750004",
+      "source_sha256": "50b0049e20d6df12f8879d35bdc311975f0dab2eda3f3ddfdc8aecf3590d2711",
+      "sha256": "50b0049e20d6df12f8879d35bdc311975f0dab2eda3f3ddfdc8aecf3590d2711",
       "transformed": false
     },
     {
@@ -20291,6 +20291,13 @@
       "transformed": false
     },
     {
+      "source": "rcmg/crates/rcmg-topo/src/polygon/arc.rs",
+      "path": "crates/rcmg-topo/src/polygon/arc.rs",
+      "source_sha256": "933d9a627c6d0c07b32c0094e09ba3023dfc5e892354b54447f608f7cef9e416",
+      "sha256": "933d9a627c6d0c07b32c0094e09ba3023dfc5e892354b54447f608f7cef9e416",
+      "transformed": false
+    },
+    {
       "source": "rcmg/crates/rcmg-topo/src/polygon/atoms.rs",
       "path": "crates/rcmg-topo/src/polygon/atoms.rs",
       "source_sha256": "4e86deb81d971bdfba168534efdfa1cba574a33fcd650ef91f6e69f12054943a",
@@ -20307,29 +20314,36 @@
     {
       "source": "rcmg/crates/rcmg-topo/src/polygon/classify.rs",
       "path": "crates/rcmg-topo/src/polygon/classify.rs",
-      "source_sha256": "5be77e0892b758dd59ec1bc6d1ef85d4140ca337fa7a4477496270ba275936c9",
-      "sha256": "5be77e0892b758dd59ec1bc6d1ef85d4140ca337fa7a4477496270ba275936c9",
+      "source_sha256": "18aa19f298477f0e61caacfd1e2feb40805241be59b3a0f53e8a563d2125600a",
+      "sha256": "18aa19f298477f0e61caacfd1e2feb40805241be59b3a0f53e8a563d2125600a",
+      "transformed": false
+    },
+    {
+      "source": "rcmg/crates/rcmg-topo/src/polygon/diagnostics.rs",
+      "path": "crates/rcmg-topo/src/polygon/diagnostics.rs",
+      "source_sha256": "82f3b2311f9cb197d9ccdddc487b1f40daacc6cecb0101e29c957f5e422de0a8",
+      "sha256": "82f3b2311f9cb197d9ccdddc487b1f40daacc6cecb0101e29c957f5e422de0a8",
       "transformed": false
     },
     {
       "source": "rcmg/crates/rcmg-topo/src/polygon/index.rs",
       "path": "crates/rcmg-topo/src/polygon/index.rs",
-      "source_sha256": "c31a095b23727e984d4b40a8dbf1a1d569adeb8d75c61ed7462800cfe924dce9",
-      "sha256": "c31a095b23727e984d4b40a8dbf1a1d569adeb8d75c61ed7462800cfe924dce9",
+      "source_sha256": "81dc165480c6d3b5b8b6ca23bc9c887278e75c67cf2a163f669ead77d36b70c7",
+      "sha256": "81dc165480c6d3b5b8b6ca23bc9c887278e75c67cf2a163f669ead77d36b70c7",
       "transformed": false
     },
     {
       "source": "rcmg/crates/rcmg-topo/src/polygon/mod.rs",
       "path": "crates/rcmg-topo/src/polygon/mod.rs",
-      "source_sha256": "8cd6d7fefdb8bf89fb5420bffd62f53f882f0c3cd1fdd72abd8ed9b2e8ecd434",
-      "sha256": "8cd6d7fefdb8bf89fb5420bffd62f53f882f0c3cd1fdd72abd8ed9b2e8ecd434",
+      "source_sha256": "3214c5d442e63952655657e4ae424f97c8c4a692e27e2fae209686acb07a6c1f",
+      "sha256": "3214c5d442e63952655657e4ae424f97c8c4a692e27e2fae209686acb07a6c1f",
       "transformed": false
     },
     {
       "source": "rcmg/crates/rcmg-topo/src/polygon/overlay.rs",
       "path": "crates/rcmg-topo/src/polygon/overlay.rs",
-      "source_sha256": "ddb44f7bf7403557acd2d98ba9c606eccbb308152c8df61946516393b9ecd364",
-      "sha256": "ddb44f7bf7403557acd2d98ba9c606eccbb308152c8df61946516393b9ecd364",
+      "source_sha256": "a9275f5ef656061dce6dc4299a7484b9173bc020dcb969c7297448533c1e8624",
+      "sha256": "a9275f5ef656061dce6dc4299a7484b9173bc020dcb969c7297448533c1e8624",
       "transformed": false
     },
     {
@@ -20342,15 +20356,15 @@
     {
       "source": "rcmg/crates/rcmg-topo/src/polygon/selection.rs",
       "path": "crates/rcmg-topo/src/polygon/selection.rs",
-      "source_sha256": "472a2bd3381508f86ff895d6ad501d8d65a663805099c1d4ccca46044b9bebba",
-      "sha256": "472a2bd3381508f86ff895d6ad501d8d65a663805099c1d4ccca46044b9bebba",
+      "source_sha256": "49c82873ae0f51f01ba7f2929769414a3c7d7a73037370646fcba8cdf764c9f1",
+      "sha256": "49c82873ae0f51f01ba7f2929769414a3c7d7a73037370646fcba8cdf764c9f1",
       "transformed": false
     },
     {
       "source": "rcmg/crates/rcmg-topo/src/polygon/split.rs",
       "path": "crates/rcmg-topo/src/polygon/split.rs",
-      "source_sha256": "2ad6e17b76dbeecf3568e72ecffd04026c43a0764ce11b9dc5c3c4d615ef6a09",
-      "sha256": "2ad6e17b76dbeecf3568e72ecffd04026c43a0764ce11b9dc5c3c4d615ef6a09",
+      "source_sha256": "d8a20282204bc9bc28d8545d9f2334f35055a51688b8ba688e98f642f55138b7",
+      "sha256": "d8a20282204bc9bc28d8545d9f2334f35055a51688b8ba688e98f642f55138b7",
       "transformed": false
     },
     {
@@ -20881,8 +20895,8 @@
     {
       "source": "rcmg/crates/rcmg-topo/tests/polygon_scaling_contract.rs",
       "path": "crates/rcmg-topo/tests/polygon_scaling_contract.rs",
-      "source_sha256": "8128474716f6dc9cb0557d2cdae5d56c4306c7eaa08ceacccef2f3ddd10fe37c",
-      "sha256": "8128474716f6dc9cb0557d2cdae5d56c4306c7eaa08ceacccef2f3ddd10fe37c",
+      "source_sha256": "98a8f651ff060824d5fc8c9821dc529dd47e1805562d3ff01f9997fba6de3800",
+      "sha256": "98a8f651ff060824d5fc8c9821dc529dd47e1805562d3ff01f9997fba6de3800",
       "transformed": false
     },
     {
@@ -21294,8 +21308,8 @@
     {
       "source": "rcmg/docs/.vitepress/tests/browser_polygon.mjs",
       "path": "docs/.vitepress/tests/browser_polygon.mjs",
-      "source_sha256": "d15bcccae8be94950c4ed848a2fd5a568115e69bfbbb0c721f3a8a18b3d36ee2",
-      "sha256": "d15bcccae8be94950c4ed848a2fd5a568115e69bfbbb0c721f3a8a18b3d36ee2",
+      "source_sha256": "c8e738d90204fe75cb4007d304c8f8bcbd5bf448c38f16779c0c6e3cee35a740",
+      "sha256": "c8e738d90204fe75cb4007d304c8f8bcbd5bf448c38f16779c0c6e3cee35a740",
       "transformed": false
     },
     {
@@ -21385,15 +21399,15 @@
     {
       "source": "rcmg/docs/architecture/mainstream-audit.json",
       "path": "docs/architecture/mainstream-audit.json",
-      "source_sha256": "3d8cc9759d5e8dd88967981d665b9e3a603e9810a017952290e2e8da5df89285",
-      "sha256": "3d8cc9759d5e8dd88967981d665b9e3a603e9810a017952290e2e8da5df89285",
+      "source_sha256": "dfd0af7476b0aa88ee8a3ea3c3f43a5d84c7920db723db2c851c84b813599dbe",
+      "sha256": "dfd0af7476b0aa88ee8a3ea3c3f43a5d84c7920db723db2c851c84b813599dbe",
       "transformed": false
     },
     {
       "source": "rcmg/docs/architecture/mainstream-audit.md",
       "path": "docs/architecture/mainstream-audit.md",
-      "source_sha256": "2d4352e122152595ced54309f61993fcb94cb6f88d719ad6a4c5a80d80c37843",
-      "sha256": "2d4352e122152595ced54309f61993fcb94cb6f88d719ad6a4c5a80d80c37843",
+      "source_sha256": "4fa3a65b7dde0ddbccc62cac37a1b7b4e91eaa26c53e77ea6edd59e89d8137ad",
+      "sha256": "4fa3a65b7dde0ddbccc62cac37a1b7b4e91eaa26c53e77ea6edd59e89d8137ad",
       "transformed": false
     },
     {
@@ -21420,8 +21434,8 @@
     {
       "source": "rcmg/docs/examples/catalog.json",
       "path": "docs/examples/catalog.json",
-      "source_sha256": "ac8c62303fb827daa3f5fcfea44c434421e44ac07f4fc80546155d31fbeb6ee5",
-      "sha256": "ac8c62303fb827daa3f5fcfea44c434421e44ac07f4fc80546155d31fbeb6ee5",
+      "source_sha256": "83323e177b9854794477650fe1cb91a6625ac1cf30029dfda9febcceb337a427",
+      "sha256": "83323e177b9854794477650fe1cb91a6625ac1cf30029dfda9febcceb337a427",
       "transformed": false
     },
     {
@@ -21485,6 +21499,13 @@
       "path": "docs/examples/evidence/physics-data-20261204.json",
       "source_sha256": "a884c488456a2b5ebe1263c589bd7093adbf0e502e31600dee164a4c3f5e876d",
       "sha256": "a884c488456a2b5ebe1263c589bd7093adbf0e502e31600dee164a4c3f5e876d",
+      "transformed": false
+    },
+    {
+      "source": "rcmg/docs/examples/evidence/polygon-arc-20261207.json",
+      "path": "docs/examples/evidence/polygon-arc-20261207.json",
+      "source_sha256": "864a19e09ee4551e1ee192319f9a903a7f75882254cfafd6204737a56d2542fb",
+      "sha256": "864a19e09ee4551e1ee192319f9a903a7f75882254cfafd6204737a56d2542fb",
       "transformed": false
     },
     {

@@ -13,7 +13,8 @@ export async function checkPolygonMaterial({page,url,catalog,run,returned,pixels
   const lab=page.locator(`[data-lab="${entry.id}"]`);
   const receipt=async()=>{await returned(lab);return JSON.parse(await lab.locator('.rcmg-result').textContent());};
   await run('材料域全部预设、孔/自交/空集、真实前后快照及复制JS/TS',async item=>{
-    const expected=[1.75,56,8,8,8,68,0,9,8.477192982456142,12.238596491228071,9,156,1232];let index=0;
+    const expected=[1.75,56,8,8,8,68,0,9,8.477192982456142,12.238596491228071,9,156,1232,
+      60*32*Math.sin(Math.PI/32)];let index=0;
     for(const name of Object.keys(entry.runtime.presets)) {
       await lab.locator('[data-preset]').filter({hasText:name}).click();
       const data=await receipt();assert.ok(Math.abs(data.output.summary.area_m2-expected[index])<1e-8);

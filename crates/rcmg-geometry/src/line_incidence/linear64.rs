@@ -1,5 +1,7 @@
 //! 原生f64直边关系；判号复用认证谓词，构造为f64舍入值而非精确坐标证书。
-use crate::{PredicateError, PredicateSign, certified_predicates::paired_orientations};
+use crate::{
+    PredicateError, PredicateSign, certified_predicates::paired_orientations, orient2d_sign,
+};
 use rcmg_core::XY;
 
 /// 两条闭线段的关系；参数是沿原端点方向的f64舍入值，范围`[0,1]`，不是精确参数证书。
@@ -43,6 +45,27 @@ pub fn intersect_segments_2d(
     }
     if a == b || c == d {
         return Err(PredicateError::UnsupportedDynamicRange);
+    }
+    // 相邻轮廓边最常见的是精确共享端点。此时只须认证另一端是否共线，
+    // 不需要构造四次展开式行列式及交点面积比；不能直接跳过共线重叠。
+    if let Some(point) = [a, b].into_iter().find(|p| *p == c || *p == d) {
+        let other = if c == point { d } else { c };
+        return if crate::orient2d_sign(coords(a), coords(b), coords(other))?.sign
+            == PredicateSign::Zero
+        {
+            collinear(first, second)
+        } else {
+            endpoint_hit(first, second, point)
+        };
+    }
+    // 成熟裁剪内核采用过滤式方向判定：明确同侧即可拒绝；
+    // 只有真正需要构造交点的候选才支付同尺度精确面积比的代价。
+    let side = [
+        orient2d_sign(coords(a), coords(b), coords(c))?,
+        orient2d_sign(coords(a), coords(b), coords(d))?,
+    ];
+    if side[0].sign != PredicateSign::Zero && side[0].sign == side[1].sign {
+        return Ok(Hit::Disjoint);
     }
     let ab = paired_orientations(coords(a), coords(b), coords(c), coords(d))?;
     let cd = paired_orientations(coords(c), coords(d), coords(a), coords(b))?;

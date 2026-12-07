@@ -1,9 +1,9 @@
 //! 按边两侧实际材料选择净边界；索引缩小采样与邻边距离候选。
-use super::{classify, index::EdgeIndex, types::*};
+use super::{arc, classify, index::EdgeIndex, types::*};
 use crate::BooleanOp;
 use alloc::vec::Vec;
 use rcmg_core::XY;
-use rcmg_geometry::{Point2, Polygon2, Segment2};
+use rcmg_geometry::{Point2, Segment2};
 
 fn distance(p: XY<f64>, a: XY<f64>, b: XY<f64>) -> f64 {
     Segment2::new(Point2::new(a.x, a.y), Point2::new(b.x, b.y))
@@ -12,16 +12,14 @@ fn distance(p: XY<f64>, a: XY<f64>, b: XY<f64>) -> f64 {
 pub(super) fn select(
     nodes: &[XY<f64>],
     atoms: Vec<Atom>,
-    a: &[Polygon2<f64>],
-    b: &[Polygon2<f64>],
+    edges: &[Edge],
+    index: &EdgeIndex,
     op: BooleanOp,
     work: &mut Work<impl FnMut(usize) -> bool>,
 ) -> Result<Vec<Atom>, PolygonError> {
     let mut output = Vec::new();
-    let index = EdgeIndex::new(atoms.iter().map(|e| (nodes[e.from], nodes[e.to])))?;
-    let a_index = classify::MaterialIndex::new(a)?;
-    let b_index = classify::MaterialIndex::new(b)?;
-    for (id, atom) in atoms.iter().enumerate() {
+    let counts = arc::classify(nodes.len(), &atoms, work, |id, work| {
+        let atom = &atoms[id];
         let (p, q) = (nodes[atom.from], nodes[atom.to]);
         let d = q - p;
         let length = rcmg_scalar::Root::hypot(d.x, d.y);
@@ -33,42 +31,41 @@ pub(super) fn select(
         ];
         for other_id in index.query(bounds, work)? {
             work.add(1)?;
-            if other_id == id {
+            let other = &edges[other_id];
+            work.add(atom.sources.len())?;
+            if atom.sources.iter().any(|source| {
+                (source.operand, source.contour, source.edge)
+                    == (
+                        other.source.operand,
+                        other.source.contour,
+                        other.source.edge,
+                    )
+            }) {
                 continue;
             }
-            let other = &atoms[other_id];
-            clearance = clearance.min(distance(mid, nodes[other.from], nodes[other.to]) * 0.25);
+            clearance = clearance.min(distance(mid, other.a, other.b) * 0.25);
         }
         if !clearance.is_finite() || clearance <= 0. {
             return Err(PolygonError::NumericResolution);
         }
         let n = XY::new(-d.y / length, d.x / length) * clearance;
-        let right_count = [
-            a_index.winding(mid - n, work)?,
-            b_index.winding(mid - n, work)?,
-        ];
+        let right_count = classify::material_winding(mid - n, edges, index, work)?;
         // 沿原有向边从右跨到左，绕数增加1；重合边累加各自来源，不能只按布尔值猜内外。
         let mut left_count = right_count;
-        for source in &atom.sources {
-            work.add(1)?;
-            let change = if source.parameters[1] > source.parameters[0] {
-                1
-            } else {
-                -1
-            };
-            let count = &mut left_count[source.operand as usize];
+        for (count, change) in left_count.iter_mut().zip(arc::increment(atom, work)?) {
             *count = count
                 .checked_add(change)
                 .ok_or(PolygonError::BudgetExceeded)?;
         }
         // 独立实际左侧定位核对传播，不以NonZero下“都为真”掩盖错误分割/次数差异。
-        let actual_left = [
-            a_index.winding(mid + n, work)?,
-            b_index.winding(mid + n, work)?,
-        ];
+        let actual_left = classify::material_winding(mid + n, edges, index, work)?;
         if left_count != actual_left {
             return Err(PolygonError::NumericResolution);
         }
+        Ok([left_count, right_count])
+    })?;
+    for (atom, [left_count, right_count]) in atoms.iter().zip(counts) {
+        work.add(1)?;
         let material = |counts: [i64; 2]| {
             let aa = classify::filled(counts[0], work.options.subject_fill);
             let bb = classify::filled(counts[1], work.options.clip_fill);

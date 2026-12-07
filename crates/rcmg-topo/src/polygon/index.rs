@@ -9,6 +9,7 @@ pub(super) struct EdgeIndex {
     axes: [IntervalTree<usize>; 2],
     ranges: [f64; 2],
     typical: [f64; 2],
+    upper_x: f64,
 }
 impl EdgeIndex {
     pub fn new(
@@ -34,15 +35,19 @@ impl EdgeIndex {
                 )
             }))
             .map_err(|_| PolygonError::NumericResolution)?;
-            Ok::<_, PolygonError>((tree, maximum - minimum, mean))
+            Ok::<_, PolygonError>((tree, maximum - minimum, mean, maximum))
         };
-        let (x, rx, mx) = axis(0)?;
-        let (y, ry, my) = axis(1)?;
+        let (x, rx, mx, upper_x) = axis(0)?;
+        let (y, ry, my, _) = axis(1)?;
         Ok(Self {
             axes: [x, y],
             ranges: [rx, ry],
             typical: [mx, my],
+            upper_x,
         })
+    }
+    pub fn upper_x(&self) -> f64 {
+        self.upper_x
     }
     pub fn query(
         &self,

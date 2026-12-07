@@ -45,6 +45,10 @@ assert_eq!(prepared.classify([1.0, 1.0]), ParameterFaceLocation::Inside);
 
 Boundary traversal adapts iOverlay's single-exit and nearest-direction strategy. RCMG keeps canonical data and source-edge lineage; the independent upstream float-to-integer engine is a differential reference, not a claim of exact f64 construction or equivalent cancellation/performance contracts. All four winding rules are explicit: even-odd, nonzero, positive and negative. Offsets remain a separate unfinished capability.
 
+后续材料分类沿已分割原子图的连续单出口链复用有向绕数，分叉与独立/嵌套分量继续实际定位；每边核对来源增量。求交、种子净空与两输入的绕数射线共用同一原边索引，避免重建四棵索引及重复边表。Geometry 原线段核先认证共享端点/共线及明确同侧，仅需要交点面积比时进入精确展开式。没有另造公共坐标或拓扑模型，预算/取消和原边参数不变。[有限验证和计时边界](https://github.com/yszhao91/rcmg/blob/HEAD/docs/examples/evidence/polygon-arc-20261207.json)；该两圆直边负载不能代表完整 CAD 或生产性能。
+
+Winding counts are reused along unbranched chains of the split graph, with independent seeds at junctions and disconnected or nested components. Every propagated edge validates its signed source increment. Intersection, seed clearance and material rays share one original-edge index. Certified endpoint/side filters avoid unnecessary exact determinant construction. This bounded straight-edge benchmark does not certify full CAD or production latency.
+
 - `BRepTopology` 的类型化 ID 属于对应对象存储；重建/压缩后须使用返回的映射，不能仅以旧 `FaceId` 当作跨编辑缓存身份。
 - 基础健康摘要及几何表示分类直接使用 `rcmg_topo::diagnostics`，原CAD转发入口已移除。[实现与规范报告](src/exact_brep/diagnostics.rs)复用原边使用索引；`declared_degenerate_edges`保留前序Owner明确标记的元数据，`degenerate_edges`报告未声明的疑似几何退化或非法参数。原生角参数不与世界长度门槛比较；该摘要不替代`validate_exact_brep`、完整曲线资格或实体材料审计。
 - `pcurve_domain::project_face_inner_boundaries`返回带原LoopId的面积孔/已声明退化点记录，材料域`holes`不承担完整拓扑身份表。[内边界归属](src/pcurve_domain/boundary_assignment.rs)由`assign_face_inner_boundaries`统一计算，保留点边界身份并拒绝跨界/容差带歧义；闭环、开放链和CAD印刻直接消费同一实现。原生UV投影复用Core逆矩阵，保非单位/斜交坐标轴，不改变世界m合同。

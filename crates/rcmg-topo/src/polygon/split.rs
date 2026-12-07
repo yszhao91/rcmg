@@ -4,6 +4,7 @@ use rcmg_geometry::line_incidence::{SegmentIntersection2, intersect_segments_2d}
 
 pub(super) fn run(
     edges: &mut [Edge],
+    index: &EdgeIndex,
     work: &mut Work<impl FnMut(usize) -> bool>,
 ) -> Result<(), PolygonError> {
     let mut cut_count = edges
@@ -11,7 +12,6 @@ pub(super) fn run(
         .checked_mul(2)
         .ok_or(PolygonError::BudgetExceeded)?;
     work.capacity(cut_count)?;
-    let index = EdgeIndex::new(edges.iter().map(|e| (e.a, e.b)))?;
     for i in 0..edges.len() {
         let e = &edges[i];
         let bounds = [

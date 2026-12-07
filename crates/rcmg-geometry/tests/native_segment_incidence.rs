@@ -68,3 +68,52 @@ fn collinear_overlap_preserves_author_endpoints_instead_of_reevaluating_rounded_
     };
     assert_eq!(second, [0., 1.]);
 }
+
+#[test]
+fn shared_endpoints_keep_parameter_direction_and_collinear_overlap() {
+    for scale in [1e-30, 1., 1e30] {
+        for reverse_a in [false, true] {
+            for reverse_b in [false, true] {
+                let mut a = segment([0., 0.], [4. * scale, 0.]);
+                let mut b = segment([4. * scale, 0.], [4. * scale, 3. * scale]);
+                if reverse_a {
+                    a.reverse();
+                }
+                if reverse_b {
+                    b.reverse();
+                }
+                assert_eq!(
+                    intersect_segments_2d(a, b).unwrap(),
+                    Hit::Point {
+                        point: XY::new(4. * scale, 0.),
+                        parameters: [
+                            if reverse_a { 0. } else { 1. },
+                            if reverse_b { 1. } else { 0. }
+                        ],
+                    }
+                );
+            }
+        }
+    }
+    // 共享端点也可能同时有正长度交叠，不能被快速路径误缩成单点。
+    assert!(matches!(
+        intersect_segments_2d(segment([0., 0.], [4., 0.]), segment([4., 0.], [1., 0.])),
+        Ok(Hit::Overlap {
+            first: [0.25, 1.],
+            second: [1., 0.],
+            ..
+        })
+    ));
+    assert_eq!(
+        intersect_segments_2d(segment([0., 0.], [4., 0.]), segment([4., 0.], [8., 0.])).unwrap(),
+        Hit::Point {
+            point: XY::new(4., 0.),
+            parameters: [1., 0.]
+        }
+    );
+    // 两段包围盒重叠，但另一段始终位于同侧，过滤只能返回已认证无交。
+    assert_eq!(
+        intersect_segments_2d(segment([0., 0.], [4., 4.]), segment([1., 2.], [1.5, 3.])).unwrap(),
+        Hit::Disjoint
+    );
+}

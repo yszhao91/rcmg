@@ -1,5 +1,5 @@
 //! 材料域公共准入与流水线；具体阶段各归一处。
-use super::{atoms, boundary, selection, split, types::*};
+use super::{atoms, boundary, index::EdgeIndex, selection, split, types::*};
 use crate::BooleanOp;
 use alloc::{vec, vec::Vec};
 use rcmg_core::XY;
@@ -99,9 +99,11 @@ pub fn polygon_boolean_with(
             }
         }
     }
-    split::run(&mut edges, &mut work)?;
+    // 原边几何在分割中不变，切点/来源另存；同一索引供求交、材料射线与种子净空复用。
+    let index = EdgeIndex::new(edges.iter().map(|e| (e.a, e.b)))?;
+    split::run(&mut edges, &index, &mut work)?;
     let (nodes, atoms) = atoms::build(&edges, &mut work)?;
-    let selected = selection::select(&nodes, atoms, &a, &b, operation, &mut work)?;
+    let selected = selection::select(&nodes, atoms, &edges, &index, operation, &mut work)?;
     let mut result = boundary::assemble(&nodes, selected, &mut work)?;
     for region in &mut result.regions {
         for ring in core::iter::once(&mut region.outer).chain(&mut region.holes) {

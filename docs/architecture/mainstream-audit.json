@@ -1665,7 +1665,7 @@
           "path": "crates/rcmg-geometry/src/angular_nearest.rs"
         }
       ],
-      "findings": "直边f64多轮廓并/交/差/XOR与正规化已实现，含孔/自交/共边/点接触及原边参数；数值未决显式失败，不等于连续曲线BRep或性能达标",
+      "findings": "直边f64多轮廓并/交/差/XOR与正规化已实现，含孔/自交/共边/点接触及原边参数；数值未决显式失败，不等于连续曲线BRep或性能达标；后续连续链/共享索引切片在限定两圆4096点负载中配对中位约25ms，整体性能仍开放，见polygon-arc-20261207示例原件",
       "implementation_verification": "bounded_native_wasm_host_browser_oracles_verified",
       "native": "verified_bounded_cases",
       "wasm": "same_kernel_showcase_verified",
