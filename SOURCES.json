@@ -1,7 +1,7 @@
 {
   "source_state": "committed",
-  "source_commit": "79760e1e84018f8035eb393bad41479129077247",
-  "base_commit": "79760e1e84018f8035eb393bad41479129077247",
+  "source_commit": "716fe46fe25994ab6ba301e58fd0089f7b254882",
+  "base_commit": "716fe46fe25994ab6ba301e58fd0089f7b254882",
   "recipe": {
     "inputs": [
       {
@@ -397,7 +397,7 @@
     "rcmg-topo",
     "rcmg-traits"
   ],
-  "files": 3124,
+  "files": 3127,
   "resources": [
     {
       "source": "rcmg/crates/rcmg-algo/tests/boolean_material_contract.rs",
@@ -21427,8 +21427,8 @@
     {
       "source": "rcmg/docs/.vitepress/components/three_view.mjs",
       "path": "docs/.vitepress/components/three_view.mjs",
-      "source_sha256": "6cf30d306b38ab53004373f6bdc65fd707264e6ae801d8cfa1ce742780eece63",
-      "sha256": "6cf30d306b38ab53004373f6bdc65fd707264e6ae801d8cfa1ce742780eece63",
+      "source_sha256": "c48743c1529da5858a70883f068d70ca3bf3a8d71d5a1c412fe316acf74fb61d",
+      "sha256": "c48743c1529da5858a70883f068d70ca3bf3a8d71d5a1c412fe316acf74fb61d",
       "transformed": false
     },
     {
@@ -21467,6 +21467,13 @@
       "transformed": false
     },
     {
+      "source": "rcmg/docs/.vitepress/hydration_navigation.mjs",
+      "path": "docs/.vitepress/hydration_navigation.mjs",
+      "source_sha256": "114030f146ed1796958f4a539bc66fb1bd8463f74422dbf7e64c4e6b65b0cb69",
+      "sha256": "114030f146ed1796958f4a539bc66fb1bd8463f74422dbf7e64c4e6b65b0cb69",
+      "transformed": false
+    },
+    {
       "source": "rcmg/docs/.vitepress/npm_notices.mjs",
       "path": "docs/.vitepress/npm_notices.mjs",
       "source_sha256": "637e2e8980ccadb9a1ea6031644eb14ca7007090075b3eea8dd501c17d6ec2ed",
@@ -21497,8 +21504,8 @@
     {
       "source": "rcmg/docs/.vitepress/tests/browser.mjs",
       "path": "docs/.vitepress/tests/browser.mjs",
-      "source_sha256": "47a5dca1e9a07481bad79aedb76382521f4568085217eddcc845f6350496d0bf",
-      "sha256": "47a5dca1e9a07481bad79aedb76382521f4568085217eddcc845f6350496d0bf",
+      "source_sha256": "b31155da71858cc3b7b42b634b856882386624fbccb82dfbfc7cd0f46d4b56b0",
+      "sha256": "b31155da71858cc3b7b42b634b856882386624fbccb82dfbfc7cd0f46d4b56b0",
       "transformed": false
     },
     {
@@ -21516,10 +21523,17 @@
       "transformed": false
     },
     {
+      "source": "rcmg/docs/.vitepress/tests/browser_hydration.mjs",
+      "path": "docs/.vitepress/tests/browser_hydration.mjs",
+      "source_sha256": "ab9652b3f03891ee2b9b3b190bc424f50bada980fa03321b4a6223321aa0e391",
+      "sha256": "ab9652b3f03891ee2b9b3b190bc424f50bada980fa03321b4a6223321aa0e391",
+      "transformed": false
+    },
+    {
       "source": "rcmg/docs/.vitepress/tests/browser_independent.mjs",
       "path": "docs/.vitepress/tests/browser_independent.mjs",
-      "source_sha256": "f56e1dab1938edc8e172877382e4a88030126c049bf25cb58f4e8185f76fec5c",
-      "sha256": "f56e1dab1938edc8e172877382e4a88030126c049bf25cb58f4e8185f76fec5c",
+      "source_sha256": "f6a7ad9c1eac1e44783501a6c0392f59ee5951e32835eb45790fd7d2e66683a2",
+      "sha256": "f6a7ad9c1eac1e44783501a6c0392f59ee5951e32835eb45790fd7d2e66683a2",
       "transformed": false
     },
     {
@@ -21576,6 +21590,13 @@
       "path": "docs/.vitepress/tests/example_routes.test.mjs",
       "source_sha256": "4e297b1e741267b4504938d9471a6eed8f9ebeb7b0c509d4b5fbdbb2ed7c0149",
       "sha256": "4e297b1e741267b4504938d9471a6eed8f9ebeb7b0c509d4b5fbdbb2ed7c0149",
+      "transformed": false
+    },
+    {
+      "source": "rcmg/docs/.vitepress/tests/hydration_navigation.test.mjs",
+      "path": "docs/.vitepress/tests/hydration_navigation.test.mjs",
+      "source_sha256": "bd3c1401e3b68dd78a6541c4967a2b589c9df4a868131651c43f0ffbe366d14e",
+      "sha256": "bd3c1401e3b68dd78a6541c4967a2b589c9df4a868131651c43f0ffbe366d14e",
       "transformed": false
     },
     {
@@ -21644,8 +21665,8 @@
     {
       "source": "rcmg/docs/.vitepress/theme/index.js",
       "path": "docs/.vitepress/theme/index.js",
-      "source_sha256": "8caf4e735adf77f3215a208bcfa947cc838e9357b4d05de5ad8015fce0651aed",
-      "sha256": "8caf4e735adf77f3215a208bcfa947cc838e9357b4d05de5ad8015fce0651aed",
+      "source_sha256": "060d97812d0ab4f2f38cca699136f3957a07ff0c0192f5bd922e8648d5b46560",
+      "sha256": "060d97812d0ab4f2f38cca699136f3957a07ff0c0192f5bd922e8648d5b46560",
       "transformed": false
     },
     {

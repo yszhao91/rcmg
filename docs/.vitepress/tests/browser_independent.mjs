@@ -24,13 +24,16 @@ export async function checkIndependent({page,url,catalog,run,returned,pixels,out
  });
  await run('所有独立入口与情形页面均有自身SSR身份，页面数量不算算法数量',async item=>{
   item.routes=[];item.artifacts=[];
-  for(const entry of catalog.examples){for(const scenario of [undefined,...scenarios(entry)]){
+  const targets=catalog.examples.flatMap(entry=>[undefined,...scenarios(entry)].map(scenario=>({entry,scenario})));
+  async function check({entry,scenario}){
    const path=examplePath(entry,scenario),response=await page.request.get(route(path),{timeout:120000});assert.equal(response.status(),200,path);
    const html=await response.text();assert.ok(html.includes(`data-example-page="${entry.id}"`),path);
    assert.ok(scenario?html.includes(`data-input-scenario="${scenario.id}"`):/\sdata-input-scenario(?:=""|(?=\s|>))/.test(html),path);item.routes.push(path);
    const expected=await readFile(resolve(directory,path.slice(1)));const sha=b=>createHash('sha256').update(b).digest('hex');
    assert.equal(sha(await response.body()),sha(expected),path+' must match this site build');item.artifacts.push({path,bytes:expected.length,sha256:sha(expected)});
-  }}
+  }
+  // 独立HTTP/文件核对共用同一快照，有限并发避免把网络等待串成几分钟。
+  for(let i=0;i<targets.length;i+=8)await Promise.all(targets.slice(i,i+8).map(check));
   assert.equal(new Set(item.routes).size,item.routes.length);
  });
  await run('每个交互入口或情形独立运行，只有本例参数和一个画布',async item=>{

@@ -1,6 +1,7 @@
 import {checkInterface} from './browser_interface.mjs';
 import {checkIndependent} from './browser_independent.mjs';
 import {checkCylinderSeam} from './browser_seam.mjs';
+import {checkHydrationNavigation} from './browser_hydration.mjs';
 import {checkClarity,checkDirectory} from './browser_clarity.mjs';
 import {selectExample,openFilters,choosePreset,presetOptions} from './browser_select.mjs';
 // 真实浏览器核对 Vue 文档组件与同一 WASM；运行工具路径由调用者显式提供。
@@ -25,7 +26,7 @@ await mkdir(output, { recursive: true });
 await writeFile(resolve(output,'runner.mjs'),await readFile(fileURLToPath(import.meta.url)));
 await writeFile(resolve(output,'browser_showcase.mjs'),await readFile(new URL('./browser_showcase.mjs',import.meta.url)));
 await writeFile(resolve(output,'browser_geometry.mjs'),await readFile(new URL('./browser_geometry.mjs',import.meta.url)));
-for(const file of ['browser_clarity.mjs','browser_select.mjs','browser_interface.mjs','browser_independent.mjs','browser_seam.mjs']) await writeFile(resolve(output,file),await readFile(new URL('./'+file,import.meta.url)));
+for(const file of ['browser_clarity.mjs','browser_select.mjs','browser_interface.mjs','browser_independent.mjs','browser_seam.mjs','browser_hydration.mjs']) await writeFile(resolve(output,file),await readFile(new URL('./'+file,import.meta.url)));
 const directory = args['site-directory'] ? resolve(args['site-directory']) : resolve(here, 'dist');
 await writeFile(resolve(output,'browser_polygon.mjs'),await readFile(new URL('./browser_polygon.mjs',import.meta.url)));
 await writeFile(resolve(output,'browser_offset.mjs'),await readFile(new URL('./browser_offset.mjs',import.meta.url)));
@@ -54,7 +55,7 @@ const browser = await chromium.launch({ executablePath: resolve(args.browser), h
 const page = await browser.newPage({ viewport: { width: 1400, height: 1000 } });
 await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
 const entryIds={segments:'web_segment_pair',polygons:'web_polygon',transform:'web-transform',bezier:'web-bezier',bvh:'web-bvh',roots:'web-roots'};
-const report = { url, framework: 'vitepress@1.6.4', runtime: 'real_browser_wasm', status: 'running', cases: [], errors: [],
+const report = { url, framework: 'vitepress@1.6.4', runtime: 'real_browser_wasm', status: 'running', cases: [], errors: [], warnings:[],
   request_failures: requestFailures,
   limitations: [args.url ? '本机 Chrome 访问指定公开站点；不代表全部浏览器或全部算法覆盖' : '仅本地 Chrome；不代表公网或全部算法覆盖', '输入非法/预算负控使用页面错误状态，不吞正常错误'] };
 report.artifacts = [];
@@ -78,7 +79,7 @@ for (const path of ['index.html', 'labs.html', 'catalog.html', 'docs/examples/ca
   throw error;
 }
 page.on('pageerror', error => report.errors.push(String(error)));
-page.on('console', message => { if (message.type() === 'error') report.errors.push({ message: message.text(), location: message.location() }); });
+page.on('console', message => { const row={message:message.text(),location:message.location(),page:page.url()};if(message.type()==='error')report.errors.push(row);else if(message.type()==='warning')report.warnings.push(row); });
 page.on('response', response => { if (response.status() >= 400) report.errors.push(`${response.status()} ${response.url()}`); });
 
 async function run(name, work) {
@@ -95,9 +96,10 @@ async function returned(lab) { await page.waitForFunction(id =>
   document.querySelector(`[data-lab="${id}"]`)?.dataset.state === 'returned'
     && document.querySelector(`[data-lab="${id}"]`)?.getAttribute('aria-busy') === 'false', await lab.getAttribute('data-lab')); await lab.getByRole('tab',{name:'预览 / Preview',exact:true}).click();await lab.locator('.rcmg-visual[data-preview-state=ready]').waitFor(); }
 try {
-  if(args.checks==='seam') {await checkCylinderSeam({page,url,run,returned,catalog,pixels,output});}
+  if(args.checks==='hydration') {await checkHydrationNavigation({page,url,run,returned});}
+  else if(args.checks==='seam') {await checkCylinderSeam({page,url,run,returned,catalog,pixels,output});}
   else if(args.checks==='independent') {await checkIndependent({page,url,run,returned,catalog,pixels,output,directory});await checkCylinderSeam({page,url,run,returned,catalog,pixels,output});}
-  else if(args.checks==='independent-delivery') {await checkIndependent({page,url,run,returned,catalog,pixels,output,directory,delivery:true});await checkCylinderSeam({page,url,run,returned,catalog,pixels,output});}
+  else if(args.checks==='independent-delivery') {await checkHydrationNavigation({page,url,run,returned});await checkIndependent({page,url,run,returned,catalog,pixels,output,directory,delivery:true});await checkCylinderSeam({page,url,run,returned,catalog,pixels,output});}
   else if(args.checks==='navigation') {await checkDirectory({page,url,run,returned,catalog});}
   else if(args.checks==='polygon') {await checkPolygonMaterial({page,url,catalog,run,returned,pixels,output,directory});}
   else if(args.checks==='offset') {await checkPolygonOffset({page,url,catalog,run,returned,pixels,output,directory});}
@@ -273,7 +275,7 @@ try {
   await checkShowcase({ page, url, catalog, run, returned, pixels, output, directory });
   await checkGeometry({page,url,run,returned,pixels,output});
   }
-  assert.deepEqual(report.errors, []); report.status = 'passed';
+  assert.deepEqual(report.errors, []);assert.ok(!report.warnings.some(w=>/Hydration|PCFSoftShadowMap/.test(w.message))); report.status = 'passed';
 } catch (error) { report.status = 'failed'; report.error = String(error.stack || error); process.exitCode = 1; }
 finally {
   await writeFile(resolve(output, 'browser.json'), JSON.stringify(report, null, 2) + '\n', 'utf8');

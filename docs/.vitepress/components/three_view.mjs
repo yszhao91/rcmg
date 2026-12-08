@@ -1,6 +1,6 @@
 // Three.js文档展示层；只读取原回执，坐标、法线和参考网格均不写回算法。
 import {Scene,Color,PerspectiveCamera,OrthographicCamera,WebGLRenderer,BufferGeometry,Float32BufferAttribute,
- Points,PointsMaterial,Box3,Box3Helper,Vector3,MOUSE,ACESFilmicToneMapping,SRGBColorSpace,PCFSoftShadowMap} from 'three';
+ Points,PointsMaterial,Box3,Box3Helper,Vector3,MOUSE,ACESFilmicToneMapping,SRGBColorSpace,PCFShadowMap} from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {Line2} from 'three/addons/lines/Line2.js';
 import {LineGeometry} from 'three/addons/lines/LineGeometry.js';
@@ -14,7 +14,7 @@ export function createThreeView(canvas,host,upAxis='y',viewFrame,onFrame){
  let camera=perspective;
  const renderer=new WebGLRenderer({canvas,antialias:true,preserveDrawingBuffer:true});
  renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));renderer.outputColorSpace=SRGBColorSpace;
- renderer.toneMapping=ACESFilmicToneMapping;renderer.toneMappingExposure=1;renderer.shadowMap.type=PCFSoftShadowMap;
+ renderer.toneMapping=ACESFilmicToneMapping;renderer.toneMappingExposure=1;renderer.shadowMap.type=PCFShadowMap;
  let controls=new OrbitControls(camera,canvas);controls.enableDamping=false;
  let disposed=false,dimension=3,center=new Vector3(),radius=1,extent=new Box3();
  let anchor,identity,revision,lastArgs,environmentTarget;
