@@ -87,6 +87,22 @@ pub fn run(kind: &str, v: &Value) -> Result<Output, String> {
         };
         let receipt = json!({"strategy":format!("{:?}",result.strategy),"solids":result.topology.solids.len(),"shells":result.topology.shells.len(),"faces":result.topology.faces.len(),"edges":result.topology.edges.len(),"volume_m3":volume,"audit_present":result.audit.is_some(),"face_sources":result.face_sources.iter().map(|sources|sources.iter().map(|s|json!({"operand":format!("{:?}",s.operand),"face":s.face.0})).collect::<Vec<_>>()).collect::<Vec<_>>()});
         let scene = brep_scene(&result.topology)?;
+        let mut receipt = receipt;
+        receipt["cylindrical_faces"] = json!(
+            result
+                .topology
+                .faces
+                .iter()
+                .filter(|face| matches!(face.surface, rcmg_topo::SurfaceGeometry::Cylinder(_)))
+                .count()
+        );
+        receipt["periodic_parameter_seams"] = json!(
+            scene
+                .lines
+                .iter()
+                .filter(|line| line.parameter_seam)
+                .count()
+        );
         frames.push(Frame {
             title: format!("布尔步骤 {} / Boolean step {}", i + 1, i + 1),
             summary: receipt.clone(),

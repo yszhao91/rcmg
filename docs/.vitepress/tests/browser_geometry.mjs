@@ -5,7 +5,7 @@ import {resolve} from 'node:path';
 export async function checkGeometry(context){
   const {page,url,run,returned,pixels,output}=context;
   await run('几何约束分组、前后快照与诊断不改变原回执',async item=>{
-    await page.goto(url+'labs.html');
+    await page.goto(url+'labs.html?debug=1');
     await openFilters(page);
     const focus=page.getByLabel('重点示例 / Focus',{exact:false});
     await focus.selectOption('constraint-curves');
@@ -56,7 +56,7 @@ export async function checkGeometry(context){
 
 export async function checkSplineProjection({page,url,run,returned,pixels,output}) {
   await run('复杂样条反求参数实际执行AD/Hessian，控件与种子可重放',async item=>{
-    await page.goto(url+'labs.html');await selectExample(page,'showcase-constraint-point-on-curve');
+    await page.goto(url+'labs.html?debug=1');await selectExample(page,'showcase-constraint-point-on-curve');
     const lab=page.locator('[data-lab="showcase-constraint-point-on-curve"]');await returned(lab);
     const receipt=async()=>{await returned(lab);return JSON.parse(await lab.locator('.rcmg-result').textContent());};
     item.presets=[];

@@ -22,7 +22,7 @@ export default defineConfig({
     search: { provider: 'local' },
     nav: [
       { text: '文档导航', link: '/start' }, { text: '入门', link: '/' }, { text: '模块', link: '/modules' },
-      { text: '示例目录', link: '/examples' }, { text: '在线实验', link: '/labs' },
+      { text: '单项算法', link: '/examples' }, { text: '综合流程', link: '/workflows' },
       { text: '能力与缺口', link: '/capabilities' },
       { text: 'Rust API', link: '/api/rcmg/index.html', target: '_self' },
     ],

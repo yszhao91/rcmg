@@ -62,9 +62,10 @@ impl Interval64 {
     pub fn width(self) -> f64 {
         self.upper - self.lower
     }
-    /// 避免同号大数溢出的中点。
+    /// 有限端点时中点保持在原区间内，避免大数溢出与次正规数先除二造成的下溢。
+    /// 对向无穷的中点按IEEE返回NaN；不把无界区间伪装成有限中心。
     pub fn midpoint(self) -> f64 {
-        self.lower * 0.5 + self.upper * 0.5
+        self.lower.midpoint(self.upper)
     }
     /// 两区间的最小包络。
     pub fn hull(self, other: Self) -> Self {

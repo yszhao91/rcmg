@@ -9,6 +9,9 @@ pub struct Path {
     /// 原Owner已证的共面分片边；保留原线，仅允许显示策略切换。
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub surface_partition: bool,
+    /// 原Topo确认的周期参数接缝；保留原边槽位，只在实体棱线呈现中默认不绘制。
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub parameter_seam: bool,
 }
 #[derive(Clone, Serialize)]
 pub struct Label {
@@ -71,6 +74,7 @@ pub fn line(points: Vec<Point>, color: &'static str) -> Path {
         points,
         color,
         surface_partition: false,
+        parameter_seam: false,
     }
 }
 pub fn number(v: &Value, name: &str, low: f64, high: f64) -> Result<f64, String> {

@@ -13,7 +13,7 @@ const structured=computed(()=>Object.fromEntries(Object.entries(props.input).fil
 <template>
  <aside class="lab-parameters" aria-label="调节参数">
   <form novalidate @submit.prevent="emit('run')"><div class="parameter-heading"><h3>调节参数</h3><label><input type="checkbox" :checked="automatic" @change="emit('automatic',$event.target.checked)" />自动更新</label></div>
-  <label class="preset-choice">示例预设<select aria-label="示例预设 / Preset" :value="presetName" :disabled="!ready" @change="emit('preset',$event.target.value)">
+  <label v-if="!experiment.scenario||Object.keys(experiment.presets).length>1" class="preset-choice">示例预设<select aria-label="示例预设 / Preset" :value="presetName" :disabled="!ready" @change="emit('preset',$event.target.value)">
    <option v-for="(_,name) in experiment.presets" :key="name" :value="name">{{name}}</option></select></label>
   <div class="primary-parameters">
    <ParameterField v-for="control in primary.slice(0,6)" :key="control.key" :control="control" :value="input[control.key]" :path="[control.key]" @edit="(...args)=>emit('edit',...args)" @invalid="p=>emit('invalid',p)" />

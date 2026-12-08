@@ -106,9 +106,11 @@ impl EdgeIndex {
         let mut out = Vec::new();
         for id in candidates {
             work.add(1)?;
-            let range = self.axes[other]
-                .interval(&id)
+            // 两轴均以原enumerate顺序构建，边ID就是构建序号；直接借原条目，避免热查询逐项BTreeMap查找。
+            let (stored_id, range) = self.axes[other]
+                .entry(id)
                 .ok_or(PolygonError::InvalidTopology)?;
+            debug_assert_eq!(*stored_id, id);
             if range.lower() <= bounds[other][1] && range.upper() >= bounds[other][0] {
                 out.push(id);
             }

@@ -2,6 +2,9 @@
 import {constraintObservations} from './constraint_guides.mjs';
 const guide = (question, observe, experiment) => ({ question, observe, experiment });
 const specific = {
+  'interval-midpoint':guide('有限闭区间的中点会跑到区间外吗？ / Finite interval midpoint',
+    '蓝线和端点表示原区间，绿点是Scalar原核中点。检查inside和f64位模式；最小正数的单点中点不能变成0，极大值也不应溢出。',
+    '分别打开次正规单点、同号极大值和跨符号区间，修改端点或按种子生成同类输入。该数值合同直接支撑参数域索引和几何运算。'),
   'polygon-offset':guide('轮廓外扩、内缩，与线条加宽有什么不同？ / Offset or stroke?',
     '输入步骤蓝线是原材料/路径；结果步骤默认灰色叠加原轮廓，绿外环、红孔及填色是Rust净结果。正偏移外扩并缩孔，负偏移内缩并扩孔；线笔划用正半宽。构造步骤的橙色有向轮廓尚未裁剪，不能当作最后结果。圆连接按m弦高离散，不是解析BRep。',
     '比较孔消失、内缩分裂、外扩合并、自交及空集预设；切换四种连接和三种端帽，修改JSON路径并按种子重放。回执保留生成片到原路径、净边到生成片/原材料的来源链。'),
@@ -86,7 +89,7 @@ const names = { normalized_residual:'归一残差 / Residual', residual:'残差 
   vertices:'顶点 / Vertices', edges:'边 / Edges', area_m2:'面积 m² / Area', converged:'收敛 / Converged' };
 Object.assign(names,{trapezoid:'梯形积分 / Trapezoid',simpson:'Simpson 积分',gauss5:'Gauss 5 积分',analytic:'解析积分 / Analytic',
   trapezoid_error:'梯形绝对误差 / Trapezoid error',simpson_error:'Simpson 绝对误差',gauss5_error:'Gauss 绝对误差',intervals:'分区数 / Intervals'});
-Object.assign(names,{regions:'材料区域 / Regions',holes:'孔 / Holes',input_vertices:'输入点 / Input vertices',
+Object.assign(names,{midpoint:'中点 / Midpoint',inside:'位于区间内 / Inside',midpoint_bits_hex:'f64位模式 / Bits',regions:'材料区域 / Regions',holes:'孔 / Holes',input_vertices:'输入点 / Input vertices',
   output_vertices:'结果点 / Output vertices',work_units:'工作数 / Work',operation:'操作 / Operation',fill_rule:'填充规则 / Fill rule'});
 export function resultFacts(summary) {
   if (!summary) return [];

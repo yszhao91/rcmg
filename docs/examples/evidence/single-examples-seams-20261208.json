@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "status": "local_verified",
+  "date": "2026-12-08",
+  "scope": "Independent examples, finite Interval64 midpoint, interval-tree organization and certified cylindrical parameter seam display; not complete library or production performance certification",
+  "native_tests": {
+    "owners-final": {
+      "suites": 39,
+      "passed": 567,
+      "failed": 0,
+      "ignored": 2
+    },
+    "showcase-tests-final": {
+      "suites": 24,
+      "passed": 78,
+      "failed": 0,
+      "ignored": 0
+    },
+    "cad-periodic": {
+      "suites": 1,
+      "passed": 1,
+      "failed": 0,
+      "ignored": 0
+    }
+  },
+  "node_contracts": 25,
+  "runtime": {
+    "showcase_cases": 122,
+    "presets": 269,
+    "generated_native_wasm_inputs": 976
+  },
+  "browser": {
+    "unique_groups": 6,
+    "independent_HTML_routes": 358,
+    "interactive_leaf_pages": 275,
+    "actual_copied_JS": 275,
+    "strict_TS": 275,
+    "unexpected_errors": 0,
+    "mobile_width_px": 390,
+    "delivery_driver_local_samples": 28
+  },
+  "cylinder": {
+    "native_faces": 7,
+    "cylindrical_wall_faces": 1,
+    "original_edges": 15,
+    "visible_default_edges": 14,
+    "diagnostic_edges": 15,
+    "periodic_parameter_seams": 1,
+    "circular_rims_retained": 2,
+    "original_topology_retained": true
+  },
+  "private_evidence": {
+    "repository": "Xor private",
+    "path": "process/reviews/evidence/single-examples-seams-20261208/local.json",
+    "archive_sha256": "5e2cb74feb40afa01bbcfe201b714868c9c5544dda81616b54613185bfb79b5e"
+  },
+  "publication": "Not asserted by this pre-publication snapshot; verify the committed source and actual deployment separately."
+}

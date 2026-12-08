@@ -65,6 +65,7 @@ fn snapshot(
 ) -> Result<Scene, String> {
     let options = TessellationOptions::default();
     let partitions = classify_partitions.then(|| topology.planar_partition_edges());
+    let seams = classify_partitions.then(|| topology.periodic_seam_edges());
     let mesh = tessellate_brep(topology, options).map_err(|e| format!("BRep display: {e:?}"))?;
     let triangles = mesh
         .triangles
@@ -77,6 +78,7 @@ fn snapshot(
                 .map(|p| {
                     let mut path = line(p.into_iter().map(xyz).collect(), "#285ed0");
                     path.surface_partition = partitions.as_ref().is_some_and(|mask| mask[i]);
+                    path.parameter_seam = seams.as_ref().is_some_and(|mask| mask[i]);
                     path
                 })
                 .map_err(|e| format!("BRep edge display: {e:?}"))

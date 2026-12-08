@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "title": "RCMG 示例与数据/算法入口目录",
-  "updated": "2026-12-05",
+  "updated": "2026-12-08",
   "roots": {
     "rcmg": "独立 RCMG 根；Xor 源树为 rcmg/",
     "xor": "Xor 源树根，仅 --layout xor 访问；standalone 只将 examples/oss-rcmg-* 映射到包内同路径，验收原件标 recorded_external"
@@ -139,7 +139,8 @@
       "algorithm_entrypoints": "通用复数、区间向外算术、polynomial 求根与认证数值",
       "example_ids": [
         "web-roots",
-        "showcase-interval-arithmetic"
+        "showcase-interval-arithmetic",
+        "showcase-interval-midpoint"
       ],
       "gap": "仅所列入口的有限合同；源码/原生/WASM/网页验收分别记录，不表示该库全部算法已展示。",
       "scope": "代表性公开入口导航，不是逐函数能力认证或完整性声明"
@@ -2235,7 +2236,17 @@
         "numerics/linalg/struct.LUDecomposition3.html",
         "numerics/linalg/lu/struct.LUDecomposition3.html"
       ],
-      "navigation_group": "numerics"
+      "navigation_group": "numerics",
+      "input_scenarios": [
+        {
+          "id": "spd",
+          "preset": "SPD"
+        },
+        {
+          "id": "diagonal",
+          "preset": "Diagonal"
+        }
+      ]
     },
     {
       "id": "showcase-integration",
@@ -2355,7 +2366,17 @@
         "numerics/calculus/integrate/fn.trapezoidal.html",
         "numerics/calculus/fn.trapezoidal.html"
       ],
-      "navigation_group": "numerics"
+      "navigation_group": "numerics",
+      "input_scenarios": [
+        {
+          "id": "unit-interval",
+          "preset": "Unit interval"
+        },
+        {
+          "id": "across-zero",
+          "preset": "Across zero"
+        }
+      ]
     },
     {
       "id": "showcase-normal-distribution",
@@ -2472,7 +2493,17 @@
       "rustdoc_paths": [
         "numerics/stats/struct.Normal.html"
       ],
-      "navigation_group": "numerics"
+      "navigation_group": "numerics",
+      "input_scenarios": [
+        {
+          "id": "standard",
+          "preset": "Standard"
+        },
+        {
+          "id": "shifted",
+          "preset": "Shifted"
+        }
+      ]
     },
     {
       "id": "showcase-tensor-matmul",
@@ -2609,7 +2640,17 @@
       "rustdoc_paths": [
         "numerics/tensor/struct.Tensor.html"
       ],
-      "navigation_group": "numerics"
+      "navigation_group": "numerics",
+      "input_scenarios": [
+        {
+          "id": "matrix-product",
+          "preset": "Matrix product"
+        },
+        {
+          "id": "identity",
+          "preset": "Identity"
+        }
+      ]
     },
     {
       "id": "showcase-optimization",
@@ -2747,7 +2788,17 @@
         "numerics/optimization/struct.GradientDescent.html",
         "numerics/optimization/gradient_descent/struct.GradientDescent.html"
       ],
-      "navigation_group": "numerics"
+      "navigation_group": "numerics",
+      "input_scenarios": [
+        {
+          "id": "origin",
+          "preset": "Origin"
+        },
+        {
+          "id": "moved-target",
+          "preset": "Moved target"
+        }
+      ]
     },
     {
       "id": "showcase-bounded-lcp",
@@ -2881,7 +2932,21 @@
         "algorithmic/constraints/complementarity/fn.solve_bounded_lcp.html",
         "algorithmic/constraints/fn.solve_bounded_lcp.html"
       ],
-      "navigation_group": "constraints"
+      "navigation_group": "constraints",
+      "input_scenarios": [
+        {
+          "id": "converged",
+          "preset": "Converged"
+        },
+        {
+          "id": "active-limits",
+          "preset": "Active limits"
+        },
+        {
+          "id": "iteration-limit",
+          "preset": "Iteration limit"
+        }
+      ]
     },
     {
       "id": "showcase-sat-collision",
@@ -3005,7 +3070,17 @@
         "algorithmic/collision/struct.SAT.html",
         "algorithmic/collision/sat/struct.SAT.html"
       ],
-      "navigation_group": "queries"
+      "navigation_group": "queries",
+      "input_scenarios": [
+        {
+          "id": "overlap",
+          "preset": "Overlap"
+        },
+        {
+          "id": "separated",
+          "preset": "Separated"
+        }
+      ]
     },
     {
       "id": "showcase-solid-boolean",
@@ -3152,7 +3227,25 @@
         "algorithmic/generic/boolean/struct.BooleanEngine.html",
         "algorithmic/generic/boolean/engine/struct.BooleanEngine.html"
       ],
-      "navigation_group": "modeling"
+      "navigation_group": "modeling",
+      "input_scenarios": [
+        {
+          "id": "union",
+          "preset": "union"
+        },
+        {
+          "id": "intersection",
+          "preset": "intersection"
+        },
+        {
+          "id": "difference",
+          "preset": "difference"
+        },
+        {
+          "id": "xor",
+          "preset": "xor"
+        }
+      ]
     },
     {
       "id": "showcase-noise-field",
@@ -3271,7 +3364,17 @@
       "rustdoc_paths": [
         "domain/game/procgen/struct.PerlinNoise.html"
       ],
-      "navigation_group": "domains"
+      "navigation_group": "domains",
+      "input_scenarios": [
+        {
+          "id": "broad-features",
+          "preset": "Broad features"
+        },
+        {
+          "id": "fine-features",
+          "preset": "Fine features"
+        }
+      ]
     },
     {
       "id": "showcase-noise-texture",
@@ -3399,7 +3502,17 @@
           "path": "crates/rcmg-game/src/noise_texture/types.rs"
         }
       ],
-      "navigation_group": "domains"
+      "navigation_group": "domains",
+      "input_scenarios": [
+        {
+          "id": "broad-features",
+          "preset": "Broad features"
+        },
+        {
+          "id": "fine-features",
+          "preset": "Fine features"
+        }
+      ]
     },
     {
       "id": "showcase-ray-batch",
@@ -3537,7 +3650,21 @@
           "path": "crates/rcmg-geometry/src/ray_query/intersections.rs"
         }
       ],
-      "navigation_group": "queries"
+      "navigation_group": "queries",
+      "input_scenarios": [
+        {
+          "id": "equal-distance-tie",
+          "preset": "Equal-distance tie"
+        },
+        {
+          "id": "different-scales",
+          "preset": "Different scales"
+        },
+        {
+          "id": "origin-signed-zero-tie",
+          "preset": "Origin signed-zero tie"
+        }
+      ]
     },
     {
       "id": "showcase-polyline-stationing",
@@ -3679,7 +3806,17 @@
           "path": "crates/rcmg-curve/src/polyline/sample.rs"
         }
       ],
-      "navigation_group": "curves"
+      "navigation_group": "curves",
+      "input_scenarios": [
+        {
+          "id": "bent-path",
+          "preset": "Bent path"
+        },
+        {
+          "id": "spatial-slope",
+          "preset": "Spatial slope"
+        }
+      ]
     },
     {
       "id": "showcase-graph-path",
@@ -3806,7 +3943,17 @@
       "rustdoc_paths": [
         "core/graph/dijkstra/fn.shortest_paths.html"
       ],
-      "navigation_group": "data"
+      "navigation_group": "data",
+      "input_scenarios": [
+        {
+          "id": "upper-route",
+          "preset": "Upper route"
+        },
+        {
+          "id": "lower-route",
+          "preset": "Lower route"
+        }
+      ]
     },
     {
       "id": "showcase-loop-subdivision",
@@ -3923,7 +4070,17 @@
         "geometry/mesh/fn.subdivide_loop_triangles.html",
         "geometry/mesh/subdivision/fn.subdivide_loop_triangles.html"
       ],
-      "navigation_group": "planar"
+      "navigation_group": "planar",
+      "input_scenarios": [
+        {
+          "id": "one-iteration",
+          "preset": "One iteration"
+        },
+        {
+          "id": "three-iterations",
+          "preset": "Three iterations"
+        }
+      ]
     },
     {
       "id": "showcase-nurbs-surface",
@@ -4041,7 +4198,17 @@
         "geometry/surface/struct.NurbsSurface.html",
         "geometry/surface/nurbs/struct.NurbsSurface.html"
       ],
-      "navigation_group": "curves"
+      "navigation_group": "curves",
+      "input_scenarios": [
+        {
+          "id": "plane",
+          "preset": "Plane"
+        },
+        {
+          "id": "curved-patch",
+          "preset": "Curved patch"
+        }
+      ]
     },
     {
       "id": "showcase-simd-lanes",
@@ -4178,7 +4345,17 @@
       "rustdoc_paths": [
         "platform/simd/struct.F32x4.html"
       ],
-      "navigation_group": "platform"
+      "navigation_group": "platform",
+      "input_scenarios": [
+        {
+          "id": "positive",
+          "preset": "Positive"
+        },
+        {
+          "id": "signed",
+          "preset": "Signed"
+        }
+      ]
     },
     {
       "id": "showcase-pointcloud-normal",
@@ -4295,7 +4472,17 @@
       "rustdoc_paths": [
         "domain/ai/pointcloud/normal/fn.try_estimate_normal_pca.html"
       ],
-      "navigation_group": "domains"
+      "navigation_group": "domains",
+      "input_scenarios": [
+        {
+          "id": "horizontal",
+          "preset": "Horizontal"
+        },
+        {
+          "id": "tilted",
+          "preset": "Tilted"
+        }
+      ]
     },
     {
       "id": "showcase-robot-forward",
@@ -4429,7 +4616,17 @@
         "domain/robot/struct.KinematicChain.html",
         "domain/robot/kinematics/struct.KinematicChain.html"
       ],
-      "navigation_group": "domains"
+      "navigation_group": "domains",
+      "input_scenarios": [
+        {
+          "id": "straight",
+          "preset": "Straight"
+        },
+        {
+          "id": "bent",
+          "preset": "Bent"
+        }
+      ]
     },
     {
       "id": "showcase-physics-body-data",
@@ -4591,7 +4788,17 @@
         "domain/physics/struct.RigidBodyDescriptor.html",
         "domain/physics/enum.PhysicsShape.html"
       ],
-      "navigation_group": "domains"
+      "navigation_group": "domains",
+      "input_scenarios": [
+        {
+          "id": "rotated-metre-box",
+          "preset": "Rotated metre box"
+        },
+        {
+          "id": "signed-rectangular-heightfield",
+          "preset": "Signed rectangular heightfield"
+        }
+      ]
     },
     {
       "id": "showcase-gravity-integration",
@@ -4713,7 +4920,17 @@
         "domain/physics/struct.RigidBody.html",
         "domain/physics/rigidbody/struct.RigidBody.html"
       ],
-      "navigation_group": "domains"
+      "navigation_group": "domains",
+      "input_scenarios": [
+        {
+          "id": "earth-gravity",
+          "preset": "Earth gravity"
+        },
+        {
+          "id": "moon-gravity",
+          "preset": "Moon gravity"
+        }
+      ]
     },
     {
       "id": "showcase-pid-control",
@@ -4835,7 +5052,17 @@
         "domain/autonomous/struct.PidController.html",
         "domain/autonomous/control/struct.PidController.html"
       ],
-      "navigation_group": "domains"
+      "navigation_group": "domains",
+      "input_scenarios": [
+        {
+          "id": "damped",
+          "preset": "Damped"
+        },
+        {
+          "id": "oscillating",
+          "preset": "Oscillating"
+        }
+      ]
     },
     {
       "id": "showcase-cad-extrusion",
@@ -4956,7 +5183,17 @@
         "domain/cad/features/fn.try_extrude.html",
         "domain/cad/fn.try_extrude.html"
       ],
-      "navigation_group": "modeling"
+      "navigation_group": "modeling",
+      "input_scenarios": [
+        {
+          "id": "positive",
+          "preset": "Positive"
+        },
+        {
+          "id": "negative",
+          "preset": "Negative"
+        }
+      ]
     },
     {
       "id": "showcase-bim-quantities",
@@ -5076,7 +5313,17 @@
         "domain/bim/struct.IfcWall.html",
         "domain/bim/ifc/struct.IfcWall.html"
       ],
-      "navigation_group": "domains"
+      "navigation_group": "domains",
+      "input_scenarios": [
+        {
+          "id": "wall",
+          "preset": "Wall"
+        },
+        {
+          "id": "long-wall",
+          "preset": "Long wall"
+        }
+      ]
     },
     {
       "id": "showcase-disjoint-set",
@@ -5220,7 +5467,17 @@
       "structure_ids": [
         "graph.disjoint_set"
       ],
-      "navigation_group": "data"
+      "navigation_group": "data",
+      "input_scenarios": [
+        {
+          "id": "input-1",
+          "preset": "分组"
+        },
+        {
+          "id": "input-2",
+          "preset": "重复合并"
+        }
+      ]
     },
     {
       "id": "showcase-rollback-set",
@@ -5374,7 +5631,17 @@
       "structure_ids": [
         "graph.rollback_disjoint_set"
       ],
-      "navigation_group": "data"
+      "navigation_group": "data",
+      "input_scenarios": [
+        {
+          "id": "input-1",
+          "preset": "回退到首步"
+        },
+        {
+          "id": "input-2",
+          "preset": "回退到初始"
+        }
+      ]
     },
     {
       "id": "showcase-dependency-graph",
@@ -5526,7 +5793,17 @@
       "structure_ids": [
         "graph.directed_dependency"
       ],
-      "navigation_group": "data"
+      "navigation_group": "data",
+      "input_scenarios": [
+        {
+          "id": "input-1",
+          "preset": "无环"
+        },
+        {
+          "id": "input-2",
+          "preset": "环与下游"
+        }
+      ]
     },
     {
       "id": "showcase-stable-arena",
@@ -5655,7 +5932,17 @@
       "structure_ids": [
         "identity.generational_arena"
       ],
-      "navigation_group": "data"
+      "navigation_group": "data",
+      "input_scenarios": [
+        {
+          "id": "input-1",
+          "preset": "替换"
+        },
+        {
+          "id": "input-2",
+          "preset": "负值"
+        }
+      ]
     },
     {
       "id": "showcase-segment-schedule",
@@ -5800,7 +6087,17 @@
       "structure_ids": [
         "time.segment_tree_schedule"
       ],
-      "navigation_group": "data"
+      "navigation_group": "data",
+      "input_scenarios": [
+        {
+          "id": "input-1",
+          "preset": "重叠区间"
+        },
+        {
+          "id": "input-2",
+          "preset": "相邻端点"
+        }
+      ]
     },
     {
       "id": "showcase-dynamic-connectivity",
@@ -5975,7 +6272,17 @@
       "structure_ids": [
         "graph.offline_dynamic_connectivity"
       ],
-      "navigation_group": "data"
+      "navigation_group": "data",
+      "input_scenarios": [
+        {
+          "id": "input-1",
+          "preset": "删除切断"
+        },
+        {
+          "id": "input-2",
+          "preset": "多重边"
+        }
+      ]
     },
     {
       "id": "showcase-sparse-storage",
@@ -6149,7 +6456,17 @@
         "numeric.csr",
         "numeric.csc"
       ],
-      "navigation_group": "numerics"
+      "navigation_group": "numerics",
+      "input_scenarios": [
+        {
+          "id": "input-1",
+          "preset": "重复项合并"
+        },
+        {
+          "id": "input-2",
+          "preset": "重复项抵消"
+        }
+      ]
     },
     {
       "id": "showcase-interval-arithmetic",
@@ -6278,7 +6595,171 @@
       "structure_ids": [
         "numeric.interval64"
       ],
-      "navigation_group": "numerics"
+      "navigation_group": "numerics",
+      "input_scenarios": [
+        {
+          "id": "input-1",
+          "preset": "正区间"
+        },
+        {
+          "id": "input-2",
+          "preset": "跨零除数"
+        }
+      ]
+    },
+    {
+      "id": "showcase-interval-midpoint",
+      "title": "区间中点：次正规数与极大值",
+      "category": "numerics",
+      "kind": "web_lab",
+      "source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/cases/interval_midpoint.rs"
+      },
+      "source_present": true,
+      "entry_selector": "interval-midpoint",
+      "modules": [
+        "rcmg-scalar"
+      ],
+      "support_modules": [
+        "rcmg-core"
+      ],
+      "visual_url": "labs.html#showcase-interval-midpoint",
+      "checks": {
+        "rust_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/single-examples-seams-20261208.json"
+            }
+          ],
+          "scope": "Finite f64 midpoint including exact minimum-subnormal bits; native/WASM and independent-page local browser verification. Publication separate."
+        },
+        "rust_native": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/single-examples-seams-20261208.json"
+            }
+          ],
+          "scope": "Finite f64 midpoint including exact minimum-subnormal bits; native/WASM and independent-page local browser verification. Publication separate."
+        },
+        "wasm_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/single-examples-seams-20261208.json"
+            }
+          ],
+          "scope": "Finite f64 midpoint including exact minimum-subnormal bits; native/WASM and independent-page local browser verification. Publication separate."
+        },
+        "wasm_run": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/single-examples-seams-20261208.json"
+            }
+          ],
+          "scope": "Finite f64 midpoint including exact minimum-subnormal bits; native/WASM and independent-page local browser verification. Publication separate."
+        },
+        "visual_interaction": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/single-examples-seams-20261208.json"
+            }
+          ],
+          "scope": "Finite f64 midpoint including exact minimum-subnormal bits; native/WASM and independent-page local browser verification. Publication separate."
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "本次数值中点修复与独立页面的验收接续执行；不冒充已验。"
+        }
+      },
+      "description": "只计算Interval64中点；检查最小正数、极大同号区间和跨符号区间，展示中点是否仍位于原区间及原f64位模式。",
+      "units": "无量纲数值区间；有限f64端点，无长度隐式换算。",
+      "web_adaptation": "原算法在WASM计算；Three.js只消费显示回执。",
+      "capability_ids": [
+        "CertifiedNumerics"
+      ],
+      "runtime": {
+        "kind": "showcase",
+        "case_id": "interval-midpoint",
+        "presets": {
+          "最小正数单点 / Smallest positive point": {
+            "bounds": [
+              5e-324,
+              5e-324
+            ]
+          },
+          "同号极大值 / Large same-sign interval": {
+            "bounds": [
+              1e+308,
+              1.7976931348623157e+308
+            ]
+          },
+          "跨符号极大值 / Opposite extreme signs": {
+            "bounds": [
+              -1.7976931348623157e+308,
+              1.7976931348623157e+308
+            ]
+          },
+          "普通区间 / Ordinary interval": {
+            "bounds": [
+              -2,
+              6
+            ]
+          }
+        }
+      },
+      "rust_command": "cargo run --manifest-path examples/showcase/Cargo.toml --bin rcmg-showcase-cli -- interval-midpoint '<JSON>'",
+      "title_en": "Interval midpoint at numerical extremes",
+      "binding_source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/runtime.rs"
+      },
+      "kernel_sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-scalar/src/interval.rs"
+        }
+      ],
+      "rustdoc_paths": [
+        "numerics/scalar/struct.Interval64.html",
+        "numerics/scalar/interval/struct.Interval64.html"
+      ],
+      "structure_ids": [
+        "numeric.interval64"
+      ],
+      "navigation_group": "numerics",
+      "input_scenarios": [
+        {
+          "id": "smallest-positive",
+          "preset": "最小正数单点 / Smallest positive point",
+          "goal": "修改端点，核对中点在原区间内；极小数和极大值不能被错误舍入或溢出。"
+        },
+        {
+          "id": "large-positive",
+          "preset": "同号极大值 / Large same-sign interval",
+          "goal": "修改端点，核对中点在原区间内；极小数和极大值不能被错误舍入或溢出。"
+        },
+        {
+          "id": "opposite-signs",
+          "preset": "跨符号极大值 / Opposite extreme signs",
+          "goal": "修改端点，核对中点在原区间内；极小数和极大值不能被错误舍入或溢出。"
+        },
+        {
+          "id": "ordinary",
+          "preset": "普通区间 / Ordinary interval",
+          "goal": "修改端点，核对中点在原区间内；极小数和极大值不能被错误舍入或溢出。"
+        }
+      ]
     },
     {
       "id": "showcase-spatial-kd",
@@ -6935,7 +7416,17 @@
       "structure_ids": [
         "bounds.lbvh"
       ],
-      "navigation_group": "spatial"
+      "navigation_group": "spatial",
+      "input_scenarios": [
+        {
+          "id": "contract",
+          "preset": "原合同 / Contract"
+        },
+        {
+          "id": "refit-without-rebuild",
+          "preset": "原拓扑更新 / Refit without rebuild"
+        }
+      ]
     },
     {
       "id": "showcase-spatial-dynamic",
@@ -8743,7 +9234,21 @@
         "PointLineDistancePoints"
       ],
       "scenario_group": "constraint-dimensions",
-      "navigation_group": "constraints"
+      "navigation_group": "constraints",
+      "input_scenarios": [
+        {
+          "id": "perturbed",
+          "preset": "扰动后重解 / Perturbed"
+        },
+        {
+          "id": "right",
+          "preset": "right"
+        },
+        {
+          "id": "unsigned",
+          "preset": "unsigned"
+        }
+      ]
     },
     {
       "id": "showcase-constraint-parallel-distance-points",
@@ -8904,7 +9409,21 @@
         "ParallelDistancePoints"
       ],
       "scenario_group": "constraint-dimensions",
-      "navigation_group": "constraints"
+      "navigation_group": "constraints",
+      "input_scenarios": [
+        {
+          "id": "perturbed",
+          "preset": "扰动后重解 / Perturbed"
+        },
+        {
+          "id": "right",
+          "preset": "right"
+        },
+        {
+          "id": "unsigned",
+          "preset": "unsigned"
+        }
+      ]
     },
     {
       "id": "showcase-constraint-distance-z",
@@ -9213,7 +9732,25 @@
         "Angle"
       ],
       "scenario_group": "constraint-dimensions",
-      "navigation_group": "constraints"
+      "navigation_group": "constraints",
+      "input_scenarios": [
+        {
+          "id": "perturbed",
+          "preset": "扰动后重解 / Perturbed"
+        },
+        {
+          "id": "reflex",
+          "preset": "reflex"
+        },
+        {
+          "id": "ccw",
+          "preset": "ccw"
+        },
+        {
+          "id": "cw",
+          "preset": "cw"
+        }
+      ]
     },
     {
       "id": "showcase-constraint-parallel",
@@ -9901,7 +10438,17 @@
         "CircleTangent"
       ],
       "scenario_group": "constraint-circles",
-      "navigation_group": "constraints"
+      "navigation_group": "constraints",
+      "input_scenarios": [
+        {
+          "id": "perturbed",
+          "preset": "扰动后重解 / Perturbed"
+        },
+        {
+          "id": "internal",
+          "preset": "内切 / Internal"
+        }
+      ]
     },
     {
       "id": "showcase-constraint-horizontal",
@@ -12505,7 +13052,25 @@
         "AnglePoints"
       ],
       "scenario_group": "constraint-dimensions",
-      "navigation_group": "constraints"
+      "navigation_group": "constraints",
+      "input_scenarios": [
+        {
+          "id": "perturbed",
+          "preset": "扰动后重解 / Perturbed"
+        },
+        {
+          "id": "reflex",
+          "preset": "reflex"
+        },
+        {
+          "id": "ccw",
+          "preset": "ccw"
+        },
+        {
+          "id": "cw",
+          "preset": "cw"
+        }
+      ]
     },
     {
       "id": "showcase-constraint-parallel-points",
@@ -13868,7 +14433,17 @@
         "TangentCirclesPoints"
       ],
       "scenario_group": "constraint-circles",
-      "navigation_group": "constraints"
+      "navigation_group": "constraints",
+      "input_scenarios": [
+        {
+          "id": "perturbed",
+          "preset": "扰动后重解 / Perturbed"
+        },
+        {
+          "id": "internal",
+          "preset": "内切 / Internal"
+        }
+      ]
     },
     {
       "id": "showcase-constraint-arc-length-points",
@@ -14042,7 +14617,25 @@
         "ArcLengthPoints"
       ],
       "scenario_group": "constraint-circles",
-      "navigation_group": "constraints"
+      "navigation_group": "constraints",
+      "input_scenarios": [
+        {
+          "id": "perturbed",
+          "preset": "扰动后重解 / Perturbed"
+        },
+        {
+          "id": "reflex",
+          "preset": "reflex"
+        },
+        {
+          "id": "ccw",
+          "preset": "ccw"
+        },
+        {
+          "id": "cw",
+          "preset": "cw"
+        }
+      ]
     },
     {
       "id": "showcase-constraint-arc-sweep-angle-points",
@@ -14216,7 +14809,25 @@
         "ArcSweepAnglePoints"
       ],
       "scenario_group": "constraint-circles",
-      "navigation_group": "constraints"
+      "navigation_group": "constraints",
+      "input_scenarios": [
+        {
+          "id": "perturbed",
+          "preset": "扰动后重解 / Perturbed"
+        },
+        {
+          "id": "reflex",
+          "preset": "reflex"
+        },
+        {
+          "id": "ccw",
+          "preset": "ccw"
+        },
+        {
+          "id": "cw",
+          "preset": "cw"
+        }
+      ]
     },
     {
       "id": "showcase-constraint-point-on-curve",
@@ -14402,7 +15013,25 @@
         "PointOnCurve"
       ],
       "scenario_group": "constraint-curves",
-      "navigation_group": "constraints"
+      "navigation_group": "constraints",
+      "input_scenarios": [
+        {
+          "id": "perturbed",
+          "preset": "扰动后重解 / Perturbed"
+        },
+        {
+          "id": "unclamped-end",
+          "preset": "unclamped-end"
+        },
+        {
+          "id": "nonuniform-repeated-knot",
+          "preset": "nonuniform-repeated-knot"
+        },
+        {
+          "id": "active-span-64-controls",
+          "preset": "active-span-64-controls"
+        }
+      ]
     },
     {
       "id": "showcase-constraint-point-curve-distance",
@@ -14820,7 +15449,17 @@
         "CurveTangent"
       ],
       "scenario_group": "constraint-curves",
-      "navigation_group": "constraints"
+      "navigation_group": "constraints",
+      "input_scenarios": [
+        {
+          "id": "perturbed",
+          "preset": "扰动后重解 / Perturbed"
+        },
+        {
+          "id": "opposite",
+          "preset": "反向切线 / Opposite"
+        }
+      ]
     },
     {
       "id": "showcase-constraint-curve-continuity",
@@ -14994,7 +15633,25 @@
         "CurveContinuity"
       ],
       "scenario_group": "constraint-curves",
-      "navigation_group": "constraints"
+      "navigation_group": "constraints",
+      "input_scenarios": [
+        {
+          "id": "perturbed",
+          "preset": "扰动后重解 / Perturbed"
+        },
+        {
+          "id": "g0",
+          "preset": "G0"
+        },
+        {
+          "id": "g2",
+          "preset": "G2"
+        },
+        {
+          "id": "opposite",
+          "preset": "反向切线 / Opposite"
+        }
+      ]
     },
     {
       "id": "showcase-constraint-curve-length",
@@ -15414,7 +16071,17 @@
       "structure_ids": [],
       "constraint_variants": [],
       "scenario_group": "constraint-systems",
-      "navigation_group": "constraints"
+      "navigation_group": "constraints",
+      "input_scenarios": [
+        {
+          "id": "default",
+          "preset": "default"
+        },
+        {
+          "id": "independent-dimensions",
+          "preset": "独立宽高 / Independent dimensions"
+        }
+      ]
     },
     {
       "id": "showcase-constraint-system-local-region",
@@ -15570,7 +16237,17 @@
       "structure_ids": [],
       "constraint_variants": [],
       "scenario_group": "constraint-systems",
-      "navigation_group": "constraints"
+      "navigation_group": "constraints",
+      "input_scenarios": [
+        {
+          "id": "default",
+          "preset": "default"
+        },
+        {
+          "id": "independent-dimensions",
+          "preset": "独立宽高 / Independent dimensions"
+        }
+      ]
     },
     {
       "id": "showcase-constraint-system-drag",
@@ -15726,7 +16403,17 @@
       "structure_ids": [],
       "constraint_variants": [],
       "scenario_group": "constraint-systems",
-      "navigation_group": "constraints"
+      "navigation_group": "constraints",
+      "input_scenarios": [
+        {
+          "id": "default",
+          "preset": "default"
+        },
+        {
+          "id": "opposite-quadrant",
+          "preset": "opposite-quadrant"
+        }
+      ]
     },
     {
       "id": "showcase-constraint-system-redundant",
@@ -16143,7 +16830,17 @@
       "structure_ids": [],
       "constraint_variants": [],
       "scenario_group": "constraint-systems",
-      "navigation_group": "constraints"
+      "navigation_group": "constraints",
+      "input_scenarios": [
+        {
+          "id": "default",
+          "preset": "default"
+        },
+        {
+          "id": "recover",
+          "preset": "recover"
+        }
+      ]
     },
     {
       "id": "showcase-constraint-system-trilateration",
@@ -16289,7 +16986,17 @@
       "structure_ids": [],
       "constraint_variants": [],
       "scenario_group": "constraint-systems",
-      "navigation_group": "constraints"
+      "navigation_group": "constraints",
+      "input_scenarios": [
+        {
+          "id": "default",
+          "preset": "default"
+        },
+        {
+          "id": "small-scale",
+          "preset": "small-scale"
+        }
+      ]
     },
     {
       "id": "showcase-model-line-loop",
@@ -16479,7 +17186,17 @@
       "constraint_variants": [],
       "scenario_group": "modeling-strokes",
       "view_up_axis": "z",
-      "navigation_group": "modeling"
+      "navigation_group": "modeling",
+      "input_scenarios": [
+        {
+          "id": "unit-scale",
+          "preset": "单位尺度 / Unit scale"
+        },
+        {
+          "id": "concave-profile",
+          "preset": "凹形轮廓 / Concave profile"
+        }
+      ]
     },
     {
       "id": "showcase-model-nested-loops",
@@ -16607,7 +17324,17 @@
       "constraint_variants": [],
       "scenario_group": "modeling-strokes",
       "view_up_axis": "z",
-      "navigation_group": "modeling"
+      "navigation_group": "modeling",
+      "input_scenarios": [
+        {
+          "id": "unit-scale",
+          "preset": "单位尺度 / Unit scale"
+        },
+        {
+          "id": "smaller-scale",
+          "preset": "小尺度 / Smaller scale"
+        }
+      ]
     },
     {
       "id": "showcase-model-self-crossing",
@@ -16735,7 +17462,17 @@
       "constraint_variants": [],
       "scenario_group": "modeling-strokes",
       "view_up_axis": "z",
-      "navigation_group": "modeling"
+      "navigation_group": "modeling",
+      "input_scenarios": [
+        {
+          "id": "unit-scale",
+          "preset": "单位尺度 / Unit scale"
+        },
+        {
+          "id": "smaller-scale",
+          "preset": "小尺度 / Smaller scale"
+        }
+      ]
     },
     {
       "id": "showcase-model-cross-faces",
@@ -16865,7 +17602,17 @@
       "view_up_axis": "z",
       "navigation_group": "modeling",
       "presentation_tier": "workflow",
-      "showcase_order": 3
+      "showcase_order": 3,
+      "input_scenarios": [
+        {
+          "id": "unit-scale",
+          "preset": "单位尺度 / Unit scale"
+        },
+        {
+          "id": "smaller-scale",
+          "preset": "小尺度 / Smaller scale"
+        }
+      ]
     },
     {
       "id": "showcase-model-patch-pull",
@@ -17009,7 +17756,25 @@
       "view_up_axis": "z",
       "navigation_group": "modeling",
       "presentation_tier": "workflow",
-      "showcase_order": 2
+      "showcase_order": 2,
+      "input_scenarios": [
+        {
+          "id": "unit-scale",
+          "preset": "单位尺度 / Unit scale"
+        },
+        {
+          "id": "smaller-scale",
+          "preset": "小尺度 / Smaller scale"
+        },
+        {
+          "id": "push-inward",
+          "preset": "向内压入 / Push inward"
+        },
+        {
+          "id": "push-through",
+          "preset": "贯穿切除 / Push through"
+        }
+      ]
     },
     {
       "id": "showcase-model-scene-scope",
@@ -17156,7 +17921,25 @@
       "constraint_variants": [],
       "scenario_group": "modeling-solids",
       "view_up_axis": "z",
-      "navigation_group": "modeling"
+      "navigation_group": "modeling",
+      "input_scenarios": [
+        {
+          "id": "unit-scale",
+          "preset": "单位尺度 / Unit scale"
+        },
+        {
+          "id": "smaller-scale",
+          "preset": "小尺度 / Smaller scale"
+        },
+        {
+          "id": "push-inward",
+          "preset": "向内压入 / Push inward"
+        },
+        {
+          "id": "push-through",
+          "preset": "贯穿切除 / Push through"
+        }
+      ]
     },
     {
       "id": "showcase-boolean-exact-relations",
@@ -17392,7 +18175,69 @@
       "constraint_variants": [],
       "scenario_group": "boolean-exact",
       "view_up_axis": "z",
-      "navigation_group": "modeling"
+      "navigation_group": "modeling",
+      "input_scenarios": [
+        {
+          "id": "union",
+          "preset": "overlap / union"
+        },
+        {
+          "id": "intersection",
+          "preset": "overlap / intersection"
+        },
+        {
+          "id": "difference",
+          "preset": "overlap / difference"
+        },
+        {
+          "id": "union-4",
+          "preset": "disjoint / union"
+        },
+        {
+          "id": "intersection-5",
+          "preset": "disjoint / intersection"
+        },
+        {
+          "id": "difference-6",
+          "preset": "disjoint / difference"
+        },
+        {
+          "id": "union-7",
+          "preset": "contained / union"
+        },
+        {
+          "id": "intersection-8",
+          "preset": "contained / intersection"
+        },
+        {
+          "id": "difference-9",
+          "preset": "contained / difference"
+        },
+        {
+          "id": "union-10",
+          "preset": "equal / union"
+        },
+        {
+          "id": "intersection-11",
+          "preset": "equal / intersection"
+        },
+        {
+          "id": "difference-12",
+          "preset": "equal / difference"
+        },
+        {
+          "id": "union-13",
+          "preset": "touching / union"
+        },
+        {
+          "id": "intersection-14",
+          "preset": "touching / intersection"
+        },
+        {
+          "id": "difference-15",
+          "preset": "touching / difference"
+        }
+      ]
     },
     {
       "id": "showcase-boolean-exact-rotated",
@@ -17534,7 +18379,21 @@
       "view_up_axis": "z",
       "navigation_group": "modeling",
       "presentation_tier": "workflow",
-      "showcase_order": 4
+      "showcase_order": 4,
+      "input_scenarios": [
+        {
+          "id": "difference",
+          "preset": "difference"
+        },
+        {
+          "id": "union",
+          "preset": "union"
+        },
+        {
+          "id": "intersection",
+          "preset": "intersection"
+        }
+      ]
     },
     {
       "id": "showcase-boolean-exact-cutters",
@@ -17674,7 +18533,21 @@
       "constraint_variants": [],
       "scenario_group": "boolean-exact",
       "view_up_axis": "z",
-      "navigation_group": "modeling"
+      "navigation_group": "modeling",
+      "input_scenarios": [
+        {
+          "id": "1-cutters",
+          "preset": "1 cutters"
+        },
+        {
+          "id": "2-cutters",
+          "preset": "2 cutters"
+        },
+        {
+          "id": "3-cutters",
+          "preset": "3 cutters"
+        }
+      ]
     },
     {
       "id": "showcase-boolean-exact-cavity",
@@ -17808,7 +18681,17 @@
       "view_up_axis": "z",
       "navigation_group": "modeling",
       "presentation_tier": "workflow",
-      "showcase_order": 5
+      "showcase_order": 5,
+      "input_scenarios": [
+        {
+          "id": "cavity",
+          "preset": "内腔 / Cavity"
+        },
+        {
+          "id": "smaller-cavity",
+          "preset": "小内腔 / Smaller cavity"
+        }
+      ]
     },
     {
       "id": "showcase-boolean-exact-cylinder",
@@ -17948,7 +18831,21 @@
       "constraint_variants": [],
       "scenario_group": "boolean-exact",
       "view_up_axis": "z",
-      "navigation_group": "modeling"
+      "navigation_group": "modeling",
+      "input_scenarios": [
+        {
+          "id": "difference",
+          "preset": "difference"
+        },
+        {
+          "id": "union",
+          "preset": "union"
+        },
+        {
+          "id": "intersection",
+          "preset": "intersection"
+        }
+      ]
     },
     {
       "id": "showcase-constraint-system-four-bar",
@@ -18109,7 +19006,21 @@
           ]
         ],
         "scale_field": "scale"
-      }
+      },
+      "input_scenarios": [
+        {
+          "id": "start",
+          "preset": "起始位置 / Start"
+        },
+        {
+          "id": "middle",
+          "preset": "中间位置 / Middle"
+        },
+        {
+          "id": "raised",
+          "preset": "抬升位置 / Raised"
+        }
+      ]
     },
     {
       "id": "showcase-project-parametric-plate",
@@ -18266,7 +19177,21 @@
       "view_up_axis": "z",
       "navigation_group": "modeling",
       "presentation_tier": "workflow",
-      "showcase_order": 0
+      "showcase_order": 0,
+      "input_scenarios": [
+        {
+          "id": "three-slots",
+          "preset": "三槽底板 / Three slots"
+        },
+        {
+          "id": "four-slots",
+          "preset": "四槽宽板 / Four slots"
+        },
+        {
+          "id": "thick-plate",
+          "preset": "厚板单槽 / Thick plate"
+        }
+      ]
     },
     {
       "id": "showcase-curve-segment",
@@ -18444,7 +19369,25 @@
           "path": "crates/rcmg-curve/src/segment.rs"
         }
       ],
-      "navigation_group": "curves"
+      "navigation_group": "curves",
+      "input_scenarios": [
+        {
+          "id": "bezier",
+          "preset": "Bezier"
+        },
+        {
+          "id": "hermite",
+          "preset": "Hermite"
+        },
+        {
+          "id": "catmull-rom",
+          "preset": "Catmull–Rom"
+        },
+        {
+          "id": "linear",
+          "preset": "Linear"
+        }
+      ]
     },
     {
       "id": "showcase-railway-track",
@@ -18589,7 +19532,17 @@
           "path": "crates/rcmg-game/src/railway/generate.rs"
         }
       ],
-      "navigation_group": "domains"
+      "navigation_group": "domains",
+      "input_scenarios": [
+        {
+          "id": "turn-and-chunks",
+          "preset": "Turn and chunks"
+        },
+        {
+          "id": "slope",
+          "preset": "Slope"
+        }
+      ]
     },
     {
       "id": "showcase-segment-distance-2d",
@@ -18780,7 +19733,17 @@
       "structure_ids": [
         "bounds.segment_bvh_2d"
       ],
-      "navigation_group": "spatial"
+      "navigation_group": "spatial",
+      "input_scenarios": [
+        {
+          "id": "floorplan",
+          "preset": "Floorplan"
+        },
+        {
+          "id": "survey-f64",
+          "preset": "Survey f64"
+        }
+      ]
     },
     {
       "id": "showcase-inner-boundary-assignment",
@@ -18949,7 +19912,21 @@
         "geometry/topology/pcurve_domain/fn.assign_face_inner_boundaries.html"
       ],
       "structure_ids": [],
-      "navigation_group": "modeling"
+      "navigation_group": "modeling",
+      "input_scenarios": [
+        {
+          "id": "input-1",
+          "preset": "Hole + point / 材料孔与点"
+        },
+        {
+          "id": "input-2",
+          "preset": "Hole only / 仅材料孔"
+        },
+        {
+          "id": "input-3",
+          "preset": "Skew + mirror / 斜交反射"
+        }
+      ]
     },
     {
       "id": "showcase-analytic-precision",
@@ -19116,7 +20093,25 @@
         "geometry/curve/arc/struct.CircleArc.html",
         "geometry/curve/jet/struct.CurveJet.html"
       ],
-      "navigation_group": "numerics"
+      "navigation_group": "numerics",
+      "input_scenarios": [
+        {
+          "id": "f64-metre",
+          "preset": "f64 metre"
+        },
+        {
+          "id": "f64-micrometre",
+          "preset": "f64 micrometre"
+        },
+        {
+          "id": "f64-kilometre",
+          "preset": "f64 kilometre"
+        },
+        {
+          "id": "f32-metre",
+          "preset": "f32 metre"
+        }
+      ]
     },
     {
       "id": "showcase-parametric-native",
@@ -19249,7 +20244,25 @@
       "rustdoc_paths": [
         "geometry/curve/enum.ParametricCurve.html"
       ],
-      "navigation_group": "numerics"
+      "navigation_group": "numerics",
+      "input_scenarios": [
+        {
+          "id": "large-origin-line",
+          "preset": "大原点直线 / Large-origin line"
+        },
+        {
+          "id": "degenerate-f32-circle",
+          "preset": "窄化退化 / Degenerate f32 circle"
+        },
+        {
+          "id": "native-knot-nurbs",
+          "preset": "有理样条 / Native-knot NURBS"
+        },
+        {
+          "id": "tiny-arc",
+          "preset": "微小圆弧 / Tiny arc"
+        }
+      ]
     },
     {
       "id": "showcase-polygon-material",
@@ -20858,7 +21871,79 @@
           "path": "crates/rcmg-geometry/src/line_incidence/linear64.rs"
         }
       ],
-      "navigation_group": "planar"
+      "navigation_group": "planar",
+      "input_scenarios": [
+        {
+          "id": "concave",
+          "preset": "凹形裁剪 / Concave",
+          "goal": "观察两份材料共同覆盖的区域；不相交时结果应为空。"
+        },
+        {
+          "id": "hole-split",
+          "preset": "孔与分裂 / Hole split",
+          "goal": "观察从A材料中切去B覆盖部分后的真实外环与孔。"
+        },
+        {
+          "id": "self-crossing",
+          "preset": "蝴蝶自交 / Self-crossing",
+          "goal": "观察两份材料覆盖区域如何合并，孔和边界如何保留。"
+        },
+        {
+          "id": "shared-edge",
+          "preset": "共享边 / Shared edge",
+          "goal": "观察两份材料覆盖区域如何合并，孔和边界如何保留。"
+        },
+        {
+          "id": "point-touch",
+          "preset": "仅点接触 / Point touch",
+          "goal": "观察两份材料覆盖区域如何合并，孔和边界如何保留。"
+        },
+        {
+          "id": "nested-island",
+          "preset": "嵌套岛 / Nested island",
+          "goal": "观察两份材料覆盖区域如何合并，孔和边界如何保留。"
+        },
+        {
+          "id": "empty-xor",
+          "preset": "相等相消 / Empty XOR",
+          "goal": "观察仅被一个输入覆盖的区域，共同覆盖部分应移除。"
+        },
+        {
+          "id": "nonzero",
+          "preset": "重复有向环 / Nonzero",
+          "goal": "观察两份材料覆盖区域如何合并，孔和边界如何保留。"
+        },
+        {
+          "id": "star-even-odd",
+          "preset": "五角星：奇偶 / Star even-odd",
+          "goal": "观察两份材料覆盖区域如何合并，孔和边界如何保留。"
+        },
+        {
+          "id": "star-nonzero",
+          "preset": "五角星：非零 / Star nonzero",
+          "goal": "观察两份材料覆盖区域如何合并，孔和边界如何保留。"
+        },
+        {
+          "id": "negative-winding",
+          "preset": "负绕数 / Negative winding",
+          "goal": "观察两份材料覆盖区域如何合并，孔和边界如何保留。"
+        },
+        {
+          "id": "hole-touching-island",
+          "preset": "孔边界接触岛 / Hole touching island",
+          "goal": "观察两份材料覆盖区域如何合并，孔和边界如何保留。"
+        },
+        {
+          "id": "four-touching-holes",
+          "preset": "四孔接触与岛 / Four touching holes",
+          "goal": "观察两份材料覆盖区域如何合并，孔和边界如何保留。"
+        },
+        {
+          "id": "dense-nested-contours",
+          "preset": "连续细分嵌套轮廓 / Dense nested contours",
+          "goal": "观察两份材料覆盖区域如何合并，孔和边界如何保留。"
+        }
+      ]
     },
     {
       "id": "showcase-polygon-offset",
@@ -21583,7 +22668,99 @@
           "path": "crates/rcmg-curve/src/offset/stroke/corner.rs"
         }
       ],
-      "navigation_group": "planar"
+      "navigation_group": "planar",
+      "input_scenarios": [
+        {
+          "id": "expand",
+          "preset": "外扩 / Expand",
+          "goal": "观察外扩后边界的位置、连通区域和孔的变化。"
+        },
+        {
+          "id": "erode",
+          "preset": "内缩 / Erode",
+          "goal": "观察内缩后是否消失、分裂，孔是否扩大。"
+        },
+        {
+          "id": "shrinking-hole",
+          "preset": "孔缩小 / Shrinking hole",
+          "goal": "观察外扩后边界的位置、连通区域和孔的变化。"
+        },
+        {
+          "id": "hole-disappears",
+          "preset": "孔消失 / Hole disappears",
+          "goal": "观察外扩后边界的位置、连通区域和孔的变化。"
+        },
+        {
+          "id": "eroded-away",
+          "preset": "内缩空集 / Eroded away",
+          "goal": "观察内缩后是否消失、分裂，孔是否扩大。"
+        },
+        {
+          "id": "neck-splits",
+          "preset": "窄颈分裂 / Neck splits",
+          "goal": "观察内缩后是否消失、分裂，孔是否扩大。"
+        },
+        {
+          "id": "islands-merge",
+          "preset": "邻域合并 / Islands merge",
+          "goal": "观察外扩后边界的位置、连通区域和孔的变化。"
+        },
+        {
+          "id": "self-crossing-material",
+          "preset": "自交先正规化 / Self-crossing material",
+          "goal": "观察外扩后边界的位置、连通区域和孔的变化。"
+        },
+        {
+          "id": "crossing-stroke",
+          "preset": "交叉开放笔划 / Crossing stroke",
+          "goal": "观察笔划两侧、角点和端帽组成的真实材料。"
+        },
+        {
+          "id": "closed-stroke",
+          "preset": "闭线环带 / Closed stroke",
+          "goal": "观察笔划两侧、角点和端帽组成的真实材料。"
+        },
+        {
+          "id": "limited-miter",
+          "preset": "尖角限长 / Limited miter",
+          "goal": "观察笔划两侧、角点和端帽组成的真实材料。"
+        },
+        {
+          "id": "butt-cap",
+          "preset": "平端帽 / Butt cap",
+          "goal": "观察笔划两侧、角点和端帽组成的真实材料。"
+        },
+        {
+          "id": "square-cap",
+          "preset": "方端帽 / Square cap",
+          "goal": "观察笔划两侧、角点和端帽组成的真实材料。"
+        },
+        {
+          "id": "round-cap",
+          "preset": "圆端帽 / Round cap",
+          "goal": "观察笔划两侧、角点和端帽组成的真实材料。"
+        },
+        {
+          "id": "bevel-join",
+          "preset": "斜角连接 / Bevel join",
+          "goal": "观察外扩后边界的位置、连通区域和孔的变化。"
+        },
+        {
+          "id": "square-join",
+          "preset": "方角连接 / Square join",
+          "goal": "观察外扩后边界的位置、连通区域和孔的变化。"
+        },
+        {
+          "id": "round-join",
+          "preset": "圆角连接 / Round join",
+          "goal": "观察外扩后边界的位置、连通区域和孔的变化。"
+        },
+        {
+          "id": "reversal",
+          "preset": "折返路径 / Reversal",
+          "goal": "观察笔划两侧、角点和端帽组成的真实材料。"
+        }
+      ]
     },
     {
       "id": "polygon_scaling",

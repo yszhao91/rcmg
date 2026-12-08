@@ -82,7 +82,7 @@ pub(super) fn area(vertices: &[XY<f64>]) -> Result<f64, PolygonError> {
             .map(|(&a, &b)| (point(a), point(b))),
     )
     .map_err(|_| PolygonError::NumericResolution)?;
-    let middle = value.lower() * 0.5 + value.upper() * 0.5;
+    let middle = value.midpoint();
     if !middle.is_finite() || (value.lower() <= 0. && value.upper() >= 0. && middle != 0.) {
         return Err(PolygonError::NumericResolution);
     }

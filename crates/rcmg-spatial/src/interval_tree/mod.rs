@@ -79,6 +79,14 @@ impl<I: Ord + Clone> IntervalTree<I> {
     pub fn interval(&self, id: &I) -> Option<Interval64> {
         self.locations.get(id).map(|index| self.entries[*index].1)
     }
+    /// 按构建输入序号借用原条目，O(1)，不经稳定ID映射查找。
+    /// 序号仅在此不可变树的生命周期内有效；不是跨重建永久ID，越界返回None。
+    /// 输入顺序原样保留；ID和区间仍由本树唯一持有，不复制payload。
+    pub fn entry(&self, ordinal: usize) -> Option<(&I, Interval64)> {
+        self.entries
+            .get(ordinal)
+            .map(|(id, interval)| (id, *interval))
+    }
     pub fn len(&self) -> usize {
         self.entries.len()
     }

@@ -6,17 +6,20 @@ use rcmg_core::XYZ;
 use rcmg_surface::PlaneSurface;
 
 fn walls(count: usize) -> (BRepTopology, Vec<EdgeId>) {
+    walls_at(count, 0.)
+}
+fn walls_at(count: usize, phase: f32) -> (BRepTopology, Vec<EdgeId>) {
     let mut t = BRepTopology::new();
     let profile = CurveGeometry::CircularArc {
         center: XYZ::new(0., 0., 0.),
         normal: XYZ::new(0., 0., 1.),
         reference_direction: XYZ::new(1., 0., 0.),
         radius: 1.,
-        start_angle: 0.,
-        end_angle: core::f32::consts::TAU,
+        start_angle: phase,
+        end_angle: phase + core::f32::consts::TAU,
     };
     let angles = (0..=count)
-        .map(|i| core::f32::consts::TAU * i as f32 / count as f32)
+        .map(|i| phase + core::f32::consts::TAU * i as f32 / count as f32)
         .collect::<Vec<_>>();
     let base = angles[..count]
         .iter()
@@ -84,6 +87,46 @@ fn walls(count: usize) -> (BRepTopology, Vec<EdgeId>) {
     }
     t.validate().unwrap();
     (t, seams)
+}
+#[test]
+fn phased_full_circle_requires_matching_native_ring_not_a_near_period() {
+    for phase in [core::f32::consts::FRAC_PI_2, -0.75, 0.3, 2.7] {
+        let (t, seams) = walls_at(1, phase);
+        assert!(t.periodic_seam_edges()[seams[0].0], "phase {phase}");
+        // 精确相差一周期的原路径本就不需要闭圆补证；以下专测新增的非零相位分支。
+        if f64::from(phase + core::f32::consts::TAU) - f64::from(phase)
+            == f64::from(core::f32::consts::TAU)
+        {
+            continue;
+        }
+        for mode in 0..4 {
+            let mut invalid = t.clone();
+            match mode {
+                0 => {
+                    if let ParametricCurve2D::Line { origin, .. } = &mut invalid.pcurves[3].curve {
+                        origin[0] = origin[0].next_up().next_up();
+                    }
+                }
+                1 => invalid.edges[1].end_vertex = invalid.edges[0].end_vertex,
+                2 => {
+                    invalid.pcurves[0].parameter_range.1 =
+                        invalid.pcurves[0].parameter_range.1.next_down()
+                }
+                _ => {
+                    if let ParametricCurve2D::Line { direction, .. } = &mut invalid.pcurves[0].curve
+                    {
+                        direction[0] = 0.5;
+                    }
+                }
+            }
+            // 上下两条闭圆都必须失去证明，不能用另一条有效圆边遮蔽负控。
+            invalid.edges[2].degenerate = true;
+            assert!(
+                invalid.periodic_seam_edges().iter().all(|&v| !v),
+                "phase {phase}, mode {mode}"
+            );
+        }
+    }
 }
 #[test]
 fn one_real_periodic_face_classifies_only_its_double_use_seam_without_removing_slots() {

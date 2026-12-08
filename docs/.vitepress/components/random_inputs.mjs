@@ -1,7 +1,7 @@
 // 仅生成调试输入；不求解、不计算几何结果。种子展开使用平台 WebCrypto，避免自建随机算法内核。
 import { constraintInput } from './random_constraints.mjs';
 import { modelingInput } from './random_modeling.mjs';
-export async function randomInput(id, seed, template) {
+export async function randomInput(id, seed, template, preserveScenario=false) {
   if (!Number.isInteger(seed) || seed < 0 || seed > 0xffffffff) throw new Error('种子须为0–4294967295整数 / Seed must be a u32');
   const pool = [];
   for (let block = 0; block < 8; block++) {
@@ -17,6 +17,26 @@ export async function randomInput(id, seed, template) {
   const integer = (low, high) => Math.floor(real(low, high + 1));
   const vector = (count, low, high) => Array.from({ length: count }, () => Math.round(real(low, high) * 1000) / 1000);
   const value = structuredClone(template), xyz = () => vector(3, -5, 5);
+  if(id==='interval-midpoint'){
+    const [a,b]=value.bounds;
+    if(preserveScenario&&a===b&&Math.abs(a)<Number.MIN_VALUE*32){const x=Number.MIN_VALUE*integer(1,16)*Math.sign(a);value.bounds=[x,x];}
+    else if(preserveScenario&&Math.max(Math.abs(a),Math.abs(b))>1e300){const x=Number.MAX_VALUE*real(.55,.95);value.bounds=a<0?[-x,x]:[x,Number.MAX_VALUE];}
+    else{const x=real(-10,10);value.bounds=[x,x+real(.1,8)];}
+    return value;
+  }
+  if(preserveScenario&&['polygon-offset','polygon-material'].includes(id)){
+    // 仅构造作者输入：同尺度/平移保留选定并交差、孔洞、狭颈和描边的起始关系，不在JS求布尔或偏移。
+    const scale=real(.75,1.25),shift=vector(2,-2,2);
+    const paths=rings=>rings.map(ring=>ring.map(p=>p.map((x,axis)=>x*scale+shift[axis])));
+    if(id==='polygon-offset'){
+      value.paths_m=paths(value.paths_m);value.distance_m*=scale;value.arc_tolerance_m*=scale;value.tolerance_m*=scale;
+    }else{value.subject=paths(value.subject);value.clip=paths(value.clip);value.tolerance_m*=scale;}
+    return value;
+  }
+  if(preserveScenario&&id==='parametric-native'){
+    value.scale_m*=real(.8,1.2);if(value.fraction!==0&&value.fraction!==1)value.fraction=real(.05,.95);
+    return value;
+  }
   if(id.startsWith('constraint-'))return constraintInput(id,value,real,integer);
   if(id.startsWith('model-')) {value.scale=real(.5,2);value.distance=real(.15,1.2);return modelingInput(id,value,real);}
   if(id.startsWith('boolean-exact-')) {

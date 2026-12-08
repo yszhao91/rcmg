@@ -1,6 +1,7 @@
 <script setup>
 import { computed, ref, watch } from 'vue';
 import AlgorithmPreview from './AlgorithmPreview.vue';
+import {displayedScene} from './scene_edges.mjs';
 const props = defineProps({ experiment: Object, value: Object });
 const frames = computed(() => props.value?.output?.frames || []);
 const selected = ref(0);
@@ -8,21 +9,27 @@ const selected = ref(0);
 const overlay = ref(props.experiment.entry?.navigation_group === 'constraints'
   || props.experiment.entry?.runtime?.case_id === 'polygon-offset');
 const showPartitions = ref(false);
+const showSeams = ref(false);
 watch(() => props.value, () => { selected.value = Math.max(0, frames.value.length - 1); }, { immediate: true });
 const active = computed(() => frames.value[selected.value]);
 const scene = computed(() => active.value?.scene || props.value?.output?.scene);
 const partitionCount = computed(() => scene.value?.lines.filter(line => line.surface_partition).length || 0);
+const seamCount = computed(() => scene.value?.lines.filter(line => line.parameter_seam).length || 0);
+const featureCount = computed(() => scene.value?.lines.filter(line => !line.parameter_seam&&!line.surface_partition).length || 0);
+const displayed=scene=>displayedScene(scene,{partitions:showPartitions.value,seams:showSeams.value});
 // 只选择同一份原回执中的快照；完整输入、结果及复制代码始终保持原值。
 const visual = computed(() => scene.value ? { ...props.value, input: props.value.input,
-  output: { ...props.value.output, scene: {...scene.value,
-    lines:scene.value.lines.filter(line=>showPartitions.value || !line.surface_partition)},
-    ...(overlay.value && selected.value > 0 ? {overlay_scene:frames.value[0].scene} : {}) } } : props.value);
+  output: { ...props.value.output, scene: displayed(scene.value),
+    ...(overlay.value && selected.value > 0 ? {overlay_scene:displayed(frames.value[0].scene)} : {}) } } : props.value);
 </script>
 <template>
   <AlgorithmPreview :experiment="experiment" :value="visual" />
+  <details v-if="seamCount" class="rcmg-edge-presentation"><summary>周期曲面拓扑诊断</summary>
+    <label><input v-model="showSeams" type="checkbox" />显示参数接缝（诊断）</label><p>{{seamCount}} 条参数接缝属于同一周期面，不是实体棱线。切换只影响显示，不删除原拓扑边。</p>
+  </details>
   <div v-if="partitionCount" class="rcmg-edge-presentation">
     <label><input v-model="showPartitions" type="checkbox" />显示共面分片边 / Show coplanar partitions</label>
-    <p>几何棱线 {{ scene.lines.length - partitionCount }} · 原始拓扑边 {{ scene.lines.length }}。
+    <p>几何棱线 {{ featureCount }} · 原始拓扑边 {{ scene.lines.length }}。
       仅切换显示，原始面、边与回执保留。 / Display only; original topology is retained.</p>
   </div>
   <div v-if="frames.length" class="rcmg-step-picker">

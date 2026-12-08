@@ -12,10 +12,11 @@ import LabParameters from './LabParameters.vue';
 import ChangeFeedback from './ChangeFeedback.vue';
 import {replaceField} from './input_fields.mjs';
 import ResidualChart from './ResidualChart.vue';
+import {withBase} from 'vitepress';
 import MatrixReceipt from './MatrixReceipt.vue';
 import RasterReceipt from './RasterReceipt.vue';
 
-const props = defineProps({ experiment: { type: Object, required: true } });
+const props = defineProps({ experiment: { type: Object, required: true },standalone:Boolean });
 const recalled=recallInput(props.experiment.id);let active=true;
 const visual = shallowRef(null), ready = ref(false), busy = ref(false), view = ref('preview'), language = ref('ts');
 const input = ref(recalled?.input||JSON.stringify(Object.values(props.experiment.presets)[0], null, 2));
@@ -91,7 +92,7 @@ async function randomize(fresh = false) {
     const { randomInput } = await import('./random_inputs.mjs');
     const id = props.experiment.entry?.runtime?.case_id || props.experiment.id;
     invalidFields.value.clear();framing.value++;
-    input.value = JSON.stringify(await randomInput(id, Number(seed.value), Object.values(props.experiment.presets)[0]), null, 2);
+    input.value = JSON.stringify(await randomInput(id, Number(seed.value), Object.values(props.experiment.presets)[0],Boolean(props.experiment.scenario)), null, 2);
   } catch (error) {
     state.value = 'error'; status.value = `参数生成失败 / Input generation failed: ${error}`;
     output.value = JSON.stringify({ error: String(error) }, null, 2); visual.value = null;
@@ -116,8 +117,8 @@ onBeforeUnmount(()=>{clearTimeout(timer);rememberInput(props.experiment.id,{inpu
 
 <template>
   <section :id="experiment.id" class="rcmg-lab" :data-lab="experiment.id" :data-state="state" :aria-busy="busy">
-    <header class="rcmg-lab-title"><div><h2>{{ experiment.title }}</h2><small v-if="experiment.entry?.title_en">{{ experiment.entry.title_en }}</small></div></header>
-    <p class="rcmg-observation">{{ guide.question.split(' / ')[0] }}</p>
+    <header v-if="!standalone" class="rcmg-lab-title"><div><h2>{{ experiment.title }}</h2><small v-if="experiment.entry?.title_en">{{ experiment.entry.title_en }}</small></div></header>
+    <p class="rcmg-observation">{{ experiment.scenario?.goal||guide.question.split(' / ')[0] }}</p>
 
     <div class="rcmg-lab-workspace"><LabParameters :experiment="experiment" :input="parameters" :preset-name="presetName" :automatic="automatic" :busy="busy" :ready="ready" :error="state==='error'?status:''"
       @edit="editField" @invalid="invalidField" @preset="preset" @randomize="randomize(true)" @reset="preset(presetName)" @run="run" @automatic="automatic=$event;automatic&&schedule()">
@@ -167,7 +168,7 @@ onBeforeUnmount(()=>{clearTimeout(timer);rememberInput(props.experiment.id,{inpu
     </div></div>
     <details class="rcmg-source-links"><summary>算法源码与验证</summary><a v-if="experiment.entry?.binding_source" :href="sourceUrl(experiment.entry.binding_source)">Rust 绑定 / Binding ↗</a>
       <a v-for="source in experiment.entry?.kernel_sources || []" :key="source.path" :href="sourceUrl(source)">原算法 / Kernel: {{ source.path.split('/').pop() }} ↗</a>
-      <a href="./catalog.html">验证范围 / Verification</a></details>
+      <a :href="withBase('/catalog.html')">验证范围 / Verification</a></details>
   </section>
 </template>
 <style scoped>

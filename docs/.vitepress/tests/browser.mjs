@@ -1,4 +1,6 @@
 import {checkInterface} from './browser_interface.mjs';
+import {checkIndependent} from './browser_independent.mjs';
+import {checkCylinderSeam} from './browser_seam.mjs';
 import {checkClarity,checkDirectory} from './browser_clarity.mjs';
 import {selectExample,openFilters,choosePreset,presetOptions} from './browser_select.mjs';
 // 真实浏览器核对 Vue 文档组件与同一 WASM；运行工具路径由调用者显式提供。
@@ -23,7 +25,7 @@ await mkdir(output, { recursive: true });
 await writeFile(resolve(output,'runner.mjs'),await readFile(fileURLToPath(import.meta.url)));
 await writeFile(resolve(output,'browser_showcase.mjs'),await readFile(new URL('./browser_showcase.mjs',import.meta.url)));
 await writeFile(resolve(output,'browser_geometry.mjs'),await readFile(new URL('./browser_geometry.mjs',import.meta.url)));
-for(const file of ['browser_clarity.mjs','browser_select.mjs','browser_interface.mjs']) await writeFile(resolve(output,file),await readFile(new URL('./'+file,import.meta.url)));
+for(const file of ['browser_clarity.mjs','browser_select.mjs','browser_interface.mjs','browser_independent.mjs','browser_seam.mjs']) await writeFile(resolve(output,file),await readFile(new URL('./'+file,import.meta.url)));
 const directory = args['site-directory'] ? resolve(args['site-directory']) : resolve(here, 'dist');
 await writeFile(resolve(output,'browser_polygon.mjs'),await readFile(new URL('./browser_polygon.mjs',import.meta.url)));
 await writeFile(resolve(output,'browser_offset.mjs'),await readFile(new URL('./browser_offset.mjs',import.meta.url)));
@@ -93,12 +95,15 @@ async function returned(lab) { await page.waitForFunction(id =>
   document.querySelector(`[data-lab="${id}"]`)?.dataset.state === 'returned'
     && document.querySelector(`[data-lab="${id}"]`)?.getAttribute('aria-busy') === 'false', await lab.getAttribute('data-lab')); await lab.getByRole('tab',{name:'预览 / Preview',exact:true}).click();await lab.locator('.rcmg-visual[data-preview-state=ready]').waitFor(); }
 try {
-  if(args.checks==='navigation') {await checkDirectory({page,url,run,returned,catalog});}
+  if(args.checks==='seam') {await checkCylinderSeam({page,url,run,returned,catalog,pixels,output});}
+  else if(args.checks==='independent') {await checkIndependent({page,url,run,returned,catalog,pixels,output,directory});await checkCylinderSeam({page,url,run,returned,catalog,pixels,output});}
+  else if(args.checks==='independent-delivery') {await checkIndependent({page,url,run,returned,catalog,pixels,output,directory,delivery:true});await checkCylinderSeam({page,url,run,returned,catalog,pixels,output});}
+  else if(args.checks==='navigation') {await checkDirectory({page,url,run,returned,catalog});}
   else if(args.checks==='polygon') {await checkPolygonMaterial({page,url,catalog,run,returned,pixels,output,directory});}
   else if(args.checks==='offset') {await checkPolygonOffset({page,url,catalog,run,returned,pixels,output,directory});}
   else if(args.checks==='runtime') {await checkShowcase({page,url,catalog,run,returned,pixels,output,directory});await checkGeometry({page,url,run,returned,pixels,output});if(catalog.examples.some(e=>e.id==='showcase-polygon-material'))await checkPolygonMaterial({page,url,catalog,run,returned,pixels,output,directory});if(catalog.examples.some(e=>e.id==='showcase-polygon-offset'))await checkPolygonOffset({page,url,catalog,run,returned,pixels,output,directory});}
   else if(args.checks==='interface') {await checkInterface({page,url,run,returned,pixels,output,catalog});}
-  else if(args.checks==='clarity') {await page.goto(url+'labs.html');await checkRecovery({page,run,returned,pixels,output});await checkGeometry({page,url,run,returned,pixels,output});await checkClarity({page,url,run,returned,pixels,output,catalog});}
+  else if(args.checks==='clarity') {await page.goto(url+'labs.html?debug=1');await checkRecovery({page,run,returned,pixels,output});await checkGeometry({page,url,run,returned,pixels,output});await checkClarity({page,url,run,returned,pixels,output,catalog});}
   else {
   await checkClarity({page,url,run,returned,pixels,output,catalog});
   await run('渲染原 Markdown、导航和Rustdoc子路径', async item => {
@@ -110,7 +115,7 @@ try {
     assert.equal((await page.request.get(url + 'api/rcmg/index.html')).status(), 200);
   });
   await run('六类 Vue 实验真实 WASM 首次计算及各预设', async item => {
-    await page.goto(url + 'labs.html');
+    await page.goto(url + 'labs.html?debug=1');
     const ids = ['segments', 'polygons', 'transform', 'bezier', 'bvh', 'roots'];
     item.labs = [];
     for (const id of ids) {
@@ -172,7 +177,7 @@ try {
     await search.fill('');
   });
   await run('390px响应布局与键盘焦点', async item => {
-    await page.setViewportSize({ width: 390, height: 844 }); await page.goto(url + 'labs.html#segments');
+    await page.setViewportSize({ width: 390, height: 844 }); await page.goto(url + 'labs.html?debug=1#segments');
     await returned(page.locator('[data-lab=segments]'));
     item.dimensions = await page.evaluate(() => ({ viewport: innerWidth, content: document.documentElement.scrollWidth }));
     assert.ok(item.dimensions.content <= item.dimensions.viewport + 1);
@@ -182,7 +187,7 @@ try {
     await page.screenshot({ path: resolve(output, 'labs-mobile.png'), fullPage: true });
   });
   await run('分类、原源码与默认可见代码；复制和键盘视图',async item=>{
-    await page.setViewportSize({width:1400,height:1000});await page.goto(url+'labs.html');
+    await page.setViewportSize({width:1400,height:1000});await page.goto(url+'labs.html?debug=1');
     const sidebar=page.locator('.rcmg-example-sidebar');await openFilters(page);
     assert.equal(await sidebar.locator('[data-select-example]').count(),catalog.examples.length);
     const group=sidebar.locator('select').nth(0),mode=sidebar.locator('select').nth(1);
@@ -235,7 +240,7 @@ try {
   });
   await run('Three.js 三维交互、原始回执不变、按需绘制与切换释放', async item => {
     await page.setViewportSize({ width: 1400, height: 1000 });
-    await page.goto(url + 'labs.html#bezier');
+    await page.goto(url + 'labs.html?debug=1#bezier');
     const lab = page.locator('[data-lab=bezier]'); await returned(lab);
     const canvas = lab.locator('canvas[data-renderer="three@0.187.0"]'); await canvas.waitFor();
     const original = await lab.locator('.rcmg-result').textContent();

@@ -3,11 +3,13 @@ use super::edge_uses::edge_uses;
 use super::{BRepPCurve, BRepTopology, CurveGeometry, ParametricCurve2D, SurfaceGeometry};
 use alloc::{collections::BTreeMap, vec, vec::Vec};
 use rcmg_scalar::Expansion64;
+mod phased_ring;
 
 impl BRepTopology {
     /// 分类已通过几何/原生/拓扑准入的同版BRep之U周期参数缝，结果槽位与原edges一一对应。
     ///
-    /// 只认同Face同Loop恰两个反向use、两条原生Line pcurve在U严格相差一整周期。
+    /// 只认同Face同Loop恰两个反向use和两条原生Line pcurve；整周期需精确差值，
+    /// 或同环原生闭圆边的参数/顶点身份与正确舍入的单周期构造共同证明。
     /// 不验证整个BRep，不授予删边/合面资格；无证或未知周期返回false，消费者仍需保护显式作者根。
     /// 原边/折线/拾取索引不删除；此只读分类应与不可变拓扑同寿命冷缓存。
     /// NURBS的近似闭合不证明光滑周期，CurveRevolution的V周期本片也不冒充U周期。
@@ -70,13 +72,21 @@ impl BRepTopology {
             {
                 continue;
             }
-            result[index] = translated_lines(first, second, crate::surface_u_period(&face.surface));
+            let period = crate::surface_u_period(&face.surface);
+            result[index] = translated_lines(first, second, period, || {
+                phased_ring::certifies(self, &curves, first, second, period)
+            });
         }
         result
     }
 }
 
-fn translated_lines(a: &BRepPCurve, b: &BRepPCurve, period: f32) -> bool {
+fn translated_lines(
+    a: &BRepPCurve,
+    b: &BRepPCurve,
+    period: f32,
+    phased_ring: impl FnOnce() -> bool,
+) -> bool {
     let (
         ParametricCurve2D::Line {
             origin: x,
@@ -109,7 +119,7 @@ fn translated_lines(a: &BRepPCurve, b: &BRepPCurve, period: f32) -> bool {
     let difference =
         Expansion64::scalar(f64::from(x[0])).sub(&Expansion64::scalar(f64::from(y[0])));
     let period = Expansion64::scalar(f64::from(period));
-    difference.sub(&period).sign() == 0 || difference.add(&period).sign() == 0
+    difference.sub(&period).sign() == 0 || difference.add(&period).sign() == 0 || phased_ring()
 }
 
 #[cfg(test)]

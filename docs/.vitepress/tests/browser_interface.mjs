@@ -8,8 +8,8 @@ export async function checkInterface({page,url,run,returned,pixels,output,catalo
   await page.waitForFunction(([id,key,value])=>{const root=document.querySelector(`[data-lab="${id}"]`);try{return root.dataset.state==='returned'&&JSON.parse(root.querySelector('.rcmg-result').textContent).input[key]===value;}catch{return false;}},[await lab.getAttribute('data-lab'),key,value]);
   return JSON.parse(await lab.locator('.rcmg-result').textContent());
  }
- await page.goto(url+'labs.html');
- await run('127个入口有可访问的参数控件，切换不残留WebGL错误',async item=>{
+ await page.goto(url+'labs.html?debug=1');
+ await run('全部交互入口有可访问的参数控件，切换不残留WebGL错误',async item=>{
   item.entries=[];
   for(const entry of catalog.examples.filter(e=>e.kind==='web_lab')){
    const lab=await select(entry.id);

@@ -1,4 +1,5 @@
 import {assertParametricNative} from '../../../examples/showcase/parametric-oracle.mjs';
+import {assertMidpoint} from '../../../examples/showcase/midpoint-oracle.mjs';
 import {selectExample,choosePreset,presetOptions} from './browser_select.mjs';
 import {assertAnalyticPrecision} from '../../../examples/showcase/analytic-oracle.mjs';
 // 全部交互入口的真实预设、剪贴板 JS 执行及 TS 类型检查输入；不复制算法。
@@ -25,7 +26,7 @@ export async function checkShowcase({ page, url, catalog, run, returned, pixels,
   const samples = [], jsRecords = [];
   if(catalog.examples.some(entry=>entry.id==='showcase-noise-texture')) {
     await run('R8纹理逐像素显示原生回执及解析中灰格点',async item=>{
-      await page.goto(url+'labs.html');await selectExample(page,'showcase-noise-texture');
+      await page.goto(url+'labs.html?debug=1');await selectExample(page,'showcase-noise-texture');
       const lab=page.locator('[data-lab="showcase-noise-texture"]');await returned(lab);
       async function checkPixels() {
         const receipt=JSON.parse(await lab.locator('.rcmg-result').textContent());
@@ -48,7 +49,7 @@ export async function checkShowcase({ page, url, catalog, run, returned, pixels,
     });
   }
   await run('全部交互入口的预设、实际复制代码和 WASM 回执一致', async item => {
-    await page.goto(url + 'labs.html');
+    await page.goto(url + 'labs.html?debug=1');
     const entries = catalog.examples.filter(entry => entry.kind === 'web_lab');
     for (const entry of entries) {
       await selectExample(page,entry.id);
@@ -62,6 +63,7 @@ export async function checkShowcase({ page, url, catalog, run, returned, pixels,
         assert.deepEqual(actual, receipt.output, `${entry.id}: copied JS must match the page result`);
         if(entry.runtime?.case_id==='analytic-precision')assertAnalyticPrecision(actual,receipt.input);
         if(entry.runtime?.case_id==='parametric-native')assertParametricNative(actual,receipt.input);
+        if(entry.runtime?.case_id==='interval-midpoint')assertMidpoint(actual,receipt.input);
         if(entry.runtime?.case_id==='inner-boundary-assignment') {
           const summary=actual.summary;
           assert.deepEqual(summary.captured_loop_ids,receipt.input.separator_uv[0]<receipt.input.point_uv[0]?[1,2]:[1]);

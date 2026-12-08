@@ -63,6 +63,7 @@ export function createThreeView(canvas,host,upAxis='y',viewFrame,onFrame){
   scene.background=new Color(dimension===2?'#fbfcfe':'#edf1f6');renderer.shadowMap.enabled=dimension===3;
   controls.enableRotate=dimension===3;controls.mouseButtons.LEFT=dimension===2?MOUSE.PAN:MOUSE.ROTATE;
   canvas.dataset.dimension=String(dimension);canvas.dataset.presentation=dimension===2?'diagram':'studio';
+  canvas.dataset.displayedLines=String(data.lines.length);
   canvas.dataset.framing=String(frameRevision??0);canvas.dataset.fixedScale=JSON.stringify(anchor[0]);
   extent.setFromPoints(anchor.map(p=>new Vector3(...position(p))));
   center=extent.getCenter(new Vector3());radius=Math.max(extent.getSize(new Vector3()).length()/2,.15);

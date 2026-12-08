@@ -7,6 +7,7 @@ mod exact_boolean;
 mod geometric;
 mod geometry;
 mod inner_boundary;
+mod interval_midpoint;
 mod modeling;
 mod numerics;
 mod parametric_native;

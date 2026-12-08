@@ -45,6 +45,16 @@ fn through_cylinder_welds_its_periodic_rings_with_local_tolerance_certificates()
     .expect("贯穿圆柱必须完成周期交线物化与双侧焊接");
 
     result.topology.validate().expect("差集结果拓扑必须有效");
+    assert_eq!(
+        result
+            .topology
+            .periodic_seam_edges()
+            .iter()
+            .filter(|&&v| v)
+            .count(),
+        1,
+        "非零相位的贯穿圆孔保留一张周期内壁，不能漏判参数接缝"
+    );
     assert_eq!(result.topology.solids.len(), 1);
     let shell = &result.topology.shells[result.topology.solids[0].outer_shell.0];
     assert!(shell.closed);

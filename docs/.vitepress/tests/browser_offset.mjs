@@ -8,7 +8,7 @@ export async function checkPolygonOffset({page,url,catalog,run,returned,pixels,o
   const entry=catalog.examples.find(e=>e.id==='showcase-polygon-offset');assert.ok(entry);
   const target=resolve(output,'offset-copies');await mkdir(resolve(target,'showcase'),{recursive:true});
   const records=[];
-  await page.goto(url+'labs.html');await selectExample(page,entry.id);
+  await page.goto(url+'labs.html?debug=1');await selectExample(page,entry.id);
   const lab=page.locator(`[data-lab="${entry.id}"]`);
   const receipt=async()=>{await returned(lab);return JSON.parse(await lab.locator('.rcmg-result').textContent());};
   await run('偏移全部预设：孔/消失/分裂/合并/连接/端帽、快照与执行复制程序',async item=>{

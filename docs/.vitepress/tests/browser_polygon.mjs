@@ -9,7 +9,7 @@ export async function checkPolygonMaterial({page,url,catalog,run,returned,pixels
   assert.ok(entry,'Missing real polygon material example');
   const target=resolve(output,'polygon-copies');await mkdir(resolve(target,'showcase'),{recursive:true});
   const records=[],samples=[];
-  await page.goto(url+'labs.html');await selectExample(page,entry.id);
+  await page.goto(url+'labs.html?debug=1');await selectExample(page,entry.id);
   const lab=page.locator(`[data-lab="${entry.id}"]`);
   const receipt=async()=>{await returned(lab);return JSON.parse(await lab.locator('.rcmg-result').textContent());};
   await run('材料域全部预设、孔/自交/空集、真实前后快照及复制JS/TS',async item=>{

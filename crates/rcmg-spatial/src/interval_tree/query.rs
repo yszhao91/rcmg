@@ -66,8 +66,16 @@ pub(super) fn visit_overlap_with<'a, I: Ord, E, B>(
     work: &mut impl FnMut(usize) -> Result<(), E>,
     visit: &mut impl FnMut(&'a I) -> core::ops::ControlFlow<B>,
 ) -> Result<core::ops::ControlFlow<B>, E> {
-    let mut stack = tree.root.into_iter().collect::<Vec<_>>();
-    while let Some(index) = stack.pop() {
+    // 中位数分区使每个子树至多容纳父节点一半条目，深度不超过usize位数。
+    // 闭区间中点位于原区间内，中心桶至少一项；固定栈只替代遍历临时分配，不截断查询。
+    let mut stack = [0; usize::BITS as usize];
+    let mut size = usize::from(tree.root.is_some());
+    if let Some(root) = tree.root {
+        stack[0] = root;
+    }
+    while size > 0 {
+        size -= 1;
+        let index = stack[size];
         work(1)?;
         let node = &tree.nodes[index];
         if node.hull.intersection(query).is_none() {
@@ -96,12 +104,14 @@ pub(super) fn visit_overlap_with<'a, I: Ord, E, B>(
         if query.lower() <= node.center
             && let Some(left) = node.left
         {
-            stack.push(left);
+            stack[size] = left;
+            size += 1;
         }
         if query.upper() >= node.center
             && let Some(right) = node.right
         {
-            stack.push(right);
+            stack[size] = right;
+            size += 1;
         }
     }
     Ok(core::ops::ControlFlow::Continue(()))
