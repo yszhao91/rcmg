@@ -1,0 +1,32 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {parameterControls,replaceField,inputChanges,sliderBounds} from '../components/input_fields.mjs';
+test('点、矩阵嵌套编辑只改选定值，不改预设或邻居数据、不窄化f64',()=>{
+ const input={points:[[1e9+.125,0,0],[2,3,4]],matrix:[1,0,0,1]};const before=structuredClone(input);
+ const next=replaceField(input,['points','0','1'],.1234567890123456);
+ assert.deepEqual(input,before);assert.equal(next.points[0][1],.1234567890123456);assert.deepEqual(next.points[1],input.points[1]);
+ assert.deepEqual(inputChanges(input,next).map(row=>row.path),['points.0.1']);
+});
+test('所有当前showcase预设都有普通或结构化参数入口，条件隐藏不重复冒出',async()=>{
+ const {examples}=JSON.parse(await readFile(new URL('../../examples/catalog.json',import.meta.url),'utf8'));
+ let cases=0,presets=0;
+ for(const entry of examples.filter(e=>e.runtime?.kind==='showcase')){
+  for(const input of Object.values(entry.runtime.presets)){
+   const controls=parameterControls({id:entry.id,entry,presets:entry.runtime.presets},input);
+   assert.equal(new Set(controls.map(c=>c.key)).size,controls.length,entry.id);
+   assert.ok(controls.length||Object.values(input).some(v=>v&&typeof v==='object'),entry.id);presets++;
+   if(entry.runtime.case_id==='polygon-offset'&&input.mode!=='open-stroke')assert.ok(!controls.some(c=>c.key==='cap'));
+  }cases++;
+ }
+ assert.equal(cases,121);assert.equal(presets,265);
+});
+test('滑块只使用明确的案例参数范围，不为未知字段编造合法域',()=>{
+ assert.equal(sliderBounds({key:'custom'},3),null);
+ assert.equal(sliderBounds({key:'max_work',min:1,max:1e7,step:1},100),null);
+ assert.deepEqual(sliderBounds({key:'distance_m',min:-5,max:5,step:.05},1),{min:-5,max:5,step:.05});
+});
+test('三维圆柱案例不显示其它布尔案例专用的角度、刀具数与位置关系',()=>{
+ const controls=parameterControls({id:'boolean-exact-cylinder',presets:{}},{scale:1,radius:.3,operation:'difference',angle:.4,cutters:2,relation:'overlap'});
+ assert.deepEqual(controls.map(c=>c.key),['scale','radius','operation']);
+});

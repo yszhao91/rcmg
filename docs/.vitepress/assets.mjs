@@ -11,6 +11,8 @@ export async function resourceFiles(root, packageRoot = null, apiRoot = null) {
   for (const path of required) await regularFile(root, path);
   if (apiRoot) for (const name of ['rcmg/index.html','rcmg/all.html']) await regularFile(apiRoot,name);
   const packagePath = name => packageRoot ? regularFile(packageRoot, name) : regularFile(root, `demos/pkg/${name}`);
+  // TS 演示是交付的一部分，不能等到网页构建后才发现声明缺失。
+  for(const name of ['rcmg_ffi.d.ts','rcmg_ffi_bg.wasm.d.ts'])await packagePath(name);
   const wasm = await readFile(await packagePath('rcmg_ffi_bg.wasm'));
   if (!WebAssembly.validate(wasm)) throw new Error('缺少有效 WASM 产物');
   const wasmExports = new Set(WebAssembly.Module.exports(new WebAssembly.Module(wasm))

@@ -1,5 +1,6 @@
+import {checkInterface} from './browser_interface.mjs';
 import {checkClarity,checkDirectory} from './browser_clarity.mjs';
-import {selectExample,openFilters} from './browser_select.mjs';
+import {selectExample,openFilters,choosePreset,presetOptions} from './browser_select.mjs';
 // 真实浏览器核对 Vue 文档组件与同一 WASM；运行工具路径由调用者显式提供。
 import { createServer } from 'node:http';
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
@@ -22,7 +23,7 @@ await mkdir(output, { recursive: true });
 await writeFile(resolve(output,'runner.mjs'),await readFile(fileURLToPath(import.meta.url)));
 await writeFile(resolve(output,'browser_showcase.mjs'),await readFile(new URL('./browser_showcase.mjs',import.meta.url)));
 await writeFile(resolve(output,'browser_geometry.mjs'),await readFile(new URL('./browser_geometry.mjs',import.meta.url)));
-for(const file of ['browser_clarity.mjs','browser_select.mjs']) await writeFile(resolve(output,file),await readFile(new URL('./'+file,import.meta.url)));
+for(const file of ['browser_clarity.mjs','browser_select.mjs','browser_interface.mjs']) await writeFile(resolve(output,file),await readFile(new URL('./'+file,import.meta.url)));
 const directory = args['site-directory'] ? resolve(args['site-directory']) : resolve(here, 'dist');
 await writeFile(resolve(output,'browser_polygon.mjs'),await readFile(new URL('./browser_polygon.mjs',import.meta.url)));
 await writeFile(resolve(output,'browser_offset.mjs'),await readFile(new URL('./browser_offset.mjs',import.meta.url)));
@@ -62,7 +63,7 @@ for (const path of ['index.html', 'labs.html', 'catalog.html', 'docs/examples/ca
   const bytes = await readFile(resolve(directory, path));
   const sha256 = createHash('sha256').update(bytes).digest('hex');
   if (args.url) {
-    const response = await page.request.get(url + path + `?verify=${Date.now()}`);
+    const response = await page.request.get(url + path + `?verify=${Date.now()}`,{timeout:120000});
     assert.equal(response.status(), 200, path);
     assert.equal(createHash('sha256').update(await response.body()).digest('hex'), sha256, `Published bytes differ: ${path}`);
   }
@@ -88,14 +89,15 @@ async function pixels(lab) {
   const bytes = await lab.locator('.rcmg-visual canvas').screenshot({style:'.VPNav,.VPLocalNav{visibility:hidden!important}'});
   return createHash('sha256').update(bytes).digest('hex');
 }
-async function returned(lab) { await lab.locator('.rcmg-status').waitFor(); await page.waitForFunction(id =>
+async function returned(lab) { await page.waitForFunction(id =>
   document.querySelector(`[data-lab="${id}"]`)?.dataset.state === 'returned'
-    && document.querySelector(`[data-lab="${id}"]`)?.getAttribute('aria-busy') === 'false', await lab.getAttribute('data-lab')); await lab.getByRole('tab',{name:'预览 / Preview',exact:true}).click(); }
+    && document.querySelector(`[data-lab="${id}"]`)?.getAttribute('aria-busy') === 'false', await lab.getAttribute('data-lab')); await lab.getByRole('tab',{name:'预览 / Preview',exact:true}).click();await lab.locator('.rcmg-visual[data-preview-state=ready]').waitFor(); }
 try {
   if(args.checks==='navigation') {await checkDirectory({page,url,run,returned,catalog});}
   else if(args.checks==='polygon') {await checkPolygonMaterial({page,url,catalog,run,returned,pixels,output,directory});}
   else if(args.checks==='offset') {await checkPolygonOffset({page,url,catalog,run,returned,pixels,output,directory});}
   else if(args.checks==='runtime') {await checkShowcase({page,url,catalog,run,returned,pixels,output,directory});await checkGeometry({page,url,run,returned,pixels,output});if(catalog.examples.some(e=>e.id==='showcase-polygon-material'))await checkPolygonMaterial({page,url,catalog,run,returned,pixels,output,directory});if(catalog.examples.some(e=>e.id==='showcase-polygon-offset'))await checkPolygonOffset({page,url,catalog,run,returned,pixels,output,directory});}
+  else if(args.checks==='interface') {await checkInterface({page,url,run,returned,pixels,output,catalog});}
   else if(args.checks==='clarity') {await page.goto(url+'labs.html');await checkRecovery({page,run,returned,pixels,output});await checkGeometry({page,url,run,returned,pixels,output});await checkClarity({page,url,run,returned,pixels,output,catalog});}
   else {
   await checkClarity({page,url,run,returned,pixels,output,catalog});
@@ -116,9 +118,9 @@ try {
       const lab = page.locator(`[data-lab="${id}"]`);
       await returned(lab);
       const record = { id, presets: [], first: JSON.parse(await lab.locator('.rcmg-result').textContent()) };
-      for (const button of await lab.locator('.rcmg-presets button[type=button]').all()) {
-        await button.click(); await returned(lab);
-        record.presets.push({ name: await button.textContent(), image_sha256: await pixels(lab),
+      for (const presetName of await presetOptions(lab)) {
+        await choosePreset(lab,presetName); await returned(lab);
+        record.presets.push({ name: presetName, image_sha256: await pixels(lab),
           result: JSON.parse(await lab.locator('.rcmg-result').textContent()) });
       }
       assert.ok(new Set(record.presets.map(p => p.image_sha256)).size > 1, `${id} 预设没有改变 Canvas 图像`);
@@ -237,7 +239,7 @@ try {
     const lab = page.locator('[data-lab=bezier]'); await returned(lab);
     const canvas = lab.locator('canvas[data-renderer="three@0.187.0"]'); await canvas.waitFor();
     const original = await lab.locator('.rcmg-result').textContent();
-    await lab.getByRole('button', { name: /空间曲线/ }).click(); await returned(lab);
+    await choosePreset(lab,(await presetOptions(lab)).find(name=>/空间曲线/.test(name))); await returned(lab);
     const receipt = await lab.locator('.rcmg-result').textContent();
     const before = await pixels(lab), bounds = await canvas.boundingBox();
     await canvas.screenshot({path:resolve(output,'reset-before.png'),style:'.VPNav,.VPLocalNav{visibility:hidden!important}'});

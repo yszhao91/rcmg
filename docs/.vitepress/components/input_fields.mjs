@@ -1,0 +1,39 @@
+// 仅编辑作者输入与解释参数，不在页面复制数学/几何内核。
+import {inputControls,conditionalParameter} from './lab_controls.mjs';
+const labels={width_m:'宽度（m）',height_m:'高度（m）',thickness_m:'厚度（m）',target_width_m:'目标宽度（m）',target_height_m:'目标高度（m）',points:'点坐标',rings:'多边形轮廓',a_m:'轮廓 A（m）',b_m:'轮廓 B（m）',paths_m:'路径坐标（m）',
+ target:'查询点',radius:'半径',matrix:'矩阵',rhs:'目标向量',a:'输入 A',b:'输入 B',segments_m:'线段（m）',
+ coefficients:'多项式系数',control_points:'控制点',degree:'次数',samples:'采样数',count:'数量',k:'近邻数',
+ min:'下界',max:'上界',seed:'随机种子',distance_m:'偏移距离（m）',scale:'尺度',scale_m:'尺寸（m）'};
+export const shortLabel=text=>String(text).split(' / ')[0];
+export const fieldLabel=key=>labels[key]||String(key).replaceAll('_',' ');
+export const advancedKey=key=>/^expected_|budget|toleranc|epsilon|max_work|max_.*(vertices|records|iterations)|iterations|tolerances/.test(key);
+export function parameterControls(experiment,input){
+ const id=experiment.entry?.runtime?.case_id||experiment.id;
+ const explicit=inputControls(experiment,input),known=new Set(explicit.map(c=>c.key));
+ for(const [key,value] of Object.entries(input)){
+  if(known.has(key)||conditionalParameter(experiment,key)||value===null||typeof value==='object')continue;
+  if(id==='polygon-offset'&&['cap','miter_limit','arc_tolerance_m','fill_rule'].includes(key))continue;
+  if(id==='parametric-native'&&key==='weight')continue;
+  const options=[...new Set(Object.values(experiment.presets).map(p=>p[key]).filter(v=>typeof v==='string'))];
+  explicit.push({key,label:fieldLabel(key),type:typeof value==='number'?'number':typeof value==='boolean'?'checkbox':options.length>1?'select':'text',options});
+ }
+ return explicit;
+}
+export function sliderBounds(control,value){
+ if(typeof value!=='number'||!Number.isFinite(value)||advancedKey(control.key)||!Number.isFinite(control.min)||!Number.isFinite(control.max))return null;
+ const min=control.min,max=control.max;
+ const step=control.step||((max-min)/100);
+ return {min:Math.min(min,value),max:Math.max(max,value),step};
+}
+export function replaceField(input,path,value){
+ const copy=structuredClone(input);let node=copy;
+ for(const key of path.slice(0,-1))node=node[key];
+ node[path.at(-1)]=value;return copy;
+}
+export function inputChanges(before,after,path=[],rows=[]){
+ if(Object.is(before,after))return rows;
+ if(before&&after&&typeof before==='object'&&typeof after==='object'){
+  for(const key of new Set([...Object.keys(before),...Object.keys(after)]))inputChanges(before[key],after[key],[...path,key],rows);
+ }else rows.push({path:path.join('.'),label:path.length===1?fieldLabel(path[0]):path.join(' / '),before,after});
+ return rows;
+}

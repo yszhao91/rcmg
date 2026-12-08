@@ -18,3 +18,8 @@ export async function selectExample(page,id) {
   }
   await button.click();
 }
+
+export async function choosePreset(lab,name){
+ await lab.getByLabel('示例预设 / Preset',{exact:true}).selectOption(typeof name==='number'?{index:name}:name);
+}
+export async function presetOptions(lab){return lab.getByLabel('示例预设 / Preset',{exact:true}).locator('option').evaluateAll(items=>items.map(item=>item.value));}

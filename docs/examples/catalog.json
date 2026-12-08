@@ -340,7 +340,7 @@
         "polygon_scaling",
         "polygon_offset_scaling"
       ],
-      "gap": "示例覆盖直边f64平面材料、孔/自交与平面原身份归属；轮廓offset/stroke、全部曲面/实体审计和生产性能未完成。",
+      "gap": "示例覆盖直边f64平面材料布尔、恒定偏移/描边、孔/自交与原身份归属；变宽/曲面/3D偏移、全部曲面/实体审计和生产性能未完成。",
       "scope": "代表性公开入口导航，不是逐函数能力认证或完整性声明"
     },
     {
@@ -19153,14 +19153,24 @@
           "scope": "原生f64节点开发中；此新入口不继承旧例的运行或线上结果。 / New native f64 consumer; not inherited from another example."
         },
         "wasm_run": {
-          "status": "not_verified",
-          "evidence": [],
-          "scope": "原生f64节点开发中；此新入口不继承旧例的运行或线上结果。 / New native f64 consumer; not inherited from another example."
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/demo-presentation-20261208.json"
+            }
+          ],
+          "scope": "真实Chrome有限预设/参数与原核回执；不认证全合法域、生产性能或公网交付。"
         },
         "visual_interaction": {
-          "status": "not_verified",
-          "evidence": [],
-          "scope": "原生f64节点开发中；此新入口不继承旧例的运行或线上结果。 / New native f64 consumer; not inherited from another example."
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/demo-presentation-20261208.json"
+            }
+          ],
+          "scope": "真实Chrome有限预设/参数与原核回执；不认证全合法域、生产性能或公网交付。"
         },
         "pages_online": {
           "status": "not_verified",
@@ -22052,6 +22062,17 @@
         {
           "root": "rcmg",
           "path": "docs/examples/evidence/cad-common-20261205.json"
+        }
+      ]
+    },
+    {
+      "id": "demo-presentation-local-20261208",
+      "status": "passed",
+      "scope": "展示层有限验收：127交互入口、281预设/635生成输入、408复制JS及strict TS；普通调参保持标尺，Three.js助手/实体/拓扑及390px通过；不新增Rust算法、不代表全库或生产性能。",
+      "evidence": [
+        {
+          "root": "rcmg",
+          "path": "docs/examples/evidence/demo-presentation-20261208.json"
         }
       ]
     }

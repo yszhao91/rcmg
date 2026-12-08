@@ -1,57 +1,45 @@
 <script setup>
-import { computed, onMounted, ref, shallowRef } from 'vue';
+import { computed, onMounted, onBeforeUnmount, onActivated, onDeactivated, ref, shallowRef } from 'vue';
 import { loadWasm } from './wasm.mjs';
 import { sourceUrl } from './experiments.mjs';
 import { exampleCode } from './code_examples.mjs';
 import SourceCode from './SourceCode.vue';
 import ScenarioPreview from './ScenarioPreview.vue';
 import sources from '../generated/example_sources.json';
-import { labGuide, resultFacts } from './lab_guides.mjs';
-import { inputControls } from './lab_controls.mjs';
+import { labGuide } from './lab_guides.mjs';
+import {recallInput,rememberInput} from './lab_memory.mjs';
+import LabParameters from './LabParameters.vue';
+import ChangeFeedback from './ChangeFeedback.vue';
+import {replaceField} from './input_fields.mjs';
 import ResidualChart from './ResidualChart.vue';
 import MatrixReceipt from './MatrixReceipt.vue';
 import RasterReceipt from './RasterReceipt.vue';
 
 const props = defineProps({ experiment: { type: Object, required: true } });
+const recalled=recallInput(props.experiment.id);let active=true;
 const visual = shallowRef(null), ready = ref(false), busy = ref(false), view = ref('preview'), language = ref('ts');
-const input = ref(JSON.stringify(Object.values(props.experiment.presets)[0], null, 2));
+const input = ref(recalled?.input||JSON.stringify(Object.values(props.experiment.presets)[0], null, 2));
 const submitted = ref(''), output = ref(''), state = ref('loading');
 const status = ref('准备加载 / Loading WASM…');
-const seed = ref('42');
-// 数值输入草稿保留“-”/指数等中间态；规范JSON只接收完整数值。
-const controlDraft = ref({});
-const guide = computed(() => labGuide(props.experiment));
-const controls = computed(() => { try { return inputControls(props.experiment, JSON.parse(input.value)); } catch { return []; } });
-const controlValue = key => { try { return Object.hasOwn(controlDraft.value,key) ? controlDraft.value[key] : JSON.parse(input.value)[key]; } catch { return ''; } };
-function editControl(control, event) {
-  const value = JSON.parse(input.value);
-  const next = control.type === 'select' ? event.target.value : event.target.valueAsNumber;
-  if (control.type !== 'select') controlDraft.value[control.key] = event.target.value;
-  // 数字的“-”/指数/清空是正常编辑中间态，不强制重写为0，也不能提交旧数值。
-  if (control.type !== 'select' && !Number.isFinite(next)) return;
-  value[control.key] = next;
-  input.value = JSON.stringify(value, null, 2);
+const seed = ref(recalled?.seed||'42');
+const automatic=ref(true),invalidFields=ref(new Set()),previous=shallowRef(null),framing=ref(0);
+const presetName=ref(recalled?.presetName||Object.keys(props.experiment.presets)[0]);
+let timer,queued=false;
+const guide=computed(()=>labGuide(props.experiment));
+const parameters=computed(()=>{try{return JSON.parse(input.value);}catch{return visual.value?.input||Object.values(props.experiment.presets)[0];}});
+function schedule(){clearTimeout(timer);if(automatic.value){state.value='pending';status.value='正在更新…';timer=setTimeout(run,180);}}
+function editField(path,value){
+ try{input.value=JSON.stringify(replaceField(JSON.parse(input.value),path,value),null,2);invalidFields.value.delete(path.join('.'));schedule();}
+ catch(error){status.value=String(error);state.value='error';}
 }
-function requireCompleteNumbers() {
-  if (controls.value.some(control => control.type === 'number' && Object.hasOwn(controlDraft.value,control.key)
-    && (controlDraft.value[control.key] === '' || !Number.isFinite(Number(controlDraft.value[control.key]))))) {
-    throw new Error('请补全数值输入 / Complete the numeric input before running');
-  }
-}
-const facts = computed(() => resultFacts(visual.value?.output?.summary));
+function invalidField(path){invalidFields.value.add(path.join('.'));clearTimeout(timer);state.value='error';status.value='请补全数值，图形保留上次有效结果。';}
+function requireCompleteNumbers(){if(invalidFields.value.size)throw new Error('请补全数值输入 / Complete the numeric input before running');}
 const dirty = computed(() => submitted.value !== '' && input.value !== submitted.value);
 const views = { preview: '预览 / Preview', code: '代码 / Code', result: '结果 / Result', compare: '图形与代码 / View + code' };
 const nativeCommand = computed(() => {
   try { return props.experiment.entry?.rust_command?.replace("'<JSON>'", "'" + JSON.stringify(JSON.parse(input.value)).replaceAll("'", "''") + "'"); }
   catch { return '修正 JSON 后生成命令 / Fix JSON first'; }
 });
-const presetNames = { 平行: 'Parallel', 相交: 'Crossing', 异面: 'Skew', 点退化: 'Point',
-  凸多边形: 'Convex', 凹多边形: 'Concave', 单孔: 'One hole', 双孔: 'Two holes',
-  平移: 'Translation', 旋转: 'Rotation', 拱形: 'Arch', 空间曲线: '3D curve',
-  局部查询: 'Local query', 无命中: 'No hits', 三互异根: 'Distinct roots', 重复根: 'Repeated root' };
-const splinePresets = { 'unclamped-end':'未夹持端点 / Unclamped end',
-  'nonuniform-repeated-knot':'非均匀重复节点 / Repeated knots',
-  'active-span-64-controls':'64控制点 / 64 control points' };
 const code = computed(() => {
   try {
     if (language.value === 'rust') return sources[props.experiment.entry.id].code;
@@ -62,31 +50,37 @@ const code = computed(() => {
 });
 
 async function run() {
-  if (busy.value || !ready.value) return;
-  busy.value = true;
+  clearTimeout(timer);
+  if (!ready.value) return;
+  if(busy.value){queued=true;return;}
+  queued=false;busy.value = true;
   state.value = 'running'; status.value = '原核计算中 / Running…';
   try {
     requireCompleteNumbers();
+    const snapshot=input.value;
+    const value=JSON.parse(snapshot);
     const api = await (props.experiment.load || loadWasm)();
     if (input.value.length > 65536) throw new Error('页面 JSON 输入最多 65,536 字符 / Input too large');
-    const value = JSON.parse(input.value);
+    if(!active)return;
+    if(snapshot!==input.value||invalidFields.value.size){queued=true;return;}
     const start = performance.now();
     const returned = props.experiment.run(api, value);
     const result = ArrayBuffer.isView(returned) ? [...returned] : returned;
     const elapsedMs = performance.now() - start;
-    visual.value = { input: value, output: result };
+    if(snapshot!==input.value){queued=true;return;}
+    if(!visual.value||JSON.stringify(visual.value.input)!==snapshot)previous.value=visual.value;
+    visual.value = { input: value, output: result,frameRevision:framing.value };
     output.value = JSON.stringify({ input: value, output: result, elapsedMs }, null, 2);
     status.value = `原核返回 / Returned · ${elapsedMs.toFixed(3)} ms · 单次调用，不是性能认证 / not a benchmark`;
-    submitted.value = input.value;
+    submitted.value = snapshot;
     state.value = 'returned';
   } catch (error) {
     state.value = 'error';
     status.value = `本次失败，可修改重试 / Failed, edit and retry: ${error}`;
     output.value = JSON.stringify({ error: String(error) }, null, 2);
-    visual.value = null;
-  } finally { busy.value = false; }
+  } finally { busy.value = false;if(queued)timer=setTimeout(run,0); }
 }
-function preset(value) { controlDraft.value = {}; input.value = JSON.stringify(value, null, 2); run(); }
+function preset(name){presetName.value=name;invalidFields.value.clear();framing.value++;input.value=JSON.stringify(props.experiment.presets[name],null,2);run();}
 async function randomize(fresh = false) {
   if (busy.value || !ready.value) return;
   busy.value = true;
@@ -96,7 +90,7 @@ async function randomize(fresh = false) {
     if (!/^\d+$/.test(seed.value.trim())) throw new Error('种子须为整数 / Integer seed required');
     const { randomInput } = await import('./random_inputs.mjs');
     const id = props.experiment.entry?.runtime?.case_id || props.experiment.id;
-    controlDraft.value = {};
+    invalidFields.value.clear();framing.value++;
     input.value = JSON.stringify(await randomInput(id, Number(seed.value), Object.values(props.experiment.presets)[0]), null, 2);
   } catch (error) {
     state.value = 'error'; status.value = `参数生成失败 / Input generation failed: ${error}`;
@@ -115,38 +109,26 @@ function tabKey(event) {
   event.currentTarget.querySelectorAll('[role=tab]')[next].focus();
 }
 onMounted(() => { ready.value = true; run(); });
+onDeactivated(()=>{active=false;clearTimeout(timer);});
+onActivated(()=>{if(!active){active=true;if(ready.value&&automatic.value&&(!visual.value||dirty.value))schedule();}});
+onBeforeUnmount(()=>{clearTimeout(timer);rememberInput(props.experiment.id,{input:input.value,seed:seed.value,presetName:presetName.value});});
 </script>
 
 <template>
   <section :id="experiment.id" class="rcmg-lab" :data-lab="experiment.id" :data-state="state" :aria-busy="busy">
     <header class="rcmg-lab-title"><div><h2>{{ experiment.title }}</h2><small v-if="experiment.entry?.title_en">{{ experiment.entry.title_en }}</small></div></header>
-    <p class="rcmg-observation">{{ guide.observe }}</p>
+    <p class="rcmg-observation">{{ guide.question.split(' / ')[0] }}</p>
 
-    <div class="rcmg-lab-workspace"><aside class="rcmg-lab-controls"><form novalidate @submit.prevent="run">
-      <h3>动手试试 <small>Try it</small></h3><p class="rcmg-try">{{ guide.experiment }}</p>
-      <div v-if="controls.length" class="rcmg-parameter-controls">
-        <label v-for="control in controls" :key="control.key">{{ control.label }}
-          <select v-if="control.type === 'select'" :data-parameter="control.key" :value="controlValue(control.key)" :disabled="!ready || busy" @change="editControl(control,$event)">
-            <option v-for="option in control.options" :key="option">{{ option }}</option></select>
-          <input v-else :data-parameter="control.key" :type="control.type" :value="controlValue(control.key)" :min="control.min" :max="control.max" :step="control.type === 'range' || Number.isInteger(control.step) ? control.step : 'any'" :disabled="!ready || (busy && control.type !== 'range')" @input="editControl(control,$event); control.type === 'range' && run()" />
-        </label>
-      </div>
-      <div class="rcmg-actions rcmg-run-actions"><button class="primary" type="submit" :disabled="busy || !ready">{{ busy ? '计算中 / Running…' : '更新结果 / Run' }}</button>
-        <button type="button" :disabled="busy || !ready" @click="randomize(true)">随机参数 / Randomize</button></div>
-      <div class="rcmg-actions rcmg-presets" :class="{'rcmg-scroll-presets':Object.keys(experiment.presets).length > 6}"><span>预设 / Presets · {{ Object.keys(experiment.presets).length }}</span>
-        <button v-for="(value, label) in experiment.presets" :key="label" :data-preset="label" type="button" :disabled="busy || !ready"
-          @click="preset(value)">{{ splinePresets[label] || label }}<template v-if="presetNames[label]"> / {{ presetNames[label] }}</template></button>
-        </div>
-      <div class="rcmg-actions rcmg-random">
-        <details class="rcmg-seed-replay"><summary>种子重放 / Replay a seed</summary>
-        <label>种子 / Seed <input v-model="seed" inputmode="numeric" :disabled="busy || !ready" aria-label="随机种子 / Random seed" /></label>
-        <button type="button" :disabled="busy || !ready" @click="randomize(false)">按种子生成 / Replay seed</button>
-        <small>相同种子重放相同输入；随机覆盖不等于穷举证明。 / Reproducible inputs, not exhaustive verification.</small></details>
-      </div>
-      <details class="rcmg-input"><summary>编辑输入 / Edit input · JSON</summary>
-        <label :for="`input-${experiment.id}`">完整输入 / Complete input</label>
-        <textarea :id="`input-${experiment.id}`" v-model="input" :disabled="!ready || busy" spellcheck="false" @input="controlDraft = {}" /></details>
-    </form></aside><div class="rcmg-lab-output">
+    <div class="rcmg-lab-workspace"><LabParameters :experiment="experiment" :input="parameters" :preset-name="presetName" :automatic="automatic" :busy="busy" :ready="ready" :error="state==='error'?status:''"
+      @edit="editField" @invalid="invalidField" @preset="preset" @randomize="randomize(true)" @reset="preset(presetName)" @run="run" @automatic="automatic=$event;automatic&&schedule()">
+      <details class="rcmg-seed-replay"><summary>按种子重放</summary>
+       <label>种子<input v-model="seed" inputmode="numeric" aria-label="随机种子 / Random seed" /></label>
+       <button type="button" :disabled="busy" @click="randomize(false)">按种子生成 / Replay seed</button>
+      </details>
+      <details class="rcmg-input"><summary>JSON 与高级输入</summary><label :for="`input-${experiment.id}`">完整输入 / Complete input</label>
+       <textarea :id="`input-${experiment.id}`" v-model="input" :disabled="busy" spellcheck="false" @input="invalidFields.clear();schedule()" /></details>
+    </LabParameters><div class="rcmg-lab-output">
+    <ChangeFeedback :current="visual" :previous="previous" />
     <p v-if="dirty" class="rcmg-dirty" role="status">输入已修改；预览仍对应上次运行 / Input changed; preview shows the last run.</p>
     <div class="rcmg-view-tabs" role="tablist" aria-label="案例视图 / Example views" @keydown="tabKey">
       <button v-for="(label, key) in views" :id="`tab-${experiment.id}-${key}`" :key="key" type="button" role="tab"
@@ -158,8 +140,8 @@ onMounted(() => { ready.value = true; run(); });
       <div v-show="view === 'preview' || view === 'compare'" class="rcmg-preview">
         <MatrixReceipt :experiment="experiment" :value="visual" />
         <RasterReceipt :summary="visual?.output?.summary" />
-        <ScenarioPreview :experiment="experiment" :value="visual" /></div>
-      <div v-show="view === 'code' || view === 'compare'" class="rcmg-code-pane">
+        <ScenarioPreview :experiment="experiment" :value="visual" /><p class="lab-reading" :title="guide.observe">{{guide.observe.split('。')[0]}}</p></div>
+      <div v-if="view === 'code' || view === 'compare'" class="rcmg-code-pane">
         <label class="rcmg-code-language">调用语言 / Language <select v-model="language" :disabled="!ready"><option value="ts">TypeScript</option><option value="js">JavaScript</option><option v-if="experiment.kind === 'showcase'" value="rust">Rust · 原计算源码</option></select></label>
         <SourceCode :code="code" :language="language" :label="language === 'rust' ? '原示例源码 / Original example source' : '完整调用 / Complete example'" />
         <p class="rcmg-code-note">JS/TS 保存为 ES module，使用本次生成的 WASM 包；Rust 展示完整示例项目的原计算叶。<br />Use the generated WASM bundle for JS/TS; Rust is the original example project source.</p>
@@ -170,8 +152,6 @@ onMounted(() => { ready.value = true; run(); });
     <p v-if="visual?.output?.summary?.dof_status && typeof visual.output.summary.converged === 'boolean'" class="rcmg-solver-state" :data-converged="visual.output.summary.converged" role="status">
       {{ visual.output.summary.converged ? '约束已满足 / Constraints satisfied' : '约束尚未满足 / Constraints unresolved' }}
     </p>
-    <p v-if="facts.length" class="rcmg-list-count">本次计算的最终结果 / Final result</p>
-    <dl v-if="facts.length" class="rcmg-result-facts"><div v-for="fact in facts" :key="fact.label"><dt>{{ fact.label }}</dt><dd>{{ fact.value }}</dd></div></dl>
     <details v-if="visual?.output?.summary" class="rcmg-metrics"><summary>全部原生诊断 / All native diagnostics</summary>
       <dl><template v-for="(value, key) in visual.output.summary" :key="key"><dt>{{ key }}</dt>
         <dd>{{ typeof value === 'object' ? JSON.stringify(value) : value }}</dd></template></dl>
@@ -179,19 +159,18 @@ onMounted(() => { ready.value = true; run(); });
     <details v-if="experiment.entry?.presentation_tier === 'workflow' && visual?.output?.summary?.residual_history" class="rcmg-metrics"><summary>求解诊断 / Solver diagnostics</summary>
       <ResidualChart :values="visual.output.summary.residual_history" /></details>
     <ResidualChart v-else :values="visual?.output?.summary?.residual_history" />
-    <p class="rcmg-status" role="status" aria-live="polite">{{ status }}</p>
+    <p v-if="busy || state==='error'" class="rcmg-status" role="status" aria-live="polite">{{ status }}</p>
     <details class="rcmg-scope"><summary>用途、单位与验证边界 / Scope and verification</summary>
-      <p>{{ guide.question }}</p><p>{{ experiment.description }}</p><p>{{ experiment.entry?.units }}</p>
+      <p>{{ guide.observe }}</p><p>{{ guide.experiment }}</p><p>{{ experiment.description }}</p><p>{{ experiment.entry?.units }}</p>
       <p>图形和数值来自 Rust/WASM 原计算。成功返回不等于正确性或性能认证；结合步骤、残差和原始结果核对。独立自动判定尚未覆盖全部案例。 / A returned result is not a correctness or performance certificate; independent checks do not cover every case.</p>
     </details>
     </div></div>
-    <footer class="rcmg-source-links"><a v-if="experiment.entry?.binding_source" :href="sourceUrl(experiment.entry.binding_source)">Rust 绑定 / Binding ↗</a>
+    <details class="rcmg-source-links"><summary>算法源码与验证</summary><a v-if="experiment.entry?.binding_source" :href="sourceUrl(experiment.entry.binding_source)">Rust 绑定 / Binding ↗</a>
       <a v-for="source in experiment.entry?.kernel_sources || []" :key="source.path" :href="sourceUrl(source)">原算法 / Kernel: {{ source.path.split('/').pop() }} ↗</a>
-      <a href="./catalog.html">验证范围 / Verification</a></footer>
+      <a href="./catalog.html">验证范围 / Verification</a></details>
   </section>
 </template>
 <style scoped>
 .rcmg-solver-state { border-left:3px solid #b67810; padding:6px 10px; font-size:12px; background:var(--vp-c-bg-soft); }
 .rcmg-solver-state[data-converged=true] { border-left-color:#148563; }
-.rcmg-scroll-presets { max-height:180px; overflow-y:auto; align-content:flex-start; }
 </style>

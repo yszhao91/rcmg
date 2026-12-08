@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import {mkdir,writeFile,copyFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
-import {selectExample} from './browser_select.mjs';
+import {selectExample,choosePreset,presetOptions} from './browser_select.mjs';
 import {executeCopiedJS} from './browser_showcase.mjs';
 export async function checkPolygonOffset({page,url,catalog,run,returned,pixels,output,directory}) {
   const entry=catalog.examples.find(e=>e.id==='showcase-polygon-offset');assert.ok(entry);
@@ -15,7 +15,7 @@ export async function checkPolygonOffset({page,url,catalog,run,returned,pixels,o
     const expected=[96,32,140,196,0,15.68,14.84,null,null,64,null,20,24,20+Math.PI,94,
       96-2*(2-Math.SQRT2)**2,92+Math.PI,20+Math.PI];let index=0;
     for(const name of Object.keys(entry.runtime.presets)) {
-      await lab.locator('[data-preset]').filter({hasText:name}).click();const data=await receipt();
+      await choosePreset(lab,name);const data=await receipt();
       assert.ok(await lab.getByRole('checkbox',{name:'叠加初始轮廓 / Overlay initial outline',exact:true}).isChecked());
       if(expected[index]!==null)assert.ok(Math.abs(data.output.summary.area_m2-expected[index])<.01,`${name}: ${data.output.summary.area_m2}`);
       assert.equal(data.output.frames.length,3);
@@ -35,7 +35,7 @@ export async function checkPolygonOffset({page,url,catalog,run,returned,pixels,o
     item.presets=records.length;item.copied_js_executed=records.length;
   });
   await run('偏移控件、四种连接/三种端帽、生成输入及同种子重放',async item=>{
-    await lab.locator('[data-preset]').first().click();await receipt();item.joins=[];
+    await choosePreset(lab,0);await receipt();item.joins=[];
     assert.equal(await lab.locator('[data-parameter="cap"]').count(),0,'Closed material does not use an open cap');
     for(const join of ['miter','bevel','square','round']) {
       await lab.locator('[data-parameter="join"]').selectOption(join);
@@ -44,7 +44,7 @@ export async function checkPolygonOffset({page,url,catalog,run,returned,pixels,o
       assert.equal(await lab.locator('[data-parameter="miter_limit"]').count(),join==='miter'?1:0);
       assert.equal(await lab.locator('[data-parameter="arc_tolerance_m"]').count(),join==='round'?1:0);
     }
-    await lab.locator('[data-preset]').filter({hasText:'平端帽 / Butt cap'}).click();await receipt();item.caps=[];
+    await choosePreset(lab,'平端帽 / Butt cap');await receipt();item.caps=[];
     for(const cap of ['butt','square','round']) {
       await lab.locator('[data-parameter="cap"]').selectOption(cap);
       await lab.getByRole('button',{name:'更新结果 / Run',exact:true}).click();
@@ -61,11 +61,12 @@ export async function checkPolygonOffset({page,url,catalog,run,returned,pixels,o
   });
   await run('偏移预期预算拒绝、同页恢复及390px窄屏',async item=>{
     item.expected_rejection=true;
+    await lab.locator('.advanced-parameters summary').click();
     await lab.locator('[data-parameter="max_work"]').fill('1');
     await lab.getByRole('button',{name:'更新结果 / Run',exact:true}).click();
     await page.waitForFunction(id=>document.querySelector(`[data-lab="${id}"]`)?.dataset.state==='error',entry.id);
     assert.match(await lab.locator('.rcmg-result').textContent(),/BudgetExceeded/);
-    await lab.locator('[data-preset]').first().click();await receipt();
+    await choosePreset(lab,0);await receipt();
     await page.setViewportSize({width:390,height:844});
     const width=await page.evaluate(()=>({viewport:innerWidth,document:document.documentElement.scrollWidth}));
     assert.ok(width.document<=width.viewport+1,JSON.stringify(width));item.mobile=width;

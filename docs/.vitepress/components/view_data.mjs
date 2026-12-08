@@ -67,15 +67,17 @@ function displayFrame(input,config) {
   return points;
 }
 
-export function displayCoordinates(points) {
-  // 优先先减基点，保留大平移下仍可表示的小差值；相减溢出才先缩放。
-  const origin = points[0];
-  let relative = points.map(p => p.map((x, i) => x - origin[i]));
-  if (relative.some(p => p.some(x => !Number.isFinite(x)))) {
-    const magnitude = Math.max(...points.flat().map(Math.abs));
-    relative = points.map(p => p.map((x, i) => x / magnitude - origin[i] / magnitude));
+export function displayCoordinates(points,reference=points) {
+  // 同次试验固定基点和比例；输入尺寸改变不能被逐帧归一化抵消。
+  const origin=reference[0];
+  let magnitude=1;
+  let relative=reference.map(p=>p.map((x,i)=>x-origin[i]));
+  if(relative.some(p=>p.some(x=>!Number.isFinite(x)))){
+    magnitude=Math.max(...reference.flat().map(Math.abs));
+    relative=reference.map(p=>p.map((x,i)=>x/magnitude-origin[i]/magnitude));
   }
-  const span = Math.max(...relative.flat().map(Math.abs)) || 1;
-  const coordinates = new Map(points.map((p, i) => [p, relative[i].map(x => x / span)]));
-  return point => coordinates.get(point);
+  const span=Math.max(...relative.flat().map(Math.abs))||1;
+  const position=point=>point.map((x,i)=>(magnitude===1?x-origin[i]:x/magnitude-origin[i]/magnitude)/span);
+  if(points.some(p=>position(p).some(x=>!Number.isFinite(x))))throw new Error('显示范围超出当前视角，请重置视角 / Reset the view');
+  return position;
 }

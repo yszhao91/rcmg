@@ -41,6 +41,8 @@ rcmg = { git = "https://github.com/yszhao91/rcmg", default-features = false, fea
 
 For a sibling checkout, replace `git` with `path = "../rcmg"`. Commit your application's `Cargo.lock`; production releases can also pin a full Git `rev` that you have validated. No installation command for an unpublished crates.io version is implied here.
 
+When combining with `xor-render` / `xor-ui`, use their validated full Git `rev` for every `rcmg-*` dependency. Different revisions create different public type identities in Cargo. A documentation update does not imply a runtime dependency upgrade; consult those libraries' actual dependency declarations.
+
 The root defaults to `full`. For selective integration, `math` includes `core`, `geometry` includes `math`, and `algorithm` includes `geometry`. See [Cargo.toml](Cargo.toml) for domain/platform features, or depend directly on the required child crate.
 
 Find the closest points and a squared-distance interval for two parallel segments:
@@ -129,7 +131,7 @@ Arrays are copied across the WASM boundary. Budgets count algorithm work items, 
 
 Start with the [complete example directory](https://yszhao91.github.io/rcmg/examples.html), organized by capability. The [documentation map](https://yszhao91.github.io/rcmg/start.html) separates getting started, interactive exploration, module references and verification records.
 
-The [single catalog](docs/examples/catalog.json) currently records **126 entry points**: 10 Cargo examples (6 domain examples and 4 measurement programs), one independent Rust consumer, and 115 Web cases. It tracks source, compilation, execution, interaction and online availability separately. Tests are not counted as examples.
+The [single catalog](docs/examples/catalog.json) currently records **140 entry points**: 12 Cargo examples (6 domain examples and 6 measurement programs), one independent Rust consumer, and 127 Web cases. It tracks source, compilation, execution, interaction and online availability separately. Tests are not counted as examples.
 
 | Scope | Evidence / remaining work |
 | --- | --- |
@@ -137,14 +139,14 @@ The [single catalog](docs/examples/catalog.json) currently records **126 entry p
 | Independent example consumer | Linear solve, integration, statistics, tensor, optimization, LCP, SAT, 3D Boolean, noise, shortest path, subdivision, NURBS surface, SIMD, point-cloud normals, robotics, physics, PID, CAD extrusion, BIM quantities, union/rollback sets, dependency graphs, generational handles, interval schedules, dynamic connectivity, sparse storage and interval arithmetic; [source and integration](examples/showcase/README.md) |
 | Independent Rust consumer | Native calls and WASM target checks; not a substitute for consumers of every module |
 | Six domain Rust examples | Compilation checked; execution and interactive Web adaptations are not complete |
-| Four measurement programs | Source registered; compilation/execution remain unverified as recorded in the catalog |
-| Modules without direct examples | `gpu`, `traits` and `topo`. Topology used inside a Boolean operation is not counted as a direct topology example. Missing examples and missing implementations are different issues |
+| Six measurement programs | Consult the catalog for each compilation/execution status; microbenchmarks do not establish production performance |
+| Modules without direct examples | `gpu` and `traits`. `topo` now has material Boolean/offset and original inner-boundary assignment examples, which do not certify every topology workflow. Missing examples and missing implementations are different issues |
 
-The [explorer](https://yszhao91.github.io/rcmg/labs.html) opens with six integrated workflows; all entries are organized into ten capability groups. Preview, copyable JS/TS and original Rust source have separate tabs. Parameters sit on the right on desktop, while mobile puts geometry first. The new cases use the independent consumer's `runExample` ABI; they do not add APIs to the published npm package. Expand the capability table to inspect all 73 Rust ownership families and example gaps. Registration is not implementation certification, and one example does not demonstrate every algorithm in its family.
+The [explorer](https://yszhao91.github.io/rcmg/labs.html) opens with a fully constrained rectangle; all entries are organized into ten capability groups. Preview, copyable JS/TS and original Rust source have separate tabs. Parameters sit on the right on desktop and before the result on narrow screens. Numbers/sliders, choices and point/matrix fields directly update the original WASM result, with input and metric changes shown together. Ordinary edits preserve the view and display scale; “Fit view” reframes it. Presets, seeds, JSON and diagnostics remain available in separate layers. The new cases use the independent consumer's `runExample` ABI; they do not add APIs to the published npm package. Expand the capability table to inspect all 73 Rust ownership families and example gaps. Registration is not implementation certification, and one example does not demonstrate every algorithm in its family.
 
-The 115 cases are representative usage; **examples for all algorithms and structures are not complete**. The explorer also provides searchable concrete structure backends and compiler-documented public types/functions, with implementation bindings, registry states and related-usage gaps. Public paths include aliases, errors and helpers and are not an algorithm count. Every interactive case supports fresh random inputs, seed replay and editable JSON; replay requires the same case, seed and generator version.
+The 127 Web cases are representative usage; **examples for all algorithms and structures are not complete**. The explorer also provides searchable concrete structure backends and compiler-documented public types/functions, with implementation bindings, registry states and related-usage gaps. Public paths include aliases, errors and helpers and are not an algorithm count. Every interactive case supports fresh random inputs, seed replay and editable JSON; replay requires the same case, seed and generator version.
 
-Priorities are real visual consumers of existing public data structures/algorithms, followed by broader bindings. General offsets/fillets, complex surface intersections, Boolean topology completeness, GPU backends and large workloads need their own acceptance evidence. A successful case does not establish general completeness.
+Priorities are real visual consumers of existing public data structures/algorithms, followed by broader bindings. Constant-width straight-edge planar material offsets/strokes have dedicated examples. Variable-width/surface/3D offsets, fillets, complex surface intersections, Boolean topology completeness, GPU backends and large workloads need their own acceptance evidence. A successful case does not establish general completeness.
 
 The geometry focus includes all 50 current constraint variants, eight composite solver systems, six staged modeling/scene-scope cases and five exact solid Boolean groups. Topic filters separate dimensions, point/line relations, circles/arcs, parametric curves, composite systems, modeling and Boolean operations. Native snapshots use one display extent. See [workflow contracts](examples/showcase/README.md#几何重点案例--geometry-workflows); WASM interaction and Pages deployment retain separate catalog statuses.
 

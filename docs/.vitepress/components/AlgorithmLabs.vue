@@ -72,7 +72,7 @@ onUnmounted(() => {if(router.onBeforePageLoad===preserveCase)router.onBeforePage
         <p v-if="!visible.length">没有匹配项 / No matching examples</p></nav></details>
     </aside>
     <section class="rcmg-example-content" aria-label="当前案例 / Selected example">
-      <KeepAlive :max="catalog.examples.length">
+      <KeepAlive :max="8">
         <AlgorithmLab v-if="activeExperiment" :key="activeExperiment.id" :experiment="activeExperiment" />
         <RustExample v-else :key="entry.id" :entry="entry" />
       </KeepAlive>

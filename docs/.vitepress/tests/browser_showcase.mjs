@@ -1,5 +1,5 @@
 import {assertParametricNative} from '../../../examples/showcase/parametric-oracle.mjs';
-import {selectExample} from './browser_select.mjs';
+import {selectExample,choosePreset,presetOptions} from './browser_select.mjs';
 import {assertAnalyticPrecision} from '../../../examples/showcase/analytic-oracle.mjs';
 // 全部交互入口的真实预设、剪贴板 JS 执行及 TS 类型检查输入；不复制算法。
 import assert from 'node:assert/strict';
@@ -38,13 +38,13 @@ export async function checkShowcase({ page, url, catalog, run, returned, pixels,
         data.r8_row_major.forEach((value,index)=>assert.deepEqual(rgba.slice(index*4,index*4+4),[value,value,value,255]));
         return data;
       }
-      const buttons=await lab.locator('.rcmg-presets button[type=button]').all();
-      for(const button of buttons){await button.click();await returned(lab);await checkPixels();}
+      const names=await presetOptions(lab);
+      for(const name of names){await choosePreset(lab,name);await returned(lab);await checkPixels();}
       await lab.locator('.rcmg-input summary').click();
       await lab.locator('textarea').fill(JSON.stringify({width:3,height:3,seed:42,frequency:2,octaves:1,lacunarity:2,persistence:.5}));
       await lab.locator('button[type=submit]').click();await returned(lab);
       assert.deepEqual((await checkPixels()).r8_row_major,Array(9).fill(128));
-      item.presets=buttons.length;item.analytic_lattice_pixels=9;item.matches_native_bytes=true;
+      item.presets=names.length;item.analytic_lattice_pixels=9;item.matches_native_bytes=true;
     });
   }
   await run('全部交互入口的预设、实际复制代码和 WASM 回执一致', async item => {
@@ -54,8 +54,8 @@ export async function checkShowcase({ page, url, catalog, run, returned, pixels,
       await selectExample(page,entry.id);
       const id = entry.visual_url.split('#')[1], lab = page.locator(`[data-lab="${id}"]`);
       await returned(lab);
-      for (const button of await lab.locator('.rcmg-presets button[type=button]').all()) {
-        await button.click(); await returned(lab);
+      for (const presetName of await presetOptions(lab)) {
+        await choosePreset(lab,presetName); await returned(lab);
         const receipt = JSON.parse(await lab.locator('.rcmg-result').textContent());
         if(entry.runtime?.case_id?.startsWith('constraint-'))assert.equal(receipt.output.summary.converged,receipt.input.expected_converged??true,`${entry.id}: preset feasibility`);
         const { js, actual } = await executeCopiedJS(page,lab);
@@ -81,8 +81,8 @@ export async function checkShowcase({ page, url, catalog, run, returned, pixels,
         await lab.locator('.rcmg-code-language select').selectOption('ts');
         await lab.getByRole('button', { name: '复制 / Copy', exact: true }).click();
         const ts = await page.evaluate(() => navigator.clipboard.readText());
-        samples.push({ id: entry.id, preset: await button.textContent(), code: ts });
-        jsRecords.push({ id: entry.id, preset: await button.textContent(), input: receipt.input, result: actual, copied_js: js });
+        samples.push({ id: entry.id, preset: presetName, code: ts });
+        jsRecords.push({ id: entry.id, preset: presetName, input: receipt.input, result: actual, copied_js: js });
       }
       if (entry.runtime?.kind === 'showcase') {
         assert.ok(await lab.getByText('全部原生诊断 / All native diagnostics',{exact:true}).isVisible());
@@ -172,7 +172,7 @@ export async function checkShowcase({ page, url, catalog, run, returned, pixels,
         generated.add(JSON.stringify(first.input)); records.push({id:entry.id,seed,input:first.input,output:first.output});
       }
       assert.ok(generated.size > 1,`${entry.id}: generated inputs must vary`);
-      await lab.getByRole('button', {name:'随机参数 / Randomize',exact:true}).click(); await returned(lab);
+      await lab.getByRole('button', {name:'换一组输入',exact:true}).click(); await returned(lab);
       const seed = await lab.getByRole('textbox',{name:'随机种子 / Random seed',exact:true}).inputValue();
       const fresh = JSON.parse(await lab.locator('.rcmg-result').textContent());
       await lab.getByRole('button',{name:'按种子生成 / Replay seed',exact:true}).click(); await returned(lab);

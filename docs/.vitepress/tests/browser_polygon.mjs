@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import {mkdir,writeFile,copyFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
-import {selectExample} from './browser_select.mjs';
+import {selectExample,choosePreset,presetOptions} from './browser_select.mjs';
 import {executeCopiedJS} from './browser_showcase.mjs';
 export async function checkPolygonMaterial({page,url,catalog,run,returned,pixels,output,directory}) {
   const entry=catalog.examples.find(e=>e.id==='showcase-polygon-material');
@@ -16,7 +16,7 @@ export async function checkPolygonMaterial({page,url,catalog,run,returned,pixels
     const expected=[1.75,56,8,8,8,68,0,9,8.477192982456142,12.238596491228071,9,156,1232,
       60*32*Math.sin(Math.PI/32)];let index=0;
     for(const name of Object.keys(entry.runtime.presets)) {
-      await lab.locator('[data-preset]').filter({hasText:name}).click();
+      await choosePreset(lab,name);
       const data=await receipt();assert.ok(Math.abs(data.output.summary.area_m2-expected[index])<1e-8);
       assert.equal(data.output.frames.length,2);
       const steps=lab.getByRole('combobox',{name:'操作步骤 / Operation step',exact:true});
@@ -37,7 +37,7 @@ export async function checkPolygonMaterial({page,url,catalog,run,returned,pixels
     item.presets=records.length;item.copied_js_executed=records.length;item.typescript_files=samples;
   });
   await run('材料域四种操作、填充控件与同种子重放',async item=>{
-    await lab.locator('[data-preset]').first().click();await receipt();
+    await choosePreset(lab,0);await receipt();
     item.operations=[];
     for(const operation of ['union','intersection','difference','xor']) {
       await lab.locator('[data-parameter="operation"]').selectOption(operation);
@@ -58,13 +58,14 @@ export async function checkPolygonMaterial({page,url,catalog,run,returned,pixels
   });
   await run('预期预算拒绝与同页恢复；窄屏没有整页横向溢出',async item=>{
     item.expected_rejection=true;
+    await lab.locator('.advanced-parameters summary').click();
     await lab.locator('[data-parameter="max_work"]').fill('1');
     await lab.getByRole('button',{name:'更新结果 / Run',exact:true}).click();
     item.after_budget_click={state:await lab.getAttribute('data-state'),input:JSON.parse(await lab.locator('textarea').inputValue())};
     await page.waitForFunction(id=>document.querySelector(`[data-lab="${id}"]`)?.dataset.state==='error',entry.id);
     assert.match(await lab.locator('.rcmg-result').textContent(),/BudgetExceeded/);
     assert.equal(item.after_budget_click.input.max_work,1);
-    await lab.locator('[data-preset]').first().click();await receipt();
+    await choosePreset(lab,0);await receipt();
     await lab.locator('[data-parameter="max_work"]').fill('');
     await lab.getByRole('button',{name:'更新结果 / Run',exact:true}).click();
     await page.waitForFunction(id=>document.querySelector(`[data-lab="${id}"]`)?.dataset.state==='error',entry.id);

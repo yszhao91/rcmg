@@ -67,3 +67,10 @@ test('BVH 展示使用原索引命中与三维节点，拒绝损坏的回执布�
   assert.deepEqual({ input, output }, original);
   assert.throws(() => spatialData('bvh', input, output.slice(0, -1)), /布局/);
 });
+
+test('同案例尺寸和平移变化保持原显示标尺，不能被重新归一化抵消',()=>{
+ const reference=[[0,0,0],[2,1,0]],changed=[[0,0,0],[4,2,0],[1,0,0]];
+ const display=displayCoordinates(changed,reference);
+ assert.deepEqual(display(changed[1]),[2,1,0]);assert.deepEqual(display(changed[2]),[.5,0,0]);
+ assert.deepEqual(displayCoordinates(changed)(changed[1]),[1,.5,0]);
+});

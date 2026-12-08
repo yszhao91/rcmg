@@ -13,15 +13,23 @@ const controls = [
   select('method','求解方法 / Solver',['auto','lm','dogleg','gauss-newton','newton','gradient']),
   select('branch','角度分支 / Branch',['minor','reflex','ccw','cw']),
   select('continuity','连续性 / Continuity',['G0','G1','G2']),
+  select('side','距离所在侧 / Distance side',['left','right','unsigned']),
+  select('mode','相切方式 / Tangency',['internal','external']),
+  select('alignment','切向关系 / Tangent alignment',['same','opposite','any']),
   select('curve','曲线表示 / Curve',['line','circle','arc','parabola','hyperbola','rational','ellipse','elliptic-arc','bezier','bspline','bspline-open','bspline-repeated','bspline-large']),
   {...number('fraction','域内相对位置 / Fraction',0,1,.01),type:'range'},
   select('solve_for','求解对象 / Solve for',['point','parameter']),
 ];
+// 旧统一输入包含其它案例的字段；条件过滤后的无关字段不能被通用表单重新加入。
+export function conditionalParameter(experiment,key){
+ const id=experiment.entry?.runtime?.case_id||experiment.id;
+ return /^(constraint-|model-|boolean-exact-)/.test(id)&&controls.some(control=>control.key===key);
+}
 export function inputControls(experiment, input) {
   const id = experiment.entry?.runtime?.case_id || experiment.id;
   if(id==='polygon-offset')return [
     select('mode','材料偏移或线笔划 / Mode',['offset','open-stroke','closed-stroke']),
-    number('distance_m',input.mode==='offset'?'有符号偏移 m / Signed offset':'笔划半宽 m（正值） / Positive half-width',-5,5,.05),
+    number('distance_m',input.mode==='offset'?'有符号偏移 m / Signed offset':'笔划半宽 m（正值） / Positive half-width',input.mode==='offset'?-5:.01,5,.05),
     select('join','角点连接 / Join',['miter','bevel','square','round']),
     select('cap','开放端帽 / Open cap',['butt','square','round']),
     number('miter_limit','尖长/半宽比上限 / Miter limit',1,20,.1),
@@ -61,6 +69,9 @@ export function inputControls(experiment, input) {
     && (control.key !== 'relation' || id === 'boolean-exact-relations')
     && (control.key !== 'branch' || /(?:^|-)angle(?:-|$)|-arc-/.test(id))
     && (control.key !== 'continuity' || id === 'constraint-curve-continuity')
+    && (control.key !== 'side' || ['constraint-point-line-distance-points','constraint-parallel-distance-points','constraint-point-on-line-points','constraint-point-on-ray-points','constraint-midpoint-points'].includes(id))
+    && (control.key !== 'mode' || ['constraint-circle-tangent','constraint-tangent-circles-points','constraint-equal-radius','constraint-concentric'].includes(id))
+    && (control.key !== 'alignment' || ['constraint-curve-coincident','constraint-curve-tangent','constraint-curve-continuity'].includes(id))
     && (!['curve','fraction','solve_for'].includes(control.key) || id === 'constraint-point-on-curve')
     && (control.key !== 'distance' || ['model-line-loop','model-patch-pull','model-scene-scope'].includes(id)))
     .map(control => control.key==='scale' && id==='constraint-system-rectangle' ? {...control,label:'初值尺度 / Initial scale'}

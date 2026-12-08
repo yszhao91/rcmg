@@ -1,112 +1,106 @@
-// 临时文档显示后端。Three.js 只消费 Rust/WASM 回执，不进入 RCMG 的计算依赖。
-import { Scene, Color, PerspectiveCamera, WebGLRenderer, BufferGeometry, Float32BufferAttribute,
-  Line, LineBasicMaterial, Points, PointsMaterial, Box3, Box3Helper, Vector3, AxesHelper,
-  Mesh, MeshLambertMaterial, AmbientLight, DirectionalLight, DoubleSide, MOUSE } from 'three';
-import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { spatialData, displayCoordinates } from './view_data.mjs';
-
-export function createThreeView(canvas, host, upAxis='y', viewFrame) {
-  const scene = new Scene();
-  scene.background = new Color('#f8faff');
-  const camera = new PerspectiveCamera(42, 1, 0.01, 100);
-  if(upAxis==='z')camera.up.set(0,0,1);
-  const renderer = new WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
-  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
-  const controls = new OrbitControls(camera, canvas);
-  controls.enableDamping = false;
-  controls.minDistance = 0.1; controls.maxDistance = 30;
-  let disposed = false;
-  let center = new Vector3(), radius = 1;
-  let dimension = 3;
-  let frameKey;
-  const overlay=document.createElement('div'); overlay.className='rcmg-point-labels';host.append(overlay);
-  let labels=[];
-  const draw = () => {
-    if (disposed) return;
-    renderer.render(scene, camera);
-    for(const label of labels) {
-      const p=label.point.clone().project(camera);
-      label.element.style.left=`${(p.x+1)*host.clientWidth/2}px`;
-      label.element.style.top=`${(1-p.y)*host.clientHeight/2}px`;
-      label.element.hidden=p.z < -1 || p.z > 1;
-    }
-    canvas.dataset.frames = String(Number(canvas.dataset.frames || 0) + 1);
-  };
-  const resize = () => {
-    const width = host.clientWidth, height = host.clientHeight;
-    if (!width || !height || disposed) return;
-    renderer.setSize(width, height, false); camera.aspect = width / height;
-    camera.updateProjectionMatrix(); draw();
-  };
-  const clear = () => {
-    scene.traverse(object => {
-      object.geometry?.dispose();
-      for (const material of [object.material].flat().filter(Boolean)) material.dispose();
-    });
-    scene.clear();
-    labels=[];overlay.replaceChildren();
-  };
-  const reset = () => {
-    const halfVertical = camera.fov * Math.PI / 360;
-    const halfHorizontal = Math.atan(Math.tan(halfVertical) * camera.aspect);
-    const distance = radius * 1.15 / Math.sin(Math.min(halfVertical, halfHorizontal));
-    camera.position.copy(center).addScaledVector((dimension === 2 ? new Vector3(0, 0, 1) : new Vector3(1, 0.8, 1.4).normalize()), distance);
-    controls.target.copy(center);
-    controls.update(); draw();
-  };
-  controls.addEventListener('change', draw);
-  const observer = new ResizeObserver(resize); observer.observe(host);
-  canvas.dataset.renderer = 'three@0.187.0';
-  canvas.dataset.upAxis=upAxis;
-  canvas.dataset.frames = '0';
-  return {
-    update(id, input, output) {
-      const data = spatialData(id, input, output,viewFrame), position = displayCoordinates(data.points);
-      const preserveView=!!data.frameKey && data.frameKey===frameKey && dimension===(data.dimension||3);
-      clear();
-      labels=(data.labels||[]).map(label=>{
-        const element=document.createElement('span');element.textContent=label.text;overlay.append(element);
-        return {element,point:new Vector3(...position(label.point))};
-      });
-      dimension = data.dimension || 3; controls.enableRotate = dimension !== 2;
-      canvas.dataset.dimension=String(dimension);
-      controls.mouseButtons.LEFT = dimension === 2 ? MOUSE.PAN : MOUSE.ROTATE;
-      const extent = new Box3().setFromPoints(data.points.map(p => new Vector3(...position(p))));
-      center = extent.getCenter(new Vector3());
-      radius = Math.max(extent.getSize(new Vector3()).length() * 0.5, 0.15);
-      controls.minDistance = radius * 0.15; controls.maxDistance = radius * 100;
-      for (const item of data.lines) {
-        const geometry = new BufferGeometry();
-        geometry.setAttribute('position', new Float32BufferAttribute(item.points.flatMap(position), 3));
-        scene.add(new Line(geometry, new LineBasicMaterial({ color: item.color })));
-        if (item.dots !== false) {
-          // 单独几何体避免两个对象共同拥有 GPU 资源。
-          scene.add(new Points(geometry.clone(), new PointsMaterial({ color: item.color, size: 7, sizeAttenuation: false })));
-        }
-      }
-      for (const box of data.boxes) {
-        scene.add(new Box3Helper(new Box3(new Vector3(...position(box.points[0])),
-          new Vector3(...position(box.points[1]))), box.color));
-      }
-      if (data.triangles?.length) {
-        const geometry = new BufferGeometry();
-        geometry.setAttribute('position', new Float32BufferAttribute(data.triangles.flatMap(t => t.flatMap(position)), 3));
-        geometry.computeVertexNormals();
-        scene.add(new Mesh(geometry, new MeshLambertMaterial({ color:'#b9cee5', side:DoubleSide,
-          flatShading:true,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1 })));
-        scene.add(new AmbientLight(0xffffff,1.7));
-        const light=new DirectionalLight(0xffffff,2);light.position.set(2,4,6);scene.add(light);
-      }
-      // 三维方向辅助不作为二维算法数据，避免其颜色被误读为计算结果曲线。
-      if (dimension === 3) scene.add(new AxesHelper(0.35));
-      canvas.dataset.objects = String(scene.children.length);
-      resize();if(!preserveView)reset();frameKey=data.frameKey;
-    },
-    reset,
-    dispose() {
-      disposed = true; observer.disconnect(); controls.removeEventListener('change', draw);
-      controls.dispose(); clear(); renderer.dispose(); renderer.forceContextLoss();
-      overlay.remove();
-    },
-  };
+// Three.js文档展示层；只读取原回执，坐标、法线和参考网格均不写回算法。
+import {Scene,Color,PerspectiveCamera,OrthographicCamera,WebGLRenderer,BufferGeometry,Float32BufferAttribute,
+ Points,PointsMaterial,Box3,Box3Helper,Vector3,MOUSE,ACESFilmicToneMapping,SRGBColorSpace,PCFSoftShadowMap} from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {Line2} from 'three/addons/lines/Line2.js';
+import {LineGeometry} from 'three/addons/lines/LineGeometry.js';
+import {ViewHelper} from 'three/addons/helpers/ViewHelper.js';
+import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
+import {spatialData,displayCoordinates} from './view_data.mjs';
+import {environment,resultMesh,studio} from './three_studio.mjs';
+export function createThreeView(canvas,host,upAxis='y',viewFrame,onFrame){
+ const scene=new Scene(),perspective=new PerspectiveCamera(38,1,.01,1000),orthographic=new OrthographicCamera(-1,1,1,-1,.001,1000);
+ if(upAxis==='z')perspective.up.set(0,0,1);
+ let camera=perspective;
+ const renderer=new WebGLRenderer({canvas,antialias:true,preserveDrawingBuffer:true});
+ renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));renderer.outputColorSpace=SRGBColorSpace;
+ renderer.toneMapping=ACESFilmicToneMapping;renderer.toneMappingExposure=1;renderer.shadowMap.type=PCFSoftShadowMap;
+ let controls=new OrbitControls(camera,canvas);controls.enableDamping=false;
+ let disposed=false,dimension=3,center=new Vector3(),radius=1,extent=new Box3();
+ let anchor,identity,revision,lastArgs,environmentTarget;
+ let labels=[],lineMaterials=[],visibleCorners=[],surfaces=[],surfaceMode='solid';
+ const helper=new ViewHelper(camera,canvas);
+ const overlay=document.createElement('div');overlay.className='rcmg-point-labels';host.append(overlay);
+ function draw(){
+  if(disposed)return;
+  renderer.render(scene,camera);
+  // 助手只叠加深度层，不能自动清空已完成的主画面。
+  if(dimension===3){helper.camera=camera;renderer.autoClear=false;try{helper.render(renderer);}finally{renderer.autoClear=true;}}
+  onFrame?.({clipped:visibleCorners.some(p=>{const q=p.clone().project(camera);return Math.abs(q.x)>1||Math.abs(q.y)>1;})});
+  for(const label of labels){const p=label.point.clone().project(camera);label.element.style.left=`${(p.x+1)*host.clientWidth/2}px`;label.element.style.top=`${(1-p.y)*host.clientHeight/2}px`;label.element.hidden=p.z< -1||p.z>1;}
+  canvas.dataset.frames=String(Number(canvas.dataset.frames||0)+1);
+ }
+ function resize(){
+  const width=host.clientWidth,height=host.clientHeight;if(!width||!height||disposed)return;
+  renderer.setSize(width,height,false);
+  if(camera.isPerspectiveCamera)camera.aspect=width/height;
+  else{const half=(camera.top-camera.bottom)/2;camera.left=-half*width/height;camera.right=half*width/height;}
+  camera.updateProjectionMatrix();for(const m of lineMaterials)m.resolution.set(width,height);draw();
+ }
+ function clear(){
+  scene.traverse(object=>{object.geometry?.dispose();object.shadow?.dispose();for(const material of [object.material].flat().filter(Boolean))material.dispose();});
+  scene.clear();labels=[];lineMaterials=[];surfaces=[];overlay.replaceChildren();
+ }
+ function fit(){
+  const aspect=(host.clientWidth||720)/(host.clientHeight||400),size=extent.getSize(new Vector3());
+  if(dimension===2){
+   const h=Math.max(size.y/2,size.x/(2*aspect),.1)*1.4;
+   Object.assign(camera,{left:-h*aspect,right:h*aspect,top:h,bottom:-h,zoom:1});camera.position.copy(center).add(new Vector3(0,0,radius*5));
+  }else{
+   const vertical=camera.fov*Math.PI/360,horizontal=Math.atan(Math.tan(vertical)*aspect);
+   camera.position.copy(center).addScaledVector(new Vector3(1,.8,1.4).normalize(),radius*1.55/Math.sin(Math.min(vertical,horizontal)));
+  }
+  camera.near=Math.max(radius*.001,1e-5);camera.far=Math.max(radius*1000,100);camera.updateProjectionMatrix();
+  controls.target.copy(center);controls.update();
+ }
+ function update(id,input,output,frameRevision,force=false){
+  lastArgs=[id,input,output,frameRevision];
+  const data=spatialData(id,input,output,viewFrame),nextDimension=data.dimension||3;
+  const fresh=force||id!==identity||frameRevision!==revision||dimension!==nextDimension;
+  if(fresh)anchor=data.points.map(p=>[...p]);
+  const position=displayCoordinates(data.points,anchor);
+  clear();dimension=nextDimension;camera=dimension===2?orthographic:perspective;if(controls.object!==camera){controls.removeEventListener('change',draw);controls.dispose();controls=new OrbitControls(camera,canvas);controls.addEventListener('change',draw);}
+  scene.background=new Color(dimension===2?'#fbfcfe':'#edf1f6');renderer.shadowMap.enabled=dimension===3;
+  controls.enableRotate=dimension===3;controls.mouseButtons.LEFT=dimension===2?MOUSE.PAN:MOUSE.ROTATE;
+  canvas.dataset.dimension=String(dimension);canvas.dataset.presentation=dimension===2?'diagram':'studio';
+  canvas.dataset.framing=String(frameRevision??0);canvas.dataset.fixedScale=JSON.stringify(anchor[0]);
+  extent.setFromPoints(anchor.map(p=>new Vector3(...position(p))));
+  center=extent.getCenter(new Vector3());radius=Math.max(extent.getSize(new Vector3()).length()/2,.15);
+  controls.minDistance=radius*.05;controls.maxDistance=radius*100;controls.minZoom=.05;controls.maxZoom=100;
+  for(const item of data.lines){
+   const positions=item.points.flatMap(position);
+   if(item.points.length>1){
+    const geometry=new LineGeometry();geometry.setPositions(positions);
+    const material=new LineMaterial({color:item.color,linewidth:item.color==='#b5bdcc'?1.2:dimension===3&&data.triangles?.length?1.15:2.2,toneMapped:false,alphaToCoverage:true});
+    material.resolution.set(host.clientWidth||720,host.clientHeight||400);lineMaterials.push(material);
+    const line=new Line2(geometry,material);line.computeLineDistances();scene.add(line);
+   }
+   if(item.dots!==false){const geometry=new BufferGeometry();geometry.setAttribute('position',new Float32BufferAttribute(positions,3));scene.add(new Points(geometry,new PointsMaterial({color:item.color,size:6,sizeAttenuation:false,toneMapped:false})));}
+  }
+  for(const box of data.boxes)scene.add(new Box3Helper(new Box3(new Vector3(...position(box.points[0])),new Vector3(...position(box.points[1]))),box.color));
+  if(data.triangles?.length){
+   const geometry=new BufferGeometry();geometry.setAttribute('position',new Float32BufferAttribute(data.triangles.flatMap(t=>t.flatMap(position)),3));geometry.computeVertexNormals();
+   const mesh=resultMesh(geometry,dimension);mesh.visible=surfaceMode==='solid';surfaces.push(mesh);scene.add(mesh);
+  }
+  if(dimension===3){
+   if(data.triangles?.length&&!environmentTarget)environmentTarget=environment(renderer);
+   scene.environment=data.triangles?.length?environmentTarget.texture:null;studio(scene,extent,radius,upAxis);
+  }else scene.environment=null;
+  const visible=[...data.lines.flatMap(l=>l.points),...data.boxes.flatMap(b=>b.points),...(data.triangles||[]).flat()];
+  const bounds=new Box3().setFromPoints(visible.map(p=>new Vector3(...position(p))));
+  visibleCorners=visible.length?[0,1,2,3,4,5,6,7].map(mask=>new Vector3(mask&1?bounds.max.x:bounds.min.x,mask&2?bounds.max.y:bounds.min.y,mask&4?bounds.max.z:bounds.min.z)):[];
+  labels=(data.labels||[]).map(label=>{const element=document.createElement('span');element.textContent=label.text;overlay.append(element);return {element,point:new Vector3(...position(label.point))};});
+  identity=id;revision=frameRevision;
+  canvas.dataset.objects=String(scene.children.length);canvas.dataset.surfaceMode=surfaceMode;
+  resize();if(fresh)fit();draw();
+ }
+ const axisHit=event=>{const r=canvas.getBoundingClientRect();return dimension===3&&event.clientX>=r.right-128&&event.clientY>=r.bottom-128;};
+ let axisPointer=false;
+ const axisDown=event=>{if(axisHit(event)){axisPointer=true;controls.enabled=false;canvas.setPointerCapture(event.pointerId);}};
+ const axisUp=event=>{if(axisPointer){helper.center.copy(controls.target);if(helper.handleClick(event))helper.update(10);axisPointer=false;controls.enabled=true;controls.update();draw();}};
+ const axisCancel=()=>{axisPointer=false;controls.enabled=true;};
+ canvas.addEventListener('pointerdown',axisDown,true);canvas.addEventListener('pointerup',axisUp);canvas.addEventListener('pointercancel',axisCancel);
+ controls.addEventListener('change',draw);const observer=new ResizeObserver(resize);observer.observe(host);
+ canvas.dataset.renderer='three@0.187.0';canvas.dataset.upAxis=upAxis;canvas.dataset.frames='0';
+ return {update,orient(kind){if(dimension!==3)return;const distance=camera.position.distanceTo(controls.target);const direction=kind==='top'?(upAxis==='z'?new Vector3(.001,0,1):new Vector3(0,1,.001)):kind==='front'?(upAxis==='z'?new Vector3(0,-1,0):new Vector3(0,0,1)):new Vector3(1,.8,1.4);camera.position.copy(controls.target).addScaledVector(direction.normalize(),distance);controls.update();draw();},surface(mode){if(mode===surfaceMode)return;surfaceMode=mode;for(const mesh of surfaces)mesh.visible=mode==='solid';canvas.dataset.surfaceMode=mode;draw();},reset(){if(lastArgs)update(...lastArgs,true);},dispose(){disposed=true;observer.disconnect();controls.removeEventListener('change',draw);controls.dispose();canvas.removeEventListener('pointerdown',axisDown,true);canvas.removeEventListener('pointerup',axisUp);canvas.removeEventListener('pointercancel',axisCancel);helper.dispose();clear();environmentTarget?.dispose();renderer.dispose();renderer.forceContextLoss();overlay.remove();}};
 }

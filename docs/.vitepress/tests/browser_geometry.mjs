@@ -1,4 +1,4 @@
-import {selectExample,openFilters} from './browser_select.mjs';
+import {selectExample,openFilters,choosePreset,presetOptions} from './browser_select.mjs';
 // 原生步骤、空集、约束诊断与主题筛选的真实网页交互；不重做算法。
 import assert from 'node:assert/strict';
 import {resolve} from 'node:path';
@@ -43,7 +43,7 @@ export async function checkGeometry(context){
     await page.screenshot({path:resolve(output,'model-patch-pull.png'),fullPage:true});
     await selectExample(page,'showcase-boolean-exact-relations');
     const boolean=page.locator('[data-lab=showcase-boolean-exact-relations]');await returned(boolean);
-    await boolean.locator('.rcmg-presets button').filter({hasText:'equal / difference'}).click();await returned(boolean);
+    await choosePreset(boolean,'equal / difference');await returned(boolean);
     const result=JSON.parse(await boolean.locator('.rcmg-result').textContent());
     assert.equal(result.output.summary.steps[0].solids,0);
     assert.equal(result.output.scene.triangles.length,0);
@@ -61,7 +61,7 @@ export async function checkSplineProjection({page,url,run,returned,pixels,output
     const receipt=async()=>{await returned(lab);return JSON.parse(await lab.locator('.rcmg-result').textContent());};
     item.presets=[];
     for(const name of ['unclamped-end','nonuniform-repeated-knot','active-span-64-controls']) {
-      await lab.locator(`[data-preset="${name}"]`).click();
+      await choosePreset(lab,name);
       const r=await receipt(),s=r.output.summary;
       assert.equal(s.converged,true);assert.equal(r.input.solve_for,'parameter');
       assert.ok(s.jacobian_diagnostics.some(d=>d.automatic_evaluations>0));
@@ -76,11 +76,11 @@ export async function checkSplineProjection({page,url,run,returned,pixels,output
       await lab.screenshot({path:resolve(output,name+'.png')});
     }
     assert.equal(await lab.locator('[data-parameter="curve"] option').count(),13);
-    assert.equal(await lab.locator('.rcmg-presets button').count(),4);
+    assert.equal((await presetOptions(lab)).length,4);
     await lab.locator('[data-parameter="solve_for"]').selectOption('point');
     await lab.getByRole('button',{name:'更新结果 / Run',exact:true}).click();
     let r=await receipt();assert.equal(r.input.solve_for,'point');assert.deepEqual(r.output.summary.fixed_entities,[0,1]);
-    const slider=lab.locator('[data-parameter="fraction"]');await slider.press('Home');await receipt();
+    const slider=lab.locator('[data-slider="fraction"]');await slider.press('Home');await receipt();
     for(let i=0;i<25;i++){await slider.press('ArrowRight');await receipt();}
     r=await receipt();assert.equal(r.input.fraction,.25);item.control=r;
     await lab.locator('.rcmg-seed-replay summary').click();item.random=[];

@@ -9,7 +9,8 @@ export async function checkDirectory({page,url,run,returned,catalog,output}) {
     assert.equal(await page.locator('.rcmg-example-list details').count(),10);
     assert.equal(await lab.locator('.rcmg-seed-replay').getAttribute('open'),null);
     assert.equal(await lab.locator('.rcmg-input').getAttribute('open'),null);
-    assert.ok((await lab.locator('canvas').boundingBox()).y<400,'actual algorithm output should appear in the first screen');
+    const initialView=await lab.locator('canvas').boundingBox();
+    assert.ok(initialView.y+Math.min(initialView.height,240)<page.viewportSize().height,'first screen must expose a useful area of the actual output');
     if(output)await page.screenshot({path:resolve(output,'default-demo-desktop.png'),fullPage:false});
     await lab.locator('[data-parameter=target_width_m]').fill('3.1');
     await lab.getByRole('button',{name:'更新结果 / Run',exact:true}).click();await returned(lab);
@@ -60,13 +61,13 @@ export async function checkClarity(context) {
     assert.equal(await page.locator('[data-select-example]').count(),context.catalog.examples.length);
     const receipt=JSON.parse(await plate.locator('.rcmg-result').textContent());
     assert.equal(receipt.output.summary.steps.at(-1).solids,1);
-    const canvas=await plate.locator('canvas').boundingBox(),controls=await plate.locator('.rcmg-lab-controls').boundingBox();
+    const canvas=await plate.locator('canvas').boundingBox(),controls=await plate.locator('.lab-parameters').boundingBox();
     assert.ok(controls.x>=canvas.x+canvas.width,'desktop controls must sit beside the view');
     await page.evaluate(()=>scrollTo(0,0));await page.screenshot({path:resolve(output,'workflow-plate-desktop.png'),fullPage:false});
     await selectExample(page,'showcase-constraint-system-four-bar');
     const mechanism=page.locator('[data-lab=showcase-constraint-system-four-bar]');await returned(mechanism);
     const before=JSON.parse(await mechanism.locator('.rcmg-result').textContent()).output;
-    const driver=mechanism.locator('[data-parameter=drive_angle_rad]');await driver.focus();await driver.press('ArrowRight');await returned(mechanism);
+    const driver=mechanism.locator('[data-slider=drive_angle_rad]');await driver.focus();await driver.press('ArrowRight');await returned(mechanism);
     const after=JSON.parse(await mechanism.locator('.rcmg-result').textContent()).output;
     assert.notDeepEqual(after.summary.after_parameters[2],before.summary.after_parameters[2]);
     assert.equal(after.summary.converged,true);assert.deepEqual(after.summary.after_parameters.slice(0,2),before.summary.after_parameters.slice(0,2));
@@ -90,7 +91,7 @@ export async function checkClarity(context) {
     const mobile=page.locator('[data-lab=showcase-project-parametric-plate]');await returned(mobile);await page.evaluate(()=>scrollTo(0,0));
     assert.equal(await page.locator('.rcmg-mobile-directory').getAttribute('open'),null);
     await page.screenshot({path:resolve(output,'workflow-plate-mobile-before.png'),fullPage:true});
-    assert.ok((await mobile.locator('canvas').boundingBox()).y<844,'mobile should show geometry before the control form');
+    assert.ok((await mobile.locator('.lab-parameters').boundingBox()).y<(await mobile.locator('canvas').boundingBox()).y,'mobile should show editable inputs before the result');
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
     await page.screenshot({path:resolve(output,'workflow-plate-mobile.png'),fullPage:false});await page.setViewportSize({width:1400,height:1000});
   });

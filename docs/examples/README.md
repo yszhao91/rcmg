@@ -25,8 +25,8 @@
 | Rust 编译 | 129 | 5 | 0 | 0 | 6 |
 | Rust 运行 | 123 | 11 | 0 | 0 | 6 |
 | WASM 编译 | 127 | 11 | 0 | 0 | 2 |
-| WASM 实际运行 | 126 | 12 | 0 | 0 | 2 |
-| 可视化交互 | 126 | 12 | 0 | 0 | 2 |
+| WASM 实际运行 | 127 | 11 | 0 | 0 | 2 |
+| 可视化交互 | 127 | 11 | 0 | 0 | 2 |
 | 线上 | 124 | 15 | 0 | 0 | 1 |
 
 ## 共享构建与验收边界
@@ -61,6 +61,7 @@
 - `direct-owners-53f5c9d`（通过）：公开代码53f5c9d的三CI及当前线上Chrome21组；115例226预设/920随机原生-WASM、121例242预设/605随机、363份复制JS执行与TS严格编译。仅该固定快照和有限输入。
 - `cad-common-local-20261205`（通过）：本片本地117消费者231预设/936随机原生-WASM、13实际CLI/MCP及Owner/宿主/案例strict通过。网页/线上另验，性能中位仍约12%回退，不是全库完成声明。
 - `cad-common-05c270e`（通过）：05c270e三CI成功；该实际制品公网123入口247预设/615随机、370复制JS与strict TS完整重跑通过，当前公网文件同CI。仅本片，性能及N2继续开放。
+- `demo-presentation-local-20261208`（通过）：展示层有限验收：127交互入口、281预设/635生成输入、408复制JS及strict TS；普通调参保持标尺，Three.js助手/实体/拓扑及390px通过；不新增Rust算法、不代表全库或生产性能。
 
 ## 按问题查找 / Browse by task
 
@@ -219,7 +220,7 @@
 | `showcase-segment-distance-2d` · 二维边界最近距离与双精度 | `web_lab` | rcmg-spatial | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
 | `showcase-inner-boundary-assignment` · 材料孔与点边界的原身份归属 | `web_lab` | rcmg-topo | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
 | `showcase-analytic-precision` · 原生精度与解析几何 | `web_lab` | rcmg-geometry, rcmg-curve | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
-| `showcase-parametric-native` · 十种曲线：原生 f64 与精度损失 | `web_lab` | rcmg-curve | 未验 / 未验 / 未验 / 未验 / 未验 / 未验 |
+| `showcase-parametric-native` · 十种曲线：原生 f64 与精度损失 | `web_lab` | rcmg-curve | 未验 / 未验 / 未验 / 通过 / 通过 / 未验 |
 | `showcase-polygon-material` · 多边形材料域：布尔、孔与自交 | `web_lab` | rcmg-topo | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
 | `showcase-polygon-offset` · 轮廓偏移与笔划：孔、分裂和端帽 | `web_lab` | rcmg-topo | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
 | `polygon_scaling` · 材料域布尔规模测量 | `performance_probe` | rcmg-topo | 通过 / 通过 / 不适用 / 不适用 / 不适用 / 未验 |

@@ -1,0 +1,130 @@
+{
+  "status": "bounded_local_demo_acceptance_passed",
+  "utc": "2026-12-08T01:11:49.252826+00:00",
+  "scope": "RCMG documentation and Three.js display only; Rust algorithms unchanged",
+  "kernel_public_revision": "d1f5804dc7c6ba84e3137bdb2f71aadd1709cae5",
+  "node_contracts": 21,
+  "interactive_entries": 127,
+  "presets": 281,
+  "generated_inputs": 635,
+  "actual_copied_JS": 408,
+  "strict_TS": 408,
+  "unique_browser_groups": 26,
+  "unexpected_browser_errors": 0,
+  "browser": "real headless Chrome; not a hardware GPU performance certification",
+  "mobile_css_width_px": 390,
+  "inputs": "numbers/ranges/enums/structured fields, actual clicks/orbit/zoom, invalid input/recovery, seed replay; no injected geometry answers",
+  "rendering": "Three.js 0.187.0, PBR studio and orthographic 2D; native topology lines, fixed scale during edits",
+  "limitations": [
+    "Does not certify every algorithm, all hardware or production performance",
+    "Boolean regression, legacy offsets and other algorithm gaps remain open",
+    "No new npm/crates.io publication; renderer production work excluded",
+    "Public CI and online delivery verified separately"
+  ],
+  "frontend_sources": [
+    {
+      "path": "docs/.vitepress/assets.mjs",
+      "sha256": "14f67e4d0a90494b9706abf698e17dc9da5ea4650a6fd061477cf5f118c63015"
+    },
+    {
+      "path": "docs/.vitepress/components/AlgorithmLab.vue",
+      "sha256": "2f671def48b92a631b8ed66779f377f86ba065553d4ef35e2b491acab703b8bd"
+    },
+    {
+      "path": "docs/.vitepress/components/AlgorithmLabs.vue",
+      "sha256": "6fd94a08724de26eb76258dc7643dd79ca4cfbcebe583781bd2970a041838059"
+    },
+    {
+      "path": "docs/.vitepress/components/AlgorithmPreview.vue",
+      "sha256": "50f8cc114d5461878c15355b93e21c66d528182d1cde12d6f90e65d901f91430"
+    },
+    {
+      "path": "docs/.vitepress/components/ChangeFeedback.vue",
+      "sha256": "747e4cc6e240d7df3aeb9f43f71a37bb07dbafb8d8c02e52c7b95b747ccba10c"
+    },
+    {
+      "path": "docs/.vitepress/components/InputTree.vue",
+      "sha256": "1e1a34643cc7fd771234777c65039a4cb2febedc7a8b6150817b31abd6d5bfd0"
+    },
+    {
+      "path": "docs/.vitepress/components/LabParameters.vue",
+      "sha256": "a87649ac8e2f6f76a62aa0862b04d6dddb989af912ebd3a92822778322db138c"
+    },
+    {
+      "path": "docs/.vitepress/components/ParameterField.vue",
+      "sha256": "0bd27bce20a9be7ea0a675d2f9f12f7b91545976db0feaabffba0081943d5e51"
+    },
+    {
+      "path": "docs/.vitepress/components/ScenarioPreview.vue",
+      "sha256": "39f2cadeb509052ec8a2170c38e5d01974ed7f83f7afe4cbcf2eba9ab28f2d13"
+    },
+    {
+      "path": "docs/.vitepress/components/input_fields.mjs",
+      "sha256": "ddb5ae991826c6c07a53a2610797b332c9b9ec00ccb04736919daafe40f14001"
+    },
+    {
+      "path": "docs/.vitepress/components/lab_controls.mjs",
+      "sha256": "f72aff6a5c966939796474c0b17962008099c413751562b9d342ba8a01cb3c08"
+    },
+    {
+      "path": "docs/.vitepress/components/lab_memory.mjs",
+      "sha256": "70dcfe9bd5cf63a35350c3efb9d41140b0e57868d378dca7181e442499b350e8"
+    },
+    {
+      "path": "docs/.vitepress/components/three_studio.mjs",
+      "sha256": "acd4fc205ed8cb727cf901d1abd4d44020ba0fe32783cc45d8e73f20629fdcae"
+    },
+    {
+      "path": "docs/.vitepress/components/three_view.mjs",
+      "sha256": "f5c77a67336701480c9c6995fe16386e5746e247c0dd0bc8c0b047dcf588bb4f"
+    },
+    {
+      "path": "docs/.vitepress/components/view_data.mjs",
+      "sha256": "348865e88fec8591697dc884a8a8f98a408533bca4c8f6f823247bf9a257b635"
+    },
+    {
+      "path": "docs/.vitepress/tests/browser.mjs",
+      "sha256": "c5316434b3ce4bec3f1497b168aea32f1926e6c51b14385812aa1868711a99c3"
+    },
+    {
+      "path": "docs/.vitepress/tests/browser_clarity.mjs",
+      "sha256": "559fc0d78a7f56e91c166f254a6e27be27b764d246754ace5a66adbef58d511a"
+    },
+    {
+      "path": "docs/.vitepress/tests/browser_geometry.mjs",
+      "sha256": "892beeeb18a1429632bb17a3681de416a90d4ce6b827fb84c0f22e40ac42d2ca"
+    },
+    {
+      "path": "docs/.vitepress/tests/browser_interface.mjs",
+      "sha256": "56327af62cd41a7f5f03a748435cdb3911aeab88453c3647b1c0214b1499b233"
+    },
+    {
+      "path": "docs/.vitepress/tests/browser_offset.mjs",
+      "sha256": "bf2b2ed5dc8cb5e4e9a00793178951222db188768513f61c235135030e4453bb"
+    },
+    {
+      "path": "docs/.vitepress/tests/browser_polygon.mjs",
+      "sha256": "dd8a76cd56f91d40b7d67b061d2d21b2495c3a8a78984ae6cd0ee381806ab8bc"
+    },
+    {
+      "path": "docs/.vitepress/tests/browser_select.mjs",
+      "sha256": "dd0c9fe35d27592c8a8a54966f4ec051387792f87b36ae57d74a0789b0dfa6c0"
+    },
+    {
+      "path": "docs/.vitepress/tests/browser_showcase.mjs",
+      "sha256": "72d8ddf1c534d8fc1dd395e7301fdebbdfde69bd8a979d545405f334bcc46820"
+    },
+    {
+      "path": "docs/.vitepress/tests/input_fields.test.mjs",
+      "sha256": "86dfaa04bcf550e42357311e9081a4a122af14cf5eccb204de8d5978295cc0e4"
+    },
+    {
+      "path": "docs/.vitepress/tests/view_data.test.mjs",
+      "sha256": "e83688bf9edf2d0116c30cdf50cb7c23fb76b9673f5ac7220639c1171cec5b35"
+    },
+    {
+      "path": "docs/.vitepress/theme/clarity.css",
+      "sha256": "3790c4eb4ebe701b1006d56511e60f65463e66a239af6f210e98742d2d89148c"
+    }
+  ]
+}

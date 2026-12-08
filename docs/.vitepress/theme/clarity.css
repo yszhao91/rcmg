@@ -1,20 +1,21 @@
 /* 分层导航、参数和观察说明独立于计算与图形后端。 */
 .rcmg-labs-page .vp-doc h1{font-size:24px;line-height:1.4;margin-bottom:12px}
-.rcmg-lab-workspace{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:20px;margin-top:12px}
-.rcmg-lab-output{grid-column:1;grid-row:1;min-width:0}.rcmg-lab-controls{grid-column:2;grid-row:1;min-width:0;position:sticky;top:80px;align-self:start;background:var(--vp-c-bg-soft);padding:12px;border-radius:6px}
-.rcmg-lab-controls .rcmg-parameter-controls{grid-template-columns:minmax(0,1fr);margin-top:12px}.rcmg-lab-controls .rcmg-actions{margin:8px 0}.rcmg-lab-controls .rcmg-actions button.primary{margin-left:0}
-.rcmg-lab-controls h3{font-size:14px;margin:0}.rcmg-lab-controls h3 small{font-size:12px;color:var(--vp-c-text-2);font-weight:400}
+.rcmg-lab-title small{line-height:1.5}
+.rcmg-lab-output{grid-column:1;grid-row:1;min-width:0}
 .rcmg-try{font-size:12px!important;line-height:1.6!important;margin:6px 0 14px!important;color:var(--vp-c-text-2)}
-.rcmg-run-actions button{flex:1}.rcmg-seed-replay{width:100%;font-size:12px}.rcmg-seed-replay summary{cursor:pointer}.rcmg-seed-replay label{margin:10px 0}.rcmg-seed-replay small{display:block;margin-top:6px}
 .rcmg-scope{font-size:11px;color:var(--vp-c-text-2);margin:8px 0}.rcmg-scope summary{cursor:pointer}.rcmg-scope p{font-size:12px}
 .rcmg-mobile-directory>summary{display:none}.rcmg-mobile-directory>label,.rcmg-filter-options>label{display:grid;gap:4px;margin-bottom:10px;font-size:12px}
 .rcmg-filter-options{font-size:11px;margin:10px 0}.rcmg-filter-options summary{cursor:pointer;margin-bottom:8px}
 .rcmg-example-list details{min-width:0}.rcmg-example-list details>summary{font-size:12px;font-weight:600;cursor:pointer;margin:0;padding:6px 5px;border-bottom:1px solid var(--vp-c-divider);list-style-position:inside}
 .rcmg-example-list details>summary small{display:inline;font-weight:400;margin-left:5px}.rcmg-example-list details>a{margin:2px 0}.rcmg-example-list span{font-size:13px;font-weight:400}
 .rcmg-observation{font-size:13px!important;line-height:1.65!important;margin:8px 0 12px!important;color:var(--vp-c-text-2)}
-.rcmg-parameter-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 12px;margin:14px 0}.rcmg-parameter-controls label{font-size:11px;display:grid;gap:4px}.rcmg-parameter-controls input,.rcmg-parameter-controls select{width:100%;padding:5px 8px;border:1px solid var(--vp-c-divider);border-radius:4px;background:var(--vp-c-bg-alt);font-size:12px}
-.rcmg-result-facts{display:flex;gap:12px 24px;flex-wrap:wrap;margin:12px 0}.rcmg-result-facts dt{font-size:10px;color:var(--vp-c-text-2)}.rcmg-result-facts dd{margin:0;font:600 15px/1.8 var(--vp-font-family-mono)}.rcmg-overlay-toggle{display:inline-flex;align-items:center;gap:5px;margin:8px 0}
-@media(max-width:720px){.rcmg-example-list{display:block;max-height:260px}.rcmg-parameter-controls{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:420px){.rcmg-parameter-controls{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:1100px){.rcmg-lab-workspace{display:flex;flex-direction:column}.rcmg-lab-output{order:1}.rcmg-lab-controls{order:2;position:static;width:100%}.rcmg-lab-controls .rcmg-parameter-controls{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:720px){.rcmg-mobile-directory>summary{display:block;font-size:13px;cursor:pointer;padding:8px 0}.rcmg-lab-controls .rcmg-parameter-controls{grid-template-columns:repeat(2,minmax(0,1fr))}.rcmg-browser-summary{padding-bottom:6px}.rcmg-example-browser{margin-top:8px}}
+.rcmg-observation{max-width:65ch}.lab-parameters .rcmg-input textarea{width:100%;min-height:160px;font-size:11px}.lab-parameters .rcmg-seed-replay input{max-width:100%;width:100%;border:1px solid var(--vp-c-divider);padding:6px}
+.lab-reading{font-size:12px!important;line-height:1.5!important;color:var(--vp-c-text-2);margin:4px 0 10px!important;max-width:85ch}
+:root{--vp-font-family-base:"Segoe UI","Microsoft YaHei UI","Microsoft YaHei",system-ui,sans-serif}
+.rcmg-observation{margin:4px 0 10px!important;font-size:13px!important}.rcmg-source-links{display:block!important;font-size:12px}.rcmg-source-links summary{cursor:pointer}.rcmg-source-links a{display:inline-block;margin:8px 12px 0 0}
+/* 同屏保留参数和图形；窄屏参数先出现，不埋在诊断末尾。 */
+.rcmg-lab-workspace{display:grid;grid-template-columns:minmax(0,1fr) 268px;gap:22px;margin-top:12px}
+.lab-parameters{grid-column:2;grid-row:1;position:sticky;top:78px;max-height:calc(100vh - 100px);overflow-y:auto;scrollbar-gutter:stable;overscroll-behavior:contain}
+.lab-parameters .rcmg-input{border:0;border-top:1px solid var(--vp-c-divider);border-radius:0;background:none;padding:10px 0 0;margin:10px 0 0}
+@media(max-width:1000px){.rcmg-lab-workspace{display:flex;flex-direction:column}.lab-parameters{order:0;width:100%;max-height:none;overflow:visible;position:static}.rcmg-lab-output{order:1;width:100%}.lab-parameters .primary-parameters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.lab-parameters .primary-parameters{grid-template-columns:minmax(0,1fr)}}
