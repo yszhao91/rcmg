@@ -1,5 +1,6 @@
 // 文档使用系统中文/拉丁字体，不附带来源声明缺失的额外字体二进制。
 import DefaultTheme from 'vitepress/theme-without-fonts';
+import Layout from './Layout.vue';
 import {inject,onMounted} from 'vue';
 import {guardHydrationNavigation} from '../hydration_navigation.mjs';
 import ExampleCatalog from '../components/ExampleCatalog.vue';
@@ -14,6 +15,7 @@ const hydrationReady=Symbol('rcmg-hydration-ready');
 
 export default {
   extends: DefaultTheme,
+  Layout,
   setup(){
     DefaultTheme.setup?.();
     const ready=inject(hydrationReady,null);if(ready)onMounted(ready);

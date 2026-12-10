@@ -19,6 +19,7 @@ export default defineConfig({
   head: [['link', { rel: 'icon', type: 'image/svg+xml', href: favicon }]],
   vite: { resolve: { alias: { '@rcmg-demo': paths.demo } } },
   themeConfig: {
+    sidebarMenuLabel: '示例与文档 / Menu',
     search: { provider: 'local' },
     nav: [
       { text: '文档导航', link: '/start' }, { text: '入门', link: '/' }, { text: '模块', link: '/modules' },

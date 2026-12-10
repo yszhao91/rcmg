@@ -60,15 +60,15 @@ export async function prepareContent(paths) {
   }
   for (const [name, content] of [
     ['catalog.md', '# 示例与验证目录\n\n<ExampleCatalog />\n'],
-    ['labs.md', '---\noutline: false\nsidebar: false\npageClass: rcmg-labs-page\n---\n# 算法示例 / Algorithm examples\n\n每个示例独立打开。单项算法、综合流程与源码分开查找。[完整目录](./examples)\n\n<ExampleLanding />\n'],
-    ['workflows.md', '---\noutline: false\nsidebar: false\n---\n# 综合流程 / Workflows\n\n组合使用多项能力的应用示例；单项能力见[算法示例](./examples)。\n\n<ExampleDirectory initial-mode="workflow" />\n'],
+    ['labs.md', '---\noutline: false\nsidebar: true\naside: false\npageClass: rcmg-labs-page\n---\n# 算法示例 / Algorithm examples\n\n每个示例独立打开。单项算法、综合流程与源码分开查找。[完整目录](./examples)\n\n<ExampleLanding />\n'],
+    ['workflows.md', '---\noutline: false\nsidebar: true\naside: false\n---\n# 综合流程 / Workflows\n\n组合使用多项能力的应用示例；单项能力见[算法示例](./examples)。\n\n<ExampleDirectory initial-mode="workflow" />\n'],
   ]) await writeFile(resolve(paths.generated, name), content, 'utf8');
   for(const entry of catalog.examples){
     for(const scenario of [undefined,...scenarios(entry)]){
       const path=examplePath(entry,scenario).slice(1).replace(/\.html$/,'.md');
       const target=resolve(paths.generated,path);await mkdir(dirname(target),{recursive:true});
       const title=scenarioTitle(entry,scenario);
-      await writeFile(target,`---\ntitle: ${JSON.stringify(title)}\noutline: false\nsidebar: false\npageClass: rcmg-labs-page\n---\n\n<ExamplePage entry-id=${JSON.stringify(entry.id)}${scenario?' scenario-id='+JSON.stringify(scenario.id):''} />\n`,'utf8');
+      await writeFile(target,`---\ntitle: ${JSON.stringify(title)}\noutline: false\nsidebar: true\naside: false\npageClass: rcmg-labs-page\n---\n\n<ExamplePage entry-id=${JSON.stringify(entry.id)}${scenario?' scenario-id='+JSON.stringify(scenario.id):''} />\n`,'utf8');
     }
   }
   return hashes;

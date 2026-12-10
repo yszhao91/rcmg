@@ -56,6 +56,36 @@
     "Formal generic JavaScript binding not delivered by showcase",
     "crates.io/npm and first Release remain incomplete"
   ],
-  "public_CI_Pages": "pending",
+  "public_CI_Pages": {
+    "private_source": "da9174a5dfa6f97d7f38f3721462e6a78e4256af",
+    "public_commit": "e025f9a7f5d1a5371337dc1b8be90cd8b8587794",
+    "remote_verified": true,
+    "ci": [
+      {
+        "id": 48585919365,
+        "url": "https://github.com/yszhao91/rcmg/actions/runs/48585919365",
+        "conclusion": "success"
+      },
+      {
+        "id": 48585919522,
+        "url": "https://github.com/yszhao91/rcmg/actions/runs/48585919522",
+        "conclusion": "success"
+      },
+      {
+        "id": 48585919487,
+        "url": "https://github.com/yszhao91/rcmg/actions/runs/48585919487",
+        "conclusion": "success"
+      }
+    ],
+    "online_site_files_same_CI": 1550,
+    "additional_compiler_api_pages_same_CI": 13,
+    "browser": {
+      "presets": 15,
+      "generated": 15,
+      "copied_JS": 15,
+      "copied_strict_TS": 15,
+      "errors": 0
+    }
+  },
   "source_contract": "预览算法消费者与正式绑定分开；公开CI/Pages、性能及Release门仍未完成"
 }
