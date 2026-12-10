@@ -1,5 +1,5 @@
 //! 点云公共 API 的独立解析回归；坐标沿输入单位，不依赖待测分解产生期望。
-use rcmg_ai::{estimate_normal_pca, estimate_normals_knn, estimate_normals_radius, icp};
+use rcmg_algo::pointcloud::{estimate_normal_pca, estimate_normals_knn, estimate_normals_radius};
 use rcmg_core::{Mat4, XYZ};
 
 fn normal_parallel(actual: XYZ<f32>, expected: XYZ<f32>) {
@@ -184,4 +184,26 @@ fn icp_reports_residual_for_the_returned_transform_at_iteration_budget() {
         "reported={}, measured={measured}",
         result.error
     );
+}
+
+// 保留原独立解析场景，通过新准备合同调用唯一执行体。
+fn icp(
+    source: &[XYZ<f32>],
+    target: &[XYZ<f32>],
+    iterations: usize,
+    tolerance: f32,
+) -> rcmg_algo::pointcloud::icp::ICPResult {
+    use rcmg_algo::pointcloud::icp::{ICPOptions, IcpTarget};
+    let target = IcpTarget::new(target, 1_000_000).unwrap();
+    rcmg_algo::pointcloud::icp::icp(
+        source,
+        &target,
+        ICPOptions {
+            maximum_iterations: iterations,
+            tolerance_m: tolerance,
+            ..Default::default()
+        },
+    )
+    .unwrap()
+    .result
 }

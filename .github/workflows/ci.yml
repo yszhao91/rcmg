@@ -60,6 +60,11 @@ jobs:
           cargo run --locked -p rcmg --example collision_detection --no-default-features --features algorithm
           cargo test --locked -p rcmg-stats --lib
           cargo test --locked -p rcmg-calculus --features fft --lib
+          cargo test --locked -p rcmg-algo --lib --test pointcloud_checked_contract --test pointcloud_regression --test icp_native_contract --test ndt_contract
+          cargo test --locked -p rcmg-autonomous --lib
+          cargo clippy --locked -p rcmg-algo -p rcmg-autonomous --all-targets -- -D warnings
+          cargo check --locked -p rcmg-algo -p rcmg-autonomous --no-default-features
+          cargo test --locked -p rcmg --no-default-features --features algorithm --test pointcloud_owner_contract
           cargo test --locked -p rcmg-topo --test polygon_material --test polygon_upstream --test polygon_convex_oracle --test polygon_plane --test polygon_scaling_contract
           cargo test --locked -p rcmg-topo --test polygon_offset --test polygon_offset_errors --test polygon_offset_oracle --test polygon_offset_scaling_contract
           cargo test --locked -p rcmg-cad --test gear_boolean_precision --test exact_periodic_cylinder_boolean

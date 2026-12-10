@@ -2,7 +2,7 @@
 //!
 //! 提供点云处理、目标检测、地面分割等感知算法。
 
-use alloc::vec::Vec;
+use alloc::{vec, vec::Vec};
 use rcmg_core::XYZ;
 
 /// 点云点

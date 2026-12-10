@@ -26,12 +26,12 @@ assert_eq!(pid.compute(10.0, 5.0, 0.1), 5.0);
 | 路径搜索 | `AStarPlanner`、`HybridAStarPlanner` | 栅格 A* 与含航向/转向离散状态的车辆路径扩展 | [源码](src/planning.rs) |
 | 控制 | `PidController`、`PurePursuitController`、`StanleyController` | PID 与几何路径跟踪计算 | [源码](src/control.rs) |
 | 点云感知 | `Point3D`、`EuclideanClustering`、`ObjectDetector` | 距离聚类和包围盒等有限处理 | [源码](src/perception.rs) |
-| 有限/待补入口 | `Pose`、`NdtMatcher`、`IcpMatcher`、`Odometry`、`LqrController`、`TrajectoryPlanner` | 存在公共类型，但若干主要步骤仍为简化或占位；见下表述 | [源码](src/lib.rs) |
+| 定位与待补控制 | `Pose`、`NdtMatcher`、`IcpMatcher`、`Odometry`、`LqrController`、`TrajectoryPlanner` | Pose/里程计完整刚体复合；局部配准直达Algo，LQR等其余限制见下文 | [源码](src/lib.rs) |
 
 ## 输入、结果与能力边界
 
-- `NdtMatcher::align` 直接返回初始位姿；`IcpMatcher::align` 查找对应后也未更新位姿。它们不是已完成的配准算法；真正的 checked 点到点 ICP 在 `rcmg-ai::pointcloud::icp::try_icp`，数值类型和合同不同。
-- 本库 `Pose::transform_point` 当前只平移，`Odometry::update` 只累加平移；不能用于要求旋转复合的定位链。
+- `NdtMatcher::align` / `IcpMatcher::align` 直接调用Algo唯一配准Owner，使用已准备目标，返回真实矩阵、统计与停止原因。没有另一套定位配准循环；局部驻点不等于全局正确配准。
+- `Pose` 检查并归一化有效四元数，完整旋转后平移；`Odometry::update` 按当前机体坐标复合平移和旋转，错误/历史容量不足时不写入。位置m，转角rad；零四元数不会被悄悄替换成单位姿态。
 - `GroundSegmentation::segment` 仅按 z 高度阈值分类，虽有迭代字段仍未执行 RANSAC；`BoundingBox3D::contains` 忽略 rotation。
 - `LqrController::compute` 目前是由 q/r 比值构成的比例反馈，没有 Riccati 方程求解；`TrajectoryPlanner` 赋统一最大速度与零加速度，不施加所存最大加速度约束。
 - A*/Hybrid A* 已有搜索正文，不能统称未实现。但地图尺寸、分辨率、起终点/航向域、步长和车辆尺度由调用者保持合法；有限离散状态搜索不等于完整车辆动力学、连续碰撞认证或安全驾驶系统。
@@ -39,7 +39,7 @@ assert_eq!(pid.compute(10.0, 5.0, 0.1), 5.0);
 
 ## 示例与平台
 
-当前统一目录没有 Autonomous 独立 Rust example 或 Web 演示。库内简单测试不能替代真实车辆、机器人或传感器链路验收；同时不能因缺少示例否认已有 A*、PID、聚类等实现。
+统一目录包含独立机体里程计演示；ICP/NDT页面属于Algo，定位层只适配它们。库内简单测试不能替代真实车辆、机器人或传感器链路验收；同时不能因缺少示例否认已有 A*、PID、聚类等实现。
 
 默认 `std`；没有面向硬件安全等级或实时截止期的认证承诺。
 
@@ -48,3 +48,7 @@ assert_eq!(pid.compute(10.0, 5.0, 0.1), 5.0);
 ## 许可
 
 [MIT](https://github.com/yszhao91/rcmg/blob/HEAD/LICENSE-MIT) 或 [Apache-2.0](https://github.com/yszhao91/rcmg/blob/HEAD/LICENSE-APACHE)；第三方资料保留各自声明。
+
+Local ICP/NDT matching consumes the canonical Algo targets and reports; this crate does not duplicate
+registration kernels. Pose applies rotation and translation. Odometry composes body-local increments
+and refuses invalid data or exhausted history capacity atomically. This is not a complete SLAM stack.

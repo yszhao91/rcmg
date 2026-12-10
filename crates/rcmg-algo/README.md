@@ -1,6 +1,6 @@
 # rcmg-algo
 
-组合通用几何、空间分割和拓扑能力，提供三角实体布尔、点列偏移/圆角及网格处理。精确 B-Rep 领域操作在 rcmg-cad，二维布尔等基础判定在相应几何 Owner。
+组合通用几何、空间分割和拓扑能力，提供三角实体布尔、点列偏移/圆角、网格处理和通用点云计算。精确 B-Rep 领域操作在 rcmg-cad，二维布尔等基础判定在相应几何 Owner。
 
 [设计职责导航](https://github.com/yszhao91/rcmg/blob/HEAD/docs/modules/L4-algorithms/rcmg-algo.md) · [源码入口](src/lib.rs) · [RCMG 安装与平台说明](https://yszhao91.github.io/rcmg/guide.html)
 
@@ -30,6 +30,8 @@ assert_eq!(shifted.points[0], XYZ::new(0.0, 2.0, 0.0));
 | 圆角点列 | `FilletParams`、`fillet_edge`、`variable_radius_fillet` | 恒半径拐角圆弧采样与有限的变半径采样 | [源码](src/fillet.rs) |
 | 网格处理 | `Mesh`、`MeshVertex`、`MeshTriangle` | 三角网格表示及平滑、清理/简化相关处理 | [源码](src/mesh_processing.rs) |
 
+| 通用点云 | `pointcloud` 的采样、checked PCA 与 `ICPOptions<T>`/`IcpTarget`/`ICPReport<T>` | 准备后复用Spatial原f64 VP-tree、原Linalg SVD；ICP原生f32/f64，显式初值/对应距离/终止 | [源码](src/pointcloud/mod.rs) |
+
 ## 输入、结果与能力边界
 
 - `BooleanEngine` 输入是闭合、有向、满足容差质量要求的三角实体；`tolerance` 是模型空间绝对容差。合法正值沿旧合同不小于 `1e-8`，非法配置在执行时拒绝。
@@ -40,7 +42,7 @@ assert_eq!(shifted.points[0], XYZ::new(0.0, 2.0, 0.0));
 
 ## 示例与平台
 
-示例目录尚无本库独立 example/JS 入口。源码中有布尔、偏移和圆角回归；测试与面向用户的可视化示例分别登记，不能相互充数。
+统一目录包含网格布尔、PCA、ICP和NDT独立网页入口。源码中有布尔、偏移和圆角回归；测试与面向用户的可视化示例分别登记，不能相互充数。
 
 默认 `std`；依赖现有 Curve、Surface、Mesh、Topo、Spatial 等公共库。
 
@@ -49,3 +51,49 @@ assert_eq!(shifted.points[0], XYZ::new(0.0, 2.0, 0.0));
 ## 许可
 
 [MIT](https://github.com/yszhao91/rcmg/blob/HEAD/LICENSE-MIT) 或 [Apache-2.0](https://github.com/yszhao91/rcmg/blob/HEAD/LICENSE-APACHE)；第三方资料保留各自声明。
+
+
+## 点云Owner迁移与配准 / Point-cloud ownership and registration
+
+点云采样/PCA/ICP的唯一正文从AI归集到本库，旧AI路径与导出已删除。原生f64 ICP
+不先窄化f32；`IcpTarget::new`准备一次，可跨`icp`调用复用且保持只读。返回RMS对应
+真实公开矩阵，并与matched/source数量一起解释；`Stationary`和`IterationLimit`不能
+当作`Converged`。None初值明确先对齐质心；Some矩阵严格按原作者初值执行。
+普通采样与PCA当前仍保原f32合同，不因ICP泛型化而宣称全部点云算法已原生f64。
+开发、原生/WASM、交互及公开验收各自以唯一目录为准，不提前签收。
+
+Common point-cloud kernels moved here from AI without a forwarding compatibility layer.
+ICP accepts native f32/f64, reuses an immutable prepared Spatial index, and reports the actual
+returned transform's RMS, matched count and termination. Stationarity is not convergence.
+
+### NDT统计配准 / Statistical registration
+
+`pointcloud::ndt::NdtTarget::new` 从原生f64目标准备高斯体素，拥有只读模型，可跨调用/线程复用；
+`ndt(source, &target, NdtOptions)` 真正调用原Optim LM及解析Jacobian，返回原停止原因、覆盖数、
+实际矩阵、代价与迭代诊断。位置/体素m，协方差m²，欧拉参数rad。没有重复实现SVD或优化器。
+
+- 每格至少三个点，默认六个；相对特征值下界稳定平面分布。稀疏/完全重合格不伪造高斯。
+- 初值严格使用提供的刚体矩阵。无重叠明确拒绝，所有来源点保留在目标函数内，不删除未匹配点美化得分。
+- 平均27邻格高斯响应不是概率或几何距离；目标在邻格切换处为分段光滑。
+- 这是局部方法，驻点、代价稳定或预算耗尽不能证明恢复了唯一正确姿态；完整SLAM和全局配准仍另列。
+- 模型点/格容量先检查；公开协方差及格坐标无法可靠表示时明确拒绝。没有生产性能或峰值内存认证。
+
+NDT uses a prepared immutable f64 Gaussian grid, analytic derivatives, and the existing Optim LM.
+Lengths are metres, covariance is square metres, and angular parameters are radians. All source
+points contribute, including uncovered points. Local stationarity and an increased response do
+not certify global registration. The active 27-cell neighborhood makes the objective piecewise smooth.
+
+参考：[PCL 1.15.1固定源码](https://github.com/PointCloudLibrary/pcl/blob/3346843ea6b97697a1577293aa9cdf236b5c7ffb/registration/include/pcl/registration/impl/ndt.hpp)，
+BSD-3-Clause；仅参考统计目标和稳定策略，没有PCL运行时依赖或复制其优化器。
+[Open3D 0.19 ICP说明](https://www.open3d.org/docs/release/tutorial/pipelines/icp_registration.html)用于交叉核对局部配准和评估边界。
+
+```rust
+use rcmg_algo::pointcloud::icp::{icp, IcpTarget, ICPOptions};
+use rcmg_core::XYZ;
+let source = [XYZ::new(0.0_f64,0.,0.), XYZ::new(1.,0.,0.), XYZ::new(0.,2.,0.)];
+let target_points = source.map(|p| p + XYZ::new(0.1,0.,0.));
+let target = IcpTarget::new(&target_points, 100)?;
+let report = icp(&source, &target, ICPOptions::default())?;
+assert!(report.result.error < 1e-8);
+# Ok::<(), rcmg_algo::pointcloud::PointCloudError>(())
+```

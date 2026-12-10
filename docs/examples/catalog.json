@@ -353,7 +353,7 @@
     },
     {
       "id": "rcmg-algo",
-      "title": "几何组合算法",
+      "title": "组合几何与点云计算",
       "layer": "L4",
       "category": "algorithms",
       "source": {
@@ -361,10 +361,13 @@
         "path": "crates/rcmg-algo/src/lib.rs"
       },
       "module_doc": "crates/rcmg-algo/README.md",
-      "data_structures": "BooleanEngine / MeshVertex / MeshTriangle；集合操作直接用Topo的BooleanOp",
-      "algorithm_entrypoints": "boolean / offset / fillet / mesh_processing",
+      "data_structures": "BooleanEngine / MeshVertex / MeshTriangle / IcpTarget / ICPReport<T> / NdtTarget / NdtReport",
+      "algorithm_entrypoints": "boolean / offset / fillet / mesh_processing / pointcloud",
       "example_ids": [
-        "showcase-solid-boolean"
+        "showcase-solid-boolean",
+        "showcase-pointcloud-normal",
+        "showcase-registration-icp",
+        "showcase-registration-ndt"
       ],
       "gap": "仅所列入口的有限合同；源码/原生/WASM/网页验收分别记录，不表示该库全部算法已展示。",
       "scope": "代表性公开入口导航，不是逐函数能力认证或完整性声明",
@@ -598,7 +601,7 @@
     },
     {
       "id": "rcmg-ai",
-      "title": "点云与 AI 几何",
+      "title": "可微计算与神经网络",
       "layer": "L5",
       "category": "domains",
       "source": {
@@ -606,11 +609,9 @@
         "path": "crates/rcmg-ai/src/lib.rs"
       },
       "module_doc": "crates/rcmg-ai/README.md",
-      "data_structures": "ICPResult / ICPReport / ICPTermination / PointCloudError",
-      "algorithm_entrypoints": "pointcloud 配准、法向与采样；可选 differentiable / neural",
-      "example_ids": [
-        "showcase-pointcloud-normal"
-      ],
+      "data_structures": "MLPLayer / MLP / SDFNetwork",
+      "algorithm_entrypoints": "differentiable / neural；通用点云计算直接归Algo",
+      "example_ids": [],
       "gap": "仅所列入口的有限合同；源码/原生/WASM/网页验收分别记录，不表示该库全部算法已展示。",
       "scope": "代表性公开入口导航，不是逐函数能力认证或完整性声明"
     },
@@ -664,7 +665,8 @@
       "data_structures": "GridMap / Waypoint / AStarPlanner / HybridAStarPlanner",
       "algorithm_entrypoints": "planning / control / localization / mapping / perception",
       "example_ids": [
-        "showcase-pid-control"
+        "showcase-pid-control",
+        "showcase-odometry-rigid"
       ],
       "gap": "仅所列入口的有限合同；源码/原生/WASM/网页验收分别记录，不表示该库全部算法已展示。",
       "scope": "代表性公开入口导航，不是逐函数能力认证或完整性声明"
@@ -4374,7 +4376,7 @@
     {
       "id": "showcase-pointcloud-normal",
       "title": "点云PCA法线",
-      "category": "domains",
+      "category": "geometry",
       "kind": "web_lab",
       "source": {
         "root": "rcmg",
@@ -4383,7 +4385,7 @@
       "source_present": true,
       "entry_selector": "pointcloud-normal",
       "modules": [
-        "rcmg-ai"
+        "rcmg-algo"
       ],
       "support_modules": [
         "rcmg-core"
@@ -4394,68 +4396,58 @@
           "status": "passed",
           "evidence": [
             {
-              "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-local-r1/manifest.json"
+              "root": "rcmg",
+              "path": "docs/examples/evidence/registration-release-20261210.json"
             }
           ],
-          "scope": "有限综合案例：52原生、11前端测试及strict通过；109消费者210预设/872随机原生-WASM一致；同字节本地站13+7去重20浏览器组、115例226预设/575随机、341复制JS执行与341TS严格检查通过。保留失败重试；不是公网、全库完备或性能认证。"
+          "scope": "S08有限原生/同源WASM；正式JS绑定、公开Pages和生产性能另验"
         },
         "rust_native": {
           "status": "passed",
           "evidence": [
             {
-              "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-local-r1/manifest.json"
+              "root": "rcmg",
+              "path": "docs/examples/evidence/registration-release-20261210.json"
             }
           ],
-          "scope": "有限综合案例：52原生、11前端测试及strict通过；109消费者210预设/872随机原生-WASM一致；同字节本地站13+7去重20浏览器组、115例226预设/575随机、341复制JS执行与341TS严格检查通过。保留失败重试；不是公网、全库完备或性能认证。"
+          "scope": "S08有限原生/同源WASM；正式JS绑定、公开Pages和生产性能另验"
         },
         "wasm_compile": {
           "status": "passed",
           "evidence": [
             {
-              "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-local-r1/manifest.json"
+              "root": "rcmg",
+              "path": "docs/examples/evidence/registration-release-20261210.json"
             }
           ],
-          "scope": "有限综合案例：52原生、11前端测试及strict通过；109消费者210预设/872随机原生-WASM一致；同字节本地站13+7去重20浏览器组、115例226预设/575随机、341复制JS执行与341TS严格检查通过。保留失败重试；不是公网、全库完备或性能认证。"
+          "scope": "S08有限原生/同源WASM；正式JS绑定、公开Pages和生产性能另验"
         },
         "wasm_run": {
           "status": "passed",
           "evidence": [
             {
-              "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-local-r1/manifest.json"
+              "root": "rcmg",
+              "path": "docs/examples/evidence/registration-release-20261210.json"
             }
           ],
-          "scope": "有限综合案例：52原生、11前端测试及strict通过；109消费者210预设/872随机原生-WASM一致；同字节本地站13+7去重20浏览器组、115例226预设/575随机、341复制JS执行与341TS严格检查通过。保留失败重试；不是公网、全库完备或性能认证。"
+          "scope": "S08有限原生/同源WASM；正式JS绑定、公开Pages和生产性能另验"
         },
         "visual_interaction": {
-          "status": "passed",
-          "evidence": [
-            {
-              "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-local-r1/manifest.json"
-            }
-          ],
-          "scope": "有限综合案例：52原生、11前端测试及strict通过；109消费者210预设/872随机原生-WASM一致；同字节本地站13+7去重20浏览器组、115例226预设/575随机、341复制JS执行与341TS严格检查通过。保留失败重试；不是公网、全库完备或性能认证。"
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "S08 Owner迁移后待同源WASM/交互复验；不继承旧AI来源的完成标签。"
         },
         "pages_online": {
-          "status": "passed",
-          "evidence": [
-            {
-              "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-online-r1/manifest.json"
-            }
-          ],
-          "scope": "公开64c74b3/Pages47250251246真实Chrome：115例226预设/575随机与重放、341复制JS执行与341TS严格检查、20组通过，10文件与CI同字节。只认证该快照及有限输入，不推断全算法、任意几何或性能完备。"
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "S08 Owner迁移后待同源WASM/交互复验；不继承旧AI来源的完成标签。"
         }
       },
       "description": "修改平面坡度，蓝线显示原点集边界，绿线为checked PCA返回的法线；法线正负方向未定。 / Checked PCA normal from actual planar points; the normal sign is undetermined.",
       "units": "坡度无量纲，坐标为一致长度 / dimensionless slopes; consistent length",
       "web_adaptation": "原算法在WASM计算；Three.js只消费显示回执。",
       "capability_ids": [
-        "AiDomain"
+        "PointCloudAlgorithms"
       ],
       "runtime": {
         "kind": "showcase",
@@ -4480,13 +4472,13 @@
       "kernel_sources": [
         {
           "root": "rcmg",
-          "path": "crates/rcmg-ai/src/pointcloud/normal/pca.rs"
+          "path": "crates/rcmg-algo/src/pointcloud/normal/pca.rs"
         }
       ],
       "rustdoc_paths": [
-        "domain/ai/pointcloud/normal/fn.try_estimate_normal_pca.html"
+        "algorithmic/generic/pointcloud/normal/fn.try_estimate_normal_pca.html"
       ],
-      "navigation_group": "domains",
+      "navigation_group": "queries",
       "input_scenarios": [
         {
           "id": "horizontal",
@@ -24158,6 +24150,564 @@
         {
           "id": "budget",
           "preset": "单轮未决 / One query"
+        }
+      ]
+    },
+    {
+      "id": "showcase-registration-icp",
+      "title": "ICP：点云刚体配准",
+      "category": "geometry",
+      "kind": "web_lab",
+      "source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/cases/registration.rs"
+      },
+      "source_present": true,
+      "entry_selector": "registration-icp",
+      "modules": [
+        "rcmg-algo"
+      ],
+      "support_modules": [
+        "rcmg-core",
+        "rcmg-linalg",
+        "rcmg-spatial",
+        "rcmg-optim"
+      ],
+      "visual_url": "labs.html#showcase-registration-icp",
+      "checks": {
+        "rust_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/registration-release-20261210.json"
+            }
+          ],
+          "scope": "S08有限原生/同源WASM；正式JS绑定、公开Pages和生产性能另验"
+        },
+        "rust_native": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/registration-release-20261210.json"
+            }
+          ],
+          "scope": "S08有限原生/同源WASM；正式JS绑定、公开Pages和生产性能另验"
+        },
+        "wasm_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/registration-release-20261210.json"
+            }
+          ],
+          "scope": "S08有限原生/同源WASM；正式JS绑定、公开Pages和生产性能另验"
+        },
+        "wasm_run": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/registration-release-20261210.json"
+            }
+          ],
+          "scope": "S08有限原生/同源WASM；正式JS绑定、公开Pages和生产性能另验"
+        },
+        "visual_interaction": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/registration-release-20261210.json"
+            }
+          ],
+          "scope": "最终本地Chrome：15情形/15生成/15复制JS/15严格TS、原生/WASM及零页面错误；不是全部浏览器或正式绑定"
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "S08开发候选，尚未签收"
+        }
+      },
+      "description": "ICP：点云刚体配准；真实Owner计算、可调作者输入、可重放种子与原始回执。 / ICP rigid point cloud registration with real Owner computation and editable input.",
+      "units": "空间长度m，旋转rad，统计协方差m²；原生f64；无量纲模型得分不是距离。",
+      "web_adaptation": "真实Rust/WASM算法；Three.js只显示原始点、位置与矩阵，不在JS补实现。",
+      "capability_ids": [
+        "PointCloudAlgorithms"
+      ],
+      "runtime": {
+        "kind": "showcase",
+        "case_id": "registration-icp",
+        "presets": {
+          "室内墙地面 / Room corner": {
+            "scale_m": 1,
+            "offset_x_m": 0.12,
+            "offset_y_m": -0.08,
+            "offset_z_m": 0.06,
+            "yaw_rad": 0.04,
+            "noise_m": 0,
+            "layers": 12,
+            "maximum_iterations": 100,
+            "initial_x_m": 0,
+            "gate_m": 1,
+            "shape": "room"
+          },
+          "旋转和平移 / Rigid motion": {
+            "scale_m": 1,
+            "offset_x_m": 0.08,
+            "offset_y_m": -0.06,
+            "offset_z_m": 0.04,
+            "yaw_rad": 0.025,
+            "noise_m": 0,
+            "layers": 6,
+            "maximum_iterations": 100,
+            "initial_x_m": 0,
+            "gate_m": 1,
+            "shape": "landmarks"
+          },
+          "采样扰动 / Noise": {
+            "scale_m": 1,
+            "offset_x_m": 0.08,
+            "offset_y_m": -0.06,
+            "offset_z_m": 0.04,
+            "yaw_rad": 0.025,
+            "noise_m": 0.002,
+            "layers": 6,
+            "maximum_iterations": 100,
+            "initial_x_m": 0,
+            "gate_m": 1,
+            "shape": "landmarks"
+          },
+          "单次更新 / One update": {
+            "scale_m": 1,
+            "offset_x_m": 0.08,
+            "offset_y_m": -0.06,
+            "offset_z_m": 0.04,
+            "yaw_rad": 0.025,
+            "noise_m": 0,
+            "layers": 6,
+            "maximum_iterations": 1,
+            "initial_x_m": 0,
+            "gate_m": 1,
+            "shape": "landmarks"
+          },
+          "无对应拒绝 / No overlap": {
+            "scale_m": 1,
+            "offset_x_m": 0.08,
+            "offset_y_m": -0.06,
+            "offset_z_m": 0.04,
+            "yaw_rad": 0.025,
+            "noise_m": 0,
+            "layers": 6,
+            "maximum_iterations": 100,
+            "initial_x_m": 100,
+            "gate_m": 0.01,
+            "shape": "landmarks"
+          }
+        }
+      },
+      "rust_command": "cargo run --manifest-path examples/showcase/Cargo.toml --bin rcmg-showcase-cli -- registration-icp '<JSON>'",
+      "title_en": "ICP rigid point cloud registration",
+      "binding_source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/runtime.rs"
+      },
+      "kernel_sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-algo/src/pointcloud/icp/runner.rs"
+        }
+      ],
+      "rustdoc_paths": [
+        "algorithmic/generic/pointcloud/icp/fn.icp.html"
+      ],
+      "navigation_group": "queries",
+      "input_scenarios": [
+        {
+          "id": "room",
+          "preset": "室内墙地面 / Room corner"
+        },
+        {
+          "id": "rigid",
+          "preset": "旋转和平移 / Rigid motion"
+        },
+        {
+          "id": "noise",
+          "preset": "采样扰动 / Noise"
+        },
+        {
+          "id": "budget",
+          "preset": "单次更新 / One update"
+        },
+        {
+          "id": "no-overlap",
+          "preset": "无对应拒绝 / No overlap"
+        }
+      ],
+      "view_up_axis": "z"
+    },
+    {
+      "id": "showcase-registration-ndt",
+      "title": "NDT：高斯体素配准",
+      "category": "geometry",
+      "kind": "web_lab",
+      "source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/cases/registration.rs"
+      },
+      "source_present": true,
+      "entry_selector": "registration-ndt",
+      "modules": [
+        "rcmg-algo"
+      ],
+      "support_modules": [
+        "rcmg-core",
+        "rcmg-linalg",
+        "rcmg-spatial",
+        "rcmg-optim"
+      ],
+      "visual_url": "labs.html#showcase-registration-ndt",
+      "checks": {
+        "rust_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/registration-release-20261210.json"
+            }
+          ],
+          "scope": "S08有限原生/同源WASM；正式JS绑定、公开Pages和生产性能另验"
+        },
+        "rust_native": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/registration-release-20261210.json"
+            }
+          ],
+          "scope": "S08有限原生/同源WASM；正式JS绑定、公开Pages和生产性能另验"
+        },
+        "wasm_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/registration-release-20261210.json"
+            }
+          ],
+          "scope": "S08有限原生/同源WASM；正式JS绑定、公开Pages和生产性能另验"
+        },
+        "wasm_run": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/registration-release-20261210.json"
+            }
+          ],
+          "scope": "S08有限原生/同源WASM；正式JS绑定、公开Pages和生产性能另验"
+        },
+        "visual_interaction": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/registration-release-20261210.json"
+            }
+          ],
+          "scope": "最终本地Chrome：15情形/15生成/15复制JS/15严格TS、原生/WASM及零页面错误；不是全部浏览器或正式绑定"
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "S08开发候选，尚未签收"
+        }
+      },
+      "description": "NDT：高斯体素配准；真实Owner计算、可调作者输入、可重放种子与原始回执。 / NDT Gaussian voxel registration with real Owner computation and editable input.",
+      "units": "空间长度m，旋转rad，统计协方差m²；原生f64；无量纲模型得分不是距离。",
+      "web_adaptation": "真实Rust/WASM算法；Three.js只显示原始点、位置与矩阵，不在JS补实现。",
+      "capability_ids": [
+        "PointCloudAlgorithms"
+      ],
+      "runtime": {
+        "kind": "showcase",
+        "case_id": "registration-ndt",
+        "presets": {
+          "室内墙地面 / Room corner": {
+            "scale_m": 1,
+            "offset_x_m": 0.12,
+            "offset_y_m": -0.08,
+            "offset_z_m": 0.06,
+            "yaw_rad": 0.04,
+            "noise_m": 0,
+            "layers": 12,
+            "maximum_iterations": 100,
+            "initial_x_m": 0,
+            "resolution_m": 1,
+            "shape": "room"
+          },
+          "旋转和平移 / Rigid motion": {
+            "scale_m": 1,
+            "offset_x_m": 0.08,
+            "offset_y_m": -0.06,
+            "offset_z_m": 0.04,
+            "yaw_rad": 0.025,
+            "noise_m": 0,
+            "layers": 6,
+            "maximum_iterations": 100,
+            "initial_x_m": 0,
+            "resolution_m": 1,
+            "shape": "landmarks"
+          },
+          "采样扰动 / Noise": {
+            "scale_m": 1,
+            "offset_x_m": 0.08,
+            "offset_y_m": -0.06,
+            "offset_z_m": 0.04,
+            "yaw_rad": 0.025,
+            "noise_m": 0.002,
+            "layers": 6,
+            "maximum_iterations": 100,
+            "initial_x_m": 0,
+            "resolution_m": 1,
+            "shape": "landmarks"
+          },
+          "单次迭代 / One iteration": {
+            "scale_m": 1,
+            "offset_x_m": 0.08,
+            "offset_y_m": -0.06,
+            "offset_z_m": 0.04,
+            "yaw_rad": 0.025,
+            "noise_m": 0,
+            "layers": 6,
+            "maximum_iterations": 1,
+            "initial_x_m": 0,
+            "resolution_m": 1,
+            "shape": "landmarks"
+          },
+          "无覆盖拒绝 / No overlap": {
+            "scale_m": 1,
+            "offset_x_m": 0.08,
+            "offset_y_m": -0.06,
+            "offset_z_m": 0.04,
+            "yaw_rad": 0.025,
+            "noise_m": 0,
+            "layers": 6,
+            "maximum_iterations": 100,
+            "initial_x_m": 100,
+            "resolution_m": 1,
+            "shape": "landmarks"
+          },
+          "稀疏格拒绝 / Sparse cells": {
+            "scale_m": 1,
+            "offset_x_m": 0.08,
+            "offset_y_m": -0.06,
+            "offset_z_m": 0.04,
+            "yaw_rad": 0.025,
+            "noise_m": 0,
+            "layers": 6,
+            "maximum_iterations": 100,
+            "initial_x_m": 0,
+            "resolution_m": 0.01,
+            "shape": "landmarks"
+          },
+          "小尺度 / Small scale": {
+            "scale_m": 0.25,
+            "offset_x_m": 0.02,
+            "offset_y_m": -0.015,
+            "offset_z_m": 0.01,
+            "yaw_rad": 0.025,
+            "noise_m": 0,
+            "layers": 6,
+            "maximum_iterations": 100,
+            "initial_x_m": 0,
+            "resolution_m": 0.25,
+            "shape": "landmarks"
+          }
+        }
+      },
+      "rust_command": "cargo run --manifest-path examples/showcase/Cargo.toml --bin rcmg-showcase-cli -- registration-ndt '<JSON>'",
+      "title_en": "NDT Gaussian voxel registration",
+      "binding_source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/runtime.rs"
+      },
+      "kernel_sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-algo/src/pointcloud/ndt/solver.rs"
+        }
+      ],
+      "rustdoc_paths": [
+        "algorithmic/generic/pointcloud/ndt/fn.ndt.html"
+      ],
+      "navigation_group": "queries",
+      "input_scenarios": [
+        {
+          "id": "room",
+          "preset": "室内墙地面 / Room corner"
+        },
+        {
+          "id": "rigid",
+          "preset": "旋转和平移 / Rigid motion"
+        },
+        {
+          "id": "noise",
+          "preset": "采样扰动 / Noise"
+        },
+        {
+          "id": "budget",
+          "preset": "单次迭代 / One iteration"
+        },
+        {
+          "id": "no-overlap",
+          "preset": "无覆盖拒绝 / No overlap"
+        },
+        {
+          "id": "fine-cells",
+          "preset": "稀疏格拒绝 / Sparse cells"
+        },
+        {
+          "id": "small",
+          "preset": "小尺度 / Small scale"
+        }
+      ],
+      "view_up_axis": "z"
+    },
+    {
+      "id": "showcase-odometry-rigid",
+      "title": "里程计：机体坐标前进与转弯",
+      "category": "geometry",
+      "kind": "web_lab",
+      "source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/cases/registration.rs"
+      },
+      "source_present": true,
+      "entry_selector": "odometry-rigid",
+      "modules": [
+        "rcmg-autonomous"
+      ],
+      "support_modules": [
+        "rcmg-core",
+        "rcmg-algo"
+      ],
+      "visual_url": "labs.html#showcase-odometry-rigid",
+      "checks": {
+        "rust_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/registration-release-20261210.json"
+            }
+          ],
+          "scope": "S08有限原生/同源WASM；正式JS绑定、公开Pages和生产性能另验"
+        },
+        "rust_native": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/registration-release-20261210.json"
+            }
+          ],
+          "scope": "S08有限原生/同源WASM；正式JS绑定、公开Pages和生产性能另验"
+        },
+        "wasm_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/registration-release-20261210.json"
+            }
+          ],
+          "scope": "S08有限原生/同源WASM；正式JS绑定、公开Pages和生产性能另验"
+        },
+        "wasm_run": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/registration-release-20261210.json"
+            }
+          ],
+          "scope": "S08有限原生/同源WASM；正式JS绑定、公开Pages和生产性能另验"
+        },
+        "visual_interaction": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/registration-release-20261210.json"
+            }
+          ],
+          "scope": "最终本地Chrome：15情形/15生成/15复制JS/15严格TS、原生/WASM及零页面错误；不是全部浏览器或正式绑定"
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "S08开发候选，尚未签收"
+        }
+      },
+      "description": "里程计：机体坐标前进与转弯；真实Owner计算、可调作者输入、可重放种子与原始回执。 / Odometry body-local motion with real Owner computation and editable input.",
+      "units": "空间长度m，旋转rad，统计协方差m²；原生f64；无量纲模型得分不是距离。",
+      "web_adaptation": "真实Rust/WASM算法；Three.js只显示原始点、位置与矩阵，不在JS补实现。",
+      "capability_ids": [
+        "AutonomousDomain"
+      ],
+      "runtime": {
+        "kind": "showcase",
+        "case_id": "odometry-rigid",
+        "presets": {
+          "直线 / Straight": {
+            "steps": 10,
+            "forward_m": 0.5,
+            "turn_rad": 0
+          },
+          "连续转弯 / Turn": {
+            "steps": 18,
+            "forward_m": 0.5,
+            "turn_rad": 0.25
+          },
+          "四次直角转弯 / Square": {
+            "steps": 4,
+            "forward_m": 1,
+            "turn_rad": 1.5707963267948966
+          }
+        }
+      },
+      "rust_command": "cargo run --manifest-path examples/showcase/Cargo.toml --bin rcmg-showcase-cli -- odometry-rigid '<JSON>'",
+      "title_en": "Odometry body-local motion",
+      "binding_source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/runtime.rs"
+      },
+      "kernel_sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-autonomous/src/localization/odometry.rs"
+        }
+      ],
+      "rustdoc_paths": [
+        "domain/autonomous/localization/struct.Odometry.html"
+      ],
+      "navigation_group": "domains",
+      "input_scenarios": [
+        {
+          "id": "straight",
+          "preset": "直线 / Straight"
+        },
+        {
+          "id": "turn",
+          "preset": "连续转弯 / Turn"
+        },
+        {
+          "id": "square",
+          "preset": "四次直角转弯 / Square"
         }
       ]
     }

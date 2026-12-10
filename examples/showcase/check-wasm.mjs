@@ -1,3 +1,4 @@
+import {assertRegistration} from './registration-oracle.mjs';
 import {assertGjk} from './gjk-oracle.mjs';
 import {assertEuler} from './euler-oracle.mjs';
 import {assertParametricNative} from './parametric-oracle.mjs';
@@ -36,6 +37,7 @@ for (const entry of catalog.examples.filter(entry => entry.runtime?.kind === 'sh
     if(entry.runtime.case_id==='sobol-2d')assertSobol(actual,input);
     if(entry.runtime.case_id==='adaptive-integration')assertAdaptive(actual,input);
     if(entry.runtime.case_id.startsWith('gjk-'))assertGjk(actual,input);
+    if(entry.runtime.case_id.startsWith('registration-')||entry.runtime.case_id==='odometry-rigid')assertRegistration(actual,input,entry.runtime.case_id);
     if (entry.runtime.case_id === 'inner-boundary-assignment') {
       const summary = actual.summary;
       assert.deepEqual(summary.captured_loop_ids, input.separator_uv[0] < input.point_uv[0] ? [1,2] : [1]);

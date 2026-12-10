@@ -70,7 +70,7 @@ export function createThreeView(canvas,host,upAxis='y',viewFrame,onFrame){
   controls.minDistance=radius*.05;controls.maxDistance=radius*100;controls.minZoom=.05;controls.maxZoom=100;
   for(const item of data.lines){
    const positions=item.points.flatMap(position);
-   if(item.points.length>1){
+   if(!item.points_only&&item.points.length>1){
     const geometry=new LineGeometry();geometry.setPositions(positions);
     const material=new LineMaterial({color:item.color,linewidth:item.color==='#b5bdcc'?1.2:dimension===3&&data.triangles?.length?1.15:2.2,toneMapped:false,alphaToCoverage:true});
     material.resolution.set(host.clientWidth||720,host.clientHeight||400);lineMaterials.push(material);

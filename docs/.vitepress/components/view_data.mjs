@@ -7,7 +7,7 @@ function chunks(values, width) {
 export function spatialData(id, input, output, viewFrame) {
   if (output?.scene) {
     const lines = [...(output.overlay_scene?.lines || []).map(line => ({...line,color:'#b5bdcc',dots:false})),
-      ...output.scene.lines.map(line => ({ ...line, dots: output.scene.triangles.length === 0 && line.points.length < 16 }))];
+      ...output.scene.lines.map(line => ({ ...line, dots: !!line.points_only || output.scene.triangles.length === 0 && line.points.length < 16 }))];
     const triangles = output.scene.triangles;
     const labels = output.scene.labels || [];
     // 各步骤共用整个原回执的包围范围，不能逐步自动缩放而掩盖真实变化。

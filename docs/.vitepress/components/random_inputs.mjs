@@ -17,6 +17,8 @@ export async function randomInput(id, seed, template, preserveScenario=false) {
   const integer = (low, high) => Math.floor(real(low, high + 1));
   const vector = (count, low, high) => Array.from({ length: count }, () => Math.round(real(low, high) * 1000) / 1000);
   const value = structuredClone(template), xyz = () => vector(3, -5, 5);
+  if(id.startsWith('registration-')){const s=Math.min(value.scale_m,10);value.offset_x_m=real(.02,.09)*s;value.offset_y_m=real(-.08,.08)*s;value.offset_z_m=real(-.06,.06)*s;value.yaw_rad=real(-.045,.045);value.layers=integer(value.shape==='room'?9:4,value.shape==='room'?12:8);if(value.noise_m)value.noise_m=real(.0001,.003)*Math.min(s,1);return value;}
+  if(id==='odometry-rigid'){value.steps=integer(4,30);value.forward_m=real(.1,1);value.turn_rad=real(-.5,.5);return value;}
   if(id.startsWith('gjk-')){value.size_m=real(.2,1.8);value.offset_x_m=real(-4,4);value.offset_y_m=real(-2,2);value.offset_z_m=real(-2,2);return value;}
   if(id.startsWith('topo-')){value.width_m=real(.3,4);value.height_m=real(.3,3);if('bend_ratio'in value&&value.bend_ratio!==0)value.bend_ratio=real(.2,.9);return value;}
   if(id==='adaptive-integration'){value.a=real(-2,0);value.b=value.a+real(.5,2);return value;}

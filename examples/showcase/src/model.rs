@@ -6,6 +6,9 @@ pub type Point = [f64; 3];
 pub struct Path {
     pub points: Vec<Point>,
     pub color: &'static str,
+    /// 离散点集不连成折线；显示层只读取该标记，不改变原计算输入。
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub points_only: bool,
     /// 原Owner已证的共面分片边；保留原线，仅允许显示策略切换。
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub surface_partition: bool,
@@ -73,6 +76,7 @@ pub fn line(points: Vec<Point>, color: &'static str) -> Path {
     Path {
         points,
         color,
+        points_only: false,
         surface_partition: false,
         parameter_seam: false,
     }

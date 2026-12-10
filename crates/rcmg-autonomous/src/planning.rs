@@ -3,7 +3,7 @@
 //! 提供路径搜索、轨迹规划等算法。
 
 use alloc::collections::BinaryHeap;
-use alloc::vec::Vec;
+use alloc::{vec, vec::Vec};
 use core::cmp::Ordering;
 use rcmg_core::XYZ;
 

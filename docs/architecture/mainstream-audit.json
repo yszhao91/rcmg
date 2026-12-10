@@ -13,7 +13,7 @@
   "source_snapshot": "原108项审计基线为Xor97a8506；G09/G10按后续真实源码/节点原件更新，不反写历史基线计数。",
   "source_file_search_count": 11697,
   "owner_crate_count": 27,
-  "entries_count": 108,
+  "entries_count": 109,
   "status_contract": {
     "implemented": "实现正文及入口存在，仅限本行合同，不等于生产/性能已达标",
     "partial": "有实现，但合同/完整度/效率/唯一Owner或验证有明确缺口",
@@ -98,6 +98,14 @@
       "url": "https://github.com/AngusJohnson/Clipper2/blob/21ebba05db8894f0c7217ad35ea518080f324946/CPP/Clipper2Lib/src/clipper.offset.cpp",
       "license": "Boost Software License 1.0",
       "role": "actual continuous contour, join/cap and concave cleanup adaptation"
+    },
+    {
+      "id": "pcl-ndt",
+      "name": "PCL Normal Distributions Transform",
+      "version": "1.15.1 / 3346843ea6b97697a1577293aa9cdf236b5c7ffb",
+      "url": "https://github.com/PointCloudLibrary/pcl/blob/3346843ea6b97697a1577293aa9cdf236b5c7ffb/registration/include/pcl/registration/impl/ndt.hpp",
+      "license": "BSD-3-Clause",
+      "role": "高斯响应及特征值稳定策略参考；自有Rust/SVD/LM实现，不链接PCL或移植其C++运行时"
     }
   ],
   "exclusions": [
@@ -1236,11 +1244,11 @@
       "sources": [
         {
           "root": "rcmg",
-          "path": "crates/rcmg-ai/src/pointcloud/normal/neighborhood.rs"
+          "path": "crates/rcmg-algo/src/pointcloud/normal/neighborhood.rs"
         },
         {
           "root": "rcmg",
-          "path": "crates/rcmg-ai/src/pointcloud/icp/pairing.rs"
+          "path": "crates/rcmg-algo/src/pointcloud/icp/pairing.rs"
         }
       ],
       "findings": "KD/BVH已有，消费者仍见全扫/排序；不能重写索引代替接入",
@@ -2571,7 +2579,7 @@
       "sources": [
         {
           "root": "rcmg",
-          "path": "crates/rcmg-ai/src/pointcloud/mod.rs"
+          "path": "crates/rcmg-algo/src/pointcloud/mod.rs"
         },
         {
           "root": "rcmg",
@@ -3753,25 +3761,26 @@
       "category": "点云与过程生成",
       "title": "PCA法向和ICP配准",
       "status": "implemented",
-      "owner": "rcmg-ai",
+      "owner": "rcmg-algo",
       "priority": "P1",
       "sources": [
         {
           "root": "rcmg",
-          "path": "crates/rcmg-ai/src/pointcloud/normal"
+          "path": "crates/rcmg-algo/src/pointcloud/normal"
         },
         {
           "root": "rcmg",
-          "path": "crates/rcmg-ai/src/pointcloud/icp"
+          "path": "crates/rcmg-algo/src/pointcloud/icp"
         }
       ],
-      "findings": "实际数学存在；邻域/对应搜索效率与全局配准另列",
+      "findings": "PCA/采样原f32合同归集Algo；ICP原生f32/f64、准备VP索引、门限/容量/真实停止和矩阵RMS。全局配准、完整性能/绑定不因局部ICP完成。",
       "implementation_verification": "source_contract_review_only",
       "native": "not_rerun_in_this_audit",
       "wasm": "not_rerun_in_this_audit",
       "performance": "not_certified_by_presence",
       "demo_ids": [
-        "showcase-pointcloud-normal"
+        "showcase-pointcloud-normal",
+        "showcase-registration-icp"
       ],
       "binding": "not_implied_by_module_or_demo",
       "owner_status": "existing_or_proposed_with_existing_capability_family",
@@ -3801,12 +3810,12 @@
       "category": "点云与过程生成",
       "title": "点云滤波、聚类与全局配准",
       "status": "partial",
-      "owner": "rcmg-ai",
+      "owner": "rcmg-algo",
       "priority": "P2",
       "sources": [
         {
           "root": "rcmg",
-          "path": "crates/rcmg-ai/src/pointcloud"
+          "path": "crates/rcmg-algo/src/pointcloud"
         },
         {
           "root": "rcmg",
@@ -3851,7 +3860,7 @@
       "sources": [
         {
           "root": "rcmg",
-          "path": "crates/rcmg-ai/src/pointcloud/sampling.rs"
+          "path": "crates/rcmg-algo/src/pointcloud/sampling.rs"
         },
         {
           "root": "rcmg",
@@ -4282,7 +4291,7 @@
           "path": "crates/rcmg-autonomous/src/lib.rs"
         }
       ],
-      "findings": "OccupancyGrid/控制等真实存在，但Pose只平移，NDT与另一ICP保占位，里程计只累加位移；不是完整SLAM",
+      "findings": "OccupancyGrid/控制等存在；Pose/里程计已真实复合刚体旋转，ICP/NDT归集Algo；完整SLAM、地面RANSAC和部分控制仍未完成。",
       "implementation_verification": "source_contract_review_only",
       "native": "not_rerun_in_this_audit",
       "wasm": "not_rerun_in_this_audit",
@@ -5007,24 +5016,36 @@
     {
       "id": "S08",
       "category": "碰撞与仿真",
-      "title": "占位NDT/另一ICP与位姿应用",
-      "status": "placeholder",
-      "owner": "rcmg-ai",
+      "title": "局部NDT/ICP与定位姿态应用",
+      "status": "partial",
+      "owner": "rcmg-algo",
       "priority": "P0",
       "sources": [
         {
           "root": "rcmg",
-          "path": "crates/rcmg-autonomous/src/localization.rs"
+          "path": "crates/rcmg-algo/src/pointcloud/icp"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-algo/src/pointcloud/ndt"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-autonomous/src/localization"
         }
       ],
-      "findings": "NdtMatcher::align未读点云直接返回initial_guess；IcpMatcher未算变换；Pose::transform_point忽略旋转。与AI原真实ICP分开，禁止登记为NDT/ICP已实现",
-      "implementation_verification": "source_contract_review_only",
-      "native": "not_rerun_in_this_audit",
-      "wasm": "not_rerun_in_this_audit",
-      "performance": "not_certified_by_presence",
-      "demo_ids": [],
+      "findings": "旧返回初值占位已删除；Algo唯一ICP和真实高斯NDT复用Spatial/SVD/Optim，Autonomous只保最小配置适配及完整刚体Pose/里程计。局部解、27邻格分段目标、有限输入；全局SLAM/生产性能/正式绑定未完成。",
+      "implementation_verification": "bounded_local_native_WASM_browser_verified; public_CI_Pages_pending",
+      "native": "233_affected_tests_1_preexisting_ignored; 34_quaternion; 8_root_contracts",
+      "wasm": "133_cases_308_presets_1064_generated_final_snapshot",
+      "performance": "no_production_or_peak_memory_certification",
+      "demo_ids": [
+        "showcase-registration-icp",
+        "showcase-registration-ndt",
+        "showcase-odometry-rigid"
+      ],
       "binding": "not_implied_by_module_or_demo",
-      "owner_status": "proposed_migration; 先核消费者再修复/退役占位",
+      "owner_status": "existing; generic_kernel_migrated_to_Algo",
       "required_backends": "semantic_capability; alternative paper backends are not all mandatory",
       "acceptance": [
         "独立解析/集合/距离或守恒oracle",
@@ -5045,7 +5066,54 @@
         "P01"
       ],
       "consumer_boundary": "Xor只作作者/ECS/资源/设备/交互适配，不复制公共内核",
-      "contract_group": "pointcloud-procedural"
+      "contract_group": "pointcloud-procedural",
+      "execution_evidence": "docs/examples/evidence/registration-release-20261210.json"
+    },
+    {
+      "id": "N20",
+      "category": "数值与优化",
+      "title": "神经前向、可微与隐式表示",
+      "status": "partial",
+      "owner": "rcmg-ai",
+      "priority": "P2",
+      "sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-ai/src/neural"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-ai/src/differentiable"
+        }
+      ],
+      "findings": "点云归集Algo后显式保留AI实际能力：MLP前向、SDF/占用结构与可微入口。MLPLayer zip维度不检查、训练/形状合同/性能未完整验收；不是通用深度学习训练引擎。",
+      "implementation_verification": "source_contract_review_only",
+      "native": "not_verified_for_this_family",
+      "wasm": "not_verified_for_this_family",
+      "performance": "not_certified_by_presence",
+      "demo_ids": [],
+      "binding": "not_implied_by_module_or_demo",
+      "owner_status": "existing_or_proposed_with_existing_capability_family",
+      "required_backends": "semantic_capability; alternative paper backends are not all mandatory",
+      "acceptance": [
+        "独立解析/集合/距离或守恒oracle",
+        "退化与错误/取消/预算",
+        "同源原生/WASM及实际绑定",
+        "相关demo修改/种子/原始回执/复制代码",
+        "真实消费者及规模分布/峰值内存/长尾"
+      ],
+      "data_contract": "见原权威规划的本轮接口设计；不得为本项另造同义数据",
+      "reuse": "先复用所列原Owner及已存在后端；新后端须审查数值域、输出语义和效率，不能原样堆入第二套引擎",
+      "benchmark_refs": [
+        "cgal",
+        "libigl",
+        "open3d",
+        "vtk"
+      ],
+      "depends_on": [],
+      "consumer_boundary": "Xor只作作者/ECS/资源/设备/交互适配，不复制公共内核",
+      "demo_scope": "仅相关代表性子能力；不等于本行全部算法/状态/输入已覆盖",
+      "contract_group": "numerics"
     }
   ],
   "contracts": [
@@ -5137,7 +5205,7 @@
     {
       "id": "mesh-processing",
       "title": "离散算子、网格处理与重建",
-      "owners": "Mesh规范网格/离散算子；Linalg求解；Topo边界验证；AI点云适配",
+      "owners": "Mesh规范网格/离散算子；Linalg求解；Topo边界验证；Algo点云适配",
       "reuse_data": "复用IndexedTriangleMesh、IndexedPolygonMesh、HalfedgeMesh、VertexNeighborhoods及属性结构；先在原类型扩展必要f64/借用能力，不保Algo第二网格模型",
       "operations": "设计离散算子装配、参数化、形变、重网格与重建入口；QEM/Loop/Catmull-Clark等原入口保持，缺的只在对应Owner补",
       "domain_units": "输入流形/开壳/三角汤合法域按算子声明；按面角UV、材料、crease、边界和来源不因焊接丢失。连续测地与边图最短路是不同方法",
@@ -5188,7 +5256,7 @@
     {
       "id": "pointcloud-procedural",
       "title": "点云、配准、采样和过程场",
-      "owners": "AI点云通用计算；Game过程场/专有策略；Spatial邻域；Stats随机序列",
+      "owners": "Algo点云通用计算；Game过程场/专有策略；Spatial邻域；Stats随机序列",
       "reuse_data": "复用XYZ点片、原PCA/ICP报告、源点索引、Core刚体变换；Autonomous重复Pose/ICP须适配原数值/配准Owner",
       "operations": "复用实际ICP/PCA并设计checked滤波/特征/全局配准扩展；随机输入显式算法ID/版本/seed和域，Sobol不能以Halton替身实现",
       "domain_units": "变换明确source→target及坐标frame；旋转必须参与。点法向/颜色/权重与来源绑定；半径/间距m，密度m^-2或m^-3",
@@ -5278,10 +5346,7 @@
   "runtime_dependencies": {
     "rcmg-ai": [
       "rcmg-core",
-      "rcmg-linalg",
-      "rcmg-mesh",
-      "rcmg-tensor",
-      "rcmg-traits"
+      "rcmg-mesh"
     ],
     "rcmg-algo": [
       "rcmg-core",
@@ -5289,12 +5354,14 @@
       "rcmg-geometry",
       "rcmg-linalg",
       "rcmg-mesh",
+      "rcmg-optim",
       "rcmg-spatial",
       "rcmg-surface",
       "rcmg-topo",
       "rcmg-traits"
     ],
     "rcmg-autonomous": [
+      "rcmg-algo",
       "rcmg-core",
       "rcmg-linalg",
       "rcmg-optim",

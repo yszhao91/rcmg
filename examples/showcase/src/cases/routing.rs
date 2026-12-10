@@ -10,6 +10,9 @@ use crate::model::Output;
 use serde_json::Value;
 pub fn run(id: &str, input: &Value) -> Result<Output, String> {
     match id {
+        "registration-icp" => super::registration::run(id,input),
+        "registration-ndt" => super::registration::run(id,input),
+        "odometry-rigid" => super::registration::run(id,input),
         "gjk-spheres" => super::gjk_proximity::run(id,input),
         "gjk-boxes" => super::gjk_proximity::run(id,input),
         "topo-delete-leaf" => super::topology_edit::run(id,input),

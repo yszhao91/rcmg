@@ -55,7 +55,7 @@ Intersection APIs do not establish completeness for arbitrary surfaces. Respect 
 | Crate / source | 数据结构与算法 / Data structures and algorithms | 设计 / Design |
 | --- | --- | --- |
 | [rcmg-topo](../../crates/rcmg-topo/src/lib.rs) | B-Rep、边面壳体关系、参数边界、分割和拓扑验证 / B-Rep, edge/face/shell relationships, parameter boundaries, splitting and validation | [Topology](../../crates/rcmg-topo/README.md) |
-| [rcmg-algo](../../crates/rcmg-algo/src/lib.rs) | 布尔及几何组合操作、网格处理；偏置/圆角能力须逐接口审查 / Boolean/composite operations and mesh processing; inspect each offset/fillet contract | [Algorithms](../../crates/rcmg-algo/README.md) |
+| [rcmg-algo](../../crates/rcmg-algo/src/lib.rs) | 布尔/几何组合、网格处理和通用点云；偏置/圆角能力须逐接口审查 / Boolean/composite operations and mesh processing; inspect each offset/fillet contract | [Algorithms](../../crates/rcmg-algo/README.md) |
 
 `offset_curve` 目前只将点列沿给定常量法向平移，不是通用轮廓 offset/stroke；不能据此声称已处理连接、端帽、自交及拓扑修复。
 
@@ -91,7 +91,7 @@ Spatial indexes organize candidates, geometry kernels decide actual relations, a
 | [rcmg-game](../../crates/rcmg-game/src/lib.rs) | 变换、相机、视锥、采样和程序生成适配 / transforms, cameras, frusta, sampling and procedural generation | [Game](../../crates/rcmg-game/README.md) |
 | [rcmg-physics](../../crates/rcmg-physics/src/lib.rs) | 基础刚体、积分、约束岛、休眠与领域适配；当前 PhysicsWorld 不是完整通用物理引擎 / baseline rigid-body integration, islands, sleeping and domain adapters; current PhysicsWorld is not a complete general engine | [Physics status and limits](../../crates/rcmg-physics/README.md) |
 | [rcmg-cad](../../crates/rcmg-cad/src/lib.rs) | 精确几何、特征、装配、制造和交换格式 / exact geometry, features, assembly, manufacturing and exchange formats | [CAD](../../crates/rcmg-cad/README.md) |
-| [rcmg-ai](../../crates/rcmg-ai/src/lib.rs) | 点云和可选可微分/神经几何接口 / point clouds and optional differentiable/neural geometry interfaces | [AI geometry](../../crates/rcmg-ai/README.md) |
+| [rcmg-ai](../../crates/rcmg-ai/src/lib.rs) | 可微分/神经几何接口；通用点云属于Algo / differentiable/neural geometry; common point clouds belong to Algo | [AI geometry](../../crates/rcmg-ai/README.md) |
 | [rcmg-robot](../../crates/rcmg-robot/src/lib.rs) | 运动学、动力学、规划和控制 / kinematics, dynamics, planning and control | [Robotics](../../crates/rcmg-robot/README.md) |
 | [rcmg-bim](../../crates/rcmg-bim/src/lib.rs) | IFC、空间关系、工程量和文件适配 / IFC, spatial relationships, quantity calculations and file adapters | [BIM](../../crates/rcmg-bim/README.md) |
 | [rcmg-autonomous](../../crates/rcmg-autonomous/src/lib.rs) | 感知、定位、规划、控制和地图相关计算 / perception, localization, planning, control and map computations | [Autonomous systems](../../crates/rcmg-autonomous/README.md) |

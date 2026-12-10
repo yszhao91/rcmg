@@ -1,7 +1,7 @@
 //! 可恢复错误入口与秩亏合同；失败不以默认方向、NaN 或空结果冒充成功。
-use rcmg_ai::pointcloud::{
+use rcmg_algo::pointcloud::{
     PointCloudError,
-    icp::{ICPTermination, try_icp},
+    icp::{ICPOptions, ICPReport, ICPTermination, IcpTarget},
     normal::try_estimate_normal_pca,
 };
 use rcmg_core::{XYZ, XYZW};
@@ -111,4 +111,23 @@ fn pca_is_scale_invariant_for_tiny_and_large_finite_inputs() {
         let normal = try_estimate_normal_pca(points[0], &points).unwrap();
         assert!(normal.x.abs() > 0.99999);
     }
+}
+
+// 错误场景仍检查真实Owner错误，不以成功空结果替代。
+fn try_icp(
+    source: &[XYZ<f32>],
+    target: &[XYZ<f32>],
+    iterations: usize,
+    tolerance: f32,
+) -> Result<ICPReport, PointCloudError> {
+    let target = IcpTarget::new(target, 1_000_000)?;
+    rcmg_algo::pointcloud::icp::icp(
+        source,
+        &target,
+        ICPOptions {
+            maximum_iterations: iterations,
+            tolerance_m: tolerance,
+            ..Default::default()
+        },
+    )
 }

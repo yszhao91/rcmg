@@ -427,6 +427,7 @@ impl<T: FloatScalar + SignedScalar + Neg<Output = T>> Mul<XYZ<T>> for Quat<T> {
 }
 
 mod simd;
+mod normalization;
 
 #[cfg(test)]
 mod tests;

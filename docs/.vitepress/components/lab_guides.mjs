@@ -2,6 +2,15 @@
 import {constraintObservations} from './constraint_guides.mjs';
 const guide = (question, observe, experiment) => ({ question, observe, experiment });
 const specific = {
+  'registration-icp':guide('两个点云能否真正对齐？ / Point-to-point ICP',
+    '蓝点是目标；求解前红点与求解后绿点都来自原始点云。点集不连成折线。原Algo通过复用空间索引、对应过滤和SVD更新真实刚体，停止状态、覆盖点数和RMS共同显示。',
+    '改偏移、旋转、扰动和门限，再切换前后步骤。门限为0或初值很远时可能明确拒绝；只允许一次更新不等于收敛。已知采样ID误差是独立诊断，不是原核最近邻ID。'),
+  'registration-ndt':guide('统计分布能否引导点云配准？ / Normal distributions transform',
+    '蓝目标先构建高斯体素模型；红来源到绿候选由原Optim LM实际求解。每点保留在代价内，未覆盖点不会被悄悄丢弃。响应越大越好，驻点不是全局正确姿态认证。',
+    '调整体素边长、来源旋转与扰动，看得分和采样ID误差变化；体素过细会没有足够统计点。比较远初值拒绝和单次预算；27邻格集合切换处目标分段光滑。'),
+  'odometry-rigid':guide('前进再转弯，下一步沿哪个方向？ / Body-local odometry',
+    '蓝线连接真实累计位置，绿短线是每步机体朝向。平移增量先按当前姿态旋转，再复合本次旋转，绝不是把所有位移都加到世界X。',
+    '把每步转角从0调到π/2附近，比较直线与闭合转弯；改变步长和次数，原回执保留每步位置与最终矩阵。'),
   'gjk-spheres':guide('两个球体是接近、分离还是尚未判定？ / GJK spheres',
     '蓝球固定，红球移动；圆线只是球面大圆，不是GJK输入网格。status明确区分separated、within_tolerance和unresolved，解析球距只作独立核对。',
     '移动X/Y/Z或修改球半径；把查询预算设为0或1，观察未决不能当作不相交。接近容差不等于穿透深度。'),
@@ -117,6 +126,17 @@ Object.assign(names,{midpoint:'中点 / Midpoint',inside:'位于区间内 / Insi
   output_vertices:'结果点 / Output vertices',work_units:'工作数 / Work',operation:'操作 / Operation',fill_rule:'填充规则 / Fill rule'});
 export function resultFacts(summary) {
   if (!summary) return [];
+  if(summary.inputs?.source_count)return [
+    {label:'结果 / Result',value:summary.status==='rejected'?'拒绝 / '+summary.error:'局部候选 / Local candidate'},
+    ...(summary.status==='rejected'?[]:[
+    {label:'采样ID RMS m / Authored pairs',value:`${Number(summary.initial_known_pair_rms_m.toPrecision(5))} → ${Number(summary.known_pair_rms_m.toPrecision(5))}`},
+    {label:'停止原因 / Termination',value:summary.termination},
+    ...(summary.mean_response===undefined?[{label:'对应 RMS m / Correspondence RMS',value:Number(summary.rms_m.toPrecision(5))}]:[{label:'平均响应 / Mean response',value:Number(summary.mean_response.toPrecision(5))}]),
+    {label:'迭代次数 / Iterations',value:summary.iterations},
+    {label:'覆盖点数 / Covered points',value:`${summary.matched_points}/${summary.source_points}`}])];
+  if(Number.isInteger(summary.steps)&&Array.isArray(summary.positions_m))return [
+    {label:'累计步数 / Steps',value:summary.steps},
+    {label:'最终位置 m / Position',value:summary.positions_m.at(-1).map(x=>Number(x.toPrecision(5))).join(', ')}];
   if(typeof summary.analytic_within_tolerance==='boolean'&&['sphere','aabb'].includes(summary.shapes?.kind)){
     const state={separated:'分离 / Separated',within_tolerance:'容差内 / Within tolerance',unresolved:'尚未判定 / Unresolved'};
     const reason={IterationLimit:'预算耗尽 / Budget exhausted',Stalled:'数值停滞 / Stalled',NumericRange:'数值域未决 / Numeric range'};
@@ -135,7 +155,7 @@ export function resultFacts(summary) {
     {label:'剩余自由度 / DOF',value:summary.parameter_dof.remaining},
     {label:'迭代次数 / Iterations',value:summary.iterations},
     {label:'残差 / Residual',value:Number(summary.normalized_residual.toPrecision(5))}];
-  const source = summary.final || summary.steps?.at(-1) || summary;
+  const source = summary.final || (Array.isArray(summary.steps)?summary.steps.at(-1):null) || summary;
   const items = Object.keys(names).filter(key => source[key] !== undefined && typeof source[key] !== 'object')
     .map(key => ({ label:names[key], value:typeof source[key] === 'number' ? Number(source[key].toPrecision(6)) : String(source[key]) }));
   for(const [key,label] of Object.entries({initial_overlap:'初始命中 ID / Initial hits',after_move:'移动后 ID / After move',after_remove_last:'删除后 ID / After removal'})) {

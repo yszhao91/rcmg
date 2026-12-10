@@ -1,6 +1,6 @@
 # 由 Xor 单一源码导出；请在源仓库修改。
 "package" = { "name" = "rcmg-autonomous", "version" = "0.1.0", "edition" = "2024", "authors" = ["RCMG Contributors"], "license" = "MIT OR Apache-2.0", "description" = "Autonomous driving algorithms for RCMG", "repository" = "https://github.com/yszhao91/rcmg", "keywords" = ["autonomous", "driving", "perception", "planning", "control"], "categories" = ["algorithms", "robotics"], "rust-version" = "1.94", "homepage" = "https://github.com/yszhao91/rcmg", "documentation" = "https://docs.rs/rcmg-autonomous" }
-"dependencies" = { "rcmg-core" = { "version" = "0.1.0", "path" = "../rcmg-core" }, "rcmg-linalg" = { "version" = "0.1.0", "path" = "../rcmg-linalg" }, "rcmg-spatial" = { "version" = "0.1.0", "path" = "../rcmg-spatial" }, "rcmg-optim" = { "version" = "0.1.0", "path" = "../rcmg-optim" } }
+"dependencies" = { "rcmg-algo" = { "version" = "0.1.0", "path" = "../rcmg-algo" }, "rcmg-core" = { "version" = "0.1.0", "path" = "../rcmg-core" }, "rcmg-linalg" = { "version" = "0.1.0", "path" = "../rcmg-linalg" }, "rcmg-spatial" = { "version" = "0.1.0", "path" = "../rcmg-spatial" }, "rcmg-optim" = { "version" = "0.1.0", "path" = "../rcmg-optim" } }
 "dev-dependencies" = {  }
 "features" = { "default" = ["std"], "std" = [] }
 "lib" = { "name" = "rcmg_autonomous", "path" = "src/lib.rs" }

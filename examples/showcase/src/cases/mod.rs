@@ -20,6 +20,7 @@ mod polygon_offset;
 mod procedural;
 mod project_plate;
 mod ray_batch;
+mod registration;
 mod routing;
 mod segment_distance;
 mod solids;

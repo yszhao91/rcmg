@@ -13,6 +13,7 @@ pub mod boolean;
 pub mod fillet;
 pub mod mesh_processing;
 pub mod offset;
+pub mod pointcloud;
 pub mod structure_catalog;
 
 // 重新导出布尔运算模块

@@ -27,6 +27,16 @@ export function conditionalParameter(experiment,key){
 }
 export function inputControls(experiment, input) {
   const id = experiment.entry?.runtime?.case_id || experiment.id;
+  if(id.startsWith('registration-'))return [
+    select('shape','目标形状 / Target shape',['room','landmarks']),
+    number('offset_x_m','来源 X 偏移 m / Source X',-2,2,.01),number('offset_y_m','来源 Y 偏移 m / Source Y',-2,2,.01),number('offset_z_m','来源 Z 偏移 m / Source Z',-2,2,.01),
+    number('yaw_rad','来源旋转 rad / Source yaw',-.15,.15,.005),number('scale_m','模型基准长度 m / Model size',.01,100,.01),
+    number('noise_m','来源采样扰动 m / Source noise',0,.03,.0005),number('layers','每轴采样层数 / Sample layers',3,12,1),
+    number('initial_x_m','配准初值 X m / Initial guess',-100,100,.05),
+    number('maximum_iterations','真实迭代预算 / Iteration budget',1,200,1),
+    ...(id==='registration-icp'?[number('gate_m','对应距离门限 m / Distance gate',0,10,.01)]:[number('resolution_m','目标体素边长 m / Voxel size',.01,10,.05)]),
+  ];
+  if(id==='odometry-rigid')return [number('steps','累计次数 / Steps',1,60,1),number('forward_m','每步机体前进 m / Body advance',.01,2,.01),number('turn_rad','每步转角 rad / Turn',-Math.PI,Math.PI,.01)];
   if(id.startsWith('gjk-'))return [
     number('offset_x_m','移动体 X（m） / Offset X',-6,6,.05),number('offset_y_m','移动体 Y（m） / Offset Y',-6,6,.05),number('offset_z_m','移动体 Z（m） / Offset Z',-6,6,.05),
     number('size_m','球半径或盒半宽（m） / Radius or half-width',.01,2,.01),

@@ -1,15 +1,15 @@
 //! 局部点到点 ICP：查询调度归本域，刚体拟合复用原 DenseSvd。
 mod fit;
+mod index;
 mod pairing;
 mod runner;
 #[cfg(test)]
 mod tests;
-mod transform;
+use super::rigid as transform;
 mod types;
 
-#[cfg(test)]
-use pairing::find_correspondences;
-pub use runner::{icp, try_icp};
+pub use index::IcpTarget;
+pub use runner::icp;
 #[cfg(test)]
 use transform::transform_point;
-pub use types::{ICPReport, ICPResult, ICPTermination};
+pub use types::{ICPOptions, ICPReport, ICPResult, ICPTermination};

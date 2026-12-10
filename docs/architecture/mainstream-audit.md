@@ -1,6 +1,6 @@
 # 主流能力、缺口与接口设计 / Mainstream capability audit
 
-核对日期：2026-12-07。本轮 108 个检查项，覆盖27个Owner、10类问题。
+核对日期：2026-12-07。本轮 109 个检查项，覆盖27个Owner、10类问题。
 
 **本页是审计与设计快照，不是新算法交付。** 实现、测试、性能、绑定、演示和产品集成分开认定。
 2026-12-10首个Release八道门：P04/N11/B03双端有限签收；S01 GJK及独立demo本地通过、公开接续。不以实现/测试数签全库成熟。
@@ -9,10 +9,9 @@
 | 源码状态 | 检查项 | 含义 |
 | --- | ---: | --- |
 | 实现存在 / implemented | 38 | 实现正文及入口存在，仅限本行合同，不等于生产/性能已达标 |
-| 部分/有缺口 / partial | 36 | 有实现，但合同/完整度/效率/唯一Owner或验证有明确缺口 |
+| 部分/有缺口 / partial | 38 | 有实现，但合同/完整度/效率/唯一Owner或验证有明确缺口 |
 | 冻结候选 / candidate | 1 | 冻结的未验收候选，不是可用能力或已交付 |
 | 未定位公共实现 / not_located | 32 | 在所审Owner导出/源码及多名称检索中未定位公共实现；不把依赖能力/注释当实现 |
-| 占位计算 / placeholder | 1 | 接口/名字存在，但关键计算为空或返回初值等替身；不能当算法可用 |
 
 审计基线不重跑全库。后续实现仅按各条目的实际证据更新，相关示例关系不是逐算法覆盖。
 
@@ -22,7 +21,7 @@
 - 体积密度ray march已有；通用SDF构建/安全步长命中、MC歧义处理、DC/DMC/Surface Nets及LOD缝合未交付。
 - 普通点集DT与Voronoi的公共对偶合同未交付；既有Spade CDT与宿主破碎体算法不能代替。
 - 直边f64多轮廓并/交/差/XOR与正规化已实现，含孔/自交/共边/点接触及原边参数；数值未决显式失败，不等于连续曲线BRep或性能达标；后续连续链/共享索引切片在限定两圆4096点负载中配对中位约25ms，整体性能仍开放，见polygon-arc-20261207示例原件；轮廓偏移和公共Curve AD继续按各自条目保留未完成范围。
-- 旧Euler假修改、GJK耗尽当未命中、Sobol名下用Halton，以及另一NDT/ICP占位须先处理。
+- 首批P0的修复与残留分别按B03/S01/P04/N11/S08记录；局部修复不关闭整族性能、平台、绑定或产品验收。
 
 ## 目录与使用
 
@@ -42,7 +41,7 @@ python tools/mainstream_audit.py --check
 - **B03 旧Euler删除/合并真实修改**：派生BRep的三处假成功已替换为真实有界原子删除/合并，构造和拆边同步关联、外环/孔环；显式错误、完整稠密映射和孔Euler特征。精确作者BRepTopology仍独立，旧Shell/Solid测度精度等未随此完成。
 - **P04 真实Sobol低差异序列**：真实二维32位Sobol及数字XOR移位、f64输出/2^32耗尽已本地验收，Game冒名Halton入口删除、原Halton保留；非Owen扰乱，非任意维实现。公开发行另验。
 - **S01 GJK/EPA/SAT与支撑映射**：GJK固定32轮假无交已替换为米制容差/显式预算三态；静态四点工作集复用Core范数、Geometry最近点及认证符号。内置f32作者/f64相对工作，EPA种子/终止、原生f64形状/严格距离证书及性能仍另验；整族保持partial。
-- **S08 占位NDT/另一ICP与位姿应用**：NdtMatcher::align未读点云直接返回initial_guess；IcpMatcher未算变换；Pose::transform_point忽略旋转。与AI原真实ICP分开，禁止登记为NDT/ICP已实现
+- **S08 局部NDT/ICP与定位姿态应用**：旧返回初值占位已删除；Algo唯一ICP和真实高斯NDT复用Spatial/SVD/Optim，Autonomous只保最小配置适配及完整刚体Pose/里程计。局部解、27邻格分段目标、有限输入；全局SLAM/生产性能/正式绑定未完成。
 
 P0是下阶段算法修复顺序，本轮不靠修掉少量错误冒充全面补齐。
 
@@ -92,7 +91,7 @@ P0是下阶段算法修复顺序，本轮不靠修掉少量错误冒充全面补
 | D06 · `rcmg-topo` | [广义胞腔/体单元及规范化索引](../../crates/rcmg-topo/src/structure.rs) | 部分/有缺口 | P2 · 结构登记含规划；任意体单元邻接/容差规范化未因有BRep而完成 |
 | D07 · `rcmg-spatial` | [稀疏brick、窄带与固定叶SVO](../../crates/rcmg-spatial/src/sparse_voxel) | 实现存在 | P2 · 存储/采样存在；不等于模型到SDF或自适应平衡网格 |
 | D08 · `rcmg-mesh` | [渐进/可编辑多分辨率网格](../../crates/rcmg-mesh/src/structure.rs) | 部分/有缺口 | P2 · QEM和渲染LOD已有，但渐进编辑及细分patch/crease结构未齐 |
-| D09 · `rcmg-spatial` | [PCA/ICP等真实消费者使用索引](../../crates/rcmg-ai/src/pointcloud/normal/neighborhood.rs) | 部分/有缺口 | P1 · KD/BVH已有，消费者仍见全扫/排序；不能重写索引代替接入 |
+| D09 · `rcmg-spatial` | [PCA/ICP等真实消费者使用索引](../../crates/rcmg-algo/src/pointcloud/normal/neighborhood.rs) | 部分/有缺口 | P1 · KD/BVH已有，消费者仍见全扫/排序；不能重写索引代替接入 |
 
 </div>
 
@@ -156,7 +155,7 @@ P0是下阶段算法修复顺序，本轮不靠修掉少量错误冒充全面补
 | M07 · `rcmg-mesh` | [各向同性/各向异性重网格化](../../crates/rcmg-algo/src/lib.rs) | 未定位公共实现 | P2 · 重网格化目前见于说明或相近名字，未定位公共算法正文 |
 | M08 · `rcmg-mesh` | [ARAP、双调和与约束形变](../../crates/rcmg-mesh/src/lib.rs) | 未定位公共实现 | P2 · 未定位；骨骼动画/双四元数和局部TRS不是几何形变求解器 |
 | M09 · `rcmg-geometry` | [广义/快速绕数与三角汤内外](../../crates/rcmg-geometry/src/winding.rs) | 未定位公共实现 | P2 · 平面绕数/闭实体判定已有；未定位广义三角汤/点云快速绕数核 |
-| M10 · `rcmg-mesh` | [Poisson/滚球与点云表面重建](../../crates/rcmg-ai/src/pointcloud/mod.rs) | 未定位公共实现 | P2 · PCA/ICP/神经占用MC存在，不等于Poisson或BPA重建 |
+| M10 · `rcmg-mesh` | [Poisson/滚球与点云表面重建](../../crates/rcmg-algo/src/pointcloud/mod.rs) | 未定位公共实现 | P2 · PCA/ICP/神经占用MC存在，不等于Poisson或BPA重建 |
 | M11 · `rcmg-topo` | [Mesh自交、缝合与流形修复](../../crates/rcmg-topo/src/exact_validation) | 部分/有缺口 | P1 · 有检查/局部清理，旧验证器与全修复不完备；不得把名称当可靠认证 |
 | M12 · `rcmg-algo` | [网格布尔](../../crates/rcmg-algo/src/boolean) | 部分/有缺口 | P1 · 四运算存在，闭合/流形准入及另一旧BSP入口不齐；与CAD精确事务分开验 |
 
@@ -221,9 +220,9 @@ P0是下阶段算法修复顺序，本轮不靠修掉少量错误冒充全面补
 
 | 编号 / Owner | 能力与原入口 | 状态 | 缺口、边界及顺序 |
 | --- | --- | --- | --- |
-| P01 · `rcmg-ai` | [PCA法向和ICP配准](../../crates/rcmg-ai/src/pointcloud/normal) | 实现存在 | P1 · 实际数学存在；邻域/对应搜索效率与全局配准另列 |
-| P02 · `rcmg-ai` | [点云滤波、聚类与全局配准](../../crates/rcmg-ai/src/pointcloud) | 部分/有缺口 | P2 · PCA/ICP/采样和Autonomous欧氏聚类存在；GroundSegmentation实际仅高度阈值，未定位完整RANSAC/DBSCAN/FPFH/全局多路配准公共链 |
-| P03 · `rcmg-game` | [均匀、体素、Poisson与蓝噪声采样](../../crates/rcmg-ai/src/pointcloud/sampling.rs) | 实现存在 | P2 · 算法存在且多域；分布品质/尺度/不同合同和重复实现继续审计 |
+| P01 · `rcmg-algo` | [PCA法向和ICP配准](../../crates/rcmg-algo/src/pointcloud/normal) | 实现存在 | P1 · PCA/采样原f32合同归集Algo；ICP原生f32/f64、准备VP索引、门限/容量/真实停止和矩阵RMS。全局配准、完整性能/绑定不因局部ICP完成。 |
+| P02 · `rcmg-algo` | [点云滤波、聚类与全局配准](../../crates/rcmg-algo/src/pointcloud) | 部分/有缺口 | P2 · PCA/ICP/采样和Autonomous欧氏聚类存在；GroundSegmentation实际仅高度阈值，未定位完整RANSAC/DBSCAN/FPFH/全局多路配准公共链 |
+| P03 · `rcmg-game` | [均匀、体素、Poisson与蓝噪声采样](../../crates/rcmg-algo/src/pointcloud/sampling.rs) | 实现存在 | P2 · 算法存在且多域；分布品质/尺度/不同合同和重复实现继续审计 |
 | P04 · `rcmg-stats` | [真实Sobol低差异序列](../../crates/rcmg-stats/src/sobol.rs) | 实现存在 | P0 · 真实二维32位Sobol及数字XOR移位、f64输出/2^32耗尽已本地验收，Game冒名Halton入口删除、原Halton保留；非Owen扰乱，非任意维实现。公开发行另验。 |
 | P05 · `rcmg-game` | [噪声与纹理场批处理](../../crates/rcmg-game/src/noise_texture.rs) | 实现存在 | P2 · 真实噪声/纹理输出已归集；瓦片拼接与频谱/统计品质分项测 |
 
@@ -243,8 +242,8 @@ P0是下阶段算法修复顺序，本轮不靠修掉少量错误冒充全面补
 | S04 · `rcmg-physics` | [SPH、软体、车辆与破坏](../../crates/rcmg-physics/src/lib.rs) | 部分/有缺口 | P2 · Xor有SPH核、质点软体/布料绳索、车辆与破坏实现，尚未作为RCMG规范后端归集并等价验收 |
 | S05 · `rcmg-physics` | [FEM/PDE与体积材料求解](../../crates/rcmg-physics/src/lib.rs) | 未定位公共实现 | P3 · 未定位通用有限元装配/边界条件/材料本构/体网格闭环；Tensor和ODE不等于FEM |
 | S06 · `rcmg-robot` | [机器人运动学/IK与RRT规划](../../crates/rcmg-robot/src/kinematics.rs) | 部分/有缺口 | P2 · 有原接口，复杂关节/约束/碰撞耦合与性能继续核验 |
-| S07 · `rcmg-autonomous` | [SLAM、定位控制与规划完整度](../../crates/rcmg-autonomous/src/lib.rs) | 部分/有缺口 | P3 · OccupancyGrid/控制等真实存在，但Pose只平移，NDT与另一ICP保占位，里程计只累加位移；不是完整SLAM |
-| S08 · `rcmg-ai` | [占位NDT/另一ICP与位姿应用](../../crates/rcmg-autonomous/src/localization.rs) | 占位计算 | P0 · NdtMatcher::align未读点云直接返回initial_guess；IcpMatcher未算变换；Pose::transform_point忽略旋转。与AI原真实ICP分开，禁止登记为NDT/ICP已实现 |
+| S07 · `rcmg-autonomous` | [SLAM、定位控制与规划完整度](../../crates/rcmg-autonomous/src/lib.rs) | 部分/有缺口 | P3 · OccupancyGrid/控制等存在；Pose/里程计已真实复合刚体旋转，ICP/NDT归集Algo；完整SLAM、地面RANSAC和部分控制仍未完成。 |
+| S08 · `rcmg-algo` | [局部NDT/ICP与定位姿态应用](../../crates/rcmg-algo/src/pointcloud/icp) | 部分/有缺口 | P0 · 旧返回初值占位已删除；Algo唯一ICP和真实高斯NDT复用Spatial/SVD/Optim，Autonomous只保最小配置适配及完整刚体Pose/里程计。局部解、27邻格分段目标、有限输入；全局SLAM/生产性能/正式绑定未完成。 |
 
 </div>
 
@@ -261,6 +260,18 @@ P0是下阶段算法修复顺序，本轮不靠修掉少量错误冒充全面补
 | X03 · `rcmg-ffi` | [Rust/WASM/Python/TS绑定与示例覆盖](../../crates/rcmg-ffi/src/lib.rs) | 部分/有缺口 | P1 · Rust/实际WASM与TS已有；119Showcase/136目录条目不是几百种算法逐项绑定/验证 |
 | X04 · `rcmg-geometry` | [建模/拾取/框选的真实消费路径](../../crates/rcmg-geometry/src/ray_query) | 部分/有缺口 | P1 · 同一数学Owner需要产品Controller实际调用；资源参考查询不自动关闭普通CPU选择缺口 |
 | X05 · `rcmg-ffi` | [逐算法强类型TS/脚本API](../../crates/rcmg-ffi/src/javascript) | 部分/有缺口 | P2 · 已有部分强类型FFI及runExample JSON入口；后者不是每个算法的TS Input/Result类型覆盖 |
+
+</div>
+
+</details>
+
+<details><summary>数值与优化 · 1项</summary>
+
+<div class="rcmg-audit-table">
+
+| 编号 / Owner | 能力与原入口 | 状态 | 缺口、边界及顺序 |
+| --- | --- | --- | --- |
+| N20 · `rcmg-ai` | [神经前向、可微与隐式表示](../../crates/rcmg-ai/src/neural) | 部分/有缺口 | P2 · 点云归集Algo后显式保留AI实际能力：MLP前向、SDF/占用结构与可微入口。MLPLayer zip维度不检查、训练/形状合同/性能未完整验收；不是通用深度学习训练引擎。 |
 
 </div>
 
@@ -372,7 +383,7 @@ P0是下阶段算法修复顺序，本轮不靠修掉少量错误冒充全面补
 
 <details><summary>离散算子、网格处理与重建 · mesh-processing</summary>
 
-**职责**：Mesh规范网格/离散算子；Linalg求解；Topo边界验证；AI点云适配
+**职责**：Mesh规范网格/离散算子；Linalg求解；Topo边界验证；Algo点云适配
 
 **原数据与必要扩展**：复用IndexedTriangleMesh、IndexedPolygonMesh、HalfedgeMesh、VertexNeighborhoods及属性结构；先在原类型扩展必要f64/借用能力，不保Algo第二网格模型
 
@@ -432,7 +443,7 @@ P0是下阶段算法修复顺序，本轮不靠修掉少量错误冒充全面补
 
 <details><summary>点云、配准、采样和过程场 · pointcloud-procedural</summary>
 
-**职责**：AI点云通用计算；Game过程场/专有策略；Spatial邻域；Stats随机序列
+**职责**：Algo点云通用计算；Game过程场/专有策略；Spatial邻域；Stats随机序列
 
 **原数据与必要扩展**：复用XYZ点片、原PCA/ICP报告、源点索引、Core刚体变换；Autonomous重复Pose/ICP须适配原数值/配准Owner
 
@@ -519,6 +530,7 @@ P0是下阶段算法修复顺序，本轮不靠修掉少量错误冒充全面补
 - [Dual Marching Cubes](https://doi.org/10.1109/VISUAL.2004.28)：Nielson 2004，DOI核对；出版页机器人检查，未完整读取该页正文。
 - [iOverlay official source](https://github.com/iShape-Rust/iOverlay/tree/88895f195236a07a501cc6ef0e5abf67e4dc6c7d)：9.2.1 / 88895f195236a07a501cc6ef0e5abf67e4dc6c7d。
 - [Clipper2 official offset source](https://github.com/AngusJohnson/Clipper2/blob/21ebba05db8894f0c7217ad35ea518080f324946/CPP/Clipper2Lib/src/clipper.offset.cpp)：2.0.1 / 21ebba05db8894f0c7217ad35ea518080f324946。
+- [PCL Normal Distributions Transform](https://github.com/PointCloudLibrary/pcl/blob/3346843ea6b97697a1577293aa9cdf236b5c7ffb/registration/include/pcl/registration/impl/ndt.hpp)：1.15.1 / 3346843ea6b97697a1577293aa9cdf236b5c7ffb。
 
 ## English reading note
 

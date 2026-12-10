@@ -82,4 +82,5 @@ pub const CAPABILITY_BOUNDARIES: &[CapabilityBoundary] = &[
     owns(Capability::AutonomousDomain, "rcmg-autonomous", "domain::autonomous"),
     owns(Capability::GpuBackend, "rcmg-gpu", "platform::gpu"),
     owns(Capability::ForeignFunctionInterface, "rcmg-ffi", "platform::ffi"),
+    owns(Capability::PointCloudAlgorithms, "rcmg-algo", "algorithmic::generic::pointcloud"),
 ];

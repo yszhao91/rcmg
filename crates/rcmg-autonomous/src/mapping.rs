@@ -2,7 +2,7 @@
 //!
 //! 提供高精地图、栅格地图等数据结构。
 
-use alloc::vec::Vec;
+use alloc::{vec, vec::Vec};
 use rcmg_core::XYZ;
 
 /// 车道线类型

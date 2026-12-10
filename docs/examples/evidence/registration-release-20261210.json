@@ -1,0 +1,61 @@
+{
+  "schema": "rcmg-pointcloud-release-slice/1",
+  "scope": "S08 bounded local registration and pose, not whole Release",
+  "status": "bounded_local_passed",
+  "owners": {
+    "pointcloud": "rcmg-algo",
+    "normalization": "rcmg-core",
+    "pose_odometry": "rcmg-autonomous"
+  },
+  "precision": "ICP native f32/f64; NDT f64; PCA/sampling original f32",
+  "normalization": "Core Quat::try_normalize; finite nonzero including subnormals and maximum components",
+  "affected_native": {
+    "passed": 233,
+    "preexisting_ignored": 1
+  },
+  "quaternion_tests": 34,
+  "root_contracts": 8,
+  "node_tests": 36,
+  "native_wasm": {
+    "cases": 133,
+    "presets": 308,
+    "generated_inputs": 1064
+  },
+  "new_demo": {
+    "cases": 3,
+    "presets": 15,
+    "single_scenario_pages": 15
+  },
+  "browser": {
+    "presets": 15,
+    "generated_inputs": 15,
+    "copied_JS": 15,
+    "strict_TS": 15,
+    "errors": 0,
+    "final_quaternion_snapshot": "passed"
+  },
+  "references": [
+    {
+      "project": "PCL",
+      "version": "1.15.1",
+      "commit": "3346843ea6b97697a1577293aa9cdf236b5c7ffb",
+      "license": "BSD-3-Clause",
+      "reuse": "equations and stability strategy, no PCL runtime or optimizer copied"
+    },
+    {
+      "project": "Open3D",
+      "version": "0.19.0",
+      "reuse": "local ICP evaluation contract"
+    }
+  ],
+  "limitations": [
+    "local method, not global pose/SLAM certificate",
+    "NDT 27-neighbor active set is piecewise smooth; response is not probability or a distance",
+    "PCA/sampling are not converted wholesale to f64",
+    "No production benchmark, long-tail or peak-memory certification",
+    "Formal generic JavaScript binding not delivered by showcase",
+    "crates.io/npm and first Release remain incomplete"
+  ],
+  "public_CI_Pages": "pending",
+  "source_contract": "预览算法消费者与正式绑定分开；公开CI/Pages、性能及Release门仍未完成"
+}

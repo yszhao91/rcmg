@@ -161,6 +161,8 @@ pub enum Capability {
     GpuBackend,
     /// 外部语言 ABI。
     ForeignFunctionInterface,
+    /// 通用点云采样、法线与局部配准；不属于AI领域专有计算。
+    PointCloudAlgorithms,
 }
 
 /// 能力的唯一 owner 与规范访问路径。

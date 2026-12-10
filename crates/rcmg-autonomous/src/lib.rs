@@ -5,7 +5,7 @@
 //! ## 模块结构
 //!
 //! - `perception`: 感知模块（点云分割、目标检测、地面检测）
-//! - `localization`: 位姿数据；NDT/ICP 的 align 当前不更新位姿，无完整 SLAM
+//! - `localization`: 完整刚体姿态/里程计；ICP/NDT直接调用Algo Owner，无完整SLAM
 //! - `planning`: 规划模块（路径搜索、轨迹规划）
 //! - `control`: PID、纯跟踪、Stanley；LQR 名称下为比例反馈，无 MPC
 //! - `mapping`: 地图模块（高精地图、占用栅格）

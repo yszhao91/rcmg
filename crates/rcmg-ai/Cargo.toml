@@ -1,5 +1,5 @@
 # 由 Xor 单一源码导出；请在源仓库修改。
-"package" = { "name" = "rcmg-ai", "version" = "0.1.0", "edition" = "2024", "license" = "MIT OR Apache-2.0", "authors" = ["RCMG Contributors"], "rust-version" = "1.94", "description" = "AI 计算适配层 - 点云处理、可微分几何、神经几何", "repository" = "https://github.com/yszhao91/rcmg", "homepage" = "https://github.com/yszhao91/rcmg", "documentation" = "https://docs.rs/rcmg-ai" }
-"dependencies" = { "rcmg-core" = { "version" = "0.1.0", "path" = "../rcmg-core" }, "rcmg-traits" = { "version" = "0.1.0", "path" = "../rcmg-traits" }, "rcmg-linalg" = { "version" = "0.1.0", "path" = "../rcmg-linalg" }, "rcmg-tensor" = { "version" = "0.1.0", "path" = "../rcmg-tensor" }, "rcmg-mesh" = { "version" = "0.1.0", "path" = "../rcmg-mesh" } }
+"package" = { "name" = "rcmg-ai", "version" = "0.1.0", "edition" = "2024", "license" = "MIT OR Apache-2.0", "authors" = ["RCMG Contributors"], "rust-version" = "1.94", "description" = "可微计算与神经几何；通用点云由rcmg-algo负责", "repository" = "https://github.com/yszhao91/rcmg", "homepage" = "https://github.com/yszhao91/rcmg", "documentation" = "https://docs.rs/rcmg-ai" }
+"dependencies" = { "rcmg-core" = { "version" = "0.1.0", "path" = "../rcmg-core" }, "rcmg-mesh" = { "version" = "0.1.0", "path" = "../rcmg-mesh" } }
 "dev-dependencies" = { "approx" = { "version" = "0.5" } }
 "features" = { "default" = ["std"], "std" = [], "pytorch" = [] }

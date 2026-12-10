@@ -1,3 +1,4 @@
+import {assertRegistration} from './registration-oracle.mjs';
 import {assertGjk} from './gjk-oracle.mjs';
 import {assertEuler} from './euler-oracle.mjs';
 import {assertAdaptive} from './adaptive-oracle.mjs';
@@ -44,6 +45,7 @@ try {
       if(id.startsWith('topo-'))assertEuler(actual,input,id);
       if(id==='adaptive-integration')assertAdaptive(actual,input);
     if(id.startsWith('gjk-'))assertGjk(actual,input);
+    if(id.startsWith('registration-')||id==='odometry-rigid')assertRegistration(actual,input,id);
       if(id==='sobol-2d')assertSobol(actual,input);
       record.summary = actual.summary; record.status = 'passed';
       if(id==='inner-boundary-assignment') {
