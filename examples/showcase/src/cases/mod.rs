@@ -7,6 +7,7 @@ mod domains;
 mod exact_boolean;
 mod geometric;
 mod geometry;
+mod gjk_proximity;
 mod inner_boundary;
 mod interval_midpoint;
 mod modeling;

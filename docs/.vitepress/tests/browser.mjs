@@ -1,4 +1,5 @@
 import {checkEuler} from './browser_euler.mjs';
+import {checkGjk} from './browser_gjk.mjs';
 import {checkInterface} from './browser_interface.mjs';
 import {checkIndependent} from './browser_independent.mjs';
 import {checkCylinderSeam} from './browser_seam.mjs';
@@ -23,9 +24,13 @@ import { checkPolygonOffset } from './browser_offset.mjs';
 
 const args = {};
 for (let i = 2; i < process.argv.length; i += 2) args[process.argv[i].replace(/^--/, '')] = process.argv[i + 1];
+// 公网传输预算独立于算法/交互预算；不能用慢速下载冒充算法耗时。
+const httpTimeout = Number(args['http-timeout-ms'] || 120000);
+if(!Number.isInteger(httpTimeout)||httpTimeout<1000||httpTimeout>600000)throw new Error('HTTP timeout outside [1000,600000] ms');
 for (const key of ['playwright', 'browser', 'evidence']) if (!args[key]) throw new Error(`必须提供 --${key}`);
 const output = resolve(args.evidence);
 await mkdir(output, { recursive: true });
+await writeFile(resolve(output,'browser_gjk.mjs'),await readFile(new URL('./browser_gjk.mjs',import.meta.url)));
 await writeFile(resolve(output,'runner.mjs'),await readFile(fileURLToPath(import.meta.url)));
 await writeFile(resolve(output,'browser_showcase.mjs'),await readFile(new URL('./browser_showcase.mjs',import.meta.url)));
 await writeFile(resolve(output,'browser_geometry.mjs'),await readFile(new URL('./browser_geometry.mjs',import.meta.url)));
@@ -69,7 +74,7 @@ for (const path of ['index.html', 'labs.html', 'catalog.html', 'docs/examples/ca
   const bytes = await readFile(resolve(directory, path));
   const sha256 = createHash('sha256').update(bytes).digest('hex');
   if (args.url) {
-    const response = await page.request.get(url + path + `?verify=${Date.now()}`,{timeout:120000});
+    const response = await page.request.get(url + path + `?verify=${Date.now()}`,{timeout:httpTimeout});
     assert.equal(response.status(), 200, path);
     assert.equal(createHash('sha256').update(await response.body()).digest('hex'), sha256, `Published bytes differ: ${path}`);
   }
@@ -97,9 +102,10 @@ async function pixels(lab) {
 }
 async function returned(lab) { await page.waitForFunction(id =>
   document.querySelector(`[data-lab="${id}"]`)?.dataset.state === 'returned'
-    && document.querySelector(`[data-lab="${id}"]`)?.getAttribute('aria-busy') === 'false', await lab.getAttribute('data-lab')); await lab.getByRole('tab',{name:'预览 / Preview',exact:true}).click();await lab.locator('.rcmg-visual[data-preview-state=ready]').waitFor(); }
+    && document.querySelector(`[data-lab="${id}"]`)?.getAttribute('aria-busy') === 'false', await lab.getAttribute('data-lab'),{timeout:args.url?httpTimeout:30000}); await lab.getByRole('tab',{name:'预览 / Preview',exact:true}).click();await lab.locator('.rcmg-visual[data-preview-state=ready]').waitFor(); }
 try {
-  if(args.checks==='euler') {await checkEuler({page,url,run,returned,pixels,output});}
+  if(args.checks==='gjk') {await checkGjk({page,url,run,returned,pixels,output});}
+  else if(args.checks==='euler') {await checkEuler({page,url,run,returned,pixels,output});}
   else if(args.checks==='adaptive') {await checkAdaptive({page,url,run,returned,output});}
   else if(args.checks==='sobol') {await checkSobol({page,url,run,returned,pixels,output});}
   else if(args.checks==='hydration') {await checkHydrationNavigation({page,url,run,returned});}

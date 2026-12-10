@@ -3,7 +3,7 @@
 核对日期：2026-12-07。本轮 108 个检查项，覆盖27个Owner、10类问题。
 
 **本页是审计与设计快照，不是新算法交付。** 实现、测试、性能、绑定、演示和产品集成分开认定。
-2026-12-10首个Release八道门：P04/N11双端有限签收，B03本地有限验收、公开接续；不以实现存在签生产/全库成熟。
+2026-12-10首个Release八道门：P04/N11/B03双端有限签收；S01 GJK及独立demo本地通过、公开接续。不以实现/测试数签全库成熟。
 本清单不是全行业所有算法的穷尽证明，也不是函数数、强制新增算法数或完成率。原31项及cga.js逐方法对照与此交叠，不能相加。
 
 | 源码状态 | 检查项 | 含义 |
@@ -41,7 +41,7 @@ python tools/mainstream_audit.py --check
 - **N11 数值积分与误差/预算终止**：自适应Simpson唯一Owner为Calculus，误差/求值/深度/舍入/回调错误显式Result；Curve弧长删除忽略容差副本并直接消费。误差为启发式估计，非严格证书；其它固定步长积分的退化输入/预算合同未在本节点收口，家族仍partial。
 - **B03 旧Euler删除/合并真实修改**：派生BRep的三处假成功已替换为真实有界原子删除/合并，构造和拆边同步关联、外环/孔环；显式错误、完整稠密映射和孔Euler特征。精确作者BRepTopology仍独立，旧Shell/Solid测度精度等未随此完成。
 - **P04 真实Sobol低差异序列**：真实二维32位Sobol及数字XOR移位、f64输出/2^32耗尽已本地验收，Game冒名Halton入口删除、原Halton保留；非Owen扰乱，非任意维实现。公开发行另验。
-- **S01 GJK/EPA/SAT与支撑映射**：GJK固定32轮耗尽返回false，未解决与不相交混淆；不等于数学核不存在
+- **S01 GJK/EPA/SAT与支撑映射**：GJK固定32轮假无交已替换为米制容差/显式预算三态；静态四点工作集复用Core范数、Geometry最近点及认证符号。内置f32作者/f64相对工作，EPA种子/终止、原生f64形状/严格距离证书及性能仍另验；整族保持partial。
 - **S08 占位NDT/另一ICP与位姿应用**：NdtMatcher::align未读点云直接返回initial_guess；IcpMatcher未算变换；Pose::transform_point忽略旋转。与AI原真实ICP分开，禁止登记为NDT/ICP已实现
 
 P0是下阶段算法修复顺序，本轮不靠修掉少量错误冒充全面补齐。
@@ -237,7 +237,7 @@ P0是下阶段算法修复顺序，本轮不靠修掉少量错误冒充全面补
 
 | 编号 / Owner | 能力与原入口 | 状态 | 缺口、边界及顺序 |
 | --- | --- | --- | --- |
-| S01 · `rcmg-collision` | [GJK/EPA/SAT与支撑映射](../../crates/rcmg-collision/src/gjk.rs) | 部分/有缺口 | P0 · GJK固定32轮耗尽返回false，未解决与不相交混淆；不等于数学核不存在 |
+| S01 · `rcmg-collision` | [GJK/EPA/SAT与支撑映射](../../crates/rcmg-collision/src/gjk.rs) | 部分/有缺口 | P0 · GJK固定32轮假无交已替换为米制容差/显式预算三态；静态四点工作集复用Core范数、Geometry最近点及认证符号。内置f32作者/f64相对工作，EPA种子/终止、原生f64形状/严格距离证书及性能仍另验；整族保持partial。 |
 | S02 · `rcmg-collision` | [CCD、接触流形与可失败查询](../../crates/rcmg-collision/src/ccd.rs) | 部分/有缺口 | P1 · 有有限形状实现；旋转/一般凸体/退化/预算和一致结果合同未整体完成 |
 | S03 · `rcmg-physics` | [RCMG自有物理世界](../../crates/rcmg-physics/src/world.rs) | 部分/有缺口 | P1 · 规范数据和部分积分/约束存在，自动碰撞仍单位球/简化地面；Xor生产仍Rapier |
 | S04 · `rcmg-physics` | [SPH、软体、车辆与破坏](../../crates/rcmg-physics/src/lib.rs) | 部分/有缺口 | P2 · Xor有SPH核、质点软体/布料绳索、车辆与破坏实现，尚未作为RCMG规范后端归集并等价验收 |

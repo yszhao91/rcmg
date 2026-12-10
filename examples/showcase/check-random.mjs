@@ -1,3 +1,4 @@
+import {assertGjk} from './gjk-oracle.mjs';
 import {assertEuler} from './euler-oracle.mjs';
 import {assertAdaptive} from './adaptive-oracle.mjs';
 import {assertSobol} from './sobol-oracle.mjs';
@@ -42,6 +43,7 @@ try {
       if(id==='interval-midpoint')assertMidpoint(actual,input);
       if(id.startsWith('topo-'))assertEuler(actual,input,id);
       if(id==='adaptive-integration')assertAdaptive(actual,input);
+    if(id.startsWith('gjk-'))assertGjk(actual,input);
       if(id==='sobol-2d')assertSobol(actual,input);
       record.summary = actual.summary; record.status = 'passed';
       if(id==='inner-boundary-assignment') {

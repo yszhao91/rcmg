@@ -4,11 +4,11 @@
   "scope": "主流能力合同反向审查，不是每一公开函数等价性或全行业穷尽证明",
   "implementation_phase": "审计/11组合同基线保留；G09/G10按本文件后续有限实现和验收更新，不把实现存在当生产/性能成熟。",
   "execution_policy": {
-    "current": "2026-12-10首个Release八道门：P04/N11双端有限签收，B03本地有限验收、公开接续；不以实现存在签生产/全库成熟。",
+    "current": "2026-12-10首个Release八道门：P04/N11/B03双端有限签收；S01 GJK及独立demo本地通过、公开接续。不以实现/测试数签全库成熟。",
     "delivery": "每节点分别记录Owner、规范数据、真实消费者、独立oracle、native/WASM、复杂输入/预设/随机种子、复制代码及性能；Git/CI/Pages/注册包分开签收",
     "p0": "产品非预期错误优先；相关P0优先修复，不把无关P0全量清理作为高收益功能的前置",
     "reuse": "优先直接吸收成熟开源实现：固定源码/版本，保规范原类型与唯一Owner，来源许可、退化域、性能差分和同源demo同节点验证。",
-    "next_node": "B03封存并公开验证时继续S01 GJK未知状态，随后S08配准与Halton非法域；API/f64-AD/性能/平台/注册发行各门继续开放。"
+    "next_node": "S01固定节点公开验证时接续S08配准占位和Halton非法域；API、f64/AD、性能、平台及注册发行七门继续开放。"
   },
   "source_snapshot": "原108项审计基线为Xor97a8506；G09/G10按后续真实源码/节点原件更新，不反写历史基线计数。",
   "source_file_search_count": 11697,
@@ -2824,7 +2824,7 @@
         }
       ],
       "findings": "派生BRep的三处假成功已替换为真实有界原子删除/合并，构造和拆边同步关联、外环/孔环；显式错误、完整稠密映射和孔Euler特征。精确作者BRepTopology仍独立，旧Shell/Solid测度精度等未随此完成。",
-      "implementation_verification": "bounded_derived_euler_owner_and_real_consumers_locally_verified; public_snapshot_CI_pending",
+      "implementation_verification": "bounded_derived_euler_public_d5b6a0b; three_CI_1460_site_files_4_API_pages_8_browser_JS_TS",
       "native": "358_unit_11_independent_edit_2_owner_16_CAD_1_showcase_consumer; strict_no_default_and_Xor_check",
       "wasm": "128_cases_283_presets_1024_generated_native_wasm_consistent; new_8_browser_JS_TS",
       "performance": "fixed_dev_ABBA_18_samples_each; 10000 vertices median 7.91875->6.46695 ms; no production/peak-memory claim",
@@ -4002,15 +4002,17 @@
           "path": "crates/rcmg-collision/src/sat.rs"
         }
       ],
-      "findings": "GJK固定32轮耗尽返回false，未解决与不相交混淆；不等于数学核不存在",
-      "implementation_verification": "source_contract_review_only",
-      "native": "not_rerun_in_this_audit",
-      "wasm": "not_rerun_in_this_audit",
+      "findings": "GJK固定32轮假无交已替换为米制容差/显式预算三态；静态四点工作集复用Core范数、Geometry最近点及认证符号。内置f32作者/f64相对工作，EPA种子/终止、原生f64形状/严格距离证书及性能仍另验；整族保持partial。",
+      "implementation_verification": "bounded_gjk_local_verified; public_CI_Pages_pending",
+      "native": "85_unit_6_independent_contracts_1_showcase_consumer_and_root_example; strict_clippy",
+      "wasm": "130_cases_293_presets_1040_generated_native_wasm; new_10_browser_JS_TS",
       "performance": "not_certified_by_presence",
       "demo_ids": [
-        "showcase-sat-collision"
+        "showcase-sat-collision",
+        "showcase-gjk-spheres",
+        "showcase-gjk-boxes"
       ],
-      "binding": "not_implied_by_module_or_demo",
+      "binding": "Rust_API_and_showcase_WASM; formal_JS_separate",
       "owner_status": "existing_or_proposed_with_existing_capability_family",
       "required_backends": "semantic_capability; alternative paper backends are not all mandatory",
       "acceptance": [

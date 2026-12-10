@@ -2,6 +2,12 @@
 import {constraintObservations} from './constraint_guides.mjs';
 const guide = (question, observe, experiment) => ({ question, observe, experiment });
 const specific = {
+  'gjk-spheres':guide('两个球体是接近、分离还是尚未判定？ / GJK spheres',
+    '蓝球固定，红球移动；圆线只是球面大圆，不是GJK输入网格。status明确区分separated、within_tolerance和unresolved，解析球距只作独立核对。',
+    '移动X/Y/Z或修改球半径；把查询预算设为0或1，观察未决不能当作不相交。接近容差不等于穿透深度。'),
+  'gjk-boxes':guide('面、边、角接触和扁平盒怎样区分？ / GJK boxes',
+    '蓝盒固定，红盒移动，显示十二条真实棱线；平面退化合法。回执保留原盒范围、解析间隙、次数与未决原因。',
+    '分别打开面接触、边接触、角接触和扁平盒，再修改三轴偏移、尺寸和厚度比例。预算不足不会显示为分离。'),
   'topo-delete-leaf':guide('悬枝删除是否真的移除了点和边？ / Leaf removal',
     '蓝色是操作前，绿色是操作后；红点与V编号来自原顶点表。切换步骤观察悬枝消失，原回执包含完整旧新索引映射。',
     '调整宽高或按种子生成；max_entries不足时明确拒绝，原模型不变。派生环图编辑不是精确CAD曲面证书。'),
@@ -111,6 +117,14 @@ Object.assign(names,{midpoint:'中点 / Midpoint',inside:'位于区间内 / Insi
   output_vertices:'结果点 / Output vertices',work_units:'工作数 / Work',operation:'操作 / Operation',fill_rule:'填充规则 / Fill rule'});
 export function resultFacts(summary) {
   if (!summary) return [];
+  if(typeof summary.analytic_within_tolerance==='boolean'&&['sphere','aabb'].includes(summary.shapes?.kind)){
+    const state={separated:'分离 / Separated',within_tolerance:'容差内 / Within tolerance',unresolved:'尚未判定 / Unresolved'};
+    const reason={IterationLimit:'预算耗尽 / Budget exhausted',Stalled:'数值停滞 / Stalled',NumericRange:'数值域未决 / Numeric range'};
+    return [{label:'接近状态 / Proximity',value:state[summary.status]},
+      {label:'解析间隙 m / Analytic gap',value:Number(summary.analytic_gap_m.toPrecision(6))},
+      {label:'支撑查询次数 / Support queries',value:summary.iterations},
+      ...(summary.stop_reason?[{label:'未决原因 / Stop reason',value:reason[summary.stop_reason]}]:[])];
+  }
   if(summary.precision==='native f64' && summary.f32_comparison)return [
     {label:'曲线族 / Curve',value:summary.family},
     {label:'尺寸 m / Size',value:summary.scale_m},

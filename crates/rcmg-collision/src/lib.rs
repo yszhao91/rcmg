@@ -31,6 +31,6 @@ pub use contact_manifold::{
     ContactManifold, ContactPoint, aabb_aabb_manifold, sphere_sphere_manifold,
 };
 pub use epa::{EPA, PenetrationInfo};
-pub use gjk::{GJK, SupportFunction};
+pub use gjk::{GJK, GjkError, GjkOptions, GjkReport, GjkStatus, GjkStopReason, SupportFunction};
 pub use sat::{Polygon2D, Rectangle, SAT, SATResult};
 pub use triangle::{TriangleIntersection, triangle_triangle_intersect};

@@ -136,5 +136,36 @@
       "includes internal draft/maps/adjacency; excludes fixture setup and external sample clone",
       "not CAD-wide performance, release build, or peak-memory certification"
     ]
+  },
+  "publication": {
+    "public_commit": "d5b6a0b949daaaca185c6f7cfa500ad45c2ebc11",
+    "ci": [
+      {
+        "id": 48557976644,
+        "url": "https://github.com/yszhao91/rcmg/actions/runs/48557976644",
+        "conclusion": "success"
+      },
+      {
+        "id": 48557976555,
+        "url": "https://github.com/yszhao91/rcmg/actions/runs/48557976555",
+        "conclusion": "success"
+      },
+      {
+        "id": 48557976702,
+        "url": "https://github.com/yszhao91/rcmg/actions/runs/48557976702",
+        "conclusion": "success"
+      }
+    ],
+    "online_site_files_same_CI": 1460,
+    "additional_compiler_api_pages_same_CI": 4,
+    "browser": {
+      "presets": 8,
+      "generated": 8,
+      "copied_js": 8,
+      "copied_strict_ts": 8,
+      "real_before_after_steps": true,
+      "visible_fit_path": true,
+      "errors": 0
+    }
   }
 }

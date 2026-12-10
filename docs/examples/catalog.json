@@ -440,7 +440,9 @@
       "algorithm_entrypoints": "GJK / SAT / EPA / ccd / broadphase / contact_manifold",
       "example_ids": [
         "collision_detection",
-        "showcase-sat-collision"
+        "showcase-sat-collision",
+        "showcase-gjk-spheres",
+        "showcase-gjk-boxes"
       ],
       "gap": "仅所列入口的有限合同；源码/原生/WASM/网页验收分别记录，不表示该库全部算法已展示。",
       "scope": "代表性公开入口导航，不是逐函数能力认证或完整性声明"
@@ -761,9 +763,14 @@
       "visual_url": null,
       "checks": {
         "rust_native": {
-          "status": "not_verified",
-          "evidence": [],
-          "scope": "本目录尚未登记该示例在此阶段的真实验收"
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/gjk-release-20261210.json"
+            }
+          ],
+          "scope": "S01按实际新GJK三态与SAT有限输入运行Root原生示例；不是完整碰撞生产签收。"
         },
         "wasm_compile": {
           "status": "not_verified",
@@ -789,11 +796,11 @@
           "status": "passed",
           "evidence": [
             {
-              "root": "xor",
-              "path": "process/reviews/evidence/open-source-2026-12-02/rcmg-examples-native-check.log"
+              "root": "rcmg",
+              "path": "docs/examples/evidence/gjk-release-20261210.json"
             }
           ],
-          "scope": "根包六个 --examples 的默认 features check；不是当前建议最小 features 组合运行验收"
+          "scope": "S01按实际新GJK三态与SAT有限输入运行Root原生示例；不是完整碰撞生产签收。"
         }
       },
       "description": "GJK 球体、AABB 与多边形 SAT 静态查询；输出布尔和穿透深度，不代表完整碰撞场景。",
@@ -23261,9 +23268,14 @@
           "scope": "B03有限本地Owner/消费者/native-WASM/真实交互通过；不是全Topo成熟或正式注册发行"
         },
         "pages_online": {
-          "status": "not_verified",
-          "evidence": [],
-          "scope": "B03候选，尚未签收"
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/euler-release-20261210.json"
+            }
+          ],
+          "scope": "公开d5b6a0b三CI与1460文件+4API页同CI；八情形/八JS/八TS有限签收，不等于精确CAD或正式注册发行。"
         }
       },
       "description": "调用派生BRep真实编辑；前后帧、原始邻接和旧新映射来自Rust，同步验证失败不修改来源。",
@@ -23379,9 +23391,14 @@
           "scope": "B03有限本地Owner/消费者/native-WASM/真实交互通过；不是全Topo成熟或正式注册发行"
         },
         "pages_online": {
-          "status": "not_verified",
-          "evidence": [],
-          "scope": "B03候选，尚未签收"
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/euler-release-20261210.json"
+            }
+          ],
+          "scope": "公开d5b6a0b三CI与1460文件+4API页同CI；八情形/八JS/八TS有限签收，不等于精确CAD或正式注册发行。"
         }
       },
       "description": "调用派生BRep真实编辑；前后帧、原始邻接和旧新映射来自Rust，同步验证失败不修改来源。",
@@ -23518,9 +23535,14 @@
           "scope": "B03有限本地Owner/消费者/native-WASM/真实交互通过；不是全Topo成熟或正式注册发行"
         },
         "pages_online": {
-          "status": "not_verified",
-          "evidence": [],
-          "scope": "B03候选，尚未签收"
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/euler-release-20261210.json"
+            }
+          ],
+          "scope": "公开d5b6a0b三CI与1460文件+4API页同CI；八情形/八JS/八TS有限签收，不等于精确CAD或正式注册发行。"
         }
       },
       "description": "调用派生BRep真实编辑；前后帧、原始邻接和旧新映射来自Rust，同步验证失败不修改来源。",
@@ -23660,9 +23682,14 @@
           "scope": "B03有限本地Owner/消费者/native-WASM/真实交互通过；不是全Topo成熟或正式注册发行"
         },
         "pages_online": {
-          "status": "not_verified",
-          "evidence": [],
-          "scope": "B03候选，尚未签收"
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/euler-release-20261210.json"
+            }
+          ],
+          "scope": "公开d5b6a0b三CI与1460文件+4API页同CI；八情形/八JS/八TS有限签收，不等于精确CAD或正式注册发行。"
         }
       },
       "description": "调用派生BRep真实编辑；前后帧、原始邻接和旧新映射来自Rust，同步验证失败不修改来源。",
@@ -23783,6 +23810,356 @@
       "rust_command": "cargo run --manifest-path Cargo.toml -p rcmg-topo --example euler_edit_scaling",
       "navigation_group": "modeling",
       "title_en": "Atomic topology edit scaling"
+    },
+    {
+      "id": "showcase-gjk-spheres",
+      "title": "球体接近、分离与未决",
+      "category": "geometry",
+      "kind": "web_lab",
+      "source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/cases/gjk_proximity.rs"
+      },
+      "source_present": true,
+      "entry_selector": "gjk-spheres",
+      "modules": [
+        "rcmg-collision"
+      ],
+      "support_modules": [
+        "rcmg-core",
+        "rcmg-geometry"
+      ],
+      "visual_url": "labs.html#showcase-gjk-spheres",
+      "checks": {
+        "rust_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/gjk-release-20261210.json"
+            }
+          ],
+          "scope": "S01有限本地85库/6独立合同/真实消费者、130例293预设1040生成输入、10浏览器JS/TS；公开与正式JS另验。"
+        },
+        "rust_native": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/gjk-release-20261210.json"
+            }
+          ],
+          "scope": "S01有限本地85库/6独立合同/真实消费者、130例293预设1040生成输入、10浏览器JS/TS；公开与正式JS另验。"
+        },
+        "wasm_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/gjk-release-20261210.json"
+            }
+          ],
+          "scope": "S01有限本地85库/6独立合同/真实消费者、130例293预设1040生成输入、10浏览器JS/TS；公开与正式JS另验。"
+        },
+        "wasm_run": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/gjk-release-20261210.json"
+            }
+          ],
+          "scope": "S01有限本地85库/6独立合同/真实消费者、130例293预设1040生成输入、10浏览器JS/TS；公开与正式JS另验。"
+        },
+        "visual_interaction": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/gjk-release-20261210.json"
+            }
+          ],
+          "scope": "S01有限本地85库/6独立合同/真实消费者、130例293预设1040生成输入、10浏览器JS/TS；公开与正式JS另验。"
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "S01开发中，未签收"
+        }
+      },
+      "description": "蓝色固定体与红色移动体调用真实三维GJK。分别查看接近/分离/未决，修改位置、尺寸、容差与查询预算；不是穿透深度。 / Blue fixed and red moving convex shapes; inspect proximity, separation and unresolved.",
+      "units": "位置、尺寸、距离与容差m；原作者f32，工作相对坐标f64；距离记录不是严格区间证书。",
+      "web_adaptation": "原算法在WASM计算；Three.js只消费显示回执。",
+      "capability_ids": [
+        "Collision"
+      ],
+      "runtime": {
+        "kind": "showcase",
+        "case_id": "gjk-spheres",
+        "presets": {
+          "相交 / Overlap": {
+            "offset_x_m": 1.5,
+            "offset_y_m": 0,
+            "offset_z_m": 0,
+            "size_m": 1,
+            "tolerance_m": 1e-07,
+            "maximum_iterations": 64
+          },
+          "恰好接触 / Contact": {
+            "offset_x_m": 2,
+            "offset_y_m": 0,
+            "offset_z_m": 0,
+            "size_m": 1,
+            "tolerance_m": 1e-07,
+            "maximum_iterations": 64
+          },
+          "明确分离 / Separated": {
+            "offset_x_m": 3,
+            "offset_y_m": 1,
+            "offset_z_m": 0,
+            "size_m": 1,
+            "tolerance_m": 1e-07,
+            "maximum_iterations": 64
+          },
+          "零预算未决 / Zero budget": {
+            "offset_x_m": 1.5,
+            "offset_y_m": 0,
+            "offset_z_m": 0,
+            "size_m": 1,
+            "tolerance_m": 1e-07,
+            "maximum_iterations": 0
+          }
+        }
+      },
+      "rust_command": "cargo run --manifest-path examples/showcase/Cargo.toml --bin rcmg-showcase-cli -- gjk-spheres '<JSON>'",
+      "title_en": "GJK sphere proximity and unresolved",
+      "binding_source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/runtime.rs"
+      },
+      "kernel_sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-collision/src/gjk/query.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-collision/src/gjk/simplex.rs"
+        }
+      ],
+      "rustdoc_paths": [
+        "algorithmic/collision/gjk/struct.GJK.html",
+        "algorithmic/collision/gjk/struct.GjkReport.html"
+      ],
+      "navigation_group": "spatial",
+      "input_scenarios": [
+        {
+          "id": "overlap",
+          "preset": "相交 / Overlap"
+        },
+        {
+          "id": "touch",
+          "preset": "恰好接触 / Contact"
+        },
+        {
+          "id": "separated",
+          "preset": "明确分离 / Separated"
+        },
+        {
+          "id": "budget",
+          "preset": "零预算未决 / Zero budget"
+        }
+      ]
+    },
+    {
+      "id": "showcase-gjk-boxes",
+      "title": "盒体接触与退化维度",
+      "category": "geometry",
+      "kind": "web_lab",
+      "source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/cases/gjk_proximity.rs"
+      },
+      "source_present": true,
+      "entry_selector": "gjk-boxes",
+      "modules": [
+        "rcmg-collision"
+      ],
+      "support_modules": [
+        "rcmg-core",
+        "rcmg-geometry"
+      ],
+      "visual_url": "labs.html#showcase-gjk-boxes",
+      "checks": {
+        "rust_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/gjk-release-20261210.json"
+            }
+          ],
+          "scope": "S01有限本地85库/6独立合同/真实消费者、130例293预设1040生成输入、10浏览器JS/TS；公开与正式JS另验。"
+        },
+        "rust_native": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/gjk-release-20261210.json"
+            }
+          ],
+          "scope": "S01有限本地85库/6独立合同/真实消费者、130例293预设1040生成输入、10浏览器JS/TS；公开与正式JS另验。"
+        },
+        "wasm_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/gjk-release-20261210.json"
+            }
+          ],
+          "scope": "S01有限本地85库/6独立合同/真实消费者、130例293预设1040生成输入、10浏览器JS/TS；公开与正式JS另验。"
+        },
+        "wasm_run": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/gjk-release-20261210.json"
+            }
+          ],
+          "scope": "S01有限本地85库/6独立合同/真实消费者、130例293预设1040生成输入、10浏览器JS/TS；公开与正式JS另验。"
+        },
+        "visual_interaction": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/gjk-release-20261210.json"
+            }
+          ],
+          "scope": "S01有限本地85库/6独立合同/真实消费者、130例293预设1040生成输入、10浏览器JS/TS；公开与正式JS另验。"
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "S01开发中，未签收"
+        }
+      },
+      "description": "蓝色固定体与红色移动体调用真实三维GJK。分别查看接近/分离/未决，修改位置、尺寸、容差与查询预算；不是穿透深度。 / Blue fixed and red moving convex shapes; inspect proximity, separation and unresolved.",
+      "units": "位置、尺寸、距离与容差m；原作者f32，工作相对坐标f64；距离记录不是严格区间证书。",
+      "web_adaptation": "原算法在WASM计算；Three.js只消费显示回执。",
+      "capability_ids": [
+        "Collision"
+      ],
+      "runtime": {
+        "kind": "showcase",
+        "case_id": "gjk-boxes",
+        "presets": {
+          "面对面接触 / Face contact": {
+            "offset_x_m": 2,
+            "offset_y_m": 0,
+            "offset_z_m": 0,
+            "size_m": 1,
+            "tolerance_m": 1e-07,
+            "maximum_iterations": 64,
+            "thickness_ratio": 1
+          },
+          "边对边接触 / Edge contact": {
+            "offset_x_m": 2,
+            "offset_y_m": 2,
+            "offset_z_m": 0,
+            "size_m": 1,
+            "tolerance_m": 1e-07,
+            "maximum_iterations": 64,
+            "thickness_ratio": 1
+          },
+          "角对角接触 / Corner contact": {
+            "offset_x_m": 2,
+            "offset_y_m": 2,
+            "offset_z_m": 2,
+            "size_m": 1,
+            "tolerance_m": 1e-07,
+            "maximum_iterations": 64,
+            "thickness_ratio": 1
+          },
+          "扁平盒 / Flat boxes": {
+            "offset_x_m": 0.5,
+            "offset_y_m": 0,
+            "offset_z_m": 0,
+            "size_m": 1,
+            "tolerance_m": 1e-07,
+            "maximum_iterations": 64,
+            "thickness_ratio": 0
+          },
+          "明确分离 / Separated": {
+            "offset_x_m": 3,
+            "offset_y_m": 2.5,
+            "offset_z_m": 0,
+            "size_m": 1,
+            "tolerance_m": 1e-07,
+            "maximum_iterations": 64,
+            "thickness_ratio": 1
+          },
+          "单轮未决 / One query": {
+            "offset_x_m": 0.5,
+            "offset_y_m": 0,
+            "offset_z_m": 0,
+            "size_m": 1,
+            "tolerance_m": 1e-07,
+            "maximum_iterations": 1,
+            "thickness_ratio": 1
+          }
+        }
+      },
+      "rust_command": "cargo run --manifest-path examples/showcase/Cargo.toml --bin rcmg-showcase-cli -- gjk-boxes '<JSON>'",
+      "title_en": "GJK box contact and degeneracy",
+      "binding_source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/runtime.rs"
+      },
+      "kernel_sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-collision/src/gjk/query.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-collision/src/gjk/simplex.rs"
+        }
+      ],
+      "rustdoc_paths": [
+        "algorithmic/collision/gjk/struct.GJK.html",
+        "algorithmic/collision/gjk/struct.GjkReport.html"
+      ],
+      "navigation_group": "spatial",
+      "input_scenarios": [
+        {
+          "id": "face",
+          "preset": "面对面接触 / Face contact"
+        },
+        {
+          "id": "edge",
+          "preset": "边对边接触 / Edge contact"
+        },
+        {
+          "id": "corner",
+          "preset": "角对角接触 / Corner contact"
+        },
+        {
+          "id": "plane",
+          "preset": "扁平盒 / Flat boxes"
+        },
+        {
+          "id": "separated",
+          "preset": "明确分离 / Separated"
+        },
+        {
+          "id": "budget",
+          "preset": "单轮未决 / One query"
+        }
+      ]
     }
   ],
   "library_checks": [

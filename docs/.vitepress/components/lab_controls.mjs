@@ -27,6 +27,12 @@ export function conditionalParameter(experiment,key){
 }
 export function inputControls(experiment, input) {
   const id = experiment.entry?.runtime?.case_id || experiment.id;
+  if(id.startsWith('gjk-'))return [
+    number('offset_x_m','移动体 X（m） / Offset X',-6,6,.05),number('offset_y_m','移动体 Y（m） / Offset Y',-6,6,.05),number('offset_z_m','移动体 Z（m） / Offset Z',-6,6,.05),
+    number('size_m','球半径或盒半宽（m） / Radius or half-width',.01,2,.01),
+    ...(id==='gjk-boxes'?[number('thickness_ratio','盒厚度比例（0为平面） / Thickness ratio',0,1,.05)]:[]),
+    number('tolerance_m','接近容差（m） / Proximity tolerance',0,1,.000001),number('maximum_iterations','支撑查询预算 / Query budget',0,256,1),
+  ];
   if(id==='polygon-offset')return [
     select('mode','材料偏移或线笔划 / Mode',['offset','open-stroke','closed-stroke']),
     number('distance_m',input.mode==='offset'?'有符号偏移 m / Signed offset':'笔划半宽 m（正值） / Positive half-width',input.mode==='offset'?-5:.01,5,.05),

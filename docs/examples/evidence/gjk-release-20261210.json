@@ -1,0 +1,37 @@
+{
+  "status": "bounded_gjk_local_passed",
+  "owner": "rcmg-collision",
+  "reuse": [
+    "Core reduction::norm",
+    "Geometry closest_segment_pair",
+    "Geometry Triangle3::closest_point",
+    "Geometry certified orient3d_sign"
+  ],
+  "unit_tests": 85,
+  "independent_contract_tests": 6,
+  "showcase_consumer_tests": 1,
+  "native_example_ran": true,
+  "strict_clippy": "passed",
+  "native_wasm_cases": 130,
+  "native_wasm_presets": 293,
+  "native_wasm_generated_inputs": 1040,
+  "new_routes": 2,
+  "new_presets": 10,
+  "browser_presets": 10,
+  "browser_generated_inputs": 10,
+  "copied_JS": 10,
+  "copied_strict_TS": 10,
+  "node_contracts": 33,
+  "browser_errors": 0,
+  "formal_generic_JS_binding": "not_delivered_by_showcase",
+  "public_CI_Pages": "pending",
+  "performance": "not_benchmarked_or_production_certified",
+  "limitations": [
+    "仅容差接近三态，不是穿透深度或严格距离区间证书",
+    "内置作者f32，相对计算f64，不等于所有支撑映射原生f64",
+    "自定义支撑映射须保持同次查询中的非空紧凸集及极值合同",
+    "四点单纯形固定存储，但Geometry认证谓词内部可分配，未声明全查询零分配",
+    "EPA原生种子/终止及完整碰撞生产能力另验",
+    "正式Release及后续七门未完成"
+  ]
+}
