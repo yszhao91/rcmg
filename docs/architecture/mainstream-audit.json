@@ -4,11 +4,11 @@
   "scope": "主流能力合同反向审查，不是每一公开函数等价性或全行业穷尽证明",
   "implementation_phase": "审计/11组合同基线保留；G09/G10按本文件后续有限实现和验收更新，不把实现存在当生产/性能成熟。",
   "execution_policy": {
-    "current": "2026-12-10用户授权首个Release：按ARCHITECTURE八道门串行完成，P04双端签收，N11有限本地验收；算法、demo和验证同步，全部注册发行及Release另验。",
+    "current": "2026-12-10首个Release八道门：P04/N11双端有限签收，B03本地有限验收、公开接续；不以实现存在签生产/全库成熟。",
     "delivery": "每节点分别记录Owner、规范数据、真实消费者、独立oracle、native/WASM、复杂输入/预设/随机种子、复制代码及性能；Git/CI/Pages/注册包分开签收",
     "p0": "产品非预期错误优先；相关P0优先修复，不把无关P0全量清理作为高收益功能的前置",
     "reuse": "优先直接吸收成熟开源实现：固定源码/版本，保规范原类型与唯一Owner，来源许可、退化域、性能差分和同源demo同节点验证。",
-    "next_node": "N11公开验证后处理B03/S01/S08，继而收口API/平台/性能/正式发行八道门。"
+    "next_node": "B03封存并公开验证时继续S01 GJK未知状态，随后S08配准与Halton非法域；API/f64-AD/性能/平台/注册发行各门继续开放。"
   },
   "source_snapshot": "原108项审计基线为Xor97a8506；G09/G10按后续真实源码/节点原件更新，不反写历史基线计数。",
   "source_file_search_count": 11697,
@@ -2802,21 +2802,39 @@
       "id": "B03",
       "category": "实体建模与约束",
       "title": "旧Euler删除/合并真实修改",
-      "status": "partial",
+      "status": "implemented",
       "owner": "rcmg-topo",
       "priority": "P0",
       "sources": [
         {
           "root": "rcmg",
           "path": "crates/rcmg-topo/src/euler_ops.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-topo/src/euler_ops/delete.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-topo/src/euler_ops/create.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-topo/src/face_outer_join/cycles.rs"
         }
       ],
-      "findings": "部分方法仅检查后返回true而未修改；不能混同现代CAD正式删除链",
-      "implementation_verification": "source_contract_review_only",
-      "native": "not_rerun_in_this_audit",
-      "wasm": "not_rerun_in_this_audit",
-      "performance": "not_certified_by_presence",
-      "demo_ids": [],
+      "findings": "派生BRep的三处假成功已替换为真实有界原子删除/合并，构造和拆边同步关联、外环/孔环；显式错误、完整稠密映射和孔Euler特征。精确作者BRepTopology仍独立，旧Shell/Solid测度精度等未随此完成。",
+      "implementation_verification": "bounded_derived_euler_owner_and_real_consumers_locally_verified; public_snapshot_CI_pending",
+      "native": "358_unit_11_independent_edit_2_owner_16_CAD_1_showcase_consumer; strict_no_default_and_Xor_check",
+      "wasm": "128_cases_283_presets_1024_generated_native_wasm_consistent; new_8_browser_JS_TS",
+      "performance": "fixed_dev_ABBA_18_samples_each; 10000 vertices median 7.91875->6.46695 ms; no production/peak-memory claim",
+      "demo_ids": [
+        "showcase-topo-delete-leaf",
+        "showcase-topo-join-faces",
+        "showcase-topo-join-edges",
+        "showcase-topo-split-edge",
+        "euler_edit_scaling"
+      ],
       "binding": "not_implied_by_module_or_demo",
       "owner_status": "existing_or_proposed_with_existing_capability_family",
       "required_backends": "semantic_capability; alternative paper backends are not all mandatory",

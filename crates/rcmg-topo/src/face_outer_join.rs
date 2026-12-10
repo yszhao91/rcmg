@@ -2,6 +2,8 @@
 use crate::{BRepTopology, EdgeId, FaceId, OrientedEdge};
 use alloc::vec::Vec;
 use core::fmt;
+mod cycles;
+pub(crate) use cycles::join_cycles;
 mod edge_uses;
 mod selected;
 pub use edge_uses::join_brep_outer_edge_uses;

@@ -4,6 +4,49 @@
 
 [设计职责导航](https://github.com/yszhao91/rcmg/blob/HEAD/docs/modules/L3-geometry/rcmg-topo.md) · [源码入口](src/lib.rs) · [RCMG 安装与平台说明](https://yszhao91.github.io/rcmg/guide.html)
 
+## 派生直边拓扑编辑（B03有限节点）
+
+`BRep`与精确作者`BRepTopology`有不同存储/身份合同，不能混用下标。
+`make_edge_vertex`、`make_edge_face`、`split_edge_make_vertex`、`kill_edge_vertex`、
+`kill_edge_face`、`join_edge_kill_vertex`均以`maximum: usize`限制单一快照的表项、环及
+环关联总数，返回`Result<BRepEditReport, BRepOperationError>`。失败保持来源不变，
+成功提供旧顶点/边/面到新稠密下标的完整映射，删除项为`None`；Shell、Compound及选择
+持有者必须应用映射。原子草稿和映射使用O(N)额外空间；预算不是字节或CPU时间保证。
+
+```rust
+use rcmg_core::XYZ;
+use rcmg_topo::BRep;
+let mut mesh = BRep::new();
+let root = mesh.add_vertex(XYZ::new(0.0, 0.0, 0.0)); // m
+let added = mesh.make_edge_vertex(root, XYZ::new(1.0, 0.0, 0.0), 1000).unwrap();
+let removed = mesh.kill_edge_vertex(added.created_edge.unwrap(), 1000).unwrap();
+assert_eq!(mesh.edges.len(), 0); // 真实修改，不再只返回true
+assert_eq!(removed.map.vertices[added.created_vertex.unwrap()], None);
+```
+
+全部无向边计入`vertex_degree`。拆边同时更新外环/孔环的两个use方向；合面保留孔，
+带孔Euler特征为`V-E+Σ(1-孔数)`。两面合并保Euler特征；
+边界擦除有孔面时保留孔线网，特征会增加被擦面的孔数，不把所有擦除都宣称为保拓扑变换。`boundary_vertices`从原有序环提供可失败顶点查询，
+`rebuild_incidence`从原边/环重建派生缓存。直接改公开表后不得继续相信旧缓存。
+
+此模型处理简单直边环图：不做坐标焊接，不授予共面、几何自交、孔包含、顶点流形扇或
+精确曲面证书。度2折线并边会将弯折替换为两端直弦，改变几何；调用者必须明确授权。
+`make_edge_face`闭合指定线网路径，不冒充已有面的通用分面。旧Shell/Solid测度仍为
+扇形近似，非凸/孔洞及一般精确质量属性尚待收口；本节点只纠正方向投影和错误传播。
+
+**English:** Derived `BRep` editing is distinct from exact CAD topology. All six operations
+return typed failures or a committed dense-index map; apply that map to external holders.
+Vertex incidence is undirected, split updates every loop use, and a merged face retains holes.
+These operations certify bounded combinatorial edits, not arbitrary geometric validity.
+The legacy derived measurement family remains approximate and is not certified by this node.
+
+四个独立WASM示例：
+[删悬枝](https://yszhao91.github.io/rcmg/examples/showcase-topo-delete-leaf.html)、
+[共边合面](https://yszhao91.github.io/rcmg/examples/showcase-topo-join-faces.html)、
+[两边合并](https://yszhao91.github.io/rcmg/examples/showcase-topo-join-edges.html)、
+[共边拆分](https://yszhao91.github.io/rcmg/examples/showcase-topo-split-edge.html)。
+链接是部署目标；本地八情形、参数/种子、前后帧和复制JS/TS已验，公开固定提交另验。
+
 ## 最小调用
 
 ```rust

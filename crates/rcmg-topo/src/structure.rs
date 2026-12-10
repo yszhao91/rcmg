@@ -97,6 +97,17 @@ macro_rules! descriptor {
 /// 已交付结构与专业 CAD 必需规划结构的单一目录。
 pub const TOPOLOGY_STRUCTURE_CATALOG: &[TopologyStructureDescriptor] = &[
     descriptor!(
+        "topology.derived_brep",
+        "topology.brep_adjacency",
+        "派生直边环图与有界原子Euler编辑",
+        LeafBackendMaturity::Experimental,
+        Some("rcmg_topo::BRep"),
+        StructureUpdateModel::Transactional,
+        StructureDimensionality::Three,
+        &[StructureCapability::TopologyIncidence],
+        "m坐标、无向边邻接、简单外环/孔环、真实增删拆并与完整稠密重映射；非稳定作者ID，不授予精确曲面/材料域或顶点流形扇证书；单快照预算，原子草稿O(N)存储",
+    ),
+    descriptor!(
         "topology.planar_arrangement",
         "topology.planar_subdivision",
         "增量平面排列与半边环",

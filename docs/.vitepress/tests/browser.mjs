@@ -1,3 +1,4 @@
+import {checkEuler} from './browser_euler.mjs';
 import {checkInterface} from './browser_interface.mjs';
 import {checkIndependent} from './browser_independent.mjs';
 import {checkCylinderSeam} from './browser_seam.mjs';
@@ -28,7 +29,7 @@ await mkdir(output, { recursive: true });
 await writeFile(resolve(output,'runner.mjs'),await readFile(fileURLToPath(import.meta.url)));
 await writeFile(resolve(output,'browser_showcase.mjs'),await readFile(new URL('./browser_showcase.mjs',import.meta.url)));
 await writeFile(resolve(output,'browser_geometry.mjs'),await readFile(new URL('./browser_geometry.mjs',import.meta.url)));
-for(const file of ['browser_clarity.mjs','browser_select.mjs','browser_interface.mjs','browser_independent.mjs','browser_seam.mjs','browser_hydration.mjs']) await writeFile(resolve(output,file),await readFile(new URL('./'+file,import.meta.url)));
+for(const file of ['browser_clarity.mjs','browser_select.mjs','browser_interface.mjs','browser_independent.mjs','browser_seam.mjs','browser_hydration.mjs','browser_euler.mjs','browser_adaptive.mjs','browser_sobol.mjs']) await writeFile(resolve(output,file),await readFile(new URL('./'+file,import.meta.url)));
 const directory = args['site-directory'] ? resolve(args['site-directory']) : resolve(here, 'dist');
 await writeFile(resolve(output,'browser_polygon.mjs'),await readFile(new URL('./browser_polygon.mjs',import.meta.url)));
 await writeFile(resolve(output,'browser_offset.mjs'),await readFile(new URL('./browser_offset.mjs',import.meta.url)));
@@ -98,7 +99,8 @@ async function returned(lab) { await page.waitForFunction(id =>
   document.querySelector(`[data-lab="${id}"]`)?.dataset.state === 'returned'
     && document.querySelector(`[data-lab="${id}"]`)?.getAttribute('aria-busy') === 'false', await lab.getAttribute('data-lab')); await lab.getByRole('tab',{name:'预览 / Preview',exact:true}).click();await lab.locator('.rcmg-visual[data-preview-state=ready]').waitFor(); }
 try {
-  if(args.checks==='adaptive') {await checkAdaptive({page,url,run,returned,output});}
+  if(args.checks==='euler') {await checkEuler({page,url,run,returned,pixels,output});}
+  else if(args.checks==='adaptive') {await checkAdaptive({page,url,run,returned,output});}
   else if(args.checks==='sobol') {await checkSobol({page,url,run,returned,pixels,output});}
   else if(args.checks==='hydration') {await checkHydrationNavigation({page,url,run,returned});}
   else if(args.checks==='seam') {await checkCylinderSeam({page,url,run,returned,catalog,pixels,output});}

@@ -25,4 +25,5 @@ mod solids;
 mod sobol;
 mod spatial;
 mod structures;
+mod topology_edit;
 pub use routing::run;

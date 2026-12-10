@@ -1,3 +1,4 @@
+import {assertEuler} from './euler-oracle.mjs';
 import {assertAdaptive} from './adaptive-oracle.mjs';
 import {assertSobol} from './sobol-oracle.mjs';
 import {assertParametricNative} from './parametric-oracle.mjs';
@@ -39,6 +40,7 @@ try {
       if(id==='analytic-precision')assertAnalyticPrecision(actual,input);
       if(id==='parametric-native')assertParametricNative(actual,input);
       if(id==='interval-midpoint')assertMidpoint(actual,input);
+      if(id.startsWith('topo-'))assertEuler(actual,input,id);
       if(id==='adaptive-integration')assertAdaptive(actual,input);
       if(id==='sobol-2d')assertSobol(actual,input);
       record.summary = actual.summary; record.status = 'passed';

@@ -10,6 +10,10 @@ use crate::model::Output;
 use serde_json::Value;
 pub fn run(id: &str, input: &Value) -> Result<Output, String> {
     match id {
+        "topo-delete-leaf" => super::topology_edit::run(id,input),
+        "topo-join-faces" => super::topology_edit::run(id,input),
+        "topo-join-edges" => super::topology_edit::run(id,input),
+        "topo-split-edge" => super::topology_edit::run(id,input),
         "adaptive-integration" => adaptive_integration::run(input),
         "sobol-2d" => sobol::run(input),
         "interval-midpoint" => interval_midpoint::run(input),

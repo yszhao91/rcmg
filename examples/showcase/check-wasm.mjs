@@ -1,3 +1,4 @@
+import {assertEuler} from './euler-oracle.mjs';
 import {assertParametricNative} from './parametric-oracle.mjs';
 import {assertMidpoint} from './midpoint-oracle.mjs';
 import {assertSobol} from './sobol-oracle.mjs';
@@ -30,6 +31,7 @@ for (const entry of catalog.examples.filter(entry => entry.runtime?.kind === 'sh
     if(entry.runtime.case_id==='analytic-precision')assertAnalyticPrecision(actual,input);
     if(entry.runtime.case_id==='parametric-native')assertParametricNative(actual,input);
     if(entry.runtime.case_id==='interval-midpoint')assertMidpoint(actual,input);
+    if(entry.runtime.case_id.startsWith('topo-'))assertEuler(actual,input,entry.runtime.case_id);
     if(entry.runtime.case_id==='sobol-2d')assertSobol(actual,input);
     if(entry.runtime.case_id==='adaptive-integration')assertAdaptive(actual,input);
     if (entry.runtime.case_id === 'inner-boundary-assignment') {

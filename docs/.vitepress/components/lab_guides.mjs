@@ -2,6 +2,18 @@
 import {constraintObservations} from './constraint_guides.mjs';
 const guide = (question, observe, experiment) => ({ question, observe, experiment });
 const specific = {
+  'topo-delete-leaf':guide('悬枝删除是否真的移除了点和边？ / Leaf removal',
+    '蓝色是操作前，绿色是操作后；红点与V编号来自原顶点表。切换步骤观察悬枝消失，原回执包含完整旧新索引映射。',
+    '调整宽高或按种子生成；max_entries不足时明确拒绝，原模型不变。派生环图编辑不是精确CAD曲面证书。'),
+  'topo-join-faces':guide('删除共边后是否真正成为一个面？ / Join faces',
+    '前后步骤显示两个面与共边变成一个面；开启内孔后，面填充仍绕开原孔。填充调用原Mesh三角化，棱线来自真实Topo边。',
+    '调整宽高与内孔，对照faces、邻接和映射。此操作只证拓扑，不自动授予任意曲面几何合并资格。'),
+  'topo-join-edges':guide('两条边如何合成一条，什么时候不能合并？ / Join edges',
+    '共线时只移除中点；提高偏离比例后折线被直弦替代，几何确实改变。增加第三条支边会明确拒绝。',
+    '比较真实端点、V编号与map；回执rejected不是编辑成功，来源必须保持不变。'),
+  'topo-split-edge':guide('拆分共边会不会破坏相邻两个面？ / Split edge',
+    '共享边出现真实中点，两个面环按各自方向增加一条边。红点来自新顶点表，不是假叠加图形。',
+    '调整宽高或按种子生成，查看created身份与两个面环；max_entries是单快照逻辑记录上限。'),
   'adaptive-integration':guide('预算耗尽为什么不能算积分成功？ / Integration termination',
     '蓝线是exp(x)，绿色标积分域，红点是原核真实求值（最多显示1024点）。查看termination：estimated_converged只有误差估计，不是严格证书；DepthLimit或EvaluationBudget时value为空。',
     '调整epsilon、max_depth和max_evaluations，比较估计收敛与两种终止；原始回执保留失败状态，不用0或旧结果替代。'),

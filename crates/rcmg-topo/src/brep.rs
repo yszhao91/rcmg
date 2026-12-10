@@ -2,6 +2,9 @@
 //!
 //! 精确建模主数据使用 crate 根导出的 `BRepTopology`；本类型不保存解析曲线和曲面。
 
+mod ring;
+pub(crate) use ring::ring_uses;
+
 extern crate alloc;
 use alloc::vec::Vec;
 use rcmg_core::XYZ;
@@ -18,7 +21,7 @@ pub type FaceIndex = usize;
 pub struct Vertex {
     /// 几何位置
     pub position: XYZ<f32>,
-    /// 关联的边（出边）
+    /// 关联的全部无向边；构造/编辑接口维护，直接改公开表后须重建邻接
     pub edges: Vec<EdgeIndex>,
 }
 
@@ -39,9 +42,9 @@ pub struct Edge {
     pub start: VertexIndex,
     /// 终点
     pub end: VertexIndex,
-    /// 左侧面
+    /// 派生无向拓扑的第一侧面槽；不表示世界坐标左侧
     pub left_face: Option<FaceIndex>,
-    /// 右侧面
+    /// 派生无向拓扑的第二侧面槽；精确有向Face另用BRepTopology
     pub right_face: Option<FaceIndex>,
 }
 
@@ -95,7 +98,8 @@ impl Face {
     }
 }
 
-/// B-Rep 拓扑结构
+/// 派生直边多面体；表下标在压实后会变化，编辑回执提供旧新映射。
+/// 公开表直接改写后，应通过`rebuild_incidence`恢复缓存；不是精确作者身份。
 #[derive(Debug, Clone)]
 pub struct BRep {
     /// 顶点列表
@@ -133,19 +137,36 @@ impl BRep {
             self.vertices[start].edges.push(index);
         }
 
+        if end != start && end < self.vertices.len() {
+            self.vertices[end].edges.push(index);
+        }
         index
     }
 
     /// 添加面
     pub fn add_face(&mut self, edges: Vec<EdgeIndex>) -> FaceIndex {
         let index = self.faces.len();
+        for &at in &edges {
+            if let Some(edge) = self.edges.get_mut(at) {
+                if edge.left_face.is_none() {
+                    edge.left_face = Some(index);
+                } else if edge.right_face.is_none() {
+                    edge.right_face = Some(index);
+                }
+            }
+        }
         self.faces.push(Face::new(edges));
         index
     }
 
-    /// 计算欧拉示性数（V - E + F）
-    pub fn euler_characteristic(&self) -> i32 {
-        self.vertices.len() as i32 - self.edges.len() as i32 + self.faces.len() as i32
+    /// 计算有限环图的Euler特征：V-E+Σ(1-孔数)，未验证的表不因此获得拓扑证书。
+    pub fn euler_characteristic(&self) -> i128 {
+        self.vertices.len() as i128 - self.edges.len() as i128
+            + self
+                .faces
+                .iter()
+                .map(|f| 1 - f.inner_loops.len() as i128)
+                .sum::<i128>()
     }
 
     /// 获取顶点的度数
@@ -173,35 +194,45 @@ impl BRep {
             return Vec::new();
         }
 
-        let mut vertices = Vec::new();
-        for &edge_idx in &self.faces[face].outer_loop {
-            if edge_idx < self.edges.len() {
-                vertices.push(self.edges[edge_idx].start);
-            }
-        }
-
-        vertices
+        ring_uses(self, &self.faces[face].outer_loop)
+            .map(|ring| {
+                ring.into_iter()
+                    .map(|(e, forward)| {
+                        if forward {
+                            self.edges[e].start
+                        } else {
+                            self.edges[e].end
+                        }
+                    })
+                    .collect()
+            })
+            .unwrap_or_default()
     }
 
-    /// 验证拓扑一致性
+    /// 按原有序无向边推断闭环顶点，孔/外环共用；错误不返回空成功。
+    /// 输入必须是本模型的边身份，不按坐标焊接，不认证几何自交或孔包含。
+    pub fn boundary_vertices(
+        &self,
+        edges: &[EdgeIndex],
+    ) -> Result<Vec<VertexIndex>, crate::BRepOperationError> {
+        ring_uses(self, edges)
+            .map(|uses| {
+                uses.into_iter()
+                    .map(|(id, forward)| {
+                        if forward {
+                            self.edges[id].start
+                        } else {
+                            self.edges[id].end
+                        }
+                    })
+                    .collect()
+            })
+            .map_err(|_| crate::BRepOperationError::InvalidBoundary)
+    }
+
+    /// 验证有限位置、引用、简单外环/孔环及每边不超过两面use；不认证几何孔包含/顶点流形扇。
     pub fn validate(&self) -> bool {
-        // 检查边的顶点索引有效性
-        for edge in &self.edges {
-            if edge.start >= self.vertices.len() || edge.end >= self.vertices.len() {
-                return false;
-            }
-        }
-
-        // 检查面的边索引有效性
-        for face in &self.faces {
-            for &edge_idx in &face.outer_loop {
-                if edge_idx >= self.edges.len() {
-                    return false;
-                }
-            }
-        }
-
-        true
+        crate::euler_ops::incidence::Incidence::build(self, usize::MAX).is_ok()
     }
 }
 
@@ -212,166 +243,4 @@ impl Default for BRep {
 }
 
 #[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn test_brep_creation() {
-        let brep = BRep::new();
-        assert_eq!(brep.vertices.len(), 0);
-        assert_eq!(brep.edges.len(), 0);
-        assert_eq!(brep.faces.len(), 0);
-    }
-
-    #[test]
-    fn test_add_vertex() {
-        let mut brep = BRep::new();
-        let v0 = brep.add_vertex(XYZ::new(0.0, 0.0, 0.0));
-        let v1 = brep.add_vertex(XYZ::new(1.0, 0.0, 0.0));
-
-        assert_eq!(v0, 0);
-        assert_eq!(v1, 1);
-        assert_eq!(brep.vertices.len(), 2);
-    }
-
-    #[test]
-    fn test_add_edge() {
-        let mut brep = BRep::new();
-        let v0 = brep.add_vertex(XYZ::new(0.0, 0.0, 0.0));
-        let v1 = brep.add_vertex(XYZ::new(1.0, 0.0, 0.0));
-
-        let e0 = brep.add_edge(v0, v1);
-
-        assert_eq!(e0, 0);
-        assert_eq!(brep.edges.len(), 1);
-        assert_eq!(brep.edges[0].start, v0);
-        assert_eq!(brep.edges[0].end, v1);
-    }
-
-    #[test]
-    fn test_add_face() {
-        let mut brep = BRep::new();
-        let v0 = brep.add_vertex(XYZ::new(0.0, 0.0, 0.0));
-        let v1 = brep.add_vertex(XYZ::new(1.0, 0.0, 0.0));
-        let v2 = brep.add_vertex(XYZ::new(0.5, 1.0, 0.0));
-
-        let e0 = brep.add_edge(v0, v1);
-        let e1 = brep.add_edge(v1, v2);
-        let e2 = brep.add_edge(v2, v0);
-
-        let f0 = brep.add_face(vec![e0, e1, e2]);
-
-        assert_eq!(f0, 0);
-        assert_eq!(brep.faces.len(), 1);
-    }
-
-    #[test]
-    fn test_euler_characteristic() {
-        let mut brep = BRep::new();
-
-        // 创建三角形：V=3, E=3, F=1
-        let v0 = brep.add_vertex(XYZ::new(0.0, 0.0, 0.0));
-        let v1 = brep.add_vertex(XYZ::new(1.0, 0.0, 0.0));
-        let v2 = brep.add_vertex(XYZ::new(0.5, 1.0, 0.0));
-
-        let e0 = brep.add_edge(v0, v1);
-        let e1 = brep.add_edge(v1, v2);
-        let e2 = brep.add_edge(v2, v0);
-
-        brep.add_face(vec![e0, e1, e2]);
-
-        // χ = V - E + F = 3 - 3 + 1 = 1
-        assert_eq!(brep.euler_characteristic(), 1);
-    }
-
-    #[test]
-    fn test_boundary_edges() {
-        let mut brep = BRep::new();
-        let v0 = brep.add_vertex(XYZ::new(0.0, 0.0, 0.0));
-        let v1 = brep.add_vertex(XYZ::new(1.0, 0.0, 0.0));
-
-        let e0 = brep.add_edge(v0, v1);
-
-        let boundary = brep.boundary_edges();
-        assert_eq!(boundary.len(), 1);
-        assert_eq!(boundary[0], e0);
-    }
-
-    #[test]
-    fn test_vertex_degree() {
-        let mut brep = BRep::new();
-        let v0 = brep.add_vertex(XYZ::new(0.0, 0.0, 0.0));
-        let v1 = brep.add_vertex(XYZ::new(1.0, 0.0, 0.0));
-        let v2 = brep.add_vertex(XYZ::new(0.5, 1.0, 0.0));
-
-        brep.add_edge(v0, v1);
-        brep.add_edge(v0, v2);
-
-        assert_eq!(brep.vertex_degree(v0), 2);
-        assert_eq!(brep.vertex_degree(v1), 0);
-    }
-
-    #[test]
-    fn test_face_vertices() {
-        let mut brep = BRep::new();
-        let v0 = brep.add_vertex(XYZ::new(0.0, 0.0, 0.0));
-        let v1 = brep.add_vertex(XYZ::new(1.0, 0.0, 0.0));
-        let v2 = brep.add_vertex(XYZ::new(0.5, 1.0, 0.0));
-
-        let e0 = brep.add_edge(v0, v1);
-        let e1 = brep.add_edge(v1, v2);
-        let e2 = brep.add_edge(v2, v0);
-
-        let f0 = brep.add_face(vec![e0, e1, e2]);
-
-        let vertices = brep.face_vertices(f0);
-        assert_eq!(vertices.len(), 3);
-        assert_eq!(vertices[0], v0);
-        assert_eq!(vertices[1], v1);
-        assert_eq!(vertices[2], v2);
-    }
-
-    #[test]
-    fn test_validate() {
-        let mut brep = BRep::new();
-        let v0 = brep.add_vertex(XYZ::new(0.0, 0.0, 0.0));
-        let v1 = brep.add_vertex(XYZ::new(1.0, 0.0, 0.0));
-
-        brep.add_edge(v0, v1);
-
-        assert!(brep.validate());
-    }
-
-    #[test]
-    fn test_face_with_hole() {
-        let mut brep = BRep::new();
-
-        // 外环
-        let v0 = brep.add_vertex(XYZ::new(0.0, 0.0, 0.0));
-        let v1 = brep.add_vertex(XYZ::new(2.0, 0.0, 0.0));
-        let v2 = brep.add_vertex(XYZ::new(2.0, 2.0, 0.0));
-        let v3 = brep.add_vertex(XYZ::new(0.0, 2.0, 0.0));
-
-        let e0 = brep.add_edge(v0, v1);
-        let e1 = brep.add_edge(v1, v2);
-        let e2 = brep.add_edge(v2, v3);
-        let e3 = brep.add_edge(v3, v0);
-
-        let f0 = brep.add_face(vec![e0, e1, e2, e3]);
-
-        // 内环（孔）
-        let v4 = brep.add_vertex(XYZ::new(0.5, 0.5, 0.0));
-        let v5 = brep.add_vertex(XYZ::new(1.5, 0.5, 0.0));
-        let v6 = brep.add_vertex(XYZ::new(1.5, 1.5, 0.0));
-        let v7 = brep.add_vertex(XYZ::new(0.5, 1.5, 0.0));
-
-        let e4 = brep.add_edge(v4, v5);
-        let e5 = brep.add_edge(v5, v6);
-        let e6 = brep.add_edge(v6, v7);
-        let e7 = brep.add_edge(v7, v4);
-
-        brep.faces[f0].add_hole(vec![e4, e5, e6, e7]);
-
-        assert_eq!(brep.faces[f0].inner_loops.len(), 1);
-    }
-}
+mod tests;

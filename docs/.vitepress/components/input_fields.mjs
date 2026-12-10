@@ -1,6 +1,6 @@
 // 仅编辑作者输入与解释参数，不在页面复制数学/几何内核。
 import {inputControls,conditionalParameter} from './lab_controls.mjs';
-const labels={max_depth:'最大细分深度',max_evaluations:'最大函数求值次数',shift_x:'X维数字移位（u32）',shift_y:'Y维数字移位（u32）',bounds:'区间端点（下界、上界）',width_m:'宽度（m）',height_m:'高度（m）',thickness_m:'厚度（m）',target_width_m:'目标宽度（m）',target_height_m:'目标高度（m）',points:'点坐标',rings:'多边形轮廓',a_m:'轮廓 A（m）',b_m:'轮廓 B（m）',paths_m:'路径坐标（m）',
+const labels={with_hole:'保留内孔',branch:'增加第三条支边（拒绝合并）',bend_ratio:'中点偏离比例',max_entries:'最大快照记录数',max_depth:'最大细分深度',max_evaluations:'最大函数求值次数',shift_x:'X维数字移位（u32）',shift_y:'Y维数字移位（u32）',bounds:'区间端点（下界、上界）',width_m:'宽度（m）',height_m:'高度（m）',thickness_m:'厚度（m）',target_width_m:'目标宽度（m）',target_height_m:'目标高度（m）',points:'点坐标',rings:'多边形轮廓',a_m:'轮廓 A（m）',b_m:'轮廓 B（m）',paths_m:'路径坐标（m）',
  target:'查询点',radius:'半径',matrix:'矩阵',rhs:'目标向量',a:'输入 A',b:'输入 B',segments_m:'线段（m）',
  coefficients:'多项式系数',control_points:'控制点',degree:'次数',samples:'采样数',count:'数量',k:'近邻数',
  min:'下界',max:'上界',seed:'随机种子',distance_m:'偏移距离（m）',scale:'尺度',scale_m:'尺寸（m）'};

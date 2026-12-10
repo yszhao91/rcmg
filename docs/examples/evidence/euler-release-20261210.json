@@ -1,0 +1,140 @@
+{
+  "status": "bounded_euler_local_passed",
+  "owners": [
+    "rcmg-topo",
+    "rcmg-mesh"
+  ],
+  "topo_unit_tests": 358,
+  "preexisting_ignored": 1,
+  "independent_edit_tests": 11,
+  "structure_owner_tests": 2,
+  "cad_consumer_tests": 16,
+  "showcase_consumer_tests": 1,
+  "showcase_routes": 4,
+  "new_presets": 8,
+  "native_wasm_cases": 128,
+  "native_wasm_presets": 283,
+  "seeded_inputs": 1024,
+  "node_tests": 30,
+  "browser_presets": 8,
+  "generated_browser_inputs": 8,
+  "copied_js": 8,
+  "copied_strict_ts": 8,
+  "scope": [
+    "派生直边简单环图的原子Euler编辑；不是任意精确曲面或材料域证书",
+    "单快照逻辑记录预算，非CPU/字节承诺；草稿与映射O(N)存储",
+    "曲线/曲面、顶点流形扇、一般Shell/Solid质量测度与生产性能未完成",
+    "公开固定提交CI/Pages、正式JS绑定及Release另验"
+  ],
+  "initial_correct_version_measurements": [
+    {
+      "vertices": 100,
+      "debug_assertions": true,
+      "samples_ms": [
+        0.0667,
+        0.078,
+        0.06770000000000001,
+        0.0669,
+        0.0646,
+        0.06470000000000001,
+        0.0655,
+        0.0654,
+        0.0644
+      ],
+      "min_ms": 0.0644,
+      "median_ms": 0.0655,
+      "max_ms": 0.078
+    },
+    {
+      "vertices": 1000,
+      "debug_assertions": true,
+      "samples_ms": [
+        0.6813,
+        0.6771,
+        0.6678,
+        0.6679,
+        0.66,
+        0.6725,
+        0.7221000000000001,
+        0.6777000000000001,
+        0.6943
+      ],
+      "min_ms": 0.66,
+      "median_ms": 0.6771,
+      "max_ms": 0.7221000000000001
+    },
+    {
+      "vertices": 10000,
+      "debug_assertions": true,
+      "samples_ms": [
+        9.1385,
+        7.7832,
+        7.1056,
+        9.0898,
+        8.9246,
+        9.1615,
+        9.122,
+        9.0317,
+        10.462000000000002
+      ],
+      "min_ms": 7.1056,
+      "median_ms": 9.0898,
+      "max_ms": 10.462000000000002
+    }
+  ],
+  "performance": {
+    "comparison_abba": [
+      {
+        "vertices": 100,
+        "before": {
+          "samples": 18,
+          "median_ms": 0.06435,
+          "maximum_ms": 0.0743
+        },
+        "after": {
+          "samples": 18,
+          "median_ms": 0.05134999999999999,
+          "maximum_ms": 0.08349999999999999
+        }
+      },
+      {
+        "vertices": 1000,
+        "before": {
+          "samples": 18,
+          "median_ms": 0.7007,
+          "maximum_ms": 1.0376999999999998
+        },
+        "after": {
+          "samples": 18,
+          "median_ms": 0.55545,
+          "maximum_ms": 0.7006
+        }
+      },
+      {
+        "vertices": 10000,
+        "before": {
+          "samples": 18,
+          "median_ms": 7.918749999999999,
+          "maximum_ms": 8.9913
+        },
+        "after": {
+          "samples": 18,
+          "median_ms": 6.466950000000001,
+          "maximum_ms": 7.3295
+        }
+      }
+    ],
+    "order": [
+      "before",
+      "after",
+      "after",
+      "before"
+    ],
+    "limits": [
+      "fixed dev, debug assertions enabled",
+      "nonexclusive host; only nine measured samples per invocation",
+      "includes internal draft/maps/adjacency; excludes fixture setup and external sample clone",
+      "not CAD-wide performance, release build, or peak-memory certification"
+    ]
+  }
+}

@@ -25,6 +25,7 @@ pub use edge_erase::*;
 mod twin_walk;
 pub use twin_walk::{TwinWalkError, net_twin_walk};
 mod euler_ops;
+pub use euler_ops::{BRepOperationError, BRepEditMap, BRepEditReport};
 mod exact_brep;
 pub use exact_brep::diagnostics;
 mod exact_compaction;

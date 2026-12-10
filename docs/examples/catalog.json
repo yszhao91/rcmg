@@ -334,14 +334,19 @@
         "path": "crates/rcmg-topo/src/lib.rs"
       },
       "module_doc": "crates/rcmg-topo/README.md",
-      "data_structures": "BRepTopology / PreparedParameterLoop / PolygonSet / PolygonRegion / PolygonBoundary / PolygonEdgeSource / BooleanOp",
-      "algorithm_entrypoints": "polygon（平面材料集合） / exact_brep / pcurve_domain / planar_arrangement / tessellation / validation",
+      "data_structures": "BRepTopology / PreparedParameterLoop / PolygonSet / PolygonRegion / PolygonBoundary / PolygonEdgeSource / BooleanOp / BRep / BRepEditMap / BRepEditReport / BRepOperationError",
+      "algorithm_entrypoints": "polygon（平面材料集合） / exact_brep / pcurve_domain / planar_arrangement / tessellation / validation / derived Euler（有界原子增删拆并，有限本地验收）",
       "example_ids": [
         "showcase-inner-boundary-assignment",
         "showcase-polygon-material",
         "showcase-polygon-offset",
         "polygon_scaling",
-        "polygon_offset_scaling"
+        "polygon_offset_scaling",
+        "showcase-topo-delete-leaf",
+        "showcase-topo-join-faces",
+        "showcase-topo-join-edges",
+        "showcase-topo-split-edge",
+        "euler_edit_scaling"
       ],
       "gap": "示例覆盖直边f64平面材料布尔、恒定偏移/描边、孔/自交与原身份归属；变宽/曲面/3D偏移、全部曲面/实体审计和生产性能未完成。",
       "scope": "代表性公开入口导航，不是逐函数能力认证或完整性声明"
@@ -23184,6 +23189,600 @@
           "preset": "求值耗尽 / Evaluation budget"
         }
       ]
+    },
+    {
+      "id": "showcase-topo-delete-leaf",
+      "title": "删除悬枝与叶端点",
+      "category": "geometry",
+      "kind": "web_lab",
+      "source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/cases/topology_edit/execute.rs"
+      },
+      "source_present": true,
+      "entry_selector": "topo-delete-leaf",
+      "modules": [
+        "rcmg-topo"
+      ],
+      "support_modules": [
+        "rcmg-core",
+        "rcmg-mesh"
+      ],
+      "visual_url": "labs.html#showcase-topo-delete-leaf",
+      "checks": {
+        "rust_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/euler-release-20261210.json"
+            }
+          ],
+          "scope": "B03有限本地Owner/消费者/native-WASM/真实交互通过；不是全Topo成熟或正式注册发行"
+        },
+        "rust_native": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/euler-release-20261210.json"
+            }
+          ],
+          "scope": "B03有限本地Owner/消费者/native-WASM/真实交互通过；不是全Topo成熟或正式注册发行"
+        },
+        "wasm_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/euler-release-20261210.json"
+            }
+          ],
+          "scope": "B03有限本地Owner/消费者/native-WASM/真实交互通过；不是全Topo成熟或正式注册发行"
+        },
+        "wasm_run": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/euler-release-20261210.json"
+            }
+          ],
+          "scope": "B03有限本地Owner/消费者/native-WASM/真实交互通过；不是全Topo成熟或正式注册发行"
+        },
+        "visual_interaction": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/euler-release-20261210.json"
+            }
+          ],
+          "scope": "B03有限本地Owner/消费者/native-WASM/真实交互通过；不是全Topo成熟或正式注册发行"
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "B03候选，尚未签收"
+        }
+      },
+      "description": "调用派生BRep真实编辑；前后帧、原始邻接和旧新映射来自Rust，同步验证失败不修改来源。",
+      "units": "长度m；稠密表索引不是精确CAD作者身份。max_entries是单快照记录上限，非字节/CPU预算。",
+      "web_adaptation": "原算法在WASM计算；Three.js只消费显示回执。",
+      "capability_ids": [
+        "TopologyAlgorithms"
+      ],
+      "runtime": {
+        "kind": "showcase",
+        "case_id": "topo-delete-leaf",
+        "presets": {
+          "悬枝删除 / Leaf removal": {
+            "width_m": 1.0,
+            "height_m": 0.6,
+            "max_entries": 1000
+          }
+        }
+      },
+      "rust_command": "cargo run --manifest-path examples/showcase/Cargo.toml --bin rcmg-showcase-cli -- topo-delete-leaf '<JSON>'",
+      "title_en": "Delete a leaf edge and vertex",
+      "binding_source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/runtime.rs"
+      },
+      "kernel_sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-topo/src/euler_ops/delete.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-topo/src/euler_ops/create.rs"
+        }
+      ],
+      "rustdoc_paths": [],
+      "navigation_group": "modeling",
+      "input_scenarios": [
+        {
+          "id": "leaf",
+          "preset": "悬枝删除 / Leaf removal"
+        }
+      ]
+    },
+    {
+      "id": "showcase-topo-join-faces",
+      "title": "删除共边并合并面",
+      "category": "geometry",
+      "kind": "web_lab",
+      "source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/cases/topology_edit/execute.rs"
+      },
+      "source_present": true,
+      "entry_selector": "topo-join-faces",
+      "modules": [
+        "rcmg-topo"
+      ],
+      "support_modules": [
+        "rcmg-core",
+        "rcmg-mesh"
+      ],
+      "visual_url": "labs.html#showcase-topo-join-faces",
+      "checks": {
+        "rust_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/euler-release-20261210.json"
+            }
+          ],
+          "scope": "B03有限本地Owner/消费者/native-WASM/真实交互通过；不是全Topo成熟或正式注册发行"
+        },
+        "rust_native": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/euler-release-20261210.json"
+            }
+          ],
+          "scope": "B03有限本地Owner/消费者/native-WASM/真实交互通过；不是全Topo成熟或正式注册发行"
+        },
+        "wasm_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/euler-release-20261210.json"
+            }
+          ],
+          "scope": "B03有限本地Owner/消费者/native-WASM/真实交互通过；不是全Topo成熟或正式注册发行"
+        },
+        "wasm_run": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/euler-release-20261210.json"
+            }
+          ],
+          "scope": "B03有限本地Owner/消费者/native-WASM/真实交互通过；不是全Topo成熟或正式注册发行"
+        },
+        "visual_interaction": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/euler-release-20261210.json"
+            }
+          ],
+          "scope": "B03有限本地Owner/消费者/native-WASM/真实交互通过；不是全Topo成熟或正式注册发行"
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "B03候选，尚未签收"
+        }
+      },
+      "description": "调用派生BRep真实编辑；前后帧、原始邻接和旧新映射来自Rust，同步验证失败不修改来源。",
+      "units": "长度m；稠密表索引不是精确CAD作者身份。max_entries是单快照记录上限，非字节/CPU预算。",
+      "web_adaptation": "原算法在WASM计算；Three.js只消费显示回执。",
+      "capability_ids": [
+        "TopologyAlgorithms"
+      ],
+      "runtime": {
+        "kind": "showcase",
+        "case_id": "topo-join-faces",
+        "presets": {
+          "共边合面 / Join faces": {
+            "width_m": 1.0,
+            "height_m": 1.0,
+            "with_hole": false,
+            "max_entries": 1000
+          },
+          "保留孔洞 / Preserve a hole": {
+            "width_m": 1.0,
+            "height_m": 1.0,
+            "with_hole": true,
+            "max_entries": 1000
+          },
+          "预算拒绝 / Budget rejection": {
+            "width_m": 1.0,
+            "height_m": 1.0,
+            "with_hole": true,
+            "max_entries": 1
+          }
+        }
+      },
+      "rust_command": "cargo run --manifest-path examples/showcase/Cargo.toml --bin rcmg-showcase-cli -- topo-join-faces '<JSON>'",
+      "title_en": "Remove a separator and join faces",
+      "binding_source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/runtime.rs"
+      },
+      "kernel_sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-topo/src/euler_ops/delete.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-topo/src/euler_ops/create.rs"
+        }
+      ],
+      "rustdoc_paths": [],
+      "navigation_group": "modeling",
+      "input_scenarios": [
+        {
+          "id": "shared-edge",
+          "preset": "共边合面 / Join faces"
+        },
+        {
+          "id": "with-hole",
+          "preset": "保留孔洞 / Preserve a hole"
+        },
+        {
+          "id": "budget",
+          "preset": "预算拒绝 / Budget rejection"
+        }
+      ]
+    },
+    {
+      "id": "showcase-topo-join-edges",
+      "title": "合并两条边并删除中点",
+      "category": "geometry",
+      "kind": "web_lab",
+      "source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/cases/topology_edit/execute.rs"
+      },
+      "source_present": true,
+      "entry_selector": "topo-join-edges",
+      "modules": [
+        "rcmg-topo"
+      ],
+      "support_modules": [
+        "rcmg-core",
+        "rcmg-mesh"
+      ],
+      "visual_url": "labs.html#showcase-topo-join-edges",
+      "checks": {
+        "rust_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/euler-release-20261210.json"
+            }
+          ],
+          "scope": "B03有限本地Owner/消费者/native-WASM/真实交互通过；不是全Topo成熟或正式注册发行"
+        },
+        "rust_native": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/euler-release-20261210.json"
+            }
+          ],
+          "scope": "B03有限本地Owner/消费者/native-WASM/真实交互通过；不是全Topo成熟或正式注册发行"
+        },
+        "wasm_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/euler-release-20261210.json"
+            }
+          ],
+          "scope": "B03有限本地Owner/消费者/native-WASM/真实交互通过；不是全Topo成熟或正式注册发行"
+        },
+        "wasm_run": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/euler-release-20261210.json"
+            }
+          ],
+          "scope": "B03有限本地Owner/消费者/native-WASM/真实交互通过；不是全Topo成熟或正式注册发行"
+        },
+        "visual_interaction": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/euler-release-20261210.json"
+            }
+          ],
+          "scope": "B03有限本地Owner/消费者/native-WASM/真实交互通过；不是全Topo成熟或正式注册发行"
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "B03候选，尚未签收"
+        }
+      },
+      "description": "调用派生BRep真实编辑；前后帧、原始邻接和旧新映射来自Rust，同步验证失败不修改来源。",
+      "units": "长度m；稠密表索引不是精确CAD作者身份。max_entries是单快照记录上限，非字节/CPU预算。",
+      "web_adaptation": "原算法在WASM计算；Three.js只消费显示回执。",
+      "capability_ids": [
+        "TopologyAlgorithms"
+      ],
+      "runtime": {
+        "kind": "showcase",
+        "case_id": "topo-join-edges",
+        "presets": {
+          "共线合并 / Collinear join": {
+            "width_m": 1.0,
+            "height_m": 1.0,
+            "bend_ratio": 0.0,
+            "branch": false,
+            "max_entries": 1000
+          },
+          "折线变弦 / Replace bend by chord": {
+            "width_m": 1.0,
+            "height_m": 1.0,
+            "bend_ratio": 0.6,
+            "branch": false,
+            "max_entries": 1000
+          },
+          "支边拒绝 / Branch rejection": {
+            "width_m": 1.0,
+            "height_m": 1.0,
+            "bend_ratio": 0.6,
+            "branch": true,
+            "max_entries": 1000
+          }
+        }
+      },
+      "rust_command": "cargo run --manifest-path examples/showcase/Cargo.toml --bin rcmg-showcase-cli -- topo-join-edges '<JSON>'",
+      "title_en": "Join two edges and remove the middle vertex",
+      "binding_source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/runtime.rs"
+      },
+      "kernel_sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-topo/src/euler_ops/delete.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-topo/src/euler_ops/create.rs"
+        }
+      ],
+      "rustdoc_paths": [],
+      "navigation_group": "modeling",
+      "input_scenarios": [
+        {
+          "id": "collinear",
+          "preset": "共线合并 / Collinear join"
+        },
+        {
+          "id": "bend",
+          "preset": "折线变弦 / Replace bend by chord"
+        },
+        {
+          "id": "branch",
+          "preset": "支边拒绝 / Branch rejection"
+        }
+      ]
+    },
+    {
+      "id": "showcase-topo-split-edge",
+      "title": "拆分共边并同步两个面环",
+      "category": "geometry",
+      "kind": "web_lab",
+      "source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/cases/topology_edit/execute.rs"
+      },
+      "source_present": true,
+      "entry_selector": "topo-split-edge",
+      "modules": [
+        "rcmg-topo"
+      ],
+      "support_modules": [
+        "rcmg-core",
+        "rcmg-mesh"
+      ],
+      "visual_url": "labs.html#showcase-topo-split-edge",
+      "checks": {
+        "rust_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/euler-release-20261210.json"
+            }
+          ],
+          "scope": "B03有限本地Owner/消费者/native-WASM/真实交互通过；不是全Topo成熟或正式注册发行"
+        },
+        "rust_native": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/euler-release-20261210.json"
+            }
+          ],
+          "scope": "B03有限本地Owner/消费者/native-WASM/真实交互通过；不是全Topo成熟或正式注册发行"
+        },
+        "wasm_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/euler-release-20261210.json"
+            }
+          ],
+          "scope": "B03有限本地Owner/消费者/native-WASM/真实交互通过；不是全Topo成熟或正式注册发行"
+        },
+        "wasm_run": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/euler-release-20261210.json"
+            }
+          ],
+          "scope": "B03有限本地Owner/消费者/native-WASM/真实交互通过；不是全Topo成熟或正式注册发行"
+        },
+        "visual_interaction": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/euler-release-20261210.json"
+            }
+          ],
+          "scope": "B03有限本地Owner/消费者/native-WASM/真实交互通过；不是全Topo成熟或正式注册发行"
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "B03候选，尚未签收"
+        }
+      },
+      "description": "调用派生BRep真实编辑；前后帧、原始邻接和旧新映射来自Rust，同步验证失败不修改来源。",
+      "units": "长度m；稠密表索引不是精确CAD作者身份。max_entries是单快照记录上限，非字节/CPU预算。",
+      "web_adaptation": "原算法在WASM计算；Three.js只消费显示回执。",
+      "capability_ids": [
+        "TopologyAlgorithms"
+      ],
+      "runtime": {
+        "kind": "showcase",
+        "case_id": "topo-split-edge",
+        "presets": {
+          "共边拆分 / Shared edge split": {
+            "width_m": 1.0,
+            "height_m": 1.0,
+            "with_hole": false,
+            "max_entries": 1000
+          }
+        }
+      },
+      "rust_command": "cargo run --manifest-path examples/showcase/Cargo.toml --bin rcmg-showcase-cli -- topo-split-edge '<JSON>'",
+      "title_en": "Split a shared edge and update both face loops",
+      "binding_source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/runtime.rs"
+      },
+      "kernel_sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-topo/src/euler_ops/delete.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-topo/src/euler_ops/create.rs"
+        }
+      ],
+      "rustdoc_paths": [],
+      "navigation_group": "modeling",
+      "input_scenarios": [
+        {
+          "id": "shared-split",
+          "preset": "共边拆分 / Shared edge split"
+        }
+      ]
+    },
+    {
+      "id": "euler_edit_scaling",
+      "title": "真实原子拓扑编辑规模测量",
+      "category": "geometry",
+      "kind": "performance_probe",
+      "source": {
+        "root": "rcmg",
+        "path": "crates/rcmg-topo/examples/euler_edit_scaling.rs"
+      },
+      "source_present": true,
+      "modules": [
+        "rcmg-topo"
+      ],
+      "support_modules": [
+        "rcmg-core"
+      ],
+      "visual_url": null,
+      "checks": {
+        "rust_native": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/euler-release-20261210.json"
+            }
+          ],
+          "scope": "B03有限本地Owner/消费者/native-WASM/真实交互通过；不是全Topo成熟或正式注册发行"
+        },
+        "wasm_compile": {
+          "status": "not_applicable",
+          "evidence": [],
+          "scope": "B03原生规模探针，WASM/可视化由四个同核Euler入口覆盖；当前尚待实测"
+        },
+        "wasm_run": {
+          "status": "not_applicable",
+          "evidence": [],
+          "scope": "B03原生规模探针，WASM/可视化由四个同核Euler入口覆盖；当前尚待实测"
+        },
+        "visual_interaction": {
+          "status": "not_applicable",
+          "evidence": [],
+          "scope": "B03原生规模探针，WASM/可视化由四个同核Euler入口覆盖；当前尚待实测"
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "B03原生规模探针，WASM/可视化由四个同核Euler入口覆盖；当前尚待实测"
+        },
+        "rust_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/euler-release-20261210.json"
+            }
+          ],
+          "scope": "B03有限本地Owner/消费者/native-WASM/真实交互通过；不是全Topo成熟或正式注册发行"
+        }
+      },
+      "description": "100/1000/10000顶点线链的实际删边删点，含草稿、压实映射和邻接重建；默认固定dev，九个样本不代表生产性能。",
+      "units": "长度m，计时ms；单位记录与真实输入一致。",
+      "web_adaptation": "计时探针使用原生Instant；同核四个独立Euler示例提供真实WASM交互。",
+      "cargo": {
+        "manifest": {
+          "root": "rcmg",
+          "path": "crates/rcmg-topo/Cargo.toml"
+        },
+        "package": "rcmg-topo",
+        "target": "euler_edit_scaling",
+        "features": [],
+        "default_features": true
+      },
+      "rust_command": "cargo run --manifest-path Cargo.toml -p rcmg-topo --example euler_edit_scaling",
+      "navigation_group": "modeling",
+      "title_en": "Atomic topology edit scaling"
     }
   ],
   "library_checks": [

@@ -3,13 +3,13 @@
 核对日期：2026-12-07。本轮 108 个检查项，覆盖27个Owner、10类问题。
 
 **本页是审计与设计快照，不是新算法交付。** 实现、测试、性能、绑定、演示和产品集成分开认定。
-2026-12-10用户授权首个Release：按ARCHITECTURE八道门串行完成，P04双端签收，N11有限本地验收；算法、demo和验证同步，全部注册发行及Release另验。
+2026-12-10首个Release八道门：P04/N11双端有限签收，B03本地有限验收、公开接续；不以实现存在签生产/全库成熟。
 本清单不是全行业所有算法的穷尽证明，也不是函数数、强制新增算法数或完成率。原31项及cga.js逐方法对照与此交叠，不能相加。
 
 | 源码状态 | 检查项 | 含义 |
 | --- | ---: | --- |
-| 实现存在 / implemented | 37 | 实现正文及入口存在，仅限本行合同，不等于生产/性能已达标 |
-| 部分/有缺口 / partial | 37 | 有实现，但合同/完整度/效率/唯一Owner或验证有明确缺口 |
+| 实现存在 / implemented | 38 | 实现正文及入口存在，仅限本行合同，不等于生产/性能已达标 |
+| 部分/有缺口 / partial | 36 | 有实现，但合同/完整度/效率/唯一Owner或验证有明确缺口 |
 | 冻结候选 / candidate | 1 | 冻结的未验收候选，不是可用能力或已交付 |
 | 未定位公共实现 / not_located | 32 | 在所审Owner导出/源码及多名称检索中未定位公共实现；不把依赖能力/注释当实现 |
 | 占位计算 / placeholder | 1 | 接口/名字存在，但关键计算为空或返回初值等替身；不能当算法可用 |
@@ -39,7 +39,7 @@ python tools/mainstream_audit.py --check
 ## P0：先纠正已知错误与误导接口
 
 - **N11 数值积分与误差/预算终止**：自适应Simpson唯一Owner为Calculus，误差/求值/深度/舍入/回调错误显式Result；Curve弧长删除忽略容差副本并直接消费。误差为启发式估计，非严格证书；其它固定步长积分的退化输入/预算合同未在本节点收口，家族仍partial。
-- **B03 旧Euler删除/合并真实修改**：部分方法仅检查后返回true而未修改；不能混同现代CAD正式删除链
+- **B03 旧Euler删除/合并真实修改**：派生BRep的三处假成功已替换为真实有界原子删除/合并，构造和拆边同步关联、外环/孔环；显式错误、完整稠密映射和孔Euler特征。精确作者BRepTopology仍独立，旧Shell/Solid测度精度等未随此完成。
 - **P04 真实Sobol低差异序列**：真实二维32位Sobol及数字XOR移位、f64输出/2^32耗尽已本地验收，Game冒名Halton入口删除、原Halton保留；非Owen扰乱，非任意维实现。公开发行另验。
 - **S01 GJK/EPA/SAT与支撑映射**：GJK固定32轮耗尽返回false，未解决与不相交混淆；不等于数学核不存在
 - **S08 占位NDT/另一ICP与位姿应用**：NdtMatcher::align未读点云直接返回initial_guess；IcpMatcher未算变换；Pose::transform_point忽略旋转。与AI原真实ICP分开，禁止登记为NDT/ICP已实现
@@ -172,7 +172,7 @@ P0是下阶段算法修复顺序，本轮不靠修掉少量错误冒充全面补
 | --- | --- | --- | --- |
 | B01 · `rcmg-cad` | [精确B-Rep布尔](../../crates/rcmg-cad/src/exact_brep_boolean.rs) | 部分/有缺口 | P1 · 平面/受支持解析面及复合体有真实事务；一般NURBS及全退化域未齐 |
 | B02 · `rcmg-cad` | [画线分区、删除与推拉](../../crates/rcmg-cad/src/direct_body_source) | 部分/有缺口 | P1 · 现代作者链有真实算法；跨曲面/复杂交互和产品验收不能从局部库测试外推 |
-| B03 · `rcmg-topo` | [旧Euler删除/合并真实修改](../../crates/rcmg-topo/src/euler_ops.rs) | 部分/有缺口 | P0 · 部分方法仅检查后返回true而未修改；不能混同现代CAD正式删除链 |
+| B03 · `rcmg-topo` | [旧Euler删除/合并真实修改](../../crates/rcmg-topo/src/euler_ops.rs) | 实现存在 | P0 · 派生BRep的三处假成功已替换为真实有界原子删除/合并，构造和拆边同步关联、外环/孔环；显式错误、完整稠密映射和孔Euler特征。精确作者BRepTopology仍独立，旧Shell/Solid测度精度等未随此完成。 |
 | B04 · `rcmg-cad` | [挤压、旋转、放样与扫掠](../../crates/rcmg-cad/src/lib.rs) | 部分/有缺口 | P1 · 多条能力已实现但输入域分开；一般截面/导引/复杂布尔耦合仍需核验 |
 | B05 · `rcmg-surface` | [真正等距曲面/实体壳偏移](../../crates/rcmg-surface/src/operations/editing.rs) | 部分/有缺口 | P1 · 控制点法向位移不保证原曲面等距；凹部/相交/裁剪/拓扑重建未完整 |
 | B06 · `rcmg-curve` | [恒半径圆角和倒角](../../crates/rcmg-curve/src/fillet) | 实现存在 | P1 · 恒半径两直边及有限实体特征已有；不能重复开发原核 |
