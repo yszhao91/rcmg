@@ -4,11 +4,11 @@
   "scope": "主流能力合同反向审查，不是每一公开函数等价性或全行业穷尽证明",
   "implementation_phase": "审计/11组合同基线保留；G09/G10按本文件后续有限实现和验收更新，不把实现存在当生产/性能成熟。",
   "execution_policy": {
-    "current": "2026-12-10用户授权首个Release：按ARCHITECTURE八道门串行完成，先五类P0，当前P04；算法、demo和验证同步，全部注册发行及Release另验。",
+    "current": "2026-12-10用户授权首个Release：按ARCHITECTURE八道门串行完成，P04双端签收，N11有限本地验收；算法、demo和验证同步，全部注册发行及Release另验。",
     "delivery": "每节点分别记录Owner、规范数据、真实消费者、独立oracle、native/WASM、复杂输入/预设/随机种子、复制代码及性能；Git/CI/Pages/注册包分开签收",
     "p0": "产品非预期错误优先；相关P0优先修复，不把无关P0全量清理作为高收益功能的前置",
     "reuse": "优先直接吸收成熟开源实现：固定源码/版本，保规范原类型与唯一Owner，来源许可、退化域、性能差分和同源demo同节点验证。",
-    "next_node": "P04二维节点本地通过，公开发行接续；下一N11积分终止，继而B03/S01/S08。首个Release八道门继续开放。"
+    "next_node": "N11公开验证后处理B03/S01/S08，继而收口API/平台/性能/正式发行八道门。"
   },
   "source_snapshot": "原108项审计基线为Xor97a8506；G09/G10按后续真实源码/节点原件更新，不反写历史基线计数。",
   "source_file_search_count": 11697,
@@ -578,15 +578,20 @@
         {
           "root": "rcmg",
           "path": "crates/rcmg-curve/src/operations.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-calculus/src/integrate/adaptive.rs"
         }
       ],
-      "findings": "Calculus使用epsilon但深度耗尽不报告；Curve另一adaptive_simpson不以tolerance终止，须分开归集",
-      "implementation_verification": "source_contract_review_only",
-      "native": "not_rerun_in_this_audit",
-      "wasm": "not_rerun_in_this_audit",
+      "findings": "自适应Simpson唯一Owner为Calculus，误差/求值/深度/舍入/回调错误显式Result；Curve弧长删除忽略容差副本并直接消费。误差为启发式估计，非严格证书；其它固定步长积分的退化输入/预算合同未在本节点收口，家族仍partial。",
+      "implementation_verification": "bounded_adaptive_owner_and_actual_curve_consumer_locally_verified; independent_public_snapshot_pending",
+      "native": "owner_and_curve_termination_contracts_passed; xor_workspace_all_targets_check_passed",
+      "wasm": "124_showcase_cases_275_presets_and_992_seeded_inputs_native_wasm; bounded_demo_not_full_feature_matrix",
       "performance": "not_certified_by_presence",
       "demo_ids": [
-        "showcase-integration"
+        "showcase-integration",
+        "showcase-adaptive-integration"
       ],
       "binding": "not_implied_by_module_or_demo",
       "owner_status": "existing_or_proposed_with_existing_capability_family",

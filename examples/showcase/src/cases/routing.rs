@@ -1,5 +1,6 @@
 //! 示例入口分派；只调用各示例Owner适配，不承载计算。
 use super::{
+    adaptive_integration,
     analytic_precision, constraints, direct_owners, domains, exact_boolean, geometric, geometry,
     inner_boundary, interval_midpoint, modeling, numerics, parametric_native, path_stationing,
     physics_data, polygon_material, polygon_offset, procedural, project_plate, ray_batch,
@@ -9,6 +10,7 @@ use crate::model::Output;
 use serde_json::Value;
 pub fn run(id: &str, input: &Value) -> Result<Output, String> {
     match id {
+        "adaptive-integration" => adaptive_integration::run(input),
         "sobol-2d" => sobol::run(input),
         "interval-midpoint" => interval_midpoint::run(input),
         "polygon-material" => polygon_material::run(input),

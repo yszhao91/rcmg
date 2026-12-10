@@ -194,7 +194,8 @@
       "data_structures": "OdeOptions / OdeSample / OdeSolution / OdeEvent / FourierPlan<T> / FftDirection / FourierBudget",
       "algorithm_entrypoints": "finite_difference / integrate / ode / dae / autodiff / fourier (optional fft feature)",
       "example_ids": [
-        "showcase-integration"
+        "showcase-integration",
+        "showcase-adaptive-integration"
       ],
       "gap": "仅所列入口的有限合同；源码/原生/WASM/网页验收分别记录，不表示该库全部算法已展示。",
       "scope": "代表性公开入口导航，不是逐函数能力认证或完整性声明",
@@ -23044,6 +23045,143 @@
         {
           "id": "non-power",
           "preset": "非平衡前缀 / Non-power prefix"
+        }
+      ]
+    },
+    {
+      "id": "showcase-adaptive-integration",
+      "title": "自适应积分：收敛与预算终止",
+      "category": "numerics",
+      "kind": "web_lab",
+      "source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/cases/adaptive_integration.rs"
+      },
+      "source_present": true,
+      "entry_selector": "adaptive-integration",
+      "modules": [
+        "rcmg-calculus"
+      ],
+      "support_modules": [
+        "rcmg-core"
+      ],
+      "visual_url": "labs.html#showcase-adaptive-integration",
+      "checks": {
+        "rust_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/integration-release-20261210.json"
+            }
+          ],
+          "scope": "本地有限exp积分三情形/生成输入/复制JS和TS；非所有积分合同或生产性能"
+        },
+        "rust_native": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/integration-release-20261210.json"
+            }
+          ],
+          "scope": "本地有限exp积分三情形/生成输入/复制JS和TS；非所有积分合同或生产性能"
+        },
+        "wasm_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/integration-release-20261210.json"
+            }
+          ],
+          "scope": "本地有限exp积分三情形/生成输入/复制JS和TS；非所有积分合同或生产性能"
+        },
+        "wasm_run": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/integration-release-20261210.json"
+            }
+          ],
+          "scope": "本地有限exp积分三情形/生成输入/复制JS和TS；非所有积分合同或生产性能"
+        },
+        "visual_interaction": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/integration-release-20261210.json"
+            }
+          ],
+          "scope": "本地有限exp积分三情形/生成输入/复制JS和TS；非所有积分合同或生产性能"
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "N11候选验证中，非已验收"
+        }
+      },
+      "description": "指数函数积分，分别显示估计收敛、深度耗尽和求值预算耗尽；失败不返回伪造积分值。",
+      "units": "参数与函数值为无量纲示例；epsilon是绝对积分误差估计目标。",
+      "web_adaptation": "原算法在WASM计算；Three.js只消费显示回执。",
+      "capability_ids": [
+        "NumericalIntegration"
+      ],
+      "runtime": {
+        "kind": "showcase",
+        "case_id": "adaptive-integration",
+        "presets": {
+          "估计收敛 / Converged": {
+            "a": 0.0,
+            "b": 1.0,
+            "epsilon": 1e-10,
+            "max_depth": 20,
+            "max_evaluations": 10000
+          },
+          "深度耗尽 / Depth limit": {
+            "a": 0.0,
+            "b": 1.0,
+            "epsilon": 1e-10,
+            "max_depth": 0,
+            "max_evaluations": 10000
+          },
+          "求值耗尽 / Evaluation budget": {
+            "a": 0.0,
+            "b": 1.0,
+            "epsilon": 1e-10,
+            "max_depth": 20,
+            "max_evaluations": 2
+          }
+        }
+      },
+      "rust_command": "cargo run --manifest-path examples/showcase/Cargo.toml --bin rcmg-showcase-cli -- adaptive-integration '<JSON>'",
+      "title_en": "Adaptive integration termination",
+      "binding_source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/runtime.rs"
+      },
+      "kernel_sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-calculus/src/integrate/adaptive.rs"
+        }
+      ],
+      "rustdoc_paths": [],
+      "navigation_group": "numerics",
+      "input_scenarios": [
+        {
+          "id": "converged",
+          "preset": "估计收敛 / Converged"
+        },
+        {
+          "id": "depth-limit",
+          "preset": "深度耗尽 / Depth limit"
+        },
+        {
+          "id": "evaluation-budget",
+          "preset": "求值耗尽 / Evaluation budget"
         }
       ]
     }

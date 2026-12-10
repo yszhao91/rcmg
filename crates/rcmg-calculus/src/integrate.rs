@@ -2,6 +2,11 @@
 //!
 //! 提供各种数值积分方法，用于计算定积分。
 
+mod adaptive;
+pub use adaptive::{
+    IntegrationError, IntegrationOptions, IntegrationReport, adaptive_simpson_with,
+};
+
 /// 梯形法则（Trapezoidal Rule）
 ///
 /// ∫f(x)dx ≈ h/2 * [f(a) + 2∑f(xᵢ) + f(b)]
@@ -119,39 +124,29 @@ where
 /// 自适应辛普森积分
 ///
 /// 根据误差估计自动调整步长
-pub fn adaptive_simpson<F>(f: F, a: f64, b: f64, epsilon: f64) -> f64
-where
-    F: Fn(f64) -> f64,
-{
-    adaptive_simpson_recursive(&f, a, b, epsilon, simpson(&f, a, b, 2), 10)
-}
-
-fn adaptive_simpson_recursive<F>(
-    f: &F,
+///
+/// 返回Result，预算/细分耗尽不返回近似成功值。需要控制工作量与诊断时使用
+/// `adaptive_simpson_with`。误差为Simpson局部估计，不是认证区间上界。
+pub fn adaptive_simpson<F>(
+    f: F,
     a: f64,
     b: f64,
     epsilon: f64,
-    whole: f64,
-    max_depth: usize,
-) -> f64
+) -> Result<f64, IntegrationError<core::convert::Infallible>>
 where
     F: Fn(f64) -> f64,
 {
-    if max_depth == 0 {
-        return whole;
-    }
-
-    let mid = (a + b) / 2.0;
-    let left = simpson(f, a, mid, 2);
-    let right = simpson(f, mid, b, 2);
-    let combined = left + right;
-
-    if (combined - whole).abs() <= 15.0 * epsilon {
-        combined + (combined - whole) / 15.0
-    } else {
-        adaptive_simpson_recursive(f, a, mid, epsilon / 2.0, left, max_depth - 1)
-            + adaptive_simpson_recursive(f, mid, b, epsilon / 2.0, right, max_depth - 1)
-    }
+    adaptive_simpson_with(
+        |x| Ok(f(x)),
+        a,
+        b,
+        IntegrationOptions {
+            absolute_error: epsilon,
+            max_evaluations: 1_000_000,
+            max_depth: 32,
+        },
+    )
+    .map(|report| report.value)
 }
 
 /// 蒙特卡洛积分
@@ -227,7 +222,7 @@ mod tests {
     #[test]
     fn test_adaptive_simpson() {
         let f = |x: f64| x * x;
-        let result = adaptive_simpson(f, 0.0, 1.0, 1e-8);
+        let result = adaptive_simpson(f, 0.0, 1.0, 1e-8).unwrap();
         assert!((result - 1.0 / 3.0).abs() < 1e-6);
     }
 

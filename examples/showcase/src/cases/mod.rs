@@ -1,5 +1,6 @@
 //! 每个例子只构造输入、调用原库和整理回执。
 mod analytic_precision;
+mod adaptive_integration;
 mod constraints;
 mod direct_owners;
 mod domains;

@@ -50,7 +50,7 @@ fn test_curve_length() {
         XYZ::new(2.0, 0.0, 0.0),
     );
 
-    let length = curve_length(&curve, 0.0, 1.0, 1e-5);
+    let length = curve_length(&curve, 0.0, 1.0, 1e-5).unwrap();
     // 直线的长度应该接近 2.0
     assert!((length - 2.0).abs() < 0.1);
 }
@@ -111,7 +111,7 @@ fn test_curve_length_zero_range() {
         XYZ::new(2.0, 0.0, 0.0),
     );
 
-    let length = curve_length(&curve, 0.5, 0.5, 1e-5);
+    let length = curve_length(&curve, 0.5, 0.5, 1e-5).unwrap();
     assert!(length.abs() < 0.01);
 }
 

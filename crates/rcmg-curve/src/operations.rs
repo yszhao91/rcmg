@@ -142,37 +142,24 @@ pub fn project_point_to_curve<T: FloatScalar>(
 ///
 /// # 返回
 ///
-/// 曲线长度
-pub fn curve_length<T: FloatScalar>(curve: &dyn Curve<T>, t0: T, t1: T, tolerance: T) -> T {
-    adaptive_simpson(curve, t0, t1, tolerance, 10)
-}
-
-/// 自适应辛普森积分
-fn adaptive_simpson<T: FloatScalar>(
+/// 曲线长度；失败显式返回积分终止原因，不将耗尽预算的估计当成成功。
+pub fn curve_length<T: FloatScalar + Into<f64>>(
     curve: &dyn Curve<T>,
-    a: T,
-    b: T,
+    t0: T,
+    t1: T,
     tolerance: T,
-    max_depth: usize,
-) -> T {
-    let c = (a + b) / T::from_f32(2.0);
-    let h = b - a;
-
-    // 使用导数的长度而不是切向量的长度
-    let fa = curve.derivative(a).length();
-    let fb = curve.derivative(b).length();
-    let fc = curve.derivative(c).length();
-
-    let s = (h / T::from_f32(6.0)) * (fa + T::from_f32(4.0) * fc + fb);
-
-    if max_depth == 0 {
-        return s;
-    }
-
-    let left = adaptive_simpson(curve, a, c, tolerance / T::from_f32(2.0), max_depth - 1);
-    let right = adaptive_simpson(curve, c, b, tolerance / T::from_f32(2.0), max_depth - 1);
-
-    left + right
+) -> Result<T, rcmg_calculus::integrate::IntegrationError<core::convert::Infallible>> {
+    rcmg_calculus::integrate::adaptive_simpson_with(
+        |t| Ok(curve.derivative(t).length()),
+        t0,
+        t1,
+        rcmg_calculus::integrate::IntegrationOptions {
+            absolute_error: tolerance,
+            max_evaluations: 1_000_000,
+            max_depth: 32,
+        },
+    )
+    .map(|report| report.value.abs())
 }
 
 /// 曲线采样

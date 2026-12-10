@@ -2,6 +2,9 @@
 import {constraintObservations} from './constraint_guides.mjs';
 const guide = (question, observe, experiment) => ({ question, observe, experiment });
 const specific = {
+  'adaptive-integration':guide('预算耗尽为什么不能算积分成功？ / Integration termination',
+    '蓝线是exp(x)，绿色标积分域，红点是原核真实求值（最多显示1024点）。查看termination：estimated_converged只有误差估计，不是严格证书；DepthLimit或EvaluationBudget时value为空。',
+    '调整epsilon、max_depth和max_evaluations，比较估计收敛与两种终止；原始回执保留失败状态，不用0或旧结果替代。'),
   'sobol-2d':guide('Sobol点怎样均匀覆盖单位正方形？ / Sobol digital net',
     '蓝点来自Stats原核，灰框是无量纲单位域。4×4计数来自Rust；64或256点完整前缀每格相等，63点不承诺平衡。数字移位是整数XOR，不是Owen扰乱。',
     '修改count与两维数字移位，按种子生成并重放；分别打开原点、移位和非2的幂情形。'),

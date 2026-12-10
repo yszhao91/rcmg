@@ -1,0 +1,26 @@
+{
+  "status": "local_bounded_adaptive_integration_passed",
+  "owners": [
+    "rcmg-calculus",
+    "rcmg-curve"
+  ],
+  "owner_new_contract_tests": 5,
+  "showcase_cases": 124,
+  "presets": 275,
+  "random_inputs": 992,
+  "browser": {
+    "presets": 3,
+    "generated": 3,
+    "copied_js": 3,
+    "copied_strict_ts": 3,
+    "budget_recovery": true
+  },
+  "limitations": [
+    "公开固定提交的CI/Pages尚待验收",
+    "误差为启发式估计，非严格证书",
+    "固定步长积分等其它API未在此收口",
+    "完整生产性能/正式JS绑定和注册包保持开放",
+    "当前工作树其它f64/AD候选不纳入此节点"
+  ],
+  "evidence_owner": "Xor process/reviews/RCMG_FIRST_RELEASE_2026-12-10.md"
+}

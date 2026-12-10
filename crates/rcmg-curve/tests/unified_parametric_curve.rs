@@ -18,7 +18,7 @@ fn line_uses_same_generic_sampling_and_length_ports() {
     assert_eq!(derivative, XYZ::new(3.0, 4.0, 0.0));
     assert_eq!(Curve::tangent(&curve, 0.5), XYZ::new(0.6, 0.8, 0.0));
     assert_eq!(sample_curve(&curve, 3)[1], point);
-    assert!((curve_length(&curve, 0.0, 1.0, 1e-5) - 5.0).abs() < 1e-5);
+    assert!((curve_length(&curve, 0.0, 1.0, 1e-5).unwrap() - 5.0).abs() < 1e-5);
 }
 
 #[test]

@@ -3,7 +3,7 @@
 核对日期：2026-12-07。本轮 108 个检查项，覆盖27个Owner、10类问题。
 
 **本页是审计与设计快照，不是新算法交付。** 实现、测试、性能、绑定、演示和产品集成分开认定。
-2026-12-10用户授权首个Release：按ARCHITECTURE八道门串行完成，先五类P0，当前P04；算法、demo和验证同步，全部注册发行及Release另验。
+2026-12-10用户授权首个Release：按ARCHITECTURE八道门串行完成，P04双端签收，N11有限本地验收；算法、demo和验证同步，全部注册发行及Release另验。
 本清单不是全行业所有算法的穷尽证明，也不是函数数、强制新增算法数或完成率。原31项及cga.js逐方法对照与此交叠，不能相加。
 
 | 源码状态 | 检查项 | 含义 |
@@ -38,7 +38,7 @@ python tools/mainstream_audit.py --check
 
 ## P0：先纠正已知错误与误导接口
 
-- **N11 数值积分与误差/预算终止**：Calculus使用epsilon但深度耗尽不报告；Curve另一adaptive_simpson不以tolerance终止，须分开归集
+- **N11 数值积分与误差/预算终止**：自适应Simpson唯一Owner为Calculus，误差/求值/深度/舍入/回调错误显式Result；Curve弧长删除忽略容差副本并直接消费。误差为启发式估计，非严格证书；其它固定步长积分的退化输入/预算合同未在本节点收口，家族仍partial。
 - **B03 旧Euler删除/合并真实修改**：部分方法仅检查后返回true而未修改；不能混同现代CAD正式删除链
 - **P04 真实Sobol低差异序列**：真实二维32位Sobol及数字XOR移位、f64输出/2^32耗尽已本地验收，Game冒名Halton入口删除、原Halton保留；非Owen扰乱，非任意维实现。公开发行另验。
 - **S01 GJK/EPA/SAT与支撑映射**：GJK固定32轮耗尽返回false，未解决与不相交混淆；不等于数学核不存在
@@ -64,7 +64,7 @@ P0是下阶段算法修复顺序，本轮不靠修掉少量错误冒充全面补
 | N08 · `rcmg-calculus` | [稀疏前向一/二阶自动微分](../../crates/rcmg-calculus/src/autodiff) | 实现存在 | P1 · Dual、Jacobian、Hessian真实存在；可微原语范围与奇点分别检查 |
 | N09 · `rcmg-traits` | [共用普通浮点/AD接口](../../crates/rcmg-traits/src/lib.rs) | 冻结候选 | P1 · 接口已实现，583项与CAD910/七库strict通过；宿主/WASM/320行保真仍待验，源码冻结 |
 | N10 · `rcmg-calculus` | [反向AD、tape与着色压缩](../../crates/rcmg-calculus/src/lib.rs) | 未定位公共实现 | P3 · 公开文档明确无反向tape；不是已有前向AD的同义词 |
-| N11 · `rcmg-calculus` | [数值积分与误差/预算终止](../../crates/rcmg-calculus/src/integrate.rs) | 部分/有缺口 | P0 · Calculus使用epsilon但深度耗尽不报告；Curve另一adaptive_simpson不以tolerance终止，须分开归集 |
+| N11 · `rcmg-calculus` | [数值积分与误差/预算终止](../../crates/rcmg-calculus/src/integrate.rs) | 部分/有缺口 | P0 · 自适应Simpson唯一Owner为Calculus，误差/求值/深度/舍入/回调错误显式Result；Curve弧长删除忽略容差副本并直接消费。误差为启发式估计，非严格证书；其它固定步长积分的退化输入/预算合同未在本节点收口，家族仍partial。 |
 | N12 · `rcmg-calculus` | [ODE事件与BDF DAE](../../crates/rcmg-calculus/src/ode) | 实现存在 | P2 · 自适应RK45/事件及BDF有状态报告；不等于通用FEM/PDE场求解器 |
 | N13 · `rcmg-calculus` | [频域FFT与复数规范数据](../../crates/rcmg-calculus/src/fourier.rs) | 实现存在 | P2 · FFT可选后端RustFFT与原Complex已归集；专用Web绑定/演示待补 |
 | N14 · `rcmg-stats` | [概率分布、统计与采样](../../crates/rcmg-stats/src/lib.rs) | 部分/有缺口 | P2 · 当前仅Normal/Uniform/Poisson及MonteCarlo/importance接口；未形成多元统计/估计器完整框架，不能称通用统计全覆盖 |

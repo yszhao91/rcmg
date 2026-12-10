@@ -1,3 +1,5 @@
+import {assertAdaptive} from './adaptive-oracle.mjs';
+import {assertSobol} from './sobol-oracle.mjs';
 import {assertParametricNative} from './parametric-oracle.mjs';
 import {assertMidpoint} from './midpoint-oracle.mjs';
 // 同一网页输入生成器驱动真实 Rust/WASM，并保留种子和失败输入；不生成伪造结果。
@@ -37,6 +39,8 @@ try {
       if(id==='analytic-precision')assertAnalyticPrecision(actual,input);
       if(id==='parametric-native')assertParametricNative(actual,input);
       if(id==='interval-midpoint')assertMidpoint(actual,input);
+      if(id==='adaptive-integration')assertAdaptive(actual,input);
+      if(id==='sobol-2d')assertSobol(actual,input);
       record.summary = actual.summary; record.status = 'passed';
       if(id==='inner-boundary-assignment') {
         assert.deepEqual(actual.summary.captured_loop_ids,input.separator_uv[0]<input.point_uv[0]?[1,2]:[1]);

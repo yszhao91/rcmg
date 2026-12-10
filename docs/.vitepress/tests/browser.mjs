@@ -3,6 +3,7 @@ import {checkIndependent} from './browser_independent.mjs';
 import {checkCylinderSeam} from './browser_seam.mjs';
 import {checkHydrationNavigation} from './browser_hydration.mjs';
 import {checkSobol} from './browser_sobol.mjs';
+import {checkAdaptive} from './browser_adaptive.mjs';
 import {checkClarity,checkDirectory} from './browser_clarity.mjs';
 import {selectExample,openFilters,choosePreset,presetOptions} from './browser_select.mjs';
 // 真实浏览器核对 Vue 文档组件与同一 WASM；运行工具路径由调用者显式提供。
@@ -97,7 +98,8 @@ async function returned(lab) { await page.waitForFunction(id =>
   document.querySelector(`[data-lab="${id}"]`)?.dataset.state === 'returned'
     && document.querySelector(`[data-lab="${id}"]`)?.getAttribute('aria-busy') === 'false', await lab.getAttribute('data-lab')); await lab.getByRole('tab',{name:'预览 / Preview',exact:true}).click();await lab.locator('.rcmg-visual[data-preview-state=ready]').waitFor(); }
 try {
-  if(args.checks==='sobol') {await checkSobol({page,url,run,returned,pixels,output});}
+  if(args.checks==='adaptive') {await checkAdaptive({page,url,run,returned,output});}
+  else if(args.checks==='sobol') {await checkSobol({page,url,run,returned,pixels,output});}
   else if(args.checks==='hydration') {await checkHydrationNavigation({page,url,run,returned});}
   else if(args.checks==='seam') {await checkCylinderSeam({page,url,run,returned,catalog,pixels,output});}
   else if(args.checks==='independent') {await checkIndependent({page,url,run,returned,catalog,pixels,output,directory});await checkCylinderSeam({page,url,run,returned,catalog,pixels,output});}
