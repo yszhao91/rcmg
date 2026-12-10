@@ -1,7 +1,7 @@
 {
   "source_state": "committed",
-  "source_commit": "bf38557cae191879c2d3b076ee0229ada1629c47",
-  "base_commit": "bf38557cae191879c2d3b076ee0229ada1629c47",
+  "source_commit": "267a34efc0e3bf33cccd71660d48710f2980031e",
+  "base_commit": "267a34efc0e3bf33cccd71660d48710f2980031e",
   "recipe": {
     "inputs": [
       {
@@ -177,7 +177,7 @@
       {
         "path": "scripts/oss_release/ci.py",
         "kind": "generator",
-        "sha256": "bab1811177f1c391fbaf50a4912a79348c93fa79ebd05931a95963e172a8cf35"
+        "sha256": "464d4d7209c9dc4991b37c7af03fc6de41a88d556dc54246cdbd62dbab9ac432"
       },
       {
         "path": "scripts/oss_release/committed_snapshot.py",
@@ -361,7 +361,7 @@
       "dependency_revisions": {},
       "distribution": "git"
     },
-    "sha256": "2630cf4bf5a1125ffa56f17f34b59dfb29b9663e2ecc9bf4a5b9e19cbd464994"
+    "sha256": "9d7b7097f4a9af622448f620e357c5ca050b6f3bb13fd6f34101c3510ed3fb7e"
   },
   "repository": "rcmg",
   "mode": "release",
@@ -13891,8 +13891,8 @@
     {
       "source": "rcmg/crates/rcmg-game/src/intersection/rays.rs",
       "path": "crates/rcmg-game/src/intersection/rays.rs",
-      "source_sha256": "1a811727639dbe1c9b5845db69b86e8ca4896662f1068e1628fbdb69b04896fe",
-      "sha256": "1a811727639dbe1c9b5845db69b86e8ca4896662f1068e1628fbdb69b04896fe",
+      "source_sha256": "3887be748c28c38384b5491616239d92bf89be3b8df63c70da8b0ea2f44a03d4",
+      "sha256": "3887be748c28c38384b5491616239d92bf89be3b8df63c70da8b0ea2f44a03d4",
       "transformed": false
     },
     {
