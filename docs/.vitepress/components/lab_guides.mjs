@@ -2,6 +2,9 @@
 import {constraintObservations} from './constraint_guides.mjs';
 const guide = (question, observe, experiment) => ({ question, observe, experiment });
 const specific = {
+  'sobol-2d':guide('Sobol点怎样均匀覆盖单位正方形？ / Sobol digital net',
+    '蓝点来自Stats原核，灰框是无量纲单位域。4×4计数来自Rust；64或256点完整前缀每格相等，63点不承诺平衡。数字移位是整数XOR，不是Owen扰乱。',
+    '修改count与两维数字移位，按种子生成并重放；分别打开原点、移位和非2的幂情形。'),
   'interval-midpoint':guide('有限闭区间的中点会跑到区间外吗？ / Finite interval midpoint',
     '蓝线和端点表示原区间，绿点是Scalar原核中点。检查inside和f64位模式；最小正数的单点中点不能变成0，极大值也不应溢出。',
     '分别打开次正规单点、同号极大值和跨符号区间，修改端点或按种子生成同类输入。该数值合同直接支撑参数域索引和几何运算。'),

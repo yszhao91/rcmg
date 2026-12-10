@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "status": "local_verified",
+  "utc": "2026-12-10T09:21:31.641824+00:00",
+  "owner": "rcmg-stats",
+  "scope": "P04: 2D 32-bit Sobol only; digital XOR shift, not Owen scrambling; no arbitrary-dimensional claim",
+  "tests": {
+    "stats_game_passed": 153,
+    "consumer": 1,
+    "node": 30,
+    "native_wasm_cases": 123,
+    "native_wasm_presets": 272,
+    "browser_groups": 1,
+    "browser_presets": 3,
+    "browser_generated": 3,
+    "copied_JS_executions": 3,
+    "strict_TS": 3
+  },
+  "reference": "Joe/Kuo direction recurrence and SciPy unscrambled published prefix; mathematical dyadic rectangle oracle",
+  "migration": "No actual in-repo consumer of removed Game SobolSequence found; preserve Halton APIs, external breaking migration documented",
+  "archive": {
+    "path": "process/reviews/evidence/rcmg-release-20261210/sobol-local.zip",
+    "bytes": 1397823,
+    "sha256": "d0e7c511f3b4be3e234c93dd9bb705369f77c7fce29333b2b8b4f83acd71f18b"
+  },
+  "remaining": [
+    "Four other P0 families",
+    "Release/API/precision/performance/platform/docs/registry gates",
+    "Public CI/Pages still pending for this source node",
+    "Formal npm FFI still seven methods; this case is showcase only"
+  ]
+}

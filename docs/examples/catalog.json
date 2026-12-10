@@ -214,7 +214,8 @@
       "data_structures": "Normal / Uniform / Poisson / MonteCarlo / ImportanceSampling",
       "algorithm_entrypoints": "分布、统计量及采样",
       "example_ids": [
-        "showcase-normal-distribution"
+        "showcase-normal-distribution",
+        "showcase-sobol-2d"
       ],
       "gap": "仅所列入口的有限合同；源码/原生/WASM/网页验收分别记录，不表示该库全部算法已展示。",
       "scope": "代表性公开入口导航，不是逐函数能力认证或完整性声明"
@@ -22912,6 +22913,139 @@
       "rust_command": "cargo run --release -p rcmg-topo --example polygon_offset_scaling",
       "navigation_group": "planar",
       "title_en": "Planar offset scaling probe"
+    },
+    {
+      "id": "showcase-sobol-2d",
+      "title": "Sobol二维数字网",
+      "category": "numerics",
+      "kind": "web_lab",
+      "source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/cases/sobol.rs"
+      },
+      "source_present": true,
+      "entry_selector": "sobol-2d",
+      "modules": [
+        "rcmg-stats"
+      ],
+      "support_modules": [
+        "rcmg-core"
+      ],
+      "visual_url": "labs.html#showcase-sobol-2d",
+      "checks": {
+        "rust_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/sobol-release-20261210.json"
+            }
+          ],
+          "scope": "P04二维32位Sobol有限本地Native/WASM/浏览器，正式绑定与发行另验"
+        },
+        "rust_native": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/sobol-release-20261210.json"
+            }
+          ],
+          "scope": "P04二维32位Sobol有限本地Native/WASM/浏览器，正式绑定与发行另验"
+        },
+        "wasm_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/sobol-release-20261210.json"
+            }
+          ],
+          "scope": "P04二维32位Sobol有限本地Native/WASM/浏览器，正式绑定与发行另验"
+        },
+        "wasm_run": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/sobol-release-20261210.json"
+            }
+          ],
+          "scope": "P04二维32位Sobol有限本地Native/WASM/浏览器，正式绑定与发行另验"
+        },
+        "visual_interaction": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/sobol-release-20261210.json"
+            }
+          ],
+          "scope": "P04二维32位Sobol有限本地Native/WASM/浏览器，正式绑定与发行另验"
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "Release P04节点验证中"
+        }
+      },
+      "description": "逐点显示真实Sobol序列，调整点数和XOR数字移位；比较2的幂前缀与任意长度，不将Halton伪装为Sobol。",
+      "units": "坐标无量纲[0,1)，32位数字移位整数；点数最多4096（demo预算，Owner序列2^32）。",
+      "web_adaptation": "原算法在WASM计算；Three.js只消费显示回执。",
+      "capability_ids": [
+        "Statistics"
+      ],
+      "runtime": {
+        "kind": "showcase",
+        "case_id": "sobol-2d",
+        "presets": {
+          "原点起始 / Origin": {
+            "count": 64,
+            "shift_x": 0,
+            "shift_y": 0
+          },
+          "数字移位 / Digital shift": {
+            "count": 256,
+            "shift_x": 123456789,
+            "shift_y": 987654321
+          },
+          "非平衡前缀 / Non-power prefix": {
+            "count": 63,
+            "shift_x": 0,
+            "shift_y": 0
+          }
+        }
+      },
+      "rust_command": "cargo run --manifest-path examples/showcase/Cargo.toml --bin rcmg-showcase-cli -- sobol-2d '<JSON>'",
+      "title_en": "Sobol 2D digital net",
+      "binding_source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/runtime.rs"
+      },
+      "kernel_sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-stats/src/sobol.rs"
+        }
+      ],
+      "rustdoc_paths": [
+        "numerics/stats/struct.Sobol2.html"
+      ],
+      "navigation_group": "numerics",
+      "input_scenarios": [
+        {
+          "id": "origin",
+          "preset": "原点起始 / Origin"
+        },
+        {
+          "id": "digital-shift",
+          "preset": "数字移位 / Digital shift"
+        },
+        {
+          "id": "non-power",
+          "preset": "非平衡前缀 / Non-power prefix"
+        }
+      ]
     }
   ],
   "library_checks": [

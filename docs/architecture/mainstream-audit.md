@@ -3,13 +3,13 @@
 核对日期：2026-12-07。本轮 108 个检查项，覆盖27个Owner、10类问题。
 
 **本页是审计与设计快照，不是新算法交付。** 实现、测试、性能、绑定、演示和产品集成分开认定。
-最新执行要求：审计封存后按收益串行实现，算法与同源可交互demo同节点交付；先多边形材料域布尔/正规化，继而偏移、DT/Voronoi与SDF。各项状态只有实际验收后才更新。
+2026-12-10用户授权首个Release：按ARCHITECTURE八道门串行完成，先五类P0，当前P04；算法、demo和验证同步，全部注册发行及Release另验。
 本清单不是全行业所有算法的穷尽证明，也不是函数数、强制新增算法数或完成率。原31项及cga.js逐方法对照与此交叠，不能相加。
 
 | 源码状态 | 检查项 | 含义 |
 | --- | ---: | --- |
-| 实现存在 / implemented | 36 | 实现正文及入口存在，仅限本行合同，不等于生产/性能已达标 |
-| 部分/有缺口 / partial | 38 | 有实现，但合同/完整度/效率/唯一Owner或验证有明确缺口 |
+| 实现存在 / implemented | 37 | 实现正文及入口存在，仅限本行合同，不等于生产/性能已达标 |
+| 部分/有缺口 / partial | 37 | 有实现，但合同/完整度/效率/唯一Owner或验证有明确缺口 |
 | 冻结候选 / candidate | 1 | 冻结的未验收候选，不是可用能力或已交付 |
 | 未定位公共实现 / not_located | 32 | 在所审Owner导出/源码及多名称检索中未定位公共实现；不把依赖能力/注释当实现 |
 | 占位计算 / placeholder | 1 | 接口/名字存在，但关键计算为空或返回初值等替身；不能当算法可用 |
@@ -40,7 +40,7 @@ python tools/mainstream_audit.py --check
 
 - **N11 数值积分与误差/预算终止**：Calculus使用epsilon但深度耗尽不报告；Curve另一adaptive_simpson不以tolerance终止，须分开归集
 - **B03 旧Euler删除/合并真实修改**：部分方法仅检查后返回true而未修改；不能混同现代CAD正式删除链
-- **P04 真实Sobol低差异序列**：SobolSequence明确用Halton替代，名称/算法身份错误；保已有Halton另名
+- **P04 真实Sobol低差异序列**：真实二维32位Sobol及数字XOR移位、f64输出/2^32耗尽已本地验收，Game冒名Halton入口删除、原Halton保留；非Owen扰乱，非任意维实现。公开发行另验。
 - **S01 GJK/EPA/SAT与支撑映射**：GJK固定32轮耗尽返回false，未解决与不相交混淆；不等于数学核不存在
 - **S08 占位NDT/另一ICP与位姿应用**：NdtMatcher::align未读点云直接返回initial_guess；IcpMatcher未算变换；Pose::transform_point忽略旋转。与AI原真实ICP分开，禁止登记为NDT/ICP已实现
 
@@ -224,7 +224,7 @@ P0是下阶段算法修复顺序，本轮不靠修掉少量错误冒充全面补
 | P01 · `rcmg-ai` | [PCA法向和ICP配准](../../crates/rcmg-ai/src/pointcloud/normal) | 实现存在 | P1 · 实际数学存在；邻域/对应搜索效率与全局配准另列 |
 | P02 · `rcmg-ai` | [点云滤波、聚类与全局配准](../../crates/rcmg-ai/src/pointcloud) | 部分/有缺口 | P2 · PCA/ICP/采样和Autonomous欧氏聚类存在；GroundSegmentation实际仅高度阈值，未定位完整RANSAC/DBSCAN/FPFH/全局多路配准公共链 |
 | P03 · `rcmg-game` | [均匀、体素、Poisson与蓝噪声采样](../../crates/rcmg-ai/src/pointcloud/sampling.rs) | 实现存在 | P2 · 算法存在且多域；分布品质/尺度/不同合同和重复实现继续审计 |
-| P04 · `rcmg-stats` | [真实Sobol低差异序列](../../crates/rcmg-game/src/sampling.rs) | 部分/有缺口 | P0 · SobolSequence明确用Halton替代，名称/算法身份错误；保已有Halton另名 |
+| P04 · `rcmg-stats` | [真实Sobol低差异序列](../../crates/rcmg-stats/src/sobol.rs) | 实现存在 | P0 · 真实二维32位Sobol及数字XOR移位、f64输出/2^32耗尽已本地验收，Game冒名Halton入口删除、原Halton保留；非Owen扰乱，非任意维实现。公开发行另验。 |
 | P05 · `rcmg-game` | [噪声与纹理场批处理](../../crates/rcmg-game/src/noise_texture.rs) | 实现存在 | P2 · 真实噪声/纹理输出已归集；瓦片拼接与频谱/统计品质分项测 |
 
 </div>

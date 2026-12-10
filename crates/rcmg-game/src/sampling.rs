@@ -286,37 +286,6 @@ pub mod importance {
     }
 }
 
-/// 低差异序列（Low-Discrepancy Sequences）
-pub mod low_discrepancy {
-    /// Sobol 序列（简化版）
-    ///
-    /// 完整实现需要方向数表
-    pub struct SobolSequence {
-        index: usize,
-    }
-
-    impl SobolSequence {
-        pub fn new() -> Self {
-            Self { index: 0 }
-        }
-
-        /// 获取下一个 2D 样本
-        pub fn next_2d(&mut self) -> (f32, f32) {
-            self.index += 1;
-            // 简化版：使用 Halton 序列代替
-            let x = super::halton::halton(self.index, 2);
-            let y = super::halton::halton(self.index, 3);
-            (x, y)
-        }
-    }
-
-    impl Default for SobolSequence {
-        fn default() -> Self {
-            Self::new()
-        }
-    }
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;

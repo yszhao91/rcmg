@@ -21,6 +21,7 @@ mod ray_batch;
 mod routing;
 mod segment_distance;
 mod solids;
+mod sobol;
 mod spatial;
 mod structures;
 pub use routing::run;

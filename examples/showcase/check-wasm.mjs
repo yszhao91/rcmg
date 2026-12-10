@@ -1,5 +1,6 @@
 import {assertParametricNative} from './parametric-oracle.mjs';
 import {assertMidpoint} from './midpoint-oracle.mjs';
+import {assertSobol} from './sobol-oracle.mjs';
 // 原生与 WASM 执行同一目录中的每份预设；独立数值 oracle 在 Rust contracts 中。
 import { readFile, writeFile } from 'node:fs/promises';
 import { spawnSync } from 'node:child_process';
@@ -28,6 +29,7 @@ for (const entry of catalog.examples.filter(entry => entry.runtime?.kind === 'sh
     if(entry.runtime.case_id==='analytic-precision')assertAnalyticPrecision(actual,input);
     if(entry.runtime.case_id==='parametric-native')assertParametricNative(actual,input);
     if(entry.runtime.case_id==='interval-midpoint')assertMidpoint(actual,input);
+    if(entry.runtime.case_id==='sobol-2d')assertSobol(actual,input);
     if (entry.runtime.case_id === 'inner-boundary-assignment') {
       const summary = actual.summary;
       assert.deepEqual(summary.captured_loop_ids, input.separator_uv[0] < input.point_uv[0] ? [1,2] : [1]);

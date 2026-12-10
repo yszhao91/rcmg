@@ -6,6 +6,13 @@
 
 ## 当前实现与使用入口
 
+新增 `Sobol2`：唯一二维32位Gray码数字网，含第0点，f64精确输出[0,1)；
+`Sobol2::with_digital_shift([u32;2])`为XOR数字移位，非Owen scrambling。
+完整2的幂前缀有数字网平衡；任意片段不承诺。流2^32点后None，随机访问超域None。
+原Game中用Halton冒名的`low_discrepancy::SobolSequence`移除；迁移到
+`rcmg_stats::Sobol2`，点是原`XY<f64>`，不隐式窄化；原Halton API保持。
+该变更尚在首个Release验收中，不代表整个Stats已成熟。
+
 | 能力 | 公开类型、行为与数据合同 | 唯一实现入口 |
 | --- | --- | --- |
 | 正态分布 | `Normal::new(mean, std_dev)`、`standard`、`pdf` 与 Box–Muller `sample(u1,u2)`。 | [源码](src/lib.rs) |
