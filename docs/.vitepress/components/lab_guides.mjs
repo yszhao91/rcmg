@@ -2,6 +2,21 @@
 import {constraintObservations} from './constraint_guides.mjs';
 const guide = (question, observe, experiment) => ({ question, observe, experiment });
 const specific = {
+  'radical-inverse':guide('整数的数字反过来，怎样填入单位区间？ / Radical inverse',
+    '蓝点是原Stats数字反转器的f64值，n标签是来源序号。基数2采用原生位反转；其它基数按整数数字反转后缩放，不在页面实现算法。',
+    '比较基数2和3，修改起始序号及点数；0/1基数明确拒绝，超过32位序号不回绕。种子只生成调试输入，不是随机扰乱。'),
+  'halton-2d':guide('互质基数2/3如何铺开二维样本？ / Halton 2D',
+    '原Stats分别对同一来源序号计算基数2和3的数字反转，蓝点直接位于无量纲单位正方形。含第0点，但不是Sobol数字网。',
+    '增加点数、改变来源片段；不要把任意片段当作独立随机样本或幂次网格平衡。越界片段明确拒绝。'),
+  'halton-3d':guide('三维样本怎样覆盖单位立方体？ / Halton 3D',
+    '灰线是单位立方体参考框，蓝点来自同一序号的基数2/3/5数字反转。三维结果直接使用原XYZ<f64>。',
+    '改变点数和起始序号，旋转视角观察分布；固定种子可重放输入，输出没有Owen扰乱或随机性保证。'),
+  'hammersley-2d':guide('为什么总点数变化会改变已有点的位置？ / Hammersley set',
+    '横坐标index/N，纵坐标原基数2数字反转；N属于有限点集的定义。显示数量可以小于点集总数，但不能读取点集之外的来源。',
+    '比较完整128点与256点集的前128点，再修改N；它不是能任意延长并保持旧坐标的Halton前缀。零总数明确拒绝。'),
+  'hammersley-hemisphere':guide('如何把同一Hammersley点集铺到单位半球？ / Solid-angle sampling',
+    '蓝点是原Stats返回的+Z单位方向，灰圈只标半球边界；按立体角均匀，不是余弦加权。没有在Three.js里重新计算方向。',
+    '增加显示点数、修改总数或起始序号，再旋转视角；原始回执保留全部单位方向，超出有限点集明确拒绝。'),
   'registration-icp':guide('两个点云能否真正对齐？ / Point-to-point ICP',
     '蓝点是目标；求解前红点与求解后绿点都来自原始点云。点集不连成折线。原Algo通过复用空间索引、对应过滤和SVD更新真实刚体，停止状态、覆盖点数和RMS共同显示。',
     '改偏移、旋转、扰动和门限，再切换前后步骤。门限为0或初值很远时可能明确拒绝；只允许一次更新不等于收敛。已知采样ID误差是独立诊断，不是原核最近邻ID。'),
@@ -126,6 +141,10 @@ Object.assign(names,{midpoint:'中点 / Midpoint',inside:'位于区间内 / Insi
   output_vertices:'结果点 / Output vertices',work_units:'工作数 / Work',operation:'操作 / Operation',fill_rule:'填充规则 / Fill rule'});
 export function resultFacts(summary) {
   if (!summary) return [];
+  if(summary.scope?.startsWith('dimensionless; f64 output')||summary.scope?.startsWith('explicit Owner rejection'))return [
+    {label:'采样结果 / Sampling',value:summary.status==='rejected'?'拒绝 / '+summary.error:'已返回原点值 / Returned'},
+    {label:'显示点数 / Count',value:summary.count},{label:'起始序号 / Index',value:summary.start_index},
+    ...(summary.set_size?[{label:'点集总数 / Total',value:summary.set_size}]:[])];
   if(summary.inputs?.source_count)return [
     {label:'结果 / Result',value:summary.status==='rejected'?'拒绝 / '+summary.error:'局部候选 / Local candidate'},
     ...(summary.status==='rejected'?[]:[

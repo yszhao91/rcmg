@@ -10,6 +10,7 @@ mod geometry;
 mod gjk_proximity;
 mod inner_boundary;
 mod interval_midpoint;
+mod low_discrepancy;
 mod modeling;
 mod numerics;
 mod parametric_native;

@@ -1,8 +1,8 @@
 # rcmg-stats：概率分布与采样估计
 
-更新：2026-12-03。以下是当前源码入口与合同核对，不是全库完成率或本次重新运行测试的声明。
+更新：2026-12-11。以下是当前源码入口与合同核对，不是全库完成率声明。
 
-当前实际公开实现集中在 f32 正态/均匀/泊松分布、Monte Carlo 和重要性采样。旧文档列出的描述统计全集、回归和假设检验不能当作现有 API。
+当前实现包含 f32 正态/均匀/泊松分布、Monte Carlo/重要性估计，以及输出 f64 的确定性低差异采样。描述统计全集、回归和假设检验仍不是现有 API。
 
 ## 当前实现与使用入口
 
@@ -10,11 +10,16 @@
 `Sobol2::with_digital_shift([u32;2])`为XOR数字移位，非Owen scrambling。
 完整2的幂前缀有数字网平衡；任意片段不承诺。流2^32点后None，随机访问超域None。
 原Game中用Halton冒名的`low_discrepancy::SobolSequence`移除；迁移到
-`rcmg_stats::Sobol2`，点是原`XY<f64>`，不隐式窄化；原Halton API保持。
-该变更尚在首个Release验收中，不代表整个Stats已成熟。
+`rcmg_stats::Sobol2`，点是原`XY<f64>`，不隐式窄化。
+Halton/Hammersley 已一并归集到 Stats 的 `low_discrepancy`，Game 旧路径移除，不保留第二份正文或兼容转发。
 
 | 能力 | 公开类型、行为与数据合同 | 唯一实现入口 |
 | --- | --- | --- |
+| Sobol 二维数字网 | `Sobol2`，32位来源序号，数字移位与明确耗尽。 | [源码](src/low_discrepancy/sobol.rs) |
+| 数字反转 | `RadicalInverse::new(base)` 拒绝基数0/1；`sample(index: u64)` 明确拒绝超过u32的序号。 | [源码](src/low_discrepancy/radical_inverse.rs) |
+| Halton 二/三维序列 | `halton2/halton3`，固定互质基数2/3及2/3/5，返回原 `XY<f64>` / `XYZ<f64>`。 | [源码](src/low_discrepancy/sequences.rs) |
+| Hammersley 有限点集 | `hammersley2(index,count)`，总数1..=2^32且index<count；改变总数会改变点集，不是可无限延长的前缀序列。 | [源码](src/low_discrepancy/sequences.rs) |
+| 半球采样方向 | `hammersley_hemisphere`，+Z单位方向、立体角均匀，非余弦加权。 | [源码](src/low_discrepancy/sequences.rs) |
 | 正态分布 | `Normal::new(mean, std_dev)`、`standard`、`pdf` 与 Box–Muller `sample(u1,u2)`。 | [源码](src/lib.rs) |
 | 均匀分布 | `Uniform::new(min,max)`、`standard`、`pdf`、`sample(u)`。 | [源码](src/lib.rs) |
 | 泊松分布 | `Poisson::new(lambda)`、`pmf(k)`、`sample(uniform_samples)`。 | [源码](src/lib.rs) |
@@ -23,6 +28,7 @@
 
 ## 适用边界
 
+- 上述低差异采样含第零点；查询无分配，数值均无量纲。非Sobol接口返回 `Result<_,SamplingError>`，f64坐标属于[0,1)，半球结果属于单位球面。固定低维未扰乱序列不等于独立随机样本，不承诺任意高维质量或Owen scrambling。
 - 本库未提供旧说明所列 t 检验、卡方检验、通用协方差/回归和 Exponential 类型；也没有内置随机数发生器。
 - 构造器的正值/区间比较不是全面有限性校验；NaN 等输入及样本范围需调用者约束。正态采样 u1 应在 (0,1]，u2 为标准均匀样本。
 - 泊松采样消费有限序列，不能把序列耗尽当成任意分布尾部的完备采样；大参数 PMF 的直接幂/阶乘存在数值范围限制。
@@ -30,7 +36,20 @@
 
 ## Rust、FFI 与 Web
 
-Rust：以上五类类型有真实正文，默认 std。其 no_std 条件声明和 f32 数学/依赖闭包需针对目标验证。FFI/Web：当前七个 JS 导出没有统计接口；没有 Web 演示不否定已有 Rust 分布实现。
+Rust 默认 std；低差异采样可直接使用：
+
+```rust
+use rcmg_stats::low_discrepancy::{halton2, hammersley2, RadicalInverse};
+let inverse = RadicalInverse::new(3).unwrap();
+assert!((inverse.sample(2).unwrap() - 2.0 / 3.0).abs() < 1e-15);
+let p = halton2(1).unwrap();
+assert_eq!(p.x, 0.5);
+assert_eq!(hammersley2(2, 8).unwrap().x, 0.25);
+```
+
+FFI/Web：正式七个JS数组入口尚未包含统计接口；演示消费者 `runExample` 调用相同Rust实现，不能当作全部Stats类型已经绑定。原生与WASM的编译、运行和网页状态按目录分项记录。
+
+数字反转公式参考 [PBRT第四版8.6](https://pbr-book.org/4ed/Sampling_and_Reconstruction/Halton_Sampler)，源码参考固定到 `pbrt-v4@20e41fd83789f12550e2c31b2047898c9e20e46c`（Apache-2.0）；本库为自有Rust实现，不复制其运行时、置换表或扰乱器。
 
 依赖与 features 以 [Cargo.toml](Cargo.toml) 为准；接入步骤见 [Rust/Web 指南](https://yszhao91.github.io/rcmg/guide.html)。本说明不把版本字段当成 crates.io 已发布证明。
 

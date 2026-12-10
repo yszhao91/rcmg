@@ -216,7 +216,12 @@
       "algorithm_entrypoints": "分布、统计量及采样",
       "example_ids": [
         "showcase-normal-distribution",
-        "showcase-sobol-2d"
+        "showcase-sobol-2d",
+        "showcase-radical-inverse",
+        "showcase-halton-2d",
+        "showcase-halton-3d",
+        "showcase-hammersley-2d",
+        "showcase-hammersley-hemisphere"
       ],
       "gap": "仅所列入口的有限合同；源码/原生/WASM/网页验收分别记录，不表示该库全部算法已展示。",
       "scope": "代表性公开入口导航，不是逐函数能力认证或完整性声明"
@@ -23030,7 +23035,7 @@
       "kernel_sources": [
         {
           "root": "rcmg",
-          "path": "crates/rcmg-stats/src/sobol.rs"
+          "path": "crates/rcmg-stats/src/low_discrepancy/sobol.rs"
         }
       ],
       "rustdoc_paths": [
@@ -24710,6 +24715,670 @@
           "preset": "四次直角转弯 / Square"
         }
       ]
+    },
+    {
+      "id": "showcase-radical-inverse",
+      "title": "数字反转：基数和序号",
+      "category": "numerics",
+      "kind": "web_lab",
+      "source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/cases/low_discrepancy.rs"
+      },
+      "source_present": true,
+      "entry_selector": "radical-inverse",
+      "modules": [
+        "rcmg-stats"
+      ],
+      "support_modules": [
+        "rcmg-core"
+      ],
+      "visual_url": "labs.html#showcase-radical-inverse",
+      "checks": {
+        "rust_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/sampling-release-20261211.json"
+            }
+          ],
+          "scope": "Stats有界合同/独立oracle，原生WASM一致及实际Chrome参数/种子/JS/TS；不是生产性能或正式绑定"
+        },
+        "rust_native": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/sampling-release-20261211.json"
+            }
+          ],
+          "scope": "Stats有界合同/独立oracle，原生WASM一致及实际Chrome参数/种子/JS/TS；不是生产性能或正式绑定"
+        },
+        "wasm_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/sampling-release-20261211.json"
+            }
+          ],
+          "scope": "Stats有界合同/独立oracle，原生WASM一致及实际Chrome参数/种子/JS/TS；不是生产性能或正式绑定"
+        },
+        "wasm_run": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/sampling-release-20261211.json"
+            }
+          ],
+          "scope": "Stats有界合同/独立oracle，原生WASM一致及实际Chrome参数/种子/JS/TS；不是生产性能或正式绑定"
+        },
+        "visual_interaction": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/sampling-release-20261211.json"
+            }
+          ],
+          "scope": "Stats有界合同/独立oracle，原生WASM一致及实际Chrome参数/种子/JS/TS；不是生产性能或正式绑定"
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "采样Owner归集开发候选，未签收"
+        }
+      },
+      "description": "数字反转：基数和序号；原Stats真实点值，参数/序号可编辑。 / Radical inverse and base with real Stats output.",
+      "units": "序号/基数为整数，坐标和半球方向无量纲；f64输出，32位序号域。",
+      "web_adaptation": "原Stats单点/方向查询，Web宿主限制显示点数；Three.js只画原回执，不在JS实现序列。",
+      "capability_ids": [
+        "Statistics"
+      ],
+      "runtime": {
+        "kind": "showcase",
+        "case_id": "radical-inverse",
+        "presets": {
+          "二进制 / Binary": {
+            "count": 16,
+            "start_index": 0,
+            "base": 2
+          },
+          "三进制 / Ternary": {
+            "count": 16,
+            "start_index": 0,
+            "base": 3
+          },
+          "非法基数拒绝 / Invalid base": {
+            "count": 16,
+            "start_index": 0,
+            "base": 1
+          }
+        }
+      },
+      "rust_command": "cargo run --manifest-path examples/showcase/Cargo.toml --bin rcmg-showcase-cli -- radical-inverse '<JSON>'",
+      "title_en": "Radical inverse and base",
+      "binding_source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/runtime.rs"
+      },
+      "kernel_sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-stats/src/low_discrepancy/radical_inverse.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-stats/src/low_discrepancy/sequences.rs"
+        }
+      ],
+      "rustdoc_paths": [
+        "numerics/stats/low_discrepancy/struct.RadicalInverse.html"
+      ],
+      "navigation_group": "numerics",
+      "input_scenarios": [
+        {
+          "id": "binary",
+          "preset": "二进制 / Binary"
+        },
+        {
+          "id": "ternary",
+          "preset": "三进制 / Ternary"
+        },
+        {
+          "id": "invalid-base",
+          "preset": "非法基数拒绝 / Invalid base"
+        }
+      ]
+    },
+    {
+      "id": "showcase-halton-2d",
+      "title": "二维Halton：互质基数分布",
+      "category": "numerics",
+      "kind": "web_lab",
+      "source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/cases/low_discrepancy.rs"
+      },
+      "source_present": true,
+      "entry_selector": "halton-2d",
+      "modules": [
+        "rcmg-stats"
+      ],
+      "support_modules": [
+        "rcmg-core"
+      ],
+      "visual_url": "labs.html#showcase-halton-2d",
+      "checks": {
+        "rust_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/sampling-release-20261211.json"
+            }
+          ],
+          "scope": "Stats有界合同/独立oracle，原生WASM一致及实际Chrome参数/种子/JS/TS；不是生产性能或正式绑定"
+        },
+        "rust_native": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/sampling-release-20261211.json"
+            }
+          ],
+          "scope": "Stats有界合同/独立oracle，原生WASM一致及实际Chrome参数/种子/JS/TS；不是生产性能或正式绑定"
+        },
+        "wasm_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/sampling-release-20261211.json"
+            }
+          ],
+          "scope": "Stats有界合同/独立oracle，原生WASM一致及实际Chrome参数/种子/JS/TS；不是生产性能或正式绑定"
+        },
+        "wasm_run": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/sampling-release-20261211.json"
+            }
+          ],
+          "scope": "Stats有界合同/独立oracle，原生WASM一致及实际Chrome参数/种子/JS/TS；不是生产性能或正式绑定"
+        },
+        "visual_interaction": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/sampling-release-20261211.json"
+            }
+          ],
+          "scope": "Stats有界合同/独立oracle，原生WASM一致及实际Chrome参数/种子/JS/TS；不是生产性能或正式绑定"
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "采样Owner归集开发候选，未签收"
+        }
+      },
+      "description": "二维Halton：互质基数分布；原Stats真实点值，参数/序号可编辑。 / Halton 2D with real Stats output.",
+      "units": "序号/基数为整数，坐标和半球方向无量纲；f64输出，32位序号域。",
+      "web_adaptation": "原Stats单点/方向查询，Web宿主限制显示点数；Three.js只画原回执，不在JS实现序列。",
+      "capability_ids": [
+        "Statistics"
+      ],
+      "runtime": {
+        "kind": "showcase",
+        "case_id": "halton-2d",
+        "presets": {
+          "二维前缀 / Prefix": {
+            "count": 128,
+            "start_index": 0
+          },
+          "后续片段 / Later window": {
+            "count": 128,
+            "start_index": 1000
+          },
+          "超域拒绝 / Out of range": {
+            "count": 2,
+            "start_index": 4294967295
+          }
+        }
+      },
+      "rust_command": "cargo run --manifest-path examples/showcase/Cargo.toml --bin rcmg-showcase-cli -- halton-2d '<JSON>'",
+      "title_en": "Halton 2D",
+      "binding_source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/runtime.rs"
+      },
+      "kernel_sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-stats/src/low_discrepancy/radical_inverse.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-stats/src/low_discrepancy/sequences.rs"
+        }
+      ],
+      "rustdoc_paths": [
+        "numerics/stats/low_discrepancy/fn.halton2.html"
+      ],
+      "navigation_group": "numerics",
+      "input_scenarios": [
+        {
+          "id": "prefix",
+          "preset": "二维前缀 / Prefix"
+        },
+        {
+          "id": "window",
+          "preset": "后续片段 / Later window"
+        },
+        {
+          "id": "exhausted",
+          "preset": "超域拒绝 / Out of range"
+        }
+      ]
+    },
+    {
+      "id": "showcase-halton-3d",
+      "title": "三维Halton：单位立方体",
+      "category": "numerics",
+      "kind": "web_lab",
+      "source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/cases/low_discrepancy.rs"
+      },
+      "source_present": true,
+      "entry_selector": "halton-3d",
+      "modules": [
+        "rcmg-stats"
+      ],
+      "support_modules": [
+        "rcmg-core"
+      ],
+      "visual_url": "labs.html#showcase-halton-3d",
+      "checks": {
+        "rust_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/sampling-release-20261211.json"
+            }
+          ],
+          "scope": "Stats有界合同/独立oracle，原生WASM一致及实际Chrome参数/种子/JS/TS；不是生产性能或正式绑定"
+        },
+        "rust_native": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/sampling-release-20261211.json"
+            }
+          ],
+          "scope": "Stats有界合同/独立oracle，原生WASM一致及实际Chrome参数/种子/JS/TS；不是生产性能或正式绑定"
+        },
+        "wasm_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/sampling-release-20261211.json"
+            }
+          ],
+          "scope": "Stats有界合同/独立oracle，原生WASM一致及实际Chrome参数/种子/JS/TS；不是生产性能或正式绑定"
+        },
+        "wasm_run": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/sampling-release-20261211.json"
+            }
+          ],
+          "scope": "Stats有界合同/独立oracle，原生WASM一致及实际Chrome参数/种子/JS/TS；不是生产性能或正式绑定"
+        },
+        "visual_interaction": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/sampling-release-20261211.json"
+            }
+          ],
+          "scope": "Stats有界合同/独立oracle，原生WASM一致及实际Chrome参数/种子/JS/TS；不是生产性能或正式绑定"
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "采样Owner归集开发候选，未签收"
+        }
+      },
+      "description": "三维Halton：单位立方体；原Stats真实点值，参数/序号可编辑。 / Halton 3D with real Stats output.",
+      "units": "序号/基数为整数，坐标和半球方向无量纲；f64输出，32位序号域。",
+      "web_adaptation": "原Stats单点/方向查询，Web宿主限制显示点数；Three.js只画原回执，不在JS实现序列。",
+      "capability_ids": [
+        "Statistics"
+      ],
+      "runtime": {
+        "kind": "showcase",
+        "case_id": "halton-3d",
+        "presets": {
+          "三维前缀 / Cube": {
+            "count": 256,
+            "start_index": 0
+          },
+          "三维片段 / Later window": {
+            "count": 256,
+            "start_index": 2048
+          }
+        }
+      },
+      "rust_command": "cargo run --manifest-path examples/showcase/Cargo.toml --bin rcmg-showcase-cli -- halton-3d '<JSON>'",
+      "title_en": "Halton 3D",
+      "binding_source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/runtime.rs"
+      },
+      "kernel_sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-stats/src/low_discrepancy/radical_inverse.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-stats/src/low_discrepancy/sequences.rs"
+        }
+      ],
+      "rustdoc_paths": [
+        "numerics/stats/low_discrepancy/fn.halton3.html"
+      ],
+      "navigation_group": "numerics",
+      "input_scenarios": [
+        {
+          "id": "cube",
+          "preset": "三维前缀 / Cube"
+        },
+        {
+          "id": "window",
+          "preset": "三维片段 / Later window"
+        }
+      ],
+      "view_up_axis": "z"
+    },
+    {
+      "id": "showcase-hammersley-2d",
+      "title": "Hammersley：总点数改变分布",
+      "category": "numerics",
+      "kind": "web_lab",
+      "source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/cases/low_discrepancy.rs"
+      },
+      "source_present": true,
+      "entry_selector": "hammersley-2d",
+      "modules": [
+        "rcmg-stats"
+      ],
+      "support_modules": [
+        "rcmg-core"
+      ],
+      "visual_url": "labs.html#showcase-hammersley-2d",
+      "checks": {
+        "rust_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/sampling-release-20261211.json"
+            }
+          ],
+          "scope": "Stats有界合同/独立oracle，原生WASM一致及实际Chrome参数/种子/JS/TS；不是生产性能或正式绑定"
+        },
+        "rust_native": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/sampling-release-20261211.json"
+            }
+          ],
+          "scope": "Stats有界合同/独立oracle，原生WASM一致及实际Chrome参数/种子/JS/TS；不是生产性能或正式绑定"
+        },
+        "wasm_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/sampling-release-20261211.json"
+            }
+          ],
+          "scope": "Stats有界合同/独立oracle，原生WASM一致及实际Chrome参数/种子/JS/TS；不是生产性能或正式绑定"
+        },
+        "wasm_run": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/sampling-release-20261211.json"
+            }
+          ],
+          "scope": "Stats有界合同/独立oracle，原生WASM一致及实际Chrome参数/种子/JS/TS；不是生产性能或正式绑定"
+        },
+        "visual_interaction": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/sampling-release-20261211.json"
+            }
+          ],
+          "scope": "Stats有界合同/独立oracle，原生WASM一致及实际Chrome参数/种子/JS/TS；不是生产性能或正式绑定"
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "采样Owner归集开发候选，未签收"
+        }
+      },
+      "description": "Hammersley：总点数改变分布；原Stats真实点值，参数/序号可编辑。 / Hammersley finite point set with real Stats output.",
+      "units": "序号/基数为整数，坐标和半球方向无量纲；f64输出，32位序号域。",
+      "web_adaptation": "原Stats单点/方向查询，Web宿主限制显示点数；Three.js只画原回执，不在JS实现序列。",
+      "capability_ids": [
+        "Statistics"
+      ],
+      "runtime": {
+        "kind": "showcase",
+        "case_id": "hammersley-2d",
+        "presets": {
+          "完整点集 / Whole set": {
+            "count": 128,
+            "start_index": 0,
+            "set_size": 128
+          },
+          "固定点集的前半 / Half of set": {
+            "count": 128,
+            "start_index": 0,
+            "set_size": 256
+          },
+          "零总数拒绝 / Zero total": {
+            "count": 16,
+            "start_index": 0,
+            "set_size": 0
+          }
+        }
+      },
+      "rust_command": "cargo run --manifest-path examples/showcase/Cargo.toml --bin rcmg-showcase-cli -- hammersley-2d '<JSON>'",
+      "title_en": "Hammersley finite point set",
+      "binding_source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/runtime.rs"
+      },
+      "kernel_sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-stats/src/low_discrepancy/radical_inverse.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-stats/src/low_discrepancy/sequences.rs"
+        }
+      ],
+      "rustdoc_paths": [
+        "numerics/stats/low_discrepancy/fn.hammersley2.html"
+      ],
+      "navigation_group": "numerics",
+      "input_scenarios": [
+        {
+          "id": "whole",
+          "preset": "完整点集 / Whole set"
+        },
+        {
+          "id": "subset",
+          "preset": "固定点集的前半 / Half of set"
+        },
+        {
+          "id": "invalid-count",
+          "preset": "零总数拒绝 / Zero total"
+        }
+      ]
+    },
+    {
+      "id": "showcase-hammersley-hemisphere",
+      "title": "Hammersley：立体角均匀半球",
+      "category": "numerics",
+      "kind": "web_lab",
+      "source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/cases/low_discrepancy.rs"
+      },
+      "source_present": true,
+      "entry_selector": "hammersley-hemisphere",
+      "modules": [
+        "rcmg-stats"
+      ],
+      "support_modules": [
+        "rcmg-core"
+      ],
+      "visual_url": "labs.html#showcase-hammersley-hemisphere",
+      "checks": {
+        "rust_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/sampling-release-20261211.json"
+            }
+          ],
+          "scope": "Stats有界合同/独立oracle，原生WASM一致及实际Chrome参数/种子/JS/TS；不是生产性能或正式绑定"
+        },
+        "rust_native": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/sampling-release-20261211.json"
+            }
+          ],
+          "scope": "Stats有界合同/独立oracle，原生WASM一致及实际Chrome参数/种子/JS/TS；不是生产性能或正式绑定"
+        },
+        "wasm_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/sampling-release-20261211.json"
+            }
+          ],
+          "scope": "Stats有界合同/独立oracle，原生WASM一致及实际Chrome参数/种子/JS/TS；不是生产性能或正式绑定"
+        },
+        "wasm_run": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/sampling-release-20261211.json"
+            }
+          ],
+          "scope": "Stats有界合同/独立oracle，原生WASM一致及实际Chrome参数/种子/JS/TS；不是生产性能或正式绑定"
+        },
+        "visual_interaction": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/sampling-release-20261211.json"
+            }
+          ],
+          "scope": "Stats有界合同/独立oracle，原生WASM一致及实际Chrome参数/种子/JS/TS；不是生产性能或正式绑定"
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "采样Owner归集开发候选，未签收"
+        }
+      },
+      "description": "Hammersley：立体角均匀半球；原Stats真实点值，参数/序号可编辑。 / Hammersley uniform hemisphere with real Stats output.",
+      "units": "序号/基数为整数，坐标和半球方向无量纲；f64输出，32位序号域。",
+      "web_adaptation": "原Stats单点/方向查询，Web宿主限制显示点数；Three.js只画原回执，不在JS实现序列。",
+      "capability_ids": [
+        "Statistics"
+      ],
+      "runtime": {
+        "kind": "showcase",
+        "case_id": "hammersley-hemisphere",
+        "presets": {
+          "单位半球 / Hemisphere": {
+            "count": 256,
+            "start_index": 0,
+            "set_size": 256
+          },
+          "局部点集 / Subset": {
+            "count": 128,
+            "start_index": 128,
+            "set_size": 256
+          }
+        }
+      },
+      "rust_command": "cargo run --manifest-path examples/showcase/Cargo.toml --bin rcmg-showcase-cli -- hammersley-hemisphere '<JSON>'",
+      "title_en": "Hammersley uniform hemisphere",
+      "binding_source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/runtime.rs"
+      },
+      "kernel_sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-stats/src/low_discrepancy/radical_inverse.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-stats/src/low_discrepancy/sequences.rs"
+        }
+      ],
+      "rustdoc_paths": [
+        "numerics/stats/low_discrepancy/fn.hammersley_hemisphere.html"
+      ],
+      "navigation_group": "numerics",
+      "input_scenarios": [
+        {
+          "id": "hemisphere",
+          "preset": "单位半球 / Hemisphere"
+        },
+        {
+          "id": "subset",
+          "preset": "局部点集 / Subset"
+        }
+      ],
+      "view_up_axis": "z"
     }
   ],
   "library_checks": [

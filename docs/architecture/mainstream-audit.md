@@ -3,13 +3,13 @@
 核对日期：2026-12-07。本轮 109 个检查项，覆盖27个Owner、10类问题。
 
 **本页是审计与设计快照，不是新算法交付。** 实现、测试、性能、绑定、演示和产品集成分开认定。
-2026-12-10首个Release八道门：P04/N11/B03双端有限签收；S01 GJK及独立demo本地通过、公开接续。不以实现/测试数签全库成熟。
+2026-12-11首个Release八道门：五类初始P0有范围公开签收；全站分类侧栏公开通过；Halton/Hammersley归集及五独立demo本地接续，正式Release未完成。
 本清单不是全行业所有算法的穷尽证明，也不是函数数、强制新增算法数或完成率。原31项及cga.js逐方法对照与此交叠，不能相加。
 
 | 源码状态 | 检查项 | 含义 |
 | --- | ---: | --- |
-| 实现存在 / implemented | 38 | 实现正文及入口存在，仅限本行合同，不等于生产/性能已达标 |
-| 部分/有缺口 / partial | 38 | 有实现，但合同/完整度/效率/唯一Owner或验证有明确缺口 |
+| 实现存在 / implemented | 37 | 实现正文及入口存在，仅限本行合同，不等于生产/性能已达标 |
+| 部分/有缺口 / partial | 39 | 有实现，但合同/完整度/效率/唯一Owner或验证有明确缺口 |
 | 冻结候选 / candidate | 1 | 冻结的未验收候选，不是可用能力或已交付 |
 | 未定位公共实现 / not_located | 32 | 在所审Owner导出/源码及多名称检索中未定位公共实现；不把依赖能力/注释当实现 |
 
@@ -39,7 +39,7 @@ python tools/mainstream_audit.py --check
 
 - **N11 数值积分与误差/预算终止**：自适应Simpson唯一Owner为Calculus，误差/求值/深度/舍入/回调错误显式Result；Curve弧长删除忽略容差副本并直接消费。误差为启发式估计，非严格证书；其它固定步长积分的退化输入/预算合同未在本节点收口，家族仍partial。
 - **B03 旧Euler删除/合并真实修改**：派生BRep的三处假成功已替换为真实有界原子删除/合并，构造和拆边同步关联、外环/孔环；显式错误、完整稠密映射和孔Euler特征。精确作者BRepTopology仍独立，旧Shell/Solid测度精度等未随此完成。
-- **P04 真实Sobol低差异序列**：真实二维32位Sobol及数字XOR移位、f64输出/2^32耗尽已本地验收，Game冒名Halton入口删除、原Halton保留；非Owen扰乱，非任意维实现。公开发行另验。
+- **P04 真实Sobol低差异序列**：真实二维32位Sobol与数字XOR移位、f64输出和明确耗尽已公开有限签收；同目录新增Halton/Hammersley与数字反转，Game旧正文移除，新采样候选仍待公开验收。非Owen扰乱，非任意维质量承诺。
 - **S01 GJK/EPA/SAT与支撑映射**：GJK固定32轮假无交已替换为米制容差/显式预算三态；静态四点工作集复用Core范数、Geometry最近点及认证符号。内置f32作者/f64相对工作，EPA种子/终止、原生f64形状/严格距离证书及性能仍另验；整族保持partial。
 - **S08 局部NDT/ICP与定位姿态应用**：旧返回初值占位已删除；Algo唯一ICP和真实高斯NDT复用Spatial/SVD/Optim，Autonomous只保最小配置适配及完整刚体Pose/里程计。局部解、27邻格分段目标、有限输入；全局SLAM/生产性能/正式绑定未完成。
 
@@ -222,8 +222,8 @@ P0是下阶段算法修复顺序，本轮不靠修掉少量错误冒充全面补
 | --- | --- | --- | --- |
 | P01 · `rcmg-algo` | [PCA法向和ICP配准](../../crates/rcmg-algo/src/pointcloud/normal) | 实现存在 | P1 · PCA/采样原f32合同归集Algo；ICP原生f32/f64、准备VP索引、门限/容量/真实停止和矩阵RMS。全局配准、完整性能/绑定不因局部ICP完成。 |
 | P02 · `rcmg-algo` | [点云滤波、聚类与全局配准](../../crates/rcmg-algo/src/pointcloud) | 部分/有缺口 | P2 · PCA/ICP/采样和Autonomous欧氏聚类存在；GroundSegmentation实际仅高度阈值，未定位完整RANSAC/DBSCAN/FPFH/全局多路配准公共链 |
-| P03 · `rcmg-game` | [均匀、体素、Poisson与蓝噪声采样](../../crates/rcmg-algo/src/pointcloud/sampling.rs) | 实现存在 | P2 · 算法存在且多域；分布品质/尺度/不同合同和重复实现继续审计 |
-| P04 · `rcmg-stats` | [真实Sobol低差异序列](../../crates/rcmg-stats/src/sobol.rs) | 实现存在 | P0 · 真实二维32位Sobol及数字XOR移位、f64输出/2^32耗尽已本地验收，Game冒名Halton入口删除、原Halton保留；非Owen扰乱，非任意维实现。公开发行另验。 |
+| P03 · `rcmg-game` | [均匀、体素、Poisson与蓝噪声采样](../../crates/rcmg-algo/src/pointcloud/sampling.rs) | 部分/有缺口 | P2 · 通用点云采样已归Algo；Halton/Hammersley归Stats候选。Game仍有分层/蓝噪声/重要性采样，规范输入、质量/尺度合同及唯一Owner归集未收尾；实现存在不代表分类或性能成熟。 |
+| P04 · `rcmg-stats` | [真实Sobol低差异序列](../../crates/rcmg-stats/src/low_discrepancy/sobol.rs) | 实现存在 | P0 · 真实二维32位Sobol与数字XOR移位、f64输出和明确耗尽已公开有限签收；同目录新增Halton/Hammersley与数字反转，Game旧正文移除，新采样候选仍待公开验收。非Owen扰乱，非任意维质量承诺。 |
 | P05 · `rcmg-game` | [噪声与纹理场批处理](../../crates/rcmg-game/src/noise_texture.rs) | 实现存在 | P2 · 真实噪声/纹理输出已归集；瓦片拼接与频谱/统计品质分项测 |
 
 </div>

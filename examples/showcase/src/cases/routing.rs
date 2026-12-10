@@ -10,6 +10,11 @@ use crate::model::Output;
 use serde_json::Value;
 pub fn run(id: &str, input: &Value) -> Result<Output, String> {
     match id {
+        "radical-inverse" => super::low_discrepancy::run(id,input),
+        "halton-2d" => super::low_discrepancy::run(id,input),
+        "halton-3d" => super::low_discrepancy::run(id,input),
+        "hammersley-2d" => super::low_discrepancy::run(id,input),
+        "hammersley-hemisphere" => super::low_discrepancy::run(id,input),
         "registration-icp" => super::registration::run(id,input),
         "registration-ndt" => super::registration::run(id,input),
         "odometry-rigid" => super::registration::run(id,input),

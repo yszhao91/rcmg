@@ -36,6 +36,7 @@ let _ = matrix;
 - `Scatterer` 与 `InstanceDataGenerator` 产生 CPU 数据，不代表已实现 GPU 实例绘制、材质、资源流式或完整 PCG 编辑工作流。
 - 高度图侵蚀、洞穴自动机和噪声是各自的有限模型，不是可直接替代所有地形系统的物理或精度保证。
 - 当前显式依赖 Core、Geometry 和 Mesh，不是“零依赖”；算法名称的覆盖不代表所有调用已完成统一 Owner 迁移。
+- Halton/Hammersley 与 Sobol 的唯一 Owner 是 `rcmg-stats::low_discrepancy`。Game 旧 Halton/Hammersley 路径已移除；调用方直接依赖 Stats，使用其 `XY/XYZ<f64>` 与明确错误合同。Game 剩余分层、蓝噪声及重要性采样的归集/输入域审查仍开放。
 
 ## 示例与平台
 

@@ -2,6 +2,7 @@ import {checkEuler} from './browser_euler.mjs';
 import {checkGjk} from './browser_gjk.mjs';
 import {checkRegistration} from './browser_registration.mjs';
 import {checkExampleMenu} from './browser_menu.mjs';
+import {checkSampling} from './browser_sampling.mjs';
 import {checkInterface} from './browser_interface.mjs';
 import {checkIndependent} from './browser_independent.mjs';
 import {checkCylinderSeam} from './browser_seam.mjs';
@@ -35,6 +36,7 @@ await mkdir(output, { recursive: true });
 await writeFile(resolve(output,'browser_gjk.mjs'),await readFile(new URL('./browser_gjk.mjs',import.meta.url)));
 await writeFile(resolve(output,'browser_registration.mjs'),await readFile(new URL('./browser_registration.mjs',import.meta.url)));
 await writeFile(resolve(output,'browser_menu.mjs'),await readFile(new URL('./browser_menu.mjs',import.meta.url)));
+await writeFile(resolve(output,'browser_sampling.mjs'),await readFile(new URL('./browser_sampling.mjs',import.meta.url)));
 await writeFile(resolve(output,'runner.mjs'),await readFile(fileURLToPath(import.meta.url)));
 await writeFile(resolve(output,'browser_showcase.mjs'),await readFile(new URL('./browser_showcase.mjs',import.meta.url)));
 await writeFile(resolve(output,'browser_geometry.mjs'),await readFile(new URL('./browser_geometry.mjs',import.meta.url)));
@@ -109,6 +111,7 @@ async function returned(lab) { await page.waitForFunction(id =>
     && document.querySelector(`[data-lab="${id}"]`)?.getAttribute('aria-busy') === 'false', await lab.getAttribute('data-lab'),{timeout:args.url?httpTimeout:30000}); await lab.getByRole('tab',{name:'预览 / Preview',exact:true}).click();await lab.locator('.rcmg-visual[data-preview-state=ready]').waitFor(); }
 try {
   if(args.checks==='menu') {await checkExampleMenu({page,url,run,returned,output,catalog,directory});}
+  else if(args.checks==='sampling') {await checkSampling({page,url,run,returned,pixels,output,catalog});}
   else if(args.checks==='registration') {await checkRegistration({page,url,run,returned,pixels,output});}
   else if(args.checks==='gjk') {await checkGjk({page,url,run,returned,pixels,output});}
   else if(args.checks==='euler') {await checkEuler({page,url,run,returned,pixels,output});}

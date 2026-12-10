@@ -4,11 +4,11 @@
   "scope": "主流能力合同反向审查，不是每一公开函数等价性或全行业穷尽证明",
   "implementation_phase": "审计/11组合同基线保留；G09/G10按本文件后续有限实现和验收更新，不把实现存在当生产/性能成熟。",
   "execution_policy": {
-    "current": "2026-12-10首个Release八道门：P04/N11/B03双端有限签收；S01 GJK及独立demo本地通过、公开接续。不以实现/测试数签全库成熟。",
+    "current": "2026-12-11首个Release八道门：五类初始P0有范围公开签收；全站分类侧栏公开通过；Halton/Hammersley归集及五独立demo本地接续，正式Release未完成。",
     "delivery": "每节点分别记录Owner、规范数据、真实消费者、独立oracle、native/WASM、复杂输入/预设/随机种子、复制代码及性能；Git/CI/Pages/注册包分开签收",
     "p0": "产品非预期错误优先；相关P0优先修复，不把无关P0全量清理作为高收益功能的前置",
     "reuse": "优先直接吸收成熟开源实现：固定源码/版本，保规范原类型与唯一Owner，来源许可、退化域、性能差分和同源demo同节点验证。",
-    "next_node": "S01固定节点公开验证时接续S08配准占位和Halton非法域；API、f64/AD、性能、平台及注册发行七门继续开放。"
+    "next_node": "采样非法域/唯一Owner与独立demo同节点；复杂三维布尔精度案例、API、f64/AD、性能、平台及正式注册包继续。"
   },
   "source_snapshot": "原108项审计基线为Xor97a8506；G09/G10按后续真实源码/节点原件更新，不反写历史基线计数。",
   "source_file_search_count": 11697,
@@ -3854,7 +3854,7 @@
       "id": "P03",
       "category": "点云与过程生成",
       "title": "均匀、体素、Poisson与蓝噪声采样",
-      "status": "implemented",
+      "status": "partial",
       "owner": "rcmg-game",
       "priority": "P2",
       "sources": [
@@ -3871,7 +3871,7 @@
           "path": "crates/rcmg-game/src/sampling.rs"
         }
       ],
-      "findings": "算法存在且多域；分布品质/尺度/不同合同和重复实现继续审计",
+      "findings": "通用点云采样已归Algo；Halton/Hammersley归Stats候选。Game仍有分层/蓝噪声/重要性采样，规范输入、质量/尺度合同及唯一Owner归集未收尾；实现存在不代表分类或性能成熟。",
       "implementation_verification": "source_contract_review_only",
       "native": "not_rerun_in_this_audit",
       "wasm": "not_rerun_in_this_audit",
@@ -3909,11 +3909,11 @@
       "sources": [
         {
           "root": "rcmg",
-          "path": "crates/rcmg-stats/src/sobol.rs"
+          "path": "crates/rcmg-stats/src/low_discrepancy/sobol.rs"
         }
       ],
-      "findings": "真实二维32位Sobol及数字XOR移位、f64输出/2^32耗尽已本地验收，Game冒名Halton入口删除、原Halton保留；非Owen扰乱，非任意维实现。公开发行另验。",
-      "implementation_verification": "bounded_local_native_wasm_browser; public_pending",
+      "findings": "真实二维32位Sobol与数字XOR移位、f64输出和明确耗尽已公开有限签收；同目录新增Halton/Hammersley与数字反转，Game旧正文移除，新采样候选仍待公开验收。非Owen扰乱，非任意维质量承诺。",
+      "implementation_verification": "Sobol bounded published; sibling sampling local candidate",
       "native": "Stats/Game153、原消费者1通过；参考前缀/二进制矩形覆盖/边界合同",
       "wasm": "123案例272预设原生-WASM一致；Sobol3预设、3生成输入、实际复制JS一致",
       "performance": "每点常数整数XOR，无堆分配；未签生产计时",

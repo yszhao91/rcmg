@@ -1,0 +1,47 @@
+{
+  "status": "published_navigation_passed",
+  "private_source": "298f6ef032ec3d137387e22506808de2e64d9918",
+  "public_commit": "fd54f9f16325a9f696a548c633bfb1dbda68cb39",
+  "public_tree_files_matched": 3287,
+  "remote_verified": true,
+  "ci": [
+    {
+      "id": 48593652185,
+      "url": "https://github.com/yszhao91/rcmg/actions/runs/48593652185",
+      "conclusion": "success"
+    },
+    {
+      "id": 48593652449,
+      "url": "https://github.com/yszhao91/rcmg/actions/runs/48593652449",
+      "conclusion": "success"
+    },
+    {
+      "id": 48593652215,
+      "url": "https://github.com/yszhao91/rcmg/actions/runs/48593652215",
+      "conclusion": "success"
+    }
+  ],
+  "online_site_files_same_CI": 1550,
+  "browser": {
+    "entries": 153,
+    "routes": 409,
+    "groups": 10,
+    "homepage_wasm_requests": 0,
+    "errors": 0,
+    "warnings": 0,
+    "checks": [
+      "homepage CN/EN",
+      "all case/scenario links",
+      "category/search/current item",
+      "actual cylinder WASM",
+      "mobile drawer/no overflow",
+      "dark appearance"
+    ]
+  },
+  "archive_sha256": "9deaef6b7c2a24154246cbe1f54159b73ecac451e03c9ead8ffdb55662eaca90",
+  "limitations": [
+    "single local Chrome accessing actual public Pages; not all browsers",
+    "navigation delivery only; new sampling and complex Boolean cases not part of this snapshot",
+    "first Release and formal registry packages remain open"
+  ]
+}

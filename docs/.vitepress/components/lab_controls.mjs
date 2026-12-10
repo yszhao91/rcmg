@@ -27,6 +27,11 @@ export function conditionalParameter(experiment,key){
 }
 export function inputControls(experiment, input) {
   const id = experiment.entry?.runtime?.case_id || experiment.id;
+  if(['radical-inverse','halton-2d','halton-3d','hammersley-2d','hammersley-hemisphere'].includes(id))return [
+    number('count','显示点数 / Display count',1,2048,1),number('start_index','来源起始序号 / First index',0,4294967296,1),
+    ...(id==='radical-inverse'?[number('base','基数（0/1明确拒绝） / Base',0,4294967295,1)]:[]),
+    ...(id.startsWith('hammersley-')?[number('set_size','有限点集总数 / Total set size',0,4294967296,1)]:[]),
+  ];
   if(id.startsWith('registration-'))return [
     select('shape','目标形状 / Target shape',['room','landmarks']),
     number('offset_x_m','来源 X 偏移 m / Source X',-2,2,.01),number('offset_y_m','来源 Y 偏移 m / Source Y',-2,2,.01),number('offset_z_m','来源 Z 偏移 m / Source Z',-2,2,.01),

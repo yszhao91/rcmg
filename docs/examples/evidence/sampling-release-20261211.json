@@ -1,0 +1,34 @@
+{
+  "status": "bounded_sampling_local_passed",
+  "owner": "rcmg-stats::low_discrepancy",
+  "owner_tests": {
+    "stats_unit": 17,
+    "stats_contract": 5,
+    "game_sampling_subset": 6
+  },
+  "strict": "default all-targets Stats/Game; Stats no-default Clippy passed after removing unused import",
+  "node_tests": 39,
+  "native_wasm": {
+    "cases": 138,
+    "presets": 321,
+    "generated_inputs": 1104
+  },
+  "browser": {
+    "independent_examples": 5,
+    "scenarios": 13,
+    "generated": 13,
+    "copied_JS": 13,
+    "copied_strict_TS": 13,
+    "errors": 0,
+    "warnings": 0
+  },
+  "artifact_sha256": "ec9b022bd3d8e5b421440a164d3df5aad2ceeaba384ede6a4eb3e1f2db4c373b",
+  "archive_sha256": "785ad05b888c8ad76b3bd120481547b63f15f62ed8ec1c5153598fd3e5203c9f",
+  "limitations": [
+    "single-point domain limited to 32-bit source indices, f64 dimensionless output",
+    "deterministic low-dimensional unscrambled sampling, not Owen or independent random sampling",
+    "showcase adapter is not formal generic JS type binding or registry publication",
+    "Renderer still has two legacy Halton bodies pending direct Owner migration; no Renderer files changed",
+    "native f64 CAD, AD, full API hygiene and production performance remain open"
+  ]
+}
