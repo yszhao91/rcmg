@@ -1,20 +1,21 @@
 # rcmg-algo
 
-组合通用几何、空间分割和拓扑能力，提供三角实体布尔、点列偏移/圆角、网格处理和通用点云计算。精确 B-Rep 领域操作在 rcmg-cad，二维布尔等基础判定在相应几何 Owner。
+组合通用几何、空间分割和拓扑能力，提供三角实体布尔、点列圆角、网格处理和通用点云计算。精确 B-Rep 领域操作在 rcmg-cad，二维布尔等基础判定在相应几何 Owner。
 
 [设计职责导航](https://github.com/yszhao91/rcmg/blob/HEAD/docs/modules/L4-algorithms/rcmg-algo.md) · [源码入口](src/lib.rs) · [RCMG 安装与平台说明](https://yszhao91.github.io/rcmg/guide.html)
 
 ## 最小调用
 
 ```rust
-use rcmg_algo::offset::offset_curve;
+use rcmg_algo::pointcloud::icp::{icp, IcpTarget, ICPOptions};
 use rcmg_core::XYZ;
-let points = [XYZ::new(0.0_f64, 0.0, 0.0), XYZ::new(1.0, 0.0, 0.0)];
-let shifted = offset_curve(&points, 2.0, XYZ::new(0.0, 1.0, 0.0));
-assert_eq!(shifted.points[0], XYZ::new(0.0, 2.0, 0.0));
+let source = [XYZ::new(0.0_f64,0.,0.), XYZ::new(1.,0.,0.), XYZ::new(0.,2.,0.)];
+let target_points = source.map(|p| p + XYZ::new(0.1,0.,0.));
+let target = IcpTarget::new(&target_points, 100)?;
+let report = icp(&source, &target, ICPOptions::default())?;
+assert!(report.result.error < 1e-8);
+# Ok::<(), rcmg_algo::pointcloud::PointCloudError>(())
 ```
-
-此 API 是恒定方向平移；`normal` 不会自动归一化。
 
 片段展示当前公开签名；集成项目还需按 [Cargo.toml](Cargo.toml) 声明直接使用的依赖。完整函数签名以 Rustdoc 为准。
 
@@ -26,7 +27,6 @@ assert_eq!(shifted.points[0], XYZ::new(0.0, 2.0, 0.0));
 |---|---|---|---|
 | 三角实体布尔 | `BooleanEngine`、`BooleanResult`；集合操作直接用 `rcmg_topo::BooleanOp` | 双向 BSP 分类、共面处理、边界清理、可选拓扑重建 | [源码](src/boolean/engine.rs) |
 | 曲线/曲面关系 | 布尔子模块的求交与曲面求交接口 | 组合现有曲线、曲面和空间核；支持范围随几何族及终止报告区分 | [源码](src/boolean/mod.rs) |
-| 点列偏移 | `OffsetCurve<T>`、`offset_curve` | 沿给定法向常量平移；闭合平面材料偏移直接使用 `rcmg_topo::polygon::offset_polygons` | [源码](src/offset.rs) |
 | 圆角点列 | `FilletParams`、`fillet_edge`、`variable_radius_fillet` | 恒半径拐角圆弧采样与有限的变半径采样 | [源码](src/fillet.rs) |
 | 网格处理 | `Mesh`、`MeshVertex`、`MeshTriangle` | 三角网格表示及平滑、清理/简化相关处理 | [源码](src/mesh_processing.rs) |
 
@@ -36,13 +36,14 @@ assert_eq!(shifted.points[0], XYZ::new(0.0, 2.0, 0.0));
 
 - `BooleanEngine` 输入是闭合、有向、满足容差质量要求的三角实体；`tolerance` 是模型空间绝对容差。合法正值沿旧合同不小于 `1e-8`，非法配置在执行时拒绝。
 - 布尔结果包含有向三角形、可选 `TopologyMesh` 和清理诊断。重建失败传播 `TopologyFailed`；有结果不能反推任意输入的流形性已被完整认证。
-- `offset_curve(points, distance, normal)` 精确执行 `p + normal * distance`，不是通用轮廓等距偏移、stroke 或自交消解。原 `offset_planar_curve` 相邻切线平均不满足等距合同，已删除；迁移至 `rcmg_topo::polygon::offset_polygons`，借用 `Polygon2<f64>`，返回完整区域/孔、来源与预算回执。正值外扩、负值内缩；空间环先用原 `PlaneSurface<f64>` 与 `project_polygon_contours` 明确检查共面，禁止丢弃 Z。
+- 旧 `offset` 模块已退役：常量平移直接用 Core 的 `p + direction * distance`；转角加权位移直接用 Curve 的 `displace_polyline_turns`；顶点法向变形直接用 Mesh 的 `displace_vertices_by_face_normals`。原用途保留，错误的曲率/实体壳名称及重复 `OffsetCurve` DTO 不保留。
+- 闭合平面材料偏移用 `rcmg_topo::polygon::offset_polygons`，正值外扩、负值内缩；空间环先用原 `PlaneSurface<f64>` 与 `project_polygon_contours` 检查共面。离散顶点变形不等于真正等距实体壳；该能力仍未完整交付。
 - `variable_radius_fillet` 等半径分支复用恒半径圆弧；不等半径仍是半径族中点采样，不保证两端切向与指定曲率律。实体边的工程圆角使用 CAD 对应合同。
 - 网格处理的 `Mesh` 与 Topo 作者拓扑不是同一数据类型；跨域使用要保留调用方的来源关系。约束求解、碰撞检测分别属于 `rcmg-constraints`、`rcmg-collision`，不是本库缺失的同名模块。
 
 ## 示例与平台
 
-统一目录包含网格布尔、PCA、ICP和NDT独立网页入口。源码中有布尔、偏移和圆角回归；测试与面向用户的可视化示例分别登记，不能相互充数。
+统一目录包含网格布尔、PCA、ICP和NDT独立网页入口。源码中有布尔和圆角回归；原偏移用途回归随 Owner 迁移；测试与面向用户的可视化示例分别登记，不能相互充数。
 
 默认 `std`；依赖现有 Curve、Surface、Mesh、Topo、Spatial 等公共库。
 
@@ -87,15 +88,6 @@ not certify global registration. The active 27-cell neighborhood makes the objec
 BSD-3-Clause；仅参考统计目标和稳定策略，没有PCL运行时依赖或复制其优化器。
 [Open3D 0.19 ICP说明](https://www.open3d.org/docs/release/tutorial/pipelines/icp_registration.html)用于交叉核对局部配准和评估边界。
 
-```rust
-use rcmg_algo::pointcloud::icp::{icp, IcpTarget, ICPOptions};
-use rcmg_core::XYZ;
-let source = [XYZ::new(0.0_f64,0.,0.), XYZ::new(1.,0.,0.), XYZ::new(0.,2.,0.)];
-let target_points = source.map(|p| p + XYZ::new(0.1,0.,0.));
-let target = IcpTarget::new(&target_points, 100)?;
-let report = icp(&source, &target, ICPOptions::default())?;
-assert!(report.result.error < 1e-8);
-# Ok::<(), rcmg_algo::pointcloud::PointCloudError>(())
-```
+
 
 采样行位移直接使用 `rcmg_surface::displace_sample_rows`；旧 `OffsetSurface/offset_surface` 及其静默zip截断已移除，无兼容转发。它不等于连续曲面等距偏移。

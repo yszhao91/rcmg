@@ -3,8 +3,11 @@
 mod evaluate;
 mod sampling;
 pub mod stroke;
+mod turns;
 mod types;
 pub use sampling::sample_offset_curve;
 pub use types::{OffsetCurve, OffsetDirection, OffsetError, OffsetOptions, OffsetSampling};
 #[cfg(test)]
 mod tests;
+
+pub use turns::displace_polyline_turns;

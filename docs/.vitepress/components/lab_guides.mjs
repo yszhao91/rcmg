@@ -2,6 +2,12 @@
 import {constraintObservations} from './constraint_guides.mjs';
 const guide = (question, observe, experiment) => ({ question, observe, experiment });
 const specific = {
+  'polyline-turns':guide('转弯越急，顶点位移为什么变化？ / Turn-weighted displacement',
+    '灰线是原折线，蓝线是Curve输出，橙线连接同序顶点。转角权重无量纲，不是连续曲率；开放端点使用单侧切向，首点重复才闭合。这里不修复自交或重建材料域。',
+    '调整距离和转角权重，展开编辑XYZ或参考方向。比较开线、显式闭环、三维投影和自返尖点；输出预算恢复后应重新成功。'),
+  'mesh-displacement':guide('凹面为何不能只取前三点法向？立方体变形为何不是壳偏移？ / Vertex deformation',
+    '灰色是真实源面轮廓，蓝色是同序顶点变形，橙线为顶点位移。面填充调用Mesh三角化，但不显示渲染对角线。凹面用完整绕序；立方体沿顶点平均法向移动d，支撑面只移动d/√3。',
+    '调整位移距离，展开编辑原顶点及面索引。比较凹面、立方体和孤立点；反向面相消、索引99或预算不足明确拒绝，修正后可恢复。不是布尔重建或等距实体壳。'),
   'sample-displacement':guide('逐点移动网格样本，为什么不能静默丢掉一列？ / Displace sample rows',
     '灰线是原采样行，蓝线是Surface核输出，橙线连接原点与对应结果。行可不等长或为空，但同一行的位移数必须匹配；这里只移动采样点，不承诺生成等距曲面或合法实体。',
     '调位移倍率、展开编辑原点和位移向量。比较空行、点数不匹配和预算不足；预算改回4096即可恢复，不用部分输出冒充成功。'),
@@ -162,6 +168,13 @@ Object.assign(names,{midpoint:'中点 / Midpoint',inside:'位于区间内 / Insi
   output_vertices:'结果点 / Output vertices',work_units:'工作数 / Work',operation:'操作 / Operation',fill_rule:'填充规则 / Fill rule'});
 export function resultFacts(summary) {
   if (!summary) return [];
+  if(['polyline-turns','mesh-displacement'].includes(summary.demo))return [
+    {label:'原核状态 / Status',value:summary.status==='rejected'?'明确拒绝 / Rejected':'已位移 / Displaced'},
+    ...(summary.error_reason?[{label:'原因 / Reason',value:summary.error_reason}]:[
+      {label:'位移基值 m / Displacement',value:summary.distance_m},
+      {label:'保留顶点数 / Vertices',value:(summary.result_points_m||summary.result_vertices_m).length},
+      ...(summary.demo==='polyline-turns'?[{label:'转角权重（非曲率） / Gain',value:summary.turn_gain}]:[])]),
+    {label:'作者及索引 / Original author',value:summary.source_unchanged?'未改写 / Unchanged':'已改变 / Changed'}];
   if(summary.demo==='sample-displacement')return [
       {label:'原核状态 / Status',value:summary.status==='rejected'?'明确拒绝 / Rejected':'已位移 / Displaced'},
       ...(summary.error_reason?[{label:'原因 / Reason',value:summary.error_reason}]:[{label:'保留点数 / Points',value:summary.output_points}]),

@@ -2,8 +2,6 @@
 use super::{NdtScore, NdtTarget, grid, parameters::Increment};
 use crate::pointcloud::PointCloudError;
 use alloc::vec::Vec;
-#[cfg(not(feature = "std"))]
-use rcmg_core::FloatScalar;
 use rcmg_core::XYZ;
 
 pub(super) struct Evaluation {

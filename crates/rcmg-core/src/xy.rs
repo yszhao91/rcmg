@@ -1,6 +1,6 @@
 //! 二维坐标（泛型纯数据）
 
-use crate::scalar::{FloatScalar, Scalar, SignedScalar};
+use crate::scalar::{Scalar, SignedScalar};
 use core::ops::{Add, AddAssign, Div, DivAssign, Mul, MulAssign, Neg, Sub, SubAssign};
 
 /// 二维坐标（泛型纯数据，无语义）
@@ -147,89 +147,7 @@ impl<T: Scalar> XY<T> {
     }
 }
 
-// 浮点数专用方法
-impl<T: FloatScalar> XY<T> {
-    /// 2D 叉积（返回标量，表示 z 分量）
-    ///
-    /// cross(a, b) = aₓbᵧ - aᵧbₓ
-    #[inline]
-    pub fn cross(self, other: Self) -> T {
-        self.x * other.y - self.y * other.x
-    }
-
-    /// 长度
-    #[inline]
-    pub fn length(self) -> T {
-        self.length_squared().sqrt()
-    }
-
-    /// 归一化（返回单位坐标）
-    ///
-    /// # Panics
-    ///
-    /// 如果长度为 0，则 panic
-    #[inline]
-    pub fn normalize(self) -> Self {
-        let len = self.length();
-        Self {
-            x: self.x / len,
-            y: self.y / len,
-        }
-    }
-
-    /// 安全归一化（如果长度为 0，返回 None）
-    #[inline]
-    pub fn try_normalize(self) -> Option<Self> {
-        let len_sq = self.length_squared();
-        let epsilon = T::from_f32(1e-10);
-        if len_sq > epsilon {
-            let len = len_sq.sqrt();
-            Some(Self {
-                x: self.x / len,
-                y: self.y / len,
-            })
-        } else {
-            None
-        }
-    }
-
-    /// 归一化，如果长度为 0 则返回零向量
-    #[inline]
-    pub fn normalize_or_zero(self) -> Self {
-        self.try_normalize().unwrap_or(Self::ZERO)
-    }
-
-    /// 垂直坐标（逆时针旋转 90 度）
-    ///
-    /// perp(x, y) = (-y, x)
-    #[inline]
-    pub fn perp(self) -> Self
-    where
-        T: SignedScalar + Neg<Output = T>,
-    {
-        Self::new(SignedScalar::neg(self.y), self.x)
-    }
-
-    /// 线性插值
-    ///
-    /// lerp(a, b, t) = (1-t)a + tb
-    #[inline(always)]
-    pub fn lerp(self, other: Self, t: T) -> Self {
-        self + (other - self) * t
-    }
-
-    /// 距离的平方
-    #[inline]
-    pub fn distance_squared(self, other: Self) -> T {
-        (other - self).length_squared()
-    }
-
-    /// 距离
-    #[inline]
-    pub fn distance(self, other: Self) -> T {
-        (other - self).length()
-    }
-}
+mod floating;
 
 // 算术运算符实现
 impl<T: Scalar> Add for XY<T> {

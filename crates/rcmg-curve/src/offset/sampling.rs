@@ -119,12 +119,7 @@ pub fn sample_offset_curve<T: FloatScalar, C: Curve<T> + ?Sized>(
     if !is_finite(start) || !is_finite(end) || start == end {
         return Err(OffsetError::InvalidDomain);
     }
-    let direction = match direction {
-        OffsetDirection::CrossTangent(v) => OffsetDirection::CrossTangent(evaluate::unit(v)?),
-        OffsetDirection::ProjectedReference(v) => {
-            OffsetDirection::ProjectedReference(evaluate::unit(v)?)
-        }
-    };
+    let direction = evaluate::prepare_direction(direction)?;
     let intervals = match options.sampling {
         OffsetSampling::Uniform { points } => points
             .checked_sub(1)

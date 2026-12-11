@@ -254,9 +254,7 @@ impl<T: FloatScalar> Vec3<T> {
 
     /// 归一化（返回单位向量）
     ///
-    /// # Panics
-    ///
-    /// 如果长度为 0，则 panic
+    /// 未检查运算；零/非有限/极端尺度可能产生非有限值，需拒绝时使用try_normalize。
     #[inline]
     pub fn normalize(self) -> Self {
         Self {
@@ -264,13 +262,13 @@ impl<T: FloatScalar> Vec3<T> {
         }
     }
 
-    /// 安全归一化（如果长度为 0，返回 None）
+    /// 检查归一化（零或非有限向量返回 None，有限非零按缩放核处理）
     #[inline]
     pub fn try_normalize(self) -> Option<Self> {
         self.inner.try_normalize().map(|inner| Self { inner })
     }
 
-    /// 归一化，如果长度为 0 则返回零向量
+    /// 归一化；零或非有限输入显式回退为零向量
     #[inline]
     pub fn normalize_or_zero(self) -> Self {
         Self {

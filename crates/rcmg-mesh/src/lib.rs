@@ -15,9 +15,11 @@
 extern crate alloc;
 
 pub mod constrained;
+pub mod displacement;
 pub mod halfedge;
 pub mod isosurface;
 pub mod neighborhood;
+pub mod normal;
 pub mod presentation;
 pub mod primitives;
 pub mod simplification;
@@ -62,3 +64,9 @@ pub use triangulation::{
     triangulate_planar_polygon_with_provenance_and_work, triangulate_planar_polygon_with_work,
     triangulate_planar_polygon_with_work_and_boundary, triangulate_simple_polygon_3d,
 };
+
+pub use displacement::{
+    MeshDisplacementBudget, MeshDisplacementError, MeshDisplacementLimits,
+    displace_vertices_by_face_normals,
+};
+pub use normal::{MeshNormalError, polygon_unit_normal};

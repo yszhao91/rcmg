@@ -79,7 +79,7 @@ fn test_direction3_axes() {
 fn test_direction3_cross() {
     let dir1 = Direction3::<f32>::x_axis();
     let dir2 = Direction3::<f32>::y_axis();
-    let cross = dir1.cross(&dir2);
+    let cross = dir1.cross(&dir2).unwrap();
     assert!((cross.x()).abs() < 1e-6);
     assert!((cross.y()).abs() < 1e-6);
     assert!((cross.z() - 1.0).abs() < 1e-6);
@@ -163,6 +163,6 @@ fn test_direction3_angle_zero() {
 fn test_direction3_cross_parallel() {
     let dir = Direction3::<f32>::x_axis();
     let cross = dir.cross(&dir);
-    // 平行向量叉积为零向量，归一化后为 NaN
-    assert!(cross.x().is_nan() || cross.x().abs() < 1e-6);
+    // 保留原平行负例意图：没有单位法向，必须明确None。
+    assert!(cross.is_none());
 }

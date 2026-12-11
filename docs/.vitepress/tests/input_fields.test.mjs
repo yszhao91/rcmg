@@ -19,7 +19,7 @@ test('所有当前showcase预设都有普通或结构化参数入口，条件隐
    if(entry.runtime.case_id==='polygon-offset'&&input.mode!=='open-stroke')assert.ok(!controls.some(c=>c.key==='cap'));
   }cases++;
  }
- assert.equal(cases,145);assert.equal(presets,356);
+ assert.equal(cases,147);assert.equal(presets,369);
 });
 test('滑块只使用明确的案例参数范围，不为未知字段编造合法域',()=>{
  assert.equal(sliderBounds({key:'custom'},3),null);

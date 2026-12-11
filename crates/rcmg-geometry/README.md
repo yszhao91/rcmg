@@ -39,3 +39,14 @@ Rust：基础和 checked 查询均有真实接口。FFI/Web：segmentClosestPair
 [最近点独立合同](tests/segment_pair_contract.rs)、[谓词数值范围](tests/certified_predicate_range.rs)、[法向尺度合同](tests/triangle_normal_contract.rs)、[基础几何合同](tests/basic_geometry_contract.rs)、[混合射线批查合同](src/ray_query/targets_tests.rs)。这些是实现或测试源码入口，存在测试不等于本次已执行；实际 Native、WASM、Node、浏览器证据按 [示例目录](https://github.com/yszhao91/rcmg/blob/main/docs/examples/catalog.json) 分项记录。没有演示也不等于对应 Rust 能力未实现。
 
 许可见根 [MIT](https://github.com/yszhao91/rcmg/blob/main/LICENSE-MIT) / [Apache-2.0](https://github.com/yszhao91/rcmg/blob/main/LICENSE-APACHE)；第三方依赖按发布包所附原许可另核。
+
+## 单位方向不变量 / Unit-direction invariants
+
+`Direction2/3::try_from_vec`直接调用Core检查归一化，有限非零的微小/巨大向量均可用。
+`new/from_vec`与文档一致，对零或非有限输入panic；需要拒绝回执时用checked入口。
+`Direction3::cross`现返回`Option<Direction3>`，平行None；不得构造NaN单位方向。
+serde仍用原`inner`结构，只接受有限非零单位值（每分量32*Scalar EPSILON，无量纲），
+通过时保原位模式，不静默归一化存档；不把结构化serde流测试当成全部编码器已验。
+
+Checked construction shares Core normalization. Cross returns None when its direction is undefined.
+The existing serde wire shape remains unchanged; accepted unit values preserve their bits.

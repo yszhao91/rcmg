@@ -47,5 +47,70 @@
     "Unchecked Direction3 constructors/cross/serde and XY/Direction2 remain in Gate2",
     "Other pending workspace UI/Renderer changes were not accepted by the scoped Xor assembly tests"
   ],
-  "archive_unique_names": true
+  "archive_unique_names": true,
+  "public_CI_Pages": {
+    "status": "bounded_checked_direction_public_passed",
+    "private_source": "999f49afb13b525d5fdcac9e02204478d938dc35",
+    "public_commit": "22805495f387cdf40e30219f3cd0bab68259b382",
+    "remote_verified": true,
+    "public_tree_files": 3342,
+    "ci": [
+      {
+        "id": 48724235160,
+        "html_url": "https://github.com/yszhao91/rcmg/actions/runs/48724235160",
+        "conclusion": "success"
+      },
+      {
+        "id": 48724235254,
+        "html_url": "https://github.com/yszhao91/rcmg/actions/runs/48724235254",
+        "conclusion": "success"
+      },
+      {
+        "id": 48724235150,
+        "html_url": "https://github.com/yszhao91/rcmg/actions/runs/48724235150",
+        "conclusion": "success"
+      }
+    ],
+    "native_wasm": {
+      "cases": 145,
+      "presets": 356,
+      "generated": 1499
+    },
+    "online_files_same_CI": 1731,
+    "api": {
+      "status": "passed",
+      "files": [
+        {
+          "path": "api/rcmg/core/struct.XYZ.html",
+          "bytes": 111331,
+          "sha256": "5741c38eab98d83408432e5f8341f5ee4bcdd904d77cd7f96fb93ed69fa6623f",
+          "online_matches_CI": true
+        },
+        {
+          "path": "api/rcmg/geometry/curve/fn.sample_offset_curve.html",
+          "bytes": 6369,
+          "sha256": "e82d30f0ad9c58b5062a0025f0a3c6b69e271643058ee58afada578f302ed9c4",
+          "online_matches_CI": true
+        }
+      ]
+    },
+    "browser": {
+      "presets": 12,
+      "generated": 12,
+      "copied_JS": 12,
+      "copied_strict_TS": 12,
+      "author_point_edit": true,
+      "live_distance": true,
+      "budget_recovery": true,
+      "menu_entries": 165,
+      "menu_routes": 469,
+      "errors": 0,
+      "warnings": 0
+    },
+    "archive_sha256": "40d339aac2c74654125acc890a67de8508375ffe54f1f30106b07e4b21f8afe1",
+    "limits": [
+      "Finite checked normalization; not full precision, AD, Curve or CAD gate closure",
+      "Original eight Release gates and registry uploads remain open"
+    ]
+  }
 }

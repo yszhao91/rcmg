@@ -30,7 +30,7 @@ pub enum PolygonTriangulationError {
     InvalidPolygon,
     /// 三维多边形不共面。
     NonPlanarPolygon,
-    /// 原认证谓词拒绝动态范围或绕数计数无法表示，不是轮廓退化。
+    /// 后端不能无损接收原标量、认证谓词拒绝动态范围或计数无法表示，不是轮廓退化。
     NumericalFailure,
     /// 已接受的原子约束三角化失败；容量/分配/域冲突不能当作可重试耳切。
     Constrained(crate::constrained::PlanarConstraintError),

@@ -39,14 +39,14 @@ Rust：默认 std，支持配置 bytemuck/serde/libm，准确组合见 manifest�
 许可见根 [MIT](https://github.com/yszhao91/rcmg/blob/main/LICENSE-MIT) / [Apache-2.0](https://github.com/yszhao91/rcmg/blob/main/LICENSE-APACHE)；第三方依赖按发布包所附原许可另核。
 
 
-### 三维checked归一化 / Checked 3D normalization
+### checked归一化 / Checked normalization
 
-`XYZ::try_normalize`、`Vec3::try_normalize`、`Quat::try_normalize`复用Core的固定维缩放内核；
+`XY/XYZ::try_normalize`、`Vec2/Vec3::try_normalize`、`Quat::try_normalize`复用Core的固定维缩放内核；
 `Direction3::try_from_vec`和Curve偏移直接消费。零与非有限返回None，不用绝对长度阈值误拒绝小尺度。
 有限非零输入即使平方下溢或原长度溢出仍可归一化；没有逐分量连续方向误差证书。
 本节点只验原生f32/f64，完整AD合同仍按原Gate3继续完成。
 原`normalize`为调用方负责前置条件的IEEE便捷运算，`normalize_or_zero`显式选择失败回退零。
-本片不把旧Direction3 unchecked构造、平行方向cross或serde准入顺便签为已收口。
+Geometry方向构造/cross/serde的失败与单位不变量见其README；这不意味着所有数值API或AD均完成。
 
 Checked native f32/f64 normalization shares the existing scaled Core kernel. Zero/nonfinite
 inputs return None. Checked direction and Curve consumers do not replicate normalization.

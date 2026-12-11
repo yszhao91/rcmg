@@ -27,6 +27,8 @@ export function conditionalParameter(experiment,key){
 }
 export function inputControls(experiment, input) {
   const id = experiment.entry?.runtime?.case_id || experiment.id;
+  if(id==='mesh-displacement')return [number('distance_m','顶点位移距离 m / Vertex displacement',-1,1,.01),...['max_vertices','max_faces','max_corners','max_face_corners'].map(key=>({...number(key,'记录预算 / '+key,0,8192,1),advanced:true}))];
+  if(id==='polyline-turns')return [number('distance_m','位移基值 m / Base displacement',-1,1,.01),number('turn_gain','转角权重（非曲率） / Turn gain',-2,2,.05),select('normal_policy','法向策略 / Normal policy',['cross','projected']),{...number('max_output_points','输出点预算 / Point budget',0,1024,1),advanced:true}];
   if(id==='sample-displacement')return [number('factor','位移倍率（无量纲） / Displacement factor',-2,2,.05),{...number('max_records','累计行与点记录预算 / Records',0,4096,1),advanced:true}];
   if(id.startsWith('curve-offset-'))return [number('distance_m','偏移基值 m / Distance',-1,1,.01),
     ...(id==='curve-offset-variable'?[number('distance_change_m','域内距离变化 m / Distance change',-1,1,.01)]:[]),

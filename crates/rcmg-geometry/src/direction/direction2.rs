@@ -21,7 +21,7 @@ use rcmg_core::{FloatScalar, XY};
 /// let dir = Direction2::from_vec(vec);
 /// ```
 #[derive(Debug, Clone, Copy, PartialEq)]
-#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", derive(serde::Serialize))]
 pub struct Direction2<T: FloatScalar = f32> {
     inner: XY<T>,
 }
@@ -36,7 +36,7 @@ impl<T: FloatScalar> Direction2<T> {
     ///
     /// # Panics
     ///
-    /// 如果输入向量长度为零，则会 panic。
+    /// 如果输入为零或非有限，则会panic；需要检查时使用try_from_vec。
     ///
     /// # 示例
     ///
@@ -57,23 +57,16 @@ impl<T: FloatScalar> Direction2<T> {
     ///
     /// # Panics
     ///
-    /// 如果输入向量长度为零，则会 panic。
+    /// 如果输入为零或非有限，则会panic；需要检查时使用try_from_vec。
     #[inline]
     pub fn from_vec(v: XY<T>) -> Self {
-        let normalized = v.normalize();
-        Self { inner: normalized }
+        Self::try_from_vec(v).expect("方向必须是有限非零向量")
     }
 
-    /// 尝试从向量创建方向（如果长度为零则返回 None）
+    /// 检查原生方向，零/非有限返回None；准入直接复用Core。
     #[inline]
     pub fn try_from_vec(v: XY<T>) -> Option<Self> {
-        let len = v.length();
-        let epsilon = T::from_f32(1e-10);
-        if len > epsilon {
-            Some(Self { inner: v / len })
-        } else {
-            None
-        }
+        v.try_normalize().map(|inner| Self { inner })
     }
 
     /// 创建 X 轴方向
@@ -189,14 +182,13 @@ impl<T: FloatScalar> Direction2<T> {
     /// assert!((rotated.y() - 1.0).abs() < 1e-6);
     /// ```
     #[inline]
+    /// angle须为有限弧度，否则panic；返回值重新检查归一化，避免迭代旋转漂移。
     pub fn rotate(&self, angle: T) -> Self {
         let cos = angle.cos();
         let sin = angle.sin();
         let x = self.inner.x * cos - self.inner.y * sin;
         let y = self.inner.x * sin + self.inner.y * cos;
-        Self {
-            inner: XY::new(x, y),
-        }
+        Self::from_vec(XY::new(x, y))
     }
 
     /// 获取垂直方向（逆时针旋转 90 度）
@@ -215,3 +207,6 @@ impl<T: FloatScalar> Direction2<T> {
         }
     }
 }
+
+#[cfg(feature = "serde")]
+impl_unit_direction_serde!(Direction2, XY, x, y);

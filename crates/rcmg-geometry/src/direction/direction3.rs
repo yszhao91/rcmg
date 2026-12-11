@@ -21,7 +21,7 @@ use rcmg_core::{FloatScalar, XYZ};
 /// let dir = Direction3::from_vec(vec);
 /// ```
 #[derive(Debug, Clone, Copy, PartialEq)]
-#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", derive(serde::Serialize))]
 pub struct Direction3<T: FloatScalar = f32> {
     inner: XYZ<T>,
 }
@@ -31,7 +31,7 @@ impl<T: FloatScalar> Direction3<T> {
     ///
     /// # Panics
     ///
-    /// 如果输入向量长度为零，则会 panic。
+    /// 如果输入为零或非有限，则会panic；需要检查时使用try_from_vec。
     #[inline]
     pub fn new(x: T, y: T, z: T) -> Self {
         let vec = XYZ::new(x, y, z);
@@ -42,11 +42,10 @@ impl<T: FloatScalar> Direction3<T> {
     ///
     /// # Panics
     ///
-    /// 如果输入向量长度为零，则会 panic。
+    /// 如果输入为零或非有限，则会panic；需要检查时使用try_from_vec。
     #[inline]
     pub fn from_vec(v: XYZ<T>) -> Self {
-        let normalized = v.normalize();
-        Self { inner: normalized }
+        Self::try_from_vec(v).expect("方向必须是有限非零向量")
     }
 
     /// 从原标量向量检查创建方向；零或非有限返回None，复用Core的尺度无关准入。
@@ -109,7 +108,7 @@ impl<T: FloatScalar> Direction3<T> {
         self.inner.dot(other.inner)
     }
 
-    /// 计算与另一个方向的叉积
+    /// 计算叉积的单位方向；平行/反平行或无法表示的零叉积返回None，不伪造NaN方向。
     ///
     /// # 示例
     ///
@@ -118,14 +117,12 @@ impl<T: FloatScalar> Direction3<T> {
     ///
     /// let dir1 = Direction3::<f32>::x_axis();
     /// let dir2 = Direction3::<f32>::y_axis();
-    /// let cross = dir1.cross(&dir2);
+    /// let cross = dir1.cross(&dir2).unwrap();
     /// assert!((cross.z() - 1.0).abs() < 1e-6);
     /// ```
     #[inline]
-    pub fn cross(&self, other: &Self) -> Self {
-        Self {
-            inner: self.inner.cross(other.inner).normalize(),
-        }
+    pub fn cross(&self, other: &Self) -> Option<Self> {
+        Self::try_from_vec(self.inner.cross(other.inner))
     }
 
     /// 计算与另一个方向的夹角（弧度）
@@ -159,3 +156,6 @@ impl<T: FloatScalar> Direction3<T> {
         }
     }
 }
+
+#[cfg(feature = "serde")]
+impl_unit_direction_serde!(Direction3, XYZ, x, y, z);

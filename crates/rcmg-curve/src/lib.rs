@@ -89,3 +89,5 @@ pub use profile::{
     ClosedSectionError, ClosedSectionOptions, align_closed_section, correspond_closed_sections,
     resample_closed_section,
 };
+
+pub use offset::displace_polyline_turns;

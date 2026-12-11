@@ -278,7 +278,7 @@
       },
       "module_doc": "crates/rcmg-curve/README.md",
       "data_structures": "CubicBezier / QuadraticBezier / BSpline / NurbsCurve / CircleArc / PolylinePath<'a,T> / PolylineSample<T> / OffsetCurve<T> / OffsetDirection<T> / OffsetSampling<T> / OffsetOptions<T> / OffsetError",
-      "algorithm_entrypoints": "原生参数求值、微分、fitting / intersection / offset / fillet_polyline / sample_offset_curve",
+      "algorithm_entrypoints": "原生参数求值、微分、fitting / intersection / offset / fillet_polyline / sample_offset_curve / displace_polyline_turns",
       "example_ids": [
         "web-bezier",
         "showcase-polyline-stationing",
@@ -288,7 +288,8 @@
         "showcase-polyline-fillet",
         "showcase-curve-offset-planar",
         "showcase-curve-offset-spatial",
-        "showcase-curve-offset-variable"
+        "showcase-curve-offset-variable",
+        "showcase-polyline-turns"
       ],
       "gap": "仅所列入口的有限合同；源码/原生/WASM/网页验收分别记录，不表示该库全部算法已展示。",
       "scope": "代表性公开入口导航，不是逐函数能力认证或完整性声明"
@@ -322,14 +323,15 @@
         "path": "crates/rcmg-mesh/src/lib.rs"
       },
       "module_doc": "crates/rcmg-mesh/README.md",
-      "data_structures": "HalfedgeMesh / HalfEdgeMesh / PlanarPolygonVertex / PolygonTriangulationOptions",
-      "algorithm_entrypoints": "triangulation / constrained / subdivision / simplification / neighborhood",
+      "data_structures": "HalfedgeMesh / HalfEdgeMesh / PlanarPolygonVertex / PolygonTriangulationOptions / IndexedPolygonMesh<T=f32> / MeshDisplacementLimits",
+      "algorithm_entrypoints": "triangulation / constrained / subdivision / simplification / neighborhood / polygon_unit_normal / displace_vertices_by_face_normals",
       "example_ids": [
         "polygon_public_profile",
         "subdivision_profile",
         "rust_consumer",
         "web_polygon",
-        "showcase-loop-subdivision"
+        "showcase-loop-subdivision",
+        "showcase-mesh-displacement"
       ],
       "gap": "仅所列入口的有限合同；源码/原生/WASM/网页验收分别记录，不表示该库全部算法已展示。",
       "scope": "代表性公开入口导航，不是逐函数能力认证或完整性声明"
@@ -372,21 +374,25 @@
       },
       "module_doc": "crates/rcmg-algo/README.md",
       "data_structures": "BooleanEngine / MeshVertex / MeshTriangle / IcpTarget / ICPReport<T> / NdtTarget / NdtReport",
-      "algorithm_entrypoints": "boolean / offset / fillet / mesh_processing / pointcloud",
+      "algorithm_entrypoints": "boolean / fillet / mesh_processing / pointcloud",
       "example_ids": [
         "showcase-solid-boolean",
         "showcase-pointcloud-normal",
         "showcase-registration-icp",
         "showcase-registration-ndt"
       ],
-      "gap": "原错误平面切线平均偏移已迁至Topo材料域；点列平移/曲面点网格位移/壳位移仍需按原Owner与真实语义收口；不能据此认定一般实体offset完成。",
+      "gap": "旧offset原用途按Core代数、Curve转角加权与Mesh顶点变形归集，本地合同和同源示例通过；真正等距曲面/实体壳B05仍partial，不能靠删除旧入口关闭该能力。",
       "scope": "代表性公开入口导航，不是逐函数能力认证或完整性声明",
-      "limitations": "offset_curve 沿指定常量法向平移点列；不等价于完整轮廓 offset/stroke。其它偏移接口和布尔、倒角各有独立输入域，须分别验收。",
-      "limitations_en": "offset_curve translates points along one supplied constant normal; it is not a complete contour-offset/stroke implementation. Other offset, boolean and fillet entry points have separate domains and validation.",
+      "limitations": "不能将点列/顶点位移当作连续几何或实体壳等距偏移",
+      "limitations_en": "Sample and vertex displacement does not certify equidistant surfaces or solid shells.",
       "limitation_sources": [
         {
           "root": "rcmg",
-          "path": "crates/rcmg-algo/src/offset.rs"
+          "path": "crates/rcmg-mesh/src/displacement/vertices.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-curve/src/offset/turns.rs"
         }
       ]
     },
@@ -26167,14 +26173,14 @@
           "scope": "共享Core方向核；12预设96生成、12JS/严格TS与真实参数/预算恢复；非连续误差证明"
         },
         "pages_online": {
-          "status": "not_verified",
+          "status": "passed",
           "evidence": [
             {
               "root": "rcmg",
               "path": "docs/examples/evidence/checked-direction-20261211.json"
             }
           ],
-          "scope": "本节点公开CI/Pages另验；历史公开曲线节点仍见原件"
+          "scope": "固定2280549三CI/12实际JS-TS，165入口469路由；1731站点文件及2API同CI字节，仅该公开快照"
         }
       },
       "description": "直接调用同一Curve采样偏移核；原生f64参数、真实样点和累计预算。 / Native f64 sampled offsets with explicit limits.",
@@ -26583,14 +26589,14 @@
           "scope": "共享Core方向核；12预设96生成、12JS/严格TS与真实参数/预算恢复；非连续误差证明"
         },
         "pages_online": {
-          "status": "not_verified",
+          "status": "passed",
           "evidence": [
             {
               "root": "rcmg",
               "path": "docs/examples/evidence/checked-direction-20261211.json"
             }
           ],
-          "scope": "本节点公开CI/Pages另验；历史公开曲线节点仍见原件"
+          "scope": "固定2280549三CI/12实际JS-TS，165入口469路由；1731站点文件及2API同CI字节，仅该公开快照"
         }
       },
       "description": "直接调用同一Curve采样偏移核；原生f64参数、真实样点和累计预算。 / Native f64 sampled offsets with explicit limits.",
@@ -26910,14 +26916,14 @@
           "scope": "共享Core方向核；12预设96生成、12JS/严格TS与真实参数/预算恢复；非连续误差证明"
         },
         "pages_online": {
-          "status": "not_verified",
+          "status": "passed",
           "evidence": [
             {
               "root": "rcmg",
               "path": "docs/examples/evidence/checked-direction-20261211.json"
             }
           ],
-          "scope": "本节点公开CI/Pages另验；历史公开曲线节点仍见原件"
+          "scope": "固定2280549三CI/12实际JS-TS，165入口469路由；1731站点文件及2API同CI字节，仅该公开快照"
         }
       },
       "description": "直接调用同一Curve采样偏移核；原生f64参数、真实样点和累计预算。 / Native f64 sampled offsets with explicit limits.",
@@ -27782,8 +27788,8 @@
           }
         }
       },
-      "rust_command": "cargo run --manifest-path examples/showcase/Cargo.toml --bin rcmg-showcase-cli -- curve-offset-planar '<JSON>'",
-      "title_en": "Planar curve offset and termination",
+      "rust_command": "cargo run --manifest-path examples/showcase/Cargo.toml --bin rcmg-showcase-cli -- sample-displacement '<JSON>'",
+      "title_en": "Sample-row displacement",
       "binding_source": {
         "root": "rcmg",
         "path": "examples/showcase/src/runtime.rs"
@@ -27791,31 +27797,15 @@
       "kernel_sources": [
         {
           "root": "rcmg",
-          "path": "crates/rcmg-curve/src/offset/sampling.rs"
-        },
-        {
-          "root": "rcmg",
-          "path": "crates/rcmg-curve/src/offset/evaluate.rs"
-        },
-        {
-          "root": "rcmg",
-          "path": "crates/rcmg-curve/src/offset/types.rs"
-        },
-        {
-          "root": "rcmg",
-          "path": "crates/rcmg-core/src/reduction.rs"
-        },
-        {
-          "root": "rcmg",
-          "path": "crates/rcmg-geometry/src/segment_pair/kernel.rs"
+          "path": "crates/rcmg-surface/src/operations/sampled_displacement.rs"
         }
       ],
       "rustdoc_paths": [
-        "geometry/curve/fn.sample_offset_curve.html"
+        "geometry/surface/fn.displace_sample_rows.html"
       ],
       "structure_ids": [],
       "constraint_variants": [],
-      "scenario_group": "curve-offset-planar",
+      "scenario_group": "sample-displacement",
       "navigation_group": "curves",
       "input_scenarios": [
         {
@@ -27854,6 +27844,900 @@
             1.2,
             0.65,
             0.0
+          ]
+        ]
+      },
+      "view_up_axis": "z"
+    },
+    {
+      "id": "showcase-polyline-turns",
+      "title": "折线转角加权位移（非曲率）",
+      "category": "algorithms",
+      "kind": "web_lab",
+      "source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/cases/polyline_turns.rs"
+      },
+      "source_present": true,
+      "entry_selector": "polyline-turns",
+      "modules": [
+        "rcmg-curve"
+      ],
+      "support_modules": [
+        "rcmg-core"
+      ],
+      "visual_url": "labs.html#showcase-polyline-turns",
+      "checks": {
+        "rust_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/legacy-offset-closure-20261211.json"
+            }
+          ],
+          "scope": "本地13情形104生成、13JS/严格TS及实际调参/索引/预算恢复；新公开CI/Pages另验，不签真实实体壳"
+        },
+        "rust_native": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/legacy-offset-closure-20261211.json"
+            }
+          ],
+          "scope": "本地13情形104生成、13JS/严格TS及实际调参/索引/预算恢复；新公开CI/Pages另验，不签真实实体壳"
+        },
+        "wasm_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/legacy-offset-closure-20261211.json"
+            }
+          ],
+          "scope": "本地13情形104生成、13JS/严格TS及实际调参/索引/预算恢复；新公开CI/Pages另验，不签真实实体壳"
+        },
+        "wasm_run": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/legacy-offset-closure-20261211.json"
+            }
+          ],
+          "scope": "本地13情形104生成、13JS/严格TS及实际调参/索引/预算恢复；新公开CI/Pages另验，不签真实实体壳"
+        },
+        "visual_interaction": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/legacy-offset-closure-20261211.json"
+            }
+          ],
+          "scope": "本地13情形104生成、13JS/严格TS及实际调参/索引/预算恢复；新公开CI/Pages另验，不签真实实体壳"
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/legacy-offset-closure-20261211.json"
+            }
+          ],
+          "scope": "本地13情形104生成、13JS/严格TS及实际调参/索引/预算恢复；新公开CI/Pages另验，不签真实实体壳"
+        }
+      },
+      "description": "折线转角加权位移（非曲率） / Turn-weighted polyline displacement",
+      "units": "位置和距离m；turn_gain与参考方向无量纲；预算按记录数",
+      "web_adaptation": "只解析同一Rust/WASM Owner输入并显示原始回执。不是连续等距曲面/实体offset。",
+      "capability_ids": [
+        "Curves"
+      ],
+      "runtime": {
+        "kind": "showcase",
+        "case_id": "polyline-turns",
+        "presets": {
+          "开放折线与单侧端点 / Open path": {
+            "points_m": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                1.5,
+                0.5,
+                0
+              ],
+              [
+                2,
+                1,
+                0
+              ]
+            ],
+            "reference_direction": [
+              0,
+              0,
+              1
+            ],
+            "normal_policy": "cross",
+            "distance_m": 0.15,
+            "turn_gain": 0.5,
+            "max_output_points": 1024
+          },
+          "零转角权重 / Uniform distance": {
+            "points_m": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                1.5,
+                0.5,
+                0
+              ],
+              [
+                2,
+                1,
+                0
+              ]
+            ],
+            "reference_direction": [
+              0,
+              0,
+              1
+            ],
+            "normal_policy": "cross",
+            "distance_m": 0.15,
+            "turn_gain": 0,
+            "max_output_points": 1024
+          },
+          "显式闭环 / Explicit closed loop": {
+            "points_m": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                1,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "reference_direction": [
+              0,
+              0,
+              1
+            ],
+            "normal_policy": "cross",
+            "distance_m": 0.15,
+            "turn_gain": 0.5,
+            "max_output_points": 1024
+          },
+          "三维参考方向投影 / Spatial projected reference": {
+            "points_m": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                1
+              ],
+              [
+                2,
+                0,
+                2
+              ]
+            ],
+            "reference_direction": [
+              0,
+              0,
+              1
+            ],
+            "normal_policy": "projected",
+            "distance_m": 0.15,
+            "turn_gain": 0.5,
+            "max_output_points": 1024
+          },
+          "自返尖点拒绝 / Cusp rejection": {
+            "points_m": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "reference_direction": [
+              0,
+              0,
+              1
+            ],
+            "normal_policy": "cross",
+            "distance_m": 0.15,
+            "turn_gain": 0.5,
+            "max_output_points": 1024
+          },
+          "输出预算 / Point budget": {
+            "points_m": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                1.5,
+                0.5,
+                0
+              ],
+              [
+                2,
+                1,
+                0
+              ]
+            ],
+            "reference_direction": [
+              0,
+              0,
+              1
+            ],
+            "normal_policy": "cross",
+            "distance_m": 0.15,
+            "turn_gain": 0.5,
+            "max_output_points": 2
+          }
+        }
+      },
+      "rust_command": "cargo run --manifest-path examples/showcase/Cargo.toml --bin rcmg-showcase-cli -- polyline-turns '<JSON>'",
+      "title_en": "Turn-weighted polyline displacement",
+      "binding_source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/runtime.rs"
+      },
+      "kernel_sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-curve/src/offset/turns.rs"
+        }
+      ],
+      "rustdoc_paths": [],
+      "structure_ids": [],
+      "constraint_variants": [],
+      "scenario_group": "polyline-turns",
+      "navigation_group": "curves",
+      "input_scenarios": [
+        {
+          "id": "1",
+          "preset": "开放折线与单侧端点 / Open path"
+        },
+        {
+          "id": "2",
+          "preset": "零转角权重 / Uniform distance"
+        },
+        {
+          "id": "3",
+          "preset": "显式闭环 / Explicit closed loop"
+        },
+        {
+          "id": "4",
+          "preset": "三维参考方向投影 / Spatial projected reference"
+        },
+        {
+          "id": "5",
+          "preset": "自返尖点拒绝 / Cusp rejection"
+        },
+        {
+          "id": "6",
+          "preset": "输出预算 / Point budget"
+        }
+      ],
+      "view_frame": {
+        "bounds": [
+          [
+            -2,
+            -2,
+            -1
+          ],
+          [
+            2,
+            2,
+            2
+          ]
+        ]
+      },
+      "view_up_axis": "z"
+    },
+    {
+      "id": "showcase-mesh-displacement",
+      "title": "网格顶点法线变形（非实体壳）",
+      "category": "algorithms",
+      "kind": "web_lab",
+      "source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/cases/mesh_displacement.rs"
+      },
+      "source_present": true,
+      "entry_selector": "mesh-displacement",
+      "modules": [
+        "rcmg-mesh"
+      ],
+      "support_modules": [
+        "rcmg-core"
+      ],
+      "visual_url": "labs.html#showcase-mesh-displacement",
+      "checks": {
+        "rust_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/legacy-offset-closure-20261211.json"
+            }
+          ],
+          "scope": "本地13情形104生成、13JS/严格TS及实际调参/索引/预算恢复；新公开CI/Pages另验，不签真实实体壳"
+        },
+        "rust_native": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/legacy-offset-closure-20261211.json"
+            }
+          ],
+          "scope": "本地13情形104生成、13JS/严格TS及实际调参/索引/预算恢复；新公开CI/Pages另验，不签真实实体壳"
+        },
+        "wasm_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/legacy-offset-closure-20261211.json"
+            }
+          ],
+          "scope": "本地13情形104生成、13JS/严格TS及实际调参/索引/预算恢复；新公开CI/Pages另验，不签真实实体壳"
+        },
+        "wasm_run": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/legacy-offset-closure-20261211.json"
+            }
+          ],
+          "scope": "本地13情形104生成、13JS/严格TS及实际调参/索引/预算恢复；新公开CI/Pages另验，不签真实实体壳"
+        },
+        "visual_interaction": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/legacy-offset-closure-20261211.json"
+            }
+          ],
+          "scope": "本地13情形104生成、13JS/严格TS及实际调参/索引/预算恢复；新公开CI/Pages另验，不签真实实体壳"
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/legacy-offset-closure-20261211.json"
+            }
+          ],
+          "scope": "本地13情形104生成、13JS/严格TS及实际调参/索引/预算恢复；新公开CI/Pages另验，不签真实实体壳"
+        }
+      },
+      "description": "网格顶点法线变形（非实体壳） / Mesh vertex deformation, not shell offset",
+      "units": "位置和距离m；turn_gain与参考方向无量纲；预算按记录数",
+      "web_adaptation": "只解析同一Rust/WASM Owner输入并显示原始回执。不是连续等距曲面/实体offset。",
+      "capability_ids": [
+        "MeshProcessing"
+      ],
+      "runtime": {
+        "kind": "showcase",
+        "case_id": "mesh-displacement",
+        "presets": {
+          "凹面完整绕序 / Concave face winding": {
+            "vertices_m": [
+              [
+                2,
+                1,
+                0
+              ],
+              [
+                1,
+                1,
+                0
+              ],
+              [
+                1,
+                2,
+                0
+              ],
+              [
+                0,
+                2,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                2,
+                0,
+                0
+              ]
+            ],
+            "faces": [
+              [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ]
+            ],
+            "distance_m": 0.25,
+            "max_vertices": 256,
+            "max_faces": 128,
+            "max_corners": 8192,
+            "max_face_corners": 64
+          },
+          "立方体不是等距壳 / Cube is not shell offset": {
+            "vertices_m": [
+              [
+                -1,
+                -1,
+                -1
+              ],
+              [
+                1,
+                -1,
+                -1
+              ],
+              [
+                1,
+                1,
+                -1
+              ],
+              [
+                -1,
+                1,
+                -1
+              ],
+              [
+                -1,
+                -1,
+                1
+              ],
+              [
+                1,
+                -1,
+                1
+              ],
+              [
+                1,
+                1,
+                1
+              ],
+              [
+                -1,
+                1,
+                1
+              ]
+            ],
+            "faces": [
+              [
+                3,
+                2,
+                1,
+                0
+              ],
+              [
+                4,
+                5,
+                6,
+                7
+              ],
+              [
+                0,
+                1,
+                5,
+                4
+              ],
+              [
+                1,
+                2,
+                6,
+                5
+              ],
+              [
+                2,
+                3,
+                7,
+                6
+              ],
+              [
+                3,
+                0,
+                4,
+                7
+              ]
+            ],
+            "distance_m": 0.25,
+            "max_vertices": 256,
+            "max_faces": 128,
+            "max_corners": 8192,
+            "max_face_corners": 64
+          },
+          "孤立顶点保留 / Isolated vertex": {
+            "vertices_m": [
+              [
+                2,
+                1,
+                0
+              ],
+              [
+                1,
+                1,
+                0
+              ],
+              [
+                1,
+                2,
+                0
+              ],
+              [
+                0,
+                2,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                2,
+                0,
+                0
+              ],
+              [
+                2,
+                2,
+                1
+              ]
+            ],
+            "faces": [
+              [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ]
+            ],
+            "distance_m": 0.25,
+            "max_vertices": 256,
+            "max_faces": 128,
+            "max_corners": 8192,
+            "max_face_corners": 64
+          },
+          "反向法向相消 / Opposite normals": {
+            "vertices_m": [
+              [
+                2,
+                1,
+                0
+              ],
+              [
+                1,
+                1,
+                0
+              ],
+              [
+                1,
+                2,
+                0
+              ],
+              [
+                0,
+                2,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                2,
+                0,
+                0
+              ]
+            ],
+            "faces": [
+              [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              [
+                5,
+                4,
+                3,
+                2,
+                1,
+                0
+              ]
+            ],
+            "distance_m": 0.25,
+            "max_vertices": 256,
+            "max_faces": 128,
+            "max_corners": 8192,
+            "max_face_corners": 64
+          },
+          "非法顶点索引 / Invalid index": {
+            "vertices_m": [
+              [
+                2,
+                1,
+                0
+              ],
+              [
+                1,
+                1,
+                0
+              ],
+              [
+                1,
+                2,
+                0
+              ],
+              [
+                0,
+                2,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                2,
+                0,
+                0
+              ]
+            ],
+            "faces": [
+              [
+                0,
+                1,
+                99
+              ]
+            ],
+            "distance_m": 0.25,
+            "max_vertices": 256,
+            "max_faces": 128,
+            "max_corners": 8192,
+            "max_face_corners": 64
+          },
+          "累计角预算 / Corner budget": {
+            "vertices_m": [
+              [
+                2,
+                1,
+                0
+              ],
+              [
+                1,
+                1,
+                0
+              ],
+              [
+                1,
+                2,
+                0
+              ],
+              [
+                0,
+                2,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                2,
+                0,
+                0
+              ]
+            ],
+            "faces": [
+              [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ]
+            ],
+            "distance_m": 0.25,
+            "max_vertices": 256,
+            "max_faces": 128,
+            "max_corners": 5,
+            "max_face_corners": 64
+          },
+          "零距离保留 / Zero distance": {
+            "vertices_m": [
+              [
+                2,
+                1,
+                0
+              ],
+              [
+                1,
+                1,
+                0
+              ],
+              [
+                1,
+                2,
+                0
+              ],
+              [
+                0,
+                2,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                2,
+                0,
+                0
+              ]
+            ],
+            "faces": [
+              [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ]
+            ],
+            "distance_m": 0,
+            "max_vertices": 256,
+            "max_faces": 128,
+            "max_corners": 8192,
+            "max_face_corners": 64
+          }
+        }
+      },
+      "rust_command": "cargo run --manifest-path examples/showcase/Cargo.toml --bin rcmg-showcase-cli -- mesh-displacement '<JSON>'",
+      "title_en": "Mesh vertex deformation, not shell offset",
+      "binding_source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/runtime.rs"
+      },
+      "kernel_sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-mesh/src/displacement/vertices.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-mesh/src/normal.rs"
+        }
+      ],
+      "rustdoc_paths": [],
+      "structure_ids": [],
+      "constraint_variants": [],
+      "scenario_group": "mesh-displacement",
+      "navigation_group": "planar",
+      "input_scenarios": [
+        {
+          "id": "1",
+          "preset": "凹面完整绕序 / Concave face winding"
+        },
+        {
+          "id": "2",
+          "preset": "立方体不是等距壳 / Cube is not shell offset"
+        },
+        {
+          "id": "3",
+          "preset": "孤立顶点保留 / Isolated vertex"
+        },
+        {
+          "id": "4",
+          "preset": "反向法向相消 / Opposite normals"
+        },
+        {
+          "id": "5",
+          "preset": "非法顶点索引 / Invalid index"
+        },
+        {
+          "id": "6",
+          "preset": "累计角预算 / Corner budget"
+        },
+        {
+          "id": "7",
+          "preset": "零距离保留 / Zero distance"
+        }
+      ],
+      "view_frame": {
+        "bounds": [
+          [
+            -2,
+            -2,
+            -1
+          ],
+          [
+            2,
+            2,
+            2
           ]
         ]
       },

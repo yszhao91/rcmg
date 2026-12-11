@@ -123,3 +123,15 @@ Rust：crate 自身为 no_std+alloc，但依赖闭包需另核，不能由根属
 许可见根 [MIT](https://github.com/yszhao91/rcmg/blob/main/LICENSE-MIT) / [Apache-2.0](https://github.com/yszhao91/rcmg/blob/main/LICENSE-APACHE)；第三方依赖按发布包所附原许可另核。
 
 原十种f32参数曲线Owner迁移的独立编译、实际WASM、Chrome及复制程序验收见[本节点公开证据](../../docs/examples/evidence/parametric-owner-20261206.json)。该证据限定此前提交与有限输入；本轮原生f64/统一Curve适配不继承旧快照的平台验收，AD与连续误差证明仍开放。
+
+## 折线转角加权位移 / Turn-weighted polyline displacement
+
+`displace_polyline_turns(&PolylinePath, base_distance, turn_gain, direction, max_output_points, control)`
+直接借用原生f32/f64路径。距离为 `base_distance*(1+turn_gain*||t_out-t_in||)`；
+转角量无量纲，**不是连续曲率**。首点重复才闭合，开放端点使用单侧切向。
+保原顶点序号和闭合端点，不净化相交、合并或产生材料域。非零位移遇自返尖点/未定义
+方向明确拒绝，零距离保原坐标；输出预算/取消/不可表示的位移也明确返回。
+
+The original checked PolylinePath is borrowed without introducing another author model.
+Turn weighting is dimensionless, open endpoints are one-sided and closure is explicit.
+This is vertex displacement rather than a cleaned equidistant contour or continuous-curvature offset.

@@ -2,12 +2,13 @@
 use alloc::vec::Vec;
 use core::fmt;
 
-/// 仅包含位置与有向面环的网格；不隐含UV、材质或分析网格属性。
+/// 位置与有向面环的原数据，默认f32，可承载f64；不自带流形/有效性证书。
+/// 各操作按自身合同校验；不隐含UV、材质或另一分析网格作者。
 #[derive(Debug, Clone, PartialEq)]
-pub struct IndexedPolygonMesh {
+pub struct IndexedPolygonMesh<T = f32> {
     /// 有限的三维位置。
-    pub vertices: Vec<[f32; 3]>,
-    /// 每个面至少三个互异顶点，相邻面共享边反向。
+    pub vertices: Vec<[T; 3]>,
+    /// 原面角顶点索引；细分等操作另要求至少三角、互异及相邻边反向。
     pub faces: Vec<Vec<usize>>,
 }
 

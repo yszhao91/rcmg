@@ -29,15 +29,13 @@ pub(super) fn sample<T: FloatScalar>(
         return Err(OffsetError::InvalidSample);
     }
     let tangent = unit(tangent).map_err(|_| OffsetError::InvalidSample)?;
-    let normal = match direction {
-        OffsetDirection::CrossTangent(normal) => unit(normal.cross(tangent))?,
-        OffsetDirection::ProjectedReference(reference) => {
-            unit(tangent.cross(reference).cross(tangent))?
-        }
-    };
+    let normal = normal_from_unit_tangent(direction, tangent)?;
     let result = point + normal * distance;
     if !finite_point(result) {
         return Err(OffsetError::NumericRange);
+    }
+    if result == point {
+        return Err(OffsetError::NumericResolution);
     }
     Ok(result)
 }
@@ -63,5 +61,27 @@ pub(super) fn midpoint<T: FloatScalar>(a: T, b: T) -> Result<T, OffsetError> {
         Err(OffsetError::NumericResolution)
     } else {
         Ok(m)
+    }
+}
+
+/// 内部已检查的参考方向；数据仍用原枚举，不另造一套方向DTO。
+pub(super) fn prepare_direction<T: FloatScalar>(
+    direction: OffsetDirection<T>,
+) -> Result<OffsetDirection<T>, OffsetError> {
+    match direction {
+        OffsetDirection::CrossTangent(v) => Ok(OffsetDirection::CrossTangent(unit(v)?)),
+        OffsetDirection::ProjectedReference(v) => Ok(OffsetDirection::ProjectedReference(unit(v)?)),
+    }
+}
+/// 两个偏移消费者共用同一法向公式；参数已在各自边界检查并单位化。
+pub(super) fn normal_from_unit_tangent<T: FloatScalar>(
+    direction: OffsetDirection<T>,
+    tangent: XYZ<T>,
+) -> Result<XYZ<T>, OffsetError> {
+    match direction {
+        OffsetDirection::CrossTangent(reference) => unit(reference.cross(tangent)),
+        OffsetDirection::ProjectedReference(reference) => {
+            unit(tangent.cross(reference).cross(tangent))
+        }
     }
 }

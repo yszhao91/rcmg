@@ -131,7 +131,7 @@
           "path": "crates/rcmg-core/src/xyz.rs"
         }
       ],
-      "findings": "f32/f64原生基础存在；全CAD数据域不因此已经f64化；2026-12-11三维checked向量/四元数归一化统一到Core私有固定维内核，原生f32/f64极端方向与实际Curve/Xor装配有限验收；不把XY/Direction2或unchecked/serde和完整AD顺便签收",
+      "findings": "f32/f64原生基础存在，不能推断全CAD数据域已f64化。Core固定维缩放核归集XYZ/Vec3/Quat和XY/Vec2的checked归一化，Geometry Direction2/3构造/cross/原inner serde单位不变量本地有限验收；实际Curve与Xor装配/工具消费分别验收。完整AD和其它数值API仍未全部收口。",
       "implementation_verification": "source_contract_review_only",
       "native": "not_rerun_in_this_audit",
       "wasm": "not_rerun_in_this_audit",
@@ -2942,10 +2942,10 @@
         },
         {
           "root": "rcmg",
-          "path": "crates/rcmg-algo/src/offset.rs"
+          "path": "crates/rcmg-mesh/src/displacement/vertices.rs"
         }
       ],
-      "findings": "控制点法向位移不保证原曲面等距；凹部/相交/裁剪/拓扑重建未完整；Algo同名离散偏移/错误壳位移仍是待迁项，本轮Curve点列采样不关闭本项；2026-12-11旧Algo采样网格迁至Surface原生f32/f64行位移，形状不匹配拒绝而不截断；6情形48种子及网页调参有限通过，该点操作不关闭真正等距曲面/实体缺口",
+      "findings": "真正等距曲面/实体壳仍partial：凹部/相交/裁剪/拓扑重建未完整。旧Algo点列平移、转角加权与网格位移按Core/Curve/Mesh真实语义迁移，不将顶点变形冒充壳偏移；本轮候选待全验。Surface采样行位移也不是连续等距曲面。",
       "implementation_verification": "source_contract_review_only",
       "native": "not_rerun_in_this_audit",
       "wasm": "not_rerun_in_this_audit",

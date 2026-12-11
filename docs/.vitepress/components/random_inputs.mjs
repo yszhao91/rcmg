@@ -17,6 +17,11 @@ export async function randomInput(id, seed, template, preserveScenario=false) {
   const integer = (low, high) => Math.floor(real(low, high + 1));
   const vector = (count, low, high) => Array.from({ length: count }, () => Math.round(real(low, high) * 1000) / 1000);
   const value = structuredClone(template), xyz = () => vector(3, -5, 5);
+  if(['polyline-turns','mesh-displacement'].includes(id)){
+    const scale=real(.7,1.4),shift=vector(3,-.3,.3),key=id==='polyline-turns'?'points_m':'vertices_m';
+    value[key]=value[key].map(p=>p.map((x,i)=>x*scale+(id==='polyline-turns'&&i===2&&value.normal_policy==='cross'?0:shift[i])));
+    value.distance_m*=scale;return value;
+  }
   if(id==='sample-displacement'){const scale=real(.7,1.4),shift=vector(3,-1,1);value.positions_m=value.positions_m.map(r=>r.map(p=>p.map((x,i)=>x*scale+shift[i])));value.displacements_m=value.displacements_m.map(r=>r.map(p=>p.map(x=>x*scale)));if(value.factor!==0)value.factor=real(.5,1.5);return value;}
   if(id.startsWith('curve-offset-')){
     const factor=real(.7,1.4),parallel=id==='curve-offset-spatial'&&value.control_points_m.every(p=>p[0]===0&&p[1]===0);

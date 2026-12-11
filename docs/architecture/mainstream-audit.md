@@ -53,7 +53,7 @@ P0是下阶段算法修复顺序，本轮不靠修掉少量错误冒充全面补
 
 | 编号 / Owner | 能力与原入口 | 状态 | 缺口、边界及顺序 |
 | --- | --- | --- | --- |
-| N01 · `rcmg-core` | [原生标量、向量、矩阵与四元数](../../crates/rcmg-core/src/scalar.rs) | 实现存在 | P1 · f32/f64原生基础存在；全CAD数据域不因此已经f64化；2026-12-11三维checked向量/四元数归一化统一到Core私有固定维内核，原生f32/f64极端方向与实际Curve/Xor装配有限验收；不把XY/Direction2或unchecked/serde和完整AD顺便签收 |
+| N01 · `rcmg-core` | [原生标量、向量、矩阵与四元数](../../crates/rcmg-core/src/scalar.rs) | 实现存在 | P1 · f32/f64原生基础存在，不能推断全CAD数据域已f64化。Core固定维缩放核归集XYZ/Vec3/Quat和XY/Vec2的checked归一化，Geometry Direction2/3构造/cross/原inner serde单位不变量本地有限验收；实际Curve与Xor装配/工具消费分别验收。完整AD和其它数值API仍未全部收口。 |
 | N02 · `rcmg-scalar` | [向外区间与浮点展开数值核](../../crates/rcmg-scalar/src/interval) | 实现存在 | P1 · 提供明确机器指数域的符号/向外界；不是任意精确几何构造 |
 | N03 · `rcmg-linalg` | [稠密LU、QR、SVD、Eigen](../../crates/rcmg-linalg/src/dynamic) | 实现存在 | P1 · 固定/动态入口已有；精度、秩与失败合同逐接口；不表示任意规模高效 |
 | N04 · `rcmg-linalg` | [COO/CSR/CSC、稀疏迭代与预条件](../../crates/rcmg-linalg/src/sparse/mod.rs) | 实现存在 | P1 · CG/BiCGSTAB/GMRES/LSQR、ILU0/IC0与LDLT已有；不可再列为全部缺失 |
@@ -173,7 +173,7 @@ P0是下阶段算法修复顺序，本轮不靠修掉少量错误冒充全面补
 | B02 · `rcmg-cad` | [画线分区、删除与推拉](../../crates/rcmg-cad/src/direct_body_source) | 部分/有缺口 | P1 · 现代作者链有真实算法；跨曲面/复杂交互和产品验收不能从局部库测试外推 |
 | B03 · `rcmg-topo` | [旧Euler删除/合并真实修改](../../crates/rcmg-topo/src/euler_ops.rs) | 实现存在 | P0 · 派生BRep的三处假成功已替换为真实有界原子删除/合并，构造和拆边同步关联、外环/孔环；显式错误、完整稠密映射和孔Euler特征。精确作者BRepTopology仍独立，旧Shell/Solid测度精度等未随此完成。 |
 | B04 · `rcmg-cad` | [挤压、旋转、放样与扫掠](../../crates/rcmg-cad/src/lib.rs) | 部分/有缺口 | P1 · 多条能力已实现但输入域分开；一般截面/导引/复杂布尔耦合仍需核验 |
-| B05 · `rcmg-surface` | [真正等距曲面/实体壳偏移](../../crates/rcmg-surface/src/operations/editing.rs) | 部分/有缺口 | P1 · 控制点法向位移不保证原曲面等距；凹部/相交/裁剪/拓扑重建未完整；Algo同名离散偏移/错误壳位移仍是待迁项，本轮Curve点列采样不关闭本项；2026-12-11旧Algo采样网格迁至Surface原生f32/f64行位移，形状不匹配拒绝而不截断；6情形48种子及网页调参有限通过，该点操作不关闭真正等距曲面/实体缺口 |
+| B05 · `rcmg-surface` | [真正等距曲面/实体壳偏移](../../crates/rcmg-surface/src/operations/editing.rs) | 部分/有缺口 | P1 · 真正等距曲面/实体壳仍partial：凹部/相交/裁剪/拓扑重建未完整。旧Algo点列平移、转角加权与网格位移按Core/Curve/Mesh真实语义迁移，不将顶点变形冒充壳偏移；本轮候选待全验。Surface采样行位移也不是连续等距曲面。 |
 | B06 · `rcmg-curve` | [恒半径圆角和倒角](../../crates/rcmg-curve/src/fillet) | 实现存在 | P1 · 恒半径两直边及有限实体特征保留；开放折线圆角归集fillet_polyline，f32/f64原点片、Result及全局点预算；不是一般实体滚边或闭合材料修复 |
 | B07 · `rcmg-surface` | [变半径、滚动球与角部过渡](../../crates/rcmg-algo/src/fillet.rs) | 部分/有缺口 | P2 · 变半径旧入口只采若干半径族点；blend/交汇/裁剪不是完整实体过渡 |
 | B08 · `rcmg-constraints` | [通用约束求解、秩与冲突诊断](../../crates/rcmg-constraints/src/region_solver.rs) | 部分/有缺口 | P1 · 真实求解/50变体和组合案例已有；公共数据/曲线AD及所有退化情景未整体完成 |

@@ -31,6 +31,7 @@ assert_eq!(triangles.len(), 1);
 | 带孔多边形 | `PlanarPolygonVertex<T>`、`PolygonBoundaryTriangle<T>` | 多边形三角化、边界来源、工作量回调；Metric 与 CertifiedF32 边界策略 | [源码](src/triangulation.rs) |
 | 网格数据与邻接 | `HalfedgeMesh`、`IndexedTriangleMesh` | 面/边/顶点访问、邻接组织、保内容身份的简化 | [源码](src/lib.rs) |
 | 细分 | `IndexedPolygonMesh`、`CatmullClarkAttributes` | Loop 三角细分、Catmull–Clark 多边形细分及属性传递 | [源码](src/subdivision/mod.rs) |
+| 顶点变形 | `IndexedPolygonMesh<T=f32>`、`MeshDisplacementLimits` | `displace_vertices_by_face_normals`：原生f32/f64，保原顶点和面索引、等权平均单位面法向 | [源码](src/displacement/vertices.rs) |
 | 等值面 | `ScalarGrid`、`IsosurfaceOptions`、`IsosurfaceLimits` | 经典 256 项 Marching Cubes，复用边/端点索引 | [源码](src/isosurface/mod.rs) |
 | 显示数据 | `MeshPresentation`、`MeshPresentationOptions` | 从源网格生成显示数据；保源映射供高层使用 | [源码](src/presentation.rs) |
 
@@ -56,3 +57,16 @@ assert_eq!(triangles.len(), 1);
 ## 许可
 
 [MIT](https://github.com/yszhao91/rcmg/blob/HEAD/LICENSE-MIT) 或 [Apache-2.0](https://github.com/yszhao91/rcmg/blob/HEAD/LICENSE-APACHE)；第三方资料保留各自声明。
+
+## 法向与顶点变形 / Normals and vertex deformation
+
+`polygon_unit_normal` 用完整有向面环的 Newell 平均法向，不采用前三点代表凹面。
+先平移、消除尺度，复用Core补偿求和与checked归一化；这不是精确平面/退化证书。
+`displace_vertices_by_face_normals` 返回同序位置；面列表借用，孤立点保留。
+四类记录预算、取消、非法索引、零面积估计和相消法向均明确报告；零距离保原数据。
+O(V+F+C)时间、O(V+最大单面角)暂存。预算不是进程峰值内存承诺。
+立方体沿顶点平均法向移动d时支撑面只移动d/√3，因此不得称为等距壳偏移。
+
+Native f32/f64 vertex deformation preserves indices and uses equal-weight unit face normals.
+Concave faces use the full winding. Invalid indices, cancellation, capacity and undefined normals
+are explicit failures. This operation neither rebuilds topology nor certifies equidistant solid shells.

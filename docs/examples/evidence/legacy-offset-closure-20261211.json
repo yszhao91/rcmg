@@ -1,0 +1,64 @@
+{
+  "status": "bounded_legacy_offset_owner_and_direction_contracts_local_passed",
+  "scope": "Original Release Gate2; no new algorithm families and no changed eight-gate release scope",
+  "parent": "999f49afb13b525d5fdcac9e02204478d938dc35",
+  "canonical_data": [
+    "Core XY/XYZ",
+    "Curve PolylinePath",
+    "Mesh IndexedPolygonMesh<T=f32>",
+    "Geometry Direction2/3 original serde inner"
+  ],
+  "original_ten_test_intents_preserved": true,
+  "native": {
+    "passed": 1482,
+    "ignored": 4,
+    "failed": 0,
+    "strict": true
+  },
+  "serde_feature": {
+    "passed": 7,
+    "scope": "structured serde stream and existing geometry contracts; overlaps default-feature tests, do not add counts"
+  },
+  "native_wasm": {
+    "cases": 147,
+    "presets": 369,
+    "generated": 1603,
+    "actual_displacement_precision": "f64; f32 also native-tested, not every f32 WASM API certified"
+  },
+  "browser": {
+    "cases": 2,
+    "presets": 13,
+    "generated": 13,
+    "copied_JS": 13,
+    "copied_strict_TS": 13,
+    "live_distance": true,
+    "live_turn_gain": true,
+    "invalid_index_recovery": true,
+    "budget_recovery": true,
+    "menu_entries": 167,
+    "menu_routes": 484,
+    "errors": 0,
+    "warnings": 0
+  },
+  "Xor": {
+    "workspace_all_targets": "compile passed on working graph; no unrelated UI/Renderer acceptance",
+    "real_existing_catmull_tool_tests": 4,
+    "filtered": 156
+  },
+  "node_tests": 50,
+  "public_exporter_tests": 24,
+  "failures_preserved": [
+    "Actual old concave face moved -Z instead of +Z",
+    "Actual valid 500 micrometre triangle falsely DegenerateLoop at 1 micrometre tolerance",
+    "New test initializer Clippy warning fixed; original log retained",
+    "Incorrect multi-case CLI selection and fixed API proof path probe failures retained"
+  ],
+  "limits": [
+    "B05 true equidistant surface/solid shell remains partial; vertex displacement does not close it",
+    "Newell normal is approximate; no exact degeneracy, planarity or self-intersection certificate",
+    "No new production latency/peak-memory certification; original Gate4 stays open",
+    "Formal SDK bindings, full f64/Curve/AD/CAD and registry uploads remain open",
+    "Original eight Release gates unchanged; no formal tag or registry upload"
+  ],
+  "archive_sha256": "ffd326766bc07dc9dcd4a815dd6788d3eea5121e2c2f6846c26a3e4f84f2eae2"
+}

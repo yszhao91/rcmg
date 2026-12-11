@@ -1,3 +1,4 @@
+import {checkDisplacements} from './browser_displacement.mjs';
 import {checkSampleDisplacement} from './browser_sample_displacement.mjs';
 import {checkCurveOffsets} from './browser_curve_offset.mjs';
 import {checkEuler} from './browser_euler.mjs';
@@ -47,7 +48,7 @@ await writeFile(resolve(output,'browser_curve_offset.mjs'),await readFile(new UR
 await writeFile(resolve(output,'runner.mjs'),await readFile(fileURLToPath(import.meta.url)));
 await writeFile(resolve(output,'browser_showcase.mjs'),await readFile(new URL('./browser_showcase.mjs',import.meta.url)));
 await writeFile(resolve(output,'browser_geometry.mjs'),await readFile(new URL('./browser_geometry.mjs',import.meta.url)));
-for(const file of ['browser_clarity.mjs','browser_select.mjs','browser_interface.mjs','browser_independent.mjs','browser_seam.mjs','browser_hydration.mjs','browser_euler.mjs','browser_adaptive.mjs','browser_sobol.mjs']) await writeFile(resolve(output,file),await readFile(new URL('./'+file,import.meta.url)));
+for(const file of ['browser_displacement.mjs','browser_clarity.mjs','browser_select.mjs','browser_interface.mjs','browser_independent.mjs','browser_seam.mjs','browser_hydration.mjs','browser_euler.mjs','browser_adaptive.mjs','browser_sobol.mjs']) await writeFile(resolve(output,file),await readFile(new URL('./'+file,import.meta.url)));
 const directory = args['site-directory'] ? resolve(args['site-directory']) : resolve(here, 'dist');
 await writeFile(resolve(output,'browser_polygon.mjs'),await readFile(new URL('./browser_polygon.mjs',import.meta.url)));
 await writeFile(resolve(output,'browser_offset.mjs'),await readFile(new URL('./browser_offset.mjs',import.meta.url)));
@@ -123,6 +124,7 @@ try {
   if(args.checks==='menu') {await checkExampleMenu({page,url,run,returned,output,catalog,directory});}
   else if(args.checks==='sampling') {await checkSampling({page,url,run,returned,pixels,output,catalog});}
   else if(args.checks==='boolean') {await checkBoolean({page,url,run,returned,pixels,output,catalog});}
+  else if(args.checks==='displacement') {await checkDisplacements({page,url,run,returned,pixels,output,catalog});}
   else if(args.checks==='sample-displacement') {await checkSampleDisplacement({page,url,run,returned,pixels,output,catalog});}
   else if(args.checks==='curve-offset') {await checkCurveOffsets({page,url,run,returned,pixels,output,catalog});}
   else if(args.checks==='fillet') {await checkPolylineFillet({page,url,run,returned,pixels,output,catalog});}
@@ -307,6 +309,7 @@ try {
     assert.equal(await lab.locator('.rcmg-result').textContent(), receipt, '恢复案例不应重复计算或丢失输入');
     await page.screenshot({ path: resolve(output, 'spatial-3d.png'), fullPage: true });
   });
+  await checkDisplacements({page,url,run,returned,pixels,output,catalog});
   await checkShowcase({ page, url, catalog, run, returned, pixels, output, directory });
   await checkGeometry({page,url,run,returned,pixels,output});
   }
