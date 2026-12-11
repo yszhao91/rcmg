@@ -112,7 +112,7 @@ P0是下阶段算法修复顺序，本轮不靠修掉少量错误冒充全面补
 | G07 · `rcmg-surface` | [全局曲线/曲面求交与逆投影](../../crates/rcmg-surface/src/intersection) | 部分/有缺口 | P1 · 局部追踪及有限搜索存在；全分支发现/周期接缝/重合域未整体认证 |
 | G08 · `rcmg-curve` | [拟合、插值、节点和次数编辑](../../crates/rcmg-curve/src/fitting.rs) | 部分/有缺口 | P2 · 有若干入口；拟合误差/权重/节点升降阶不能从求值接口推断齐全 |
 | G09 · `rcmg-topo` | [一般二维多多边形布尔](../../crates/rcmg-topo/src/polygon) | 实现存在 | P1 · 直边f64多轮廓并/交/差/XOR与正规化已实现，含孔/自交/共边/点接触及原边参数；数值未决显式失败，不等于连续曲线BRep或性能达标；后续连续链/共享索引切片在限定两圆4096点负载中配对中位约25ms，整体性能仍开放，见polygon-arc-20261207示例原件 |
-| G10 · `rcmg-topo` | [闭轮廓内外偏移与开放stroke](../../crates/rcmg-topo/src/polygon/offset.rs) | 实现存在 | P1 · 常距直边材料外扩/内缩、开放/闭线笔划、四连接/三端帽及来源链已有限验收；孔消失/分裂/合并、自交、默认容量4096点正负偏移通过。不是一般曲线/变宽或3D实体偏移。 |
+| G10 · `rcmg-topo` | [闭轮廓内外偏移与开放stroke](../../crates/rcmg-topo/src/polygon/offset.rs) | 实现存在 | P1 · 常距直边材料外扩/内缩、开放/闭线笔划、四连接/三端帽及来源链已有限验收；孔消失/分裂/合并、自交、默认容量4096点正负偏移通过。不是一般曲线/变宽或3D实体偏移。；2026-12-11移除Algo非等距平面启发式，原两测试沿Topo材料合同迁移并加强支撑线/面积、零维与三维投影检查 |
 | G11 · `rcmg-topo` | [轮廓清理与简化/材料保持](../../crates/rcmg-topo/src/planar_arrangement) | 未定位公共实现 | P1 · 未定位独立满足上述合同的公共清理/简化；已有局部去退化不能自动充当完整能力 |
 | G12 · `rcmg-algo` | [直骨架、加权骨架和中轴](../../crates/rcmg-algo/src/structure_catalog.rs) | 未定位公共实现 | P2 · 只有邻近剖分规划；骨架是单独查询能力，轮廓偏移可选择其它合法后端 |
 | G13 · `rcmg-geometry` | [认证几何谓词与数值域](../../crates/rcmg-geometry/src/certified_predicates.rs) | 实现存在 | P1 · 认证方向/共线等复用Scalar展开；受支持指数域明确，可靠判号不等于精确交点构造 |

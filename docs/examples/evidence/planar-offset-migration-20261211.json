@@ -1,0 +1,36 @@
+{
+  "status": "bounded_planar_offset_owner_migration_local_passed",
+  "removed_api": "rcmg_algo::offset_planar_curve",
+  "canonical_api": "rcmg_topo::polygon::offset_polygons; Polygon2<f64> and PolygonOffsetResult",
+  "migration": {
+    "old_positive_inward": "use explicit negative material distance",
+    "spaces": "project/restore via original PlaneSurface; no dropping Z",
+    "single_point": "zero-dimensional input has no 2D material; empty result with no NaN"
+  },
+  "topo_tests": 18,
+  "algo_tests": 111,
+  "strict": "Algo all-targets zero warnings",
+  "node_tests": 50,
+  "export_tests": 24,
+  "native_wasm": {
+    "selection": "polygon-offset only",
+    "presets": 19,
+    "generated": 152
+  },
+  "browser": {
+    "presets": 19,
+    "copied_JS": 19,
+    "copied_strict_TS": 19,
+    "live_distance": ".1 to .2 m inward; area .64 to .36 m²",
+    "budget_recovery": true,
+    "mobile_width": 390,
+    "errors": 0,
+    "warnings": 0
+  },
+  "archive_sha256": "f442db14f6ae9a6a39f240002ee82cbdeaed6c2d2fbb56cb4a5aa76c6acfeadd",
+  "limitations": [
+    "Remaining Algo point/grid/solid displacements are still open; this does not close Release gate2",
+    "Public CI/Pages and fresh public Rustdoc absence remain pending; old unlinked private incremental Rustdoc cache files are not proof of current APIs",
+    "No new npm/crates.io version or Release tag uploaded"
+  ]
+}

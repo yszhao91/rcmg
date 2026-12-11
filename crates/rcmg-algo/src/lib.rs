@@ -21,8 +21,7 @@ pub use boolean::BooleanError;
 
 // 重新导出偏移算法
 pub use offset::{
-    OffsetCurve, OffsetSurface, adaptive_offset_curve, offset_curve, offset_planar_curve,
-    offset_solid, offset_surface,
+    OffsetCurve, OffsetSurface, adaptive_offset_curve, offset_curve, offset_solid, offset_surface,
 };
 
 // 重新导出倒角圆角算法

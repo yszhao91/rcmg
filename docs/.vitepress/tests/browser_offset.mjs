@@ -13,7 +13,8 @@ export async function checkPolygonOffset({page,url,catalog,run,returned,pixels,o
   const receipt=async()=>{await returned(lab);return JSON.parse(await lab.locator('.rcmg-result').textContent());};
   await run('偏移全部预设：孔/消失/分裂/合并/连接/端帽、快照与执行复制程序',async item=>{
     const expected=[96,32,140,196,0,15.68,14.84,null,null,64,null,20,24,20+Math.PI,94,
-      96-2*(2-Math.SQRT2)**2,92+Math.PI,20+Math.PI];let index=0;
+      96-2*(2-Math.SQRT2)**2,92+Math.PI,20+Math.PI,0.64];
+    assert.equal(expected.length,Object.keys(entry.runtime.presets).length,"Each preset needs its own oracle expectation");let index=0;
     for(const name of Object.keys(entry.runtime.presets)) {
       await choosePreset(lab,name);const data=await receipt();
       assert.ok(await lab.getByRole('checkbox',{name:'叠加初始轮廓 / Overlay initial outline',exact:true}).isChecked());
@@ -33,6 +34,18 @@ export async function checkPolygonOffset({page,url,catalog,run,returned,pixels,o
       index++;
     }
     item.presets=records.length;item.copied_js_executed=records.length;
+  });
+  await run('单位方形内缩0.1m到0.2m，四边支撑线与面积独立核验',async item=>{
+    await choosePreset(lab,'单位方形精确内缩 / Unit-square inset');const initial=await receipt();
+    assert.ok(Math.abs(initial.output.summary.area_m2-.64)<1e-8);const before=await pixels(lab);
+    await lab.locator('[data-parameter="distance_m"]').fill('-0.2');
+    await lab.getByRole('button',{name:'更新结果 / Run',exact:true}).click();const changed=await receipt();
+    assert.equal(changed.input.distance_m,-.2);assert.ok(Math.abs(changed.output.summary.area_m2-.36)<1e-8);
+    assert.equal(changed.output.summary.regions,1);assert.equal(changed.output.summary.holes,0);
+    for(const b of changed.output.summary.boundaries)for(const p of b.points_m)for(const x of p)
+      assert.ok(Math.min(Math.abs(x-.2),Math.abs(x-.8))<1e-8);
+    assert.notEqual(before,await pixels(lab));await lab.screenshot({path:resolve(output,'unit-square-inset.png')});
+    item.before=initial;item.after=changed;
   });
   await run('偏移控件、四种连接/三种端帽、生成输入及同种子重放',async item=>{
     await choosePreset(lab,0);await receipt();item.joins=[];

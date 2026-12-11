@@ -41,40 +41,6 @@ pub fn offset_curve<T: FloatScalar>(
     }
 }
 
-/// 平面曲线偏移（2D）
-///
-/// 对于平面曲线，沿垂直于切向量的方向偏移
-pub fn offset_planar_curve<T: FloatScalar>(points: &[XYZ<T>], distance: T) -> OffsetCurve<T> {
-    let mut offset_points = Vec::with_capacity(points.len());
-
-    for i in 0..points.len() {
-        let prev_idx = if i == 0 { points.len() - 1 } else { i - 1 };
-        let next_idx = if i == points.len() - 1 { 0 } else { i + 1 };
-
-        let prev = points[prev_idx];
-        let curr = points[i];
-        let next = points[next_idx];
-
-        // 计算切向量
-        let tangent1 = (curr - prev).normalize();
-        let tangent2 = (next - curr).normalize();
-
-        // 平均切向量
-        let avg_tangent = (tangent1 + tangent2).normalize();
-
-        // 法向量（2D 情况下，垂直于切向量）
-        let normal = XYZ::new(T::zero() - avg_tangent.y, avg_tangent.x, T::zero());
-
-        let offset_point = curr + normal * distance;
-        offset_points.push(offset_point);
-    }
-
-    OffsetCurve {
-        points: offset_points,
-        distance,
-    }
-}
-
 /// 曲面偏移结果
 #[derive(Debug, Clone)]
 pub struct OffsetSurface<T: FloatScalar> {
@@ -226,21 +192,6 @@ mod tests {
     }
 
     #[test]
-    fn test_offset_planar_curve() {
-        let points = vec![
-            XYZ::new(0.0, 0.0, 0.0),
-            XYZ::new(1.0, 0.0, 0.0),
-            XYZ::new(1.0, 1.0, 0.0),
-            XYZ::new(0.0, 1.0, 0.0),
-        ];
-
-        let result = offset_planar_curve(&points, 0.1);
-
-        assert_eq!(result.points.len(), 4);
-        assert_eq!(result.distance, 0.1);
-    }
-
-    #[test]
     fn test_offset_surface() {
         let points = vec![
             vec![XYZ::new(0.0, 0.0, 0.0), XYZ::new(1.0, 0.0, 0.0)],
@@ -317,14 +268,6 @@ mod tests {
         let result = offset_curve(&points, 0.5, normal);
 
         assert_eq!(result.points.len(), 0);
-    }
-
-    #[test]
-    fn test_offset_planar_curve_single_point() {
-        let points = vec![XYZ::new(0.0, 0.0, 0.0)];
-        let result = offset_planar_curve(&points, 0.1);
-
-        assert_eq!(result.points.len(), 1);
     }
 
     #[test]

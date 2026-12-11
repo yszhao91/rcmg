@@ -26,7 +26,7 @@ assert_eq!(shifted.points[0], XYZ::new(0.0, 2.0, 0.0));
 |---|---|---|---|
 | 三角实体布尔 | `BooleanEngine`、`BooleanResult`；集合操作直接用 `rcmg_topo::BooleanOp` | 双向 BSP 分类、共面处理、边界清理、可选拓扑重建 | [源码](src/boolean/engine.rs) |
 | 曲线/曲面关系 | 布尔子模块的求交与曲面求交接口 | 组合现有曲线、曲面和空间核；支持范围随几何族及终止报告区分 | [源码](src/boolean/mod.rs) |
-| 点列偏移 | `OffsetCurve<T>`、`offset_curve` | 沿给定法向常量平移；另有基于局部切线的平面点列偏移 | [源码](src/offset.rs) |
+| 点列偏移 | `OffsetCurve<T>`、`offset_curve` | 沿给定法向常量平移；闭合平面材料偏移直接使用 `rcmg_topo::polygon::offset_polygons` | [源码](src/offset.rs) |
 | 圆角点列 | `FilletParams`、`fillet_edge`、`variable_radius_fillet` | 恒半径拐角圆弧采样与有限的变半径采样 | [源码](src/fillet.rs) |
 | 网格处理 | `Mesh`、`MeshVertex`、`MeshTriangle` | 三角网格表示及平滑、清理/简化相关处理 | [源码](src/mesh_processing.rs) |
 
@@ -36,7 +36,7 @@ assert_eq!(shifted.points[0], XYZ::new(0.0, 2.0, 0.0));
 
 - `BooleanEngine` 输入是闭合、有向、满足容差质量要求的三角实体；`tolerance` 是模型空间绝对容差。合法正值沿旧合同不小于 `1e-8`，非法配置在执行时拒绝。
 - 布尔结果包含有向三角形、可选 `TopologyMesh` 和清理诊断。重建失败传播 `TopologyFailed`；有结果不能反推任意输入的流形性已被完整认证。
-- `offset_curve(points, distance, normal)` 精确执行 `p + normal * distance`，不是通用轮廓等距偏移、stroke 或自交消解。`offset_planar_curve` 的相邻切线平均也不自动提供拓扑修复。
+- `offset_curve(points, distance, normal)` 精确执行 `p + normal * distance`，不是通用轮廓等距偏移、stroke 或自交消解。原 `offset_planar_curve` 相邻切线平均不满足等距合同，已删除；迁移至 `rcmg_topo::polygon::offset_polygons`，借用 `Polygon2<f64>`，返回完整区域/孔、来源与预算回执。正值外扩、负值内缩；空间环先用原 `PlaneSurface<f64>` 与 `project_polygon_contours` 明确检查共面，禁止丢弃 Z。
 - `variable_radius_fillet` 等半径分支复用恒半径圆弧；不等半径仍是半径族中点采样，不保证两端切向与指定曲率律。实体边的工程圆角使用 CAD 对应合同。
 - 网格处理的 `Mesh` 与 Topo 作者拓扑不是同一数据类型；跨域使用要保留调用方的来源关系。约束求解、碰撞检测分别属于 `rcmg-constraints`、`rcmg-collision`，不是本库缺失的同名模块。
 

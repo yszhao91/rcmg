@@ -1,7 +1,7 @@
 {
   "source_state": "committed",
-  "source_commit": "14e14520fbb73979462c9834c7c5b8ae49c062ff",
-  "base_commit": "14e14520fbb73979462c9834c7c5b8ae49c062ff",
+  "source_commit": "89a1c2e6b06dfd98c3e2da41158f34994d1297bd",
+  "base_commit": "89a1c2e6b06dfd98c3e2da41158f34994d1297bd",
   "recipe": {
     "inputs": [
       {
@@ -177,7 +177,7 @@
       {
         "path": "scripts/oss_release/ci.py",
         "kind": "generator",
-        "sha256": "491890a487e7e193a7066982435ab158353e68418a2729fd841aa99222022c89"
+        "sha256": "2763e67340c61b658b9fe46420694d9f68833d97cc4eae3010161cd8fd035fc0"
       },
       {
         "path": "scripts/oss_release/committed_snapshot.py",
@@ -342,7 +342,7 @@
       {
         "path": "scripts/oss_release/site_templates.py",
         "kind": "generator",
-        "sha256": "fb7adecafd4872804187bb1e4b6c56ac6b723648213b20206311750eeb7d376d"
+        "sha256": "f47ac4f5ba8bd775921418fe371bcc20a4ef1408bb91741c373cb1811d2569d8"
       },
       {
         "path": "scripts/oss_release/toml_io.py",
@@ -361,7 +361,7 @@
       "dependency_revisions": {},
       "distribution": "git"
     },
-    "sha256": "505a4a117c5a71497941ceaa03638479c7b4cc441b576a4938b51efb45537492"
+    "sha256": "8a20e08c2764a5898fa0ed2663a3f04625d7cc7d421c504018cb93dc8c493fb0"
   },
   "repository": "rcmg",
   "mode": "release",
@@ -397,7 +397,7 @@
     "rcmg-topo",
     "rcmg-traits"
   ],
-  "files": 3255,
+  "files": 3257,
   "resources": [
     {
       "source": "rcmg/crates/rcmg-algo/tests/boolean_material_contract.rs",
@@ -1844,8 +1844,8 @@
     {
       "source": "rcmg/crates/rcmg-algo/README.md",
       "path": "crates/rcmg-algo/README.md",
-      "source_sha256": "849a13f2bcf8044df3abecab3dc42cfdff00e6ebaf131239d56660a808215d69",
-      "sha256": "849a13f2bcf8044df3abecab3dc42cfdff00e6ebaf131239d56660a808215d69",
+      "source_sha256": "d9bca026907f5cbfa5fecba2e613a7bf707653944f8178c69c11ed12d277e9fd",
+      "sha256": "d9bca026907f5cbfa5fecba2e613a7bf707653944f8178c69c11ed12d277e9fd",
       "transformed": false
     },
     {
@@ -1977,8 +1977,8 @@
     {
       "source": "rcmg/crates/rcmg-algo/src/lib.rs",
       "path": "crates/rcmg-algo/src/lib.rs",
-      "source_sha256": "11913f197f6d30d91a901c924bbb3f5f153f61b68dbd66976caf1c4cb46e411f",
-      "sha256": "11913f197f6d30d91a901c924bbb3f5f153f61b68dbd66976caf1c4cb46e411f",
+      "source_sha256": "5e7ab3a809295487a32f33ca84bdfe82f00d017668fa177ce44365eabf51ed10",
+      "sha256": "5e7ab3a809295487a32f33ca84bdfe82f00d017668fa177ce44365eabf51ed10",
       "transformed": false
     },
     {
@@ -2005,8 +2005,8 @@
     {
       "source": "rcmg/crates/rcmg-algo/src/offset.rs",
       "path": "crates/rcmg-algo/src/offset.rs",
-      "source_sha256": "72aeac69a9540652957fafcbd998836dad2936794ae877be1fb0d36af832d0ac",
-      "sha256": "72aeac69a9540652957fafcbd998836dad2936794ae877be1fb0d36af832d0ac",
+      "source_sha256": "cc626c558c5b0f53294bfdc36e1f5a7719438334f1eb360bfba1382f59567fb8",
+      "sha256": "cc626c558c5b0f53294bfdc36e1f5a7719438334f1eb360bfba1382f59567fb8",
       "transformed": false
     },
     {
@@ -21344,6 +21344,13 @@
       "transformed": false
     },
     {
+      "source": "rcmg/crates/rcmg-topo/tests/algo_planar_offset_migration.rs",
+      "path": "crates/rcmg-topo/tests/algo_planar_offset_migration.rs",
+      "source_sha256": "c173d482f51f67386f7a2c3e6e3e760e5eed09a29976bb0d4a20a27b63fac361",
+      "sha256": "c173d482f51f67386f7a2c3e6e3e760e5eed09a29976bb0d4a20a27b63fac361",
+      "transformed": false
+    },
+    {
       "source": "rcmg/crates/rcmg-topo/tests/curve_plane_work_control.rs",
       "path": "crates/rcmg-topo/tests/curve_plane_work_control.rs",
       "source_sha256": "712fed76c56a031c6d6240cbded7004644ce64987ee8a9271fea581f85da53f7",
@@ -22053,8 +22060,8 @@
     {
       "source": "rcmg/docs/.vitepress/tests/browser_offset.mjs",
       "path": "docs/.vitepress/tests/browser_offset.mjs",
-      "source_sha256": "c21e6937fde344ea23ec6cd9c6ce966fc47cf32ff3b7cc163ae7168c22799e2b",
-      "sha256": "c21e6937fde344ea23ec6cd9c6ce966fc47cf32ff3b7cc163ae7168c22799e2b",
+      "source_sha256": "87b51a9c3408d24071572d749182dc7086a62d627d6e2e238a5e401fb5edea34",
+      "sha256": "87b51a9c3408d24071572d749182dc7086a62d627d6e2e238a5e401fb5edea34",
       "transformed": false
     },
     {
@@ -22130,8 +22137,8 @@
     {
       "source": "rcmg/docs/.vitepress/tests/example_routes.test.mjs",
       "path": "docs/.vitepress/tests/example_routes.test.mjs",
-      "source_sha256": "b6ae02aa9e2e4bf287e8bb093fc30d591466cb0106587c0af32fca41ea2db2f2",
-      "sha256": "b6ae02aa9e2e4bf287e8bb093fc30d591466cb0106587c0af32fca41ea2db2f2",
+      "source_sha256": "adc6d812d70b619d6b651806d2087568703d689c01ac54dfad177cf236d34596",
+      "sha256": "adc6d812d70b619d6b651806d2087568703d689c01ac54dfad177cf236d34596",
       "transformed": false
     },
     {
@@ -22151,8 +22158,8 @@
     {
       "source": "rcmg/docs/.vitepress/tests/input_fields.test.mjs",
       "path": "docs/.vitepress/tests/input_fields.test.mjs",
-      "source_sha256": "2bbd17d6d4fd11b223611e85ad286d071489df66de9e0566daedd568064e766a",
-      "sha256": "2bbd17d6d4fd11b223611e85ad286d071489df66de9e0566daedd568064e766a",
+      "source_sha256": "b90979252e9cd422078109e2e214587e002ce8dd937e4654110286564ea2a3bc",
+      "sha256": "b90979252e9cd422078109e2e214587e002ce8dd937e4654110286564ea2a3bc",
       "transformed": false
     },
     {
@@ -22270,15 +22277,15 @@
     {
       "source": "rcmg/docs/architecture/mainstream-audit.json",
       "path": "docs/architecture/mainstream-audit.json",
-      "source_sha256": "3c41129ee11a703e1ad573428b6140f6f3ffaac43516cd61340c807b5d14978c",
-      "sha256": "3c41129ee11a703e1ad573428b6140f6f3ffaac43516cd61340c807b5d14978c",
+      "source_sha256": "4127335442d5b09179b371f67bc1aabf82a19be43debc29d4111b9b40e0d63bf",
+      "sha256": "4127335442d5b09179b371f67bc1aabf82a19be43debc29d4111b9b40e0d63bf",
       "transformed": false
     },
     {
       "source": "rcmg/docs/architecture/mainstream-audit.md",
       "path": "docs/architecture/mainstream-audit.md",
-      "source_sha256": "f8e46319d20f5037c638012b883b36b24bbe43a42db3052448862d265cfbc815",
-      "sha256": "f8e46319d20f5037c638012b883b36b24bbe43a42db3052448862d265cfbc815",
+      "source_sha256": "61b30b3961e2bed5d7c3e356ce276debd5d3d69fb8c61c25b8846fcd5951b25c",
+      "sha256": "61b30b3961e2bed5d7c3e356ce276debd5d3d69fb8c61c25b8846fcd5951b25c",
       "transformed": false
     },
     {
@@ -22305,8 +22312,8 @@
     {
       "source": "rcmg/docs/examples/catalog.json",
       "path": "docs/examples/catalog.json",
-      "source_sha256": "2e3d531f1dd5d95fde06edbc66dbaed349184bf11f4d9e8c7ca10a477a39cd1c",
-      "sha256": "2e3d531f1dd5d95fde06edbc66dbaed349184bf11f4d9e8c7ca10a477a39cd1c",
+      "source_sha256": "9c0abe1b6f8c57ca4c40d4a51fd276fcdc3acbfa310218842d87be9d38a89c77",
+      "sha256": "9c0abe1b6f8c57ca4c40d4a51fd276fcdc3acbfa310218842d87be9d38a89c77",
       "transformed": false
     },
     {
@@ -22419,6 +22426,13 @@
       "path": "docs/examples/evidence/physics-data-20261204.json",
       "source_sha256": "a884c488456a2b5ebe1263c589bd7093adbf0e502e31600dee164a4c3f5e876d",
       "sha256": "a884c488456a2b5ebe1263c589bd7093adbf0e502e31600dee164a4c3f5e876d",
+      "transformed": false
+    },
+    {
+      "source": "rcmg/docs/examples/evidence/planar-offset-migration-20261211.json",
+      "path": "docs/examples/evidence/planar-offset-migration-20261211.json",
+      "source_sha256": "c9fd15fb6e86614869f93406c98dbcccc49ce34442528eb6abff2d620a3d3481",
+      "sha256": "c9fd15fb6e86614869f93406c98dbcccc49ce34442528eb6abff2d620a3d3481",
       "transformed": false
     },
     {
@@ -22809,8 +22823,8 @@
     {
       "source": "rcmg/examples/showcase/check-random.mjs",
       "path": "examples/showcase/check-random.mjs",
-      "source_sha256": "2fefcf4635c6e546122216872e1de396a5d1166aca51156f2d66072654cb4e87",
-      "sha256": "2fefcf4635c6e546122216872e1de396a5d1166aca51156f2d66072654cb4e87",
+      "source_sha256": "4a5a3806cab8aa0da3a4598782f71c86534b15457763dc181f3364aaebabb8a3",
+      "sha256": "4a5a3806cab8aa0da3a4598782f71c86534b15457763dc181f3364aaebabb8a3",
       "transformed": false
     },
     {
@@ -24328,7 +24342,7 @@
     {
       "source": null,
       "path": ".github/workflows/ci.yml",
-      "sha256": "9374ef837be0d1755055b2717ce386bd999a02d8df3b2b556f0b9ccfbe3e5e5a",
+      "sha256": "ac6e3e7289abe0d744c89139140a76c137fd2560296a47fd9802edc062dd84ff",
       "transformed": true
     },
     {
@@ -24352,7 +24366,7 @@
     {
       "source": null,
       "path": "scripts/site_templates.py",
-      "sha256": "fb7adecafd4872804187bb1e4b6c56ac6b723648213b20206311750eeb7d376d",
+      "sha256": "f47ac4f5ba8bd775921418fe371bcc20a4ef1408bb91741c373cb1811d2569d8",
       "transformed": true
     },
     {

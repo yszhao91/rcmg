@@ -32,7 +32,7 @@ const report = { status: 'running', selection:args.case||'all', seeds, records, 
 try {
   for (const entry of selectCases(catalog.examples.filter(entry => entry.kind === 'web_lab'),args.case)) {
     const booleanCase=['boolean-copy-array','boolean-precision'].includes(entry.runtime?.case_id);
-    const allVariants=booleanCase||entry.runtime?.case_id?.startsWith('curve-offset-');
+    const allVariants=booleanCase||entry.runtime?.case_id==='polygon-offset'||entry.runtime?.case_id?.startsWith('curve-offset-');
     const templates = Object.entries(entry.runtime?.presets || {});
     // 正式六类由真实浏览器使用原 preset/适配核验，这里只执行原生共用消费者。
     if (!templates.length) continue;

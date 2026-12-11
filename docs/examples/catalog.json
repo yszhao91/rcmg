@@ -378,7 +378,7 @@
         "showcase-registration-icp",
         "showcase-registration-ndt"
       ],
-      "gap": "仅所列入口的有限合同；源码/原生/WASM/网页验收分别记录，不表示该库全部算法已展示。",
+      "gap": "原错误平面切线平均偏移已迁至Topo材料域；点列平移/曲面点网格位移/壳位移仍需按原Owner与真实语义收口；不能据此认定一般实体offset完成。",
       "scope": "代表性公开入口导航，不是逐函数能力认证或完整性声明",
       "limitations": "offset_curve 沿指定常量法向平移点列；不等价于完整轮廓 offset/stroke。其它偏移接口和布尔、倒角各有独立输入域，须分别验收。",
       "limitations_en": "offset_curve translates points along one supplied constant normal; it is not a complete contour-offset/stroke implementation. Other offset, boolean and fillet entry points have separate domains and validation.",
@@ -21989,55 +21989,60 @@
           "evidence": [
             {
               "root": "rcmg",
-              "path": "docs/examples/evidence/polygon-offset-20261207.json"
+              "path": "docs/examples/evidence/planar-offset-migration-20261211.json"
             }
           ],
-          "scope": "常距直边材料/笔划有限签收；生产性能、正式FFI和线上发行另验。 / Bounded constant-distance straight-edge slice; publication and production readiness separate."
+          "scope": "19情形152生成、19JS/TS、真实内缩与预算恢复；当前公开部署另验"
         },
         "rust_native": {
           "status": "passed",
           "evidence": [
             {
               "root": "rcmg",
-              "path": "docs/examples/evidence/polygon-offset-20261207.json"
+              "path": "docs/examples/evidence/planar-offset-migration-20261211.json"
             }
           ],
-          "scope": "常距直边材料/笔划有限签收；生产性能、正式FFI和线上发行另验。 / Bounded constant-distance straight-edge slice; publication and production readiness separate."
+          "scope": "19情形152生成、19JS/TS、真实内缩与预算恢复；当前公开部署另验"
         },
         "wasm_compile": {
           "status": "passed",
           "evidence": [
             {
               "root": "rcmg",
-              "path": "docs/examples/evidence/polygon-offset-20261207.json"
+              "path": "docs/examples/evidence/planar-offset-migration-20261211.json"
             }
           ],
-          "scope": "常距直边材料/笔划有限签收；生产性能、正式FFI和线上发行另验。 / Bounded constant-distance straight-edge slice; publication and production readiness separate."
+          "scope": "19情形152生成、19JS/TS、真实内缩与预算恢复；当前公开部署另验"
         },
         "wasm_run": {
           "status": "passed",
           "evidence": [
             {
               "root": "rcmg",
-              "path": "docs/examples/evidence/polygon-offset-20261207.json"
+              "path": "docs/examples/evidence/planar-offset-migration-20261211.json"
             }
           ],
-          "scope": "常距直边材料/笔划有限签收；生产性能、正式FFI和线上发行另验。 / Bounded constant-distance straight-edge slice; publication and production readiness separate."
+          "scope": "19情形152生成、19JS/TS、真实内缩与预算恢复；当前公开部署另验"
         },
         "visual_interaction": {
           "status": "passed",
           "evidence": [
             {
               "root": "rcmg",
-              "path": "docs/examples/evidence/polygon-offset-20261207.json"
+              "path": "docs/examples/evidence/planar-offset-migration-20261211.json"
             }
           ],
-          "scope": "常距直边材料/笔划有限签收；生产性能、正式FFI和线上发行另验。 / Bounded constant-distance straight-edge slice; publication and production readiness separate."
+          "scope": "19情形152生成、19JS/TS、真实内缩与预算恢复；当前公开部署另验"
         },
         "pages_online": {
           "status": "not_verified",
-          "evidence": [],
-          "scope": "常距直边材料/笔划有限签收；生产性能、正式FFI和线上发行另验。 / Bounded constant-distance straight-edge slice; publication and production readiness separate."
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/planar-offset-migration-20261211.json"
+            }
+          ],
+          "scope": "本节点尚未公开部署"
         }
       },
       "description": "蓝色原材料/路径，绿色净外环与红色孔。区分填充材料外扩/内缩和开放/闭合笔划；比较消失、分裂、合并、自交、四种角连接及三种端帽。 / Signed material offset and real regularized stroke, including topology changes.",
@@ -22662,6 +22667,37 @@
             "fill_rule": "evenodd",
             "tolerance_m": 1e-09,
             "max_work": 10000000
+          },
+          "单位方形精确内缩 / Unit-square inset": {
+            "paths_m": [
+              [
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  1.0,
+                  0.0
+                ],
+                [
+                  1.0,
+                  1.0
+                ],
+                [
+                  0.0,
+                  1.0
+                ]
+              ]
+            ],
+            "mode": "offset",
+            "distance_m": -0.1,
+            "join": "miter",
+            "cap": "butt",
+            "miter_limit": 2.0,
+            "arc_tolerance_m": 0.001,
+            "fill_rule": "evenodd",
+            "tolerance_m": 1e-09,
+            "max_work": 10000000
           }
         }
       },
@@ -22776,6 +22812,11 @@
           "id": "reversal",
           "preset": "折返路径 / Reversal",
           "goal": "观察笔划两侧、角点和端帽组成的真实材料。"
+        },
+        {
+          "id": "unit-inset",
+          "preset": "单位方形精确内缩 / Unit-square inset",
+          "goal": "输入1m单位方形，内缩0.1m后四条支撑线到原边的距离应为0.1m，材料面积0.64m²。"
         }
       ]
     },

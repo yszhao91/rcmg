@@ -1749,10 +1749,10 @@
           "path": "crates/rcmg-curve/src/offset/stroke"
         }
       ],
-      "findings": "常距直边材料外扩/内缩、开放/闭线笔划、四连接/三端帽及来源链已有限验收；孔消失/分裂/合并、自交、默认容量4096点正负偏移通过。不是一般曲线/变宽或3D实体偏移。",
-      "implementation_verification": "bounded_source_native_wasm_browser_and_Xor_CLI_MCP_accepted",
-      "native": "631 Owner /160 tools; independent distance and set oracles",
-      "wasm": "121 consumers/265 presets/968 seeded inputs; new18+192 with exact identities and bounded f64 differences",
+      "findings": "常距直边材料外扩/内缩、开放/闭线笔划、四连接/三端帽及来源链已有限验收；孔消失/分裂/合并、自交、默认容量4096点正负偏移通过。不是一般曲线/变宽或3D实体偏移。；2026-12-11移除Algo非等距平面启发式，原两测试沿Topo材料合同迁移并加强支撑线/面积、零维与三维投影检查",
+      "implementation_verification": "bounded_planar_offset_owner_migration_local_verified_20261211",
+      "native": "Topo迁移/材料18、Algo111和strict通过；其余原节点见各自原件",
+      "wasm": "本片19预设152生成native-WASM同源，19实际JS/严格TS及调参/预算恢复通过；公开CI另验",
       "performance": "64–4096点、正负偏移/两连接，固定release三进程各7采样；完整数据见节点证据，非p95或生产认证",
       "demo_ids": [
         "showcase-polygon-offset",
