@@ -29,10 +29,12 @@ watch(()=>route.path,()=>{query.value='';if(ready.value)locate();});
 </script>
 <template>
  <nav ref="host" class="rcmg-global-examples" aria-label="全部示例 / All examples" data-example-sidebar>
+  <div class="example-menu-top">
   <div class="example-menu-heading"><strong>示例 / Examples</strong><small>{{navigation.total}}</small></div>
   <label class="example-menu-search"><span class="visually-hidden">查找示例 / Find example</span><input v-model="query" :disabled="!ready" type="search" placeholder="搜索 / Search…" aria-label="查找示例 / Find example" /></label>
   <div class="example-menu-links"><a :href="withBase('/examples.html')">{{english?'Directory':'全部目录'}}</a><a :href="withBase('/workflows.html')">{{english?'Workflows':'综合流程'}}</a></div>
   <p v-if="query" class="example-menu-count" role="status">找到 {{navigation.matched}} / {{navigation.total}} 个入口</p>
+  </div>
   <details v-for="group in navigation.groups" :key="group.id" :open="!!query||openGroups.has(group.id)" class="example-menu-group" @toggle="toggleGroup(group.id,$event)">
    <summary :title="group.title_en">{{label(group)}}<small>{{group.entries.length}}</small></summary>
    <div v-for="entry in group.entries" :key="entry.id" :data-example-menu-entry="entry.id">
@@ -48,6 +50,9 @@ watch(()=>route.path,()=>{query.value='';if(ready.value)locate();});
 </template>
 <style scoped>
 .rcmg-global-examples{font-size:13px;line-height:1.5;padding:4px 0 20px;border-bottom:1px solid var(--vp-c-divider);margin-bottom:16px}
+.example-menu-top{position:sticky;top:0;z-index:2;background:var(--vp-sidebar-bg-color);padding:4px 0 1px}
+@media(min-width:960px){.example-menu-top{top:var(--vp-nav-height)}}
+.rcmg-global-examples a[aria-current=page]{scroll-margin-top:180px}
 .example-menu-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.example-menu-heading strong{font-size:14px}.rcmg-global-examples small{font-size:11px;color:var(--vp-c-text-2);margin-left:6px;font-weight:400}
 .example-menu-search{display:block}.example-menu-search input{box-sizing:border-box;width:100%;border:1px solid var(--vp-c-divider);border-radius:4px;background:var(--vp-c-bg);padding:7px 9px;font:inherit}.example-menu-search input:focus-visible{outline:2px solid var(--vp-c-brand-1);outline-offset:1px}
 .example-menu-links{display:flex;gap:16px;font-size:12px;margin:8px 0 12px}.example-menu-links a{color:var(--vp-c-brand-1)}.example-menu-count,.example-menu-empty{font-size:12px;color:var(--vp-c-text-2);margin:8px 0}

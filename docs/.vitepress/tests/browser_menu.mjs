@@ -21,6 +21,10 @@ export async function checkExampleMenu({page,url,run,returned,output,catalog,dir
   await returned(page.locator('[data-lab]'));
   assert.equal(new URL(page.url()).pathname,'/rcmg'+examplePath(entry,variant));
   await page.locator('[data-example-sidebar] a[aria-current=page]').waitFor();
+  const search=await menu.getByRole('searchbox').boundingBox();
+  const selected=await menu.locator('a[aria-current=page]').boundingBox();
+  assert.ok(search.y>=64&&search.y+search.height<300,'深层示例的搜索框应留在侧栏顶部');
+  assert.ok(selected.y>=search.y+search.height,'定位项不能被固定搜索区遮挡');
   const sidebar=await menu.boundingBox(),article=await page.locator('[data-example-page]').boundingBox();
   assert.ok(article.x>=sidebar.x+sidebar.width,'侧栏不能覆盖案例内容');
   assert.equal(await page.locator('canvas').count(),1);

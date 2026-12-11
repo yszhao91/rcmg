@@ -27,6 +27,13 @@ export function conditionalParameter(experiment,key){
 }
 export function inputControls(experiment, input) {
   const id = experiment.entry?.runtime?.case_id || experiment.id;
+  if(id==='boolean-copy-array')return [select('shape','刀具原型 / Prototype',['cylinder','rectangle']),
+    number('rows','行数 / Rows',1,3,1),number('columns','列数 / Columns',1,3,1),
+    number('pitch_m','阵列间距 m / Pitch',.3,3,.1),number('thickness_m','板厚 m / Thickness',.05,.5,.05),
+    number('radius_fraction',input.shape==='rectangle'?'孔半宽占间距比例 / Half-width ratio':'孔半径占间距比例 / Radius ratio',.1,.35,.01)];
+  if(id==='boolean-precision')return [select('operation','操作 / Operation',['union','intersection','difference','xor']),
+    number('gap_m','间隙（负数为重叠）m / Gap',-.1,.1,.0001),number('origin_x_m','整体原点 X m / Origin',-1e5,1e5,1000),
+    number('scale_m','基准尺寸 m / Size',.5,4,.1),number('geometric_tolerance_m','布尔几何容差 m / Tolerance',1e-8,1e-3,1e-6)];
   if(['radical-inverse','halton-2d','halton-3d','hammersley-2d','hammersley-hemisphere'].includes(id))return [
     number('count','显示点数 / Display count',1,2048,1),number('start_index','来源起始序号 / First index',0,4294967296,1),
     ...(id==='radical-inverse'?[number('base','基数（0/1明确拒绝） / Base',0,4294967295,1)]:[]),

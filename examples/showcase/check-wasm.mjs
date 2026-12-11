@@ -1,5 +1,6 @@
 import {assertRegistration} from './registration-oracle.mjs';
 import {assertSampling,samplingCases} from './sampling-oracle.mjs';
+import {assertBoolean} from './boolean-oracle.mjs';
 import {assertGjk} from './gjk-oracle.mjs';
 import {assertEuler} from './euler-oracle.mjs';
 import {assertParametricNative} from './parametric-oracle.mjs';
@@ -24,10 +25,15 @@ const api = await import(pathToFileURL(resolve(pkg, 'rcmg_showcase.js')).href);
 await api.default({ module_or_path: await readFile(resolve(pkg, 'rcmg_showcase_bg.wasm')) });
 const catalog = JSON.parse(await readFile(resolve(here, '../../docs/examples/catalog.json'), 'utf8'));
 const records = [];
+let currentCase;
+try {
 for (const entry of catalog.examples.filter(entry => entry.runtime?.kind === 'showcase')) {
   for (const [preset, input] of Object.entries(entry.runtime.presets)) {
-    const native = spawnSync(resolve(args.native), [entry.runtime.case_id, JSON.stringify(input)], { encoding: 'utf8' });
-    assert.equal(native.status, 0, native.stderr);
+    currentCase={id:entry.id,preset,input};
+    // 完整逐步模型可超过Node默认1MiB输出；16MiB是宿主传输预算，不是内核内存上限。
+    const native = spawnSync(resolve(args.native), [entry.runtime.case_id, JSON.stringify(input)], { encoding: 'utf8',maxBuffer:16*1024*1024,timeout:60000 });
+    currentCase.native={status:native.status,signal:native.signal,error:String(native.error||''),stderr:native.stderr};
+    assert.equal(native.status, 0, native.stderr||String(native.error||''));
     const expected = JSON.parse(native.stdout), actual = JSON.parse(api.runExample(entry.runtime.case_id, JSON.stringify(input)));
     if(entry.runtime.case_id==='polygon-offset')comparePolygonOffset(actual,expected,input);
     else compareResults(actual, expected, `${entry.id}/${preset}`);
@@ -40,6 +46,7 @@ for (const entry of catalog.examples.filter(entry => entry.runtime?.kind === 'sh
     if(entry.runtime.case_id.startsWith('gjk-'))assertGjk(actual,input);
     if(entry.runtime.case_id.startsWith('registration-')||entry.runtime.case_id==='odometry-rigid')assertRegistration(actual,input,entry.runtime.case_id);
     if(samplingCases.includes(entry.runtime.case_id))assertSampling(actual,input,entry.runtime.case_id);
+    if(['boolean-copy-array','boolean-precision'].includes(entry.runtime.case_id))assertBoolean(actual,input,entry.runtime.case_id);
     if (entry.runtime.case_id === 'inner-boundary-assignment') {
       const summary = actual.summary;
       assert.deepEqual(summary.captured_loop_ids, input.separator_uv[0] < input.point_uv[0] ? [1,2] : [1]);
@@ -64,6 +71,10 @@ for (const entry of catalog.examples.filter(entry => entry.runtime?.kind === 'sh
     }
     records.push({ id: entry.id, preset, input, native: expected, wasm: actual });
   }
+}
+}catch(error){
+ await writeFile(resolve(args.report),JSON.stringify({status:'failed',current:currentCase,completed:records.length,error:String(error.stack||error)},null,2)+'\n','utf8');
+ throw error;
 }
 assert.throws(() => api.runExample('solid-boolean', '{"operation":"unsupported"}'));
 assert.throws(() => api.runExample('unknown-example', '{}'));

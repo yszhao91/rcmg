@@ -241,7 +241,7 @@ fn tessellate_face_with_work_and_boundary<P: PolygonBoundaryPolicy, E>(
             triangle.reverse_winding();
         }
     }
-    if !P::CERTIFIED_F32 {
+    if !P::CERTIFIED_F32 && !matches!(face.surface, SurfaceGeometry::Plane(_)) {
         let _trace = rcmg_core::diagnostics::stage("topo-face-alignment");
         let mut positions = triangles
             .iter()

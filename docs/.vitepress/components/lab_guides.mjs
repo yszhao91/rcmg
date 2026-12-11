@@ -2,6 +2,12 @@
 import {constraintObservations} from './constraint_guides.mjs';
 const guide = (question, observe, experiment) => ({ question, observe, experiment });
 const specific = {
+  'boolean-copy-array':guide('一个刀具复制多份，能否真正加工出闭合多孔实体？ / Copied cutter array',
+    '蓝线是底板，橙线是同一原型的刚体几何复制。每一步都执行原CAD差集；圆孔内壁是一张周期曲面，侧栏记录孔环、来源和真实体积。',
+    '调行列、孔半径比例、间距与板厚，切换加工步骤；比较解析体积与边界积分误差。可停止重算，原型定义实例化属于App作者层，不由此例冒充。'),
+  'boolean-precision':guide('作者写入的微小间隙，是否还存在于实际存储的模型里？ / Stored precision',
+    '蓝线和橙线是两份真实方盒。直接比较作者间隙、原f32顶点的实际间隙与布尔结果；整体移到大原点可能丢失小特征。',
+    '调正负间隙、整体原点和几何容差，尝试并/交/差/异或；空交集是合法结果。f64边界积分不能恢复输入存储时丢失的精度。'),
   'radical-inverse':guide('整数的数字反过来，怎样填入单位区间？ / Radical inverse',
     '蓝点是原Stats数字反转器的f64值，n标签是来源序号。基数2采用原生位反转；其它基数按整数数字反转后缩放，不在页面实现算法。',
     '比较基数2和3，修改起始序号及点数；0/1基数明确拒绝，超过32位序号不回绕。种子只生成调试输入，不是随机扰乱。'),
@@ -141,6 +147,15 @@ Object.assign(names,{midpoint:'中点 / Midpoint',inside:'位于区间内 / Insi
   output_vertices:'结果点 / Output vertices',work_units:'工作数 / Work',operation:'操作 / Operation',fill_rule:'填充规则 / Fill rule'});
 export function resultFacts(summary) {
   if (!summary) return [];
+  const precise=value=>Number(value.toPrecision(6));
+  if(summary.demo==='boolean-copy-array')return [
+    {label:'实际复制数 / Copies',value:summary.copy_count},{label:'圆柱内壁面 / Cylindrical faces',value:summary.final.cylindrical_faces},
+    {label:'体积 m³ / Volume',value:precise(summary.final.volume_m3)},{label:'积分与解析差 m³ / Difference',value:precise(summary.final.volume_error_m3)}];
+  if(summary.demo==='boolean-precision')return [
+    {label:'作者 → 存储间隙 m / Gap',value:`${precise(summary.authored_gap_m)} → ${precise(summary.stored_gap_m)}`},
+    {label:'局部 f32 间距 m / Spacing',value:precise(summary.f32_spacing_m)},
+    {label:'结果实体 / Solids',value:summary.final.solids||'空集 / Empty'},
+    {label:'体积 m³ / Volume',value:precise(summary.final.volume_m3)}];
   if(summary.scope?.startsWith('dimensionless; f64 output')||summary.scope?.startsWith('explicit Owner rejection'))return [
     {label:'采样结果 / Sampling',value:summary.status==='rejected'?'拒绝 / '+summary.error:'已返回原点值 / Returned'},
     {label:'显示点数 / Count',value:summary.count},{label:'起始序号 / Index',value:summary.start_index},

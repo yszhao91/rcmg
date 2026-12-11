@@ -30,5 +30,38 @@
     "showcase adapter is not formal generic JS type binding or registry publication",
     "Renderer still has two legacy Halton bodies pending direct Owner migration; no Renderer files changed",
     "native f64 CAD, AD, full API hygiene and production performance remain open"
-  ]
+  ],
+  "public_CI_Pages": {
+    "private_source": "267a34efc0e3bf33cccd71660d48710f2980031e",
+    "public_commit": "606b88d4ee92cf571fb824eb370acb49c6e21eef",
+    "remote_verified": true,
+    "ci": [
+      {
+        "id": 48600945041,
+        "url": "https://github.com/yszhao91/rcmg/actions/runs/48600945041",
+        "conclusion": "success"
+      },
+      {
+        "id": 48600945063,
+        "url": "https://github.com/yszhao91/rcmg/actions/runs/48600945063",
+        "conclusion": "success"
+      },
+      {
+        "id": 48600945055,
+        "url": "https://github.com/yszhao91/rcmg/actions/runs/48600945055",
+        "conclusion": "success"
+      }
+    ],
+    "online_site_files_same_CI": 1604,
+    "additional_API_pages_same_CI": 8,
+    "browser": {
+      "examples": 5,
+      "scenarios": 13,
+      "generated": 13,
+      "copied_JS": 13,
+      "copied_strict_TS": 13,
+      "errors": 0,
+      "warnings": 0
+    }
+  }
 }

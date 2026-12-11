@@ -1,5 +1,6 @@
 import {assertRegistration} from './registration-oracle.mjs';
 import {assertSampling,samplingCases} from './sampling-oracle.mjs';
+import {assertBoolean} from './boolean-oracle.mjs';
 import {assertGjk} from './gjk-oracle.mjs';
 import {assertEuler} from './euler-oracle.mjs';
 import {assertAdaptive} from './adaptive-oracle.mjs';
@@ -27,16 +28,19 @@ const records = [], seeds = [0,1,2,7,42,137,65535,4294967295];
 const report = { status: 'running', seeds, records, limitations: ['Bounded debug input domain, not fuzzing or full numerical certification'] };
 try {
   for (const entry of catalog.examples.filter(entry => entry.kind === 'web_lab')) {
-    const template = Object.values(entry.runtime?.presets || {})[0];
+    const booleanCase=['boolean-copy-array','boolean-precision'].includes(entry.runtime?.case_id);
+    const templates = Object.entries(entry.runtime?.presets || {});
     // 正式六类由真实浏览器使用原 preset/适配核验，这里只执行原生共用消费者。
-    if (!template) continue;
+    if (!templates.length) continue;
     const outputs = new Set();
-    for (const seed of seeds) {
+    // 布尔必须覆盖全部拓扑/精度情形；首个模板的随机值不足以验证大原点和薄交体。
+    for(const [preset,template] of (booleanCase?templates:templates.slice(0,1)))
+    for (const seed of (booleanCase?[...seeds,3]:seeds)) {
       const id = entry.runtime.case_id, input = await randomInput(id, seed, template);
       assert.deepEqual(input, await randomInput(id, seed, template), `${id}: seed replay`);
-      const record = { id: entry.id, seed, input }; records.push(record);
-      const native = spawnSync(resolve(args.native), [id, JSON.stringify(input)], { encoding: 'utf8' });
-      assert.equal(native.status, 0, `${id}/${seed}: ${native.stderr}`);
+      const record = { id: entry.id, preset, seed, input }; records.push(record);
+      const native = spawnSync(resolve(args.native), [id, JSON.stringify(input)], { encoding: 'utf8',maxBuffer:16*1024*1024,timeout:60000 });
+      assert.equal(native.status, 0, `${id}/${seed}: ${native.stderr||String(native.error||'')}`);
       const actual = JSON.parse(api.runExample(id, JSON.stringify(input))), expected = JSON.parse(native.stdout);
       if(id==='polygon-offset')record.comparison=comparePolygonOffset(actual,expected,input);
       else compareResults(actual,expected,`${id}/${seed}`);
@@ -48,6 +52,7 @@ try {
     if(id.startsWith('gjk-'))assertGjk(actual,input);
     if(id.startsWith('registration-')||id==='odometry-rigid')assertRegistration(actual,input,id);
       if(samplingCases.includes(id))assertSampling(actual,input,id);
+      if(['boolean-copy-array','boolean-precision'].includes(id))assertBoolean(actual,input,id);
       if(id==='sobol-2d')assertSobol(actual,input);
       record.summary = actual.summary; record.status = 'passed';
       if(id==='inner-boundary-assignment') {

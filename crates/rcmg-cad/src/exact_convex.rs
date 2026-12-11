@@ -42,7 +42,7 @@ impl ExactConvexSolid {
         }
         let centroid = vertex_centroid(&faces).ok_or(ExactConvexError::InvalidFaceSet)?;
         for face in &mut faces {
-            if face.boundary.plane.signed_distance(centroid) > 0.0 {
+            if centroid_distance(face.boundary.plane, centroid) > 0.0 {
                 face.boundary.vertices.reverse();
                 face.boundary.plane.normal *= -1.0;
                 face.boundary.plane.offset *= -1.0;
@@ -61,7 +61,7 @@ impl ExactConvexSolid {
         }
         if faces
             .iter()
-            .any(|face| face.boundary.plane.signed_distance(centroid).abs() <= tolerance)
+            .any(|face| centroid_distance(face.boundary.plane, centroid).abs() <= tolerance as f64)
         {
             return Err(ExactConvexError::ZeroVolume);
         }
@@ -354,17 +354,28 @@ fn sort_on_plane(vertices: &mut [XYZ<f32>], plane: ExactPlane) {
     });
 }
 
-fn vertex_centroid(faces: &[ExactConvexFace]) -> Option<XYZ<f32>> {
+// 面向判定点不是作者顶点；保留f64累计与平均，避免大平移下薄体中心舍入到边界外。
+fn vertex_centroid(faces: &[ExactConvexFace]) -> Option<XYZ<f64>> {
     let mut sum = XYZ::new(0.0, 0.0, 0.0);
     let mut count = 0_usize;
     for point in faces
         .iter()
         .flat_map(|face| face.boundary.vertices.iter().copied())
     {
-        sum += point;
+        sum += XYZ::new(point.x as f64, point.y as f64, point.z as f64);
         count += 1;
     }
-    (count > 0).then_some(sum / count as f32)
+    (count > 0).then_some(sum / count as f64)
+}
+
+fn centroid_distance(plane: ExactPlane, centroid: XYZ<f64>) -> f64 {
+    XYZ::new(
+        plane.normal.x as f64,
+        plane.normal.y as f64,
+        plane.normal.z as f64,
+    )
+    .dot(centroid)
+        - plane.offset as f64
 }
 
 fn has_volume(vertices: &[XYZ<f32>], tolerance: f32) -> bool {

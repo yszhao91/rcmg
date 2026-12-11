@@ -1,0 +1,50 @@
+{
+  "status": "bounded_boolean_and_navigation_local_passed",
+  "owners": [
+    "rcmg-cad: analytic BRep Boolean and transform",
+    "rcmg-topo: boundary tessellation",
+    "rcmg-geometry: existing certified normal/area"
+  ],
+  "owner_tests": {
+    "cad_library": 910,
+    "topo_library": 358,
+    "topo_preexisting_ignored": 1,
+    "cad_integration": 8,
+    "topo_new_contract": 1,
+    "topo_new_subcases": 24
+  },
+  "strict": "CAD/Topo touched contracts and showcase all-targets passed",
+  "node_tests": 43,
+  "native_wasm": {
+    "cases": 140,
+    "presets": 332,
+    "generated_inputs": 1203
+  },
+  "browser": {
+    "independent_examples": 2,
+    "scenarios": 11,
+    "generated": 11,
+    "copied_JS": 11,
+    "copied_strict_TS": 11,
+    "menu_entries": 160,
+    "menu_routes": 440,
+    "legacy_checks": [
+      "interface",
+      "hydration",
+      "seam"
+    ],
+    "errors": 0,
+    "warnings": 0
+  },
+  "additional_precision_seed_inputs": 3072,
+  "artifact_sha256": "e94e21198ef44501d1900cb7e4bda6e57a01cdd184fc1244e02f7999c4bdcac7",
+  "archive_sha256": "445f7cde4867ac0260f74977a45fedf884d3b18a6d158277769472d95fddf96d",
+  "limitations": [
+    "current BRep f32 storage; derived f64 mass integration is approximate",
+    "array uses actual geometry copies, not App definition instancing",
+    "translation preserves original UV; general rotated/reflected/scaled periodic chart qualification remains separate",
+    "single Chrome, not all browser/device acceptance",
+    "process wall times are not production kernel performance, peak memory or tail certification",
+    "formal JS bindings, crates.io/npm and full Release remain open"
+  ]
+}

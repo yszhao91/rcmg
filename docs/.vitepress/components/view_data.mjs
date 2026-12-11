@@ -67,16 +67,22 @@ function displayFrame(input,config) {
   return points;
 }
 
+// 顶点数量不能变成函数实参数量；逐项遍历也避免flat/map复制大点集。
+function maximumMagnitude(points){
+  let maximum=0;
+  for(const point of points)for(const value of point)maximum=Math.max(maximum,Math.abs(value));
+  return maximum;
+}
 export function displayCoordinates(points,reference=points) {
   // 同次试验固定基点和比例；输入尺寸改变不能被逐帧归一化抵消。
   const origin=reference[0];
   let magnitude=1;
   let relative=reference.map(p=>p.map((x,i)=>x-origin[i]));
   if(relative.some(p=>p.some(x=>!Number.isFinite(x)))){
-    magnitude=Math.max(...reference.flat().map(Math.abs));
+    magnitude=maximumMagnitude(reference);
     relative=reference.map(p=>p.map((x,i)=>x/magnitude-origin[i]/magnitude));
   }
-  const span=Math.max(...relative.flat().map(Math.abs))||1;
+  const span=maximumMagnitude(relative)||1;
   const position=point=>point.map((x,i)=>(magnitude===1?x-origin[i]:x/magnitude-origin[i]/magnitude)/span);
   if(points.some(p=>position(p).some(x=>!Number.isFinite(x))))throw new Error('显示范围超出当前视角，请重置视角 / Reset the view');
   return position;

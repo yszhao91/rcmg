@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "title": "RCMG 示例与数据/算法入口目录",
-  "updated": "2026-12-08",
+  "updated": "2026-12-11",
   "roots": {
     "rcmg": "独立 RCMG 根；Xor 源树为 rcmg/",
     "xor": "Xor 源树根，仅 --layout xor 访问；standalone 只将 examples/oss-rcmg-* 映射到包内同路径，验收原件标 recorded_external"
@@ -599,7 +599,9 @@
         "showcase-boolean-exact-cavity",
         "showcase-boolean-exact-cylinder",
         "showcase-constraint-system-four-bar",
-        "showcase-project-parametric-plate"
+        "showcase-project-parametric-plate",
+        "showcase-boolean-copy-array",
+        "showcase-boolean-precision"
       ],
       "gap": "仅所列入口的有限合同；源码/原生/WASM/网页验收分别记录，不表示该库全部算法已展示。",
       "scope": "代表性公开入口导航，不是逐函数能力认证或完整性声明"
@@ -25379,6 +25381,388 @@
         }
       ],
       "view_up_axis": "z"
+    },
+    {
+      "id": "showcase-boolean-copy-array",
+      "title": "复制阵列：逐孔布尔与闭合曲面",
+      "category": "algorithms",
+      "kind": "web_lab",
+      "source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/cases/boolean_copy_array.rs"
+      },
+      "source_present": true,
+      "entry_selector": "boolean-copy-array",
+      "modules": [
+        "rcmg-cad"
+      ],
+      "support_modules": [
+        "rcmg-core",
+        "rcmg-topo",
+        "rcmg-geometry",
+        "rcmg-curve",
+        "rcmg-surface",
+        "rcmg-mesh"
+      ],
+      "visual_url": "labs.html#showcase-boolean-copy-array",
+      "checks": {
+        "rust_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/boolean-release-20261211.json"
+            }
+          ],
+          "scope": "真实CAD/Topo、独立体积/拓扑oracle；原生WASM及Chrome参数/种子/停止/JS/TS；f32存储，不是生产性能或正式绑定"
+        },
+        "rust_native": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/boolean-release-20261211.json"
+            }
+          ],
+          "scope": "真实CAD/Topo、独立体积/拓扑oracle；原生WASM及Chrome参数/种子/停止/JS/TS；f32存储，不是生产性能或正式绑定"
+        },
+        "wasm_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/boolean-release-20261211.json"
+            }
+          ],
+          "scope": "真实CAD/Topo、独立体积/拓扑oracle；原生WASM及Chrome参数/种子/停止/JS/TS；f32存储，不是生产性能或正式绑定"
+        },
+        "wasm_run": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/boolean-release-20261211.json"
+            }
+          ],
+          "scope": "真实CAD/Topo、独立体积/拓扑oracle；原生WASM及Chrome参数/种子/停止/JS/TS；f32存储，不是生产性能或正式绑定"
+        },
+        "visual_interaction": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/boolean-release-20261211.json"
+            }
+          ],
+          "scope": "真实CAD/Topo、独立体积/拓扑oracle；原生WASM及Chrome参数/种子/停止/JS/TS；f32存储，不是生产性能或正式绑定"
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "复制/薄交体节点开发候选，未签收"
+        }
+      },
+      "description": "复制阵列：逐孔布尔与闭合曲面；原CAD/Topo真实几何，独立参数与逐步回执。 / Copied cutters and through-hole topology with actual CAD topology.",
+      "units": "长度与绝对容差m，体积m³；B-Rep存储f32，边界积分f64，不是全链精确算术。",
+      "web_adaptation": "同一WASM消费者在单工作线程执行；取消终止旧任务，Three.js只画原结果。不是JS几何内核或App实例作者。",
+      "capability_ids": [
+        "GeometryAlgorithms"
+      ],
+      "runtime": {
+        "kind": "showcase",
+        "case_id": "boolean-copy-array",
+        "execution": "worker",
+        "presets": {
+          "一个圆孔 / One round hole": {
+            "rows": 1,
+            "columns": 1,
+            "pitch_m": 1,
+            "thickness_m": 0.2,
+            "radius_fraction": 0.2,
+            "shape": "cylinder"
+          },
+          "四个圆孔 / Four round holes": {
+            "rows": 2,
+            "columns": 2,
+            "pitch_m": 1,
+            "thickness_m": 0.2,
+            "radius_fraction": 0.2,
+            "shape": "cylinder"
+          },
+          "九孔阵列 / Nine-hole array": {
+            "rows": 3,
+            "columns": 3,
+            "pitch_m": 1,
+            "thickness_m": 0.2,
+            "radius_fraction": 0.2,
+            "shape": "cylinder"
+          },
+          "四个方孔 / Four rectangular holes": {
+            "rows": 2,
+            "columns": 2,
+            "pitch_m": 1,
+            "thickness_m": 0.2,
+            "radius_fraction": 0.2,
+            "shape": "rectangle"
+          },
+          "九个方孔 / Nine rectangular holes": {
+            "rows": 3,
+            "columns": 3,
+            "pitch_m": 1,
+            "thickness_m": 0.2,
+            "radius_fraction": 0.2,
+            "shape": "rectangle"
+          }
+        }
+      },
+      "rust_command": "cargo run --manifest-path examples/showcase/Cargo.toml --bin rcmg-showcase-cli -- boolean-copy-array '<JSON>'",
+      "title_en": "Copied cutters and through-hole topology",
+      "binding_source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/runtime.rs"
+      },
+      "kernel_sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-cad/src/exact_brep_boolean.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-cad/src/exact_orthogonal_transform.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-cad/src/exact_convex_cell_healing.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-topo/src/tessellation/plane.rs"
+        }
+      ],
+      "rustdoc_paths": [
+        "domain/cad/api/kernel/boolean/fn.execute_brep_boolean.html"
+      ],
+      "structure_ids": [],
+      "constraint_variants": [],
+      "scenario_group": "boolean-exact",
+      "view_up_axis": "z",
+      "navigation_group": "modeling",
+      "input_scenarios": [
+        {
+          "id": "single",
+          "preset": "一个圆孔 / One round hole"
+        },
+        {
+          "id": "four",
+          "preset": "四个圆孔 / Four round holes"
+        },
+        {
+          "id": "nine",
+          "preset": "九孔阵列 / Nine-hole array"
+        },
+        {
+          "id": "rectangular",
+          "preset": "四个方孔 / Four rectangular holes"
+        },
+        {
+          "id": "rectangular-nine",
+          "preset": "九个方孔 / Nine rectangular holes"
+        }
+      ]
+    },
+    {
+      "id": "showcase-boolean-precision",
+      "title": "三维布尔：薄交体与存储精度",
+      "category": "algorithms",
+      "kind": "web_lab",
+      "source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/cases/boolean_precision.rs"
+      },
+      "source_present": true,
+      "entry_selector": "boolean-precision",
+      "modules": [
+        "rcmg-cad"
+      ],
+      "support_modules": [
+        "rcmg-core",
+        "rcmg-topo",
+        "rcmg-geometry",
+        "rcmg-curve",
+        "rcmg-surface",
+        "rcmg-mesh"
+      ],
+      "visual_url": "labs.html#showcase-boolean-precision",
+      "checks": {
+        "rust_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/boolean-release-20261211.json"
+            }
+          ],
+          "scope": "真实CAD/Topo、独立体积/拓扑oracle；原生WASM及Chrome参数/种子/停止/JS/TS；f32存储，不是生产性能或正式绑定"
+        },
+        "rust_native": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/boolean-release-20261211.json"
+            }
+          ],
+          "scope": "真实CAD/Topo、独立体积/拓扑oracle；原生WASM及Chrome参数/种子/停止/JS/TS；f32存储，不是生产性能或正式绑定"
+        },
+        "wasm_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/boolean-release-20261211.json"
+            }
+          ],
+          "scope": "真实CAD/Topo、独立体积/拓扑oracle；原生WASM及Chrome参数/种子/停止/JS/TS；f32存储，不是生产性能或正式绑定"
+        },
+        "wasm_run": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/boolean-release-20261211.json"
+            }
+          ],
+          "scope": "真实CAD/Topo、独立体积/拓扑oracle；原生WASM及Chrome参数/种子/停止/JS/TS；f32存储，不是生产性能或正式绑定"
+        },
+        "visual_interaction": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/boolean-release-20261211.json"
+            }
+          ],
+          "scope": "真实CAD/Topo、独立体积/拓扑oracle；原生WASM及Chrome参数/种子/停止/JS/TS；f32存储，不是生产性能或正式绑定"
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "复制/薄交体节点开发候选，未签收"
+        }
+      },
+      "description": "三维布尔：薄交体与存储精度；原CAD/Topo真实几何，独立参数与逐步回执。 / Thin solids and stored Boolean precision with actual CAD topology.",
+      "units": "长度与绝对容差m，体积m³；B-Rep存储f32，边界积分f64，不是全链精确算术。",
+      "web_adaptation": "同一WASM消费者在单工作线程执行；取消终止旧任务，Three.js只画原结果。不是JS几何内核或App实例作者。",
+      "capability_ids": [
+        "GeometryAlgorithms"
+      ],
+      "runtime": {
+        "kind": "showcase",
+        "case_id": "boolean-precision",
+        "execution": "worker",
+        "presets": {
+          "可分辨间隙 / Resolvable gap": {
+            "origin_x_m": 0,
+            "scale_m": 1,
+            "gap_m": 0.0001,
+            "geometric_tolerance_m": 1e-06,
+            "operation": "union"
+          },
+          "薄交体 / Thin intersection": {
+            "origin_x_m": 0,
+            "scale_m": 1,
+            "gap_m": -0.0001,
+            "geometric_tolerance_m": 1e-06,
+            "operation": "intersection"
+          },
+          "大原点间隙量化 / Quantized gap": {
+            "origin_x_m": 10000,
+            "scale_m": 1,
+            "gap_m": 0.0001,
+            "geometric_tolerance_m": 1e-06,
+            "operation": "union"
+          },
+          "大原点重叠量化 / Quantized overlap": {
+            "origin_x_m": 10000,
+            "scale_m": 1,
+            "gap_m": -0.0001,
+            "geometric_tolerance_m": 1e-06,
+            "operation": "intersection"
+          },
+          "相接空交集 / Touching intersection": {
+            "origin_x_m": 0,
+            "scale_m": 1,
+            "gap_m": 0,
+            "geometric_tolerance_m": 1e-06,
+            "operation": "intersection"
+          },
+          "异或 / Symmetric difference": {
+            "origin_x_m": 0,
+            "scale_m": 1,
+            "gap_m": -0.05,
+            "geometric_tolerance_m": 1e-06,
+            "operation": "xor"
+          }
+        }
+      },
+      "rust_command": "cargo run --manifest-path examples/showcase/Cargo.toml --bin rcmg-showcase-cli -- boolean-precision '<JSON>'",
+      "title_en": "Thin solids and stored Boolean precision",
+      "binding_source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/runtime.rs"
+      },
+      "kernel_sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-cad/src/exact_brep_boolean.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-cad/src/exact_orthogonal_transform.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-cad/src/exact_convex_cell_healing.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-topo/src/tessellation/plane.rs"
+        }
+      ],
+      "rustdoc_paths": [
+        "domain/cad/api/kernel/boolean/fn.execute_brep_boolean.html"
+      ],
+      "structure_ids": [],
+      "constraint_variants": [],
+      "scenario_group": "boolean-exact",
+      "view_up_axis": "z",
+      "navigation_group": "modeling",
+      "input_scenarios": [
+        {
+          "id": "gap",
+          "preset": "可分辨间隙 / Resolvable gap"
+        },
+        {
+          "id": "thin",
+          "preset": "薄交体 / Thin intersection"
+        },
+        {
+          "id": "lost-gap",
+          "preset": "大原点间隙量化 / Quantized gap"
+        },
+        {
+          "id": "lost-overlap",
+          "preset": "大原点重叠量化 / Quantized overlap"
+        },
+        {
+          "id": "touching",
+          "preset": "相接空交集 / Touching intersection"
+        },
+        {
+          "id": "xor",
+          "preset": "异或 / Symmetric difference"
+        }
+      ]
     }
   ],
   "library_checks": [

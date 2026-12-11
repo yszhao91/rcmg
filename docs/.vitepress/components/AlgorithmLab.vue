@@ -25,15 +25,20 @@ const status = ref('准备加载 / Loading WASM…');
 const seed = ref(recalled?.seed||'42');
 const automatic=ref(true),invalidFields=ref(new Set()),previous=shallowRef(null),framing=ref(0);
 const presetName=ref(recalled?.presetName||Object.keys(props.experiment.presets)[0]);
-let timer,queued=false;
+let timer,queued=false,runEpoch=0;
+function cancelActive(showStatus=true){
+ if(!props.experiment.cancel)return;
+ runEpoch++;props.experiment.cancel();busy.value=false;queued=false;
+ if(showStatus){state.value='cancelled';status.value=visual.value?'计算已停止，保留上次预览 / Stopped; previous preview retained':'计算已停止 / Computation stopped';}
+}
 const guide=computed(()=>labGuide(props.experiment));
 const parameters=computed(()=>{try{return JSON.parse(input.value);}catch{return visual.value?.input||Object.values(props.experiment.presets)[0];}});
-function schedule(){clearTimeout(timer);if(automatic.value){state.value='pending';status.value='正在更新…';timer=setTimeout(run,180);}}
+function schedule(){if(busy.value&&props.experiment.cancel)cancelActive(false);clearTimeout(timer);if(automatic.value){state.value='pending';status.value='正在更新…';timer=setTimeout(run,180);}}
 function editField(path,value){
  try{input.value=JSON.stringify(replaceField(JSON.parse(input.value),path,value),null,2);invalidFields.value.delete(path.join('.'));schedule();}
  catch(error){status.value=String(error);state.value='error';}
 }
-function invalidField(path){invalidFields.value.add(path.join('.'));clearTimeout(timer);state.value='error';status.value='请补全数值，图形保留上次有效结果。';}
+function invalidField(path){if(busy.value&&props.experiment.cancel)cancelActive(false);invalidFields.value.add(path.join('.'));clearTimeout(timer);state.value='error';status.value='请补全数值，图形保留上次有效结果。';}
 function requireCompleteNumbers(){if(invalidFields.value.size)throw new Error('请补全数值输入 / Complete the numeric input before running');}
 const dirty = computed(() => submitted.value !== '' && input.value !== submitted.value);
 const views = { preview: '预览 / Preview', code: '代码 / Code', result: '结果 / Result', compare: '图形与代码 / View + code' };
@@ -52,9 +57,10 @@ const code = computed(() => {
 
 async function run() {
   clearTimeout(timer);
-  if (!ready.value) return;
+  if (!ready.value||!active) return;
   if(busy.value){queued=true;return;}
   queued=false;busy.value = true;
+  const epoch=++runEpoch;
   state.value = 'running'; status.value = '原核计算中 / Running…';
   try {
     requireCompleteNumbers();
@@ -62,13 +68,14 @@ async function run() {
     const value=JSON.parse(snapshot);
     const api = await (props.experiment.load || loadWasm)();
     if (input.value.length > 65536) throw new Error('页面 JSON 输入最多 65,536 字符 / Input too large');
-    if(!active)return;
-    if(snapshot!==input.value||invalidFields.value.size){queued=true;return;}
+    if(!active||epoch!==runEpoch)return;
+    if(snapshot!==input.value||invalidFields.value.size){queued=automatic.value;state.value='pending';status.value='输入已修改，请更新结果 / Input changed';return;}
     const start = performance.now();
-    const returned = props.experiment.run(api, value);
+    const returned = await props.experiment.run(api, value);
     const result = ArrayBuffer.isView(returned) ? [...returned] : returned;
     const elapsedMs = performance.now() - start;
-    if(snapshot!==input.value){queued=true;return;}
+    if(!active||epoch!==runEpoch)return;
+    if(snapshot!==input.value){queued=automatic.value;state.value='pending';status.value='输入已修改，请更新结果 / Input changed';return;}
     if(!visual.value||JSON.stringify(visual.value.input)!==snapshot)previous.value=visual.value;
     visual.value = { input: value, output: result,frameRevision:framing.value };
     output.value = JSON.stringify({ input: value, output: result, elapsedMs }, null, 2);
@@ -76,12 +83,13 @@ async function run() {
     submitted.value = snapshot;
     state.value = 'returned';
   } catch (error) {
+    if(!active||epoch!==runEpoch)return;
     state.value = 'error';
     status.value = `本次失败，可修改重试 / Failed, edit and retry: ${error}`;
     output.value = JSON.stringify({ error: String(error) }, null, 2);
-  } finally { busy.value = false;if(queued)timer=setTimeout(run,0); }
+  } finally { if(epoch===runEpoch){busy.value = false;if(queued)timer=setTimeout(run,0);} }
 }
-function preset(name){presetName.value=name;invalidFields.value.clear();framing.value++;input.value=JSON.stringify(props.experiment.presets[name],null,2);run();}
+function preset(name){if(busy.value&&props.experiment.cancel)cancelActive(false);presetName.value=name;invalidFields.value.clear();framing.value++;input.value=JSON.stringify(props.experiment.presets[name],null,2);run();}
 async function randomize(fresh = false) {
   if (busy.value || !ready.value) return;
   busy.value = true;
@@ -92,7 +100,8 @@ async function randomize(fresh = false) {
     const { randomInput } = await import('./random_inputs.mjs');
     const id = props.experiment.entry?.runtime?.case_id || props.experiment.id;
     invalidFields.value.clear();framing.value++;
-    input.value = JSON.stringify(await randomInput(id, Number(seed.value), Object.values(props.experiment.presets)[0],Boolean(props.experiment.scenario)), null, 2);
+    const template=props.experiment.presets[presetName.value]||Object.values(props.experiment.presets)[0];
+    input.value = JSON.stringify(await randomInput(id, Number(seed.value), template,Boolean(props.experiment.scenario)), null, 2);
   } catch (error) {
     state.value = 'error'; status.value = `参数生成失败 / Input generation failed: ${error}`;
     output.value = JSON.stringify({ error: String(error) }, null, 2); visual.value = null;
@@ -110,9 +119,9 @@ function tabKey(event) {
   event.currentTarget.querySelectorAll('[role=tab]')[next].focus();
 }
 onMounted(() => { ready.value = true; run(); });
-onDeactivated(()=>{active=false;clearTimeout(timer);});
-onActivated(()=>{if(!active){active=true;if(ready.value&&automatic.value&&(!visual.value||dirty.value))schedule();}});
-onBeforeUnmount(()=>{clearTimeout(timer);rememberInput(props.experiment.id,{input:input.value,seed:seed.value,presetName:presetName.value});});
+onDeactivated(()=>{active=false;queued=false;cancelActive(false);clearTimeout(timer);});
+onActivated(()=>{if(!active){active=true;if(!busy.value&&ready.value&&automatic.value&&(!visual.value||dirty.value))schedule();}});
+onBeforeUnmount(()=>{active=false;queued=false;cancelActive(false);clearTimeout(timer);rememberInput(props.experiment.id,{input:input.value,seed:seed.value,presetName:presetName.value});});
 </script>
 
 <template>
@@ -122,6 +131,7 @@ onBeforeUnmount(()=>{clearTimeout(timer);rememberInput(props.experiment.id,{inpu
 
     <div class="rcmg-lab-workspace"><LabParameters :experiment="experiment" :input="parameters" :preset-name="presetName" :automatic="automatic" :busy="busy" :ready="ready" :error="state==='error'?status:''"
       @edit="editField" @invalid="invalidField" @preset="preset" @randomize="randomize(true)" @reset="preset(presetName)" @run="run" @automatic="automatic=$event;automatic&&schedule()">
+      <button v-if="busy&&experiment.cancel" type="button" class="rcmg-stop" @click="cancelActive(true)">停止 / Stop</button>
       <details class="rcmg-seed-replay"><summary>按种子重放</summary>
        <label>种子<input v-model="seed" inputmode="numeric" aria-label="随机种子 / Random seed" /></label>
        <button type="button" :disabled="busy" @click="randomize(false)">按种子生成 / Replay seed</button>
@@ -174,4 +184,5 @@ onBeforeUnmount(()=>{clearTimeout(timer);rememberInput(props.experiment.id,{inpu
 <style scoped>
 .rcmg-solver-state { border-left:3px solid #b67810; padding:6px 10px; font-size:12px; background:var(--vp-c-bg-soft); }
 .rcmg-solver-state[data-converged=true] { border-left-color:#148563; }
+.rcmg-stop{width:100%;padding:6px 10px;margin-top:8px;border:1px solid var(--vp-c-divider);border-radius:4px;font:inherit;cursor:pointer}
 </style>

@@ -213,9 +213,16 @@ pub(crate) fn transform_brep_geometry(
         edge.curve = transform_curve(&edge.curve, transform)?;
     }
     let mut rebuild = alloc::vec::Vec::new();
+    let translation_only = transform.is_translation();
     for face in &mut output.faces {
         let (surface, policy) = transform_surface(&face.surface, transform)?;
         face.surface = surface;
+        // 平移不改变任何曲面的原参数图；重新采样会丢掉解析pcurve与周期边身份。
+        let policy = if translation_only {
+            ParameterPolicy::Preserve
+        } else {
+            policy
+        };
         if policy == ParameterPolicy::Preserve && transform.handedness() < 0.0 {
             face.reverse_orientation();
         } else if policy == ParameterPolicy::Rebuild {

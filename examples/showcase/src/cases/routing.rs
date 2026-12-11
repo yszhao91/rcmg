@@ -7,6 +7,7 @@ use super::{
     segment_distance, sobol, solids, spatial, structures,
 };
 use crate::model::Output;
+use super::{boolean_copy_array,boolean_precision};
 use serde_json::Value;
 pub fn run(id: &str, input: &Value) -> Result<Output, String> {
     match id {
@@ -148,6 +149,8 @@ pub fn run(id: &str, input: &Value) -> Result<Output, String> {
         "boolean-exact-cutters" => exact_boolean::run("cutters", input),
         "boolean-exact-cavity" => exact_boolean::run("cavity", input),
         "boolean-exact-cylinder" => exact_boolean::run("cylinder", input),
+        "boolean-copy-array" => boolean_copy_array::run(input),
+        "boolean-precision" => boolean_precision::run(input),
         _ => Err(format!("Unknown example: {id}")),
     }
 }

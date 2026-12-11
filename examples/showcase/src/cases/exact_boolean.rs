@@ -1,7 +1,7 @@
 //! 精确B-Rep布尔真实消费者；显示网格只是原精确结果的派生物。
-use super::modeling::snapshot::brep_feature_scene as brep_scene;
+use super::boolean_details;
 use crate::model::{Frame, Output, count, number};
-use rcmg_cad::api::{analysis::measurement::*, kernel::boolean::*, modeling::primitives::*};
+use rcmg_cad::api::{kernel::boolean::*, modeling::primitives::*};
 use rcmg_core::{Mat3, XYZ};
 use rcmg_topo::BRepTopology;
 use serde_json::{Value, json};
@@ -57,12 +57,7 @@ pub fn run(kind: &str, v: &Value) -> Result<Output, String> {
         ],
         _ => return Err("Unknown exact Boolean scenario".into()),
     };
-    let mut input_scene = brep_scene(&a)?;
-    for b in &tools {
-        let scene = brep_scene(b)?;
-        input_scene.lines.extend(scene.lines);
-        input_scene.triangles.extend(scene.triangles);
-    }
+    let input_scene = boolean_details::operands(&a, &tools)?;
     let mut frames = vec![Frame {
         title: "操作数 / Operands".into(),
         summary: json!({"target_solids":a.solids.len(),"tools":tools.len()}),
@@ -78,31 +73,7 @@ pub fn run(kind: &str, v: &Value) -> Result<Output, String> {
             ExactAnalyticBooleanPipelineOptions::default(),
         )
         .map_err(|e| format!("Exact Boolean step {}: {e:?}", i + 1))?;
-        let volume = if result.topology.solids.is_empty() {
-            0.
-        } else {
-            compute_exact_mass_properties(&result.topology, ExactMassPropertiesOptions::default())
-                .map_err(|e| format!("Boolean mass: {e:?}"))?
-                .volume
-        };
-        let receipt = json!({"strategy":format!("{:?}",result.strategy),"solids":result.topology.solids.len(),"shells":result.topology.shells.len(),"faces":result.topology.faces.len(),"edges":result.topology.edges.len(),"volume_m3":volume,"audit_present":result.audit.is_some(),"face_sources":result.face_sources.iter().map(|sources|sources.iter().map(|s|json!({"operand":format!("{:?}",s.operand),"face":s.face.0})).collect::<Vec<_>>()).collect::<Vec<_>>()});
-        let scene = brep_scene(&result.topology)?;
-        let mut receipt = receipt;
-        receipt["cylindrical_faces"] = json!(
-            result
-                .topology
-                .faces
-                .iter()
-                .filter(|face| matches!(face.surface, rcmg_topo::SurfaceGeometry::Cylinder(_)))
-                .count()
-        );
-        receipt["periodic_parameter_seams"] = json!(
-            scene
-                .lines
-                .iter()
-                .filter(|line| line.parameter_seam)
-                .count()
-        );
+        let (receipt, scene) = boolean_details::describe(&result)?;
         frames.push(Frame {
             title: format!("布尔步骤 {} / Boolean step {}", i + 1, i + 1),
             summary: receipt.clone(),
@@ -113,7 +84,7 @@ pub fn run(kind: &str, v: &Value) -> Result<Output, String> {
     }
     let scene = frames.last().ok_or("Missing Boolean result")?.scene.clone();
     Ok(Output {
-        summary: json!({"operation":v["operation"],"scenario":kind,"steps":receipts,"length_unit":"m","scope":"Original exact B-Rep dispatcher and audit; tessellation is display only. Face sources are per-step operand indices, not persistent App document identities."}),
+        summary: json!({"operation":v["operation"],"scenario":kind,"steps":receipts,"length_unit":"m","scope":"Original analytic B-Rep dispatcher and audit with f32 storage; mass uses boundary integration. Face sources are per-step operand indices, not persistent App document identities or exact arithmetic."}),
         scene,
         frames,
     })

@@ -3,7 +3,9 @@
 use crate::{ExactOrthogonalTransform, ExactOrthogonalTransformError};
 use alloc::boxed::Box;
 use rcmg_core::XYZ;
-use rcmg_topo::{CurveGeometry, SurfaceGeometry, SweepLaw};
+use rcmg_topo::{CurveGeometry, SurfaceGeometry};
+mod sweep;
+use sweep::{sweep_point, transform_sweep_law, transform_sweep_profile};
 
 /// 几何内核使用的统一“正交部分 + 正长度比例”表示。
 #[derive(Debug, Clone, Copy)]
@@ -35,6 +37,10 @@ impl ExactGeometryTransform {
     }
     pub(crate) const fn handedness(self) -> f32 {
         self.orthogonal.determinant()
+    }
+    /// 只有精确单位线性部分才可原样保留所有UV图；不能用近似阈值误认小旋转/缩放。
+    pub(crate) fn is_translation(self) -> bool {
+        self.scale == 1.0 && self.orthogonal.matrix() == [[1., 0., 0.], [0., 1., 0.], [0., 0., 1.]]
     }
     fn changes_length(self) -> bool {
         (self.scale - 1.0).abs() > 1.0e-6
@@ -271,30 +277,4 @@ pub(crate) fn transform_surface(
             )
         }
     })
-}
-fn transform_sweep_law(
-    law: &SweepLaw,
-    t: ExactGeometryTransform,
-) -> Result<SweepLaw, ExactOrthogonalTransformError> {
-    Ok(SweepLaw {
-        path: Box::new(transform_curve(law.path.as_ref(), t)?),
-        path_parameter_range: law.path_parameter_range,
-        initial_x_axis: t.direction(law.initial_x_axis),
-        twist_radians: law.twist_radians * t.handedness(),
-        start_scale: law.start_scale,
-        end_scale: law.end_scale,
-    })
-}
-fn transform_sweep_profile(
-    value: &CurveGeometry,
-    t: ExactGeometryTransform,
-) -> Result<CurveGeometry, ExactOrthogonalTransformError> {
-    let local = ExactOrthogonalTransform::new(
-        [[1.0, 0.0, 0.0], [0.0, t.handedness(), 0.0], [0.0, 0.0, 1.0]],
-        XYZ::new(0.0, 0.0, 0.0),
-    )?;
-    transform_curve(value, ExactGeometryTransform::new(local, t.scale))
-}
-fn sweep_point(v: XYZ<f32>, t: ExactGeometryTransform) -> XYZ<f32> {
-    XYZ::new(v.x * t.scale, v.y * t.scale * t.handedness(), v.z * t.scale)
 }

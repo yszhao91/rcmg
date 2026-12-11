@@ -4,6 +4,7 @@ extern crate alloc;
 
 use alloc::{
     collections::{BTreeMap, VecDeque},
+    format,
     string::String,
     vec,
     vec::Vec,
@@ -35,7 +36,7 @@ pub(crate) enum ConvexCellHealingError {
     InvalidTolerance,
     FaceSplit(PlanarSplitError),
     Sewing(ExactSewingError),
-    InvalidResultTopology,
+    InvalidResultTopology(String),
     ShellClassification(crate::ExactShellClassifierError),
     ShellAssembly(crate::ExactShellNestingError),
 }
@@ -46,8 +47,8 @@ impl fmt::Display for ConvexCellHealingError {
             Self::InvalidTolerance => formatter.write_str("凸单元修复容差必须是有限正数"),
             Self::FaceSplit(error) => write!(formatter, "凸单元公共界面分片失败: {error}"),
             Self::Sewing(error) => write!(formatter, "凸单元外边界缝合失败: {error}"),
-            Self::InvalidResultTopology => {
-                formatter.write_str("凸单元正则化结果未通过 B-Rep 拓扑验证")
+            Self::InvalidResultTopology(details) => {
+                write!(formatter, "凸单元正则化结果无效: {details}")
             }
             Self::ShellClassification(error) => {
                 write!(formatter, "凸单元边界壳包含分类失败: {error}")
@@ -135,16 +136,20 @@ pub(crate) fn heal_convex_cell_union(
             });
         }
         let origin = sewn.vertices[indices[0]];
-        let u = normalized(sewn.vertices[indices[1]] - origin);
-        let normal = polygon_normal(indices, &sewn.vertices);
-        let v = cross(normal, u);
+        let u = (sewn.vertices[indices[1]] - origin).normalize();
+        let normal = polygon_normal(indices, &sewn.vertices)?;
+        let v = normal.cross(u);
         let face_id = topology.add_face(
             SurfaceGeometry::Plane(PlaneSurface::new(origin, u, v)),
             loop_id,
         );
         topology.faces[face_id.0].orientation = FaceOrientation::Forward;
         crate::populate_planar_face_pcurves(&mut topology, face_id, origin, u, v, tolerance)
-            .map_err(|_| ConvexCellHealingError::InvalidResultTopology)?;
+            .map_err(|error| {
+                ConvexCellHealingError::InvalidResultTopology(format!(
+                    "面 {face_id:?} 参数曲线: {error}"
+                ))
+            })?;
         faces.push(face_id);
         debug_assert_eq!(face_index + 1, faces.len());
     }
@@ -155,7 +160,7 @@ pub(crate) fn heal_convex_cell_union(
     shell_assembly::assemble(&mut topology)?;
     topology
         .validate()
-        .map_err(|_| ConvexCellHealingError::InvalidResultTopology)?;
+        .map_err(|error| ConvexCellHealingError::InvalidResultTopology(format!("{error:?}")))?;
     Ok(HealedConvexCellBrep {
         topology,
         face_sources: sewn.face_sources,
@@ -200,7 +205,7 @@ fn has_material_across_face(
             return false;
         }
         if distance >= -tolerance {
-            let directional = dot(face.boundary.plane.normal, direction);
+            let directional = face.boundary.plane.normal.dot(direction);
             if directional >= -tolerance {
                 return false;
             }
@@ -247,32 +252,35 @@ fn polygon_center(vertices: &[XYZ<f32>]) -> XYZ<f32> {
         / vertices.len() as f32
 }
 
-fn polygon_normal(indices: &[usize], vertices: &[XYZ<f32>]) -> XYZ<f32> {
+fn polygon_normal(
+    indices: &[usize],
+    vertices: &[XYZ<f32>],
+) -> Result<XYZ<f32>, ConvexCellHealingError> {
     let origin = vertices[indices[0]];
     for index in 1..indices.len() - 1 {
-        let normal = cross(
-            vertices[indices[index]] - origin,
-            vertices[indices[index + 1]] - origin,
-        );
-        if dot(normal, normal) > f32::EPSILON {
-            return normalized(normal);
+        // 面积的四次方不能与无量纲机器epsilon比较；直接消费Geometry的认证原点法向。
+        if let Some(normal) = rcmg_geometry::triangle_unit_normal_f32([
+            origin,
+            vertices[indices[index]],
+            vertices[indices[index + 1]],
+        ])
+        .map_err(|error| {
+            ConvexCellHealingError::InvalidResultTopology(format!("面法向: {error}"))
+        })? {
+            let narrow = XYZ::new(normal.x as f32, normal.y as f32, normal.z as f32);
+            if [normal.x, normal.y, normal.z]
+                .into_iter()
+                .zip([narrow.x, narrow.y, narrow.z])
+                .any(|(wide, value)| !value.is_finite() || (wide != 0. && value == 0.))
+            {
+                return Err(ConvexCellHealingError::InvalidResultTopology(
+                    "面法向不能表示为当前f32平面".into(),
+                ));
+            }
+            return Ok(narrow);
         }
     }
-    XYZ::new(0.0, 0.0, 1.0)
-}
-
-fn normalized(value: XYZ<f32>) -> XYZ<f32> {
-    value / dot(value, value).sqrt()
-}
-
-fn dot(a: XYZ<f32>, b: XYZ<f32>) -> f32 {
-    a.x * b.x + a.y * b.y + a.z * b.z
-}
-
-fn cross(a: XYZ<f32>, b: XYZ<f32>) -> XYZ<f32> {
-    XYZ::new(
-        a.y * b.z - a.z * b.y,
-        a.z * b.x - a.x * b.z,
-        a.x * b.y - a.y * b.x,
-    )
+    Err(ConvexCellHealingError::InvalidResultTopology(
+        "边界面严格共线，不能伪造Z法向".into(),
+    ))
 }

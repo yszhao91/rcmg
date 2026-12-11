@@ -74,3 +74,11 @@ test('同案例尺寸和平移变化保持原显示标尺，不能被重新归�
  assert.deepEqual(display(changed[1]),[2,1,0]);assert.deepEqual(display(changed[2]),[.5,0,0]);
  assert.deepEqual(displayCoordinates(changed)(changed[1]),[1,.5,0]);
 });
+
+test('大点集及跨指数参考框不超过JS实参数量上限',()=>{
+ const points=Array.from({length:160000},(_,i)=>[i,0,i%2]);
+ const before=points[159999].slice(),project=displayCoordinates(points);
+ assert.deepEqual(project(points[159999]),[1,0,1/159999]);assert.deepEqual(points[159999],before);
+ const wide=Array.from({length:160000},(_,i)=>[i%2?1e308:-1e308,0,0]);
+ const scaled=displayCoordinates(wide);assert.deepEqual(scaled(wide[0]),[0,0,0]);assert.deepEqual(scaled(wide[1]),[1,0,0]);
+});

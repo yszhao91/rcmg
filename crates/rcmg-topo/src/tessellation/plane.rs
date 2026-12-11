@@ -51,20 +51,19 @@ pub(super) fn tessellate_with_boundary_and_sources<P: PolygonBoundaryPolicy, E>(
         .map(|ring| project_ring(ring, surface, work))
         .collect::<Result<Vec<_>, _>>()?;
     drop(projection_trace);
-    // 严格Line直接按同一原Loop的离散方向对齐；不以大chord容差猜相邻平行边。
-    let reversed = if P::CERTIFIED_F32 {
+    // 所有Plane按同一原Loop的UV采样绕序对齐；弦高不能充当相邻边的身份容差。
+    // Metric仍是采样边界，不因此获得原曲线/严格Line资格；这里只认证这份采样多边形的方向。
+    let reversed = {
         work::charge(work, Some(face.id), outer.len())?;
         let sign = rcmg_geometry::oriented_line_area_exact_f32(
             (0..outer.len()).map(|at| (outer[at].uv, outer[(at + 1) % outer.len()].uv)),
         )
-        .map_err(|_| TessellationError::InvalidTrim("严格Line边界方向无法认证"))?
+        .map_err(|_| TessellationError::InvalidTrim("平面采样边界方向无法认证"))?
         .sign();
         if sign == 0 {
-            return Err(TessellationError::InvalidTrim("严格Line边界面积为零").into());
+            return Err(TessellationError::InvalidTrim("平面采样边界面积为零").into());
         }
         sign < 0
-    } else {
-        false
     };
     let polygon_trace = rcmg_core::diagnostics::stage("topo-plane-polygon");
     let mut triangles = polygon::triangulate_with_sources::<P, E>(outer, holes, work)?;
