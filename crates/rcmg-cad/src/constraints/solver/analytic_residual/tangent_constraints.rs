@@ -20,7 +20,7 @@ pub(super) fn one<S: DifferentiableScalar>(
             let (b, rb) = view.circle(*circle_b)?;
             let target = match mode {
                 TangentMode::External => ra + rb,
-                TangentMode::Internal => (ra - rb).abs(),
+                TangentMode::Internal => (ra - rb).abs_value(),
             };
             scalar(distance(a, b) - target)
         }
@@ -64,7 +64,7 @@ pub(super) fn one<S: DifferentiableScalar>(
             let rb = distance(cb.clone(), view.point(*rim_b)?);
             let target = match mode {
                 TangentMode::External => ra + rb,
-                TangentMode::Internal => (ra - rb).abs(),
+                TangentMode::Internal => (ra - rb).abs_value(),
             };
             scalar(distance(ca, cb) - target)
         }

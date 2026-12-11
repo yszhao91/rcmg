@@ -81,6 +81,8 @@ fn main() -> Result<(), String> {
 
 Coordinates and absolute length tolerance must share a unit; squared distance uses its square, and angles use radians. The library does not infer metres or millimetres. Generic APIs preserve the selected `f32`/`f64` type; this does not establish equivalent precision throughout every CAD author, storage and automatic-differentiation path.
 
+The same `ParametricCurve<T>` / `Curve<T>` supports primitive f32/f64 and forward AD, including analytic jets, controls and fallible fixed-rule length. `rcmg-traits` owns the shared scalar contract. CAD projects variables into those owners while retaining f32 author storage. See the [curve contract and migration](crates/rcmg-curve/PARAMETRIC_CONTRACT.md); exact f64 editing, branch differentiability and all-scale accuracy remain separate boundaries.
+
 Commit your application's `Cargo.lock`. When combining with `xor-render`/`xor-ui`, use their validated complete `rev` consistently for all `rcmg-*` dependencies to avoid distinct public type identities. The root defaults to `full`; selective features and optional FFT are documented in [Cargo.toml](Cargo.toml) and the [integration guide](docs/WEB_AND_RUST_USAGE.md).
 
 ## npm

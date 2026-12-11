@@ -23,7 +23,7 @@ pub(super) fn one<S: DifferentiableScalar>(
         }
         Constraint::ArcLength { arc, length } => {
             let (radius, start, end) = view.arc(*arc)?;
-            scalar(radius * (end - start).abs() - constant(*length))
+            scalar(radius * (end - start).abs_value() - constant(*length))
         }
         Constraint::LockCoordinate {
             entity,

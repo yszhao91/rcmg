@@ -1,7 +1,7 @@
 //! 路径阵列只组合原站位与四元数内核；局部+X为种子前进轴，最小转角定姿态。
 use super::{PathPatternParams, PatternError};
 use alloc::vec::Vec;
-use rcmg_core::{FloatScalar, Quat, XYZ, reduction::norm};
+use rcmg_core::{Quat, XYZ, reduction::norm};
 use rcmg_curve::{PolylinePath, PolylinePathLimits, PolylineVertexSide};
 
 /// 沿米制折线均匀放置顶点；align_to_path将种子局部+X轴对齐当前入段切向。
@@ -71,7 +71,10 @@ fn align_x(tangent: XYZ<f32>) -> Quat<f32> {
     let axis = XYZ::new(1., 0., 0.).cross(tangent);
     let length = norm([axis.x, axis.y, axis.z].into_iter());
     if length > 0. {
-        Quat::from_axis_angle(axis / length, FloatScalar::atan2(length, tangent.x))
+        Quat::from_axis_angle(
+            axis / length,
+            rcmg_traits::DifferentiableScalar::atan2(length, tangent.x),
+        )
     } else if tangent.x < 0. {
         Quat::from_rotation_y(core::f32::consts::PI)
     } else {

@@ -27,7 +27,7 @@ fn large_world_keeps_small_features_without_f32_roundtrip() {
         sample_curve(generic, 3)[2],
         curve.control_point(CurveControl::End).unwrap()
     );
-    close(curve.length(), 0.125 * 5.0_f64.sqrt(), 3e-15);
+    close(curve.length().unwrap(), 0.125 * 5.0_f64.sqrt(), 3e-15);
 }
 
 #[test]
@@ -45,7 +45,11 @@ fn tiny_and_large_circles_preserve_radius_and_native_angle() {
         close(jet.first.x, -radius, 3e-15);
         close(jet.second.y, -radius, 3e-15);
         close(Curve::tangent(&curve, 0.0).y, 1.0, 3e-15);
-        close(curve.length(), core::f64::consts::TAU * radius, 4e-15);
+        close(
+            curve.length().unwrap(),
+            core::f64::consts::TAU * radius,
+            4e-15,
+        );
     }
 }
 

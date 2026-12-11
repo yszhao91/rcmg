@@ -43,10 +43,14 @@ pub fn run(kind: &str, v: &Value) -> Result<Output, String> {
         "any" => TangentAlignment::Any,
         _ => return Err("Unknown tangent alignment".into()),
     };
-    let f = points::build(kind, s, j, side)
-        .or_else(|| lines::build(kind, s, j, angle, branch))
-        .or_else(|| circles::build(kind, s, j, mode))
-        .or_else(|| arcs::build(kind, s, j, angle, branch));
+    let f = if kind == "CurveLength" {
+        Some(super::length_fixture::build(v, s, j)?)
+    } else {
+        points::build(kind, s, j, side)
+            .or_else(|| lines::build(kind, s, j, angle, branch))
+            .or_else(|| circles::build(kind, s, j, mode))
+            .or_else(|| arcs::build(kind, s, j, angle, branch))
+    };
     let f = match f {
         Some(f) => f,
         None => curves::build(
@@ -193,6 +197,7 @@ pub(super) fn solve_fixture(
         "before_parameters":f.entities.iter().map(|e|e.to_params()).collect::<Vec<_>>(),"after_parameters":after.iter().map(|e|e.to_params()).collect::<Vec<_>>(),
         "constraint_types":f.constraints.iter().map(|c|c.kind_name()).collect::<Vec<_>>(),"scope":"Native parameter DOF; one finite input is not proof of global solver completeness"});
     let mut summary = summary;
+    super::length_fixture::append(&mut summary, &f.entities, &after, &f.constraints);
     super::derivative_diagnostics::append(&mut summary, &result);
     summary["fixed_entities"] = json!(f.fixed.iter().map(|id| id.0).collect::<Vec<_>>());
     summary["solve_scope"] = json!(if v.get("drag_target").is_some() {

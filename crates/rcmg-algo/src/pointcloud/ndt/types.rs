@@ -82,7 +82,7 @@ impl Default for NdtOptions {
 /// 模型得分，不是点到点距离或配准正确性的证明。
 #[derive(Debug, Clone, Copy)]
 pub struct NdtScore {
-    /// 每来源点 27 邻格的高斯响应之和的均值，范围 [0,27]，越大越好。
+    /// 每来源点 27 邻格的高斯响应之和的均值，范围 `[0,27]`，越大越好。
     pub mean_response: f64,
     /// 邻格内至少存在一个有效分布的来源点数；不等于内点认证。
     pub matched_points: usize,

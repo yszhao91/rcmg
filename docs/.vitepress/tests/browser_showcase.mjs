@@ -1,3 +1,4 @@
+import {assertCurveAD} from '../../../examples/showcase/curve-ad-oracle.mjs';
 import {assertParametricNative} from '../../../examples/showcase/parametric-oracle.mjs';
 import {assertMidpoint} from '../../../examples/showcase/midpoint-oracle.mjs';
 import {selectExample,choosePreset,presetOptions} from './browser_select.mjs';
@@ -63,6 +64,7 @@ export async function checkShowcase({ page, url, catalog, run, returned, pixels,
         assert.deepEqual(actual, receipt.output, `${entry.id}: copied JS must match the page result`);
         if(entry.runtime?.case_id==='analytic-precision')assertAnalyticPrecision(actual,receipt.input);
         if(entry.runtime?.case_id==='parametric-native')assertParametricNative(actual,receipt.input);
+        if(['curve-differentiation','constraint-curve-length'].includes(entry.runtime?.case_id))assertCurveAD(actual,receipt.input,entry.runtime.case_id);
         if(entry.runtime?.case_id==='interval-midpoint')assertMidpoint(actual,receipt.input);
         if(entry.runtime?.case_id==='inner-boundary-assignment') {
           const summary=actual.summary;
@@ -171,6 +173,7 @@ export async function checkShowcase({ page, url, catalog, run, returned, pixels,
         assert.deepEqual(first.output,replay.output,`${entry.id}/${seed}: output replay`);
         if(entry.runtime?.case_id==='analytic-precision')assertAnalyticPrecision(replay.output,replay.input);
         if(entry.runtime?.case_id==='parametric-native')assertParametricNative(replay.output,replay.input);
+        if(['curve-differentiation','constraint-curve-length'].includes(entry.runtime?.case_id))assertCurveAD(replay.output,replay.input,entry.runtime.case_id);
         generated.add(JSON.stringify(first.input)); records.push({id:entry.id,seed,input:first.input,output:first.output});
       }
       assert.ok(generated.size > 1,`${entry.id}: generated inputs must vary`);
@@ -184,6 +187,7 @@ export async function checkShowcase({ page, url, catalog, run, returned, pixels,
       assert.deepEqual(actual,fresh.output,`${entry.id}: random input copied JS`);
       if(entry.runtime?.case_id==='analytic-precision')assertAnalyticPrecision(actual,fresh.input);
       if(entry.runtime?.case_id==='parametric-native')assertParametricNative(actual,fresh.input);
+        if(['curve-differentiation','constraint-curve-length'].includes(entry.runtime?.case_id))assertCurveAD(actual,fresh.input,entry.runtime.case_id);
       await lab.locator('.rcmg-code-language select').selectOption('ts');
       await lab.getByRole('button',{name:'复制 / Copy',exact:true}).click();
       const ts = await page.evaluate(()=>navigator.clipboard.readText());

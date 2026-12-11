@@ -6,66 +6,6 @@ impl FloatScalar for f64 {
     const EPSILON: Self = f64::EPSILON;
 
     #[inline]
-    fn sinh(self) -> Self {
-        #[cfg(feature = "std")]
-        {
-            f64::sinh(self)
-        }
-        #[cfg(not(feature = "std"))]
-        {
-            libm::sinh(self)
-        }
-    }
-
-    #[inline]
-    fn cosh(self) -> Self {
-        #[cfg(feature = "std")]
-        {
-            f64::cosh(self)
-        }
-        #[cfg(not(feature = "std"))]
-        {
-            libm::cosh(self)
-        }
-    }
-
-    #[inline]
-    fn sqrt(self) -> Self {
-        #[cfg(feature = "std")]
-        {
-            f64::sqrt(self)
-        }
-        #[cfg(not(feature = "std"))]
-        {
-            libm::sqrt(self)
-        }
-    }
-
-    #[inline]
-    fn sin(self) -> Self {
-        #[cfg(feature = "std")]
-        {
-            f64::sin(self)
-        }
-        #[cfg(not(feature = "std"))]
-        {
-            libm::sin(self)
-        }
-    }
-
-    #[inline]
-    fn cos(self) -> Self {
-        #[cfg(feature = "std")]
-        {
-            f64::cos(self)
-        }
-        #[cfg(not(feature = "std"))]
-        {
-            libm::cos(self)
-        }
-    }
-
-    #[inline]
     fn sin_cos(self) -> (Self, Self) {
         #[cfg(feature = "std")]
         {
@@ -122,18 +62,6 @@ impl FloatScalar for f64 {
         #[cfg(not(feature = "std"))]
         {
             libm::atan(self)
-        }
-    }
-
-    #[inline]
-    fn atan2(self, other: Self) -> Self {
-        #[cfg(feature = "std")]
-        {
-            f64::atan2(self, other)
-        }
-        #[cfg(not(feature = "std"))]
-        {
-            libm::atan2(self, other)
         }
     }
 

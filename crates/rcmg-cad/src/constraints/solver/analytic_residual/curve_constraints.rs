@@ -3,7 +3,7 @@ use core::ops::{Add, Mul, Sub};
 use rcmg_core::XYZ;
 
 use alloc::vec::Vec;
-use rcmg_calculus::DifferentiableScalar;
+use rcmg_traits::DifferentiableScalar;
 
 use super::{
     curve,

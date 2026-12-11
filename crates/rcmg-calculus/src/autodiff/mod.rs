@@ -14,7 +14,6 @@ pub use jacobian::{
     AutoDiffError, AutoDiffEvaluation, AutoDiffEvaluationError, evaluate_gradient,
     evaluate_value_and_jacobian, try_evaluate_value_and_jacobian,
 };
-pub use scalar::DifferentiableScalar;
 pub use second_order::SecondOrderDual64;
 pub use second_order_eval::{
     SecondOrderAutoDiffEvaluation, evaluate_value_jacobian_hessians,

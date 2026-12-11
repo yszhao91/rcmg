@@ -1,6 +1,10 @@
 //! 实际CAD冻结节点投影复用公共局部基；解析oracle覆盖二阶与端点。
-use super::*;
+extern crate alloc;
+use alloc::vec::Vec;
 use rcmg_calculus::{SecondOrderDual64, evaluate_value_jacobian_hessians};
+use rcmg_core::XYZ;
+use rcmg_curve::nurbs::{FrozenNurbsView, NurbsProjectionError};
+use rcmg_traits::DifferentiableScalar;
 
 fn close(a: f64, b: f64) {
     assert!((a - b).abs() <= 2.0e-12 * (1.0 + b.abs()), "{a} != {b}");
@@ -174,15 +178,13 @@ fn sample<S: DifferentiableScalar>(
     weights: &[f32],
     t: S,
 ) -> XYZ<S> {
-    spline::rational_bspline(
-        degree,
-        points.len(),
-        |index| Ok(points[index].clone()),
-        knots,
-        weights,
-        t,
-    )
-    .unwrap()
+    FrozenNurbsView::new(points.len(), degree, knots, weights, false)
+        .unwrap()
+        .jet_with(t, usize::MAX, |i| {
+            Ok::<_, core::convert::Infallible>(points[i].clone())
+        })
+        .unwrap()
+        .point
 }
 
 #[test]
@@ -195,31 +197,34 @@ fn actual_projection_reads_only_active_controls_and_preserves_lookup_errors() {
         .collect::<Vec<_>>();
     let weights = alloc::vec![1.0;count];
     let reads = Cell::new(0);
-    let out = spline::rational_bspline(
-        degree,
-        count,
-        |index| {
+    let view = FrozenNurbsView::new(count, degree, &knots, &weights, false).unwrap();
+    let out = view
+        .jet_with(2048.25f64, usize::MAX, |index| {
             reads.set(reads.get() + 1);
-            Ok(XYZ::new(index as f64, 0.0, 0.0))
-        },
-        &knots,
-        &weights,
-        2048.25,
-    )
-    .unwrap();
-    close(out.x, 2046.25);
+            Ok::<_, core::convert::Infallible>(XYZ::new(index as f64, 0.0, 0.0))
+        })
+        .unwrap();
+    close(out.point.x, 2046.25);
     assert_eq!(reads.get(), degree + 1);
-    let error = spline::rational_bspline(
-        degree,
-        count,
-        |_| Err(ConstraintError::InvalidInput("test projection refused")),
-        &knots,
-        &weights,
-        2048.25f64,
-    )
-    .unwrap_err();
+    let error = view
+        .jet_with(2048.25f64, usize::MAX, |_| {
+            Err::<XYZ<f64>, _>("test projection refused")
+        })
+        .unwrap_err();
     assert!(matches!(
         error,
-        ConstraintError::InvalidInput("test projection refused")
+        NurbsProjectionError::Source {
+            error: "test projection refused",
+            ..
+        }
     ));
+    let before = reads.get();
+    let error = view
+        .jet_with(2048.25f64, 0, |_| {
+            reads.set(reads.get() + 1);
+            Ok::<_, core::convert::Infallible>(XYZ::new(0.0, 0.0, 0.0))
+        })
+        .unwrap_err();
+    assert!(matches!(error, NurbsProjectionError::WorkBudget));
+    assert_eq!(reads.get(), before);
 }

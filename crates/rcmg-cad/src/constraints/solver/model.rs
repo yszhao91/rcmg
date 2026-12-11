@@ -4,12 +4,12 @@ use alloc::vec::Vec;
 use rcmg_optim::least_squares::{LeastSquaresMethod, TerminationReason};
 use rcmg_optim::solver_policy::{SolveIntent, SolverSelectionReason};
 
+use super::super::types::{Constraint, EntityId, GeometricEntity};
 use super::diagnostics::{
     ConstraintResidual, DOFAnalysis, HessianDiagnostic, JacobianDiagnostic, RegionDiagnostic,
 };
 use super::graph::ConstraintGraph;
 use super::guidance::TransientGoalResidual;
-use super::super::types::{Constraint, EntityId, GeometricEntity};
 
 /// 默认无量纲硬约束可行性容差。
 ///
@@ -141,6 +141,12 @@ pub struct SolveResult {
 /// 求解错误。
 #[derive(Debug, Clone)]
 pub enum ConstraintError {
+    /// Curve Owner拒绝冻结系数布局，保留原失败分类。
+    CurveLayout(rcmg_curve::nurbs::NurbsLayoutError),
+    /// Curve Owner投影失败；源回调错误已还原，不产生递归错误数据。
+    CurveProjection(rcmg_curve::nurbs::NurbsProjectionError<core::convert::Infallible>),
+    /// Calculus Owner拒绝弧长求积；回调错误另按原ConstraintError传播。
+    CurveIntegration(rcmg_calculus::integrate::IntegrationError<core::convert::Infallible>),
     /// 输入缺失或维度错误。
     InvalidInput(&'static str),
     /// 约束引用不存在的实体。
@@ -164,16 +170,27 @@ pub struct ConstraintSolver {
 }
 
 impl Default for ConstraintSolver {
-    fn default() -> Self { Self::new() }
+    fn default() -> Self {
+        Self::new()
+    }
 }
 
 impl ConstraintSolver {
     /// 创建空求解器。
     pub fn new() -> Self {
-        Self { entities: Vec::new(), constraints: Vec::new(), fixed_entity_ids: Vec::new(), params: SolverParams::default(), graph: ConstraintGraph::new() }
+        Self {
+            entities: Vec::new(),
+            constraints: Vec::new(),
+            fixed_entity_ids: Vec::new(),
+            params: SolverParams::default(),
+            graph: ConstraintGraph::new(),
+        }
     }
     /// 覆盖统一求解配置。
-    pub fn with_params(mut self, params: SolverParams) -> Self { self.params = params; self }
+    pub fn with_params(mut self, params: SolverParams) -> Self {
+        self.params = params;
+        self
+    }
     /// 添加实体并返回稳定索引。
     pub fn add_entity(&mut self, entity: GeometricEntity) -> EntityId {
         let id = EntityId(self.entities.len());
@@ -182,19 +199,29 @@ impl ConstraintSolver {
         id
     }
     /// 当前实体数量。
-    pub fn entity_count(&self) -> usize { self.entities.len() }
+    pub fn entity_count(&self) -> usize {
+        self.entities.len()
+    }
     /// 当前约束数量。
-    pub fn constraint_count(&self) -> usize { self.constraints.len() }
+    pub fn constraint_count(&self) -> usize {
+        self.constraints.len()
+    }
     /// 读取求解后的实体。
-    pub fn get_entity(&self, id: EntityId) -> Option<&GeometricEntity> { self.entities.get(id.0) }
+    pub fn get_entity(&self, id: EntityId) -> Option<&GeometricEntity> {
+        self.entities.get(id.0)
+    }
     /// 固定实体的全部参数。
     pub fn fix_entity(&mut self, id: EntityId) {
-        if id.0 < self.entities.len() && !self.fixed_entity_ids.contains(&id) { self.fixed_entity_ids.push(id); }
+        if id.0 < self.entities.len() && !self.fixed_entity_ids.contains(&id) {
+            self.fixed_entity_ids.push(id);
+        }
     }
     /// 校验实体引用后添加约束。
     pub fn add_constraint(&mut self, constraint: Constraint) -> Result<(), ConstraintError> {
         for id in constraint.entity_ids() {
-            if id.0 >= self.entities.len() { return Err(ConstraintError::InvalidEntity(id)); }
+            if id.0 >= self.entities.len() {
+                return Err(ConstraintError::InvalidEntity(id));
+            }
         }
         if let Some(message) = constraint.validation_error(&self.entities) {
             return Err(ConstraintError::InvalidConstraint(message));

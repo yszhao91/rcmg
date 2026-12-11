@@ -7,7 +7,9 @@ use rcmg_core::{FloatScalar, XYZ};
 
 mod adapters;
 mod curve;
+mod fixed_length;
 pub use curve::Curve;
+pub use fixed_length::fixed_curve_length_with;
 #[cfg(test)]
 mod tests;
 

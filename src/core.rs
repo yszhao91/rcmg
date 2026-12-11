@@ -7,7 +7,7 @@ pub use rcmg_core::{
 pub use rcmg_traits::{BoundingVolume, Matrix, SquareMatrix, Topology, VectorSpace};
 
 #[doc(inline)]
-pub use rcmg_traits::FloatConstants;
+pub use rcmg_traits::{DifferentiableScalar, FloatConstants};
 
 /// Owner的通用范数、补偿归约和在线均值；不再在门面复制实现或状态。
 #[doc(inline)]

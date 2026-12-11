@@ -62,6 +62,7 @@ pub use arc::{CircleArc, EllipseArc};
 pub use bezier::{CubicBezier, QuadraticBezier};
 pub use bspline::BSpline;
 pub use control::CurveControl;
+pub use fillet::fillet_polyline;
 pub use fitting::{
     FitError, FitResult, fit_approximation, fit_bezier_least_squares, fit_interpolation,
 };
@@ -73,13 +74,12 @@ pub use intersection::{
 };
 pub use involute::{Involute, InvoluteError};
 pub use jet::CurveJet;
-pub use fillet::fillet_polyline;
-pub use nurbs::NurbsCurve;
+pub use nurbs::{FrozenNurbsView, NurbsCurve, NurbsLayoutError, NurbsProjectionError};
 pub use offset::{
     OffsetCurve, OffsetDirection, OffsetError, OffsetOptions, OffsetSampling, sample_offset_curve,
 };
 pub use operations::{
-    Curve, adaptive_subdivide, curve_length, intersect_curves,
+    Curve, adaptive_subdivide, curve_length, fixed_curve_length_with, intersect_curves,
     project_point_to_curve, sample_curve,
 };
 pub use polyline::{

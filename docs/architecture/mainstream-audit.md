@@ -9,8 +9,7 @@
 | 源码状态 | 检查项 | 含义 |
 | --- | ---: | --- |
 | 实现存在 / implemented | 37 | 实现正文及入口存在，仅限本行合同，不等于生产/性能已达标 |
-| 部分/有缺口 / partial | 39 | 有实现，但合同/完整度/效率/唯一Owner或验证有明确缺口 |
-| 冻结候选 / candidate | 1 | 冻结的未验收候选，不是可用能力或已交付 |
+| 部分/有缺口 / partial | 40 | 有实现，但合同/完整度/效率/唯一Owner或验证有明确缺口 |
 | 未定位公共实现 / not_located | 32 | 在所审Owner导出/源码及多名称检索中未定位公共实现；不把依赖能力/注释当实现 |
 
 审计基线不重跑全库。后续实现仅按各条目的实际证据更新，相关示例关系不是逐算法覆盖。
@@ -37,8 +36,8 @@ python tools/mainstream_audit.py --check
 
 ## P0：先纠正已知错误与误导接口
 
-- **N11 数值积分与误差/预算终止**：原自适应/固定规则已有限公开验收，固定成功不提供误差证书；既有采样积分现按Calculus唯一Owner收口，删除隐式LCG和Stats重复正文，原生合同/严格检查通过，MC本节点同源WASM/两独立演示本地通过，公开固定发行待验；生产性能/完整积分框架仍开放。
-- **B03 旧Euler删除/合并真实修改**：派生BRep的三处假成功已替换为真实有界原子删除/合并，构造和拆边同步关联、外环/孔环；显式错误、完整稠密映射和孔Euler特征。精确作者BRepTopology仍独立，旧Shell/Solid测度精度等未随此完成。
+- **N11 数值积分与误差/预算终止**：原自适应/固定规则已有限公开验收，固定成功不提供误差证书；既有采样积分现按Calculus唯一Owner收口，删除隐式LCG和Stats重复正文，原生合同/严格检查通过，MC本节点同源WASM/两独立演示本地通过，公开固定6f5fe3e4三CI/Pages有限通过；生产性能/完整积分框架仍开放。
+- **B03 旧Euler删除/合并真实修改**：派生BRep的三处假成功已替换为真实有界原子删除/合并，构造和拆边同步关联、外环/孔环；显式错误、完整稠密映射和孔Euler特征。精确作者BRepTopology仍独立，Euler节点未签收测度；测度由本次独立节点验证。 派生Shell/Solid测度现直接使用Mesh唯一面积/完整体积矩：凹形、孔、空腔、非对角惯性、非法输入与预算已本地回归；无自交及合法壳嵌套仍为调用方前置条件，不是空间认证。 原派生验证器的坏引用/夹点/同向共边假成功已由同一原关联实现纠正并本地有限验收；不增加整实体几何合法性认证。
 - **P04 真实Sobol低差异序列**：真实二维32位Sobol与数字XOR移位、f64输出和明确耗尽已公开有限签收；同目录新增Halton/Hammersley与数字反转，Game旧正文移除，新采样候选仍待公开验收。非Owen扰乱，非任意维质量承诺。
 - **S01 GJK/EPA/SAT与支撑映射**：GJK固定32轮假无交已替换为米制容差/显式预算三态；静态四点工作集复用Core范数、Geometry最近点及认证符号。内置f32作者/f64相对工作，EPA种子/终止、原生f64形状/严格距离证书及性能仍另验；整族保持partial。
 - **S08 局部NDT/ICP与定位姿态应用**：旧返回初值占位已删除；Algo唯一ICP和真实高斯NDT复用Spatial/SVD/Optim，Autonomous只保最小配置适配及完整刚体Pose/里程计。局部解、27邻格分段目标、有限输入；全局SLAM/生产性能/正式绑定未完成。
@@ -61,12 +60,12 @@ P0是下阶段算法修复顺序，本轮不靠修掉少量错误冒充全面补
 | N06 · `rcmg-scalar` | [多项式求根与根隔离](../../crates/rcmg-scalar/src/polynomial) | 部分/有缺口 | P2 · 已有多项式/认证入口；任意代数曲面系统和精确构造未形成同一完备内核 |
 | N07 · `rcmg-calculus` | [可失败有限差分与方向导数](../../crates/rcmg-calculus/src/finite_difference.rs) | 实现存在 | P1 · 可表示步长、错误和报告已有；不能当解析AD |
 | N08 · `rcmg-calculus` | [稀疏前向一/二阶自动微分](../../crates/rcmg-calculus/src/autodiff) | 实现存在 | P1 · Dual、Jacobian、Hessian真实存在；可微原语范围与奇点分别检查 |
-| N09 · `rcmg-traits` | [共用普通浮点/AD接口](../../crates/rcmg-traits/src/lib.rs) | 冻结候选 | P1 · 接口已实现，583项与CAD910/七库strict通过；宿主/WASM/320行保真仍待验，源码冻结 |
+| N09 · `rcmg-traits` | [共用普通浮点/AD接口](../../crates/rcmg-traits/src/num/differentiable.rs) | 部分/有缺口 | P1 · 共同实数合同归Traits，Core/Curve/Calculus直接共用；十族Curve实际AD、解析Jet与CAD批量变量投影已实现并本地签收，修正1m长度约束和商法则范围反例。公开发行待验；不等于完整f64 CAD作者/精确编辑、反向AD或全尺度精度完成。 |
 | N10 · `rcmg-calculus` | [反向AD、tape与着色压缩](../../crates/rcmg-calculus/src/lib.rs) | 未定位公共实现 | P3 · 公开文档明确无反向tape；不是已有前向AD的同义词 |
-| N11 · `rcmg-calculus` | [数值积分与误差/预算终止](../../crates/rcmg-calculus/src/integrate/adaptive.rs) | 部分/有缺口 | P0 · 原自适应/固定规则已有限公开验收，固定成功不提供误差证书；既有采样积分现按Calculus唯一Owner收口，删除隐式LCG和Stats重复正文，原生合同/严格检查通过，MC本节点同源WASM/两独立演示本地通过，公开固定发行待验；生产性能/完整积分框架仍开放。 |
+| N11 · `rcmg-calculus` | [数值积分与误差/预算终止](../../crates/rcmg-calculus/src/integrate/adaptive.rs) | 部分/有缺口 | P0 · 原自适应/固定规则已有限公开验收，固定成功不提供误差证书；既有采样积分现按Calculus唯一Owner收口，删除隐式LCG和Stats重复正文，原生合同/严格检查通过，MC本节点同源WASM/两独立演示本地通过，公开固定6f5fe3e4三CI/Pages有限通过；生产性能/完整积分框架仍开放。 |
 | N12 · `rcmg-calculus` | [ODE事件与BDF DAE](../../crates/rcmg-calculus/src/ode) | 实现存在 | P2 · 自适应RK45/事件及BDF有状态报告；不等于通用FEM/PDE场求解器 |
 | N13 · `rcmg-calculus` | [频域FFT与复数规范数据](../../crates/rcmg-calculus/src/fourier.rs) | 实现存在 | P2 · FFT可选后端RustFFT与原Complex已归集；专用Web绑定/演示待补 |
-| N14 · `rcmg-stats` | [概率分布、统计与采样](../../crates/rcmg-stats/src/lib.rs) | 部分/有缺口 | P2 · Normal/Uniform/Poisson与重要性估计仍有独立输入/数值缺口；Sobol/Halton/Hammersley已归集。原圆比例估计现原生f32/f64、XY/预算/取消/Result，积分移至Calculus，原生合同通过但本MC同源WASM/两独立演示本地通过，公开节点待验；不宣称多元统计/估计框架完整。 |
+| N14 · `rcmg-stats` | [概率分布、统计与采样](../../crates/rcmg-stats/src/lib.rs) | 部分/有缺口 | P2 · Normal/Uniform/Poisson与重要性估计仍有独立输入/数值缺口；Sobol/Halton/Hammersley已归集。原圆比例估计现原生f32/f64、XY/预算/取消/Result，积分移至Calculus，原生合同通过但本MC同源WASM/两独立演示本地通过，公开6f5fe3e4三CI/Pages有限通过；不宣称多元统计/估计框架完整。 |
 | N15 · `rcmg-optim` | [局部非线性优化与约束最小二乘](../../crates/rcmg-optim/src/least_squares) | 实现存在 | P1 · LM/Newton/信赖域等原核已有；全局最优不属于其保证 |
 | N16 · `rcmg-optim` | [通用LP/MILP与全局优化](../../crates/rcmg-optim/src/lib.rs) | 未定位公共实现 | P3 · 未定位独立通用LP/MILP求解器；点在面内部interior_point不能算内点优化法 |
 | N17 · `rcmg-traits` | [标量接口和数学原语的残留重叠](../../crates/rcmg-core/src/scalar.rs) | 部分/有缺口 | P1 · Core与Scalar尚有不同数学trait；共用AD接口归集不能掩盖剩余std/libm与适用域差异，先设计归属再删除 |
@@ -171,7 +170,7 @@ P0是下阶段算法修复顺序，本轮不靠修掉少量错误冒充全面补
 | --- | --- | --- | --- |
 | B01 · `rcmg-cad` | [精确B-Rep布尔](../../crates/rcmg-cad/src/exact_brep_boolean.rs) | 部分/有缺口 | P1 · 平面/受支持解析面及复合体有真实事务；一般NURBS及全退化域未齐 |
 | B02 · `rcmg-cad` | [画线分区、删除与推拉](../../crates/rcmg-cad/src/direct_body_source) | 部分/有缺口 | P1 · 现代作者链有真实算法；跨曲面/复杂交互和产品验收不能从局部库测试外推 |
-| B03 · `rcmg-topo` | [旧Euler删除/合并真实修改](../../crates/rcmg-topo/src/euler_ops.rs) | 实现存在 | P0 · 派生BRep的三处假成功已替换为真实有界原子删除/合并，构造和拆边同步关联、外环/孔环；显式错误、完整稠密映射和孔Euler特征。精确作者BRepTopology仍独立，旧Shell/Solid测度精度等未随此完成。 |
+| B03 · `rcmg-topo` | [旧Euler删除/合并真实修改](../../crates/rcmg-topo/src/euler_ops.rs) | 实现存在 | P0 · 派生BRep的三处假成功已替换为真实有界原子删除/合并，构造和拆边同步关联、外环/孔环；显式错误、完整稠密映射和孔Euler特征。精确作者BRepTopology仍独立，Euler节点未签收测度；测度由本次独立节点验证。 派生Shell/Solid测度现直接使用Mesh唯一面积/完整体积矩：凹形、孔、空腔、非对角惯性、非法输入与预算已本地回归；无自交及合法壳嵌套仍为调用方前置条件，不是空间认证。 原派生验证器的坏引用/夹点/同向共边假成功已由同一原关联实现纠正并本地有限验收；不增加整实体几何合法性认证。 |
 | B04 · `rcmg-cad` | [挤压、旋转、放样与扫掠](../../crates/rcmg-cad/src/lib.rs) | 部分/有缺口 | P1 · 多条能力已实现但输入域分开；一般截面/导引/复杂布尔耦合仍需核验 |
 | B05 · `rcmg-surface` | [真正等距曲面/实体壳偏移](../../crates/rcmg-surface/src/operations/editing.rs) | 部分/有缺口 | P1 · 真正等距曲面/实体壳仍partial：凹部/相交/裁剪/拓扑重建未完整。旧Algo点列平移、转角加权与网格位移按Core/Curve/Mesh真实语义迁移，不将顶点变形冒充壳偏移；本轮候选待全验。Surface采样行位移也不是连续等距曲面。 |
 | B06 · `rcmg-curve` | [恒半径圆角和倒角](../../crates/rcmg-curve/src/fillet) | 实现存在 | P1 · 恒半径两直边及有限实体特征保留；开放折线圆角归集fillet_polyline，f32/f64原点片、Result及全局点预算；不是一般实体滚边或闭合材料修复 |

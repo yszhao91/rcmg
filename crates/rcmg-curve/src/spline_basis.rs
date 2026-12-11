@@ -1,6 +1,6 @@
 //! B样条与NURBS共用的原生节点域定位及局部基函数。
 use alloc::{vec, vec::Vec};
-use rcmg_core::FloatScalar;
+use rcmg_traits::DifferentiableScalar;
 
 /// 定位原生参数的非零单侧区间，供曲线及张量积曲面共用。
 ///
@@ -16,13 +16,25 @@ pub fn knot_span<T: Copy + PartialOrd, K: Copy + Into<T>>(
     knots: &[K],
     parameter: T,
 ) -> usize {
+    knot_span_by(count, degree, |i| knots[i].into(), parameter)
+}
+
+/// 从原节点的借用投影定位span；同一二分正文支持非Copy微分节点的当前值。
+/// 前置布局/有限性与`knot_span`相同；回调须读取同一快照，不能改变节点次序。
+/// 不复制整条节点数组，调用次数为对数级；回调成本及梯度存储由调用方管理。
+pub fn knot_span_by<T: Copy + PartialOrd>(
+    count: usize,
+    degree: usize,
+    mut knot: impl FnMut(usize) -> T,
+    parameter: T,
+) -> usize {
     // 原生端点可能位于一串重复节点中；必须选择域内具有非零宽度的单侧span。
-    if parameter >= knots[count].into() {
-        let end = knots[count].into();
+    if parameter >= knot(count) {
+        let end = knot(count);
         let (mut low, mut high) = (degree, count);
         while low < high {
             let middle = low + (high - low) / 2;
-            if knots[middle].into() < end {
+            if knot(middle) < end {
                 low = middle + 1;
             } else {
                 high = middle;
@@ -30,12 +42,12 @@ pub fn knot_span<T: Copy + PartialOrd, K: Copy + Into<T>>(
         }
         return low - 1;
     }
-    let start = knots[degree].into();
+    let start = knot(degree);
     let target = if parameter < start { start } else { parameter };
     let (mut low, mut high) = (degree, count);
     while low + 1 < high {
         let middle = low + (high - low) / 2;
-        if knots[middle].into() <= target {
+        if knot(middle) <= target {
             low = middle;
         } else {
             high = middle;
@@ -49,21 +61,21 @@ pub fn knot_span<T: Copy + PartialOrd, K: Copy + Into<T>>(
 /// 节点满足knot_span的合法布局，span须能覆盖所需左右degree个节点。
 /// K允许将借用的f32节点在读出时扩宽为f64，不复制整条曲面节点数组。
 /// 时间O(degree²)、暂存O(degree)，零宽节点项取0，非零窄域不以epsilon截断。
-pub fn local_basis<T: FloatScalar, K: Copy + Into<T>>(
+pub fn local_basis<T: DifferentiableScalar, K: Clone + Into<T>>(
     span: usize,
     degree: usize,
     knots: &[K],
     parameter: T,
 ) -> Vec<T> {
-    basis_recurrence(degree, T::zero(), T::one(), |column, row| {
-        let left = parameter - knots[span + 1 - column + row].into();
-        let right = knots[span + row + 1].into() - parameter;
-        let denominator = right + left;
+    basis_recurrence(degree, T::constant(0.0), T::constant(1.0), |column, row| {
+        let left = parameter.clone() - knots[span + 1 - column + row].clone().into();
+        let right = knots[span + row + 1].clone().into() - parameter.clone();
+        let denominator = right.clone() + left.clone();
         // 原浮点求值保持同一算序；区间策略可使用不发生相关性抵消的节点差。
-        if denominator == T::zero() {
-            (T::zero(), T::zero())
+        if denominator.value() == 0.0 {
+            (T::constant(0.0), T::constant(0.0))
         } else {
-            (right / denominator, left / denominator)
+            (right / denominator.clone(), left / denominator)
         }
     })
 }

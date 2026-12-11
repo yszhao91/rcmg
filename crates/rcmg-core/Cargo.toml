@@ -2,4 +2,4 @@
 "package" = { "name" = "rcmg-core", "version" = "0.1.0", "edition" = "2024", "license" = "MIT OR Apache-2.0", "authors" = ["RCMG Contributors"], "rust-version" = "1.94", "description" = "RCMG 核心数学类型（Vec2/3/4, Mat3/4, Quat）", "repository" = "https://github.com/yszhao91/rcmg", "homepage" = "https://github.com/yszhao91/rcmg", "documentation" = "https://docs.rs/rcmg-core" }
 "dependencies" = { "rcmg-simd" = { "version" = "0.1.0", "path" = "../rcmg-simd" }, "rcmg-traits" = { "version" = "0.1.0", "path" = "../rcmg-traits" }, "bytemuck" = { "version" = "1.14", "features" = ["derive"], "optional" = true }, "serde" = { "version" = "1.0", "features" = ["derive"], "optional" = true }, "libm" = { "version" = "0.2" } }
 "dev-dependencies" = { "approx" = { "version" = "0.5" }, "criterion" = { "version" = "0.5" } }
-"features" = { "default" = ["std"], "std" = [], "bytemuck" = ["dep:bytemuck"], "serde" = ["dep:serde"] }
+"features" = { "default" = ["std"], "std" = ["rcmg-traits/std"], "bytemuck" = ["dep:bytemuck"], "serde" = ["dep:serde"] }

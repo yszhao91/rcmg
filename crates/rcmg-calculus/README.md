@@ -36,6 +36,18 @@ Rust：默认 std。源文件有 no_std 条件声明，但当前依赖含 linalg
 
 许可见根 [MIT](https://github.com/yszhao91/rcmg/blob/main/LICENSE-MIT) / [Apache-2.0](https://github.com/yszhao91/rcmg/blob/main/LICENSE-APACHE)；第三方依赖按发布包所附原许可另核。
 
+## 共同标量与固定求积 / Shared scalar and fixed quadrature
+
+`DifferentiableScalar` 的唯一公开Owner为 `rcmg-traits`，Calculus只拥有Dual、稀疏梯度/Hessian和求值调度。
+`integrate_fixed_with` 的同一正文现可接受这些AD标量，保留活动上下限的一、二阶导数；
+两个端点当前数值相同并不意味其边界梯度相同。真正相同的活动端点仍返回零且不调用函数。
+普通f32/f64的规则、求值预算及范围错误不变；梯度存储成本另计，有限当前值不是导数精度证明。
+
+*The same fixed-rule kernel accepts primitive and forward-AD scalars and retains
+moving-boundary derivatives. Equal primal bounds are not necessarily the same variable.
+Budget/callback errors remain explicit; there is no quadrature error certificate or
+all-range floating-point derivative guarantee.*
+
 ## FFT 使用与边界 / Optional FFT
 
 在 `rcmg-calculus` 依赖中开启 `features = ["fft"]`：

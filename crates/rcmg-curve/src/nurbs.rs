@@ -19,8 +19,10 @@
 
 mod derivative;
 mod evaluation;
+mod projection;
 pub(crate) use derivative::jet_parts as rational_jet;
 pub(crate) use evaluation::evaluate as evaluate_rational;
+pub use projection::{FrozenNurbsView, NurbsLayoutError, NurbsProjectionError};
 mod interval;
 pub(crate) use derivative::polynomial as polynomial_derivative;
 pub use interval::{interval_control_bounds, interval_evaluation_bounds};

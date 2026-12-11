@@ -2,7 +2,7 @@
 use super::super::{PointCloudError, numerics};
 use super::{IcpTarget, transform};
 use alloc::vec::Vec;
-use rcmg_core::{FloatScalar, Mat4, XYZ, reduction::norm};
+use rcmg_core::{Mat4, XYZ, reduction::norm};
 
 #[derive(Debug, Clone, Copy)]
 pub(super) struct Correspondence {
@@ -39,7 +39,7 @@ pub(super) fn find_correspondences(
 
 pub(super) fn compute_error(pairs: &[Correspondence]) -> Result<f64, PointCloudError> {
     let components = pairs.iter().flat_map(|p| (p.source - p.target).into_iter());
-    let rms = norm(components) / FloatScalar::sqrt(pairs.len() as f64);
+    let rms = norm(components) / rcmg_traits::DifferentiableScalar::sqrt(pairs.len() as f64);
     if rms.is_finite() {
         Ok(rms)
     } else {

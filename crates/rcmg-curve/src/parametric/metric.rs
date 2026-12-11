@@ -1,30 +1,23 @@
 //! 既有64段Simpson弧长与64种子/12步Newton投影；不是全局最近点证明。
 use super::ParametricCurve;
 use rcmg_core::{FloatScalar, XYZ};
+use rcmg_traits::DifferentiableScalar;
+
+impl<T: DifferentiableScalar> ParametricCurve<T> {
+    /// 64段Simpson弧长估计（m），复用Calculus求积；数值范围失败明确返回，不提供误差证书。
+    pub fn length(
+        &self,
+    ) -> Result<T, rcmg_calculus::integrate::IntegrationError<core::convert::Infallible>> {
+        crate::fixed_curve_length_with(
+            self.domain(),
+            rcmg_calculus::FixedRule::Simpson { intervals: 64 },
+            65,
+            |t| Ok(self.jet(t)),
+        )
+    }
+}
 
 impl<T: FloatScalar> ParametricCurve<T> {
-    /// 64段Simpson近似弧长（m）；无误差证书。
-    pub fn length(&self) -> T {
-        let (start, end) = self.domain();
-        let steps = 64;
-        let h = (end - start) / T::from_f64(steps as f64);
-        (0..=steps)
-            .map(|index| {
-                let weight = if index == 0 || index == steps {
-                    T::ONE
-                } else if index % 2 == 0 {
-                    T::from_f64(2.0)
-                } else {
-                    T::from_f64(4.0)
-                };
-                weight
-                    * super::numeric::length(self.jet(start + T::from_f64(index as f64) * h).first)
-            })
-            .fold(T::ZERO, |sum, value| sum + value)
-            * h.abs()
-            / T::from_f64(3.0)
-    }
-
     /// 64种子/12步Newton的最近参数候选；不保证一般非凸曲线的全局最优。
     pub fn nearest_parameter(&self, target: XYZ<T>) -> T {
         let (start, end) = self.domain();
@@ -84,23 +77,5 @@ impl<T: FloatScalar> ParametricCurve<T> {
             best = next;
         }
         best
-    }
-
-    pub(super) fn normalized_parameter(&self, value: T) -> T {
-        let (start, end) = self.domain();
-        match self {
-            Self::Circle { .. } | Self::Ellipse { .. } | Self::BSpline { closed: true, .. } => {
-                let span = end - start;
-                if span == T::ZERO
-                    || (T::MANTISSA_DIGITS == f32::MANTISSA_DIGITS
-                        && span.abs() <= T::from_f64(1.0e-8))
-                {
-                    start
-                } else {
-                    start + (value - start).rem_euclid(span)
-                }
-            }
-            _ => value.clamp(start.min(end), start.max(end)),
-        }
     }
 }

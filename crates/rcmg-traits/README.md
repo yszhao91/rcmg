@@ -10,6 +10,7 @@
 | --- | --- | --- |
 | 数值与代数 | `Zero`、`One`、`Num`，以及 `VectorSpace`、`InnerProduct`、`CrossProduct`、`Matrix`、`SquareMatrix`。 | [源码](src/lib.rs) |
 | 原生浮点常量 | `FloatConstants`唯一拥有无量纲π/τ/e；f32/f64使用各自标准常量，Core/Scalar共享该合同。 | [源码](src/num/constants.rs) |
+| 共同实数表达式 | `DifferentiableScalar`为原生f32/f64和非Copy的Dual提供同一解析函数、周期、稳定中点与当前值合同；不要求Copy/全序。Core `FloatScalar`扩展此接口，微分存储/调度归Calculus。 | [合同](src/num/differentiable.rs) · [原生实现](src/num/real_impl.rs) |
 | 几何与拓扑 | `Transform`、`Interpolate`、`BoundingVolume`、`Topology`、`Mesh` 定义适配端口，不复制几何实现。 | [源码](src/geometry.rs) |
 | 优化 | `Objective`、`Constraint` 定义目标与约束接口，求解器由上层数学库实现。 | [源码](src/optim.rs) |
 | 结构能力目录 | `LeafStructureBackend`、`LeafStructureCatalog`、`StructureCapability`、`StructureDimensionality`、`StructureUpdateModel` 和成熟度描述。 | [源码](src/structure.rs) |
@@ -24,6 +25,16 @@
 - 结构家族目录记录与源码符号不是同一计数口径，不能把条目数量当成全库算法完成率。
 
 ## Rust、FFI 与 Web
+
+共同标量合同从 `rcmg_calculus::DifferentiableScalar` 移到 `rcmg_traits::DifferentiableScalar`，
+不保留旧空转发。自定义 `FloatScalar` 实现须先实现此trait；普通数值取当前原生精度，
+AD的 `value()`仅用于离散分支/诊断，不能回写替代活动变量。`has_differentials`只说明当前所携阶数，
+不是全局常量证明；夹域、周期接缝、绝对值零点由具体算法声明分支。
+
+*Use `rcmg_traits::DifferentiableScalar` for shared real expressions; storage and
+forward-AD evaluation stay in Calculus. This is a source API migration, not an alias.
+Cloning an AD scalar can allocate. Neither the trait nor a finite primal value certifies
+derivative accuracy, differentiability at a branch, or representability across all f64 scales.*
 
 Rust：`#![no_std]`，依赖 libm；公共导出已实现，不是待设计空接口文件。FFI/Web：无独立 JS 类包装；作为原算法的泛型/策略依赖参与编译，不因无直接演示而变成“未实现”。
 

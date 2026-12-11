@@ -12,7 +12,8 @@
 | 通用曲线接口 | `operations::Curve` 提供原生参数域、求值、导数及可选保守界；采样、长度、投影入口复用它。 | [源码](src/operations/curve.rs) |
 | 共享控制与微分数据 | `CurveControl`为七种原控制选择语义，`CurveJet<T = f32>`按值保存同一原生参数处的原XYZ位置/前两阶导数；可承载f32/f64及非Copy的Dual，不含求解状态或作者ID。 | [选择器](src/control.rs) · [Jet](src/jet.rs) |
 | 局部样条与AD基函数 | `knot_span`借用节点比较并可显式提升f32节点；原`basis_accumulation`以Clone和标准加法支持可微标量，共用一份局部递推。低层策略入口，须先验证节点布局；不是完整曲线AD API。 | [同一内核](src/spline_basis.rs) · [Jacobian/Hessian与预算测试](tests/ad_spline_basis.rs) |
-| 原生曲线共同数据 | `ParametricCurve<T = f32>`归集十种原表示；f32/f64共享数据、求值/Jet、控制点、近似长度、投影候选和Curve接口。精确编辑/偏移/交点证书暂仅f32；AD及CAD双精度作者仍开放。数学合法域与CAD准入分离。 | [完整合同](PARAMETRIC_CONTRACT.md) · [源码](src/parametric/mod.rs) |
+| 原生曲线共同数据 | `ParametricCurve<T = f32>`归集十种表示；同一求值/解析Jet/控制点/固定弧长及Curve接口支持f32/f64和Calculus非Copy AD。精确编辑/偏移/交点证书暂仅f32；CAD双精度作者仍开放。数学合法域与CAD准入分离。 | [完整合同](PARAMETRIC_CONTRACT.md) · [源码](src/parametric/mod.rs) |
+| 冻结样条投影 | `nurbs::FrozenNurbsView`借用原节点/权重并校验布局；同一NURBS核每次只读取活动的degree+1个控制点，失败/取消、逻辑预算明确返回，不复制整份控制网。 | [借用合同](src/nurbs/projection.rs) · [解析与活动集测试](tests/shared_ad_spline.rs) |
 | 拟合 | `fit_interpolation`、`fit_bezier_least_squares`、`fit_approximation` 返回 `Result<FitResult<T>,FitError<T>>`；保请求次数、真实 RMS 和最大样本残差。 | [源码](src/fitting.rs) |
 | 求交覆盖 | `curve_curve_intersection_with_options` 返回 `CurveIntersectionReport`，区分残差通过的交点与 `UnresolvedCurveRegion`；保原生参数和世界容差单位。 | [源码](src/intersection/types.rs) |
 | 标架与截面 | `rotation_minimizing_frames`、闭截面的重采样/对齐/对应、`ClosedSectionOptions` 和错误报告。 | [源码](src/frame.rs) |

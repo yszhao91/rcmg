@@ -1,7 +1,8 @@
 //! 同一局部基递推承载AD；解析Bernstein与读取预算分别验证。
 use core::cell::Cell;
-use rcmg_calculus::{DifferentiableScalar, evaluate_value_jacobian_hessians};
+use rcmg_calculus::evaluate_value_jacobian_hessians;
 use rcmg_curve::spline_basis::{basis_accumulation, knot_span};
+use rcmg_traits::DifferentiableScalar;
 
 fn quadratic<S: DifferentiableScalar>(input: &[S]) -> Vec<S> {
     let t = input[0].clone();

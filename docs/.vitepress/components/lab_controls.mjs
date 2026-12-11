@@ -29,6 +29,8 @@ export function conditionalParameter(experiment,key){
  return /^(constraint-|model-|boolean-exact-)/.test(id)&&controls.some(control=>control.key===key);
 }
 export function inputControls(experiment, input) {
+  const lengthId=experiment.entry?.runtime?.case_id||experiment.id;
+  if(lengthId==='constraint-curve-length')return [number('initial_length_m','初始长度 m / Initial',.01,16,.01),number('target_length_m','目标长度 m / Target',.01,16,.01),{key:'fixed_source',label:'固定原曲线 / Fixed source',type:'checkbox'},select('method','求解方法 / Solver',['auto','lm','dogleg','gauss-newton','newton','gradient']),number('iterations','迭代预算 / Iterations',1,400,1)];
   const id = experiment.entry?.runtime?.case_id || experiment.id;
   if(['topo-manifold-check','topo-winding-check'].includes(id))return [
    ...(!Array.isArray(input.vertices_m)?[
@@ -109,11 +111,12 @@ export function inputControls(experiment, input) {
     number('tolerance_m','焊接容差 m / Weld tolerance',1e-14,.001,1e-9),
     number('max_work','工作预算 / Work budget',1,10000000,1),
   ];
-  if(id==='parametric-native')return [
+  if(['parametric-native','curve-differentiation'].includes(id))return [
     select('family','曲线族 / Curve',['line','circle','circular-arc','parabola','hyperbola','rational-quadratic','ellipse','elliptic-arc','bezier','bspline']),
     number('origin_m','世界 X 原点 m / X origin',-1e9,1e9,.125),number('scale_m','特征尺寸 m / Size',1e-8,1e4,.0001),
     {...number('fraction','域内相对位置 / Fraction',0,1,.01),type:'range'},
-    ...(['bspline','rational-quadratic'].includes(input.family)?[number('weight','中间权重 / Weight',.01,10,.05)]:[])];
+    ...(['bspline','rational-quadratic'].includes(input.family)?[number('weight','中间权重 / Weight',.01,10,.05)]:[]),
+    ...(id==='curve-differentiation'?[number('arrow_scale','导数箭头倍率 / Arrow scale',.01,1,.01)]:[])];
   if(id==='project-parametric-plate')return [number('width_m','底板宽 m / Width',.4,2,.01),number('height_m','底板高 m / Height',.3,1.5,.01),
     number('thickness_m','厚度 m / Thickness',.01,.1,.001),number('slot_count','加工槽数 / Slots',1,4,1),
     number('border_fraction','边框比例 / Border',.1,.25,.01),number('slot_width_fraction','槽宽比例 / Slot width',.03,.08,.01)];

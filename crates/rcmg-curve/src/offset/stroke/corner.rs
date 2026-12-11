@@ -1,6 +1,6 @@
 //! Clipper2的连续偏移轮廓构造：外角连接、内角负绕数补片和最终Positive裁剪。
 use super::{build::Section, outline::Builder, types::*};
-use rcmg_core::{FloatScalar, XY};
+use rcmg_core::XY;
 use rcmg_geometry::{PredicateSign, orient2d_sign};
 impl<F: FnMut(usize) -> bool> Builder<F> {
     pub fn corner(
@@ -36,7 +36,8 @@ impl<F: FnMut(usize) -> bool> Builder<F> {
             // 内角的交点若在两邻段各自前1/4范围内，则两端合计仍留下半条边，
             // 可直接连接同一等距边；避免为长/密集曲线生成可消去的负绕数小环。
             // 短段和过度内缩仍走Clipper的负绕数补片，不能以反向边制造假材料。
-            let trim = self.radius * FloatScalar::sqrt((1. - dot) / denominator);
+            let trim =
+                self.radius * rcmg_traits::DifferentiableScalar::sqrt((1. - dot) / denominator);
             if denominator > 0.
                 && trim.is_finite()
                 && trim <= incoming.length.min(outgoing.length) * 0.25
@@ -49,7 +50,7 @@ impl<F: FnMut(usize) -> bool> Builder<F> {
         }
         if let OffsetJoin::Miter { limit } = self.options.join
             && denominator > 0.
-            && FloatScalar::sqrt(2. / denominator) <= limit
+            && rcmg_traits::DifferentiableScalar::sqrt(2. / denominator) <= limit
         {
             return self.append(p + ((a - p) + (b - p)) / denominator, edge);
         }

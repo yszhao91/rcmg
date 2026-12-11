@@ -1,26 +1,26 @@
 //! 参数曲线解析求值、导数、弧长与最近点投影。
 
-use rcmg_core::{FloatScalar, XYZ};
+use rcmg_core::XYZ;
+use rcmg_traits::DifferentiableScalar;
 
 use super::ParametricCurve;
 use super::circular::{circular_arc_span, circular_jet, circular_point, directed_span};
-use super::spline::{
-    bezier_jet, de_casteljau, native_rational_jet, numerical_jet, rational_bspline,
-    rational_quadratic,
-};
+use super::spline::{bezier_jet, de_casteljau, native_rational_jet, rational_quadratic};
 use crate::{CurveControl, CurveJet};
 
-impl<T: FloatScalar> ParametricCurve<T> {
+impl<T: DifferentiableScalar> ParametricCurve<T> {
     /// 按原生参数求值；开放曲线夹域，闭合曲线回绕，显式圆弧端点保真。
     pub fn point_at(&self, parameter: T) -> XYZ<T> {
         let t = self.normalized_parameter(parameter);
         match self {
-            Self::Line { start, end } => *start * (T::ONE - t) + *end * t,
+            Self::Line { start, end } => {
+                start.clone() * (T::constant(1.0) - t.clone()) + end.clone() * t.clone()
+            }
             Self::Circle {
                 center,
                 rim,
                 normal,
-            } => circular_point(*center, *rim, *normal, t),
+            } => circular_point(center.clone(), rim.clone(), normal.clone(), t),
             Self::CircularArc {
                 center,
                 start,
@@ -31,14 +31,20 @@ impl<T: FloatScalar> ParametricCurve<T> {
                 // 圆弧的显式控制端点是草图约束、拓扑焊接和持久化共同依赖的契约。
                 // 求解容差内两端半径可能存在微小差异，内部圆弧仍按起点半径评估，
                 // 但参数域端点必须严格插值，不能返回重新投影后的近似端点。
-                match super::endpoint::arc_endpoint(t) {
-                    Some(CurveControl::Start) => *start,
-                    Some(CurveControl::End) => *end,
+                match super::endpoint::arc_endpoint(t.clone()) {
+                    Some(CurveControl::Start) => start.clone(),
+                    Some(CurveControl::End) => end.clone(),
                     _ => circular_point(
-                        *center,
-                        *start,
-                        *normal,
-                        circular_arc_span(*center, *start, *end, *normal, *clockwise) * t,
+                        center.clone(),
+                        start.clone(),
+                        normal.clone(),
+                        circular_arc_span(
+                            center.clone(),
+                            start.clone(),
+                            end.clone(),
+                            normal.clone(),
+                            *clockwise,
+                        ) * t.clone(),
                     ),
                 }
             }
@@ -47,7 +53,11 @@ impl<T: FloatScalar> ParametricCurve<T> {
                 axis,
                 lateral,
                 ..
-            } => *vertex + *axis * (t * t) + *lateral * t,
+            } => {
+                vertex.clone()
+                    + axis.clone() * (t.clone() * t.clone())
+                    + lateral.clone() * t.clone()
+            }
             Self::Hyperbola {
                 center,
                 major,
@@ -55,19 +65,27 @@ impl<T: FloatScalar> ParametricCurve<T> {
                 branch,
                 ..
             } => {
-                *center + *major * (T::from_f64(f64::from(*branch)) * t.cosh()) + *minor * t.sinh()
+                center.clone()
+                    + major.clone() * (T::constant(f64::from(*branch)) * t.clone().cosh())
+                    + minor.clone() * t.clone().sinh()
             }
             Self::RationalQuadratic {
                 start,
                 control,
                 end,
                 weight,
-            } => rational_quadratic(*start, *control, *end, *weight, t),
+            } => rational_quadratic(
+                start.clone(),
+                control.clone(),
+                end.clone(),
+                weight.clone(),
+                t,
+            ),
             Self::Ellipse {
                 center,
                 major,
                 minor,
-            } => *center + *major * t.cos() + *minor * t.sin(),
+            } => center.clone() + major.clone() * t.clone().cos() + minor.clone() * t.clone().sin(),
             Self::EllipticArc {
                 center,
                 major,
@@ -76,8 +94,9 @@ impl<T: FloatScalar> ParametricCurve<T> {
                 end_angle,
                 clockwise,
             } => {
-                let angle = *start_angle + directed_span(*start_angle, *end_angle, *clockwise) * t;
-                *center + *major * angle.cos() + *minor * angle.sin()
+                let angle = start_angle.clone()
+                    + directed_span(start_angle.clone(), end_angle.clone(), *clockwise) * t;
+                center.clone() + major.clone() * angle.clone().cos() + minor.clone() * angle.sin()
             }
             Self::Bezier { control_points } => de_casteljau(control_points, t),
             Self::BSpline {
@@ -86,24 +105,30 @@ impl<T: FloatScalar> ParametricCurve<T> {
                 knots,
                 weights,
                 ..
-            } => rational_bspline(*degree, control_points, knots, weights, t),
+            } => crate::nurbs::evaluate_rational(control_points, weights, knots, *degree, t),
         }
     }
 
-    /// 位置及原生参数一、二阶导数；f64有理曲线解析求导，f32保原作者差分策略。
+    /// 位置及原生参数一、二阶导数；有理曲线共用解析齐次导数，不作夹域差分。
     pub fn jet(&self, parameter: T) -> CurveJet<T> {
         let t = self.normalized_parameter(parameter);
         match self {
             Self::Line { start, end } => CurveJet {
-                point: *start * (T::ONE - t) + *end * t,
-                first: *end - *start,
-                second: XYZ::new(T::ZERO, T::ZERO, T::ZERO),
+                point: start.clone() * (T::constant(1.0) - t.clone()) + end.clone() * t.clone(),
+                first: end.clone() - start.clone(),
+                second: XYZ::new(T::constant(0.0), T::constant(0.0), T::constant(0.0)),
             },
             Self::Circle {
                 center,
                 rim,
                 normal,
-            } => circular_jet(*center, *rim, *normal, t, T::ONE),
+            } => circular_jet(
+                center.clone(),
+                rim.clone(),
+                normal.clone(),
+                t,
+                T::constant(1.0),
+            ),
             Self::CircularArc {
                 center,
                 start,
@@ -111,8 +136,20 @@ impl<T: FloatScalar> ParametricCurve<T> {
                 normal,
                 clockwise,
             } => {
-                let span = circular_arc_span(*center, *start, *end, *normal, *clockwise);
-                circular_jet(*center, *start, *normal, span * t, span)
+                let span = circular_arc_span(
+                    center.clone(),
+                    start.clone(),
+                    end.clone(),
+                    normal.clone(),
+                    *clockwise,
+                );
+                circular_jet(
+                    center.clone(),
+                    start.clone(),
+                    normal.clone(),
+                    span.clone() * t.clone(),
+                    span,
+                )
             }
             Self::Parabola {
                 vertex,
@@ -120,9 +157,11 @@ impl<T: FloatScalar> ParametricCurve<T> {
                 lateral,
                 ..
             } => CurveJet {
-                point: *vertex + *axis * (t * t) + *lateral * t,
-                first: *axis * (T::from_f64(2.0) * t) + *lateral,
-                second: *axis * T::from_f64(2.0),
+                point: vertex.clone()
+                    + axis.clone() * (t.clone() * t.clone())
+                    + lateral.clone() * t.clone(),
+                first: axis.clone() * (T::constant(2.0) * t) + lateral.clone(),
+                second: axis.clone() * T::constant(2.0),
             },
             Self::Hyperbola {
                 center,
@@ -131,28 +170,28 @@ impl<T: FloatScalar> ParametricCurve<T> {
                 branch,
                 ..
             } => {
-                let side = T::from_f64(f64::from(*branch));
+                let side = T::constant(f64::from(*branch));
                 CurveJet {
-                    point: *center + *major * (side * t.cosh()) + *minor * t.sinh(),
-                    first: *major * (side * t.sinh()) + *minor * t.cosh(),
-                    second: *major * (side * t.cosh()) + *minor * t.sinh(),
+                    point: center.clone()
+                        + major.clone() * (side.clone() * t.clone().cosh())
+                        + minor.clone() * t.clone().sinh(),
+                    first: major.clone() * (side.clone() * t.clone().sinh())
+                        + minor.clone() * t.clone().cosh(),
+                    second: major.clone() * (side.clone() * t.clone().cosh())
+                        + minor.clone() * t.clone().sinh(),
                 }
             }
-            Self::RationalQuadratic { .. } | Self::BSpline { .. } => {
-                if T::MANTISSA_DIGITS == f32::MANTISSA_DIGITS {
-                    numerical_jet(self, t)
-                } else {
-                    native_rational_jet(self, t)
-                }
-            }
+            Self::RationalQuadratic { .. } | Self::BSpline { .. } => native_rational_jet(self, t),
             Self::Ellipse {
                 center,
                 major,
                 minor,
             } => CurveJet {
-                point: *center + *major * t.cos() + *minor * t.sin(),
-                first: -*major * t.sin() + *minor * t.cos(),
-                second: -*major * t.cos() - *minor * t.sin(),
+                point: center.clone()
+                    + major.clone() * t.clone().cos()
+                    + minor.clone() * t.clone().sin(),
+                first: -major.clone() * t.clone().sin() + minor.clone() * t.clone().cos(),
+                second: -major.clone() * t.clone().cos() - minor.clone() * t.clone().sin(),
             },
             Self::EllipticArc {
                 center,
@@ -162,12 +201,18 @@ impl<T: FloatScalar> ParametricCurve<T> {
                 end_angle,
                 clockwise,
             } => {
-                let scale = directed_span(*start_angle, *end_angle, *clockwise);
-                let angle = *start_angle + scale * t;
+                let scale = directed_span(start_angle.clone(), end_angle.clone(), *clockwise);
+                let angle = start_angle.clone() + scale.clone() * t;
                 CurveJet {
-                    point: *center + *major * angle.cos() + *minor * angle.sin(),
-                    first: (-*major * angle.sin() + *minor * angle.cos()) * scale,
-                    second: (-*major * angle.cos() - *minor * angle.sin()) * scale * scale,
+                    point: center.clone()
+                        + major.clone() * angle.clone().cos()
+                        + minor.clone() * angle.clone().sin(),
+                    first: (-major.clone() * angle.clone().sin()
+                        + minor.clone() * angle.clone().cos())
+                        * scale.clone(),
+                    second: (-major.clone() * angle.clone().cos() - minor.clone() * angle.sin())
+                        * scale.clone()
+                        * scale,
                 }
             }
             Self::Bezier { control_points } => bezier_jet(control_points, t),

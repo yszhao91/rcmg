@@ -22,7 +22,9 @@ impl<T: FloatScalar + Into<f64>> VpMetric<Sample<T>> for Distance {
         if scale == 0.0 {
             return 0.0;
         }
-        FloatScalar::sqrt((x / scale).powi(2) + (y / scale).powi(2) + (z / scale).powi(2)) * scale
+        rcmg_traits::DifferentiableScalar::sqrt(
+            (x / scale).powi(2) + (y / scale).powi(2) + (z / scale).powi(2),
+        ) * scale
     }
 }
 pub(super) fn validate<T: FloatScalar>(

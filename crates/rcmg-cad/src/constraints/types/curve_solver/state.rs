@@ -2,6 +2,18 @@
 use super::{CurveSolverState, admission, parameters};
 use alloc::vec::Vec;
 use rcmg_curve::ParametricCurve;
+use rcmg_traits::DifferentiableScalar;
+
+/// 一次求值批次的派生变量投影，不是可回写作者；沿原CAD变量顺序，固定元数据不入优化量。
+/// 只用于需完整控制网的非NURBS表示；NURBS走冻结系数视图及活动控制点回调。
+pub(crate) fn project_curve_state<S: DifferentiableScalar>(
+    source: &ParametricCurve,
+    values: &[S],
+) -> ParametricCurve<S> {
+    let mut result = source.map_scalar(|v| S::constant(f64::from(*v)));
+    parameters::from_params(&mut result, values);
+    result
+}
 
 impl CurveSolverState for ParametricCurve {
     fn is_solver_valid(&self) -> bool {

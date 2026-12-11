@@ -35,6 +35,36 @@ impl SecondOrderDual64 {
     pub fn value(&self) -> f64 {
         self.value
     }
+
+    /// 稳定f64中点；一/二阶来源项均线性取半，不重建数值差分。
+    pub fn midpoint(self, other: Self) -> Self {
+        Self {
+            value: self.value.midpoint(other.value),
+            gradient: SparseGradient::linear_combination(&self.gradient, 0.5, &other.gradient, 0.5),
+            hessian: SparseHessian::linear_combination(&self.hessian, 0.5, &other.hessian, 0.5),
+        }
+    }
+
+    /// 当前商分支的周期映射；保留变量模长的一/二阶导数，不跨接缝认证。
+    pub fn rem_euclid(self, modulus: Self) -> Self {
+        let value = rcmg_traits::DifferentiableScalar::rem_euclid(self.value, modulus.value);
+        let quotient = (self.value - value) / modulus.value;
+        Self {
+            value,
+            gradient: SparseGradient::linear_combination(
+                &self.gradient,
+                1.0,
+                &modulus.gradient,
+                -quotient,
+            ),
+            hessian: SparseHessian::linear_combination(
+                &self.hessian,
+                1.0,
+                &modulus.hessian,
+                -quotient,
+            ),
+        }
+    }
     /// 返回稀疏梯度。
     pub fn gradient(&self) -> &SparseGradient {
         &self.gradient
@@ -112,12 +142,6 @@ impl SecondOrderDual64 {
         }
     }
 
-    fn reciprocal(self) -> Self {
-        let source = self.value;
-        let value = 1.0 / source;
-        self.unary(value, -value * value, 2.0 * value * value * value)
-    }
-
     /// 应用乘积法则。独立于运算符实现，供乘法与除法复用同一数值路径。
     fn product(self, right: Self) -> Self {
         let hessian = SparseHessian::product(
@@ -185,7 +209,22 @@ impl Mul for SecondOrderDual64 {
 impl Div for SecondOrderDual64 {
     type Output = Self;
     fn div(self, right: Self) -> Self::Output {
-        self.product(right.reciprocal())
+        let value = self.value / right.value;
+        let gradient =
+            SparseGradient::quotient(&self.gradient, &right.gradient, value, right.value);
+        let hessian = SparseHessian::quotient(
+            &self.hessian,
+            &right.hessian,
+            &gradient,
+            &right.gradient,
+            value,
+            right.value,
+        );
+        Self {
+            value,
+            gradient,
+            hessian,
+        }
     }
 }
 

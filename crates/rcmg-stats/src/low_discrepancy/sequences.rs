@@ -11,7 +11,7 @@ pub fn halton2(index: u64) -> Result<XY<f64>, SamplingError> {
         RadicalInverse::THREE.sample_u32(i),
     ))
 }
-/// 三维未扰乱Halton，固定基数2/3/5；输出原XYZ<f64>，不是游戏Vec3包装。
+/// 三维未扰乱Halton，固定基数2/3/5；输出原`XYZ<f64>`，不是游戏Vec3包装。
 pub fn halton3(index: u64) -> Result<XYZ<f64>, SamplingError> {
     let i = checked_index(index)?;
     Ok(XYZ::new(

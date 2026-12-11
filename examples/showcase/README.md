@@ -19,6 +19,8 @@ The [single catalog](../../docs/examples/catalog.json) owns case metadata, prese
 | --- | --- |
 | 几何约束 / Geometric constraints | `rcmg-cad::constraints::ConstraintSolver`：当前 `Constraint` 的全部50种变体分别有真实求解输入，包括有向角、带侧距离、内外相切、圆弧和参数曲线。 / Every current enum variant has a real solving case, not just residual evaluation. |
 | 组合约束 / Composite systems | 矩形完全约束、三维三边定位、局部区域重算、保持硬约束的拖动、一致冗余、冲突及预算耗尽/恢复。 / Fully constrained rectangle, trilateration, isolated recomputation, guided dragging, redundancy, conflict and budget recovery. |
+| 真实曲线微分 / Curve AD | 独立页面展示同一Curve的参数Jacobian/Hessian、解析Jet及差异，能改曲线族/参数/尺度/权重，原生参数域不静默归一化。 / Edit the family, native parameter, size and weights; inspect actual AD against the analytic Jet. |
+| 曲线长度求解 / Curve length solve | 目标、初值和固定状态可编辑；结果独立读取最终作者端点距离，固定不匹配明确不收敛。 / Editable target/initial lengths and fixed status; verify real endpoint distance rather than only the convergence flag. |
 | 逐笔建模 / Stroke modeling | 原 `DirectBodySource`：开放线、闭环、自交、嵌套、跨多个面并延伸到面外；显示每步实际边、面、面积、稳定ID和演化。 / Native author snapshots show real edges, faces, areas, IDs and evolution. |
 | 实体与场景 / Solid and scene | 实体面上逐笔闭环，再推拉原实体局部面；独立对象示例保持邻近定义不变。 / Draw and pull a patch in the same solid; separate scene definitions remain unchanged. |
 | 精确布尔 / Exact Boolean | 原 `execute_brep_boolean`：分离、相交、包含、重合、相切，旋转不等尺寸盒，连续多刀切削、封闭内腔及解析圆柱开孔。 / Disjoint, overlap, containment, equality, contact, rotated unequal boxes, sequential cutters, enclosed cavities and analytic cylinder operations. |

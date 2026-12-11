@@ -89,7 +89,12 @@ pub(crate) fn one(
             curve: curve_id,
             length,
         } => {
-            vec![f64::from(curve(entities, *curve_id)?.length() - length)]
+            vec![f64::from(
+                curve(entities, *curve_id)?
+                    .length()
+                    .map_err(ConstraintError::CurveIntegration)?
+                    - length,
+            )]
         }
         Constraint::CurveControlPoint {
             curve: curve_id,

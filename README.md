@@ -81,6 +81,8 @@ fn main() -> Result<(), String> {
 
 坐标和绝对长度容差须使用同一单位；平方距离使用相应平方单位，角度用弧度。库不猜测米或毫米。泛型接口按原类型使用 `f32`/`f64`；不能据此推断全部 CAD 作者、存储与自动微分链已支持相同精度。
 
+曲线的同一 `ParametricCurve<T>` / `Curve<T>` 支持原生 f32/f64 和前向 AD，含解析 Jet、控制点及返回 `Result` 的固定弧长；共同标量合同由 `rcmg-traits` 管理。CAD 直接投影变量并调用这些 Owner，作者仍为 f32。见[曲线合同与迁移](crates/rcmg-curve/PARAMETRIC_CONTRACT.md)，精确 f64 编辑和分支/全尺度精度另有边界。
+
 提交应用自己的 `Cargo.lock`。与 `xor-render`/`xor-ui` 组合时，所有 `rcmg-*` 使用上游验收过的同一完整 `rev`，避免公共类型身份分裂。根包默认 `full`；按需关系及可选 FFT 见 [Cargo.toml](Cargo.toml)和[接入说明](docs/WEB_AND_RUST_USAGE.md)。
 
 ## npm

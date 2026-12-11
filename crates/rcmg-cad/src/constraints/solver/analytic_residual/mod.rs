@@ -7,7 +7,7 @@ mod curve_constraints;
 mod geometry;
 
 use alloc::vec::Vec;
-use rcmg_calculus::DifferentiableScalar;
+use rcmg_traits::DifferentiableScalar;
 
 use super::ConstraintError;
 use crate::constraints::types::{Constraint, ConstraintAxis, GeometricEntity, TangentMode};

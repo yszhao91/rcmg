@@ -7,7 +7,7 @@ use core::ops::{Add, Div, Mul, Sub};
 
 /// 标量类型抽象
 ///
-/// 所有可以作为向量/矩阵元素的类型都必须实现此 trait。
+/// 用于需要Copy/全序的基础数值算法；不是XYZ存储泛型的限制，拥有梯度的标量走Traits共同合同。
 ///
 /// # 要求
 ///
@@ -78,6 +78,7 @@ pub trait Scalar:
 /// 浮点数类型（f32, f64）需要实现此 trait。
 pub trait FloatScalar:
     SignedScalar
+    + rcmg_traits::DifferentiableScalar
     + rcmg_traits::FloatConstants
     + core::ops::Rem<Output = Self>
     + core::ops::Neg<Output = Self>
@@ -86,29 +87,6 @@ pub trait FloatScalar:
     const MANTISSA_DIGITS: u32;
     /// 1附近相邻可表示数的间距，不是世界长度容差。
     const EPSILON: Self;
-
-    /// 原生双曲正弦。
-    fn sinh(self) -> Self;
-    /// 原生双曲余弦。
-    fn cosh(self) -> Self;
-    /// 与原生浮点相同的欧几里得余数；舍入结果可能等于模数绝对值。
-    fn rem_euclid(self, modulus: Self) -> Self {
-        let remainder = self % modulus;
-        if remainder < Self::ZERO {
-            remainder + modulus.abs()
-        } else {
-            remainder
-        }
-    }
-
-    /// 平方根
-    fn sqrt(self) -> Self;
-
-    /// 正弦
-    fn sin(self) -> Self;
-
-    /// 余弦
-    fn cos(self) -> Self;
 
     /// 同时计算正弦和余弦
     fn sin_cos(self) -> (Self, Self);
@@ -124,9 +102,6 @@ pub trait FloatScalar:
 
     /// 反正切
     fn atan(self) -> Self;
-
-    /// 两参数反正切
-    fn atan2(self, other: Self) -> Self;
 
     /// 向下取整
     fn floor(self) -> Self;

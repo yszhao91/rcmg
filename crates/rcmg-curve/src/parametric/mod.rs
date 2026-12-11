@@ -17,6 +17,7 @@ mod offset;
 mod planar_interval;
 mod spline;
 mod state;
+pub(crate) use state::parameter_in_domain;
 mod validation;
 
 pub use definition::ParametricCurve;

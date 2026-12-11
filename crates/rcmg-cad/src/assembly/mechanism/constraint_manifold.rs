@@ -1,6 +1,10 @@
 //! 机构位置约束、Jacobian 和沿运动轨迹导数的唯一装配入口。
 
-use alloc::{collections::BTreeMap, string::{String, ToString}, vec::Vec};
+use alloc::{
+    collections::BTreeMap,
+    string::{String, ToString},
+    vec::Vec,
+};
 use rcmg_calculus::{
     AutoDiffEvaluationError, Dual64, SecondOrderDual64, try_directional_derivatives,
     try_evaluate_value_and_jacobian, try_evaluate_value_jacobian_hessians,
@@ -8,8 +12,8 @@ use rcmg_calculus::{
 use rcmg_linalg::DenseMatrix;
 
 use super::{
-    GeneralizedCoordinate, MechanismError, MechanismSystem, evaluate_motion_law,
-    kinematics, scalar_equations,
+    GeneralizedCoordinate, MechanismError, MechanismSystem, evaluate_motion_law, kinematics,
+    scalar_equations,
 };
 
 pub(super) struct DynamicConstraintTerms {
@@ -38,20 +42,33 @@ pub(super) fn report_linearization(
     tolerance: f64,
 ) -> Result<ConstraintLinearization, MechanismError> {
     let indices = indices(coordinates)?;
-    let positions = coordinates.iter().map(|value| value.position).collect::<Vec<_>>();
+    let positions = coordinates
+        .iter()
+        .map(|value| value.position)
+        .collect::<Vec<_>>();
     let automatic = try_evaluate_value_and_jacobian(&positions, |variables: &[Dual64]| {
         let mut result = scalar_equations::residuals(system, variables, &indices)
             .map_err(|error| error.to_string())?;
         result.extend(kinematics::closure_residuals(
-            &system.component_poses, &system.joints, variables, &indices, tolerance,
+            &system.component_poses,
+            &system.joints,
+            variables,
+            &indices,
+            tolerance,
         )?);
         append_driver_residuals(system, variables, &indices, Some(time), &mut result)
             .map_err(|error| error.to_string())?;
         Ok(result)
-    }).map_err(|error| MechanismError::InvalidDefinition(map_ad_error(error)))?;
-    let jacobian = automatic.jacobian.to_dense()
+    })
+    .map_err(|error| MechanismError::InvalidDefinition(map_ad_error(error)))?;
+    let jacobian = automatic
+        .jacobian
+        .to_dense()
         .map_err(|error| MechanismError::InvalidDefinition(error.to_string()))?;
-    Ok(ConstraintLinearization { residual: automatic.values.into_values(), jacobian })
+    Ok(ConstraintLinearization {
+        residual: automatic.values.into_values(),
+        jacobian,
+    })
 }
 
 pub(super) fn position_residuals(
@@ -60,7 +77,10 @@ pub(super) fn position_residuals(
     tolerance: f64,
 ) -> Result<Vec<f64>, MechanismError> {
     let indices = indices(coordinates)?;
-    let positions = coordinates.iter().map(|value| value.position).collect::<Vec<_>>();
+    let positions = coordinates
+        .iter()
+        .map(|value| value.position)
+        .collect::<Vec<_>>();
     raw_residuals(system, coordinates, &positions, &indices, tolerance, None)
 }
 
@@ -73,15 +93,21 @@ pub(super) fn reduced_jacobian(
 ) -> Result<Vec<Vec<f64>>, String> {
     let indices = indices(coordinates).map_err(|error| error.to_string())?;
     let automatic = try_evaluate_value_and_jacobian(candidate, |variables: &[Dual64]| {
-        let mut positions = coordinates.iter()
-            .map(|value| Dual64::constant(value.position)).collect::<Vec<_>>();
+        let mut positions = coordinates
+            .iter()
+            .map(|value| Dual64::constant(value.position))
+            .collect::<Vec<_>>();
         for (coordinate, value) in unknown.iter().zip(variables) {
             positions[*coordinate] = value.clone();
         }
         raw_scalar_residuals(system, &positions, &indices, tolerance, None)
             .map_err(|error| error.to_string())
-    }).map_err(map_ad_error)?;
-    automatic.jacobian.to_dense().map_err(|error| error.to_string())
+    })
+    .map_err(map_ad_error)?;
+    automatic
+        .jacobian
+        .to_dense()
+        .map_err(|error| error.to_string())
         .map(|matrix| matrix.to_rows())
 }
 
@@ -102,14 +128,12 @@ pub(super) fn differential_terms(
         .iter()
         .map(|coordinate| coordinate.position)
         .collect::<Vec<_>>();
-    let automatic = try_evaluate_value_jacobian_hessians(
-        &positions,
-        |variables: &[SecondOrderDual64]| {
+    let automatic =
+        try_evaluate_value_jacobian_hessians(&positions, |variables: &[SecondOrderDual64]| {
             raw_scalar_residuals(system, variables, &indices, tolerance, None)
                 .map_err(|error| error.to_string())
-        },
-    )
-    .map_err(|error| MechanismError::InvalidDefinition(map_ad_error(error)))?;
+        })
+        .map_err(|error| MechanismError::InvalidDefinition(map_ad_error(error)))?;
     let jacobian = automatic
         .jacobian
         .to_dense()
@@ -130,7 +154,10 @@ pub(super) fn differential_terms(
             value
         })
         .collect();
-    Ok(DifferentialConstraintTerms { jacobian, curvature })
+    Ok(DifferentialConstraintTerms {
+        jacobian,
+        curvature,
+    })
 }
 
 pub(super) fn dynamic_terms(
@@ -141,29 +168,55 @@ pub(super) fn dynamic_terms(
     derivative_step: f64,
 ) -> Result<DynamicConstraintTerms, MechanismError> {
     let indices = indices(coordinates)?;
-    let positions = coordinates.iter().map(|value| value.position).collect::<Vec<_>>();
-    let velocities = coordinates.iter().map(|value| value.velocity).collect::<Vec<_>>();
+    let positions = coordinates
+        .iter()
+        .map(|value| value.position)
+        .collect::<Vec<_>>();
+    let velocities = coordinates
+        .iter()
+        .map(|value| value.velocity)
+        .collect::<Vec<_>>();
     let automatic = try_evaluate_value_and_jacobian(&positions, |variables: &[Dual64]| {
         raw_scalar_residuals(system, variables, &indices, tolerance, Some(time))
             .map_err(|error| error.to_string())
-    }).map_err(|error| MechanismError::InvalidDefinition(map_ad_error(error)))?;
-    let dense = automatic.jacobian.to_dense()
+    })
+    .map_err(|error| MechanismError::InvalidDefinition(map_ad_error(error)))?;
+    let dense = automatic
+        .jacobian
+        .to_dense()
         .map_err(|error| MechanismError::InvalidDefinition(error.to_string()))?;
-    let active = (0..dense.rows()).filter(|row| {
-        automatic.values[*row].abs() > tolerance
-            || (0..dense.columns()).any(|column| dense[(*row, column)].abs() > tolerance)
-    }).collect::<Vec<_>>();
+    let active = (0..dense.rows())
+        .filter(|row| {
+            automatic.values[*row].abs() > tolerance
+                || (0..dense.columns()).any(|column| dense[(*row, column)].abs() > tolerance)
+        })
+        .collect::<Vec<_>>();
     let directional = try_directional_derivatives(
-        time, &positions, &velocities, derivative_step,
+        time,
+        &positions,
+        &velocities,
+        derivative_step,
         |sample_time, sample_positions| {
             raw_residuals(
-                system, coordinates, sample_positions, &indices, tolerance, Some(sample_time),
-            ).map_err(|error| error.to_string())
+                system,
+                coordinates,
+                sample_positions,
+                &indices,
+                tolerance,
+                Some(sample_time),
+            )
+            .map_err(|error| error.to_string())
         },
-    ).map_err(|error| MechanismError::InvalidDefinition(error.to_string()))?;
-    let rows = active.iter().map(|row| {
-        (0..dense.columns()).map(|column| dense[(*row, column)]).collect::<Vec<_>>()
-    }).collect::<Vec<_>>();
+    )
+    .map_err(|error| MechanismError::InvalidDefinition(error.to_string()))?;
+    let rows = active
+        .iter()
+        .map(|row| {
+            (0..dense.columns())
+                .map(|column| dense[(*row, column)])
+                .collect::<Vec<_>>()
+        })
+        .collect::<Vec<_>>();
     Ok(DynamicConstraintTerms {
         residual: active.iter().map(|row| directional.value[*row]).collect(),
         jacobian: DenseMatrix::from_rows(&rows)
@@ -192,12 +245,14 @@ fn raw_residuals(
     };
     let solved = kinematics::solve(&system.component_poses, &system.joints, &sample, tolerance)
         .map_err(MechanismError::InvalidDefinition)?;
-    for (_, closure) in solved.closures { result.extend(closure); }
+    for (_, closure) in solved.closures {
+        result.extend(closure);
+    }
     append_driver_residuals(system, positions, indices, time, &mut result)?;
     Ok(result)
 }
 
-fn raw_scalar_residuals<S: rcmg_calculus::DifferentiableScalar>(
+fn raw_scalar_residuals<S: rcmg_traits::DifferentiableScalar>(
     system: &MechanismSystem,
     positions: &[S],
     indices: &BTreeMap<String, usize>,
@@ -209,33 +264,46 @@ fn raw_scalar_residuals<S: rcmg_calculus::DifferentiableScalar>(
     } else {
         scalar_equations::residuals(system, positions, indices)?
     };
-    result.extend(kinematics::closure_residuals(
-        &system.component_poses, &system.joints, positions, indices, tolerance,
-    ).map_err(MechanismError::InvalidDefinition)?);
+    result.extend(
+        kinematics::closure_residuals(
+            &system.component_poses,
+            &system.joints,
+            positions,
+            indices,
+            tolerance,
+        )
+        .map_err(MechanismError::InvalidDefinition)?,
+    );
     append_driver_residuals(system, positions, indices, time, &mut result)?;
     Ok(result)
 }
 
-fn append_driver_residuals<S: rcmg_calculus::DifferentiableScalar>(
+fn append_driver_residuals<S: rcmg_traits::DifferentiableScalar>(
     system: &MechanismSystem,
     positions: &[S],
     indices: &BTreeMap<String, usize>,
     time: Option<f64>,
     result: &mut Vec<S>,
 ) -> Result<(), MechanismError> {
-    let Some(time) = time else { return Ok(()); };
+    let Some(time) = time else {
+        return Ok(());
+    };
     for driver in system.drivers.iter().filter(|driver| driver.enabled) {
         let target = evaluate_motion_law(&driver.law, time).map_err(|message| {
             MechanismError::InvalidDefinition(alloc::format!("驱动 {}：{message}", driver.id))
         })?;
-        let index = indices.get(&driver.coordinate_id).copied()
+        let index = indices
+            .get(&driver.coordinate_id)
+            .copied()
             .ok_or_else(|| MechanismError::MissingCoordinate(driver.coordinate_id.clone()))?;
         result.push(positions[index].clone() - S::constant(target.position));
     }
     Ok(())
 }
 
-fn indices(coordinates: &[GeneralizedCoordinate]) -> Result<BTreeMap<String, usize>, MechanismError> {
+fn indices(
+    coordinates: &[GeneralizedCoordinate],
+) -> Result<BTreeMap<String, usize>, MechanismError> {
     let mut result = BTreeMap::new();
     for (index, coordinate) in coordinates.iter().enumerate() {
         if result.insert(coordinate.id.clone(), index).is_some() {

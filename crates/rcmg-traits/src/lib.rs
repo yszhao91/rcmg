@@ -34,6 +34,9 @@
 #![no_std]
 #![warn(missing_docs)]
 
+#[cfg(feature = "std")]
+extern crate std;
+
 pub mod geometry;
 pub mod matrix;
 pub mod num;
@@ -45,7 +48,7 @@ pub mod vector;
 
 pub use geometry::{BoundingVolume, Interpolate, Transform};
 pub use matrix::{Matrix, SquareMatrix};
-pub use num::{FloatConstants, Num, One, Zero};
+pub use num::{DifferentiableScalar, FloatConstants, Num, One, Zero};
 pub use optim::{Constraint, Objective};
 pub use structure::{
     LeafBackendMaturity, LeafStructureBackend, LeafStructureCatalog, StructureCapability,

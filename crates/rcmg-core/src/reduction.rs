@@ -1,30 +1,35 @@
-//! 无分配的通用浮点归约；几何、动态向量与谱分解共享原缩放/补偿正文。
+//! 通用实数归约；几何、动态向量、AD与谱分解共享原缩放/补偿正文。
 use crate::FloatScalar;
+use rcmg_traits::DifferentiableScalar;
 
 /// 先归一化再平方，避免可表示范数的中间平方溢出或下溢。
 /// 空输入返回零；遇到首个非有限输入返回其绝对值；结果超出标量域时可为无穷。
-/// 借用迭代器读取两遍，不分配；单位与输入相同，调用方负责拒绝非法结果。
-pub fn norm<T: FloatScalar>(values: impl Iterator<Item = T> + Clone) -> T {
-    let mut scale = T::zero();
+/// 迭代器读取两遍，归约不创建额外容器；AD标量的Clone/算术可能分配梯度。
+/// 单位与输入相同，调用方负责拒绝非法结果；零范数不是可微性证书。
+pub fn norm<T: DifferentiableScalar>(values: impl Iterator<Item = T> + Clone) -> T {
+    let mut scale = T::constant(0.0);
     for value in values.clone() {
-        if value.abs().partial_cmp(&(T::one() / T::zero())) != Some(core::cmp::Ordering::Less) {
-            return value.abs();
+        let absolute = value.abs_value();
+        if !absolute.value().is_finite() {
+            return absolute;
         }
-        scale = scale.max(value.abs());
+        if absolute.value() > scale.value() {
+            scale = absolute;
+        }
     }
-    if scale == T::zero() {
+    if scale.value() == 0.0 {
         return scale;
     }
-    scale
+    scale.clone()
         * sum(values.map(|v| {
-            let n = v / scale;
-            n * n
+            let n = v / scale.clone();
+            n.clone() * n
         }))
         .sqrt()
 }
 
 /// 补偿求和，保留原谱分解的累加次序与舍入合同。
-pub fn sum<T: FloatScalar>(values: impl Iterator<Item = T>) -> T {
+pub fn sum<T: DifferentiableScalar>(values: impl Iterator<Item = T>) -> T {
     let mut accumulator = CompensatedSum::new();
     for value in values {
         accumulator.add(value);
@@ -34,32 +39,33 @@ pub fn sum<T: FloatScalar>(values: impl Iterator<Item = T>) -> T {
 
 /// 原补偿求和的流式状态；多路几何矩积分与迭代器归约共享同一正文。
 /// 不保证正确舍入；非有限值和中间溢出由数值调用方检查。
+/// 标量可拥有梯度；泛型Clone/算术成本不等同普通浮点。
 #[derive(Clone, Copy, Debug)]
 pub struct CompensatedSum<T> {
     total: T,
     correction: T,
 }
-impl<T: FloatScalar> CompensatedSum<T> {
+impl<T: DifferentiableScalar> CompensatedSum<T> {
     /// 创建零状态；累加项须使用同一量纲。
     pub fn new() -> Self {
         Self {
-            total: T::ZERO,
-            correction: T::ZERO,
+            total: T::constant(0.0),
+            correction: T::constant(0.0),
         }
     }
     /// 累加一项，保持原 `sum` 的次序和舍入合同。
     pub fn add(&mut self, value: T) {
-        let next = value - self.correction;
-        let updated = self.total + next;
-        self.correction = (updated - self.total) - next;
+        let next = value - self.correction.clone();
+        let updated = self.total.clone() + next.clone();
+        self.correction = (updated.clone() - self.total.clone()) - next;
         self.total = updated;
     }
     /// 当前浮点和，不是误差区间。
     pub fn total(&self) -> T {
-        self.total
+        self.total.clone()
     }
 }
-impl<T: FloatScalar> Default for CompensatedSum<T> {
+impl<T: DifferentiableScalar> Default for CompensatedSum<T> {
     fn default() -> Self {
         Self::new()
     }

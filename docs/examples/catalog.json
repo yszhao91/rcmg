@@ -195,6 +195,7 @@
       "algorithm_entrypoints": "finite_difference / integrate / ode / dae / autodiff / fourier (optional fft feature)",
       "example_ids": [
         "showcase-integration",
+        "showcase-curve-differentiation",
         "showcase-adaptive-integration",
         "showcase-sampled-integral"
       ],
@@ -287,6 +288,7 @@
         "showcase-curve-segment",
         "showcase-analytic-precision",
         "showcase-parametric-native",
+        "showcase-curve-differentiation",
         "showcase-polyline-fillet",
         "showcase-curve-offset-planar",
         "showcase-curve-offset-spatial",
@@ -15795,63 +15797,58 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-local-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-curve-ad-20261212/local.json"
             }
           ],
-          "scope": "有限综合案例：52原生、11前端测试及strict通过；109消费者210预设/872随机原生-WASM一致；同字节本地站13+7去重20浏览器组、115例226预设/575随机、341复制JS执行与341TS严格检查通过。保留失败重试；不是公网、全库完备或性能认证。"
+          "scope": "本地有界原生/WASM/Chrome实际交互；八复制JS/严格TS；不等同公开Pages或生产SDK绑定。见节点原始证据，不把类型/接口计数当成熟度。"
         },
         "rust_native": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-local-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-curve-ad-20261212/local.json"
             }
           ],
-          "scope": "有限综合案例：52原生、11前端测试及strict通过；109消费者210预设/872随机原生-WASM一致；同字节本地站13+7去重20浏览器组、115例226预设/575随机、341复制JS执行与341TS严格检查通过。保留失败重试；不是公网、全库完备或性能认证。"
+          "scope": "本地有界原生/WASM/Chrome实际交互；八复制JS/严格TS；不等同公开Pages或生产SDK绑定。见节点原始证据，不把类型/接口计数当成熟度。"
         },
         "wasm_compile": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-local-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-curve-ad-20261212/local.json"
             }
           ],
-          "scope": "有限综合案例：52原生、11前端测试及strict通过；109消费者210预设/872随机原生-WASM一致；同字节本地站13+7去重20浏览器组、115例226预设/575随机、341复制JS执行与341TS严格检查通过。保留失败重试；不是公网、全库完备或性能认证。"
+          "scope": "本地有界原生/WASM/Chrome实际交互；八复制JS/严格TS；不等同公开Pages或生产SDK绑定。见节点原始证据，不把类型/接口计数当成熟度。"
         },
         "wasm_run": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-local-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-curve-ad-20261212/local.json"
             }
           ],
-          "scope": "有限综合案例：52原生、11前端测试及strict通过；109消费者210预设/872随机原生-WASM一致；同字节本地站13+7去重20浏览器组、115例226预设/575随机、341复制JS执行与341TS严格检查通过。保留失败重试；不是公网、全库完备或性能认证。"
+          "scope": "本地有界原生/WASM/Chrome实际交互；八复制JS/严格TS；不等同公开Pages或生产SDK绑定。见节点原始证据，不把类型/接口计数当成熟度。"
         },
         "visual_interaction": {
           "status": "passed",
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-local-r1/manifest.json"
+              "path": "process/reviews/evidence/rcmg-curve-ad-20261212/local.json"
             }
           ],
-          "scope": "有限综合案例：52原生、11前端测试及strict通过；109消费者210预设/872随机原生-WASM一致；同字节本地站13+7去重20浏览器组、115例226预设/575随机、341复制JS执行与341TS严格检查通过。保留失败重试；不是公网、全库完备或性能认证。"
+          "scope": "本地有界原生/WASM/Chrome实际交互；八复制JS/严格TS；不等同公开Pages或生产SDK绑定。见节点原始证据，不把类型/接口计数当成熟度。"
         },
         "pages_online": {
-          "status": "passed",
-          "evidence": [
-            {
-              "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-online-r1/manifest.json"
-            }
-          ],
-          "scope": "公开64c74b3/Pages47250251246真实Chrome：115例226预设/575随机与重放、341复制JS执行与341TS严格检查、20组通过，10文件与CI同字节。只认证该快照及有限输入，不推断全算法、任意几何或性能完备。"
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "共享Curve/AD修复后的真实几何与native/WASM/线上分别验收"
         }
       },
-      "description": "原几何约束求解：前后几何、实际残差、剩余参数自由度、原算法与终止原因。 / Real geometric solve: before/after geometry, residuals, parameter DOF, actual methods and termination.",
+      "description": "长度约束的真实求解；目标、初值、固定来源可编辑，独立显示最终作者端点距离，不能仅靠收敛标志判定正确。",
       "units": "位置和尺寸m，角度rad；残差与参数自由度按原求解器合同 / lengths m, angles rad; residuals and parameter DOF follow the original solver",
       "web_adaptation": "原算法在WASM计算；Three.js只消费显示回执。",
       "capability_ids": [
@@ -15861,7 +15858,7 @@
         "kind": "showcase",
         "case_id": "constraint-curve-length",
         "presets": {
-          "扰动后重解 / Perturbed": {
+          "从半米解到一米 / Solve 0.5 to 1m": {
             "scale": 1,
             "perturbation": 0.15,
             "angle": 0.8,
@@ -15872,7 +15869,62 @@
             "mode": "external",
             "curve": "bezier",
             "continuity": "G1",
-            "alignment": "same"
+            "alignment": "same",
+            "initial_length_m": 0.5,
+            "target_length_m": 1.0,
+            "fixed_source": false,
+            "expected_converged": true
+          },
+          "已正确的固定一米 / Valid fixed 1m": {
+            "scale": 1,
+            "perturbation": 0.15,
+            "angle": 0.8,
+            "iterations": 200,
+            "method": "auto",
+            "branch": "minor",
+            "side": "left",
+            "mode": "external",
+            "curve": "bezier",
+            "continuity": "G1",
+            "alignment": "same",
+            "initial_length_m": 1.0,
+            "target_length_m": 1.0,
+            "fixed_source": true,
+            "expected_converged": true
+          },
+          "固定不匹配 / Fixed mismatch": {
+            "scale": 1,
+            "perturbation": 0.15,
+            "angle": 0.8,
+            "iterations": 200,
+            "method": "auto",
+            "branch": "minor",
+            "side": "left",
+            "mode": "external",
+            "curve": "bezier",
+            "continuity": "G1",
+            "alignment": "same",
+            "initial_length_m": 0.5,
+            "target_length_m": 1.0,
+            "fixed_source": true,
+            "expected_converged": false
+          },
+          "缩短到半米 / Shorten to 0.5m": {
+            "scale": 1,
+            "perturbation": 0.15,
+            "angle": 0.8,
+            "iterations": 200,
+            "method": "auto",
+            "branch": "minor",
+            "side": "left",
+            "mode": "external",
+            "curve": "bezier",
+            "continuity": "G1",
+            "alignment": "same",
+            "initial_length_m": 2.0,
+            "target_length_m": 0.5,
+            "fixed_source": false,
+            "expected_converged": true
           }
         }
       },
@@ -15901,7 +15953,25 @@
         "CurveLength"
       ],
       "scenario_group": "constraint-curves",
-      "navigation_group": "constraints"
+      "navigation_group": "constraints",
+      "input_scenarios": [
+        {
+          "id": "grow",
+          "preset": "从半米解到一米 / Solve 0.5 to 1m"
+        },
+        {
+          "id": "fixed-valid",
+          "preset": "已正确的固定一米 / Valid fixed 1m"
+        },
+        {
+          "id": "fixed-mismatch",
+          "preset": "固定不匹配 / Fixed mismatch"
+        },
+        {
+          "id": "shorten",
+          "preset": "缩短到半米 / Shorten to 0.5m"
+        }
+      ]
     },
     {
       "id": "showcase-constraint-curve-control-point",
@@ -20376,6 +20446,176 @@
         {
           "id": "tiny-arc",
           "preset": "微小圆弧 / Tiny arc"
+        }
+      ]
+    },
+    {
+      "id": "showcase-curve-differentiation",
+      "title": "曲线的一阶与二阶微分",
+      "category": "geometry",
+      "kind": "web_lab",
+      "source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/cases/curve_differentiation.rs"
+      },
+      "source_present": true,
+      "entry_selector": "curve-differentiation",
+      "modules": [
+        "rcmg-curve",
+        "rcmg-calculus"
+      ],
+      "support_modules": [
+        "rcmg-core"
+      ],
+      "visual_url": "labs.html#showcase-curve-differentiation",
+      "checks": {
+        "rust_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-curve-ad-20261212/local.json"
+            }
+          ],
+          "scope": "本地有界原生/WASM/Chrome实际交互；八复制JS/严格TS；不等同公开Pages或生产SDK绑定。见节点原始证据，不把类型/接口计数当成熟度。"
+        },
+        "rust_native": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-curve-ad-20261212/local.json"
+            }
+          ],
+          "scope": "本地有界原生/WASM/Chrome实际交互；八复制JS/严格TS；不等同公开Pages或生产SDK绑定。见节点原始证据，不把类型/接口计数当成熟度。"
+        },
+        "wasm_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-curve-ad-20261212/local.json"
+            }
+          ],
+          "scope": "本地有界原生/WASM/Chrome实际交互；八复制JS/严格TS；不等同公开Pages或生产SDK绑定。见节点原始证据，不把类型/接口计数当成熟度。"
+        },
+        "wasm_run": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-curve-ad-20261212/local.json"
+            }
+          ],
+          "scope": "本地有界原生/WASM/Chrome实际交互；八复制JS/严格TS；不等同公开Pages或生产SDK绑定。见节点原始证据，不把类型/接口计数当成熟度。"
+        },
+        "visual_interaction": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-curve-ad-20261212/local.json"
+            }
+          ],
+          "scope": "本地有界原生/WASM/Chrome实际交互；八复制JS/严格TS；不等同公开Pages或生产SDK绑定。见节点原始证据，不把类型/接口计数当成熟度。"
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "本节点候选，真实native/WASM/网页交互和复制JS/TS分别验收"
+        }
+      },
+      "description": "灰色原曲线、橙色一阶导和紫色二阶导；移动参数，直接比较同一Curve的解析Jet与实际稀疏AD/Hessian。不是差分。",
+      "units": "位置m；一阶m/原生参数，二阶m/原生参数²。图中局部坐标除以scale_m，两类导数箭头均显式乘arrow_scale，不是单位切向或曲率向量。当前分支导数，不证明接缝可微。",
+      "web_adaptation": "只将绘图转换为局部坐标并除以名义尺度；回执保留原世界 m 值。 / Display-only local normalization; receipts retain world values.",
+      "capability_ids": [
+        "Curves",
+        "AutomaticDifferentiation"
+      ],
+      "runtime": {
+        "kind": "showcase",
+        "case_id": "curve-differentiation",
+        "presets": {
+          "抛物线形Bezier / Quadratic Bezier": {
+            "family": "bezier",
+            "origin_m": 0.0,
+            "scale_m": 1.0,
+            "fraction": 0.37,
+            "weight": 2.0,
+            "segments": 64,
+            "arrow_scale": 0.2
+          },
+          "圆的一二阶方向 / Circle directions": {
+            "family": "circle",
+            "origin_m": 0.0,
+            "scale_m": 1.0,
+            "fraction": 0.37,
+            "weight": 2.0,
+            "segments": 64,
+            "arrow_scale": 0.2
+          },
+          "有理样条原生域 / NURBS native domain": {
+            "family": "bspline",
+            "origin_m": 0.0,
+            "scale_m": 1.0,
+            "fraction": 0.37,
+            "weight": 2.0,
+            "segments": 64,
+            "arrow_scale": 0.2
+          },
+          "圆弧内部 / Arc interior": {
+            "family": "circular-arc",
+            "origin_m": 0.0,
+            "scale_m": 1.0,
+            "fraction": 0.37,
+            "weight": 2.0,
+            "segments": 64,
+            "arrow_scale": 0.2
+          }
+        }
+      },
+      "rust_command": "cargo run --manifest-path examples/showcase/Cargo.toml --bin rcmg-showcase-cli -- curve-differentiation '<JSON>'",
+      "title_en": "Curve Jacobian and Hessian",
+      "binding_source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/runtime.rs"
+      },
+      "kernel_sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-curve/src/parametric/evaluation.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-calculus/src/autodiff/second_order.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-traits/src/num/differentiable.rs"
+        }
+      ],
+      "rustdoc_paths": [
+        "geometry/curve/enum.ParametricCurve.html",
+        "core/trait.DifferentiableScalar.html",
+        "geometry/curve/struct.FrozenNurbsView.html"
+      ],
+      "navigation_group": "numerics",
+      "input_scenarios": [
+        {
+          "id": "bezier",
+          "preset": "抛物线形Bezier / Quadratic Bezier"
+        },
+        {
+          "id": "circle",
+          "preset": "圆的一二阶方向 / Circle directions"
+        },
+        {
+          "id": "nurbs",
+          "preset": "有理样条原生域 / NURBS native domain"
+        },
+        {
+          "id": "arc",
+          "preset": "圆弧内部 / Arc interior"
         }
       ]
     },

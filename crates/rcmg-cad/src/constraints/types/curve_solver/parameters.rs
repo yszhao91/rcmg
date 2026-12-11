@@ -61,7 +61,7 @@ pub(super) fn to_params(curve: &ParametricCurve) -> Vec<f32> {
     out
 }
 
-pub(super) fn from_params(curve: &mut ParametricCurve, values: &[f32]) {
+pub(super) fn from_params<T: Clone>(curve: &mut ParametricCurve<T>, values: &[T]) {
     match curve {
         ParametricCurve::Line { start, end }
         | ParametricCurve::Circle {
@@ -89,8 +89,8 @@ pub(super) fn from_params(curve: &mut ParametricCurve, values: &[f32]) {
             max_parameter,
         } => {
             set_three(values, vertex, axis, lateral);
-            *min_parameter = values[9];
-            *max_parameter = values[10];
+            *min_parameter = values[9].clone();
+            *max_parameter = values[10].clone();
         }
         ParametricCurve::Hyperbola {
             center,
@@ -101,8 +101,8 @@ pub(super) fn from_params(curve: &mut ParametricCurve, values: &[f32]) {
             ..
         } => {
             set_three(values, center, major, minor);
-            *min_parameter = values[9];
-            *max_parameter = values[10];
+            *min_parameter = values[9].clone();
+            *max_parameter = values[10].clone();
         }
         ParametricCurve::Ellipse {
             center,
@@ -118,8 +118,8 @@ pub(super) fn from_params(curve: &mut ParametricCurve, values: &[f32]) {
             ..
         } => {
             set_three(values, center, major, minor);
-            *start_angle = values[9];
-            *end_angle = values[10];
+            *start_angle = values[9].clone();
+            *end_angle = values[10].clone();
         }
         ParametricCurve::Bezier { control_points }
         | ParametricCurve::BSpline { control_points, .. } => set_points(values, control_points),
@@ -134,16 +134,20 @@ fn push_points(out: &mut Vec<f32>, points: &[XYZ<f32>]) {
 fn push_three(out: &mut Vec<f32>, points: [XYZ<f32>; 3]) {
     push_points(out, &points);
 }
-fn set_points(values: &[f32], points: &mut [XYZ<f32>]) {
+fn set_points<T: Clone>(values: &[T], points: &mut [XYZ<T>]) {
     for (i, p) in points.iter_mut().enumerate() {
         *p = xyz(values, i * 3);
     }
 }
-fn set_three(values: &[f32], a: &mut XYZ<f32>, b: &mut XYZ<f32>, c: &mut XYZ<f32>) {
+fn set_three<T: Clone>(values: &[T], a: &mut XYZ<T>, b: &mut XYZ<T>, c: &mut XYZ<T>) {
     *a = xyz(values, 0);
     *b = xyz(values, 3);
     *c = xyz(values, 6);
 }
-fn xyz(values: &[f32], offset: usize) -> XYZ<f32> {
-    XYZ::new(values[offset], values[offset + 1], values[offset + 2])
+fn xyz<T: Clone>(values: &[T], offset: usize) -> XYZ<T> {
+    XYZ::new(
+        values[offset].clone(),
+        values[offset + 1].clone(),
+        values[offset + 2].clone(),
+    )
 }

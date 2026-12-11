@@ -8,7 +8,7 @@
     "delivery": "每节点分别记录Owner、规范数据、真实消费者、独立oracle、native/WASM、复杂输入/预设/随机种子、复制代码及性能；Git/CI/Pages/注册包分开签收",
     "p0": "产品非预期错误优先；相关P0优先修复，不把无关P0全量清理作为高收益功能的前置",
     "reuse": "优先直接吸收成熟开源实现：固定源码/版本，保规范原类型与唯一Owner，来源许可、退化域、性能差分和同源demo同节点验证。",
-    "next_node": "Seal original Gate2 validation API and visible demo publication, review remaining original Gate2 hygiene, then original f64/Curve/AD/CAD and release gates; no new algorithm families."
+    "next_node": "Seal and publish original Gate3 shared Curve/AD/CAD node, verify public CI/Pages; continue remaining original f64 editing/CAD and release gates, no new algorithm families."
   },
   "source_snapshot": "原108项审计基线为Xor97a8506；G09/G10按后续真实源码/节点原件更新，不反写历史基线计数。",
   "source_file_search_count": 11697,
@@ -493,22 +493,33 @@
       "id": "N09",
       "category": "数值与求解",
       "title": "共用普通浮点/AD接口",
-      "status": "candidate",
+      "status": "partial",
       "owner": "rcmg-traits",
       "priority": "P1",
       "sources": [
         {
           "root": "rcmg",
-          "path": "crates/rcmg-traits/src/lib.rs"
+          "path": "crates/rcmg-traits/src/num/differentiable.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-curve/src/parametric/evaluation.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-curve/src/nurbs/projection.rs"
         }
       ],
-      "findings": "接口已实现，583项与CAD910/七库strict通过；宿主/WASM/320行保真仍待验，源码冻结",
-      "implementation_verification": "source_contract_review_only",
-      "native": "not_rerun_in_this_audit",
-      "wasm": "not_rerun_in_this_audit",
-      "performance": "not_certified_by_presence",
-      "demo_ids": [],
-      "binding": "not_implied_by_module_or_demo",
+      "findings": "共同实数合同归Traits，Core/Curve/Calculus直接共用；十族Curve实际AD、解析Jet与CAD批量变量投影已实现并本地签收，修正1m长度约束和商法则范围反例。公开发行待验；不等于完整f64 CAD作者/精确编辑、反向AD或全尺度精度完成。",
+      "implementation_verification": "bounded_shared_curve_ad_and_real_CAD_consumers_local_passed",
+      "native": "impacted_owner_and_facade_tests_passed; real_Xor_reference_and_creation_consumers_passed",
+      "wasm": "154_cases_418_presets_2003_generated_native_wasm_passed; real_Chrome_8_cases_and_JS_TS_passed",
+      "performance": "not_measured_or_certified_by_this_node",
+      "demo_ids": [
+        "showcase-curve-differentiation",
+        "showcase-constraint-curve-length"
+      ],
+      "binding": "Rust original types/API; showcase ABI demo only, not additional production JS/TS bindings",
       "owner_status": "existing_or_proposed_with_existing_capability_family",
       "required_backends": "semantic_capability; alternative paper backends are not all mandatory",
       "acceptance": [
@@ -528,7 +539,11 @@
       ],
       "depends_on": [],
       "consumer_boundary": "Xor只作作者/ECS/资源/设备/交互适配，不复制公共内核",
-      "contract_group": "numerics"
+      "contract_group": "numerics",
+      "local_evidence": {
+        "root": "xor",
+        "path": "process/reviews/evidence/rcmg-curve-ad-20261212/local.json"
+      }
     },
     {
       "id": "N10",

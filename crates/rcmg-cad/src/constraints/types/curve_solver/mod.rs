@@ -4,3 +4,4 @@ mod contract;
 mod parameters;
 mod state;
 pub use contract::CurveSolverState;
+pub(crate) use state::project_curve_state;

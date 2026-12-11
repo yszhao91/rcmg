@@ -2,7 +2,7 @@
 use rcmg_core::XYZ;
 use rcmg_curve::ParametricCurve;
 
-pub(super) fn curve(
+pub(in crate::cases) fn curve(
     family: &str,
     origin: f64,
     scale: f64,

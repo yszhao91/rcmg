@@ -5,9 +5,19 @@ import { createHash } from 'node:crypto';
 import { regularFile } from './paths.mjs';
 
 export const maxBytes = 512 * 1024 * 1024;
+// 完整API/541条示例路由实测521MiB；整站另含SSR页面和清单，不能与原始资源混算。
+export const maxSiteBytes = 576 * 1024 * 1024;
+// 复用Cargo文档缓存时可能仍有已迁移Owner的旧页；发布不能重新暴露退役类型入口。
+// 当前合法Owner是rcmg-traits（CHANGELOG），这里只过滤三个已核验的旧产物，不改源缓存。
+const retiredAPI = new Set([
+  'api/rcmg_calculus/autodiff/trait.DifferentiableScalar.html',
+  'api/rcmg_calculus/autodiff/scalar/trait.DifferentiableScalar.html',
+  'api/trait.impl/rcmg_calculus/autodiff/scalar/trait.DifferentiableScalar.js',
+]);
 export async function resourceFiles(root, packageRoot = null, apiRoot = null) {
-  const required = ['api/rcmg/index.html', 'demos/pkg/rcmg_ffi.js', 'demos/pkg/rcmg_ffi_bg.wasm',
-    'licenses/LICENSE-MIT', 'licenses/LICENSE-APACHE', 'build.json'];
+  const required = ['licenses/LICENSE-MIT', 'licenses/LICENSE-APACHE', 'build.json',
+    ...(!apiRoot ? ['api/rcmg/index.html'] : []),
+    ...(!packageRoot ? ['demos/pkg/rcmg_ffi.js', 'demos/pkg/rcmg_ffi_bg.wasm'] : [])];
   for (const path of required) await regularFile(root, path);
   if (apiRoot) for (const name of ['rcmg/index.html','rcmg/all.html']) await regularFile(apiRoot,name);
   const packagePath = name => packageRoot ? regularFile(packageRoot, name) : regularFile(root, `demos/pkg/${name}`);
@@ -37,6 +47,7 @@ export async function resourceFiles(root, packageRoot = null, apiRoot = null) {
       if (item.isSymbolicLink()) throw new Error(`资源包含链接：${path}`);
       if (item.isDirectory()) await walk(path,sourceRoot,prefix);
       else if (item.isFile()) {
+        if (retiredAPI.has(prefix+path)) continue;
         const source = await regularFile(sourceRoot, path);
         files.push({ source, path:prefix+path, bytes: (await stat(source)).size, sha256: paired.get(prefix+path) });
       }

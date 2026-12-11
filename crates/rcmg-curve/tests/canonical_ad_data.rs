@@ -1,9 +1,8 @@
 //! 同一XYZ/CurveJet承载稀疏微分；验证数据及代数，不冒充可微曲线内核已归集。
-use rcmg_calculus::{
-    DifferentiableScalar, evaluate_value_and_jacobian, evaluate_value_jacobian_hessians,
-};
+use rcmg_calculus::{evaluate_value_and_jacobian, evaluate_value_jacobian_hessians};
 use rcmg_core::XYZ;
 use rcmg_curve::CurveJet;
+use rcmg_traits::DifferentiableScalar;
 
 /// q(u)=(a*u²,b*u,c)，u=2。a/b/c单位m，u无量纲。
 /// 独立手算的Jet用于验证原数据与Calculus联用，不提供第二份库求值入口。

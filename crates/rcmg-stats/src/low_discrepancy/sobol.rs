@@ -1,5 +1,5 @@
 //! 二维未扰乱Sobol数字网，Gray码递推；方向数按Joe–Kuo生成公式（第二维x+1,m1=1）。
-//! 参考https://web.maths.unsw.edu.au/~fkuo/sobol/joe-kuo-notes.pdf；无外部表或运行依赖。
+//! 参考[Joe–Kuo笔记](https://web.maths.unsw.edu.au/~fkuo/sobol/joe-kuo-notes.pdf)；无外部表或运行依赖。
 use rcmg_core::XY;
 
 /// 二维32位Sobol序列。输出无量纲[0,1)，以f64精确表示32位二进制小数。

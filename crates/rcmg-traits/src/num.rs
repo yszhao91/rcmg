@@ -3,7 +3,10 @@
 //! 提供基础的数值类型抽象。
 
 mod constants;
+mod differentiable;
+mod real_impl;
 pub use constants::FloatConstants;
+pub use differentiable::DifferentiableScalar;
 
 /// 零元素 trait
 ///

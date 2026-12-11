@@ -58,6 +58,25 @@ impl SparseHessian {
         from_terms(terms)
     }
 
+    // a=q*b二阶微分；先完成稀疏抵消，再逐项除b，不使用倒数的平方/立方。
+    pub(super) fn quotient(
+        left: &Self,
+        right: &Self,
+        quotient_gradient: &SparseGradient,
+        denominator_gradient: &SparseGradient,
+        value: f64,
+        denominator: f64,
+    ) -> Self {
+        let mut terms = BTreeMap::new();
+        add_hessian(&mut terms, left, 1.0);
+        add_hessian(&mut terms, right, -value);
+        add_cross(&mut terms, quotient_gradient, denominator_gradient, -1.0);
+        for derivative in terms.values_mut() {
+            *derivative /= denominator;
+        }
+        from_terms(terms)
+    }
+
     pub(super) fn product(
         left: &Self,
         left_gradient: &SparseGradient,

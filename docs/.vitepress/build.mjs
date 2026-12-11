@@ -5,7 +5,7 @@ import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { docs, here, library, layoutPaths, generated } from './paths.mjs';
-import { resourceFiles, copyResources, maxBytes } from './assets.mjs';
+import { resourceFiles, copyResources, maxSiteBytes } from './assets.mjs';
 import { npmNotices } from './npm_notices.mjs';
 import { showcaseFiles } from './showcase_assets.mjs';
 
@@ -64,7 +64,7 @@ async function main() {
     return bytes;
   }
   const bytes = await count(output);
-  if (bytes > maxBytes) throw new Error('站点资源超出预算');
+  if (bytes > maxSiteBytes) throw new Error('站点资源超出预算');
   const report = { repository: 'rcmg', framework: `vitepress@${framework.version}`, base: '/rcmg/',
     runtime_status: 'not_verified_by_static_build', layout: args.layout, assets_root: root, api_root: apiRoot, ffi_root: ffiRoot, showcase_root: showcaseRoot,
     catalog_sha256: createHash('sha256').update(catalog).digest('hex'), artifacts,
@@ -72,7 +72,7 @@ async function main() {
     npm_missing_root_notices: dependencies.filter(item => item.included_notices.length === 0).map(item => item.name) };
   const manifest = Buffer.from(JSON.stringify(report, null, 2) + '\n', 'utf8');
   const totalBytes = bytes + manifest.length;
-  if (totalBytes > maxBytes) throw new Error('站点及完整哈希清单超出预算');
+  if (totalBytes > maxSiteBytes) throw new Error('站点及完整哈希清单超出预算');
   await writeFile(resolve(output, 'build.json'), manifest);
   await writeFile(resolve(output, '.nojekyll'), '');
   console.log(JSON.stringify({ output, resources: artifacts.length, bytes: totalBytes, runtime_status: report.runtime_status }));

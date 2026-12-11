@@ -4,7 +4,7 @@ use rcmg_core::XYZ;
 use rcmg_curve::{Curve, sample_curve};
 use serde_json::{Value, json};
 
-mod input;
+pub(super) mod input;
 
 pub fn run(value: &Value) -> Result<Output, String> {
     let origin = number(value, "origin_m", -1e9, 1e9)?;
@@ -22,6 +22,9 @@ pub fn run(value: &Value) -> Result<Output, String> {
     let parameter = start + (end - start) * fraction;
     let jet = curve.jet(parameter);
     let point = curve.point_at(parameter);
+    let length = curve
+        .length()
+        .map_err(|error| format!("曲线弧长估计失败: {error}"))?;
     let coordinates = |p: XYZ<f64>| [p.x, p.y, p.z];
     // 渲染回执使用局部坐标/名义尺度。原值、导数及f32窄化损失仍完整保留。
     let display = |p: XYZ<f64>| [(p.x - origin) / scale, p.y / scale, p.z / scale];
@@ -72,7 +75,7 @@ pub fn run(value: &Value) -> Result<Output, String> {
         "native_domain":[start,end],"parameter":parameter,"fraction":fraction,
         "point_m":coordinates(point),"jet_point_m":coordinates(jet.point),
         "first_m_per_parameter":coordinates(jet.first),"second_m_per_parameter2":coordinates(jet.second),
-        "length_estimate_m":curve.length(),"f32_comparison":comparison,
+        "length_estimate_m":length,"f32_comparison":comparison,
         "display":"XY正视图，局部坐标除以scale_m；绿=f64，橙=显式窄化f32，蓝=单位切向。窄化差异不等于f64已证明正确。",
         "scope":"10种原生曲线求值/导数/统一Curve；弧长为64段估计；f64编辑/偏移与AD另验。"
     }), paths).with_labels(labels))

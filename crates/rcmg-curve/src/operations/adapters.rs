@@ -2,8 +2,9 @@
 use super::Curve;
 use crate::{CubicBezier, NurbsCurve, ParametricCurve, QuadraticBezier};
 use rcmg_core::{FloatScalar, XYZ};
+use rcmg_traits::DifferentiableScalar;
 
-impl<T: FloatScalar + Into<f64>> Curve<T> for ParametricCurve<T> {
+impl<T: DifferentiableScalar> Curve<T> for ParametricCurve<T> {
     fn evaluate(&self, parameter: T) -> XYZ<T> {
         self.point_at(parameter)
     }
@@ -11,11 +12,9 @@ impl<T: FloatScalar + Into<f64>> Curve<T> for ParametricCurve<T> {
     fn tangent(&self, parameter: T) -> XYZ<T> {
         let first = self.jet(parameter).first;
         // 与其它Curve实现一样要求该参数处正则；f64不平方微小/巨大导数。
-        let length = if T::MANTISSA_DIGITS == f32::MANTISSA_DIGITS {
-            first.length()
-        } else {
-            rcmg_core::reduction::norm([first.x, first.y, first.z].into_iter())
-        };
+        let length = rcmg_core::reduction::norm(
+            [first.x.clone(), first.y.clone(), first.z.clone()].into_iter(),
+        );
         first / length
     }
 
@@ -28,7 +27,10 @@ impl<T: FloatScalar + Into<f64>> Curve<T> for ParametricCurve<T> {
         self.domain()
     }
 
-    fn conservative_bounds(&self, range: (T, T)) -> Option<(XYZ<f64>, XYZ<f64>)> {
+    fn conservative_bounds(&self, range: (T, T)) -> Option<(XYZ<f64>, XYZ<f64>)>
+    where
+        T: FloatScalar,
+    {
         match self {
             Self::Line { start, end } => {
                 crate::bezier::interval_control_bounds(&[*start, *end], range)

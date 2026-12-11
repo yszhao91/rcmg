@@ -1,13 +1,14 @@
 //! 每个例子只构造输入、调用原库和整理回执。
-mod analytic_precision;
 mod adaptive_integration;
+mod analytic_precision;
+mod boolean_copy_array;
+mod boolean_details;
+mod boolean_precision;
 mod constraints;
+mod curve_differentiation;
 mod direct_owners;
 mod domains;
 mod exact_boolean;
-mod boolean_details;
-mod boolean_copy_array;
-mod boolean_precision;
 mod geometric;
 mod geometry;
 mod gjk_proximity;
@@ -28,19 +29,19 @@ mod ray_batch;
 mod registration;
 mod routing;
 mod segment_distance;
-mod solids;
 mod sobol;
+mod solids;
 mod spatial;
 mod structures;
 mod topology_edit;
 pub use routing::run;
 
 mod curve_offset;
-mod sample_displacement;
-mod sample_geometry;
-mod polyline_turns;
 mod mesh_displacement;
 mod mesh_measurement;
+mod polyline_turns;
+mod sample_displacement;
+mod sample_geometry;
 mod topology_validation;
 
 mod sample_estimates;

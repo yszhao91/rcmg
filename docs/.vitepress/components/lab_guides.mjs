@@ -2,6 +2,12 @@
 import {constraintObservations} from './constraint_guides.mjs';
 const guide = (question, observe, experiment) => ({ question, observe, experiment });
 const specific = {
+  'curve-differentiation':guide('沿曲线移动时，方向和方向变化怎样计算？ / Curve derivatives',
+    '灰线是原曲线，橙箭头是一阶导，紫箭头是二阶导；二者均为实际AD返回值乘箭头倍率，并非单位向量。下方同时显示原Curve解析Jet与AD之差。',
+    '拖动参数位置，改曲线族、尺寸或有理权重。B样条使用原生域[2,5]。显式圆弧端点有保真平台，平台点的AD与内侧Jet可不同；接缝不提供可微证书。'),
+  'constraint-curve-length':guide('求解器说成功，真实端点距离也正确吗？ / Verify the solved geometry',
+    '灰线为初始几何，绿线为实际解。目标长度和端点距离分别显示；端点距离独立读取最终作者坐标，不复用弧长积分或收敛标志。',
+    '修改初始/目标长度；勾选固定来源测试已正确的1米线段。固定长度不等于目标时应明确不收敛。CAD作者仍为f32，内部AD为f64。'),
   'topo-manifold-check':guide('两张面碰在一点，为什么不一定是流形？ / Vertex and edge manifoldness',
     '蓝绿边是原面，红色标记来自Topo真实拒绝。夹点只有原V0一个身份；勾选拆开夹点后，坐标仍重合但身份分成V0/V5。这里只检查所选壳的边use与顶点邻域；开放或多分量可以通过，不代表几何嵌入合法。',
     '先切夹点并切换独立身份，再看孔边被三面使用及坏引用。高度改变空间形状；翻面不会改变流形性。可展开JSON编辑原顶点、边start/end及面outer/holes（均为原边ID）。'),
@@ -186,6 +192,16 @@ Object.assign(names,{trapezoid:'梯形积分 / Trapezoid',simpson:'Simpson 积�
 Object.assign(names,{midpoint:'中点 / Midpoint',inside:'位于区间内 / Inside',midpoint_bits_hex:'f64位模式 / Bits',regions:'材料区域 / Regions',holes:'孔 / Holes',input_vertices:'输入点 / Input vertices',
   output_vertices:'结果点 / Output vertices',work_units:'工作数 / Work',operation:'操作 / Operation',fill_rule:'填充规则 / Fill rule'});
 export function resultFacts(summary) {
+  if(summary?.demo==='curve-differentiation')return [
+    {label:'原生参数 / Parameter',value:summary.parameter},
+    {label:'一阶导 / First',value:summary.first_m_per_parameter.map(x=>Number(x.toPrecision(6))).join(', ')},
+    {label:'二阶导 / Second',value:summary.second_m_per_parameter2.map(x=>Number(x.toPrecision(6))).join(', ')},
+    {label:'AD与Jet最大差 / Difference',value:summary.max_derivative_difference}];
+  if(summary?.constraint==='CurveLength')return [
+    {label:'求解 / Solve',value:summary.converged?'收敛 / Converged':'未收敛 / Not converged'},
+    {label:'目标 m / Target',value:summary.target_length_m},
+    {label:'实际端点距离 m / Actual',value:summary.actual_endpoint_distance_m},
+    {label:'距离误差 m / Error',value:summary.endpoint_distance_error_m}];
   if(['topo-manifold-check','topo-winding-check'].includes(summary?.operation))return [
     {label:'所选检查 / Check',value:summary.operation==='topo-manifold-check'?'流形 / Manifold':'局部绕序 / Winding'},
     {label:'结果 / Result',value:summary.accepted?'通过 / Pass':'拒绝 / Rejected'},

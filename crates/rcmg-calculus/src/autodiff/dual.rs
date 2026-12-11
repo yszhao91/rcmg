@@ -33,6 +33,29 @@ impl Dual64 {
         self.value
     }
 
+    /// 与原f64中点同值，两个来源梯度各取一半。
+    pub fn midpoint(self, other: Self) -> Self {
+        Self {
+            value: self.value.midpoint(other.value),
+            gradient: SparseGradient::linear_combination(&self.gradient, 0.5, &other.gradient, 0.5),
+        }
+    }
+
+    /// 欧几里得余数的当前商分支；不认证接缝可微性，非法数值由求值入口拒绝。
+    pub fn rem_euclid(self, modulus: Self) -> Self {
+        let value = rcmg_traits::DifferentiableScalar::rem_euclid(self.value, modulus.value);
+        let quotient = (self.value - value) / modulus.value;
+        Self {
+            value,
+            gradient: SparseGradient::linear_combination(
+                &self.gradient,
+                1.0,
+                &modulus.gradient,
+                -quotient,
+            ),
+        }
+    }
+
     /// 返回稀疏梯度。
     pub fn gradient(&self) -> &SparseGradient {
         &self.gradient
@@ -181,15 +204,10 @@ impl Mul for Dual64 {
 impl Div for Dual64 {
     type Output = Self;
     fn div(self, right: Self) -> Self::Output {
-        let denominator = right.value * right.value;
+        let value = self.value / right.value;
         Self {
-            value: self.value / right.value,
-            gradient: SparseGradient::linear_combination(
-                &self.gradient,
-                1.0 / right.value,
-                &right.gradient,
-                -self.value / denominator,
-            ),
+            value,
+            gradient: SparseGradient::quotient(&self.gradient, &right.gradient, value, right.value),
         }
     }
 }

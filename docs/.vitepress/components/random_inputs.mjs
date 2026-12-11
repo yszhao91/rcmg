@@ -90,7 +90,7 @@ export async function randomInput(id, seed, template, preserveScenario=false) {
     }else{value.subject=paths(value.subject);value.clip=paths(value.clip);value.tolerance_m*=scale;}
     return value;
   }
-  if(preserveScenario&&id==='parametric-native'){
+  if(id==='curve-differentiation'||(preserveScenario&&id==='parametric-native')){
     value.scale_m*=real(.8,1.2);if(value.fraction!==0&&value.fraction!==1)value.fraction=real(.05,.95);
     return value;
   }

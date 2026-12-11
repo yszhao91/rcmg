@@ -15,8 +15,14 @@ fn native_f64_constants_are_not_widened_f32() {
 #[test]
 fn hyperbolic_and_periodic_operations_keep_native_precision() {
     let value = 0.123456789012345_f64;
-    assert!((<f64 as FloatScalar>::sinh(value) - value.sinh()).abs() < 2e-17);
-    assert!((<f64 as FloatScalar>::cosh(value) - value.cosh()).abs() < 3e-16);
-    assert_eq!(<f64 as FloatScalar>::rem_euclid(-0.25, 1.0), 0.75);
-    assert_eq!(<f32 as FloatScalar>::rem_euclid(-0.25, 1.0), 0.75);
+    assert!((<f64 as rcmg_traits::DifferentiableScalar>::sinh(value) - value.sinh()).abs() < 2e-17);
+    assert!((<f64 as rcmg_traits::DifferentiableScalar>::cosh(value) - value.cosh()).abs() < 3e-16);
+    assert_eq!(
+        <f64 as rcmg_traits::DifferentiableScalar>::rem_euclid(-0.25, 1.0),
+        0.75
+    );
+    assert_eq!(
+        <f32 as rcmg_traits::DifferentiableScalar>::rem_euclid(-0.25, 1.0),
+        0.75
+    );
 }

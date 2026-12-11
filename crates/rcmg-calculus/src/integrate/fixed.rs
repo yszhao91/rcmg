@@ -1,7 +1,8 @@
 //! 保留原三种固定求积规则；统一有限域/预算/回调失败与Core补偿归约。
 use super::IntegrationError as Error;
 use core::convert::Infallible;
-use rcmg_core::{FloatScalar, reduction::sum};
+use rcmg_core::reduction::sum;
+use rcmg_traits::DifferentiableScalar;
 
 /// 原固定规则的选择，不包含自适应终止或误差估计。
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -37,13 +38,14 @@ const WEIGHTS: [f64; 5] = [
 ];
 const DEFAULT_EVALUATIONS: usize = 1_000_000;
 
-/// 固定规则求积，借用可失败回调；原生f32/f64，不将f64缩窄。
+/// 固定规则求积，借用可失败回调；同一正文支持原生f32/f64及拥有梯度的标量。
 ///
 /// 输入参数单位沿调用方，结果单位为函数值单位×参数单位。
 /// 固定规则没有误差估计/收敛证明，不能以成功值冒充达到指定误差。
-/// 零域不求值，逆向保符号；非法分区/非有限边界在回调前拒绝。
+/// 相同端点且边界微分相同的零域不求值；等当前值的活动边界仍保梯度，逆向保符号。
+/// 非法分区/非有限边界在回调前拒绝；有限当前值不认证梯度精度或所有微分项可表示。
 /// 累计求值数先与max_evaluations比较；回调可返回自己的取消/超时错误，原值传播。
-/// O(分区数)时间、O(1)工作内存；Core补偿和不保证所有极端加权中间量可表示。
+/// 普通标量O(分区数)时间、O(1)工作内存，AD梯度存储/运算另计；不保证极端中间量可表示。
 /// 函数非有限、加权下溢/溢出或结果无法表示均明确失败，不返回部分结果。
 /// 样点按工作精度舍入，极窄域可有重合节点；本合同不承诺节点互异或连续误差界。
 pub fn integrate_fixed_with<T, F, E>(
@@ -54,14 +56,10 @@ pub fn integrate_fixed_with<T, F, E>(
     max_evaluations: usize,
 ) -> Result<T, Error<E>>
 where
-    T: FloatScalar + Into<f64>,
+    T: DifferentiableScalar,
     F: FnMut(T) -> Result<T, E>,
 {
-    if !a.into().is_finite()
-        || !b.into().is_finite()
-        || T::from_f64(a.into()) != a
-        || T::from_f64(b.into()) != b
-    {
+    if !a.value().is_finite() || !b.value().is_finite() {
         return Err(Error::InvalidInput);
     }
     let intervals = match rule {
@@ -72,8 +70,8 @@ where
         FixedRule::GaussLegendre5 => None,
         _ => return Err(Error::InvalidInput),
     };
-    if a == b {
-        return Ok(T::ZERO);
+    if a.value() == b.value() && !(b.clone() - a.clone()).has_differentials() {
+        return Ok(T::constant(0.0));
     }
     let evaluations = match intervals {
         Some(n) => n.checked_add(1).ok_or(Error::EvaluationBudget)?,
@@ -82,15 +80,15 @@ where
     if evaluations > max_evaluations {
         return Err(Error::EvaluationBudget);
     }
-    if intervals.is_some_and(|n| (n as u128) > (1_u128 << T::MANTISSA_DIGITS.min(usize::BITS))) {
+    if intervals.is_some_and(|n| (n as u128) > (1_u128 << T::precision_bits().min(usize::BITS))) {
         return Err(Error::RoundoffLimit);
     }
-    let mid = T::from_f64(a.into().midpoint(b.into()));
-    let length = b - a;
-    let half = if length.into().is_finite() {
-        length * T::from_f64(0.5)
+    let mid = a.clone().midpoint(b.clone());
+    let length = b.clone() - a.clone();
+    let half = if length.value().is_finite() {
+        length.clone() * T::constant(0.5)
     } else {
-        b * T::from_f64(0.5) - a * T::from_f64(0.5)
+        b.clone() * T::constant(0.5) - a.clone() * T::constant(0.5)
     };
     let mut index = 0;
     let mut failure = None;
@@ -101,18 +99,20 @@ where
         let i = index;
         index += 1;
         let (point, weight) = match rule {
-            FixedRule::GaussLegendre5 => {
-                (mid + half * T::from_f64(NODES[i]), T::from_f64(WEIGHTS[i]))
-            }
+            FixedRule::GaussLegendre5 => (
+                mid.clone() + half.clone() * T::constant(NODES[i]),
+                T::constant(WEIGHTS[i]),
+            ),
             FixedRule::Trapezoidal { intervals: n } | FixedRule::Simpson { intervals: n } => {
                 let point = if i == 0 {
-                    a
+                    a.clone()
                 } else if i == n {
-                    b
+                    b.clone()
                 } else {
-                    mid + half
-                        * (T::from_f64(2.) * (T::from_f64(i as f64) / T::from_f64(n as f64))
-                            - T::ONE)
+                    mid.clone()
+                        + half.clone()
+                            * (T::constant(2.) * (T::constant(i as f64) / T::constant(n as f64))
+                                - T::constant(1.0))
                 };
                 let weight = match rule {
                     FixedRule::Trapezoidal { .. } => {
@@ -132,10 +132,10 @@ where
                         }
                     }
                 };
-                (point, T::from_f64(weight))
+                (point, T::constant(weight))
             }
         };
-        if !point.into().is_finite() {
+        if !point.value().is_finite() {
             failure = Some(Error::ArithmeticRange);
             return None;
         }
@@ -146,12 +146,12 @@ where
                 return None;
             }
         };
-        if !value.into().is_finite() {
+        if !value.value().is_finite() {
             failure = Some(Error::NonFiniteValue);
             return None;
         }
-        let term = value * weight;
-        if !term.into().is_finite() || (term == T::ZERO && value != T::ZERO) {
+        let term = value.clone() * weight;
+        if !term.value().is_finite() || (term.value() == 0.0 && value.value() != 0.0) {
             failure = Some(Error::ArithmeticRange);
             return None;
         }
@@ -160,16 +160,16 @@ where
     if let Some(error) = failure {
         return Err(error);
     }
-    if !total.into().is_finite() {
+    if !total.value().is_finite() {
         return Err(Error::ArithmeticRange);
     }
     let divisor = match rule {
-        FixedRule::Trapezoidal { intervals: n } => T::from_f64(n as f64),
-        FixedRule::Simpson { intervals: n } => T::from_f64(n as f64) * T::from_f64(3.),
-        FixedRule::GaussLegendre5 => T::from_f64(2.),
+        FixedRule::Trapezoidal { intervals: n } => T::constant(n as f64),
+        FixedRule::Simpson { intervals: n } => T::constant(n as f64) * T::constant(3.),
+        FixedRule::GaussLegendre5 => T::constant(2.),
     };
-    let mean = total / divisor;
-    if !mean.into().is_finite() || (mean == T::ZERO && total != T::ZERO) {
+    let mean = total.clone() / divisor;
+    if !mean.value().is_finite() || (mean.value() == 0.0 && total.value() != 0.0) {
         return Err(Error::ArithmeticRange);
     }
     super::arithmetic::scale_mean(mean, length, half)

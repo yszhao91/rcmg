@@ -15,27 +15,27 @@ pub const MAX_INTERVAL_CONTROL_POINTS: usize = 64;
 /// 四个长度n的`XYZ<Interval64>`工作数组。64点预算仅限制子区间，不限制全域凸包。
 /// 界包住表示的数学子曲线，不宣称覆盖求值/jet舍入、长度或求交误差。
 /// 无法给出有限界时返回None；盒过宽也不能推断曲线非退化。
-pub fn interval_control_bounds<T: FloatScalar + Into<f64>>(
+pub fn interval_control_bounds<T: FloatScalar>(
     controls: &[XYZ<T>],
     range: (T, T),
 ) -> Option<(XYZ<f64>, XYZ<f64>)> {
     if controls.len() < 2
-        || !range.0.into().is_finite()
-        || !range.1.into().is_finite()
+        || !range.0.value().is_finite()
+        || !range.1.value().is_finite()
         || range.0 == range.1
         || range.0.min(range.1) < T::zero()
         || range.0.max(range.1) > T::one()
     {
         return None;
     }
-    let start = range.0.min(range.1).into();
-    let end = range.0.max(range.1).into();
+    let start = range.0.min(range.1).value();
+    let end = range.0.max(range.1).value();
     let whole = start == 0.0 && end == 1.0;
     if !whole && controls.len() > MAX_INTERVAL_CONTROL_POINTS {
         return None;
     }
     if controls.iter().any(|point| {
-        !point.x.into().is_finite() || !point.y.into().is_finite() || !point.z.into().is_finite()
+        !point.x.value().is_finite() || !point.y.value().is_finite() || !point.z.value().is_finite()
     }) {
         return None;
     }
@@ -43,16 +43,16 @@ pub fn interval_control_bounds<T: FloatScalar + Into<f64>>(
         // 全域Bezier位于原控制凸包内；只做有限原值选择，不需要在0/1上分割，
         // 也不会因不必要的区间乘加把有限极值扩成无穷。
         return finite_bounds(controls.iter().map(|p| {
-            let value = XYZ::new(p.x.into(), p.y.into(), p.z.into());
+            let value = XYZ::new(p.x.value(), p.y.value(), p.z.value());
             (value, value)
         }));
     }
     let mut original: Vec<_> = controls
         .iter()
         .map(|point| XYZ {
-            x: Interval64::point(point.x.into()).expect("前置已证有限"),
-            y: Interval64::point(point.y.into()).expect("前置已证有限"),
-            z: Interval64::point(point.z.into()).expect("前置已证有限"),
+            x: Interval64::point(point.x.value()).expect("前置已证有限"),
+            y: Interval64::point(point.y.value()).expect("前置已证有限"),
+            z: Interval64::point(point.z.value()).expect("前置已证有限"),
         })
         .collect();
     let mut prefix = original.clone();

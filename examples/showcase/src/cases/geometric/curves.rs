@@ -222,19 +222,6 @@ pub fn build(
                 },
             }
         }
-        "CurveLength" => {
-            let id = f.curve(
-                Curve::Line {
-                    start: XYZ::new(0., 0., 0.),
-                    end: XYZ::new(2. * s + j, j, 0.),
-                },
-                false,
-            );
-            C::CurveLength {
-                curve: id,
-                length: 2. * s,
-            }
-        }
         _ => return Ok(None),
     };
     f.primary(c);

@@ -1,6 +1,6 @@
 use super::{outline::Builder, types::*};
 use alloc::vec::Vec;
-use rcmg_core::{FloatScalar, XY};
+use rcmg_core::XY;
 
 /// 生成开放/闭线的有向笔划轮廓，半宽为有限正值m。连续重复点忽略但保原索引。
 /// 没有非零段的路径为空；闭线输出左右两条有向轮廓，不表示填充材料外扩。
@@ -139,7 +139,7 @@ fn unit(d: XY<f64>) -> Result<XY<f64>, StrokeError> {
         return Err(StrokeError::NumericResolution);
     }
     let d = d / scale;
-    Ok(d / FloatScalar::sqrt(d.x * d.x + d.y * d.y))
+    Ok(d / rcmg_traits::DifferentiableScalar::sqrt(d.x * d.x + d.y * d.y))
 }
 #[derive(Clone, Copy)]
 pub(super) struct Section {

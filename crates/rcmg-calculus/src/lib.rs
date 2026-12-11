@@ -24,11 +24,10 @@ pub mod integrate;
 pub mod ode;
 
 pub use autodiff::{
-    AutoDiffError, AutoDiffEvaluation, AutoDiffEvaluationError, DerivativeEntry,
-    DifferentiableScalar, Dual64, HessianEntry, SecondOrderAutoDiffEvaluation, SecondOrderDual64,
-    SparseGradient, SparseHessian, evaluate_gradient, evaluate_value_and_jacobian,
-    evaluate_value_jacobian_hessians, try_evaluate_value_and_jacobian,
-    try_evaluate_value_jacobian_hessians,
+    AutoDiffError, AutoDiffEvaluation, AutoDiffEvaluationError, DerivativeEntry, Dual64,
+    HessianEntry, SecondOrderAutoDiffEvaluation, SecondOrderDual64, SparseGradient, SparseHessian,
+    evaluate_gradient, evaluate_value_and_jacobian, evaluate_value_jacobian_hessians,
+    try_evaluate_value_and_jacobian, try_evaluate_value_jacobian_hessians,
 };
 pub use dae::{
     BdfOrder, DaeLinearSolver, DaeOptions, DaeSample, DaeSolution, DaeSolveError, DaeSystem,

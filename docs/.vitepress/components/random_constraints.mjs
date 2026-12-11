@@ -1,5 +1,11 @@
 // 只生成原求解器的输入。所有约束计算、曲线求值与诊断留在 Rust/WASM。
 export function constraintInput(id, value, real, integer) {
+  if(id==='constraint-curve-length'){
+    if(value.fixed_source){
+      const factor=real(.8,1.2);value.target_length_m*=factor;value.initial_length_m*=factor;
+    }else {value.target_length_m=real(.2,4);value.initial_length_m=real(.2,4);}
+    return value;
+  }
   value.scale=real(.5,2); value.perturbation=real(.03,.18);
   value.angle=real(.5,1.2); value.method='auto';
   if(id.includes('system-')) {

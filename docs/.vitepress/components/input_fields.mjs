@@ -15,7 +15,7 @@ export function parameterControls(experiment,input){
   if(known.has(key)||conditionalParameter(experiment,key)||value===null||typeof value==='object')continue;
   if(id.startsWith('curve-offset-')&&((input.sampling==='uniform'&&['chord_tolerance_m','initial_segments','max_depth'].includes(key))||(input.sampling==='adaptive'&&key==='sample_points')))continue;
   if(id==='polygon-offset'&&['cap','miter_limit','arc_tolerance_m','fill_rule'].includes(key))continue;
-  if(id==='parametric-native'&&key==='weight')continue;
+  if(['parametric-native','curve-differentiation'].includes(id)&&key==='weight')continue;
   const options=[...new Set(Object.values(experiment.presets).map(p=>p[key]).filter(v=>typeof v==='string'))];
   explicit.push({key,label:fieldLabel(key),type:typeof value==='number'?'number':typeof value==='boolean'?'checkbox':options.length>1?'select':'text',options});
  }

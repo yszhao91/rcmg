@@ -8,6 +8,7 @@ mod derivative_diagnostics;
 mod draw;
 mod draw_curve_probe;
 mod fixture;
+mod length_fixture;
 mod lines;
 mod points;
 mod runner;
