@@ -97,3 +97,5 @@ let report = icp(&source, &target, ICPOptions::default())?;
 assert!(report.result.error < 1e-8);
 # Ok::<(), rcmg_algo::pointcloud::PointCloudError>(())
 ```
+
+采样行位移直接使用 `rcmg_surface::displace_sample_rows`；旧 `OffsetSurface/offset_surface` 及其静默zip截断已移除，无兼容转发。它不等于连续曲面等距偏移。

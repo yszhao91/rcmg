@@ -36,3 +36,4 @@ mod topology_edit;
 pub use routing::run;
 
 mod curve_offset;
+mod sample_displacement;

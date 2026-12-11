@@ -1,0 +1,46 @@
+{
+  "status": "bounded_sample_displacement_local_passed",
+  "owner": "rcmg-surface",
+  "api": "displace_sample_rows",
+  "retired": [
+    "rcmg_algo::OffsetSurface",
+    "rcmg_algo::offset_surface"
+  ],
+  "owner_tests": {
+    "passed": 305,
+    "ignored": 1,
+    "failed": 0,
+    "strict": true,
+    "consumer_strict": true
+  },
+  "native_wasm": {
+    "cases": 1,
+    "presets": 6,
+    "generated": 48
+  },
+  "browser": {
+    "scenarios": 6,
+    "generated": 6,
+    "copied_JS": 6,
+    "copied_strict_TS": 6,
+    "live_factor": true,
+    "author_point_edit": true,
+    "budget_recovery": true,
+    "errors": 0,
+    "warnings": 0
+  },
+  "menu": {
+    "entries": 165,
+    "routes": 467
+  },
+  "node_tests": 50,
+  "exporter_tests": 24,
+  "final_API_bytes_checked": true,
+  "archive_sha256": "9bbadb2121ab1a4fb1d4ed904b392e6686edc66a4c99c8ef63630a68903eef93",
+  "limits": [
+    "Sample-row displacement is not an equidistant parametric surface or a topological solid offset",
+    "One existing explicit CPU benchmark remains ignored; no performance or peak-memory certification",
+    "Public CI/Pages and original Release gates remain separately open",
+    "Initial catalog evidence-key and CLI invocation errors retained with corrected results"
+  ]
+}

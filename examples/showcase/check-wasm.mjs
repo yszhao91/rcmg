@@ -1,3 +1,4 @@
+import {assertSampleDisplacement} from './sample-displacement-oracle.mjs';
 import {assertCurveOffset} from './curve-offset-oracle.mjs';
 import {selectCases} from './case-selection.mjs';
 import {assertRegistration} from './registration-oracle.mjs';
@@ -38,6 +39,7 @@ for (const entry of selectCases(catalog.examples.filter(entry => entry.runtime?.
     currentCase.native={status:native.status,signal:native.signal,error:String(native.error||''),stderr:native.stderr};
     assert.equal(native.status, 0, native.stderr||String(native.error||''));
     const expected = JSON.parse(native.stdout), actual = JSON.parse(api.runExample(entry.runtime.case_id, JSON.stringify(input)));
+    if(entry.runtime.case_id==='sample-displacement')assertSampleDisplacement(actual,input);
     if(entry.runtime.case_id.startsWith('curve-offset-'))assertCurveOffset(actual,input,entry.runtime.case_id);
     if(entry.runtime.case_id==='polyline-fillet')assertPolylineFillet(actual,input);
     if(entry.runtime.case_id==='polygon-offset')comparePolygonOffset(actual,expected,input);

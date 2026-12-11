@@ -27,6 +27,7 @@ export function conditionalParameter(experiment,key){
 }
 export function inputControls(experiment, input) {
   const id = experiment.entry?.runtime?.case_id || experiment.id;
+  if(id==='sample-displacement')return [number('factor','位移倍率（无量纲） / Displacement factor',-2,2,.05),{...number('max_records','累计行与点记录预算 / Records',0,4096,1),advanced:true}];
   if(id.startsWith('curve-offset-'))return [number('distance_m','偏移基值 m / Distance',-1,1,.01),
     ...(id==='curve-offset-variable'?[number('distance_change_m','域内距离变化 m / Distance change',-1,1,.01)]:[]),
     select('sampling','采样策略 / Sampling',['adaptive','uniform']),

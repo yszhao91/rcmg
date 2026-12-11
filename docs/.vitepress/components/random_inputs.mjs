@@ -17,6 +17,7 @@ export async function randomInput(id, seed, template, preserveScenario=false) {
   const integer = (low, high) => Math.floor(real(low, high + 1));
   const vector = (count, low, high) => Array.from({ length: count }, () => Math.round(real(low, high) * 1000) / 1000);
   const value = structuredClone(template), xyz = () => vector(3, -5, 5);
+  if(id==='sample-displacement'){const scale=real(.7,1.4),shift=vector(3,-1,1);value.positions_m=value.positions_m.map(r=>r.map(p=>p.map((x,i)=>x*scale+shift[i])));value.displacements_m=value.displacements_m.map(r=>r.map(p=>p.map(x=>x*scale)));if(value.factor!==0)value.factor=real(.5,1.5);return value;}
   if(id.startsWith('curve-offset-')){
     const factor=real(.7,1.4),parallel=id==='curve-offset-spatial'&&value.control_points_m.every(p=>p[0]===0&&p[1]===0);
     value.control_points_m=value.control_points_m.map(p=>p.map((x,i)=>x*factor+(parallel||i===2&&id!=='curve-offset-spatial'?0:real(-.08,.08)*factor)));

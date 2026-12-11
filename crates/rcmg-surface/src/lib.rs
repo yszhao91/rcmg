@@ -57,7 +57,8 @@ pub use nurbs_differential::{
     NurbsSurfaceDifferentialError, NurbsSurfaceJet, evaluate_nurbs_surface_jet,
 };
 pub use operations::{
-    SurfaceOperations, intersect_surfaces, offset_surface, project_point_to_surface,
+    SampleDisplacementError, SurfaceOperations, displace_sample_rows, intersect_surfaces,
+    offset_surface, project_point_to_surface,
 };
 pub use plane::PlaneSurface;
 pub use revolution::SurfaceOfRevolution;

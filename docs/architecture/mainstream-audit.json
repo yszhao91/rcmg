@@ -2945,7 +2945,7 @@
           "path": "crates/rcmg-algo/src/offset.rs"
         }
       ],
-      "findings": "控制点法向位移不保证原曲面等距；凹部/相交/裁剪/拓扑重建未完整；Algo同名离散偏移/错误壳位移仍是待迁项，本轮Curve点列采样不关闭本项",
+      "findings": "控制点法向位移不保证原曲面等距；凹部/相交/裁剪/拓扑重建未完整；Algo同名离散偏移/错误壳位移仍是待迁项，本轮Curve点列采样不关闭本项；2026-12-11旧Algo采样网格迁至Surface原生f32/f64行位移，形状不匹配拒绝而不截断；6情形48种子及网页调参有限通过，该点操作不关闭真正等距曲面/实体缺口",
       "implementation_verification": "source_contract_review_only",
       "native": "not_rerun_in_this_audit",
       "wasm": "not_rerun_in_this_audit",

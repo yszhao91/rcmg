@@ -35,3 +35,17 @@ Rust：上述接口有真实实现与定向回归；默认 std，可关闭自身
 [曲率解析合同](tests/curvature_contract.rs)、[极端参数域精度](tests/curvature_parameter_precision_contract.rs)、[求交真实残差](tests/surface_published_residual.rs)、[原生偏移边界](tests/native_offset_contract.rs)。这些是实现或测试源码入口，存在测试不等于本次已执行；实际 Native、WASM、Node、浏览器证据按 [示例目录](https://github.com/yszhao91/rcmg/blob/main/docs/examples/catalog.json) 分项记录。没有演示也不等于对应 Rust 能力未实现。
 
 许可见根 [MIT](https://github.com/yszhao91/rcmg/blob/main/LICENSE-MIT) / [Apache-2.0](https://github.com/yszhao91/rcmg/blob/main/LICENSE-APACHE)；第三方依赖按发布包所附原许可另核。
+
+## 采样行位移 / Sample-row displacement
+
+`displace_sample_rows(&positions, &displacements, max_records, control)` 直接借用原 `XYZ<f32/f64>` 行。
+位移自带长度（Xor为m）；法向位移由调用方显式准备 `normal * distance`，倍率无量纲。
+行可不等长或为空，但两侧每行点数必须相同；数量不匹配、非有限值、范围溢出、非零位移完全丢失、
+累计记录预算和取消均明确返回错误，不产生部分成功。预算包含空行记录与所有点记录，不是字节上限。
+输出保持原顺序、不改作者；零位移保持原坐标位模式。本操作不构造拓扑，不代表连续曲面的等距偏移。
+旧 `rcmg_algo::OffsetSurface/offset_surface` 已删除；没有转发层。原数量截断反例迁入
+[八项合同](tests/sample_displacement_contract.rs)。参数曲面近似 `operations::offset_surface` 是另一输入语义，保留原边界。
+
+Borrowed native-scalar rows and displacement vectors share a frame and length unit. Exact shapes,
+finite values, representability, cumulative row/point records and cancellation are checked.
+Failures never return a truncated successful grid. This operation neither reconstructs topology nor certifies an offset surface.

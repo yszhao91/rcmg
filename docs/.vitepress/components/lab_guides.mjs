@@ -2,6 +2,9 @@
 import {constraintObservations} from './constraint_guides.mjs';
 const guide = (question, observe, experiment) => ({ question, observe, experiment });
 const specific = {
+  'sample-displacement':guide('逐点移动网格样本，为什么不能静默丢掉一列？ / Displace sample rows',
+    '灰线是原采样行，蓝线是Surface核输出，橙线连接原点与对应结果。行可不等长或为空，但同一行的位移数必须匹配；这里只移动采样点，不承诺生成等距曲面或合法实体。',
+    '调位移倍率、展开编辑原点和位移向量。比较空行、点数不匹配和预算不足；预算改回4096即可恢复，不用部分输出冒充成功。'),
   'curve-offset-planar':guide('曲线如何按左法向偏移，并在预算耗尽时停止？ / Planar sampled offset',
     '灰线是原曲线，蓝线为原核偏移，橙线/标注是三个实际样点的偏移向量和有向距离。符号沿normal×tangent，不是一律向外；这里不修复自交或生成净材料。',
     '调距离、控制点、策略和累计预算。固定点数无误差估计，自适应只核四分样点；大参数不可细分会拒绝。'),
@@ -159,7 +162,11 @@ Object.assign(names,{midpoint:'中点 / Midpoint',inside:'位于区间内 / Insi
   output_vertices:'结果点 / Output vertices',work_units:'工作数 / Work',operation:'操作 / Operation',fill_rule:'填充规则 / Fill rule'});
 export function resultFacts(summary) {
   if (!summary) return [];
-  if(summary.demo==='curve-offset')return [
+  if(summary.demo==='sample-displacement')return [
+      {label:'原核状态 / Status',value:summary.status==='rejected'?'明确拒绝 / Rejected':'已位移 / Displaced'},
+      ...(summary.error_reason?[{label:'原因 / Reason',value:summary.error_reason}]:[{label:'保留点数 / Points',value:summary.output_points}]),
+      {label:'原作者未改变 / Source unchanged',value:summary.source_unchanged?'是 / Yes':'否 / No'}];
+    if(summary.demo==='curve-offset')return [
     {label:'原核状态 / Status',value:summary.status==='rejected'?'明确拒绝 / Rejected':'已采样 / Sampled'},
     ...(summary.error_reason?[{label:'原因 / Reason',value:summary.error_reason}]:[
       {label:'输出点数 / Points',value:summary.output_points},{label:'累计求值 / Evaluations',value:summary.evaluations},

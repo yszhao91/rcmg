@@ -32,5 +32,70 @@
     "Remaining Algo point/grid/solid displacements are still open; this does not close Release gate2",
     "Public CI/Pages and fresh public Rustdoc absence remain pending; old unlinked private incremental Rustdoc cache files are not proof of current APIs",
     "No new npm/crates.io version or Release tag uploaded"
-  ]
+  ],
+  "public_CI_Pages": {
+    "status": "bounded_planar_offset_public_passed",
+    "private_source": "89a1c2e6b06dfd98c3e2da41158f34994d1297bd",
+    "public_commit": "e3d7611fa0498ec8fde7efad79e71bc547c96707",
+    "remote_verified": true,
+    "public_tree_files": 3333,
+    "ci": [
+      {
+        "id": 48715762474,
+        "html_url": "https://github.com/yszhao91/rcmg/actions/runs/48715762474",
+        "conclusion": "success"
+      },
+      {
+        "id": 48715762462,
+        "html_url": "https://github.com/yszhao91/rcmg/actions/runs/48715762462",
+        "conclusion": "success"
+      },
+      {
+        "id": 48715762498,
+        "html_url": "https://github.com/yszhao91/rcmg/actions/runs/48715762498",
+        "conclusion": "success"
+      }
+    ],
+    "native_wasm": {
+      "cases": 144,
+      "presets": 348,
+      "generated": 1435
+    },
+    "online_files_same_CI": 1704,
+    "api": {
+      "status": "passed",
+      "fresh_CI_old_API_files": [],
+      "online_removed_API_status": 404,
+      "files": [
+        {
+          "path": "api/rcmg/algorithmic/generic/offset/index.html",
+          "bytes": 4662,
+          "sha256": "62010e9dbd102396c55df22833e257081e17809773862803e0dd13a02ea1155e",
+          "online_matches_CI": true
+        },
+        {
+          "path": "api/rcmg/all.html",
+          "bytes": 826576,
+          "sha256": "b86fe40f88658330145c9918d83861e38556e4b5825ff5fb7d43288bf0040c00",
+          "online_matches_CI": true
+        }
+      ],
+      "local_incremental_rustdoc_orphans_not_used": true
+    },
+    "browser": {
+      "presets": 19,
+      "copied_JS": 19,
+      "copied_strict_TS": 19,
+      "live_unit_square_inset": true,
+      "budget_recovery": true,
+      "mobile_width": 390,
+      "errors": 0,
+      "warnings": 0
+    },
+    "archive_sha256": "bf264e2b726611c0ed0d622d18981d76b1428a8826f099550b9fbfdddd4ff931",
+    "limits": [
+      "Bounded planar material offset only; remaining Algo displacement/solid semantics and original Release gates remain open",
+      "Failed initial API probe assumed per-crate Rustdoc; final proof uses actual root inline public paths"
+    ]
+  }
 }

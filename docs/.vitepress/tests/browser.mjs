@@ -1,3 +1,4 @@
+import {checkSampleDisplacement} from './browser_sample_displacement.mjs';
 import {checkCurveOffsets} from './browser_curve_offset.mjs';
 import {checkEuler} from './browser_euler.mjs';
 import {checkGjk} from './browser_gjk.mjs';
@@ -122,6 +123,7 @@ try {
   if(args.checks==='menu') {await checkExampleMenu({page,url,run,returned,output,catalog,directory});}
   else if(args.checks==='sampling') {await checkSampling({page,url,run,returned,pixels,output,catalog});}
   else if(args.checks==='boolean') {await checkBoolean({page,url,run,returned,pixels,output,catalog});}
+  else if(args.checks==='sample-displacement') {await checkSampleDisplacement({page,url,run,returned,pixels,output,catalog});}
   else if(args.checks==='curve-offset') {await checkCurveOffsets({page,url,run,returned,pixels,output,catalog});}
   else if(args.checks==='fillet') {await checkPolylineFillet({page,url,run,returned,pixels,output,catalog});}
   else if(args.checks==='registration') {await checkRegistration({page,url,run,returned,pixels,output});}

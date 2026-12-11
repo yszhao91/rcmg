@@ -2,7 +2,7 @@
 //!
 //! 提供几何体的偏移操作：
 //! - 曲线偏移
-//! - 曲面偏移
+//! - 采样行位移归rcmg-surface::displace_sample_rows，不在此复制
 
 #![allow(clippy::assign_op_pattern)]
 //! - 实体偏移（壳偏移）
@@ -36,42 +36,6 @@ pub fn offset_curve<T: FloatScalar>(
     }
 
     OffsetCurve {
-        points: offset_points,
-        distance,
-    }
-}
-
-/// 曲面偏移结果
-#[derive(Debug, Clone)]
-pub struct OffsetSurface<T: FloatScalar> {
-    /// 偏移后的采样点网格
-    pub points: Vec<Vec<XYZ<T>>>,
-    /// 偏移距离
-    pub distance: T,
-}
-
-/// 曲面偏移
-///
-/// 将曲面沿法向量方向偏移指定距离
-pub fn offset_surface<T: FloatScalar>(
-    points: &[Vec<XYZ<T>>],
-    normals: &[Vec<XYZ<T>>],
-    distance: T,
-) -> OffsetSurface<T> {
-    let mut offset_points = Vec::with_capacity(points.len());
-
-    for (row_points, row_normals) in points.iter().zip(normals.iter()) {
-        let mut offset_row = Vec::with_capacity(row_points.len());
-
-        for (point, normal) in row_points.iter().zip(row_normals.iter()) {
-            let offset_point = *point + *normal * distance;
-            offset_row.push(offset_point);
-        }
-
-        offset_points.push(offset_row);
-    }
-
-    OffsetSurface {
         points: offset_points,
         distance,
     }
@@ -192,25 +156,6 @@ mod tests {
     }
 
     #[test]
-    fn test_offset_surface() {
-        let points = vec![
-            vec![XYZ::new(0.0, 0.0, 0.0), XYZ::new(1.0, 0.0, 0.0)],
-            vec![XYZ::new(0.0, 1.0, 0.0), XYZ::new(1.0, 1.0, 0.0)],
-        ];
-
-        let normals = vec![
-            vec![XYZ::new(0.0, 0.0, 1.0), XYZ::new(0.0, 0.0, 1.0)],
-            vec![XYZ::new(0.0, 0.0, 1.0), XYZ::new(0.0, 0.0, 1.0)],
-        ];
-
-        let result = offset_surface(&points, &normals, 0.5);
-
-        assert_eq!(result.points.len(), 2);
-        assert_eq!(result.points[0].len(), 2);
-        assert!((result.points[0][0].z - 0.5_f32).abs() < 1e-6);
-    }
-
-    #[test]
     fn test_offset_solid() {
         let vertices = vec![
             XYZ::new(0.0, 0.0, 0.0),
@@ -271,15 +216,6 @@ mod tests {
     }
 
     #[test]
-    fn test_offset_surface_empty() {
-        let points: Vec<Vec<XYZ<f32>>> = vec![];
-        let normals: Vec<Vec<XYZ<f32>>> = vec![];
-        let result = offset_surface(&points, &normals, 0.5);
-
-        assert_eq!(result.points.len(), 0);
-    }
-
-    #[test]
     fn test_offset_solid_empty_faces() {
         let vertices = vec![XYZ::new(0.0, 0.0, 0.0), XYZ::new(1.0, 0.0, 0.0)];
         let faces: Vec<Vec<usize>> = vec![];
@@ -322,18 +258,6 @@ mod tests {
         };
 
         let cloned = curve.clone();
-        assert_eq!(cloned.points.len(), 1);
-        assert_eq!(cloned.distance, 0.5);
-    }
-
-    #[test]
-    fn test_offset_surface_clone() {
-        let surface = OffsetSurface {
-            points: vec![vec![XYZ::new(0.0, 0.0, 0.0)]],
-            distance: 0.5,
-        };
-
-        let cloned = surface.clone();
         assert_eq!(cloned.points.len(), 1);
         assert_eq!(cloned.distance, 0.5);
     }

@@ -306,7 +306,8 @@
       "data_structures": "NurbsSurface / PlaneSurface / TrimmedSurface / TrimLoop",
       "algorithm_entrypoints": "nurbs_differential / analysis / intersection / operations",
       "example_ids": [
-        "showcase-nurbs-surface"
+        "showcase-nurbs-surface",
+        "showcase-sample-displacement"
       ],
       "gap": "仅所列入口的有限合同；源码/原生/WASM/网页验收分别记录，不表示该库全部算法已展示。",
       "scope": "代表性公开入口导航，不是逐函数能力认证或完整性声明"
@@ -22035,14 +22036,14 @@
           "scope": "19情形152生成、19JS/TS、真实内缩与预算恢复；当前公开部署另验"
         },
         "pages_online": {
-          "status": "not_verified",
+          "status": "passed",
           "evidence": [
             {
               "root": "rcmg",
               "path": "docs/examples/evidence/planar-offset-migration-20261211.json"
             }
           ],
-          "scope": "本节点尚未公开部署"
+          "scope": "固定公开e3d7611，三CI/19JS-TS及真实内缩/预算恢复，1704站点文件和2个API页面同CI，旧API404"
         }
       },
       "description": "蓝色原材料/路径，绿色净外环与红色孔。区分填充材料外扩/内缩和开放/闭合笔划；比较消失、分裂、合并、自交、四种角连接及三种端帽。 / Signed material offset and real regularized stroke, including topology changes.",
@@ -26968,6 +26969,788 @@
         {
           "id": "2",
           "preset": "深度耗尽 / Depth exhaustion"
+        }
+      ],
+      "view_frame": {
+        "bounds": [
+          [
+            -1.2,
+            -0.65,
+            0.0
+          ],
+          [
+            1.2,
+            0.65,
+            0.0
+          ]
+        ]
+      },
+      "view_up_axis": "z"
+    },
+    {
+      "id": "showcase-sample-displacement",
+      "title": "采样点行：逐点位移与形状校验",
+      "category": "algorithms",
+      "kind": "web_lab",
+      "source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/cases/sample_displacement.rs"
+      },
+      "source_present": true,
+      "entry_selector": "sample-displacement",
+      "modules": [
+        "rcmg-surface"
+      ],
+      "support_modules": [
+        "rcmg-core"
+      ],
+      "visual_url": "labs.html#showcase-sample-displacement",
+      "checks": {
+        "rust_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/sample-displacement-20261211.json"
+            }
+          ],
+          "scope": "6预设48生成、6JS/严格TS，真实坐标/倍率/预算恢复；只位移样本，不签等距曲面或实体"
+        },
+        "rust_native": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/sample-displacement-20261211.json"
+            }
+          ],
+          "scope": "6预设48生成、6JS/严格TS，真实坐标/倍率/预算恢复；只位移样本，不签等距曲面或实体"
+        },
+        "wasm_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/sample-displacement-20261211.json"
+            }
+          ],
+          "scope": "6预设48生成、6JS/严格TS，真实坐标/倍率/预算恢复；只位移样本，不签等距曲面或实体"
+        },
+        "wasm_run": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/sample-displacement-20261211.json"
+            }
+          ],
+          "scope": "6预设48生成、6JS/严格TS，真实坐标/倍率/预算恢复；只位移样本，不签等距曲面或实体"
+        },
+        "visual_interaction": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/sample-displacement-20261211.json"
+            }
+          ],
+          "scope": "6预设48生成、6JS/严格TS，真实坐标/倍率/预算恢复；只位移样本，不签等距曲面或实体"
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/sample-displacement-20261211.json"
+            }
+          ],
+          "scope": "本节点公开部署另验"
+        }
+      },
+      "description": "灰色原采样行、蓝色结果、橙色位移；直接调用Surface原核，拒绝静默丢点。 / Borrowed sample rows and displacement fields.",
+      "units": "位置和位移m；factor无量纲；max_records累计全部行及点记录。",
+      "web_adaptation": "保留原f64行/点顺序；只移动采样点，不造曲面拓扑、不冒充等距实体偏移。",
+      "capability_ids": [
+        "Surfaces"
+      ],
+      "runtime": {
+        "kind": "showcase",
+        "case_id": "sample-displacement",
+        "presets": {
+          "整体抬升 / Uniform lift": {
+            "positions_m": [
+              [
+                [
+                  -1,
+                  -1,
+                  0
+                ],
+                [
+                  0,
+                  -1,
+                  0
+                ],
+                [
+                  1,
+                  -1,
+                  0
+                ]
+              ],
+              [
+                [
+                  -1,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  0
+                ]
+              ],
+              [
+                [
+                  -1,
+                  1,
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  1,
+                  0
+                ]
+              ]
+            ],
+            "displacements_m": [
+              [
+                [
+                  0,
+                  0,
+                  0.5
+                ],
+                [
+                  0,
+                  0,
+                  0.5
+                ],
+                [
+                  0,
+                  0,
+                  0.5
+                ]
+              ],
+              [
+                [
+                  0,
+                  0,
+                  0.5
+                ],
+                [
+                  0,
+                  0,
+                  0.5
+                ],
+                [
+                  0,
+                  0,
+                  0.5
+                ]
+              ],
+              [
+                [
+                  0,
+                  0,
+                  0.5
+                ],
+                [
+                  0,
+                  0,
+                  0.5
+                ],
+                [
+                  0,
+                  0,
+                  0.5
+                ]
+              ]
+            ],
+            "factor": 1,
+            "max_records": 4096
+          },
+          "逐点位移场 / Varying field": {
+            "positions_m": [
+              [
+                [
+                  -1,
+                  -1,
+                  0
+                ],
+                [
+                  0,
+                  -1,
+                  0
+                ],
+                [
+                  1,
+                  -1,
+                  0
+                ]
+              ],
+              [
+                [
+                  -1,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  0
+                ]
+              ],
+              [
+                [
+                  -1,
+                  1,
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  1,
+                  0
+                ]
+              ]
+            ],
+            "displacements_m": [
+              [
+                [
+                  0,
+                  0,
+                  0.2
+                ],
+                [
+                  0.15,
+                  0,
+                  0.8
+                ],
+                [
+                  0.3,
+                  0,
+                  0.2
+                ]
+              ],
+              [
+                [
+                  0,
+                  0.1,
+                  0.4
+                ],
+                [
+                  0.15,
+                  0.1,
+                  1
+                ],
+                [
+                  0.3,
+                  0.1,
+                  0.4
+                ]
+              ],
+              [
+                [
+                  0,
+                  0.2,
+                  0.2
+                ],
+                [
+                  0.15,
+                  0.2,
+                  0.8
+                ],
+                [
+                  0.3,
+                  0.2,
+                  0.2
+                ]
+              ]
+            ],
+            "factor": 1,
+            "max_records": 4096
+          },
+          "不等长行与空行 / Ragged rows": {
+            "positions_m": [
+              [],
+              [
+                [
+                  -1,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  0
+                ]
+              ],
+              [
+                [
+                  -1,
+                  1,
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  0
+                ]
+              ]
+            ],
+            "displacements_m": [
+              [],
+              [
+                [
+                  0,
+                  0,
+                  0.5
+                ],
+                [
+                  0,
+                  0,
+                  0.5
+                ],
+                [
+                  0,
+                  0,
+                  0.5
+                ]
+              ],
+              [
+                [
+                  0,
+                  0,
+                  0.5
+                ],
+                [
+                  0,
+                  0,
+                  0.5
+                ]
+              ]
+            ],
+            "factor": 1,
+            "max_records": 4096
+          },
+          "点数不匹配明确拒绝 / Shape mismatch": {
+            "positions_m": [
+              [
+                [
+                  -1,
+                  -1,
+                  0
+                ],
+                [
+                  0,
+                  -1,
+                  0
+                ],
+                [
+                  1,
+                  -1,
+                  0
+                ]
+              ],
+              [
+                [
+                  -1,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  0
+                ]
+              ],
+              [
+                [
+                  -1,
+                  1,
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  1,
+                  0
+                ]
+              ]
+            ],
+            "displacements_m": [
+              [
+                [
+                  0,
+                  0,
+                  0.5
+                ],
+                [
+                  0,
+                  0,
+                  0.5
+                ],
+                [
+                  0,
+                  0,
+                  0.5
+                ]
+              ],
+              [
+                [
+                  0,
+                  0,
+                  0.5
+                ],
+                [
+                  0,
+                  0,
+                  0.5
+                ]
+              ],
+              [
+                [
+                  0,
+                  0,
+                  0.5
+                ],
+                [
+                  0,
+                  0,
+                  0.5
+                ],
+                [
+                  0,
+                  0,
+                  0.5
+                ]
+              ]
+            ],
+            "factor": 1,
+            "max_records": 4096
+          },
+          "累计预算不足 / Record budget": {
+            "positions_m": [
+              [
+                [
+                  -1,
+                  -1,
+                  0
+                ],
+                [
+                  0,
+                  -1,
+                  0
+                ],
+                [
+                  1,
+                  -1,
+                  0
+                ]
+              ],
+              [
+                [
+                  -1,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  0
+                ]
+              ],
+              [
+                [
+                  -1,
+                  1,
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  1,
+                  0
+                ]
+              ]
+            ],
+            "displacements_m": [
+              [
+                [
+                  0,
+                  0,
+                  0.5
+                ],
+                [
+                  0,
+                  0,
+                  0.5
+                ],
+                [
+                  0,
+                  0,
+                  0.5
+                ]
+              ],
+              [
+                [
+                  0,
+                  0,
+                  0.5
+                ],
+                [
+                  0,
+                  0,
+                  0.5
+                ],
+                [
+                  0,
+                  0,
+                  0.5
+                ]
+              ],
+              [
+                [
+                  0,
+                  0,
+                  0.5
+                ],
+                [
+                  0,
+                  0,
+                  0.5
+                ],
+                [
+                  0,
+                  0,
+                  0.5
+                ]
+              ]
+            ],
+            "factor": 1,
+            "max_records": 11
+          },
+          "零倍率保留原点 / Zero factor": {
+            "positions_m": [
+              [
+                [
+                  -1,
+                  -1,
+                  0
+                ],
+                [
+                  0,
+                  -1,
+                  0
+                ],
+                [
+                  1,
+                  -1,
+                  0
+                ]
+              ],
+              [
+                [
+                  -1,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  0
+                ]
+              ],
+              [
+                [
+                  -1,
+                  1,
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  1,
+                  0
+                ]
+              ]
+            ],
+            "displacements_m": [
+              [
+                [
+                  0,
+                  0,
+                  0.5
+                ],
+                [
+                  0,
+                  0,
+                  0.5
+                ],
+                [
+                  0,
+                  0,
+                  0.5
+                ]
+              ],
+              [
+                [
+                  0,
+                  0,
+                  0.5
+                ],
+                [
+                  0,
+                  0,
+                  0.5
+                ],
+                [
+                  0,
+                  0,
+                  0.5
+                ]
+              ],
+              [
+                [
+                  0,
+                  0,
+                  0.5
+                ],
+                [
+                  0,
+                  0,
+                  0.5
+                ],
+                [
+                  0,
+                  0,
+                  0.5
+                ]
+              ]
+            ],
+            "factor": 0,
+            "max_records": 4096
+          }
+        }
+      },
+      "rust_command": "cargo run --manifest-path examples/showcase/Cargo.toml --bin rcmg-showcase-cli -- curve-offset-planar '<JSON>'",
+      "title_en": "Planar curve offset and termination",
+      "binding_source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/runtime.rs"
+      },
+      "kernel_sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-curve/src/offset/sampling.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-curve/src/offset/evaluate.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-curve/src/offset/types.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-core/src/reduction.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-geometry/src/segment_pair/kernel.rs"
+        }
+      ],
+      "rustdoc_paths": [
+        "geometry/curve/fn.sample_offset_curve.html"
+      ],
+      "structure_ids": [],
+      "constraint_variants": [],
+      "scenario_group": "curve-offset-planar",
+      "navigation_group": "curves",
+      "input_scenarios": [
+        {
+          "id": "uniform",
+          "preset": "整体抬升 / Uniform lift"
+        },
+        {
+          "id": "field",
+          "preset": "逐点位移场 / Varying field"
+        },
+        {
+          "id": "ragged",
+          "preset": "不等长行与空行 / Ragged rows"
+        },
+        {
+          "id": "mismatch",
+          "preset": "点数不匹配明确拒绝 / Shape mismatch"
+        },
+        {
+          "id": "budget",
+          "preset": "累计预算不足 / Record budget"
+        },
+        {
+          "id": "zero",
+          "preset": "零倍率保留原点 / Zero factor"
         }
       ],
       "view_frame": {
