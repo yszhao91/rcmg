@@ -1,5 +1,12 @@
 // Curve示例只生成调试输入；沿同一SHA256种子池借用抽样，不实现数学内核。
 export function randomCurveInput(id,value,{real,integer,preserveScenario}){
+  if(['analytic-line-offset','analytic-circular-offset'].includes(id)){
+    value.scale_exponent=integer(value.precision==='f32'?-24:-100,value.precision==='f32'?24:100);
+    value.pick_x_ratio=real(.1,2.5);value.pick_y_ratio=real(.1,2.5);
+    if(id==='analytic-line-offset'){value.angle_degrees=real(-150,150);value.distance_ratio=real(.1,.8);}
+    else{if(value.distance_ratio>1)value.distance_ratio=real(1.1,1.4);else value.distance_ratio=(value.distance_ratio<0?-1:1)*real(.1,.8);value.end_angle_degrees=real(40,280);}
+    return value;
+  }
   if(id==='curve-coincidence-proof'){
     const a=integer(0,4)/16,b=integer(10,16)/16;value.scale_m=integer(2,16);value.origin_m=real(-2,2);
     if(value.kind==='rounded-alias'){value.origin_m=1e16;value.scale_m=4*integer(1,4);value.first_fraction=Number.MIN_VALUE;value.last_fraction=b;value.other_first_fraction=1;value.other_last_fraction=1-b;}

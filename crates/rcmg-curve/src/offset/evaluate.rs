@@ -3,7 +3,7 @@ use super::{OffsetDirection, OffsetError};
 use crate::{operations::Curve, scalar::is_finite};
 use rcmg_core::{FloatScalar, XYZ};
 
-pub(super) fn finite_point<T: FloatScalar>(p: XYZ<T>) -> bool {
+pub(crate) fn finite_point<T: FloatScalar>(p: XYZ<T>) -> bool {
     [p.x, p.y, p.z].into_iter().all(is_finite)
 }
 pub(super) fn unit<T: FloatScalar>(v: XYZ<T>) -> Result<XYZ<T>, OffsetError> {

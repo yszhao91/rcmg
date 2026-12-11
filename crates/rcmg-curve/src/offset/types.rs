@@ -55,6 +55,8 @@ pub struct OffsetOptions<T> {
 /// 原子失败，不返回可被当作成功的半成品。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum OffsetError {
+    /// 当前表示或空间方向不能保留所请求的解析XY偏移类型。
+    UnsupportedRepresentation,
     /// 采样选项非法。
     InvalidOptions,
     /// 原生域非法、非有限或零长。
@@ -81,6 +83,7 @@ pub enum OffsetError {
 impl core::fmt::Display for OffsetError {
     fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
         f.write_str(match self {
+            Self::UnsupportedRepresentation => "当前表示不能保留所请求的解析XY偏移类型",
             Self::InvalidOptions => "偏移采样选项非法",
             Self::InvalidDomain => "偏移曲线原生参数域非法",
             Self::InvalidDirection => "偏移方向未定义",

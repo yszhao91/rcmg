@@ -23,6 +23,7 @@ const controls = [
 // 旧统一输入包含其它案例的字段；条件过滤后的无关字段不能被通用表单重新加入。
 export function conditionalParameter(experiment,key){
  const id=experiment.entry?.runtime?.case_id||experiment.id;
+ if(id==='analytic-circular-offset'&&['clockwise','end_angle_degrees'].includes(key))return true;
  if(['topo-manifold-check','topo-winding-check'].includes(id)&&['shape','scale_m','height_m','split_vertex','reverse_second','normal_length_m'].includes(key))return true;
  if(['mesh-surface-properties','mesh-mass-properties'].includes(id)&&['width_m','height_m','depth_m','shift_m','tilt_degrees','cut_ratio','cavity_offset','shape','max_vertices','max_work','cancel_after'].includes(key))return true;
  if(['sampled-integral','pi-estimate'].includes(id)&&['count','seed','a','b','function','max_samples','cancel_after'].includes(key))return true;
@@ -32,6 +33,15 @@ export function inputControls(experiment, input) {
   const lengthId=experiment.entry?.runtime?.case_id||experiment.id;
   if(lengthId==='constraint-curve-length')return [number('initial_length_m','初始长度 m / Initial',.01,16,.01),number('target_length_m','目标长度 m / Target',.01,16,.01),{key:'fixed_source',label:'固定原曲线 / Fixed source',type:'checkbox'},select('method','求解方法 / Solver',['auto','lm','dogleg','gauss-newton','newton','gradient']),number('iterations','迭代预算 / Iterations',1,400,1)];
   const id = experiment.entry?.runtime?.case_id || experiment.id;
+  if(['analytic-line-offset','analytic-circular-offset'].includes(id))return [
+    ...(id==='analytic-circular-offset'?[select('family','原解析类型 / Curve',['circle','arc'])]:[number('angle_degrees','直线方向 ° / Angle',-180,180,5)]),
+    number('distance_ratio','左偏移 ÷ scale / Signed offset',-1.5,1.5,.05),
+    ...(id==='analytic-circular-offset'&&input.family==='arc'?[{key:'clockwise',label:'顺时针参数 / Clockwise',type:'checkbox'},number('end_angle_degrees','弧端角 ° / End angle',30,300,5)]:[]),
+    {key:'reverse',label:id==='analytic-line-offset'?'反向直线 / Reverse line':'反向法向 / Reverse normal',type:'checkbox'},
+    {...select('precision','原生精度 / Precision',['f32','f64']),advanced:true},
+    {...number('scale_exponent','尺寸 10^指数 m / Scale',input.precision==='f32'?-30:-300,input.precision==='f32'?30:300,1),advanced:true},
+    {...number('pick_x_ratio','拾取X ÷ scale / Probe X',-3,3,.1),advanced:true},{...number('pick_y_ratio','拾取Y ÷ scale / Probe Y',-3,3,.1),advanced:true},
+    {...number('segments','显示线段 / Display segments',16,256,1),advanced:true}];
   if(['topo-manifold-check','topo-winding-check'].includes(id))return [
    ...(!Array.isArray(input.vertices_m)?[
     select('shape','关联情形 / Incidence',id==='topo-manifold-check'?['pair','pinched','hole_overuse','bad_reference']:['pair','hole_pair']),

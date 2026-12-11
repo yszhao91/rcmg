@@ -2,7 +2,7 @@
 //! 净轮廓/孔/自交正规化归Topo材料域Owner，stroke提供直边笔划片。
 mod evaluate;
 mod sampling;
-pub(crate) use evaluate::{interpolate, normal_from_unit_tangent};
+pub(crate) use evaluate::{finite_point, interpolate, normal_from_unit_tangent};
 pub mod stroke;
 mod turns;
 mod types;

@@ -8,7 +8,7 @@
     "delivery": "每节点分别记录Owner、规范数据、真实消费者、独立oracle、native/WASM、复杂输入/预设/随机种子、复制代码及性能；Git/CI/Pages/注册包分开签收",
     "p0": "产品非预期错误优先；相关P0优先修复，不把无关P0全量清理作为高收益功能的前置",
     "reuse": "优先直接吸收成熟开源实现：固定源码/版本，保规范原类型与唯一Owner，来源许可、退化域、性能差分和同源demo同节点验证。",
-    "next_node": "Finish original Gate3 native-domain/BSpline bound consumer node and publish fixed source; then remaining legacy planar/offset/API, performance, bindings and registry gates. No new algorithm families."
+    "next_node": "Complete original analytic offset Owner/CAD command and Canvas consumer contracts with focused demos, native/WASM and fixed-source public acceptance; then original remaining API/performance/SDK/registry gates, no new algorithm families."
   },
   "source_snapshot": "原108项审计基线为Xor97a8506；G09/G10按后续真实源码/节点原件更新，不反写历史基线计数。",
   "source_file_search_count": 11697,
@@ -1513,12 +1513,20 @@
         {
           "root": "rcmg",
           "path": "crates/rcmg-curve/src/nurbs/interval/clamped.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-curve/src/parametric/analytic_offset.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-curve/src/offset/evaluate.rs"
         }
       ],
-      "findings": "同一十族原生f32/f64求值/Jet、精确切分/截取，以及采样与可编辑Bezier偏移。后者公开8039a087三CI签收，修小尺度阈值/斜空间线XY法向错误，原native域和累计预算保留。样点不是连续证书；完整f64 CAD作者、全族精度及生产峰值/长尾仍未关闭。 原完整区间同一性/XY退化证书已沿同一类型支持f64，修非法Z获证；精确互补参数与向外界三态分开。282 scoped、160例442预设2195种子及两网页八JS/TS通过；公开5c3e25bc三CI、2038同CI在线文件签收。曲线平面有界搜索公开68b3355f签收，旧二维候选仍开放。 同一ParametricCurve正权BSpline直接复用NURBS向外界；修原生域内周期运算大平移消差造成提前回绕，保留真正终点和域外原周期政策。477项Owner/约束/CAD/Xor作者链通过，独立参数域demo及全量162例452预设2275随机本地通过，公开验收接续。",
-      "implementation_verification": "bounded_native_domain_mapping_local_passed_20261212",
-      "native": "Curve280/CAD18/Topo1/示例4/约束143/CAD约束28/Xor作者3，共477不重复通过，0忽略。原生f32/f64误差反例和共享二阶AD混合Hessian回归通过；strict/no-default/Xor全工作区all-target与全Rustdoc通过。不是全CAD双精度作者。",
-      "wasm": "本片162例452预设2275随机同源全量通过；网页和公开CI另验。既往原生证书公开5c3e25bc及曲线平面68b3355f签收，各固定节点单列，不合并计数。",
+      "findings": "同一十族原生f32/f64求值/Jet、精确切分/截取，以及采样与可编辑Bezier偏移。后者公开8039a087三CI签收，修小尺度阈值/斜空间线XY法向错误，原native域和累计预算保留。样点不是连续证书；完整f64 CAD作者、全族精度及生产峰值/长尾仍未关闭。 原完整区间同一性/XY退化证书已沿同一类型支持f64，修非法Z获证；精确互补参数与向外界三态分开。282 scoped、160例442预设2195种子及两网页八JS/TS通过；公开5c3e25bc三CI、2038同CI在线文件签收。曲线平面有界搜索公开68b3355f签收，旧二维候选仍开放。 同一ParametricCurve正权BSpline直接复用NURBS向外界；修原生域内周期运算大平移消差造成提前回绕，保留真正终点和域外原周期政策。477项Owner/约束/CAD/Xor作者链通过，独立参数域demo及全量162例452预设2275随机公开21605501三CI、2075同CI在线文件签收。 原解析XY保型偏移和支持线/圆拾取已在同一Curve归集并本地有界签收，移除Xor固定世界尺度阈值；325 scoped、164/461/2347同源、两个独立页九JS/TS及184/594菜单通过，公开接续。",
+      "implementation_verification": "bounded_analytic_offset_local_passed_20261212",
+      "native": "本片Curve288/CAD18/Topo1/示例6/Xor原命令作者11/Canvas outcome1，共325不重复通过、0忽略。Curve/Showcase及XorCAD严格检查/no-default/Xor全all-target/Rustdoc通过。前序G节点477另有不同消费者，不相加。CAD作者仍原f32。",
+      "wasm": "本片164例461预设2347随机同源全量通过；两独立页九本地JS/TS、九真实参数修改及184/594菜单通过，公开另验。前序原生域公开21605501另有2075同CI文件，不混为本片已发布。",
       "performance": "9个固定WASM JSON边界负载，各31样本/5预热；纯核/生产长尾与峰值未认证",
       "demo_ids": [
         "showcase-parametric-native",
@@ -1530,7 +1538,9 @@
         "showcase-cubic-offset-fit",
         "showcase-curve-coincidence-proof",
         "showcase-curve-planar-degeneracy",
-        "showcase-native-domain-mapping"
+        "showcase-native-domain-mapping",
+        "showcase-analytic-line-offset",
+        "showcase-analytic-circular-offset"
       ],
       "binding": "本片真实WASM/复制JS-TS；不等于正式npm/crates.io已发布",
       "owner_status": "existing_or_proposed_with_existing_capability_family",

@@ -206,3 +206,14 @@ The endpoint and external-remainder branch policies remain distinct. The origina
 ParametricCurve B-Spline now consumes the same positive-weight NURBS interval kernel;
 closed endpoint mapping is included in its bounds. Missing/capacity-limited bounds
 remain unknown, and bounds do not certify all evaluator rounding or full intersections.*
+
+
+## 解析偏移与侧向拾取
+
+`offset_analytic_2d`的正值统一为XY的Z×T左侧；Circle/Arc真实normal和clockwise决定内外，
+不能把“正值总向外”的产品语义带入通用核。它保原解析类型/native域，返回自有结果而不改来源。
+直线的XY投影须非零（Z保持），圆/弧须是平行XY的支持圆；弧端支持半径一致性按64个标量epsilon
+的相对比例核对，不添加世界m阈值。半径≤0为InvalidDomain，不能伪造反转圆。
+数值范围、分辨率及不支持的表示显式区分；不证明自交清理/材料域或全空间曲面等距。
+`offset_distance_2d`明确采用支持直线/支持圆；其它表示沿原nearest_parameter候选投影左法向，
+不暗中声称有限弧或非凸曲线的全局距离。Xor原圆弧正值向外约定在调用边界显式映射。

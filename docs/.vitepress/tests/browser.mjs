@@ -1,4 +1,5 @@
 import {checkNativeDomain} from './browser_native_domain.mjs';
+import {checkAnalyticOffset} from './browser_analytic_offset.mjs';
 import {checkCurvePlane} from './browser_curve_plane.mjs';
 import {checkCurveCertificates} from './browser_curve_certificates.mjs';
 import {checkAngleAD} from './browser_atan2.mjs';
@@ -145,6 +146,7 @@ async function returned(lab) { await page.waitForFunction(id =>
 try {
   if(args.checks==='measurements'){await checkMeasurements({page,url,run,returned,pixels,output,catalog,requestClient:assetClient});}
   else if(args.checks==='native-domain'){await checkNativeDomain({page,url,run,returned,pixels,output,catalog,requestClient:assetClient});}
+  else if(args.checks==='analytic-offset'){await checkAnalyticOffset({page,url,run,returned,pixels,output,catalog,requestClient:assetClient});}
   else if(args.checks==='curve-plane'){await checkCurvePlane({page,url,run,returned,pixels,output,catalog,requestClient:assetClient});}
   else if(args.checks==='curve-certificates'){await checkCurveCertificates({page,url,run,returned,pixels,output,catalog,requestClient:assetClient});}
   else if(args.checks==='angle-ad'){await checkAngleAD({page,url,run,returned,pixels,output,catalog,requestClient:assetClient});}

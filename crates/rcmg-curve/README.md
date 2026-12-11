@@ -219,3 +219,16 @@ B-Spline同一 `ParametricCurve<T>` 现在可给原正权NURBS完整界，含显
 *Native values inside a periodic domain are no longer rewritten by remainder rounding.
 The existing B-Spline data type now reuses certified positive-weight NURBS bounds;
 endpoint mapping and interval-capacity limits remain explicit.*
+
+
+## 保解析类型的XY偏移
+
+原 `ParametricCurve<T>::offset_analytic_2d(distance)` 对Line/Circle/CircularArc返回同一表示，
+f32/f64同一正文、长度m、正值沿Z×T左侧。Line可保斜空间段原Z，圆/弧要求平行XY；
+其它表示返回原OffsetError新增的UnsupportedRepresentation，不暗中变为折线/拟合曲线。
+圆半径消失/越界、无方向、非有限/数值分辨率明确失败；零距离是同一表示的合法恒等。
+`offset_distance_2d(point)`对Line用无限支持线、圆弧用支持圆；其它表示只在既有最近参数候选处投影，
+不是一般非凸曲线的全局最近证明。源数据不变，原生域/normal/clockwise保留。
+该接口与 `offset_2d` 的Bezier逼近、sample_offset_curve的采样折线、Topo材料offset职责不同。
+Xor只作原图元/身份转换及原圆弧“正值向外”的命令符号适配，已去除宿主私有范数/固定世界阈值。
+本轮最终原生/真实CAD历史、WASM和独立网页验收进行中；接口存在不等于Release完成。

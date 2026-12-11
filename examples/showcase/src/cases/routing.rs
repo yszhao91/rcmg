@@ -10,6 +10,8 @@ use crate::model::Output;
 use serde_json::Value;
 pub fn run(id: &str, input: &Value) -> Result<Output, String> {
     match id {
+        "analytic-line-offset" => super::analytic_offset::run(input, false),
+        "analytic-circular-offset" => super::analytic_offset::run(input, true),
         "native-domain-mapping" => super::native_domain::run(input),
         "curve-plane-search" => super::curve_plane::run(input),
         "curve-coincidence-proof" => super::curve_coincidence::run(input),

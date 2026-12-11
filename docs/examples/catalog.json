@@ -301,7 +301,9 @@
         "showcase-curve-coincidence-proof",
         "showcase-curve-planar-degeneracy",
         "showcase-curve-plane-search",
-        "showcase-native-domain-mapping"
+        "showcase-native-domain-mapping",
+        "showcase-analytic-line-offset",
+        "showcase-analytic-circular-offset"
       ],
       "gap": "仅所列入口的有限合同；源码/原生/WASM/网页验收分别记录，不表示该库全部算法已展示。",
       "scope": "代表性公开入口导航，不是逐函数能力认证或完整性声明"
@@ -31672,34 +31674,64 @@
       "visual_url": "labs.html#showcase-native-domain-mapping",
       "checks": {
         "rust_compile": {
-          "status": "not_verified",
-          "evidence": [],
-          "scope": "本轮周期参数/同一B-Spline界候选，原生/WASM/真实网页与公开固定节点分别验收。"
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-nurbs-bounds-20261212/publication.json"
+            }
+          ],
+          "scope": "公开21605501661dc4ffd315340edb164a7193ca5988三CI；完整162/452/2275、五公网JS/TS及2075同CI文件有限签收，非完整SDK或全域证书。"
         },
         "rust_native": {
-          "status": "not_verified",
-          "evidence": [],
-          "scope": "本轮周期参数/同一B-Spline界候选，原生/WASM/真实网页与公开固定节点分别验收。"
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-nurbs-bounds-20261212/publication.json"
+            }
+          ],
+          "scope": "公开21605501661dc4ffd315340edb164a7193ca5988三CI；完整162/452/2275、五公网JS/TS及2075同CI文件有限签收，非完整SDK或全域证书。"
         },
         "wasm_compile": {
-          "status": "not_verified",
-          "evidence": [],
-          "scope": "本轮周期参数/同一B-Spline界候选，原生/WASM/真实网页与公开固定节点分别验收。"
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-nurbs-bounds-20261212/publication.json"
+            }
+          ],
+          "scope": "公开21605501661dc4ffd315340edb164a7193ca5988三CI；完整162/452/2275、五公网JS/TS及2075同CI文件有限签收，非完整SDK或全域证书。"
         },
         "wasm_run": {
-          "status": "not_verified",
-          "evidence": [],
-          "scope": "本轮周期参数/同一B-Spline界候选，原生/WASM/真实网页与公开固定节点分别验收。"
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-nurbs-bounds-20261212/publication.json"
+            }
+          ],
+          "scope": "公开21605501661dc4ffd315340edb164a7193ca5988三CI；完整162/452/2275、五公网JS/TS及2075同CI文件有限签收，非完整SDK或全域证书。"
         },
         "visual_interaction": {
-          "status": "not_verified",
-          "evidence": [],
-          "scope": "本轮周期参数/同一B-Spline界候选，原生/WASM/真实网页与公开固定节点分别验收。"
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-nurbs-bounds-20261212/publication.json"
+            }
+          ],
+          "scope": "公开21605501661dc4ffd315340edb164a7193ca5988三CI；完整162/452/2275、五公网JS/TS及2075同CI文件有限签收，非完整SDK或全域证书。"
         },
         "pages_online": {
-          "status": "not_verified",
-          "evidence": [],
-          "scope": "本轮周期参数/同一B-Spline界候选，原生/WASM/真实网页与公开固定节点分别验收。"
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-nurbs-bounds-20261212/publication.json"
+            }
+          ],
+          "scope": "公开21605501661dc4ffd315340edb164a7193ca5988三CI；完整162/452/2275、五公网JS/TS及2075同CI文件有限签收，非完整SDK或全域证书。"
         }
       },
       "description": "显示最后原生跨度0..5：横轴t、纵轴x(m)。蓝点来自真实Owner，灰为开放源，橙为闭合/开放源；周期终点独立标记，不画伪连续线。",
@@ -31815,6 +31847,344 @@
           [
             5,
             8.5,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "showcase-analytic-line-offset",
+      "title": "解析直线偏移与支持线拾取",
+      "category": "geometry",
+      "kind": "web_lab",
+      "source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/cases/analytic_offset.rs"
+      },
+      "source_present": true,
+      "entry_selector": "analytic-line-offset",
+      "modules": [
+        "rcmg-curve"
+      ],
+      "support_modules": [
+        "rcmg-core",
+        "rcmg-traits"
+      ],
+      "visual_url": "labs.html#showcase-analytic-line-offset",
+      "checks": {
+        "rust_compile": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "本片解析保型及真实CAD消费候选；Owner/命令历史、原生/WASM/网页与公开固定节点逐项验收。"
+        },
+        "rust_native": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "本片解析保型及真实CAD消费候选；Owner/命令历史、原生/WASM/网页与公开固定节点逐项验收。"
+        },
+        "wasm_compile": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "本片解析保型及真实CAD消费候选；Owner/命令历史、原生/WASM/网页与公开固定节点逐项验收。"
+        },
+        "wasm_run": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "本片解析保型及真实CAD消费候选；Owner/命令历史、原生/WASM/网页与公开固定节点逐项验收。"
+        },
+        "visual_interaction": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "本片解析保型及真实CAD消费候选；Owner/命令历史、原生/WASM/网页与公开固定节点逐项验收。"
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "本片解析保型及真实CAD消费候选；Owner/命令历史、原生/WASM/网页与公开固定节点逐项验收。"
+        }
+      },
+      "description": "灰色来源、橙色同类型解析结果、蓝色拾取点；明确有向左侧、原单位和半径消失拒绝。直线与圆弧分开入口，不与采样偏移混算。",
+      "units": "计算和完整原回执为m；画布每单位等于display_scale_m米，显式显示缩放不改计算数据。角度输入degree、原生圆参数rad。",
+      "web_adaptation": "同一ParametricCurve原生f32/f64实际运算；只将原始输出坐标除display_scale_m作绘图。JS不实现偏移内核。",
+      "capability_ids": [
+        "Curves"
+      ],
+      "runtime": {
+        "kind": "showcase",
+        "case_id": "analytic-line-offset",
+        "presets": {
+          "左侧偏移 / Left offset": {
+            "precision": "f64",
+            "scale_exponent": 0,
+            "distance_ratio": 0.35,
+            "segments": 64,
+            "reverse": false,
+            "angle_degrees": 20,
+            "pick_x_ratio": 0.5,
+            "pick_y_ratio": 1.0
+          },
+          "反向线 / Reversed line": {
+            "precision": "f64",
+            "scale_exponent": 0,
+            "distance_ratio": 0.35,
+            "segments": 64,
+            "reverse": true,
+            "angle_degrees": 20,
+            "pick_x_ratio": 0.5,
+            "pick_y_ratio": 1.0
+          },
+          "微小f32 / Tiny f32": {
+            "precision": "f32",
+            "scale_exponent": -12,
+            "distance_ratio": 0.35,
+            "segments": 64,
+            "reverse": false,
+            "angle_degrees": 20,
+            "pick_x_ratio": 0.5,
+            "pick_y_ratio": 1.0
+          },
+          "大尺度f64 / Large f64": {
+            "precision": "f64",
+            "scale_exponent": 100,
+            "distance_ratio": 0.35,
+            "segments": 64,
+            "reverse": false,
+            "angle_degrees": 20,
+            "pick_x_ratio": 0.5,
+            "pick_y_ratio": 1.0
+          }
+        }
+      },
+      "rust_command": "cargo run --manifest-path examples/showcase/Cargo.toml --bin rcmg-showcase-cli -- analytic-line-offset '<JSON>'",
+      "title_en": "Analytic line offset",
+      "binding_source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/runtime.rs"
+      },
+      "kernel_sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-curve/src/parametric/analytic_offset.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-curve/src/offset/evaluate.rs"
+        }
+      ],
+      "rustdoc_paths": [
+        "geometry/curve/enum.ParametricCurve.html",
+        "geometry/curve/enum.OffsetError.html"
+      ],
+      "navigation_group": "curves",
+      "input_scenarios": [
+        {
+          "id": "ordinary",
+          "preset": "左侧偏移 / Left offset"
+        },
+        {
+          "id": "reversed",
+          "preset": "反向线 / Reversed line"
+        },
+        {
+          "id": "tiny32",
+          "preset": "微小f32 / Tiny f32"
+        },
+        {
+          "id": "large64",
+          "preset": "大尺度f64 / Large f64"
+        }
+      ],
+      "view_frame": {
+        "bounds": [
+          [
+            -1.4,
+            -1.4,
+            0
+          ],
+          [
+            1.4,
+            1.4,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "showcase-analytic-circular-offset",
+      "title": "解析圆弧偏移与半径消失",
+      "category": "geometry",
+      "kind": "web_lab",
+      "source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/cases/analytic_offset.rs"
+      },
+      "source_present": true,
+      "entry_selector": "analytic-circular-offset",
+      "modules": [
+        "rcmg-curve"
+      ],
+      "support_modules": [
+        "rcmg-core",
+        "rcmg-traits"
+      ],
+      "visual_url": "labs.html#showcase-analytic-circular-offset",
+      "checks": {
+        "rust_compile": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "本片解析保型及真实CAD消费候选；Owner/命令历史、原生/WASM/网页与公开固定节点逐项验收。"
+        },
+        "rust_native": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "本片解析保型及真实CAD消费候选；Owner/命令历史、原生/WASM/网页与公开固定节点逐项验收。"
+        },
+        "wasm_compile": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "本片解析保型及真实CAD消费候选；Owner/命令历史、原生/WASM/网页与公开固定节点逐项验收。"
+        },
+        "wasm_run": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "本片解析保型及真实CAD消费候选；Owner/命令历史、原生/WASM/网页与公开固定节点逐项验收。"
+        },
+        "visual_interaction": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "本片解析保型及真实CAD消费候选；Owner/命令历史、原生/WASM/网页与公开固定节点逐项验收。"
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "本片解析保型及真实CAD消费候选；Owner/命令历史、原生/WASM/网页与公开固定节点逐项验收。"
+        }
+      },
+      "description": "灰色来源、橙色同类型解析结果、蓝色拾取点；明确有向左侧、原单位和半径消失拒绝。直线与圆弧分开入口，不与采样偏移混算。",
+      "units": "计算和完整原回执为m；画布每单位等于display_scale_m米，显式显示缩放不改计算数据。角度输入degree、原生圆参数rad。",
+      "web_adaptation": "同一ParametricCurve原生f32/f64实际运算；只将原始输出坐标除display_scale_m作绘图。JS不实现偏移内核。",
+      "capability_ids": [
+        "Curves"
+      ],
+      "runtime": {
+        "kind": "showcase",
+        "case_id": "analytic-circular-offset",
+        "presets": {
+          "圆向内 / Left inward": {
+            "precision": "f64",
+            "scale_exponent": 0,
+            "distance_ratio": 0.3,
+            "segments": 128,
+            "reverse": false,
+            "clockwise": false,
+            "family": "circle",
+            "end_angle_degrees": 135,
+            "pick_x_ratio": 1.7,
+            "pick_y_ratio": 0.25
+          },
+          "圆向外 / Right outward": {
+            "precision": "f64",
+            "scale_exponent": 0,
+            "distance_ratio": -0.4,
+            "segments": 128,
+            "reverse": false,
+            "clockwise": false,
+            "family": "circle",
+            "end_angle_degrees": 135,
+            "pick_x_ratio": 1.7,
+            "pick_y_ratio": 0.25
+          },
+          "逆时针弧 / Counterclockwise arc": {
+            "precision": "f64",
+            "scale_exponent": 0,
+            "distance_ratio": 0.3,
+            "segments": 128,
+            "reverse": false,
+            "clockwise": false,
+            "family": "arc",
+            "end_angle_degrees": 135,
+            "pick_x_ratio": 1.7,
+            "pick_y_ratio": 0.25
+          },
+          "顺时针弧 / Clockwise arc": {
+            "precision": "f64",
+            "scale_exponent": 0,
+            "distance_ratio": 0.3,
+            "segments": 128,
+            "reverse": false,
+            "clockwise": true,
+            "family": "arc",
+            "end_angle_degrees": 135,
+            "pick_x_ratio": 1.7,
+            "pick_y_ratio": 0.25
+          },
+          "半径消失 / Collapsed radius": {
+            "precision": "f64",
+            "scale_exponent": 0,
+            "distance_ratio": 1.2,
+            "segments": 128,
+            "reverse": false,
+            "clockwise": false,
+            "family": "circle",
+            "end_angle_degrees": 135,
+            "pick_x_ratio": 1.7,
+            "pick_y_ratio": 0.25
+          }
+        }
+      },
+      "rust_command": "cargo run --manifest-path examples/showcase/Cargo.toml --bin rcmg-showcase-cli -- analytic-circular-offset '<JSON>'",
+      "title_en": "Analytic circle and arc offset",
+      "binding_source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/runtime.rs"
+      },
+      "kernel_sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-curve/src/parametric/analytic_offset.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-curve/src/offset/evaluate.rs"
+        }
+      ],
+      "rustdoc_paths": [
+        "geometry/curve/enum.ParametricCurve.html",
+        "geometry/curve/enum.OffsetError.html"
+      ],
+      "navigation_group": "curves",
+      "input_scenarios": [
+        {
+          "id": "inward",
+          "preset": "圆向内 / Left inward"
+        },
+        {
+          "id": "outward",
+          "preset": "圆向外 / Right outward"
+        },
+        {
+          "id": "ccw",
+          "preset": "逆时针弧 / Counterclockwise arc"
+        },
+        {
+          "id": "cw",
+          "preset": "顺时针弧 / Clockwise arc"
+        },
+        {
+          "id": "collapse",
+          "preset": "半径消失 / Collapsed radius"
+        }
+      ],
+      "view_frame": {
+        "bounds": [
+          [
+            -1.4,
+            -1.4,
+            0
+          ],
+          [
+            1.4,
+            1.4,
             0
           ]
         ]
