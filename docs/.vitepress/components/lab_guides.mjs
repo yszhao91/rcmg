@@ -2,6 +2,9 @@
 import {constraintObservations} from './constraint_guides.mjs';
 const guide = (question, observe, experiment) => ({ question, observe, experiment });
 const specific = {
+  'polyline-fillet':guide('怎样用真实切圆替代折线尖角，并限制整个输出的点数？ / Rounded polyline',
+    '灰线是原点片，蓝线完全来自Curve原恒半径圆角。首尾端点保留，不补闭环或消解自交；空间折线也可比较。',
+    '调点坐标、半径、弦高和总点预算。预算不足或相邻圆角重叠会明确拒绝并保留原折线，不能将空输出当作成功。'),
   'boolean-copy-array':guide('一个刀具复制多份，能否真正加工出闭合多孔实体？ / Copied cutter array',
     '蓝线是底板，橙线是同一原型的刚体几何复制。每一步都执行原CAD差集；圆孔内壁是一张周期曲面，侧栏记录孔环、来源和真实体积。',
     '调行列、孔半径比例、间距与板厚，切换加工步骤；比较解析体积与边界积分误差。可停止重算，原型定义实例化属于App作者层，不由此例冒充。'),
@@ -147,6 +150,10 @@ Object.assign(names,{midpoint:'中点 / Midpoint',inside:'位于区间内 / Insi
   output_vertices:'结果点 / Output vertices',work_units:'工作数 / Work',operation:'操作 / Operation',fill_rule:'填充规则 / Fill rule'});
 export function resultFacts(summary) {
   if (!summary) return [];
+  if(summary.demo==='polyline-fillet')return [
+    {label:'原核状态 / Status',value:summary.status==='rejected'?'明确拒绝 / '+summary.error_reason:summary.output_points===0?'合法空结果 / Empty':'已圆整 / Rounded'},
+    {label:'输出点数 / Points',value:`${summary.output_points}/${summary.max_output_points}`},
+    {label:'半径 m / Radius',value:summary.radius_m},{label:'弦高 m / Chord tolerance',value:summary.chord_tolerance_m}];
   const precise=value=>Number(value.toPrecision(6));
   if(summary.demo==='boolean-copy-array')return [
     {label:'实际复制数 / Copies',value:summary.copy_count},{label:'圆柱内壁面 / Cylindrical faces',value:summary.final.cylindrical_faces},

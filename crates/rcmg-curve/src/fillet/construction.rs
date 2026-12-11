@@ -18,6 +18,20 @@ pub enum FilletError {
     Allocation,
 }
 
+impl core::fmt::Display for FilletError {
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+        f.write_str(match self {
+            Self::InvalidRadius => "圆角半径必须是正有限长度",
+            Self::InvalidGeometry => "圆角输入几何无效或超出可表达数值域",
+            Self::RadiusTooLarge => "圆角切距越界或相邻圆角相互重叠",
+            Self::InvalidSampling => "圆角弦高或采样参数无效",
+            Self::SampleBudget => "圆角输出点数超过显式预算",
+            Self::Allocation => "圆角输出缓冲区分配失败",
+        })
+    }
+}
+impl core::error::Error for FilletError {}
+
 /// 三点定义的局部圆角；无实体拓扑或作者状态。
 /// 采样前置条件：由 `constant_fillet` 有效构造且未改写字段。
 #[derive(Debug, Clone, Copy, PartialEq)]

@@ -5,9 +5,11 @@
 
 mod bounds;
 mod construction;
+mod polyline;
 mod sampling;
 #[cfg(test)]
 mod tests;
 
 pub(crate) use bounds::fit_tangent_distance;
 pub use construction::{ConstantFillet, FilletError, constant_fillet};
+pub use polyline::fillet_polyline;

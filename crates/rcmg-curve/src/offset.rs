@@ -165,13 +165,11 @@ where
     }
 }
 
-mod fillet;
 pub mod stroke;
 mod intersection;
 mod sampling;
 #[cfg(test)]
 mod tests;
-pub use fillet::{fillet_offset, fillet_offset_checked};
 use intersection::detect_self_intersection;
 pub use intersection::trim_self_intersections;
 use sampling::adaptive_sample_for_offset;

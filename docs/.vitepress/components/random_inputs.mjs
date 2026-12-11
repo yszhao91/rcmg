@@ -17,6 +17,7 @@ export async function randomInput(id, seed, template, preserveScenario=false) {
   const integer = (low, high) => Math.floor(real(low, high + 1));
   const vector = (count, low, high) => Array.from({ length: count }, () => Math.round(real(low, high) * 1000) / 1000);
   const value = structuredClone(template), xyz = () => vector(3, -5, 5);
+    if(id==='polyline-fillet'){const factor=real(.7,1.4);value.points_m=value.points_m.map(p=>p.map(x=>x*factor+real(-.03,.03)*factor));value.radius_m*=factor*real(.9,1.1);value.chord_tolerance_m*=factor;return value;}
     if(id==='boolean-copy-array'){value.pitch_m=real(.6,1.5);value.thickness_m=real(.1,.4);value.radius_fraction=real(.12,.28);return value;}
     if(id==='boolean-precision'){value.scale_m=real(.75,1.5);if(value.gap_m!==0)value.gap_m=Math.sign(value.gap_m)*real(.00005,.01);return value;}
   if(['radical-inverse','halton-2d','halton-3d','hammersley-2d','hammersley-hemisphere'].includes(id)){

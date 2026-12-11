@@ -73,9 +73,10 @@ pub use intersection::{
 };
 pub use involute::{Involute, InvoluteError};
 pub use jet::CurveJet;
+pub use fillet::fillet_polyline;
 pub use nurbs::NurbsCurve;
 pub use offset::{
-    OffsetCurve, fillet_offset, offset_curve_2d, offset_curve_3d, offset_curve_variable,
+    OffsetCurve, offset_curve_2d, offset_curve_3d, offset_curve_variable,
     trim_self_intersections,
 };
 pub use operations::{

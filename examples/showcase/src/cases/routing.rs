@@ -11,6 +11,7 @@ use super::{boolean_copy_array,boolean_precision};
 use serde_json::Value;
 pub fn run(id: &str, input: &Value) -> Result<Output, String> {
     match id {
+        "polyline-fillet" => super::polyline_fillet::run(input),
         "radical-inverse" => super::low_discrepancy::run(id,input),
         "halton-2d" => super::low_discrepancy::run(id,input),
         "halton-3d" => super::low_discrepancy::run(id,input),

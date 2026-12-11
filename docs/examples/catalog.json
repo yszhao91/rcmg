@@ -278,13 +278,14 @@
       },
       "module_doc": "crates/rcmg-curve/README.md",
       "data_structures": "CubicBezier / QuadraticBezier / BSpline / NurbsCurve / CircleArc / PolylinePath<'a,T> / PolylineSample<T>",
-      "algorithm_entrypoints": "原生参数求值、微分、fitting / intersection / offset",
+      "algorithm_entrypoints": "原生参数求值、微分、fitting / intersection / offset / fillet_polyline",
       "example_ids": [
         "web-bezier",
         "showcase-polyline-stationing",
         "showcase-curve-segment",
         "showcase-analytic-precision",
-        "showcase-parametric-native"
+        "showcase-parametric-native",
+        "showcase-polyline-fillet"
       ],
       "gap": "仅所列入口的有限合同；源码/原生/WASM/网页验收分别记录，不表示该库全部算法已展示。",
       "scope": "代表性公开入口导航，不是逐函数能力认证或完整性声明"
@@ -25763,6 +25764,292 @@
           "preset": "异或 / Symmetric difference"
         }
       ]
+    },
+    {
+      "id": "showcase-polyline-fillet",
+      "title": "开放折线圆角：真实圆弧与点预算",
+      "category": "algorithms",
+      "kind": "web_lab",
+      "source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/cases/polyline_fillet.rs"
+      },
+      "source_present": true,
+      "entry_selector": "polyline-fillet",
+      "modules": [
+        "rcmg-curve"
+      ],
+      "support_modules": [
+        "rcmg-core"
+      ],
+      "visual_url": "labs.html#showcase-polyline-fillet",
+      "checks": {
+        "rust_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/polyline-fillet-release-20261211.json"
+            }
+          ],
+          "scope": "开放折线圆角有限合同，5种情形/真实原核，公开CI/Pages另验"
+        },
+        "rust_native": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/polyline-fillet-release-20261211.json"
+            }
+          ],
+          "scope": "开放折线圆角有限合同，5种情形/真实原核，公开CI/Pages另验"
+        },
+        "wasm_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/polyline-fillet-release-20261211.json"
+            }
+          ],
+          "scope": "开放折线圆角有限合同，5种情形/真实原核，公开CI/Pages另验"
+        },
+        "wasm_run": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/polyline-fillet-release-20261211.json"
+            }
+          ],
+          "scope": "开放折线圆角有限合同，5种情形/真实原核，公开CI/Pages另验"
+        },
+        "visual_interaction": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/polyline-fillet-release-20261211.json"
+            }
+          ],
+          "scope": "开放折线圆角有限合同，5种情形/真实原核，公开CI/Pages另验"
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/polyline-fillet-release-20261211.json"
+            }
+          ],
+          "scope": "当前节点尚未公开部署"
+        }
+      },
+      "description": "直接调用Curve原切圆和采样核，保留原端点；拒绝和合法空结果分开。 / Native constant-radius fillets; explicit errors and total output budget.",
+      "units": "坐标、半径和弦高m；输出预算为点数，原生f64，不窄化为f32。",
+      "web_adaptation": "Three.js只读取原点片/采样结果；点片界面上限32，输出最多8192。不是闭合材料偏移或实体滚边。",
+      "capability_ids": [
+        "Curves"
+      ],
+      "runtime": {
+        "kind": "showcase",
+        "case_id": "polyline-fillet",
+        "presets": {
+          "单角与弦高 / One corner": {
+            "points_m": [
+              [
+                -1,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ]
+            ],
+            "radius_m": 0.2,
+            "chord_tolerance_m": 0.001,
+            "max_output_points": 128
+          },
+          "连续圆角 / Consecutive corners": {
+            "points_m": [
+              [
+                -1,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ],
+              [
+                1,
+                1,
+                0
+              ]
+            ],
+            "radius_m": 0.2,
+            "chord_tolerance_m": 0.0001,
+            "max_output_points": 256
+          },
+          "空间折线 / Spatial polyline": {
+            "points_m": [
+              [
+                -1,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                1
+              ],
+              [
+                1,
+                1,
+                1
+              ]
+            ],
+            "radius_m": 0.3,
+            "chord_tolerance_m": 0.001,
+            "max_output_points": 128
+          },
+          "全局点预算拒绝 / Point budget rejection": {
+            "points_m": [
+              [
+                -1,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ]
+            ],
+            "radius_m": 0.2,
+            "chord_tolerance_m": 0.0001,
+            "max_output_points": 3
+          },
+          "相邻圆角重叠拒绝 / Overlapping corners": {
+            "points_m": [
+              [
+                -1,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ],
+              [
+                1,
+                1,
+                0
+              ]
+            ],
+            "radius_m": 0.6,
+            "chord_tolerance_m": 0.001,
+            "max_output_points": 256
+          }
+        }
+      },
+      "rust_command": "cargo run --manifest-path examples/showcase/Cargo.toml --bin rcmg-showcase-cli -- polyline-fillet '<JSON>'",
+      "title_en": "Open-polyline fillets and point budget",
+      "binding_source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/runtime.rs"
+      },
+      "kernel_sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-curve/src/fillet/polyline.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-curve/src/fillet/construction.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-curve/src/fillet/sampling.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-curve/src/fillet/bounds.rs"
+        }
+      ],
+      "rustdoc_paths": [
+        "geometry/curve/fn.fillet_polyline.html"
+      ],
+      "structure_ids": [],
+      "constraint_variants": [],
+      "scenario_group": "polyline-fillet",
+      "navigation_group": "curves",
+      "input_scenarios": [
+        {
+          "id": "corner",
+          "preset": "单角与弦高 / One corner"
+        },
+        {
+          "id": "chain",
+          "preset": "连续圆角 / Consecutive corners"
+        },
+        {
+          "id": "space",
+          "preset": "空间折线 / Spatial polyline"
+        },
+        {
+          "id": "budget",
+          "preset": "全局点预算拒绝 / Point budget rejection"
+        },
+        {
+          "id": "overlap",
+          "preset": "相邻圆角重叠拒绝 / Overlapping corners"
+        }
+      ],
+      "view_frame": {
+        "bounds": [
+          [
+            -1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ]
+      },
+      "view_up_axis": "z"
     }
   ],
   "library_checks": [

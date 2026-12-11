@@ -27,6 +27,7 @@ export function conditionalParameter(experiment,key){
 }
 export function inputControls(experiment, input) {
   const id = experiment.entry?.runtime?.case_id || experiment.id;
+  if(id==='polyline-fillet')return [number('radius_m','圆角半径 m / Radius',0,1,.01),number('chord_tolerance_m','弦高 m / Chord tolerance',1e-6,.02,.0001),number('max_output_points','总输出点预算 / Point budget',0,8192,1)];
   if(id==='boolean-copy-array')return [select('shape','刀具原型 / Prototype',['cylinder','rectangle']),
     number('rows','行数 / Rows',1,3,1),number('columns','列数 / Columns',1,3,1),
     number('pitch_m','阵列间距 m / Pitch',.3,3,.1),number('thickness_m','板厚 m / Thickness',.05,.5,.05),

@@ -20,20 +20,11 @@ pub(crate) fn fit_tangent_distance<T: FloatScalar>(
     if distance <= available {
         return Ok(distance);
     }
-    // FloatScalar没有epsilon接口。仅边界分支通过浮点舍入实际测得精度，
-    // 不将f64套入f32容差；循环有硬限，不为此复制通用数值类型或添加Core依赖。
-    let mut epsilon = T::one();
-    for _ in 0..256 {
-        let half = epsilon / T::from_f32(2.0);
-        if T::one() + half == T::one() {
-            let roundoff = available * (T::from_f32(16.0) * epsilon);
-            return if distance - available <= roundoff {
-                Ok(available)
-            } else {
-                Err(FilletError::RadiusTooLarge)
-            };
-        }
-        epsilon = half;
+    // 使用Core原生精度合同，不在每次邻角检查重复推算机器epsilon。
+    let roundoff = available * (T::from_f32(16.0) * T::EPSILON);
+    if distance - available <= roundoff {
+        Ok(available)
+    } else {
+        Err(FilletError::RadiusTooLarge)
     }
-    Err(FilletError::InvalidGeometry)
 }

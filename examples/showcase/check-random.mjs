@@ -1,6 +1,7 @@
 import {assertRegistration} from './registration-oracle.mjs';
 import {assertSampling,samplingCases} from './sampling-oracle.mjs';
 import {assertBoolean} from './boolean-oracle.mjs';
+import {assertPolylineFillet} from './fillet-oracle.mjs';
 import {assertGjk} from './gjk-oracle.mjs';
 import {assertEuler} from './euler-oracle.mjs';
 import {assertAdaptive} from './adaptive-oracle.mjs';
@@ -42,6 +43,7 @@ try {
       const native = spawnSync(resolve(args.native), [id, JSON.stringify(input)], { encoding: 'utf8',maxBuffer:16*1024*1024,timeout:60000 });
       assert.equal(native.status, 0, `${id}/${seed}: ${native.stderr||String(native.error||'')}`);
       const actual = JSON.parse(api.runExample(id, JSON.stringify(input))), expected = JSON.parse(native.stdout);
+      if(id==='polyline-fillet')assertPolylineFillet(actual,input);
       if(id==='polygon-offset')record.comparison=comparePolygonOffset(actual,expected,input);
       else compareResults(actual,expected,`${id}/${seed}`);
       if(id==='analytic-precision')assertAnalyticPrecision(actual,input);

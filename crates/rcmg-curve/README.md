@@ -17,8 +17,24 @@
 | 求交覆盖 | `curve_curve_intersection_with_options` 返回 `CurveIntersectionReport`，区分残差通过的交点与 `UnresolvedCurveRegion`；保原生参数和世界容差单位。 | [源码](src/intersection/types.rs) |
 | 标架与截面 | `rotation_minimizing_frames`、闭截面的重采样/对齐/对应、`ClosedSectionOptions` 和错误报告。 | [源码](src/frame.rs) |
 | 折线站位 | `PolylinePath<'a, T = f64>`复用`XYZ<T>`/`FloatScalar`；支持自有/借用点列、累计米距离、源段参数/切向、裁剪与等弧长采样。 | [数据](src/polyline/types.rs) · [算法](src/polyline/sample.rs) |
-| 偏移与圆角 | `offset_curve_2d/3d`、变距偏移返回采样点/参数；`fillet_offset_checked` 为单独的 checked 圆角入口。 | [源码](src/offset.rs) |
+| 偏移与圆角 | 历史`offset_curve_2d/3d`、变距偏移返回采样点/参数。开放折线圆角统一使用`fillet::fillet_polyline`，借用原XYZ点片、返回Result并约束总输出点数。 | [偏移](src/offset.rs) · [圆角](src/fillet/polyline.rs) |
 | 直边笔划构造 | `offset::stroke::{stroke_pieces, stroke_pieces_with}`；原生f64、Miter/Bevel/Square/Round连接及Butt/Square/Round端帽，连续有向轮廓含逐边原边/角/帽来源。净材料裁剪归Topo。 | [合同](src/offset/stroke/types.rs) · [构造](src/offset/stroke/build.rs) |
+
+### 开放折线圆角 API 迁移
+
+旧`fillet_offset`及`offset::fillet_offset_checked`已由同一Owner的`fillet_polyline`替代；
+原`OffsetCurve`只取其`points`即可，不再为圆角包装无关的参数或自交标记。
+调用改为`fillet_polyline(&curve.points, radius, chord_tolerance, max_output_points)?`。
+原恒半径切圆与圆弧采样正文保留，f32/f64按原精度运算；错误实现标准`core::error::Error`。
+总点预算包括首尾端点、直行顶点和所有圆弧采样点，不是每个转角各自重置预算。
+空输入在合法参数下返回`Ok(empty)`，失败始终为`Err`，不会再被吞成空数组。
+这不是实体滚边、闭合材料域偏移或自交修复，首尾不会隐式接合。
+
+*Migration: replace both old fillet-offset entry points with
+`fillet_polyline(&curve.points, radius, chord_tolerance, total_point_limit)?`.
+It borrows the existing XYZ slice, preserves endpoints and native scalar precision,
+and returns explicit errors. Empty valid input is distinct from failure; the limit
+applies to the entire output, not each corner.*
 
 ## 适用边界
 

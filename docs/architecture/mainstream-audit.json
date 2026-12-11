@@ -2982,12 +2982,14 @@
           "path": "crates/rcmg-cad/src/exact_prismatic_fillet_feature.rs"
         }
       ],
-      "findings": "恒半径两直边及有限实体特征已有；不能重复开发原核",
-      "implementation_verification": "source_contract_review_only",
-      "native": "not_rerun_in_this_audit",
-      "wasm": "not_rerun_in_this_audit",
+      "findings": "恒半径两直边及有限实体特征保留；开放折线圆角归集fillet_polyline，f32/f64原点片、Result及全局点预算；不是一般实体滚边或闭合材料修复",
+      "implementation_verification": "bounded_polyline_owner_and_demo_verified_20261211",
+      "native": "Curve215+14doctests、CAD1测试30情形；有限合同通过",
+      "wasm": "141例337预设1211随机native-WASM一致；圆角5浏览器/JS/TS通过",
       "performance": "not_certified_by_presence",
-      "demo_ids": [],
+      "demo_ids": [
+        "showcase-polyline-fillet"
+      ],
       "binding": "not_implied_by_module_or_demo",
       "owner_status": "existing_or_proposed_with_existing_capability_family",
       "required_backends": "semantic_capability; alternative paper backends are not all mandatory",

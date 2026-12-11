@@ -1,6 +1,7 @@
 import {assertRegistration} from './registration-oracle.mjs';
 import {assertSampling,samplingCases} from './sampling-oracle.mjs';
 import {assertBoolean} from './boolean-oracle.mjs';
+import {assertPolylineFillet} from './fillet-oracle.mjs';
 import {assertGjk} from './gjk-oracle.mjs';
 import {assertEuler} from './euler-oracle.mjs';
 import {assertParametricNative} from './parametric-oracle.mjs';
@@ -35,6 +36,7 @@ for (const entry of catalog.examples.filter(entry => entry.runtime?.kind === 'sh
     currentCase.native={status:native.status,signal:native.signal,error:String(native.error||''),stderr:native.stderr};
     assert.equal(native.status, 0, native.stderr||String(native.error||''));
     const expected = JSON.parse(native.stdout), actual = JSON.parse(api.runExample(entry.runtime.case_id, JSON.stringify(input)));
+    if(entry.runtime.case_id==='polyline-fillet')assertPolylineFillet(actual,input);
     if(entry.runtime.case_id==='polygon-offset')comparePolygonOffset(actual,expected,input);
     else compareResults(actual, expected, `${entry.id}/${preset}`);
     if(entry.runtime.case_id==='analytic-precision')assertAnalyticPrecision(actual,input);

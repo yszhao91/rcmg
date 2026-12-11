@@ -1,0 +1,252 @@
+{
+  "status": "bounded_release_baseline_verified",
+  "source_private": "229b134eb6537b39a25fbe87cacf2ecca467b033",
+  "source_public": "2c45aba7ed4d55f3871e503f904d874171d6326e",
+  "rust": {
+    "package_lists": 29,
+    "package_archives_compiled": 29,
+    "unpatched_first_layer": 3,
+    "peer_archive_patch_validation": 26,
+    "external_consumer_tests": 5,
+    "external_consumer_features": [
+      "algorithm",
+      "cad"
+    ],
+    "packaged_wasm_consumer": "compile passed; runtime is separately covered by accepted same-source showcase",
+    "local_toolchain": "stable 1.98; source CI MSRV 1.94 separately passed",
+    "fixture_warnings": "unused temporary local patches for packages outside each selected feature graph; retained in raw logs"
+  },
+  "npm": {
+    "name": "@xort/rcmg",
+    "candidate_version": "0.1.0",
+    "APIs": 7,
+    "real_pack_offline_install": true,
+    "javascript": true,
+    "typescript_ESM_and_CJS": true,
+    "uploaded": false
+  },
+  "online": {
+    "entries": 146,
+    "presets": 348,
+    "generated_records": 730,
+    "copied_JS_executions": 526,
+    "copied_strict_TS": 526,
+    "errors": 0,
+    "warnings": [
+      {
+        "message": "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently",
+        "location": {
+          "url": "",
+          "line": 0,
+          "column": 0,
+          "lineNumber": 0,
+          "columnNumber": 0
+        },
+        "page": "https://yszhao91.github.io/rcmg/labs.html?debug=1#showcase-noise-texture"
+      }
+    ],
+    "scope": "348 preset +146 generated copies; polygon/offset extra32 overlap existing cases and are execution counts"
+  },
+  "registry": {
+    "checked_utc": "2026-12-11T00:57:16.609435+00:00",
+    "crates": [
+      {
+        "name": "rcmg-dxf",
+        "http_status": 404,
+        "response_sha256": "c429325d3b85dd7a16abe1b832c4f88c90908775a7cbf5e353c55d01a6b63f07",
+        "state": "absent_at_check"
+      },
+      {
+        "name": "rcmg-simd",
+        "http_status": 404,
+        "response_sha256": "fcfa75c271ac7f3a824f8b0a6bc258b6a7017a7b2483281e188c678e14f4118c",
+        "state": "absent_at_check"
+      },
+      {
+        "name": "rcmg-traits",
+        "http_status": 404,
+        "response_sha256": "9151d128be06329339c9136bddd09bd16672c8b6d35de980afc06536092cdfce",
+        "state": "absent_at_check"
+      },
+      {
+        "name": "rcmg-core",
+        "http_status": 404,
+        "response_sha256": "cc39dcd6c707e494ad160c86f107cd28d4c47a95e8b5cfe75c958d5b5f9fdc17",
+        "state": "absent_at_check"
+      },
+      {
+        "name": "rcmg-scalar",
+        "http_status": 404,
+        "response_sha256": "7bd79605c0db9490675e56b3bcbdd353f5f58b7fe64d508f266ac405011b6a6c",
+        "state": "absent_at_check"
+      },
+      {
+        "name": "rcmg-geometry",
+        "http_status": 404,
+        "response_sha256": "1d560ec12ad469116a6461b10b92441a81680692f859c8c1c7d8036ccc2a5187",
+        "state": "absent_at_check"
+      },
+      {
+        "name": "rcmg-gpu",
+        "http_status": 404,
+        "response_sha256": "c11ed2045e35a7a2858b43f83ab5dc839df41c7d91114d6fd7f23688a3661d26",
+        "state": "absent_at_check"
+      },
+      {
+        "name": "rcmg-linalg",
+        "http_status": 404,
+        "response_sha256": "5d1f5d6d7481a3e06b5f7dcfa3427c534c030d809e486fa14a3d3fdb481f17f9",
+        "state": "absent_at_check"
+      },
+      {
+        "name": "rcmg-stats",
+        "http_status": 404,
+        "response_sha256": "eea51ba07a76c1ddc002ef9a30e50e594f4bea39529cb4cf097cbf760dc3d00a",
+        "state": "absent_at_check"
+      },
+      {
+        "name": "rcmg-tensor",
+        "http_status": 404,
+        "response_sha256": "7ed6ab76dc4399e8e50b46e73f9b3bb3204c77663888650a798c9b4d0dc5bc11",
+        "state": "absent_at_check"
+      },
+      {
+        "name": "rcmg-calculus",
+        "http_status": 404,
+        "response_sha256": "c41f41f26ef260b6e5ca369697240d6b19d634237e1e21c798d03077ade1fc56",
+        "state": "absent_at_check"
+      },
+      {
+        "name": "rcmg-mesh",
+        "http_status": 404,
+        "response_sha256": "859b6810c20d591eb4e2c05e5f95eb6ac206e863b11bd27550544b7a43f1fbe4",
+        "state": "absent_at_check"
+      },
+      {
+        "name": "rcmg-spatial",
+        "http_status": 404,
+        "response_sha256": "65db57ccdbef4742d50826c3d228060b6cc10e45dad9a71a6233d4e3b5759a9b",
+        "state": "absent_at_check"
+      },
+      {
+        "name": "rcmg-ai",
+        "http_status": 404,
+        "response_sha256": "06b27f21f75b775a6810775dfc241bcf9085c45b0e5c8cc23bf5476c08d639b3",
+        "state": "absent_at_check"
+      },
+      {
+        "name": "rcmg-bim",
+        "http_status": 404,
+        "response_sha256": "c1f0c02dad8c0a583ff28fdab5a627de5705996644feb277650b2cf4477bb258",
+        "state": "absent_at_check"
+      },
+      {
+        "name": "rcmg-collision",
+        "http_status": 404,
+        "response_sha256": "c433f4a5e4c7b03f7439341dffaa350f0a0d0f390bd757156668f77f61991e21",
+        "state": "absent_at_check"
+      },
+      {
+        "name": "rcmg-optim",
+        "http_status": 404,
+        "response_sha256": "9607c7f26c67cf143059b69859e2790694358335657dc9f23104a8b26b1c9637",
+        "state": "absent_at_check"
+      },
+      {
+        "name": "rcmg-constraints",
+        "http_status": 404,
+        "response_sha256": "b44c67c831e43e41eb98d9c41f6b133e86085612120453ae96fa1e93f73441d5",
+        "state": "absent_at_check"
+      },
+      {
+        "name": "rcmg-curve",
+        "http_status": 404,
+        "response_sha256": "2fb2cd81455cd4abeb030b694c00dd6581139d8865524e4e725c1e0b50e7a08f",
+        "state": "absent_at_check"
+      },
+      {
+        "name": "rcmg-robot",
+        "http_status": 404,
+        "response_sha256": "7872c458e6918bf9072cc2e2c1873682a917e7078e4b1e513f5ffbffdbf9f833",
+        "state": "absent_at_check"
+      },
+      {
+        "name": "rcmg-ffi",
+        "http_status": 404,
+        "response_sha256": "c088f66f54221e6d7eea0be2e9879d672ee7ce116c01078ebee7a6b61e80a9be",
+        "state": "absent_at_check"
+      },
+      {
+        "name": "rcmg-game",
+        "http_status": 404,
+        "response_sha256": "e0ff6bade961517da96ba7b2a0e35503a11a49587cf426c546ff3bdba6936b6a",
+        "state": "absent_at_check"
+      },
+      {
+        "name": "rcmg-physics",
+        "http_status": 404,
+        "response_sha256": "2e412f35ce9c8fb66a71474b07cd2ee5d335f1f44aba0630c50e78f596e02d14",
+        "state": "absent_at_check"
+      },
+      {
+        "name": "rcmg-surface",
+        "http_status": 404,
+        "response_sha256": "8587037e60a7f22aa3400150fbd59f4d421705e870f6fbcdd61010500131b699",
+        "state": "absent_at_check"
+      },
+      {
+        "name": "rcmg-topo",
+        "http_status": 404,
+        "response_sha256": "87381b4b25d201dc06fb4b7873c5ab485a7840db73ac7a4fc83521b353330d5c",
+        "state": "absent_at_check"
+      },
+      {
+        "name": "rcmg-algo",
+        "http_status": 404,
+        "response_sha256": "7d40389e8b0a24ddc12260c3b749b7deb357224b53d451c79c6473bed03f1702",
+        "state": "absent_at_check"
+      },
+      {
+        "name": "rcmg-cad",
+        "http_status": 404,
+        "response_sha256": "5818eb8296a47dbfb081278b7aeb75f5f4202259d06a9280535a27b989bfe96c",
+        "state": "absent_at_check"
+      },
+      {
+        "name": "rcmg-autonomous",
+        "http_status": 404,
+        "response_sha256": "274d09dfa5d63f9892181068b8945eb4eb9a2efb776f5f8d396be814abb6cb3c",
+        "state": "absent_at_check"
+      },
+      {
+        "name": "rcmg",
+        "http_status": 404,
+        "response_sha256": "59c132f66a27c31549c18023a7ecf7638e36e3457778bb1a591804b24ea9c6f4",
+        "state": "absent_at_check"
+      }
+    ],
+    "npm": {
+      "status": 200,
+      "dist_tags": {
+        "latest": "0.1.0-preview.1",
+        "next": "0.1.0-preview.1"
+      },
+      "versions": [
+        "0.0.0-stage",
+        "0.1.0-preview.1"
+      ]
+    },
+    "limitations": [
+      "read-only public namespace/versions, not authenticated permission or version reservation",
+      "unverified is not absence; no upload performed"
+    ]
+  },
+  "archive_sha256": "0ff9c9d8b71f855bf69d4ce4d66910324b8e26458daf36ade7d05b80499c279b",
+  "formal_release": false,
+  "limitations": [
+    "baseline is tied to source 2c45aba; subsequent API edits need affected archive/consumer revalidation",
+    "Cargo local patches validate exact peer archives before publication; they do not prove registry installation or ownership",
+    "package verification does not certify all features, devices, numerical domains or performance",
+    "old public API error handling, f64/Curve/AD commitments and later Release gates remain open"
+  ]
+}

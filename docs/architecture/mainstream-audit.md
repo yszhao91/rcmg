@@ -174,7 +174,7 @@ P0是下阶段算法修复顺序，本轮不靠修掉少量错误冒充全面补
 | B03 · `rcmg-topo` | [旧Euler删除/合并真实修改](../../crates/rcmg-topo/src/euler_ops.rs) | 实现存在 | P0 · 派生BRep的三处假成功已替换为真实有界原子删除/合并，构造和拆边同步关联、外环/孔环；显式错误、完整稠密映射和孔Euler特征。精确作者BRepTopology仍独立，旧Shell/Solid测度精度等未随此完成。 |
 | B04 · `rcmg-cad` | [挤压、旋转、放样与扫掠](../../crates/rcmg-cad/src/lib.rs) | 部分/有缺口 | P1 · 多条能力已实现但输入域分开；一般截面/导引/复杂布尔耦合仍需核验 |
 | B05 · `rcmg-surface` | [真正等距曲面/实体壳偏移](../../crates/rcmg-surface/src/operations/editing.rs) | 部分/有缺口 | P1 · 控制点法向位移不保证原曲面等距；凹部/相交/裁剪/拓扑重建未完整 |
-| B06 · `rcmg-curve` | [恒半径圆角和倒角](../../crates/rcmg-curve/src/fillet) | 实现存在 | P1 · 恒半径两直边及有限实体特征已有；不能重复开发原核 |
+| B06 · `rcmg-curve` | [恒半径圆角和倒角](../../crates/rcmg-curve/src/fillet) | 实现存在 | P1 · 恒半径两直边及有限实体特征保留；开放折线圆角归集fillet_polyline，f32/f64原点片、Result及全局点预算；不是一般实体滚边或闭合材料修复 |
 | B07 · `rcmg-surface` | [变半径、滚动球与角部过渡](../../crates/rcmg-algo/src/fillet.rs) | 部分/有缺口 | P2 · 变半径旧入口只采若干半径族点；blend/交汇/裁剪不是完整实体过渡 |
 | B08 · `rcmg-constraints` | [通用约束求解、秩与冲突诊断](../../crates/rcmg-constraints/src/region_solver.rs) | 部分/有缺口 | P1 · 真实求解/50变体和组合案例已有；公共数据/曲线AD及所有退化情景未整体完成 |
 | B09 · `rcmg-cad` | [装配实例、接头与运动学](../../crates/rcmg-cad/src/assembly) | 部分/有缺口 | P2 · 规范层次/机构入口存在；完整生产装配接触、求解效率与各交互需分项验收 |

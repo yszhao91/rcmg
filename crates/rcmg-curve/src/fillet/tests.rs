@@ -1,5 +1,4 @@
 use super::*;
-use crate::offset::{OffsetCurve, fillet_offset_checked};
 use alloc::vec;
 use rcmg_core::XYZ;
 
@@ -94,25 +93,21 @@ fn tolerance_sampling_bounds_true_circle_sagitta() {
 
 #[test]
 fn offset_rounding_uses_circle_and_rejects_overlapping_neighbors() {
-    let mut curve = OffsetCurve {
-        points: vec![-XYZ::X, XYZ::<f64>::ZERO, XYZ::Y],
-        parameters: vec![0.0, 0.5, 1.0],
-        has_self_intersection: false,
-    };
-    let points = fillet_offset_checked(&curve, 0.2, 1e-4).unwrap();
+    let mut source = vec![-XYZ::X, XYZ::<f64>::ZERO, XYZ::Y];
+    let points = fillet_polyline(&source, 0.2, 1e-4, 4096).unwrap();
     assert_eq!(points[0], -XYZ::X);
     assert_eq!(points[points.len() - 1], XYZ::Y);
     for point in &points[1..points.len() - 1] {
         assert!(((*point - XYZ::new(-0.2, 0.2, 0.0)).length() - 0.2).abs() < 1e-13);
     }
-    curve.points = vec![
+    source = vec![
         XYZ::new(-1.0, 0.0, 0.0),
         XYZ::ZERO,
         XYZ::new(0.0, 0.3, 0.0),
         XYZ::new(1.0, 0.3, 0.0),
     ];
     assert_eq!(
-        fillet_offset_checked(&curve, 0.2, 1e-4),
+        fillet_polyline(&source, 0.2, 1e-4, 4096),
         Err(FilletError::RadiusTooLarge)
     );
 }
@@ -157,20 +152,16 @@ fn endpoint_roundoff_is_scale_aware_and_does_not_accept_real_overrun() {
 fn touching_neighbor_fillets_share_the_same_roundoff_rule() {
     for angle in [20.0_f64.to_radians(), 30.0_f64.to_radians()] {
         let end = XYZ::X;
-        let curve = OffsetCurve {
-            points: vec![
-                XYZ::new(angle.cos(), angle.sin(), 0.0),
-                XYZ::ZERO,
-                end,
-                end + XYZ::new(-angle.cos(), angle.sin(), 0.0),
-            ],
-            parameters: vec![],
-            has_self_intersection: false,
-        };
+        let points = vec![
+            XYZ::new(angle.cos(), angle.sin(), 0.0),
+            XYZ::ZERO,
+            end,
+            end + XYZ::new(-angle.cos(), angle.sin(), 0.0),
+        ];
         let radius = 0.5 * (angle * 0.5).tan();
-        assert!(fillet_offset_checked(&curve, radius, 1e-4).is_ok());
+        assert!(fillet_polyline(&points, radius, 1e-4, 4096).is_ok());
         assert_eq!(
-            fillet_offset_checked(&curve, radius * (1.0 + 1e-10), 1e-4),
+            fillet_polyline(&points, radius * (1.0 + 1e-10), 1e-4, 4096),
             Err(FilletError::RadiusTooLarge)
         );
     }

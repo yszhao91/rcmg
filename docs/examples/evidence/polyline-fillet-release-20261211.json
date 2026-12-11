@@ -1,0 +1,39 @@
+{
+  "status": "bounded_polyline_fillet_local_passed",
+  "owner": "rcmg-curve",
+  "api": "fillet_polyline<T: FloatScalar>(&[XYZ<T>], radius, chord_tolerance, max_output_points) -> Result<Vec<XYZ<T>>, FilletError>",
+  "owner_native_tests": 215,
+  "owner_doctests": 14,
+  "cad_consumer": {
+    "tests": 1,
+    "subcases": 30
+  },
+  "strict": "Curve all-targets and showcase passed",
+  "no_default": "Curve library check passed",
+  "node_tests": 44,
+  "native_wasm": {
+    "cases": 141,
+    "presets": 337,
+    "generated": 1211
+  },
+  "browser": {
+    "scenarios": 5,
+    "generated": 5,
+    "copied_JS": 5,
+    "copied_strict_TS": 5,
+    "live_radius": true,
+    "budget_rejection_and_recovery": true,
+    "planar_orthographic_and_spatial_3D": true,
+    "menu_entries": 161,
+    "menu_routes": 446,
+    "errors": 0,
+    "warnings": 0
+  },
+  "archive_sha256": "28f411001682bfda396594f78f3b24f77ac75e074ccd2d50501d5ac13b2c1faa",
+  "limitations": [
+    "Open polyline only; no implicit closure, material self-intersection repair or solid rolling-ball fillet",
+    "Total point budget is not peak allocation bytes or wall time",
+    "CAD BRep f64/AD, old sampled offset, production performance, formal bindings and registry Release remain open",
+    "Initial stale WASM mismatch and busy build checks retained; correct cdylib rebuilt and repeated"
+  ]
+}

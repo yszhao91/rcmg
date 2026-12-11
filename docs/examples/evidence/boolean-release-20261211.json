@@ -46,5 +46,43 @@
     "single Chrome, not all browser/device acceptance",
     "process wall times are not production kernel performance, peak memory or tail certification",
     "formal JS bindings, crates.io/npm and full Release remain open"
-  ]
+  ],
+  "public_CI_Pages": {
+    "private_source": "229b134eb6537b39a25fbe87cacf2ecca467b033",
+    "public_commit": "2c45aba7ed4d55f3871e503f904d874171d6326e",
+    "remote_verified": true,
+    "ci": [
+      {
+        "id": 48682293979,
+        "url": "https://github.com/yszhao91/rcmg/actions/runs/48682293979",
+        "conclusion": "success"
+      },
+      {
+        "id": 48682294008,
+        "url": "https://github.com/yszhao91/rcmg/actions/runs/48682294008",
+        "conclusion": "success"
+      },
+      {
+        "id": 48682293980,
+        "url": "https://github.com/yszhao91/rcmg/actions/runs/48682293980",
+        "conclusion": "success"
+      }
+    ],
+    "online_site_files_same_CI": 1644,
+    "additional_API_pages_same_CI": 4,
+    "browser": {
+      "independent_examples": 2,
+      "scenarios": 11,
+      "generated": 11,
+      "copied_JS": 11,
+      "copied_strict_TS": 11,
+      "large_origin_seed3": true,
+      "menu_entries": 160,
+      "menu_routes": 440,
+      "periodic_seam_regression": true,
+      "errors": 0,
+      "warnings": 0
+    },
+    "xor_consumer": "cargo check --locked -p xor-cad --lib passed in current private working tree; not App runtime acceptance"
+  }
 }
