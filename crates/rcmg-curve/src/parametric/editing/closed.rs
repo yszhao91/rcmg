@@ -1,31 +1,36 @@
 //! 原生参数曲线的精确分段操作；m与native参数保持。
 use super::super::ParametricCurve;
 use super::{ClosedCurveSegment, CurveEditError};
+use crate::scalar::is_finite;
+use rcmg_core::FloatScalar;
 
-impl ParametricCurve {
+impl<T: FloatScalar> ParametricCurve<T> {
     /// 使用两个不同参数精确拆分圆或椭圆等闭合解析曲线。
     pub fn split_closed_at(
         &self,
-        first_parameter: f32,
-        second_parameter: f32,
+        first_parameter: T,
+        second_parameter: T,
     ) -> Result<(Self, Self), CurveEditError> {
         if !self.is_valid() {
             return Err(CurveEditError::DegenerateCurve);
         }
-        if !first_parameter.is_finite() || !second_parameter.is_finite() {
+        if !is_finite(first_parameter) || !is_finite(second_parameter) {
             return Err(CurveEditError::ParameterOutside);
         }
-        let tau = core::f32::consts::TAU;
+        let tau = T::TAU;
         let first = first_parameter.rem_euclid(tau);
         let second = second_parameter.rem_euclid(tau);
         let span = (second - first).rem_euclid(tau);
-        if span <= 1.0e-5 || tau - span <= 1.0e-5 {
+        if !is_finite(span) || span <= T::ZERO || span >= tau {
             return Err(CurveEditError::DegenerateCurve);
         }
-        match self {
+        let result = match self {
             Self::Circle { center, normal, .. } => {
                 let first_point = self.point_at(first);
                 let second_point = self.point_at(second);
+                if first_point == second_point {
+                    return Err(CurveEditError::NumericRange);
+                }
                 Ok((
                     Self::CircularArc {
                         center: *center,
@@ -67,14 +72,15 @@ impl ParametricCurve {
             )),
             Self::BSpline { closed: true, .. } => Err(CurveEditError::UnsupportedClosedSpline),
             _ => Err(CurveEditError::ClosedCurveRequiresTwoParameters),
-        }
+        }?;
+        super::checked_pair(result)
     }
 
     /// 从闭合解析曲线中显式选择两个参数之间的一条有向分支。
     pub fn closed_segment_between(
         &self,
-        first_parameter: f32,
-        second_parameter: f32,
+        first_parameter: T,
+        second_parameter: T,
         segment: ClosedCurveSegment,
     ) -> Result<Self, CurveEditError> {
         let (first_to_second, second_to_first) =

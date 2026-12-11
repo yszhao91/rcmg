@@ -42,6 +42,8 @@ pub fn run(id: &str, input: &Value) -> Result<Output, String> {
         "polygon-offset" => polygon_offset::run(input),
         "analytic-precision" => analytic_precision::run(input),
         "parametric-native" => parametric_native::run(input),
+        "curve-split" => super::curve_edit::run(id, input),
+        "curve-trim" => super::curve_edit::run(id, input),
         "curve-differentiation" => super::curve_differentiation::run(input),
         "linear-solve" => numerics::linear_solve(input),
         "integration" => numerics::integration(input),

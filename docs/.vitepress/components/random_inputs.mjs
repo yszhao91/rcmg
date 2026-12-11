@@ -90,6 +90,9 @@ export async function randomInput(id, seed, template, preserveScenario=false) {
     }else{value.subject=paths(value.subject);value.clip=paths(value.clip);value.tolerance_m*=scale;}
     return value;
   }
+  if(['curve-split','curve-trim'].includes(id)){
+    value.first_fraction=real(.1,.45);value.second_fraction=real(.55,.9);value.scale_m*=real(.8,1.2);value.weight=real(.3,4);return value;
+  }
   if(id==='curve-differentiation'||(preserveScenario&&id==='parametric-native')){
     value.scale_m*=real(.8,1.2);if(value.fraction!==0&&value.fraction!==1)value.fraction=real(.05,.95);
     return value;

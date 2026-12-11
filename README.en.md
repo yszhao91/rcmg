@@ -18,6 +18,7 @@ Use the categorized sidebar on the documentation homepage. Individual algorithms
 | --- | --- | --- |
 | Union, intersection, difference, XOR, holes and self-intersections | [2D material Boolean](https://yszhao91.github.io/rcmg/examples/showcase-polygon-material.html) | Contours, operation, fill rule and seed |
 | Expansion, contraction, splitting and caps | [Contour offset and stroke](https://yszhao91.github.io/rcmg/examples/showcase-polygon-offset.html) | Distance, joins/caps, contours and budgets |
+| Native curve split and trim | [Split](https://yszhao91.github.io/rcmg/examples/showcase-curve-split.html) · [Trim](https://yszhao91.github.io/rcmg/examples/showcase-curve-trim.html) | Native parameters, family, rational weights and small features at large coordinates |
 | Curve offsets and sampling deviation | [Planar](https://yszhao91.github.io/rcmg/examples/showcase-curve-offset-planar.html) · [Spatial](https://yszhao91.github.io/rcmg/examples/showcase-curve-offset-spatial.html) · [Variable distance](https://yszhao91.github.io/rcmg/examples/showcase-curve-offset-variable.html) | Controls, distance, strategy, tolerance and budgets |
 | Interacting geometric constraints | [Rectangle constraint system](https://yszhao91.github.io/rcmg/examples/showcase-constraint-system-rectangle.html) | Target dimensions and initial geometry; more constraints in the sidebar |
 | Repeated cuts and periodic surfaces | [3D copy array](https://yszhao91.github.io/rcmg/examples/showcase-boolean-copy-array.html) | Count, spacing, size and operation steps |

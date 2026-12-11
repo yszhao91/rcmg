@@ -60,7 +60,7 @@ P0是下阶段算法修复顺序，本轮不靠修掉少量错误冒充全面补
 | N06 · `rcmg-scalar` | [多项式求根与根隔离](../../crates/rcmg-scalar/src/polynomial) | 部分/有缺口 | P2 · 已有多项式/认证入口；任意代数曲面系统和精确构造未形成同一完备内核 |
 | N07 · `rcmg-calculus` | [可失败有限差分与方向导数](../../crates/rcmg-calculus/src/finite_difference.rs) | 实现存在 | P1 · 可表示步长、错误和报告已有；不能当解析AD |
 | N08 · `rcmg-calculus` | [稀疏前向一/二阶自动微分](../../crates/rcmg-calculus/src/autodiff) | 实现存在 | P1 · Dual、Jacobian、Hessian真实存在；可微原语范围与奇点分别检查 |
-| N09 · `rcmg-traits` | [共用普通浮点/AD接口](../../crates/rcmg-traits/src/num/differentiable.rs) | 部分/有缺口 | P1 · 共同实数合同归Traits，Core/Curve/Calculus直接共用；十族Curve实际AD、解析Jet与CAD批量变量投影已实现并本地签收，修正1m长度约束和商法则范围反例。公开发行待验；不等于完整f64 CAD作者/精确编辑、反向AD或全尺度精度完成。 |
+| N09 · `rcmg-traits` | [共用普通浮点/AD接口](../../crates/rcmg-traits/src/num/differentiable.rs) | 部分/有缺口 | P1 · 共同实数合同归Traits，Core/Curve/Calculus直接共用；十族Curve实际AD、解析Jet与CAD批量变量投影已在公开05affb58三CI及真实Pages有限签收，修正1m长度约束和商法则范围反例。不等于完整f64 CAD作者/精确编辑、反向AD或全尺度精度完成。 |
 | N10 · `rcmg-calculus` | [反向AD、tape与着色压缩](../../crates/rcmg-calculus/src/lib.rs) | 未定位公共实现 | P3 · 公开文档明确无反向tape；不是已有前向AD的同义词 |
 | N11 · `rcmg-calculus` | [数值积分与误差/预算终止](../../crates/rcmg-calculus/src/integrate/adaptive.rs) | 部分/有缺口 | P0 · 原自适应/固定规则已有限公开验收，固定成功不提供误差证书；既有采样积分现按Calculus唯一Owner收口，删除隐式LCG和Stats重复正文，原生合同/严格检查通过，MC本节点同源WASM/两独立演示本地通过，公开固定6f5fe3e4三CI/Pages有限通过；生产性能/完整积分框架仍开放。 |
 | N12 · `rcmg-calculus` | [ODE事件与BDF DAE](../../crates/rcmg-calculus/src/ode) | 实现存在 | P2 · 自适应RK45/事件及BDF有状态报告；不等于通用FEM/PDE场求解器 |
@@ -105,7 +105,7 @@ P0是下阶段算法修复顺序，本轮不靠修掉少量错误冒充全面补
 | G01 · `rcmg-geometry` | [基本图元距离、投影和线段对](../../crates/rcmg-geometry/src/segment_pair.rs) | 实现存在 | P1 · 线段-线段及有限图元有实际公共核；cga.js全查询组合仍未逐项等价 |
 | G02 · `rcmg-geometry` | [射线、解析曲线和曲面求交](../../crates/rcmg-geometry/src/intersection) | 部分/有缺口 | P1 · 分支/重合/切触、环面与尺度边界仍需专项；非空接口不证明全覆盖 |
 | G03 · `rcmg-geometry` | [2D/3D凸包构造](../../crates/rcmg-geometry/src/lib.rs) | 未定位公共实现 | P1 · 未定位RCMG通用构造API；控制凸包界及宿主ConvexHull形状不能算构造器 |
-| G04 · `rcmg-curve` | [原十族参数曲线原生f32/f64](../../crates/rcmg-curve/src/parametric/definition.rs) | 实现存在 | P1 · 原十族原生f32/f64求值/Jet及sample_offset_curve有限采样合同；原四采样入口归集，参数域/方向/累计预算明确；完整f64编辑/Bezier偏置逼近、连续证书、CAD作者与AD仍未齐 |
+| G04 · `rcmg-curve` | [原十族参数曲线原生f32/f64](../../crates/rcmg-curve/src/parametric/definition.rs) | 实现存在 | P1 · 原十族原生f32/f64求值/Jet、同一精确切分/截取，以及sample_offset_curve有限采样合同；精确编辑本地Owner/CAD及独立示例通过，156例426预设2067随机Native/WASM及八复制JS/TS本地通过，公开独立验收待本节点。Bezier偏置逼近、连续证书、f64 CAD作者与全族精度仍未齐 |
 | G05 · `rcmg-curve` | [十族公共Curve AD与借用状态投影](../../crates/rcmg-curve/src/operations/curve.rs) | 部分/有缺口 | P1 · 局部样条共享已验；其余私有Bezier/Jet/积分仍在，公共Curve仍FloatScalar约束 |
 | G06 · `rcmg-surface` | [NURBS/解析曲面与微分](../../crates/rcmg-surface/src/nurbs_differential) | 实现存在 | P1 · 已有原生域/Jet/曲率；参数曲面曲率不等于离散网格曲率场 |
 | G07 · `rcmg-surface` | [全局曲线/曲面求交与逆投影](../../crates/rcmg-surface/src/intersection) | 部分/有缺口 | P1 · 局部追踪及有限搜索存在；全分支发现/周期接缝/重合域未整体认证 |

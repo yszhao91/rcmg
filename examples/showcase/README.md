@@ -1,5 +1,14 @@
 # RCMG 原生与 Web 示例 / Native and Web showcase
 
+切分与截取各有独立页面：`curve-split`返回两段，`curve-trim`只保留一个区间。
+两者共用原生f32/f64 Curve编辑，提供Bezier、非单位NURBS域、闭合圆、大坐标小特征四个入口。
+拖动原生域内位置、换曲线族/权重或重放种子；灰为原曲线，蓝/橙是原库结果。
+切分的显示间距只改变绘图，原世界m坐标保留。采样误差是实测，不能充当连续误差证书。
+
+*Split and trim have separate pages and four focused scenarios each. Parameters,
+curve family and seeded inputs remain editable. Both invoke the same native/WASM
+Curve owner. Display separation never changes the author coordinates.*
+
 这是 RCMG 的独立示例消费者：Rust CLI 与浏览器 WASM 调用相同的示例函数，计算复用原所属库。
 它不维护算法副本，也不替代正式 `rcmg-ffi` 或 `@xort/rcmg` 的公共绑定合同。
 

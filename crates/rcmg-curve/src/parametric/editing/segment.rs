@@ -2,14 +2,16 @@
 use super::super::ParametricCurve;
 use super::CurveEditError;
 use super::spline::{Homogeneous, rational_bspline, split_bezier, split_homogeneous};
+use crate::scalar::is_finite;
+use rcmg_core::{FloatScalar, XYZ};
 
-impl ParametricCurve {
+impl<T: FloatScalar> ParametricCurve<T> {
     /// 精确保留两个参数之间的子曲线。
-    pub fn segment_between(&self, first: f32, second: f32) -> Result<Self, CurveEditError> {
+    pub fn segment_between(&self, first: T, second: T) -> Result<Self, CurveEditError> {
         if !self.is_valid() {
             return Err(CurveEditError::DegenerateCurve);
         }
-        if !first.is_finite() || !second.is_finite() {
+        if !is_finite(first) || !is_finite(second) {
             return Err(CurveEditError::ParameterOutside);
         }
         let (domain_start, domain_end) = self.domain();
@@ -19,18 +21,24 @@ impl ParametricCurve {
             (second, first)
         };
         let span = domain_end - domain_start;
-        if start < domain_start - 1.0e-6
-            || end > domain_end + 1.0e-6
-            || end - start <= span.abs() * 1.0e-5
+        if !is_finite(span)
+            || span <= T::ZERO
+            || start < domain_start
+            || end > domain_end
+            || start >= end
         {
             return Err(CurveEditError::ParameterOutside);
         }
+        // 精确全域不重建闭合圆为零跨度弧，也不将相近节点当作相同端点。
+        if start == domain_start && end == domain_end {
+            return Ok(self.clone());
+        }
         let start_ratio = (start - domain_start) / span;
         let end_ratio = (end - domain_start) / span;
-        match self {
+        let result = match self {
             Self::Line { start: a, end: b } => Ok(Self::Line {
-                start: *a * (1.0 - start_ratio) + *b * start_ratio,
-                end: *a * (1.0 - end_ratio) + *b * end_ratio,
+                start: *a * (T::ONE - start_ratio) + *b * start_ratio,
+                end: *a * (T::ONE - end_ratio) + *b * end_ratio,
             }),
             Self::Circle {
                 center,
@@ -76,9 +84,9 @@ impl ParametricCurve {
                 clockwise,
             } => {
                 let directed = if *clockwise {
-                    -((*start_angle - *end_angle).rem_euclid(core::f32::consts::TAU))
+                    -((*start_angle - *end_angle).rem_euclid(T::TAU))
                 } else {
-                    (*end_angle - *start_angle).rem_euclid(core::f32::consts::TAU)
+                    (*end_angle - *start_angle).rem_euclid(T::TAU)
                 };
                 Ok(Self::EllipticArc {
                     center: *center,
@@ -117,7 +125,7 @@ impl ParametricCurve {
             }),
             Self::Bezier { control_points } => {
                 let (before_end, _) = split_bezier(control_points, end_ratio);
-                let (_, middle) = split_bezier(&before_end, start_ratio / end_ratio.max(1.0e-12));
+                let (_, middle) = split_bezier(&before_end, start_ratio / end_ratio);
                 Ok(Self::Bezier {
                     control_points: middle,
                 })
@@ -128,35 +136,33 @@ impl ParametricCurve {
                 end: b,
                 weight,
             } => {
-                if *weight < 0.0 {
+                if *weight < T::ZERO {
                     return Err(CurveEditError::UnsupportedSignedWeights);
                 }
+                let weight_scale = (*weight).max(T::ONE);
                 let points = [
-                    Homogeneous::new(*a, 1.0),
-                    Homogeneous::new(*control, *weight),
-                    Homogeneous::new(*b, 1.0),
+                    Homogeneous::new(XYZ::ZERO, T::ONE / weight_scale),
+                    Homogeneous::new(*control - *a, *weight / weight_scale),
+                    Homogeneous::new(*b - *a, T::ONE / weight_scale),
                 ];
                 let (before_end, _) = split_homogeneous(&points, end_ratio);
-                let (_, middle) =
-                    split_homogeneous(&before_end, start_ratio / end_ratio.max(1.0e-12));
-                Ok(rational_bspline(middle))
+                let (_, middle) = split_homogeneous(&before_end, start_ratio / end_ratio);
+                Ok(rational_bspline(middle, *a))
             }
             Self::BSpline { closed: true, .. } => Err(CurveEditError::UnsupportedClosedSpline),
             Self::BSpline { .. } => {
-                if (start - domain_start).abs() <= 1.0e-6 && (end - domain_end).abs() <= 1.0e-6 {
-                    return Ok(self.clone());
-                }
-                let before_end = if (end - domain_end).abs() <= 1.0e-6 {
+                let before_end = if end == domain_end {
                     self.clone()
                 } else {
                     self.split_at(end)?.0
                 };
-                if (start - domain_start).abs() <= 1.0e-6 {
+                if start == domain_start {
                     Ok(before_end)
                 } else {
                     Ok(before_end.split_at(start)?.1)
                 }
             }
-        }
+        }?;
+        super::checked(result)
     }
 }

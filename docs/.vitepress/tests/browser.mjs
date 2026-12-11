@@ -1,3 +1,4 @@
+import {checkCurveEdit} from './browser_curve_edit.mjs';
 import {checkMeasurements} from './browser_measurement.mjs';
 import {checkTopologyValidation} from './browser_topology_validation.mjs';
 import {checkCurveAD} from './browser_curve_ad.mjs';
@@ -45,6 +46,7 @@ const output = resolve(args.evidence);
 await mkdir(output, { recursive: true });
 await writeFile(resolve(output,'browser_gjk.mjs'),await readFile(new URL('./browser_gjk.mjs',import.meta.url)));
 await writeFile(resolve(output,'browser_topology_validation.mjs'),await readFile(new URL('./browser_topology_validation.mjs',import.meta.url)));
+await writeFile(resolve(output,'browser_curve_edit.mjs'),await readFile(new URL('./browser_curve_edit.mjs',import.meta.url)));
 await writeFile(resolve(output,'browser_curve_ad.mjs'),await readFile(new URL('./browser_curve_ad.mjs',import.meta.url)));
 await writeFile(resolve(output,'browser_registration.mjs'),await readFile(new URL('./browser_registration.mjs',import.meta.url)));
 await writeFile(resolve(output,'browser_menu.mjs'),await readFile(new URL('./browser_menu.mjs',import.meta.url)));
@@ -132,6 +134,7 @@ async function returned(lab) { await page.waitForFunction(id =>
   assert.equal(await lab.locator('.rcmg-visual').getAttribute('data-preview-state'),'ready',(await lab.getByRole('alert').allTextContents()).join('; ')); }
 try {
   if(args.checks==='measurements'){await checkMeasurements({page,url,run,returned,pixels,output,catalog,requestClient:assetClient});}
+  else if(args.checks==='curve-edit'){await checkCurveEdit({page,url,run,returned,pixels,output,catalog,requestClient:assetClient});}
   else if(args.checks==='curve-ad'){await checkCurveAD({page,url,run,returned,pixels,output,catalog,requestClient:assetClient});}
   else if(args.checks==='topology-validation'){await checkTopologyValidation({page,url,run,returned,pixels,output,catalog,requestClient:assetClient});}
   else if(args.checks==='menu') {await checkExampleMenu({page,url,run,returned,output,catalog,directory});}

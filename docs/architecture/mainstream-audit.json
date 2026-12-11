@@ -510,8 +510,8 @@
           "path": "crates/rcmg-curve/src/nurbs/projection.rs"
         }
       ],
-      "findings": "共同实数合同归Traits，Core/Curve/Calculus直接共用；十族Curve实际AD、解析Jet与CAD批量变量投影已实现并本地签收，修正1m长度约束和商法则范围反例。公开发行待验；不等于完整f64 CAD作者/精确编辑、反向AD或全尺度精度完成。",
-      "implementation_verification": "bounded_shared_curve_ad_and_real_CAD_consumers_local_passed",
+      "findings": "共同实数合同归Traits，Core/Curve/Calculus直接共用；十族Curve实际AD、解析Jet与CAD批量变量投影已在公开05affb58三CI及真实Pages有限签收，修正1m长度约束和商法则范围反例。不等于完整f64 CAD作者/精确编辑、反向AD或全尺度精度完成。",
+      "implementation_verification": "bounded_shared_curve_ad_and_real_CAD_consumers_public_accepted_05affb58",
       "native": "impacted_owner_and_facade_tests_passed; real_Xor_reference_and_creation_consumers_passed",
       "wasm": "154_cases_418_presets_2003_generated_native_wasm_passed; real_Chrome_8_cases_and_JS_TS_passed",
       "performance": "not_measured_or_certified_by_this_node",
@@ -1468,10 +1468,14 @@
         {
           "root": "rcmg",
           "path": "crates/rcmg-curve/src/offset/types.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-curve/src/parametric/editing.rs"
         }
       ],
-      "findings": "原十族原生f32/f64求值/Jet及sample_offset_curve有限采样合同；原四采样入口归集，参数域/方向/累计预算明确；完整f64编辑/Bezier偏置逼近、连续证书、CAD作者与AD仍未齐",
-      "implementation_verification": "bounded_curve_sampling_owner_and_demo_verified_20261211",
+      "findings": "原十族原生f32/f64求值/Jet、同一精确切分/截取，以及sample_offset_curve有限采样合同；精确编辑本地Owner/CAD及独立示例通过，156例426预设2067随机Native/WASM及八复制JS/TS本地通过，公开独立验收待本节点。Bezier偏置逼近、连续证书、f64 CAD作者与全族精度仍未齐",
+      "implementation_verification": "bounded_native_curve_edit_and_sampling_local_passed_20261212",
       "native": "Curve221+15doctests；Topo迁移/材料15，strict/no-default通过",
       "wasm": "公开b057dc4f三CI通过；144例347预设1291生成native-WASM同源；本片10浏览器JS/严格TS及164入口459路由通过",
       "performance": "9个固定WASM JSON边界负载，各31样本/5预热；纯核/生产长尾与峰值未认证",
@@ -1479,7 +1483,9 @@
         "showcase-parametric-native",
         "showcase-curve-offset-planar",
         "showcase-curve-offset-spatial",
-        "showcase-curve-offset-variable"
+        "showcase-curve-offset-variable",
+        "showcase-curve-split",
+        "showcase-curve-trim"
       ],
       "binding": "本片真实WASM/复制JS-TS；不等于正式npm/crates.io已发布",
       "owner_status": "existing_or_proposed_with_existing_capability_family",

@@ -18,6 +18,7 @@ RCMG 是以 Rust 实现的通用数学与几何内核：同时提供**数据结�
 | --- | --- | --- |
 | 并、交、差、XOR，孔洞与自交 | [二维材料域布尔](https://yszhao91.github.io/rcmg/examples/showcase-polygon-material.html) | 输入轮廓、集合操作、填充规则与种子 |
 | 外扩、内缩、区域分裂和端帽 | [轮廓偏移与笔划](https://yszhao91.github.io/rcmg/examples/showcase-polygon-offset.html) | 距离、连接/端帽、轮廓与预算 |
+| 切分与区间截取 | [精确切分](https://yszhao91.github.io/rcmg/examples/showcase-curve-split.html) · [区间截取](https://yszhao91.github.io/rcmg/examples/showcase-curve-trim.html) | 原生参数、曲线族、有理权重与大坐标小特征 |
 | 曲线偏移和采样误差 | [平面](https://yszhao91.github.io/rcmg/examples/showcase-curve-offset-planar.html) · [空间](https://yszhao91.github.io/rcmg/examples/showcase-curve-offset-spatial.html) · [变距](https://yszhao91.github.io/rcmg/examples/showcase-curve-offset-variable.html) | 控制点、距离、采样策略、容差和预算 |
 | 几何约束如何共同作用 | [矩形约束系统](https://yszhao91.github.io/rcmg/examples/showcase-constraint-system-rectangle.html) | 目标尺寸与初始几何；更多约束见侧栏 |
 | 复制后逐孔布尔与周期曲面 | [三维复制阵列](https://yszhao91.github.io/rcmg/examples/showcase-boolean-copy-array.html) | 数量、间距、尺寸和操作步骤 |

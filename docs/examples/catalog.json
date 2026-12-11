@@ -280,8 +280,8 @@
         "path": "crates/rcmg-curve/src/lib.rs"
       },
       "module_doc": "crates/rcmg-curve/README.md",
-      "data_structures": "CubicBezier / QuadraticBezier / BSpline / NurbsCurve / CircleArc / PolylinePath<'a,T> / PolylineSample<T> / OffsetCurve<T> / OffsetDirection<T> / OffsetSampling<T> / OffsetOptions<T> / OffsetError",
-      "algorithm_entrypoints": "原生参数求值、微分、fitting / intersection / offset / fillet_polyline / sample_offset_curve / displace_polyline_turns",
+      "data_structures": "ParametricCurve<T=f32> / CurveJet<T> / CurveControl / CurveEditError / ClosedCurveSegment / CubicBezier / QuadraticBezier / BSpline / NurbsCurve / CircleArc / PolylinePath<'a,T> / PolylineSample<T> / OffsetCurve<T> / OffsetDirection<T> / OffsetSampling<T> / OffsetOptions<T> / OffsetError",
+      "algorithm_entrypoints": "原生参数求值、微分、fitting / intersection / offset / fillet_polyline / sample_offset_curve / displace_polyline_turns / split_at / segment_between / split_closed_at",
       "example_ids": [
         "web-bezier",
         "showcase-polyline-stationing",
@@ -293,7 +293,9 @@
         "showcase-curve-offset-planar",
         "showcase-curve-offset-spatial",
         "showcase-curve-offset-variable",
-        "showcase-polyline-turns"
+        "showcase-polyline-turns",
+        "showcase-curve-split",
+        "showcase-curve-trim"
       ],
       "gap": "仅所列入口的有限合同；源码/原生/WASM/网页验收分别记录，不表示该库全部算法已展示。",
       "scope": "代表性公开入口导航，不是逐函数能力认证或完整性声明"
@@ -30365,6 +30367,356 @@
         {
           "id": "budget",
           "preset": "容量拒绝 / Vertex budget"
+        }
+      ]
+    },
+    {
+      "id": "showcase-curve-split",
+      "title": "曲线精确切分",
+      "category": "geometry",
+      "kind": "web_lab",
+      "source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/cases/curve_edit.rs"
+      },
+      "source_present": true,
+      "entry_selector": "curve-split",
+      "modules": [
+        "rcmg-curve"
+      ],
+      "support_modules": [
+        "rcmg-core"
+      ],
+      "visual_url": "labs.html#showcase-curve-split",
+      "checks": {
+        "rust_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-native-edit-20261212/local.json"
+            }
+          ],
+          "scope": "本地有限原生/WASM/真实Chrome及八复制JS/TS；公开CI/Pages另验，非完整SDK或生产性能认证。"
+        },
+        "rust_native": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-native-edit-20261212/local.json"
+            }
+          ],
+          "scope": "本地有限原生/WASM/真实Chrome及八复制JS/TS；公开CI/Pages另验，非完整SDK或生产性能认证。"
+        },
+        "wasm_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-native-edit-20261212/local.json"
+            }
+          ],
+          "scope": "本地有限原生/WASM/真实Chrome及八复制JS/TS；公开CI/Pages另验，非完整SDK或生产性能认证。"
+        },
+        "wasm_run": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-native-edit-20261212/local.json"
+            }
+          ],
+          "scope": "本地有限原生/WASM/真实Chrome及八复制JS/TS；公开CI/Pages另验，非完整SDK或生产性能认证。"
+        },
+        "visual_interaction": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-native-edit-20261212/local.json"
+            }
+          ],
+          "scope": "本地有限原生/WASM/真实Chrome及八复制JS/TS；公开CI/Pages另验，非完整SDK或生产性能认证。"
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "本节点编辑候选，实际原生/WASM/浏览器和公开发行分别验收。"
+        }
+      },
+      "description": "灰色原曲线与蓝色/橙色精确编辑结果；原生参数、源区间和样本误差单列。左右分开仅用于绘图，不修改m坐标。",
+      "units": "原世界位置m；参数按各表示native域，圆/椭圆rad；绘图为局部坐标/名义尺度，分开倍率无量纲。",
+      "web_adaptation": "只将绘图转换为局部坐标并除以名义尺度；回执保留原世界 m 值。 / Display-only local normalization; receipts retain world values.",
+      "capability_ids": [
+        "Curves"
+      ],
+      "runtime": {
+        "kind": "showcase",
+        "case_id": "curve-split",
+        "presets": {
+          "Bezier": {
+            "family": "bezier",
+            "origin_m": 0.0,
+            "scale_m": 1.0,
+            "first_fraction": 0.37,
+            "second_fraction": 0.79,
+            "weight": 2.0,
+            "segments": 64,
+            "display_separation": 0.4
+          },
+          "非单位NURBS / Native NURBS": {
+            "family": "bspline",
+            "origin_m": 0.0,
+            "scale_m": 1.0,
+            "first_fraction": 0.37,
+            "second_fraction": 0.79,
+            "weight": 2.0,
+            "segments": 64,
+            "display_separation": 0.4
+          },
+          "闭合圆 / Closed circle": {
+            "family": "circle",
+            "origin_m": 0.0,
+            "scale_m": 1.0,
+            "first_fraction": 0.23,
+            "second_fraction": 0.72,
+            "weight": 2.0,
+            "segments": 64,
+            "display_separation": 0.4
+          },
+          "大坐标小特征 / Small world feature": {
+            "family": "line",
+            "origin_m": 16777216.0,
+            "scale_m": 0.125,
+            "first_fraction": 0.25,
+            "second_fraction": 0.75,
+            "weight": 2.0,
+            "segments": 64,
+            "display_separation": 0.4
+          }
+        }
+      },
+      "rust_command": "cargo run --manifest-path examples/showcase/Cargo.toml --bin rcmg-showcase-cli -- curve-split '<JSON>'",
+      "title_en": "Exact curve split",
+      "binding_source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/runtime.rs"
+      },
+      "kernel_sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-curve/src/parametric/editing/split.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-curve/src/parametric/editing/segment.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-curve/src/parametric/editing/closed.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-curve/src/parametric/editing/spline.rs"
+        }
+      ],
+      "rustdoc_paths": [
+        "geometry/curve/enum.ParametricCurve.html",
+        "geometry/curve/enum.CurveEditError.html"
+      ],
+      "navigation_group": "curves",
+      "input_scenarios": [
+        {
+          "id": "bezier",
+          "preset": "Bezier"
+        },
+        {
+          "id": "nurbs",
+          "preset": "非单位NURBS / Native NURBS"
+        },
+        {
+          "id": "circle",
+          "preset": "闭合圆 / Closed circle"
+        },
+        {
+          "id": "precision",
+          "preset": "大坐标小特征 / Small world feature"
+        }
+      ]
+    },
+    {
+      "id": "showcase-curve-trim",
+      "title": "曲线区间截取",
+      "category": "geometry",
+      "kind": "web_lab",
+      "source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/cases/curve_edit.rs"
+      },
+      "source_present": true,
+      "entry_selector": "curve-trim",
+      "modules": [
+        "rcmg-curve"
+      ],
+      "support_modules": [
+        "rcmg-core"
+      ],
+      "visual_url": "labs.html#showcase-curve-trim",
+      "checks": {
+        "rust_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-native-edit-20261212/local.json"
+            }
+          ],
+          "scope": "本地有限原生/WASM/真实Chrome及八复制JS/TS；公开CI/Pages另验，非完整SDK或生产性能认证。"
+        },
+        "rust_native": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-native-edit-20261212/local.json"
+            }
+          ],
+          "scope": "本地有限原生/WASM/真实Chrome及八复制JS/TS；公开CI/Pages另验，非完整SDK或生产性能认证。"
+        },
+        "wasm_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-native-edit-20261212/local.json"
+            }
+          ],
+          "scope": "本地有限原生/WASM/真实Chrome及八复制JS/TS；公开CI/Pages另验，非完整SDK或生产性能认证。"
+        },
+        "wasm_run": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-native-edit-20261212/local.json"
+            }
+          ],
+          "scope": "本地有限原生/WASM/真实Chrome及八复制JS/TS；公开CI/Pages另验，非完整SDK或生产性能认证。"
+        },
+        "visual_interaction": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-native-edit-20261212/local.json"
+            }
+          ],
+          "scope": "本地有限原生/WASM/真实Chrome及八复制JS/TS；公开CI/Pages另验，非完整SDK或生产性能认证。"
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "本节点编辑候选，实际原生/WASM/浏览器和公开发行分别验收。"
+        }
+      },
+      "description": "灰色原曲线与蓝色/橙色精确编辑结果；原生参数、源区间和样本误差单列。左右分开仅用于绘图，不修改m坐标。",
+      "units": "原世界位置m；参数按各表示native域，圆/椭圆rad；绘图为局部坐标/名义尺度，分开倍率无量纲。",
+      "web_adaptation": "只将绘图转换为局部坐标并除以名义尺度；回执保留原世界 m 值。 / Display-only local normalization; receipts retain world values.",
+      "capability_ids": [
+        "Curves"
+      ],
+      "runtime": {
+        "kind": "showcase",
+        "case_id": "curve-trim",
+        "presets": {
+          "Bezier": {
+            "family": "bezier",
+            "origin_m": 0.0,
+            "scale_m": 1.0,
+            "first_fraction": 0.37,
+            "second_fraction": 0.79,
+            "weight": 2.0,
+            "segments": 64,
+            "display_separation": 0.4
+          },
+          "非单位NURBS / Native NURBS": {
+            "family": "bspline",
+            "origin_m": 0.0,
+            "scale_m": 1.0,
+            "first_fraction": 0.37,
+            "second_fraction": 0.79,
+            "weight": 2.0,
+            "segments": 64,
+            "display_separation": 0.4
+          },
+          "闭合圆 / Closed circle": {
+            "family": "circle",
+            "origin_m": 0.0,
+            "scale_m": 1.0,
+            "first_fraction": 0.23,
+            "second_fraction": 0.72,
+            "weight": 2.0,
+            "segments": 64,
+            "display_separation": 0.4
+          },
+          "大坐标小特征 / Small world feature": {
+            "family": "line",
+            "origin_m": 16777216.0,
+            "scale_m": 0.125,
+            "first_fraction": 0.25,
+            "second_fraction": 0.75,
+            "weight": 2.0,
+            "segments": 64,
+            "display_separation": 0.4
+          }
+        }
+      },
+      "rust_command": "cargo run --manifest-path examples/showcase/Cargo.toml --bin rcmg-showcase-cli -- curve-trim '<JSON>'",
+      "title_en": "Exact curve trim",
+      "binding_source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/runtime.rs"
+      },
+      "kernel_sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-curve/src/parametric/editing/split.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-curve/src/parametric/editing/segment.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-curve/src/parametric/editing/closed.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-curve/src/parametric/editing/spline.rs"
+        }
+      ],
+      "rustdoc_paths": [
+        "geometry/curve/enum.ParametricCurve.html",
+        "geometry/curve/enum.CurveEditError.html"
+      ],
+      "navigation_group": "curves",
+      "input_scenarios": [
+        {
+          "id": "bezier",
+          "preset": "Bezier"
+        },
+        {
+          "id": "nurbs",
+          "preset": "非单位NURBS / Native NURBS"
+        },
+        {
+          "id": "circle",
+          "preset": "闭合圆 / Closed circle"
+        },
+        {
+          "id": "precision",
+          "preset": "大坐标小特征 / Small world feature"
         }
       ]
     }

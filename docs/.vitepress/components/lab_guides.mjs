@@ -1,7 +1,9 @@
+import {curveEditGuides,curveEditFacts} from './curve_edit_guides.mjs';
 // 只解释原算法合同；图形、残差和结果均从原回执读取。
 import {constraintObservations} from './constraint_guides.mjs';
 const guide = (question, observe, experiment) => ({ question, observe, experiment });
 const specific = {
+  ...curveEditGuides,
   'curve-differentiation':guide('沿曲线移动时，方向和方向变化怎样计算？ / Curve derivatives',
     '灰线是原曲线，橙箭头是一阶导，紫箭头是二阶导；二者均为实际AD返回值乘箭头倍率，并非单位向量。下方同时显示原Curve解析Jet与AD之差。',
     '拖动参数位置，改曲线族、尺寸或有理权重。B样条使用原生域[2,5]。显式圆弧端点有保真平台，平台点的AD与内侧Jet可不同；接缝不提供可微证书。'),
@@ -192,6 +194,7 @@ Object.assign(names,{trapezoid:'梯形积分 / Trapezoid',simpson:'Simpson 积�
 Object.assign(names,{midpoint:'中点 / Midpoint',inside:'位于区间内 / Inside',midpoint_bits_hex:'f64位模式 / Bits',regions:'材料区域 / Regions',holes:'孔 / Holes',input_vertices:'输入点 / Input vertices',
   output_vertices:'结果点 / Output vertices',work_units:'工作数 / Work',operation:'操作 / Operation',fill_rule:'填充规则 / Fill rule'});
 export function resultFacts(summary) {
+  const edit=curveEditFacts(summary);if(edit)return edit;
   if(summary?.demo==='curve-differentiation')return [
     {label:'原生参数 / Parameter',value:summary.parameter},
     {label:'一阶导 / First',value:summary.first_m_per_parameter.map(x=>Number(x.toPrecision(6))).join(', ')},

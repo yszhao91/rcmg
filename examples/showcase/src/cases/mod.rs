@@ -6,6 +6,7 @@ mod boolean_details;
 mod boolean_precision;
 mod constraints;
 mod curve_differentiation;
+mod curve_edit;
 mod direct_owners;
 mod domains;
 mod exact_boolean;

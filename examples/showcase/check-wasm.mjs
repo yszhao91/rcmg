@@ -1,3 +1,4 @@
+import {assertCurveEdit} from './curve-edit-oracle.mjs';
 import {assertMeasurement,measurementCases} from './measurement-oracle.mjs';
 import {assertTopologyValidation,topologyValidationCases} from './topology-validation-oracle.mjs';
 import {assertCurveAD} from './curve-ad-oracle.mjs';
@@ -47,6 +48,7 @@ for (const entry of selectCases(catalog.examples.filter(entry => entry.runtime?.
     const expected = JSON.parse(native.stdout), actual = JSON.parse(api.runExample(entry.runtime.case_id, JSON.stringify(input)));
     currentCase.native_output=expected;currentCase.wasm_output=actual;
     if(['polyline-turns','mesh-displacement'].includes(entry.runtime.case_id))assertDisplacement(actual,input,entry.runtime.case_id);
+    if(['curve-split','curve-trim'].includes(entry.runtime.case_id))assertCurveEdit(actual,input,entry.runtime.case_id);
     if(['curve-differentiation','constraint-curve-length'].includes(entry.runtime.case_id))assertCurveAD(actual,input,entry.runtime.case_id);
     if(entry.runtime.case_id==='integration')assertFixedQuadrature(actual,input);
     if(sampleEstimateCases.includes(entry.runtime.case_id))assertSampleEstimate(actual,input,entry.runtime.case_id);

@@ -111,6 +111,13 @@ export function inputControls(experiment, input) {
     number('tolerance_m','焊接容差 m / Weld tolerance',1e-14,.001,1e-9),
     number('max_work','工作预算 / Work budget',1,10000000,1),
   ];
+  if(['curve-split','curve-trim'].includes(id))return [
+    select('family','曲线族 / Curve',['line','circle','circular-arc','parabola','hyperbola','rational-quadratic','ellipse','elliptic-arc','bezier','bspline']),
+    {...number('first_fraction',id==='curve-split'?'切分位置 / Split fraction':'截取起点 / Trim start',.01,.99,.01),type:'range'},
+    ...((id==='curve-trim'||['circle','ellipse'].includes(input.family))?[{...number('second_fraction','第二位置 / Second fraction',.01,.99,.01),type:'range'}]:[]),
+    number('origin_m','世界 X 原点 m / X origin',-1e9,1e9,.125),number('scale_m','特征尺寸 m / Size',1e-8,1e4,.0001),
+    ...(['bspline','rational-quadratic'].includes(input.family)?[number('weight','中间权重 / Weight',.01,10,.05)]:[]),
+    ...(id==='curve-split'?[{...number('display_separation','仅绘图分开 / Display gap',0,2,.05),type:'range'}]:[])];
   if(['parametric-native','curve-differentiation'].includes(id))return [
     select('family','曲线族 / Curve',['line','circle','circular-arc','parabola','hyperbola','rational-quadratic','ellipse','elliptic-arc','bezier','bspline']),
     number('origin_m','世界 X 原点 m / X origin',-1e9,1e9,.125),number('scale_m','特征尺寸 m / Size',1e-8,1e4,.0001),

@@ -44,7 +44,7 @@
 
 | 层 | crate | 唯一职责 | 禁止内容 |
 |---|---|---|---|
-| L0 公共数值合同 | `rcmg-traits` | 公共数值/结构trait及原生浮点常量；共同`DifferentiableScalar`归此Owner；Core/Curve/Calculus/CAD共用已本地有界签收，公开与完整f64编辑另验 | 几何模型、容差政策、领域算法、Dual存储与求导调度；Core/Scalar不得重复声明同义合同 |
+| L0 公共数值合同 | `rcmg-traits` | 公共数值/结构trait及原生浮点常量；共同`DifferentiableScalar`归此Owner；Core/Curve/Calculus/CAD共用已在05affb58有界公开签收；完整f64编辑/作者另验 | 几何模型、容差政策、领域算法、Dual存储与求导调度；Core/Scalar不得重复声明同义合同 |
 | L1 数据原语 | `rcmg-core` | 固定维向量、矩阵、四元数、ABI 数据布局、基础标量及既有通用集合/图关系 | 容差策略、几何谓词、动态矩阵分解、领域算法 |
 | L1 数值原语 | `rcmg-scalar` | 标量函数、统一容差、区间、浮点展开式、单变量多项式和数值分类 | 点线面语义、CAD 拓扑、求解器业务流程 |
 | L2 线性代数 | `rcmg-linalg` | 动态/固定维稠密与稀疏矩阵、分解、秩、条件数和线性求解 | 几何实体、约束类型、优化策略 |

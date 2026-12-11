@@ -1,6 +1,6 @@
 # 原生参数曲线数据与计算合同
 
-`rcmg_curve::ParametricCurve<T = f32>` 是原 CAD 十种曲线的唯一数据 Owner。同一原类型现有原生 **f32/f64** 数据、结构校验、参数域、控制点、求值、Jet、近似弧长、最近参数候选及 `Curve<T>` 适配。f64 标量、常量及计算不经过 f32；未指定且由旧宿主合同约束时仍使用 f32。该进展不表示 CAD 作者/求解器或本类型全部编辑算法已迁移到 f64；共同Curve/AD求值已实现并按本节点验收；CAD双精度作者和精确编辑泛型化仍开放。
+`rcmg_curve::ParametricCurve<T = f32>` 是原 CAD 十种曲线的唯一数据 Owner。同一原类型现有原生 **f32/f64** 数据、结构校验、参数域、控制点、求值、Jet、近似弧长、最近参数候选及 `Curve<T>` 适配。f64 标量、常量及计算不经过 f32；未指定且由旧宿主合同约束时仍使用 f32。该进展不表示 CAD 作者/求解器或本类型全部编辑算法已迁移到 f64；共同Curve/AD求值已实现并按本节点验收；CAD双精度作者仍开放；精确切分/截取现由同一FloatScalar实现承接f32/f64，具体平台验收分开登记。
 
 Rust 的默认类型参数不覆盖浮点字面量推断。旧作者需显式写 `let curve: ParametricCurve = ...` 或 `ParametricCurve::<f32>`；需要双精度写 `ParametricCurve::<f64>`。完全省略类型标注的构造表达式可能推断为 f64，不能把默认参数当成全局强制窄化。
 
@@ -51,7 +51,8 @@ CAD的`CurveSolverState`保留原优化变量顺序、固定法向/方向/权重
 | length/nearest_parameter | 弧长Result；64段估计/64种子12步候选 | 同预算估计/候选，缩放范数及相对停止判断；无全局证书 |
 | operations::Curve<T> | 原适配 | 支持同一采样/长度消费者，导数保 native 参数 |
 | conservative_bounds | Line/Bezier | Line/Bezier；其它暂返回未知，不借用无效证书 |
-| 精确编辑、偏移、交点/重合证书 | 既有有限范围 | 尚未泛型化，不提供这些方法 |
+| 精确切分/截取及闭合互补 | 同一实现，合法微区间不再固定拒绝 | 原生f64；保源节点域、次数/权重，详见下文 |
+| Bezier偏置逼近、旧二维交点/重合证书 | 既有有限范围 | 这些旧方法尚未泛型化；通用Curve采样偏移/求交报告另有原生泛型入口 |
 | 公共AD求值、Jet、控制及固定弧长 | 同一表示/Owner支持非Copy AD | CAD共享实际求值核；作者存储仍f32，不等于完整f64 CAD编辑 |
 
 `Curve::tangent`要求该点导数有限且非零；数学结构合法不代表各点均正则。
@@ -80,3 +81,33 @@ scalars. CAD projects its own variables and calls the Curve/Calculus owners; it 
 f32 author storage. Fixed length now returns a Result. Frozen NURBS coefficients are
 borrowed and only the active p+1 controls are fetched. Branch derivatives, floating-point
 range, exact f64 editing and conservative interval certification are separate contracts.*
+
+
+## 原生精确编辑 / Native exact-representation editing
+
+`split_at(T)`、`segment_between(T,T)`、`split_closed_at(T,T)`和
+`closed_segment_between(T,T,branch)`在原`ParametricCurve<T>`上使用同一`FloatScalar`
+正文支持f32/f64，不经f32存储或参数转换。这里“精确”指返回原曲线的同类型/有理样条
+子表示，不指任意精度、连续误差界或不产生浮点舍入。Bezier与弧段子曲线域为[0,1]；
+抛物线/双曲线/B样条保原生子域。截取按两参数升序，不偷偷反向；全域返回原曲线副本。
+开放切分须严格在域内，圆/椭圆闭合切分须两不同参数，闭合B样条仍显式不支持。
+
+节点仅按原生值相等识别重数，不再用1e-6合并近邻节点。Boehm节点插入保留原几何；
+p+1重节点左右可以不连续，切分保两份真实单侧端点而不焊接。正权齐次计算统一缩放
+权重并用局部原点，避免大世界坐标乘大权重；无法表示的输出返回`NumericRange`。
+负权有理二次仍返回`UnsupportedSignedWeights`，不会改权后冒充精确编辑。
+有限输入不保证任何指数范围内都可编辑；端点平台导致实际圆弧切点重合时明确拒绝。
+
+删除旧1e-5相对参数宽度/1e-8跨度拒绝，f32调用也可保留合法微小区间；这不是新的世界
+容差。下游排列证书仍按原独立区间身份/向外界认证，不从截段成功或舍入端点推出证书。
+编辑为新曲线分配存储，原作者不变；点数/次数由调用方持有，Bezier工作O(n²)、暂存O(n)，
+重复节点插入工作O(p(n+p))、存储O(n+p)；本便捷入口没有墙钟/取消合同，不声称生产峰值。
+
+参考：[OCCT BSplCLib](https://occt3d.com/dev/doc/refman/html/class_b_spl_c_lib.html)和
+Piegl/Tiller《The NURBS Book》A5.1节点插入的公开数学方法。未复制OCCT源码或增加依赖。
+
+*The same original f32/f64 representation is subdivided with de Casteljau/Boehm
+operations. Native knot identity is exact equality; nearby knots are not merged.
+Full multiplicity preserves a discontinuity. Results own their control data and never
+modify the source. Exact representation is not exact floating-point arithmetic or
+continuous certification. The legacy f32 minimum parameter-span rejection is removed.*

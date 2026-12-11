@@ -4,25 +4,27 @@ use super::CurveEditError;
 use super::spline::{
     Homogeneous, rational_bspline, split_bezier, split_bspline, split_homogeneous,
 };
+use crate::scalar::is_finite;
+use rcmg_core::{FloatScalar, XYZ};
 
-impl ParametricCurve {
+impl<T: FloatScalar> ParametricCurve<T> {
     /// 在参数域内部精确打断一条开放曲线。
-    pub fn split_at(&self, parameter: f32) -> Result<(Self, Self), CurveEditError> {
+    pub fn split_at(&self, parameter: T) -> Result<(Self, Self), CurveEditError> {
         if !self.is_valid() {
             return Err(CurveEditError::DegenerateCurve);
         }
         let (domain_start, domain_end) = self.domain();
         let span = domain_end - domain_start;
-        if !parameter.is_finite() || span.abs() <= 1.0e-8 {
+        if !is_finite(parameter) || !is_finite(span) || span <= T::ZERO {
             return Err(CurveEditError::DegenerateCurve);
         }
         let ratio = (parameter - domain_start) / span;
-        if !(1.0e-5..=1.0 - 1.0e-5).contains(&ratio) {
+        if !is_finite(ratio) || ratio <= T::ZERO || ratio >= T::ONE {
             return Err(CurveEditError::ParameterOutside);
         }
-        match self {
+        let result = match self {
             Self::Line { start, end } => {
-                let split = *start * (1.0 - ratio) + *end * ratio;
+                let split = *start * (T::ONE - ratio) + *end * ratio;
                 Ok((
                     Self::Line {
                         start: *start,
@@ -42,6 +44,9 @@ impl ParametricCurve {
                 clockwise,
             } => {
                 let split = self.point_at(parameter);
+                if split == *start || split == *end {
+                    return Err(CurveEditError::NumericRange);
+                }
                 Ok((
                     Self::CircularArc {
                         center: *center,
@@ -115,9 +120,9 @@ impl ParametricCurve {
                 clockwise,
             } => {
                 let directed = if *clockwise {
-                    -((*start_angle - *end_angle).rem_euclid(core::f32::consts::TAU))
+                    -((*start_angle - *end_angle).rem_euclid(T::TAU))
                 } else {
-                    (*end_angle - *start_angle).rem_euclid(core::f32::consts::TAU)
+                    (*end_angle - *start_angle).rem_euclid(T::TAU)
                 };
                 let split = *start_angle + directed * ratio;
                 Ok((
@@ -156,16 +161,20 @@ impl ParametricCurve {
                 end,
                 weight,
             } => {
-                if *weight < 0.0 {
+                if *weight < T::ZERO {
                     return Err(CurveEditError::UnsupportedSignedWeights);
                 }
+                let weight_scale = (*weight).max(T::ONE);
                 let homogeneous = [
-                    Homogeneous::new(*start, 1.0),
-                    Homogeneous::new(*control, *weight),
-                    Homogeneous::new(*end, 1.0),
+                    Homogeneous::new(XYZ::ZERO, T::ONE / weight_scale),
+                    Homogeneous::new(*control - *start, *weight / weight_scale),
+                    Homogeneous::new(*end - *start, T::ONE / weight_scale),
                 ];
                 let (left, right) = split_homogeneous(&homogeneous, ratio);
-                Ok((rational_bspline(left), rational_bspline(right)))
+                Ok((
+                    rational_bspline(left, *start),
+                    rational_bspline(right, *start),
+                ))
             }
             Self::BSpline {
                 degree,
@@ -182,6 +191,7 @@ impl ParametricCurve {
             Self::Circle { .. } | Self::Ellipse { .. } => {
                 Err(CurveEditError::ClosedCurveRequiresTwoParameters)
             }
-        }
+        }?;
+        super::checked_pair(result)
     }
 }

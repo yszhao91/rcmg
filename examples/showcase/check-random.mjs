@@ -1,3 +1,4 @@
+import {assertCurveEdit} from './curve-edit-oracle.mjs';
 import {assertMeasurement,measurementCases} from './measurement-oracle.mjs';
 import {assertTopologyValidation,topologyValidationCases} from './topology-validation-oracle.mjs';
 import {assertCurveAD} from './curve-ad-oracle.mjs';
@@ -39,7 +40,7 @@ const report = { status: 'running', selection:args.case||'all', seeds, records, 
 try {
   for (const entry of selectCases(catalog.examples.filter(entry => entry.kind === 'web_lab'),args.case)) {
     const booleanCase=['boolean-copy-array','boolean-precision'].includes(entry.runtime?.case_id);
-    const allVariants=topologyValidationCases.includes(entry.runtime?.case_id)||measurementCases.includes(entry.runtime?.case_id)||['curve-differentiation','constraint-curve-length','sampled-integral','pi-estimate','integration','polyline-turns','mesh-displacement','sample-displacement'].includes(entry.runtime?.case_id)||booleanCase||entry.runtime?.case_id==='polygon-offset'||entry.runtime?.case_id?.startsWith('curve-offset-');
+    const allVariants=topologyValidationCases.includes(entry.runtime?.case_id)||measurementCases.includes(entry.runtime?.case_id)||['curve-split','curve-trim','curve-differentiation','constraint-curve-length','sampled-integral','pi-estimate','integration','polyline-turns','mesh-displacement','sample-displacement'].includes(entry.runtime?.case_id)||booleanCase||entry.runtime?.case_id==='polygon-offset'||entry.runtime?.case_id?.startsWith('curve-offset-');
     const templates = Object.entries(entry.runtime?.presets || {});
     // 正式六类由真实浏览器使用原 preset/适配核验，这里只执行原生共用消费者。
     if (!templates.length) continue;
@@ -54,6 +55,7 @@ try {
       assert.equal(native.status, 0, `${id}/${seed}: ${native.stderr||String(native.error||'')}`);
       const actual = JSON.parse(api.runExample(id, JSON.stringify(input))), expected = JSON.parse(native.stdout);
       if(['polyline-turns','mesh-displacement'].includes(id))assertDisplacement(actual,input,id);
+      if(['curve-split','curve-trim'].includes(id))assertCurveEdit(actual,input,id);
       if(['curve-differentiation','constraint-curve-length'].includes(id))assertCurveAD(actual,input,id);
       if(id==='integration')assertFixedQuadrature(actual,input);
       if(sampleEstimateCases.includes(id))assertSampleEstimate(actual,input,id);

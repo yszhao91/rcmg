@@ -37,14 +37,21 @@ fn interval_identity_native_reversed_and_split_lines_certify_only_complete_graph
     );
     let long = line(0.0, 100.0);
     let reversed_long = line(100.0, 0.0);
-    assert!(long.segment_between(0.0, 2.0e-6).is_err());
+    // Curve现允许合法微小参数截段；端点舍入仍不能代替完整参数对应证书。
+    let tiny = long
+        .segment_between(0.0, 2.0e-6)
+        .expect("原Curve保留合法小区间");
+    assert_eq!(tiny.point_at(1.0), long.point_at(2.0e-6));
     assert_eq!(
         long.coincident_interval(&reversed_long, (0.0, 2.0e-6), (1.0 - 2.0e-6, 1.0), 1.0e-4,),
         None,
         "f32近似补数不升级为精确参数对应"
     );
     let exact_delta = f32::from_bits(0x3600_0000); // 2^-19，补数同样可精确表示。
-    assert!(long.segment_between(0.0, exact_delta).is_err());
+    let exact_tiny = long
+        .segment_between(0.0, exact_delta)
+        .expect("精确小区间可截取");
+    assert_eq!(exact_tiny.point_at(1.0), long.point_at(exact_delta));
     assert_eq!(
         long.coincident_interval(
             &reversed_long,
