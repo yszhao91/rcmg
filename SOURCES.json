@@ -1,7 +1,7 @@
 {
   "source_state": "committed",
-  "source_commit": "ad75bdbeb8aa05ee9e52b520bfea254219062e08",
-  "base_commit": "ad75bdbeb8aa05ee9e52b520bfea254219062e08",
+  "source_commit": "17c6b8a1e6c96b78403c8544fec190fd66e3c768",
+  "base_commit": "17c6b8a1e6c96b78403c8544fec190fd66e3c768",
   "recipe": {
     "inputs": [
       {
@@ -22599,8 +22599,8 @@
     {
       "source": "rcmg/docs/examples/catalog.json",
       "path": "docs/examples/catalog.json",
-      "source_sha256": "ea2414c04ba3c47a246745eff21c1aba85099061cdac4cb3553ed4c3c129d21d",
-      "sha256": "ea2414c04ba3c47a246745eff21c1aba85099061cdac4cb3553ed4c3c129d21d",
+      "source_sha256": "5ef12f0996227aa193c7259a40bc1fd48c8ad41b44f866ba052f85b9a3c51d04",
+      "sha256": "5ef12f0996227aa193c7259a40bc1fd48c8ad41b44f866ba052f85b9a3c51d04",
       "transformed": false
     },
     {
@@ -22662,8 +22662,8 @@
     {
       "source": "rcmg/docs/examples/evidence/derived-measurements-20261211.json",
       "path": "docs/examples/evidence/derived-measurements-20261211.json",
-      "source_sha256": "b345dfc873b7c2a6248aa6f275ae9e77509eb287301d88722f3f16fae20435b0",
-      "sha256": "b345dfc873b7c2a6248aa6f275ae9e77509eb287301d88722f3f16fae20435b0",
+      "source_sha256": "c183796b1edef9e86a4623d294a447d30aa88da18abfe8220dae3f671c23c745",
+      "sha256": "c183796b1edef9e86a4623d294a447d30aa88da18abfe8220dae3f671c23c745",
       "transformed": false
     },
     {
@@ -22823,8 +22823,8 @@
     {
       "source": "rcmg/docs/examples/README.md",
       "path": "docs/examples/README.md",
-      "source_sha256": "388792f69a8c9544568d56442f9b5052dc9d694a7bc7def40d1ebebbf5cda949",
-      "sha256": "388792f69a8c9544568d56442f9b5052dc9d694a7bc7def40d1ebebbf5cda949",
+      "source_sha256": "ef3ab422e214aa7454d4f20ab449f78087e2cf852f0c97d40844194d9c83dbd6",
+      "sha256": "ef3ab422e214aa7454d4f20ab449f78087e2cf852f0c97d40844194d9c83dbd6",
       "transformed": false
     },
     {
@@ -23747,8 +23747,8 @@
     {
       "source": "rcmg/examples/showcase/src/cases/routing.rs",
       "path": "examples/showcase/src/cases/routing.rs",
-      "source_sha256": "b832cbefac0c0f6e891d40f4ded7125063ecffbfde4991c5173beadf06e26cd0",
-      "sha256": "b832cbefac0c0f6e891d40f4ded7125063ecffbfde4991c5173beadf06e26cd0",
+      "source_sha256": "3926e1c2c7af49f6981919ee9ac2764ac48f9c6f82230ac1e03e85df36b10d07",
+      "sha256": "3926e1c2c7af49f6981919ee9ac2764ac48f9c6f82230ac1e03e85df36b10d07",
       "transformed": false
     },
     {

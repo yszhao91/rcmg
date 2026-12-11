@@ -89,5 +89,33 @@
   "archive_files": 171,
   "host_strict": "xor-cad --tests -- -D warnings passed",
   "node_contract_tests": 51,
-  "supplement_archive_sha256": "04e68f900bc086588cf6f12c3eaf23264dc8221598ce92fa2ff61549ce8ccd6c"
+  "supplement_archive_sha256": "04e68f900bc086588cf6f12c3eaf23264dc8221598ce92fa2ff61549ce8ccd6c",
+  "catalog_repair": {
+    "status": "catalog_source_and_schema_corrected_local_passed",
+    "rejected_public_commit": "755c35017fa39f68c3b21ca140deb71241f9bd98",
+    "failed_runs": [
+      48807263693,
+      48807263772
+    ],
+    "successful_prepare_only": 48807263710,
+    "reason": "Combined match arm was not discoverable by authoritative catalog checker; evidence needed root/path objects, pages status not_verified, Mesh capability associations updated.",
+    "fix": "two explicit dispatch arms retain one algorithm; corrected original catalog schema, group associations and generated README; no checker weakened",
+    "verification": {
+      "authoritative_catalog": "xor passed; standalone required before publication",
+      "showcase_tests": 91,
+      "strict": "passed",
+      "web_contracts": 51,
+      "cases": 151,
+      "presets": 404,
+      "fresh_generated_inputs": 1891
+    },
+    "archive_sha256": "59127a6dc5b19189f6c4c1eb2cf63a77c8073e838faee6634dc3c32ee4f50adf",
+    "original_math_source_unchanged": true
+  },
+  "final_runtime_check": {
+    "fresh_native_wasm_presets": 404,
+    "fresh_generated_inputs": 1891,
+    "original_composed_receipt_retained": true,
+    "wasm_sha256": "e14abd7e29146dff61b56bae3172cb846008e429beb959779d3c40e860aa44b5"
+  }
 }

@@ -325,15 +325,17 @@
         "path": "crates/rcmg-mesh/src/lib.rs"
       },
       "module_doc": "crates/rcmg-mesh/README.md",
-      "data_structures": "HalfedgeMesh / HalfEdgeMesh / PlanarPolygonVertex / PolygonTriangulationOptions / IndexedPolygonMesh<T=f32> / MeshDisplacementLimits",
-      "algorithm_entrypoints": "triangulation / constrained / subdivision / simplification / neighborhood / polygon_unit_normal / displace_vertices_by_face_normals",
+      "data_structures": "HalfedgeMesh / HalfEdgeMesh / PlanarPolygonVertex / PolygonTriangulationOptions / IndexedPolygonMesh<T=f32> / MeshDisplacementLimits / SurfaceProperties / BoundaryMassProperties / MeshMeasureOptions / TriangleWinding",
+      "algorithm_entrypoints": "triangulation / constrained / subdivision / simplification / neighborhood / polygon_unit_normal / displace_vertices_by_face_normals / measurement / orientation",
       "example_ids": [
         "polygon_public_profile",
         "subdivision_profile",
         "rust_consumer",
         "web_polygon",
         "showcase-loop-subdivision",
-        "showcase-mesh-displacement"
+        "showcase-mesh-displacement",
+        "showcase-mesh-surface-properties",
+        "showcase-mesh-mass-properties"
       ],
       "gap": "仅所列入口的有限合同；源码/原生/WASM/网页验收分别记录，不表示该库全部算法已展示。",
       "scope": "代表性公开入口导航，不是逐函数能力认证或完整性声明"
@@ -29469,40 +29471,55 @@
         "rust_compile": {
           "status": "passed",
           "evidence": [
-            "docs/examples/evidence/derived-measurements-20261211.json"
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/derived-measurements-20261211.json"
+            }
           ],
           "scope": "bounded local real native/WASM and Chrome JS/TS; not registry or full-family maturity"
         },
         "rust_native": {
           "status": "passed",
           "evidence": [
-            "docs/examples/evidence/derived-measurements-20261211.json"
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/derived-measurements-20261211.json"
+            }
           ],
           "scope": "bounded local real native/WASM and Chrome JS/TS; not registry or full-family maturity"
         },
         "wasm_compile": {
           "status": "passed",
           "evidence": [
-            "docs/examples/evidence/derived-measurements-20261211.json"
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/derived-measurements-20261211.json"
+            }
           ],
           "scope": "bounded local real native/WASM and Chrome JS/TS; not registry or full-family maturity"
         },
         "wasm_run": {
           "status": "passed",
           "evidence": [
-            "docs/examples/evidence/derived-measurements-20261211.json"
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/derived-measurements-20261211.json"
+            }
           ],
           "scope": "bounded local real native/WASM and Chrome JS/TS; not registry or full-family maturity"
         },
         "visual_interaction": {
           "status": "passed",
           "evidence": [
-            "docs/examples/evidence/derived-measurements-20261211.json"
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/derived-measurements-20261211.json"
+            }
           ],
           "scope": "bounded local real native/WASM and Chrome JS/TS; not registry or full-family maturity"
         },
         "pages_online": {
-          "status": "pending",
+          "status": "not_verified",
           "evidence": [],
           "scope": "本次候选，原生/WASM/交互/公开发行尚未签收"
         }
@@ -29672,40 +29689,55 @@
         "rust_compile": {
           "status": "passed",
           "evidence": [
-            "docs/examples/evidence/derived-measurements-20261211.json"
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/derived-measurements-20261211.json"
+            }
           ],
           "scope": "bounded local real native/WASM and Chrome JS/TS; not registry or full-family maturity"
         },
         "rust_native": {
           "status": "passed",
           "evidence": [
-            "docs/examples/evidence/derived-measurements-20261211.json"
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/derived-measurements-20261211.json"
+            }
           ],
           "scope": "bounded local real native/WASM and Chrome JS/TS; not registry or full-family maturity"
         },
         "wasm_compile": {
           "status": "passed",
           "evidence": [
-            "docs/examples/evidence/derived-measurements-20261211.json"
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/derived-measurements-20261211.json"
+            }
           ],
           "scope": "bounded local real native/WASM and Chrome JS/TS; not registry or full-family maturity"
         },
         "wasm_run": {
           "status": "passed",
           "evidence": [
-            "docs/examples/evidence/derived-measurements-20261211.json"
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/derived-measurements-20261211.json"
+            }
           ],
           "scope": "bounded local real native/WASM and Chrome JS/TS; not registry or full-family maturity"
         },
         "visual_interaction": {
           "status": "passed",
           "evidence": [
-            "docs/examples/evidence/derived-measurements-20261211.json"
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/derived-measurements-20261211.json"
+            }
           ],
           "scope": "bounded local real native/WASM and Chrome JS/TS; not registry or full-family maturity"
         },
         "pages_online": {
-          "status": "pending",
+          "status": "not_verified",
           "evidence": [],
           "scope": "本次候选，原生/WASM/交互/公开发行尚未签收"
         }
