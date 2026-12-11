@@ -55,6 +55,12 @@ The 50 variants are a source-enum inventory, not a claim to cover all constraint
 
 Every interactive case supports fresh random inputs and explicit seed replay. The generator varies valid parameters rather than selecting a fixed preset. Replay uses the same case, seed and generator version; exact JSON and the native command remain copyable. Platform WebCrypto expands the debug seed, with no new production RNG API. Bounded samples are not exhaustive fuzzing or proof of numerical completeness.
 
+## 可编辑曲线偏移 / Editable curve offsets
+
+`cubic-offset-fit` 独立展示输出 Bezier 段，区别于只输出采样点的偏移示例。可改曲线族、形状、距离、容差与显示控制多边形；高级项含原生参数、大坐标和累计预算。失败状态保留 Owner 错误，调整预算后可恢复。
+
+This focused example returns real cubic Bezier control points and native parameter intervals. The blue sampled reference is a display comparison, not an independent correctness oracle. Sampled fitting error does not certify every point between samples.
+
 ## Rust
 
 从独立 RCMG 仓库根执行 / Run from the standalone RCMG repository root:

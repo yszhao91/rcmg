@@ -330,3 +330,6 @@ Xor保留资源/设备、作者/实例/权限/历史、ECS/Actor、交互和命�
 Rust、WASM/TS和Python映射同一checked入口。索引宽度、数组布局、借用寿命及内存增长边界明确；u64身份用BigInt或十进制串，不能通过JS Number丢位。`runExample`的JSON接口不是每个算法都已有强类型TS API。设计/候选只登记Planned/不可用，不导出假成功函数或宣称绑定完成。
 
 下一阶段按原P0和依赖顺序处理，不按用户临时举例重复造核；每个有限节点同步独立oracle、实际消费者、原生/WASM、可调示例/种子、复制代码和同负载性能。Git、CI、Pages与注册包分别签收，Renderer/UI固定同一RCMG完整Git身份。完成设计不等于算法已补齐，现有108项状态仍以清单为准。
+
+
+2026-12-12 原第三门可编辑偏移有限节点：ParametricCurve<T>同一FloatScalar正文保Bezier、native域与累计控制点/Jet预算；修固定世界阈值及斜线XY单位方向。267 scoped Rust/56 Node、157例430预设2099种子与四复制JS/TS本地通过，独立公开验收接续。仍非连续认证、完整f64 CAD作者或正式发行；唯一状态见G04及首个Release八门，不另起后端。

@@ -32,7 +32,7 @@ Rust 的默认类型参数不覆盖浮点字面量推断。旧作者需显式写
 - 精确切分/截段先拒绝非法结构。圆/椭圆闭合分段要求两个参数，闭合B-Spline仍显式不支持。负权有理二次求值合法，但当前正权样条编辑结果不能承载一般负权，编辑返回`UnsupportedSignedWeights`；不得夹成正权后宣称精确。
 - 交点与自交入口返回原二维候选及双方native参数；保原采样、阈值与精化，不是完整求交覆盖报告，也不认证一般空间曲线的交点。
 - `coincident_interval`及`planar_interval_is_degenerate`复用原精确/区间核；`None`是未认证，不能变成无交或非退化。
-- `offset_2d`返回三次Bezier分段及四分样点实测最大误差（m），不是连续误差证明。16层预算耗尽仍超差或参数不能继续二分时返回`None`；失败时不发布部分分段。原偏移族、尺度/拐角和自交材料重建仍各有未完成合同。
+- `offset_2d`／`offset_2d_with`现由同一FloatScalar正文支持f32/f64，返回Result及三次Bezier、逐段源native区间、完成Jet数和四分样点最大误差（m），不是连续误差证明。累计控制点/Jet/深度/取消/分配失败保留原OffsetError，不发布部分分段。零距离不要求法向；非零沿Z×切向单位方向，原Z保留。净材料、自交重建与连续认证另验。
 
 输入须先通过`is_valid()`再进入`domain/point_at/jet`等热路径；布局错误可能越界。结构合法也不保证所有极端值计算无溢出、数值条件良好或满足特定算法的正则性。f32有理Jet从旧夹域中心差分改为解析NURBS商递推；有理求值采用局部原点和权重缩放，因此不承诺旧错误/舍入逐位相同。投影/编辑的旧阈值不因本节点而全部消失。圆/圆弧使用 Core 缩放范数及方向角，B-Spline 复用原 NURBS 局部求值和解析齐次导数，有理二次复用同一商递推；不将微小半径、节点宽度或权重按 f32 阈值截断。极端条件下的有限范围、一般误差证明及全部旧阈值的产品迁移仍开放。
 
@@ -52,7 +52,8 @@ CAD的`CurveSolverState`保留原优化变量顺序、固定法向/方向/权重
 | operations::Curve<T> | 原适配 | 支持同一采样/长度消费者，导数保 native 参数 |
 | conservative_bounds | Line/Bezier | Line/Bezier；其它暂返回未知，不借用无效证书 |
 | 精确切分/截取及闭合互补 | 同一实现，合法微区间不再固定拒绝 | 原生f64；保源节点域、次数/权重，详见下文 |
-| Bezier偏置逼近、旧二维交点/重合证书 | 既有有限范围 | 这些旧方法尚未泛型化；通用Curve采样偏移/求交报告另有原生泛型入口 |
+| 三次Bezier偏移逼近 | 同一方向公式，移除固定长度/速度拒绝，失败改Result | 原生f64，累计预算/取消和源区间，样点误差不冒充连续证明 |
+| 旧二维交点/重合证书 | 既有有限范围 | 尚未泛型化；通用Curve求交报告另有原生泛型入口 |
 | 公共AD求值、Jet、控制及固定弧长 | 同一表示/Owner支持非Copy AD | CAD共享实际求值核；作者存储仍f32，不等于完整f64 CAD编辑 |
 
 `Curve::tangent`要求该点导数有限且非零；数学结构合法不代表各点均正则。
@@ -111,3 +112,28 @@ operations. Native knot identity is exact equality; nearby knots are not merged.
 Full multiplicity preserves a discontinuity. Results own their control data and never
 modify the source. Exact representation is not exact floating-point arithmetic or
 continuous certification. The legacy f32 minimum parameter-span rejection is removed.*
+
+
+## 三次偏移迁移 / Cubic offset migration
+
+旧 `curve.offset_2d(distance,tolerance)` 的Option改为
+`Result<CurveOffsetApproximation<T>,OffsetError>`。原`.ok_or(...)`改为保留Owner原因的
+`.map_err(...)`或`?`。Xor真实Bezier作者适配同步，不重写原作者或借显示折线替代结果。
+`CubicOffsetOptions::new(tolerance)`使用16384个输出控制点（每段4点，重复端点重复计）、
+100000次Jet、16层默认预算；`offset_2d_with`可显式配置，并在每次Jet前调用取消函数。
+这与折线采样的输出语义不同，但错误与法向公式共用原Offset Owner。
+
+`parameter_ranges`逐段对应来源native域；输出Bezier的新参数是[0,1]。原作者被借用，
+输出自己持有控制点。零距离保持原曲线值；非零方向为单位化Z×P'，不是3D速度缩短后的
+XY位移。先处理XY方向，巨大Z不能先吞掉可表示的XY分量。圆弧显式端点按原point_at保真，
+导数仍按内侧Jet；不承诺跨平台/重节点的全局光滑性。
+
+递归缓存端点、中点及四分点，下一层只补八分点；拒绝面板不分配Bezier数组，所有输出
+try_reserve并区分Allocation。最大误差只统计被接受面板的1/4、1/2、3/4位置差，不能作为
+完整连续误差、最少分段、净轮廓或任意曲线正则性证书。预算不是总字节或墙钟保证。
+
+*The existing cubic approximation now shares f32/f64 kernels and returns a Result.
+It preserves native source ranges, owns editable Bezier controls and reports cumulative
+Jet work. Fixed world-scale rejections are removed. A zero offset needs no normal;
+nonzero offsets follow normalized Z×tangent and preserve Z. Sampling error is not a
+continuous certificate, and the source author remains unchanged.*

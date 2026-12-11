@@ -105,7 +105,7 @@ P0是下阶段算法修复顺序，本轮不靠修掉少量错误冒充全面补
 | G01 · `rcmg-geometry` | [基本图元距离、投影和线段对](../../crates/rcmg-geometry/src/segment_pair.rs) | 实现存在 | P1 · 线段-线段及有限图元有实际公共核；cga.js全查询组合仍未逐项等价 |
 | G02 · `rcmg-geometry` | [射线、解析曲线和曲面求交](../../crates/rcmg-geometry/src/intersection) | 部分/有缺口 | P1 · 分支/重合/切触、环面与尺度边界仍需专项；非空接口不证明全覆盖 |
 | G03 · `rcmg-geometry` | [2D/3D凸包构造](../../crates/rcmg-geometry/src/lib.rs) | 未定位公共实现 | P1 · 未定位RCMG通用构造API；控制凸包界及宿主ConvexHull形状不能算构造器 |
-| G04 · `rcmg-curve` | [原十族参数曲线原生f32/f64](../../crates/rcmg-curve/src/parametric/definition.rs) | 实现存在 | P1 · 原十族原生f32/f64求值/Jet、同一精确切分/截取，以及sample_offset_curve有限采样合同；精确编辑本地Owner/CAD及独立示例通过，156例426预设2067随机Native/WASM及八复制JS/TS本地通过，公开独立验收待本节点。Bezier偏置逼近、连续证书、f64 CAD作者与全族精度仍未齐 |
+| G04 · `rcmg-curve` | [原十族参数曲线原生f32/f64](../../crates/rcmg-curve/src/parametric/definition.rs) | 实现存在 | P1 · 同一十族原生f32/f64求值/Jet、切分/截取与采样偏移；精确编辑已在公开66e349d1三CI/1980文件签收。本次可编辑Bezier偏移沿同一FloatScalar正文，修小尺度固定阈值和斜空间线XY法向错误；255 Curve、3真实Xor适配、7门面、2示例、157例430预设2099随机及四浏览器JS/TS本地通过，独立公开验收接续。样点误差不是连续证书，全f64 CAD作者和全族精度/性能未关闭 |
 | G05 · `rcmg-curve` | [十族公共Curve AD与借用状态投影](../../crates/rcmg-curve/src/operations/curve.rs) | 部分/有缺口 | P1 · 局部样条共享已验；其余私有Bezier/Jet/积分仍在，公共Curve仍FloatScalar约束 |
 | G06 · `rcmg-surface` | [NURBS/解析曲面与微分](../../crates/rcmg-surface/src/nurbs_differential) | 实现存在 | P1 · 已有原生域/Jet/曲率；参数曲面曲率不等于离散网格曲率场 |
 | G07 · `rcmg-surface` | [全局曲线/曲面求交与逆投影](../../crates/rcmg-surface/src/intersection) | 部分/有缺口 | P1 · 局部追踪及有限搜索存在；全分支发现/周期接缝/重合域未整体认证 |

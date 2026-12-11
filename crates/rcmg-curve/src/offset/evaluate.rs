@@ -41,7 +41,7 @@ pub(super) fn sample<T: FloatScalar>(
 }
 
 // 保留原生域端点与方向，差值溢出时才改用等价加权形式。
-pub(super) fn interpolate<T: FloatScalar>(a: T, b: T, ratio: T) -> T {
+pub(crate) fn interpolate<T: FloatScalar>(a: T, b: T, ratio: T) -> T {
     if ratio == T::ZERO {
         return a;
     }
@@ -74,7 +74,7 @@ pub(super) fn prepare_direction<T: FloatScalar>(
     }
 }
 /// 两个偏移消费者共用同一法向公式；参数已在各自边界检查并单位化。
-pub(super) fn normal_from_unit_tangent<T: FloatScalar>(
+pub(crate) fn normal_from_unit_tangent<T: FloatScalar>(
     direction: OffsetDirection<T>,
     tangent: XYZ<T>,
 ) -> Result<XYZ<T>, OffsetError> {

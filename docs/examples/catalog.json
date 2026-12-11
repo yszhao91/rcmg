@@ -280,8 +280,8 @@
         "path": "crates/rcmg-curve/src/lib.rs"
       },
       "module_doc": "crates/rcmg-curve/README.md",
-      "data_structures": "ParametricCurve<T=f32> / CurveJet<T> / CurveControl / CurveEditError / ClosedCurveSegment / CubicBezier / QuadraticBezier / BSpline / NurbsCurve / CircleArc / PolylinePath<'a,T> / PolylineSample<T> / OffsetCurve<T> / OffsetDirection<T> / OffsetSampling<T> / OffsetOptions<T> / OffsetError",
-      "algorithm_entrypoints": "原生参数求值、微分、fitting / intersection / offset / fillet_polyline / sample_offset_curve / displace_polyline_turns / split_at / segment_between / split_closed_at",
+      "data_structures": "ParametricCurve<T=f32> / CurveJet<T> / CurveControl / CurveEditError / ClosedCurveSegment / CubicBezier / QuadraticBezier / BSpline / NurbsCurve / CircleArc / PolylinePath<'a,T> / PolylineSample<T> / OffsetCurve<T> / OffsetDirection<T> / OffsetSampling<T> / OffsetOptions<T> / OffsetError / CurveOffsetApproximation<T> / CubicOffsetOptions<T>",
+      "algorithm_entrypoints": "原生参数求值、微分、fitting / intersection / offset / fillet_polyline / sample_offset_curve / displace_polyline_turns / split_at / segment_between / split_closed_at / offset_2d_with",
       "example_ids": [
         "web-bezier",
         "showcase-polyline-stationing",
@@ -295,7 +295,8 @@
         "showcase-curve-offset-variable",
         "showcase-polyline-turns",
         "showcase-curve-split",
-        "showcase-curve-trim"
+        "showcase-curve-trim",
+        "showcase-cubic-offset-fit"
       ],
       "gap": "仅所列入口的有限合同；源码/原生/WASM/网页验收分别记录，不表示该库全部算法已展示。",
       "scope": "代表性公开入口导航，不是逐函数能力认证或完整性声明"
@@ -30717,6 +30718,199 @@
         {
           "id": "precision",
           "preset": "大坐标小特征 / Small world feature"
+        }
+      ]
+    },
+    {
+      "id": "showcase-cubic-offset-fit",
+      "title": "偏移曲线：可编辑Bezier逼近",
+      "category": "geometry",
+      "kind": "web_lab",
+      "source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/cases/cubic_offset.rs"
+      },
+      "source_present": true,
+      "entry_selector": "cubic-offset-fit",
+      "modules": [
+        "rcmg-curve"
+      ],
+      "support_modules": [
+        "rcmg-core"
+      ],
+      "visual_url": "labs.html#showcase-cubic-offset-fit",
+      "checks": {
+        "rust_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-native-offset-20261212/local.json"
+            }
+          ],
+          "scope": "本地同Owner原生、严格检查、同源WASM/可编辑网页和复制JS/TS通过；不代替独立CI/公网/正式包。"
+        },
+        "rust_native": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-native-offset-20261212/local.json"
+            }
+          ],
+          "scope": "本地同Owner原生、严格检查、同源WASM/可编辑网页和复制JS/TS通过；不代替独立CI/公网/正式包。"
+        },
+        "wasm_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-native-offset-20261212/local.json"
+            }
+          ],
+          "scope": "本地同Owner原生、严格检查、同源WASM/可编辑网页和复制JS/TS通过；不代替独立CI/公网/正式包。"
+        },
+        "wasm_run": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-native-offset-20261212/local.json"
+            }
+          ],
+          "scope": "本地同Owner原生、严格检查、同源WASM/可编辑网页和复制JS/TS通过；不代替独立CI/公网/正式包。"
+        },
+        "visual_interaction": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-native-offset-20261212/local.json"
+            }
+          ],
+          "scope": "本地同Owner原生、严格检查、同源WASM/可编辑网页和复制JS/TS通过；不代替独立CI/公网/正式包。"
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "本节点候选，Owner、Xor、同源WASM/网页和公开发行分别验收。"
+        }
+      },
+      "description": "灰色原曲线、蓝色采样参考与橙色Bezier逼近；改变距离、形状和容差，直接观察可编辑分段与累计工作量。预算失败保留原始原因。",
+      "units": "位置/偏移距离/样点误差m；参数保来源native域，绘图按名义scale_m归一化。形状/权重无量纲；只沿Z×切向单位方向，不认证全域正则性或连续误差。",
+      "web_adaptation": "只将绘图转换为局部坐标并除以名义尺度；回执保留原世界 m 值。 / Display-only local normalization; receipts retain world values.",
+      "capability_ids": [
+        "Curves"
+      ],
+      "runtime": {
+        "kind": "showcase",
+        "case_id": "cubic-offset-fit",
+        "presets": {
+          "曲线逼近 / Bezier fit": {
+            "family": "bezier",
+            "origin_m": 0.0,
+            "scale_m": 1.0,
+            "distance_m": 0.2,
+            "tolerance_m": 0.0001,
+            "weight": 2.0,
+            "shape_ratio": 1.0,
+            "max_output_points": 16384,
+            "max_evaluations": 100000,
+            "max_depth": 16,
+            "segments": 64,
+            "show_controls": false
+          },
+          "圆向内偏移 / Circle inward": {
+            "family": "circle",
+            "origin_m": 0.0,
+            "scale_m": 1.0,
+            "distance_m": 0.2,
+            "tolerance_m": 0.0001,
+            "weight": 2.0,
+            "shape_ratio": 1.0,
+            "max_output_points": 16384,
+            "max_evaluations": 100000,
+            "max_depth": 16,
+            "segments": 64,
+            "show_controls": false
+          },
+          "斜空间线 / Sloped line": {
+            "family": "sloped-line",
+            "origin_m": 0.0,
+            "scale_m": 1.0,
+            "distance_m": 0.2,
+            "tolerance_m": 0.0001,
+            "weight": 2.0,
+            "shape_ratio": 1.0,
+            "max_output_points": 16384,
+            "max_evaluations": 100000,
+            "max_depth": 16,
+            "segments": 64,
+            "show_controls": false
+          },
+          "大原点小特征 / World precision": {
+            "family": "line",
+            "origin_m": 16777216.0,
+            "scale_m": 0.125,
+            "distance_m": 0.01,
+            "tolerance_m": 1e-07,
+            "weight": 2.0,
+            "shape_ratio": 1.0,
+            "max_output_points": 16384,
+            "max_evaluations": 100000,
+            "max_depth": 16,
+            "segments": 64,
+            "show_controls": false
+          }
+        }
+      },
+      "rust_command": "cargo run --manifest-path examples/showcase/Cargo.toml --bin rcmg-showcase-cli -- cubic-offset-fit '<JSON>'",
+      "title_en": "Offset as editable cubic Beziers",
+      "binding_source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/runtime.rs"
+      },
+      "kernel_sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-curve/src/parametric/offset.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-curve/src/parametric/offset/fit.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-curve/src/parametric/offset/jet.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-curve/src/offset/evaluate.rs"
+        }
+      ],
+      "rustdoc_paths": [
+        "geometry/curve/enum.ParametricCurve.html",
+        "geometry/curve/struct.CubicOffsetOptions.html",
+        "geometry/curve/struct.CurveOffsetApproximation.html",
+        "geometry/curve/enum.OffsetError.html"
+      ],
+      "navigation_group": "curves",
+      "input_scenarios": [
+        {
+          "id": "bezier",
+          "preset": "曲线逼近 / Bezier fit"
+        },
+        {
+          "id": "circle",
+          "preset": "圆向内偏移 / Circle inward"
+        },
+        {
+          "id": "slope",
+          "preset": "斜空间线 / Sloped line"
+        },
+        {
+          "id": "precision",
+          "preset": "大原点小特征 / World precision"
         }
       ]
     }

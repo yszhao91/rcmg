@@ -38,6 +38,7 @@ pub const IMPLEMENTATION_SURFACE_BOUNDARIES: &[ImplementationSurfaceBoundary] = 
     owned("ClosedCurveSegment", "rcmg-curve"),
     owned("CurveEditError", "rcmg-curve"),
     owned("CurveOffsetApproximation", "rcmg-curve"),
+    owned("CubicOffsetOptions", "rcmg-curve"),
     owned("LineParameterDomain", "rcmg-curve"),
     owned("DisjointSet", "rcmg-core"),
     owned("RollbackDisjointSet", "rcmg-core"),

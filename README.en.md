@@ -19,6 +19,7 @@ Use the categorized sidebar on the documentation homepage. Individual algorithms
 | Union, intersection, difference, XOR, holes and self-intersections | [2D material Boolean](https://yszhao91.github.io/rcmg/examples/showcase-polygon-material.html) | Contours, operation, fill rule and seed |
 | Expansion, contraction, splitting and caps | [Contour offset and stroke](https://yszhao91.github.io/rcmg/examples/showcase-polygon-offset.html) | Distance, joins/caps, contours and budgets |
 | Native curve split and trim | [Split](https://yszhao91.github.io/rcmg/examples/showcase-curve-split.html) · [Trim](https://yszhao91.github.io/rcmg/examples/showcase-curve-trim.html) | Native parameters, family, rational weights and small features at large coordinates |
+| Editable Bezier offset segments | [Cubic offset fitting](https://yszhao91.github.io/rcmg/examples/showcase-cubic-offset-fit.html) | Native intervals, fit tolerance, control polygons and cumulative budgets |
 | Curve offsets and sampling deviation | [Planar](https://yszhao91.github.io/rcmg/examples/showcase-curve-offset-planar.html) · [Spatial](https://yszhao91.github.io/rcmg/examples/showcase-curve-offset-spatial.html) · [Variable distance](https://yszhao91.github.io/rcmg/examples/showcase-curve-offset-variable.html) | Controls, distance, strategy, tolerance and budgets |
 | Interacting geometric constraints | [Rectangle constraint system](https://yszhao91.github.io/rcmg/examples/showcase-constraint-system-rectangle.html) | Target dimensions and initial geometry; more constraints in the sidebar |
 | Repeated cuts and periodic surfaces | [3D copy array](https://yszhao91.github.io/rcmg/examples/showcase-boolean-copy-array.html) | Count, spacing, size and operation steps |
@@ -48,13 +49,13 @@ Requires **Rust 1.94+**. Until crates.io publication, use the public Git source.
 
 ```toml
 [dependencies]
-rcmg = { git = "https://github.com/yszhao91/rcmg", rev = "b057dc4f34ca73a13ea8a3489c5c72083a37cea4", default-features = false, features = ["algorithm"] }
+rcmg = { git = "https://github.com/yszhao91/rcmg", rev = "66e349d185ef1a448c476db395689fc286afb1da", default-features = false, features = ["algorithm"] }
 ```
 
 Alternatively, run this inside your Cargo project:
 
 ```sh
-cargo add rcmg --git https://github.com/yszhao91/rcmg --rev b057dc4f34ca73a13ea8a3489c5c72083a37cea4 --no-default-features --features algorithm
+cargo add rcmg --git https://github.com/yszhao91/rcmg --rev 66e349d185ef1a448c476db395689fc286afb1da --no-default-features --features algorithm
 ```
 
 Save this complete program as `src/main.rs` and run `cargo run`. It finds closest points and a squared-distance interval for two parallel segments:
@@ -82,7 +83,7 @@ fn main() -> Result<(), String> {
 
 Coordinates and absolute length tolerance must share a unit; squared distance uses its square, and angles use radians. The library does not infer metres or millimetres. Generic APIs preserve the selected `f32`/`f64` type; this does not establish equivalent precision throughout every CAD author, storage and automatic-differentiation path.
 
-The same `ParametricCurve<T>` / `Curve<T>` supports primitive f32/f64 and forward AD, including analytic jets, controls and fallible fixed-rule length. `rcmg-traits` owns the shared scalar contract. CAD projects variables into those owners while retaining f32 author storage. See the [curve contract and migration](crates/rcmg-curve/PARAMETRIC_CONTRACT.md); exact f64 editing, branch differentiability and all-scale accuracy remain separate boundaries.
+The same `ParametricCurve<T>` / `Curve<T>` supports primitive f32/f64 and forward AD, including analytic jets, controls and fallible fixed-rule length. `rcmg-traits` owns the shared scalar contract. CAD projects variables into those owners while retaining f32 author storage. See the [curve contract and migration](crates/rcmg-curve/PARAMETRIC_CONTRACT.md); f64 split, trim and editable offsets use that same type. Sampled offset error is not a continuous certificate; branch differentiability and representable-range limits remain explicit.
 
 Commit your application's `Cargo.lock`. When combining with `xor-render`/`xor-ui`, use their validated complete `rev` consistently for all `rcmg-*` dependencies to avoid distinct public type identities. The root defaults to `full`; selective features and optional FFT are documented in [Cargo.toml](Cargo.toml) and the [integration guide](docs/WEB_AND_RUST_USAGE.md).
 

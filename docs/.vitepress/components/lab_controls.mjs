@@ -111,6 +111,15 @@ export function inputControls(experiment, input) {
     number('tolerance_m','焊接容差 m / Weld tolerance',1e-14,.001,1e-9),
     number('max_work','工作预算 / Work budget',1,10000000,1),
   ];
+  if(id==='cubic-offset-fit')return [
+    select('family','曲线族 / Curve',['line','sloped-line','circle','circular-arc','parabola','hyperbola','rational-quadratic','ellipse','elliptic-arc','bezier','bspline']),
+    number('distance_m','左向偏移 m / Distance',-1e4,1e4,.01),
+    {...number('tolerance_m','样点误差请求 m / Sample tolerance',1e-16,1e3,.00001),advanced:false},
+    {...number('origin_m','世界 X 原点 m / X origin',-1e9,1e9,.125),advanced:true},number('scale_m','特征尺寸 m / Size',1e-8,1e4,.0001),
+    ...(input.family==='circle'?[]:[number('shape_ratio','形状比例 / Shape ratio',.25,3,.05)]),
+    ...(['bspline','rational-quadratic'].includes(input.family)?[number('weight','中间权重 / Weight',.01,10,.05)]:[]),
+    {key:'show_controls',label:'显示Bezier控制多边形 / Controls',type:'checkbox'},
+    {...number('max_output_points','控制点总预算 / Control points',4,65536,4),advanced:true},{...number('max_evaluations','Jet累计预算 / Evaluations',1,100000,1),advanced:true},{...number('max_depth','细分深度 / Depth',0,32,1),advanced:true}, {...number('segments','显示采样段数 / Display segments',16,128,1),advanced:true}];
   if(['curve-split','curve-trim'].includes(id))return [
     select('family','曲线族 / Curve',['line','circle','circular-arc','parabola','hyperbola','rational-quadratic','ellipse','elliptic-arc','bezier','bspline']),
     {...number('first_fraction',id==='curve-split'?'切分位置 / Split fraction':'截取起点 / Trim start',.01,.99,.01),type:'range'},

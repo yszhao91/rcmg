@@ -12,7 +12,7 @@
 | 通用曲线接口 | `operations::Curve` 提供原生参数域、求值、导数及可选保守界；采样、长度、投影入口复用它。 | [源码](src/operations/curve.rs) |
 | 共享控制与微分数据 | `CurveControl`为七种原控制选择语义，`CurveJet<T = f32>`按值保存同一原生参数处的原XYZ位置/前两阶导数；可承载f32/f64及非Copy的Dual，不含求解状态或作者ID。 | [选择器](src/control.rs) · [Jet](src/jet.rs) |
 | 局部样条与AD基函数 | `knot_span`借用节点比较并可显式提升f32节点；原`basis_accumulation`以Clone和标准加法支持可微标量，共用一份局部递推。低层策略入口，须先验证节点布局；不是完整曲线AD API。 | [同一内核](src/spline_basis.rs) · [Jacobian/Hessian与预算测试](tests/ad_spline_basis.rs) |
-| 原生曲线共同数据 | `ParametricCurve<T = f32>`归集十种表示；同一求值/解析Jet/控制点/固定弧长及Curve接口支持f32/f64和Calculus非Copy AD。精确切分/截取现由同一FloatScalar实现支持f32/f64；旧Bezier偏置逼近/交点证书仍f32，CAD双精度作者开放。数学合法域与CAD准入分离。 | [完整合同](PARAMETRIC_CONTRACT.md) · [源码](src/parametric/mod.rs) |
+| 原生曲线共同数据 | `ParametricCurve<T = f32>`归集十种表示；同一求值/解析Jet/控制点/固定弧长及Curve接口支持f32/f64和Calculus非Copy AD。精确切分/截取现由同一FloatScalar实现支持f32/f64；三次Bezier偏移亦共用f32/f64及预算/取消；旧交点证书仍f32，CAD双精度作者开放。数学合法域与CAD准入分离。 | [完整合同](PARAMETRIC_CONTRACT.md) · [源码](src/parametric/mod.rs) |
 | 冻结样条投影 | `nurbs::FrozenNurbsView`借用原节点/权重并校验布局；同一NURBS核每次只读取活动的degree+1个控制点，失败/取消、逻辑预算明确返回，不复制整份控制网。 | [借用合同](src/nurbs/projection.rs) · [解析与活动集测试](tests/shared_ad_spline.rs) |
 | 拟合 | `fit_interpolation`、`fit_bezier_least_squares`、`fit_approximation` 返回 `Result<FitResult<T>,FitError<T>>`；保请求次数、真实 RMS 和最大样本残差。 | [源码](src/fitting.rs) |
 | 求交覆盖 | `curve_curve_intersection_with_options` 返回 `CurveIntersectionReport`，区分残差通过的交点与 `UnresolvedCurveRegion`；保原生参数和世界容差单位。 | [源码](src/intersection/types.rs) |
@@ -20,6 +20,18 @@
 | 折线站位 | `PolylinePath<'a, T = f64>`复用`XYZ<T>`/`FloatScalar`；支持自有/借用点列、累计米距离、源段参数/切向、裁剪与等弧长采样。 | [数据](src/polyline/types.rs) · [算法](src/polyline/sample.rs) |
 | 偏移与圆角 | `sample_offset_curve`共用恒距/变距、参考方向和Uniform/Adaptive策略，返回Result及累计预算回执。开放折线圆角使用`fillet_polyline`。 | [采样合同](src/offset/types.rs) · [唯一采样体](src/offset/sampling.rs) · [圆角](src/fillet/polyline.rs) |
 | 直边笔划构造 | `offset::stroke::{stroke_pieces, stroke_pieces_with}`；原生f64、Miter/Bevel/Square/Round连接及Butt/Square/Round端帽，连续有向轮廓含逐边原边/角/帽来源。净材料裁剪归Topo。 | [合同](src/offset/stroke/types.rs) · [构造](src/offset/stroke/build.rs) |
+
+### 可编辑三次偏移 / Editable cubic offset
+
+`let result = curve.offset_2d(distance_m, tolerance_m)?;`直接得到同一Owner生成的
+`CurveOffsetApproximation<T>`。每段是三次Bezier，`parameter_ranges`保来源native区间，
+`maximum_error`是实测样点误差，`evaluations`是累计Jet数。更细预算与取消用
+`offset_2d_with(distance, CubicOffsetOptions::new(tolerance), control)`，错误不再被Option丢弃。
+这是沿Z×切向的有符号偏移，不等同净材料重建或连续证书；完整合法域见原合同。
+
+*Editable cubic offsets and polyline samples are separate results. They share the
+original direction/error owners and native precision; neither claims material cleanup
+or continuous certification merely from passing samples.*
 
 ### 原生f64切分 / Native f64 split
 

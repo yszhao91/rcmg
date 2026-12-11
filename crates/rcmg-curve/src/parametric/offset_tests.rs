@@ -1,5 +1,6 @@
 //! 偏移样点预算耗尽必须显式失败，不能发布超差或非有限结果。
 use super::*;
+use rcmg_core::XYZ;
 
 #[test]
 fn exhausted_approximation_budget_does_not_report_success() {
@@ -8,25 +9,12 @@ fn exhausted_approximation_budget_does_not_report_success() {
         major: XYZ::new(4.0, 0.0, 0.0),
         minor: XYZ::new(0.0, 1.0, 0.0),
     };
-    let context = OffsetApproximationContext {
-        curve: &curve,
-        distance: 0.2,
-        tolerance: 1.0e-8,
-    };
-    let mut segments = Vec::new();
-    let mut error = 0.0;
-    assert!(
-        approximate_interval(
-            &context,
-            0.0,
-            core::f32::consts::PI,
-            16,
-            &mut segments,
-            &mut error
-        )
-        .is_none()
-    );
-    assert!(segments.is_empty());
+    let mut options = CubicOffsetOptions::new(1.0e-8_f32);
+    options.max_depth = 0;
+    assert!(matches!(
+        curve.offset_2d_with(0.2, options, |_| true),
+        Err(OffsetError::DepthLimit)
+    ));
 }
 
 #[test]

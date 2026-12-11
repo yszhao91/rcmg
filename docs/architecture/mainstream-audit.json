@@ -1472,12 +1472,24 @@
         {
           "root": "rcmg",
           "path": "crates/rcmg-curve/src/parametric/editing.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-curve/src/parametric/offset.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-curve/src/parametric/offset/fit.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-curve/src/parametric/offset/jet.rs"
         }
       ],
-      "findings": "原十族原生f32/f64求值/Jet、同一精确切分/截取，以及sample_offset_curve有限采样合同；精确编辑本地Owner/CAD及独立示例通过，156例426预设2067随机Native/WASM及八复制JS/TS本地通过，公开独立验收待本节点。Bezier偏置逼近、连续证书、f64 CAD作者与全族精度仍未齐",
-      "implementation_verification": "bounded_native_curve_edit_and_sampling_local_passed_20261212",
-      "native": "Curve221+15doctests；Topo迁移/材料15，strict/no-default通过",
-      "wasm": "公开b057dc4f三CI通过；144例347预设1291生成native-WASM同源；本片10浏览器JS/严格TS及164入口459路由通过",
+      "findings": "同一十族原生f32/f64求值/Jet、切分/截取与采样偏移；精确编辑已在公开66e349d1三CI/1980文件签收。本次可编辑Bezier偏移沿同一FloatScalar正文，修小尺度固定阈值和斜空间线XY法向错误；255 Curve、3真实Xor适配、7门面、2示例、157例430预设2099随机及四浏览器JS/TS本地通过，独立公开验收接续。样点误差不是连续证书，全f64 CAD作者和全族精度/性能未关闭",
+      "implementation_verification": "bounded_native_cubic_offset_local_passed_20261212",
+      "native": "本节点255 Curve、3 Xor适配、7门面及2示例共267个不重复执行项；strict及Curve no-default通过；不计1181过滤项",
+      "wasm": "本节点157例430预设2099生成输入Native-WASM同源；四情形/四JS/严格TS及177入口556路径本地通过；独立公开CI/Pages接续",
       "performance": "9个固定WASM JSON边界负载，各31样本/5预热；纯核/生产长尾与峰值未认证",
       "demo_ids": [
         "showcase-parametric-native",
@@ -1485,7 +1497,8 @@
         "showcase-curve-offset-spatial",
         "showcase-curve-offset-variable",
         "showcase-curve-split",
-        "showcase-curve-trim"
+        "showcase-curve-trim",
+        "showcase-cubic-offset-fit"
       ],
       "binding": "本片真实WASM/复制JS-TS；不等于正式npm/crates.io已发布",
       "owner_status": "existing_or_proposed_with_existing_capability_family",

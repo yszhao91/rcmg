@@ -19,6 +19,7 @@ RCMG 是以 Rust 实现的通用数学与几何内核：同时提供**数据结�
 | 并、交、差、XOR，孔洞与自交 | [二维材料域布尔](https://yszhao91.github.io/rcmg/examples/showcase-polygon-material.html) | 输入轮廓、集合操作、填充规则与种子 |
 | 外扩、内缩、区域分裂和端帽 | [轮廓偏移与笔划](https://yszhao91.github.io/rcmg/examples/showcase-polygon-offset.html) | 距离、连接/端帽、轮廓与预算 |
 | 切分与区间截取 | [精确切分](https://yszhao91.github.io/rcmg/examples/showcase-curve-split.html) · [区间截取](https://yszhao91.github.io/rcmg/examples/showcase-curve-trim.html) | 原生参数、曲线族、有理权重与大坐标小特征 |
+| 输出可编辑的 Bezier 偏移段 | [三次偏移拟合](https://yszhao91.github.io/rcmg/examples/showcase-cubic-offset-fit.html) | 原生参数、拟合容差、控制多边形与累计预算 |
 | 曲线偏移和采样误差 | [平面](https://yszhao91.github.io/rcmg/examples/showcase-curve-offset-planar.html) · [空间](https://yszhao91.github.io/rcmg/examples/showcase-curve-offset-spatial.html) · [变距](https://yszhao91.github.io/rcmg/examples/showcase-curve-offset-variable.html) | 控制点、距离、采样策略、容差和预算 |
 | 几何约束如何共同作用 | [矩形约束系统](https://yszhao91.github.io/rcmg/examples/showcase-constraint-system-rectangle.html) | 目标尺寸与初始几何；更多约束见侧栏 |
 | 复制后逐孔布尔与周期曲面 | [三维复制阵列](https://yszhao91.github.io/rcmg/examples/showcase-boolean-copy-array.html) | 数量、间距、尺寸和操作步骤 |
@@ -48,13 +49,13 @@ RCMG 是以 Rust 实现的通用数学与几何内核：同时提供**数据结�
 
 ```toml
 [dependencies]
-rcmg = { git = "https://github.com/yszhao91/rcmg", rev = "b057dc4f34ca73a13ea8a3489c5c72083a37cea4", default-features = false, features = ["algorithm"] }
+rcmg = { git = "https://github.com/yszhao91/rcmg", rev = "66e349d185ef1a448c476db395689fc286afb1da", default-features = false, features = ["algorithm"] }
 ```
 
 也可在自己的 Cargo 项目中直接运行：
 
 ```sh
-cargo add rcmg --git https://github.com/yszhao91/rcmg --rev b057dc4f34ca73a13ea8a3489c5c72083a37cea4 --no-default-features --features algorithm
+cargo add rcmg --git https://github.com/yszhao91/rcmg --rev 66e349d185ef1a448c476db395689fc286afb1da --no-default-features --features algorithm
 ```
 
 将下面完整程序放入 `src/main.rs`，执行 `cargo run`。它计算两条平行线段的最近点与平方距离区间：
@@ -82,7 +83,7 @@ fn main() -> Result<(), String> {
 
 坐标和绝对长度容差须使用同一单位；平方距离使用相应平方单位，角度用弧度。库不猜测米或毫米。泛型接口按原类型使用 `f32`/`f64`；不能据此推断全部 CAD 作者、存储与自动微分链已支持相同精度。
 
-曲线的同一 `ParametricCurve<T>` / `Curve<T>` 支持原生 f32/f64 和前向 AD，含解析 Jet、控制点及返回 `Result` 的固定弧长；共同标量合同由 `rcmg-traits` 管理。CAD 直接投影变量并调用这些 Owner，作者仍为 f32。见[曲线合同与迁移](crates/rcmg-curve/PARAMETRIC_CONTRACT.md)，精确 f64 编辑和分支/全尺度精度另有边界。
+曲线的同一 `ParametricCurve<T>` / `Curve<T>` 支持原生 f32/f64 和前向 AD，含解析 Jet、控制点及返回 `Result` 的固定弧长；共同标量合同由 `rcmg-traits` 管理。CAD 直接投影变量并调用这些 Owner，作者仍为 f32。见[曲线合同与迁移](crates/rcmg-curve/PARAMETRIC_CONTRACT.md)，f64 切分、截取与可编辑偏移沿同一类型实现；偏移的采样误差不是连续区间证书，分支及全尺度精度有明确边界。
 
 提交应用自己的 `Cargo.lock`。与 `xor-render`/`xor-ui` 组合时，所有 `rcmg-*` 使用上游验收过的同一完整 `rev`，避免公共类型身份分裂。根包默认 `full`；按需关系及可选 FFT 见 [Cargo.toml](Cargo.toml)和[接入说明](docs/WEB_AND_RUST_USAGE.md)。
 

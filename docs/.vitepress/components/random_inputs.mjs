@@ -90,6 +90,10 @@ export async function randomInput(id, seed, template, preserveScenario=false) {
     }else{value.subject=paths(value.subject);value.clip=paths(value.clip);value.tolerance_m*=scale;}
     return value;
   }
+  if(id==='cubic-offset-fit'){
+    const scale=real(.8,1.2);value.scale_m*=scale;value.distance_m*=scale;value.tolerance_m*=scale;
+    value.shape_ratio=real(.7,1.4);value.weight=real(.5,3);return value;
+  }
   if(['curve-split','curve-trim'].includes(id)){
     value.first_fraction=real(.1,.45);value.second_fraction=real(.55,.9);value.scale_m*=real(.8,1.2);value.weight=real(.3,4);return value;
   }
