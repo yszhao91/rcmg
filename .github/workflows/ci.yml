@@ -69,7 +69,7 @@ jobs:
           cargo test --locked -p rcmg-collision --lib --test gjk_contract
           cargo clippy --locked -p rcmg-collision --all-targets -- -D warnings
           cargo run --locked -p rcmg --example collision_detection --no-default-features --features algorithm
-          cargo test --locked -p rcmg-stats --lib --test low_discrepancy_contract
+          cargo test --locked -p rcmg-stats --lib --tests
           cargo clippy --locked -p rcmg-stats -p rcmg-game --all-targets -- -D warnings
           cargo check --locked -p rcmg-stats --no-default-features --lib
           cargo test --locked -p rcmg-calculus --features fft --lib --tests

@@ -1,7 +1,7 @@
 {
   "source_state": "committed",
-  "source_commit": "20beb8bc1c71826835598dc69fc8b156c064c166",
-  "base_commit": "20beb8bc1c71826835598dc69fc8b156c064c166",
+  "source_commit": "5c51a41dae9dc0d93d05b247f3f93496f168be1e",
+  "base_commit": "5c51a41dae9dc0d93d05b247f3f93496f168be1e",
   "recipe": {
     "inputs": [
       {
@@ -177,7 +177,7 @@
       {
         "path": "scripts/oss_release/ci.py",
         "kind": "generator",
-        "sha256": "ea39c1a5c6234860e98c4d10d1f90b2f6d73b4276516c916d306627f0cae78e0"
+        "sha256": "62f78823f4a83e62f002385f7c97b7a936c6304c1152b71efa73fd78966cbb75"
       },
       {
         "path": "scripts/oss_release/committed_snapshot.py",
@@ -361,7 +361,7 @@
       "dependency_revisions": {},
       "distribution": "git"
     },
-    "sha256": "8f4381a75bfa904e21657ffe8719a4f196221cd3692c42dcc47b804706d035d4"
+    "sha256": "b31c3e7738204cebc668a19ed4ac588db9d559f1c96c258a2de72a6905147ab3"
   },
   "repository": "rcmg",
   "mode": "release",
@@ -24657,7 +24657,7 @@
     {
       "source": null,
       "path": ".github/workflows/ci.yml",
-      "sha256": "9ceed6b842e8cead60148a961fa8c7faae11751de24cc1a8bf1ea6fc58c3f0c5",
+      "sha256": "721955b1947813ed4a84d07def6d4783bac7bd3c87c8bb563856900886fcc132",
       "transformed": true
     },
     {
