@@ -38,7 +38,7 @@ fn concave_and_holed_faces_extrude_both_directions_with_independent_volume_oracl
             assert!(report.is_valid(), "{:?}", report.issues);
             let mass = report.mass_properties.unwrap();
             near(mass.volume, area * distance.abs());
-            near(mass.centroid[0], 10.0 + distance * 0.5);
+            near(mass.centroid.x, 10.0 + distance * 0.5);
             assert_eq!(result.source.solids.len(), 1);
             assert!(result.source.shells.iter().all(|shell| shell.closed));
             assert!(

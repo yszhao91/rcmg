@@ -1,3 +1,4 @@
+import {checkMeasurements} from './browser_measurement.mjs';
 import {checkSampleEstimates} from './browser_sample_estimates.mjs';
 import {checkFixedQuadrature} from './browser_fixed_quadrature.mjs';
 import {checkDisplacements} from './browser_displacement.mjs';
@@ -50,7 +51,7 @@ await writeFile(resolve(output,'browser_curve_offset.mjs'),await readFile(new UR
 await writeFile(resolve(output,'runner.mjs'),await readFile(fileURLToPath(import.meta.url)));
 await writeFile(resolve(output,'browser_showcase.mjs'),await readFile(new URL('./browser_showcase.mjs',import.meta.url)));
 await writeFile(resolve(output,'browser_geometry.mjs'),await readFile(new URL('./browser_geometry.mjs',import.meta.url)));
-for(const file of ['browser_sample_estimates.mjs','browser_fixed_quadrature.mjs','browser_displacement.mjs','browser_clarity.mjs','browser_select.mjs','browser_interface.mjs','browser_independent.mjs','browser_seam.mjs','browser_hydration.mjs','browser_euler.mjs','browser_adaptive.mjs','browser_sobol.mjs']) await writeFile(resolve(output,file),await readFile(new URL('./'+file,import.meta.url)));
+for(const file of ['browser_measurement.mjs','browser_sample_estimates.mjs','browser_fixed_quadrature.mjs','browser_displacement.mjs','browser_clarity.mjs','browser_select.mjs','browser_interface.mjs','browser_independent.mjs','browser_seam.mjs','browser_hydration.mjs','browser_euler.mjs','browser_adaptive.mjs','browser_sobol.mjs']) await writeFile(resolve(output,file),await readFile(new URL('./'+file,import.meta.url)));
 const directory = args['site-directory'] ? resolve(args['site-directory']) : resolve(here, 'dist');
 await writeFile(resolve(output,'browser_polygon.mjs'),await readFile(new URL('./browser_polygon.mjs',import.meta.url)));
 await writeFile(resolve(output,'browser_offset.mjs'),await readFile(new URL('./browser_offset.mjs',import.meta.url)));
@@ -123,7 +124,8 @@ async function returned(lab) { await page.waitForFunction(id =>
   await page.waitForFunction(id=>['ready','error'].includes(document.querySelector(`[data-lab="${id}"] .rcmg-visual`)?.dataset.previewState),await lab.getAttribute('data-lab'));
   assert.equal(await lab.locator('.rcmg-visual').getAttribute('data-preview-state'),'ready',(await lab.getByRole('alert').allTextContents()).join('; ')); }
 try {
-  if(args.checks==='menu') {await checkExampleMenu({page,url,run,returned,output,catalog,directory});}
+  if(args.checks==='measurements'){await checkMeasurements({page,url,run,returned,pixels,output,catalog});}
+  else if(args.checks==='menu') {await checkExampleMenu({page,url,run,returned,output,catalog,directory});}
   else if(args.checks==='sampling') {await checkSampling({page,url,run,returned,pixels,output,catalog});}
   else if(args.checks==='boolean') {await checkBoolean({page,url,run,returned,pixels,output,catalog});}
   else if(args.checks==='fixed-quadrature') {await checkFixedQuadrature({page,url,run,returned,pixels,output,catalog});}

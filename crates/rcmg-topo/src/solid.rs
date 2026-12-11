@@ -81,96 +81,35 @@ impl Solid {
         true
     }
 
-    /// 计算 Solid 的体积（近似，使用散度定理）
-    pub fn volume(&self, shells: &[Shell], brep: &BRep) -> Result<f32, crate::BRepOperationError> {
-        let mut volume = 0.0;
-
-        // 外壳贡献正体积
-        let shell = shells
-            .get(self.outer_shell)
-            .ok_or(crate::BRepOperationError::ShellNotFound(self.outer_shell))?;
-        volume += shell_signed_volume(shell, brep)?;
-
-        // 内壳贡献负体积
-        for &shell_idx in &self.inner_shells {
-            let shell = shells
-                .get(shell_idx)
-                .ok_or(crate::BRepOperationError::ShellNotFound(shell_idx))?;
-            volume -= shell_signed_volume(shell, brep)?;
-        }
-
-        Ok(volume.abs())
+    /// 对已满足合法嵌套/无自交前置条件的派生闭壳计算质量属性。
+    /// 检查原关联和连通定向，指定内壳反向；不认证空间嵌入或自动修复相交壳。
+    pub fn mass_properties(
+        &self,
+        shells: &[Shell],
+        brep: &BRep,
+    ) -> Result<rcmg_mesh::measurement::BoundaryMassProperties, crate::BRepOperationError> {
+        crate::derived_measurement::mass(self, shells, brep)
     }
-
-    /// 计算 Solid 的表面积
+    /// 体积m³；闭合声明不是闭合证书，坏输入明确拒绝。
+    pub fn volume(&self, shells: &[Shell], brep: &BRep) -> Result<f64, crate::BRepOperationError> {
+        Ok(self.mass_properties(shells, brep)?.volume)
+    }
+    /// 合法实体边界面积m²，含空腔表面。
     pub fn surface_area(
         &self,
         shells: &[Shell],
         brep: &BRep,
-    ) -> Result<f32, crate::BRepOperationError> {
-        let mut area = 0.0;
-
-        // 外壳表面积
-        let shell = shells
-            .get(self.outer_shell)
-            .ok_or(crate::BRepOperationError::ShellNotFound(self.outer_shell))?;
-        area += shell.area(brep)?;
-
-        // 内壳表面积
-        for &shell_idx in &self.inner_shells {
-            let shell = shells
-                .get(shell_idx)
-                .ok_or(crate::BRepOperationError::ShellNotFound(shell_idx))?;
-            area += shell.area(brep)?;
-        }
-
-        Ok(area)
+    ) -> Result<f64, crate::BRepOperationError> {
+        Ok(self.mass_properties(shells, brep)?.surface_area)
     }
-
-    /// 计算 Solid 的质心（近似）
-    pub fn centroid(&self, shells: &[Shell], brep: &BRep) -> XYZ<f32> {
-        if self.outer_shell < shells.len() {
-            shells[self.outer_shell].centroid(brep)
-        } else {
-            XYZ::new(0.0, 0.0, 0.0)
-        }
+    /// 体积质心m，包含空腔的有符号贡献。
+    pub fn centroid(
+        &self,
+        shells: &[Shell],
+        brep: &BRep,
+    ) -> Result<XYZ<f64>, crate::BRepOperationError> {
+        Ok(self.mass_properties(shells, brep)?.centroid)
     }
 }
-
-/// 计算 Shell 的有向体积（使用散度定理）
-fn shell_signed_volume(shell: &Shell, brep: &BRep) -> Result<f32, crate::BRepOperationError> {
-    let mut volume = 0.0;
-
-    for &face_idx in &shell.faces {
-        let face = brep
-            .faces
-            .get(face_idx)
-            .ok_or(crate::BRepOperationError::FaceNotFound(face_idx))?;
-        let vertices: Vec<XYZ<f32>> = brep
-            .boundary_vertices(&face.outer_loop)?
-            .into_iter()
-            .map(|id| brep.vertices[id].position)
-            .collect();
-
-        if vertices.len() < 3 {
-            return Err(crate::BRepOperationError::InvalidBoundary);
-        }
-
-        // 使用扇形三角剖分计算体积贡献
-        let v0 = vertices[0];
-
-        for i in 1..vertices.len() - 1 {
-            let v1 = vertices[i];
-            let v2 = vertices[i + 1];
-
-            // 四面体体积 = (1/6) * dot(v0, cross(v1, v2))
-            let cross = v1.cross(v2);
-            volume += v0.dot(cross) / 6.0;
-        }
-    }
-
-    Ok(volume)
-}
-
 #[cfg(test)]
 mod tests;

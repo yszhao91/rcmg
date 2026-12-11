@@ -54,6 +54,44 @@ assert_eq!(triangles.len(), 1);
 
 [示例目录](https://github.com/yszhao91/rcmg/blob/HEAD/docs/examples/README.md)区分源码、编译、实际运行、交互和公开部署；其 [catalog.json](https://github.com/yszhao91/rcmg/blob/HEAD/docs/examples/catalog.json) 是状态来源。本页不复制完成率或累计测试数量。
 
+## 表面与单位密度测度 / Surface and unit-density properties
+
+`measurement` 是三角边界测度的唯一 Owner；CAD 保留作者闭合校验与曲面离散，
+Topo 将凹面/孔环和无向壳关联投影到本模块，不各自保存扇形面积或惯性近似。
+
+```rust
+use rcmg_core::XYZ;
+use rcmg_mesh::measurement::{measure_triangle_surface, MeshMeasureOptions, MeshMeasureError};
+
+fn main() -> Result<(), MeshMeasureError> {
+
+let vertices = [XYZ::new(0_f64, 0., 0.), XYZ::new(2., 0., 0.), XYZ::new(0., 1., 0.)];
+let surface = measure_triangle_surface(&vertices, &[[0, 1, 2]], MeshMeasureOptions::default())?;
+assert!((surface.area - 1.).abs() < 1e-14);
+assert!((surface.centroid.x - 2./3.).abs() < 1e-14);
+Ok(())
+}
+```
+
+`integrate_triangle_boundary` 返回同一规范 `BoundaryMassProperties`，质心使用 `XYZ<f64>`，
+完整惯性使用 Core 列主序 `Mat3<f64>`。输入 f32 明确提升到 f64 累加，f64 不窄化。
+借用输入、局部锚点/尺度、Core补偿归约；时间 O(V+T)，积分暂存 O(1)，不复制整个网格。
+长度为 L（Xor 为 m），面积 L²、体积 L³、单位密度惯性 L⁵；实际密度另以一致量纲施加。
+
+体积分入口要求调用方已证明闭合、相容绕序、无自交和正确空腔方向；它只检查索引、
+有限性和预算，不自动焊接，也不提供嵌入或精确误差证书。空/退化/数值范围、容量和取消
+分别拒绝，不返回原点或部分属性。`*_with_work` 保留调用方原始错误。
+
+Surface and volume centroids are distinct. The generic tetrahedral moment implementation
+has one Mesh owner; CAD/Topo supply author/topology adapters. Inputs are borrowed; f32 values
+are accumulated in f64 and f64 values are never narrowed. Solid properties assume a valid
+closed oriented embedding. Incidence checks are not a self-intersection or nesting certificate.
+
+两页独立交互示例：
+[面积与面积质心](https://yszhao91.github.io/rcmg/examples/showcase-mesh-surface-properties.html) ·
+[体积与完整惯性](https://yszhao91.github.io/rcmg/examples/showcase-mesh-mass-properties.html)。
+各预设单独导航，可编辑尺寸、孔/空腔、原顶点/索引、种子及预算；实际验收状态以目录为准。
+
 ## 许可
 
 [MIT](https://github.com/yszhao91/rcmg/blob/HEAD/LICENSE-MIT) 或 [Apache-2.0](https://github.com/yszhao91/rcmg/blob/HEAD/LICENSE-APACHE)；第三方资料保留各自声明。

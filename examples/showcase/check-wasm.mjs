@@ -1,3 +1,4 @@
+import {assertMeasurement,measurementCases} from './measurement-oracle.mjs';
 import {assertSampleEstimate,sampleEstimateCases} from './sample-estimate-oracle.mjs';
 import {assertFixedQuadrature} from './fixed-quadrature-oracle.mjs';
 import {assertDisplacement} from './displacement-oracle.mjs';
@@ -45,6 +46,7 @@ for (const entry of selectCases(catalog.examples.filter(entry => entry.runtime?.
     if(['polyline-turns','mesh-displacement'].includes(entry.runtime.case_id))assertDisplacement(actual,input,entry.runtime.case_id);
     if(entry.runtime.case_id==='integration')assertFixedQuadrature(actual,input);
     if(sampleEstimateCases.includes(entry.runtime.case_id))assertSampleEstimate(actual,input,entry.runtime.case_id);
+    if(measurementCases.includes(entry.runtime.case_id))assertMeasurement(actual,input,entry.runtime.case_id);
     if(entry.runtime.case_id==='sample-displacement')assertSampleDisplacement(actual,input);
     if(entry.runtime.case_id.startsWith('curve-offset-'))assertCurveOffset(actual,input,entry.runtime.case_id);
     if(entry.runtime.case_id==='polyline-fillet')assertPolylineFillet(actual,input);

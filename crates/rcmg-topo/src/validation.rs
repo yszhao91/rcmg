@@ -27,6 +27,8 @@ pub enum ValidationError {
     NotClosed(Vec<EdgeIndex>),
     /// 无效的索引引用
     InvalidReference,
+    /// 派生边界Owner的原始引用、环、容量或流形拒绝。
+    Boundary(crate::BRepOperationError),
 }
 
 /// 拓扑验证器
@@ -131,7 +133,9 @@ impl<'a> TopologyValidator<'a> {
 
     /// 检查 Shell 是否闭合
     pub fn is_closed(&self, shell: &Shell) -> Result<(), ValidationError> {
-        let boundary = shell.boundary_edges(self.brep);
+        let boundary = shell
+            .boundary_edges(self.brep)
+            .map_err(ValidationError::Boundary)?;
 
         if !boundary.is_empty() {
             return Err(ValidationError::NotClosed(boundary));

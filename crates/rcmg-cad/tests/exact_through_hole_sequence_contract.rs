@@ -113,7 +113,10 @@ fn perforate(direction: f32) {
         ];
         let center_budget = 130.0 * volume_budget / (expected_volume - volume_budget)
             + 64.0 * f64::from(f32::EPSILON) * 130.0;
-        for (actual, expected) in mass.centroid.into_iter().zip(expected_center) {
+        for (actual, expected) in [mass.centroid.x, mass.centroid.y, mass.centroid.z]
+            .into_iter()
+            .zip(expected_center)
+        {
             assert!((actual - expected).abs() <= center_budget);
         }
         target = result.topology;

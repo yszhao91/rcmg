@@ -5,7 +5,7 @@ mod types;
 mod validation;
 
 pub use integration::compute_exact_mass_properties;
-pub use types::{ExactMassProperties, ExactMassPropertiesError, ExactMassPropertiesOptions};
+pub use types::{ExactMassPropertiesError, ExactMassPropertiesOptions};
 
 #[cfg(test)]
 mod tests;

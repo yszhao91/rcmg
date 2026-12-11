@@ -23,11 +23,21 @@ const controls = [
 // 旧统一输入包含其它案例的字段；条件过滤后的无关字段不能被通用表单重新加入。
 export function conditionalParameter(experiment,key){
  const id=experiment.entry?.runtime?.case_id||experiment.id;
+ if(['mesh-surface-properties','mesh-mass-properties'].includes(id)&&['width_m','height_m','depth_m','shift_m','tilt_degrees','cut_ratio','cavity_offset','shape','max_vertices','max_work','cancel_after'].includes(key))return true;
  if(['sampled-integral','pi-estimate'].includes(id)&&['count','seed','a','b','function','max_samples','cancel_after'].includes(key))return true;
  return /^(constraint-|model-|boolean-exact-)/.test(id)&&controls.some(control=>control.key===key);
 }
 export function inputControls(experiment, input) {
   const id = experiment.entry?.runtime?.case_id || experiment.id;
+  if(['mesh-surface-properties','mesh-mass-properties'].includes(id))return [
+    ...(!Array.isArray(input.vertices_m)?[
+      select('shape','形状 / Shape',id==='mesh-surface-properties'?['u','hole','triangle']:['cube','tetrahedron','cavity','reversed','open']),
+      number('width_m','宽 m / Width',.05,8,.05),number('height_m','高 m / Height',.05,8,.05),
+      ...(id==='mesh-mass-properties'?[number('depth_m','深 m / Depth',.05,8,.05)]:[number('tilt_degrees','平面倾斜 ° / Tilt',-80,80,1)]),
+      number('shift_m','整体平移 m / Translation',-10,10,.1),
+      ...((id==='mesh-surface-properties'&&input.shape!=='triangle')||input.shape==='cavity'?[number('cut_ratio','切除尺寸比例 / Cut ratio',.1,.8,.01)]:[]),
+      ...(input.shape==='cavity'?[number('cavity_offset','空腔位置比例 / Cavity position',.1,.9,.01)]:[])]:[]),
+    ...['max_vertices','max_work','cancel_after'].map(key=>({...number(key,key==='max_vertices'?'顶点预算 / Vertices':key==='max_work'?'累计工作预算 / Work':'取消检查点 / Cancel after',0,key==='max_vertices'?512:1000000,1),advanced:true}))];
   if(['sampled-integral','pi-estimate'].includes(id))return [
     ...(id==='sampled-integral'?[select('function','被积函数 / Function',['square','sin']),number('a','起点 / Start',-8,8,.05),number('b','终点 / End',-8,8,.05)]:[]),
     ...(!Array.isArray(input.samples)?[number('count','样本点数 / Samples',0,1024,1),number('seed','数字移位种子 / Digital shift seed',0,4294967295,1)]:[]),

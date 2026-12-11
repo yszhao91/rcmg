@@ -21,3 +21,14 @@ fn root_facade_exposes_original_graph_and_identity_types() {
         4
     );
 }
+
+#[test]
+fn shared_reduction_facade_exposes_the_owner_state() {
+    use rcmg::core::reduction::{CompensatedSum, mean};
+    let mut sum = CompensatedSum::<f64>::new();
+    for x in [1.0, 2.0, 3.0] {
+        sum.add(x);
+    }
+    assert_eq!(sum.total(), 6.0);
+    assert_eq!(mean([f64::MAX; 3].into_iter()), Ok(f64::MAX));
+}

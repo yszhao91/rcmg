@@ -1328,7 +1328,7 @@
         "default_features": true
       },
       "rust_command": "cargo run --manifest-path Cargo.toml -p rcmg-mesh --example polygon_public_profile",
-      "navigation_group": "planar"
+      "navigation_group": "meshes"
     },
     {
       "id": "subdivision_profile",
@@ -1393,7 +1393,7 @@
         "default_features": true
       },
       "rust_command": "cargo run --manifest-path Cargo.toml -p rcmg-mesh --example subdivision_profile",
-      "navigation_group": "planar"
+      "navigation_group": "meshes"
     },
     {
       "id": "rust_consumer",
@@ -1479,7 +1479,7 @@
       },
       "exported_source": "examples/oss-rcmg-rust/src/lib.rs",
       "rust_command": "cargo run --manifest-path examples/oss-rcmg-rust/Cargo.toml",
-      "navigation_group": "platform"
+      "navigation_group": "meshes"
     },
     {
       "id": "web_segment_pair",
@@ -1701,7 +1701,7 @@
       "capability_ids": [
         "MeshTriangulation"
       ],
-      "navigation_group": "planar"
+      "navigation_group": "meshes"
     },
     {
       "id": "web-transform",
@@ -4191,7 +4191,7 @@
         "geometry/mesh/fn.subdivide_loop_triangles.html",
         "geometry/mesh/subdivision/fn.subdivide_loop_triangles.html"
       ],
-      "navigation_group": "planar",
+      "navigation_group": "meshes",
       "input_scenarios": [
         {
           "id": "one-iteration",
@@ -28783,7 +28783,7 @@
       "structure_ids": [],
       "constraint_variants": [],
       "scenario_group": "mesh-displacement",
-      "navigation_group": "planar",
+      "navigation_group": "meshes",
       "input_scenarios": [
         {
           "id": "1",
@@ -28901,14 +28901,14 @@
           "scope": "两独立页16情形128生成，原Owner/JS/严格TS与参数/作者/预算编辑通过；公开固定CI/Pages另验，非所有统计或正式SDK"
         },
         "pages_online": {
-          "status": "not_verified",
+          "status": "passed",
           "evidence": [
             {
               "root": "rcmg",
               "path": "docs/examples/evidence/monte-carlo-owner-20261211.json"
             }
           ],
-          "scope": "两独立页16情形128生成，原Owner/JS/严格TS与参数/作者/预算编辑通过；公开固定CI/Pages另验，非所有统计或正式SDK"
+          "scope": "固定6f5fe3e4三CI与实际公网16JS/严格TS、点数/种子/作者/预算编辑；1851站点文件及4API同CI、旧Stats重复方法消失；非整个统计或正式SDK"
         }
       },
       "description": "蓝点是实际函数求值；改变样本点数、移位种子和区间，与解析值比较。可编辑自定义点、预算及取消。 / Blue dots are actual evaluations; change samples, shift seed and domain, retaining rejections.",
@@ -29176,14 +29176,14 @@
           "scope": "两独立页16情形128生成，原Owner/JS/严格TS与参数/作者/预算编辑通过；公开固定CI/Pages另验，非所有统计或正式SDK"
         },
         "pages_online": {
-          "status": "not_verified",
+          "status": "passed",
           "evidence": [
             {
               "root": "rcmg",
               "path": "docs/examples/evidence/monte-carlo-owner-20261211.json"
             }
           ],
-          "scope": "两独立页16情形128生成，原Owner/JS/严格TS与参数/作者/预算编辑通过；公开固定CI/Pages另验，非所有统计或正式SDK"
+          "scope": "固定6f5fe3e4三CI与实际公网16JS/严格TS、点数/种子/作者/预算编辑；1851站点文件及4API同CI、旧Stats重复方法消失；非整个统计或正式SDK"
         }
       },
       "description": "蓝点在圆内，橙点在圆外；观察原Stats返回的4倍比例与π差异。支持自定点、预算和取消；确定性采样没有随机置信区间。 / Inspect the original Stats proportion using editable samples, budgets and cancellation.",
@@ -29325,6 +29325,428 @@
         {
           "id": "invalid-point",
           "preset": "点越界 / Invalid point"
+        }
+      ]
+    },
+    {
+      "id": "showcase-mesh-surface-properties",
+      "title": "面积与面积质心",
+      "category": "geometry",
+      "kind": "web_lab",
+      "source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/cases/mesh_measurement.rs"
+      },
+      "source_present": true,
+      "entry_selector": "mesh-surface-properties",
+      "modules": [
+        "rcmg-mesh"
+      ],
+      "support_modules": [
+        "rcmg-core"
+      ],
+      "visual_url": "labs.html#showcase-mesh-surface-properties",
+      "units": "m / m² / m³ / 单位密度惯性m⁵；完整惯性矩阵按行展示。",
+      "web_adaptation": "规范XYZ/Mat3；f64局部尺度积分，非闭合/嵌入或精确误差证书。",
+      "capability_ids": [
+        "MeshProcessing"
+      ],
+      "rust_command": "cargo run --manifest-path examples/showcase/Cargo.toml --bin rcmg-showcase-cli -- mesh-surface-properties '<JSON>'",
+      "title_en": "Surface area and weighted centroid",
+      "binding_source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/runtime.rs"
+      },
+      "navigation_group": "meshes",
+      "description": "绿色十字直接标记Owner返回的质心；改变尺寸、切除比例或位置，比较面积/体积加权结果，展开原始回执查看完整张量。 / Green cross is the returned centroid; edit real inputs and inspect the full tensor.",
+      "runtime": {
+        "kind": "showcase",
+        "case_id": "mesh-surface-properties",
+        "presets": {
+          "凹形 U / Concave U": {
+            "width_m": 4.0,
+            "height_m": 4.0,
+            "shift_m": 0.0,
+            "cut_ratio": 0.5,
+            "max_work": 100000,
+            "cancel_after": 100000,
+            "max_vertices": 512,
+            "vertices_m": null,
+            "triangles": null,
+            "shape": "u",
+            "tilt_degrees": 0.0
+          },
+          "偏心孔 / Off-centre hole": {
+            "width_m": 4.0,
+            "height_m": 4.0,
+            "shift_m": 0.0,
+            "cut_ratio": 0.5,
+            "max_work": 100000,
+            "cancel_after": 100000,
+            "max_vertices": 512,
+            "vertices_m": null,
+            "triangles": null,
+            "shape": "hole",
+            "tilt_degrees": 0.0
+          },
+          "三角面 / Triangle": {
+            "width_m": 4.0,
+            "height_m": 4.0,
+            "shift_m": 0.0,
+            "cut_ratio": 0.5,
+            "max_work": 100000,
+            "cancel_after": 100000,
+            "max_vertices": 512,
+            "vertices_m": null,
+            "triangles": null,
+            "shape": "triangle",
+            "tilt_degrees": 0.0
+          },
+          "倾斜平面 / Tilted plane": {
+            "width_m": 4.0,
+            "height_m": 4.0,
+            "shift_m": 12.0,
+            "cut_ratio": 0.5,
+            "max_work": 100000,
+            "cancel_after": 100000,
+            "max_vertices": 512,
+            "vertices_m": null,
+            "triangles": null,
+            "shape": "hole",
+            "tilt_degrees": 47.0
+          },
+          "越界引用 / Invalid index": {
+            "width_m": 4.0,
+            "height_m": 4.0,
+            "shift_m": 0.0,
+            "cut_ratio": 0.5,
+            "max_work": 100000,
+            "cancel_after": 100000,
+            "max_vertices": 512,
+            "vertices_m": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ]
+            ],
+            "triangles": [
+              [
+                0,
+                1,
+                9
+              ]
+            ],
+            "shape": "u",
+            "tilt_degrees": 0.0
+          },
+          "工作取消 / Cancelled": {
+            "width_m": 4.0,
+            "height_m": 4.0,
+            "shift_m": 0.0,
+            "cut_ratio": 0.5,
+            "max_work": 100000,
+            "cancel_after": 2,
+            "max_vertices": 512,
+            "vertices_m": null,
+            "triangles": null,
+            "shape": "u",
+            "tilt_degrees": 0.0
+          }
+        }
+      },
+      "checks": {
+        "rust_compile": {
+          "status": "passed",
+          "evidence": [
+            "docs/examples/evidence/derived-measurements-20261211.json"
+          ],
+          "scope": "bounded local real native/WASM and Chrome JS/TS; not registry or full-family maturity"
+        },
+        "rust_native": {
+          "status": "passed",
+          "evidence": [
+            "docs/examples/evidence/derived-measurements-20261211.json"
+          ],
+          "scope": "bounded local real native/WASM and Chrome JS/TS; not registry or full-family maturity"
+        },
+        "wasm_compile": {
+          "status": "passed",
+          "evidence": [
+            "docs/examples/evidence/derived-measurements-20261211.json"
+          ],
+          "scope": "bounded local real native/WASM and Chrome JS/TS; not registry or full-family maturity"
+        },
+        "wasm_run": {
+          "status": "passed",
+          "evidence": [
+            "docs/examples/evidence/derived-measurements-20261211.json"
+          ],
+          "scope": "bounded local real native/WASM and Chrome JS/TS; not registry or full-family maturity"
+        },
+        "visual_interaction": {
+          "status": "passed",
+          "evidence": [
+            "docs/examples/evidence/derived-measurements-20261211.json"
+          ],
+          "scope": "bounded local real native/WASM and Chrome JS/TS; not registry or full-family maturity"
+        },
+        "pages_online": {
+          "status": "pending",
+          "evidence": [],
+          "scope": "本次候选，原生/WASM/交互/公开发行尚未签收"
+        }
+      },
+      "kernel_sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-mesh/src/measurement/integration.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-mesh/src/measurement/moments.rs"
+        }
+      ],
+      "rustdoc_paths": [
+        "geometry/mesh/measurement/fn.measure_triangle_surface_with_work.html"
+      ],
+      "input_scenarios": [
+        {
+          "id": "concave",
+          "preset": "凹形 U / Concave U"
+        },
+        {
+          "id": "hole",
+          "preset": "偏心孔 / Off-centre hole"
+        },
+        {
+          "id": "triangle",
+          "preset": "三角面 / Triangle"
+        },
+        {
+          "id": "tilted",
+          "preset": "倾斜平面 / Tilted plane"
+        },
+        {
+          "id": "invalid-index",
+          "preset": "越界引用 / Invalid index"
+        },
+        {
+          "id": "cancelled",
+          "preset": "工作取消 / Cancelled"
+        }
+      ]
+    },
+    {
+      "id": "showcase-mesh-mass-properties",
+      "title": "体积、质心与完整惯性",
+      "category": "geometry",
+      "kind": "web_lab",
+      "source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/cases/mesh_measurement.rs"
+      },
+      "source_present": true,
+      "entry_selector": "mesh-mass-properties",
+      "modules": [
+        "rcmg-mesh"
+      ],
+      "support_modules": [
+        "rcmg-core"
+      ],
+      "visual_url": "labs.html#showcase-mesh-mass-properties",
+      "units": "m / m² / m³ / 单位密度惯性m⁵；完整惯性矩阵按行展示。",
+      "web_adaptation": "规范XYZ/Mat3；f64局部尺度积分，非闭合/嵌入或精确误差证书。",
+      "capability_ids": [
+        "MeshProcessing"
+      ],
+      "rust_command": "cargo run --manifest-path examples/showcase/Cargo.toml --bin rcmg-showcase-cli -- mesh-mass-properties '<JSON>'",
+      "title_en": "Volume, centroid and full inertia tensor",
+      "binding_source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/runtime.rs"
+      },
+      "navigation_group": "meshes",
+      "description": "绿色十字直接标记Owner返回的质心；改变尺寸、切除比例或位置，比较面积/体积加权结果，展开原始回执查看完整张量。 / Green cross is the returned centroid; edit real inputs and inspect the full tensor.",
+      "runtime": {
+        "kind": "showcase",
+        "case_id": "mesh-mass-properties",
+        "presets": {
+          "长方体 / Box": {
+            "width_m": 4.0,
+            "height_m": 4.0,
+            "shift_m": 0.0,
+            "cut_ratio": 0.5,
+            "max_work": 100000,
+            "cancel_after": 100000,
+            "max_vertices": 512,
+            "vertices_m": null,
+            "triangles": null,
+            "shape": "cube",
+            "depth_m": 2.0,
+            "cavity_offset": 0.3
+          },
+          "四面体 / Tetrahedron": {
+            "width_m": 4.0,
+            "height_m": 4.0,
+            "shift_m": 0.0,
+            "cut_ratio": 0.5,
+            "max_work": 100000,
+            "cancel_after": 100000,
+            "max_vertices": 512,
+            "vertices_m": null,
+            "triangles": null,
+            "shape": "tetrahedron",
+            "depth_m": 2.0,
+            "cavity_offset": 0.3
+          },
+          "偏心空腔 / Off-centre cavity": {
+            "width_m": 4.0,
+            "height_m": 4.0,
+            "shift_m": 0.0,
+            "cut_ratio": 0.5,
+            "max_work": 100000,
+            "cancel_after": 100000,
+            "max_vertices": 512,
+            "vertices_m": null,
+            "triangles": null,
+            "shape": "cavity",
+            "depth_m": 2.0,
+            "cavity_offset": 0.3
+          },
+          "反向边界 / Reversed": {
+            "width_m": 4.0,
+            "height_m": 4.0,
+            "shift_m": 0.0,
+            "cut_ratio": 0.5,
+            "max_work": 100000,
+            "cancel_after": 100000,
+            "max_vertices": 512,
+            "vertices_m": null,
+            "triangles": null,
+            "shape": "reversed",
+            "depth_m": 2.0,
+            "cavity_offset": 0.3
+          },
+          "开放边界拒绝 / Open boundary": {
+            "width_m": 4.0,
+            "height_m": 4.0,
+            "shift_m": 0.0,
+            "cut_ratio": 0.5,
+            "max_work": 100000,
+            "cancel_after": 100000,
+            "max_vertices": 512,
+            "vertices_m": null,
+            "triangles": null,
+            "shape": "open",
+            "depth_m": 2.0,
+            "cavity_offset": 0.3
+          },
+          "容量拒绝 / Vertex budget": {
+            "width_m": 4.0,
+            "height_m": 4.0,
+            "shift_m": 0.0,
+            "cut_ratio": 0.5,
+            "max_work": 100000,
+            "cancel_after": 100000,
+            "max_vertices": 2,
+            "vertices_m": null,
+            "triangles": null,
+            "shape": "cube",
+            "depth_m": 2.0,
+            "cavity_offset": 0.3
+          }
+        }
+      },
+      "checks": {
+        "rust_compile": {
+          "status": "passed",
+          "evidence": [
+            "docs/examples/evidence/derived-measurements-20261211.json"
+          ],
+          "scope": "bounded local real native/WASM and Chrome JS/TS; not registry or full-family maturity"
+        },
+        "rust_native": {
+          "status": "passed",
+          "evidence": [
+            "docs/examples/evidence/derived-measurements-20261211.json"
+          ],
+          "scope": "bounded local real native/WASM and Chrome JS/TS; not registry or full-family maturity"
+        },
+        "wasm_compile": {
+          "status": "passed",
+          "evidence": [
+            "docs/examples/evidence/derived-measurements-20261211.json"
+          ],
+          "scope": "bounded local real native/WASM and Chrome JS/TS; not registry or full-family maturity"
+        },
+        "wasm_run": {
+          "status": "passed",
+          "evidence": [
+            "docs/examples/evidence/derived-measurements-20261211.json"
+          ],
+          "scope": "bounded local real native/WASM and Chrome JS/TS; not registry or full-family maturity"
+        },
+        "visual_interaction": {
+          "status": "passed",
+          "evidence": [
+            "docs/examples/evidence/derived-measurements-20261211.json"
+          ],
+          "scope": "bounded local real native/WASM and Chrome JS/TS; not registry or full-family maturity"
+        },
+        "pages_online": {
+          "status": "pending",
+          "evidence": [],
+          "scope": "本次候选，原生/WASM/交互/公开发行尚未签收"
+        }
+      },
+      "kernel_sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-mesh/src/measurement/integration.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-mesh/src/measurement/moments.rs"
+        }
+      ],
+      "rustdoc_paths": [
+        "geometry/mesh/measurement/fn.integrate_triangle_boundary_with_work.html"
+      ],
+      "input_scenarios": [
+        {
+          "id": "box",
+          "preset": "长方体 / Box"
+        },
+        {
+          "id": "tetrahedron",
+          "preset": "四面体 / Tetrahedron"
+        },
+        {
+          "id": "cavity",
+          "preset": "偏心空腔 / Off-centre cavity"
+        },
+        {
+          "id": "reversed",
+          "preset": "反向边界 / Reversed"
+        },
+        {
+          "id": "open",
+          "preset": "开放边界拒绝 / Open boundary"
+        },
+        {
+          "id": "budget",
+          "preset": "容量拒绝 / Vertex budget"
         }
       ]
     }
@@ -29907,6 +30329,13 @@
       "title_en": "Platforms and language interfaces",
       "description": "原生消费者、SIMD 及语言绑定边界。",
       "description_en": "Native consumers, SIMD and language integration boundaries."
+    },
+    {
+      "id": "meshes",
+      "title": "网格与测度",
+      "title_en": "Meshes and measurements",
+      "description": "网格数据、变形与面积/体积测度；独立示例、同一Owner。",
+      "description_en": "Mesh representations, deformation, surface and volume measurements; separate examples using the same Owner."
     }
   ]
 }

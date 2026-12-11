@@ -21,7 +21,7 @@ pub use planar::{
     triangulate_planar_polygon_with_work, triangulate_planar_polygon_with_work_and_boundary,
 };
 use predicates::{map_winding_error, orientation};
-pub use spatial::triangulate_simple_polygon_3d;
+pub use spatial::{triangulate_polygon_3d_with_work, triangulate_simple_polygon_3d};
 pub use types::{PlanarPolygonVertex, PolygonTriangulationError, PolygonTriangulationOptions};
 
 mod provenance;

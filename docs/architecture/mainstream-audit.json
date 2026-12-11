@@ -8,7 +8,7 @@
     "delivery": "每节点分别记录Owner、规范数据、真实消费者、独立oracle、native/WASM、复杂输入/预设/随机种子、复制代码及性能；Git/CI/Pages/注册包分开签收",
     "p0": "产品非预期错误优先；相关P0优先修复，不把无关P0全量清理作为高收益功能的前置",
     "reuse": "优先直接吸收成熟开源实现：固定源码/版本，保规范原类型与唯一Owner，来源许可、退化域、性能差分和同源demo同节点验证。",
-    "next_node": "原八门继续：先封存现有MC归集的公开固定节点，随后派生Shell/Solid测度；f64-Curve-AD-CAD、生产性能、正式绑定和注册包不删减"
+    "next_node": "Seal original Gate2 derived measurement publication, then remaining original API/f64/Curve/AD/CAD gates; do not add algorithm families or shrink eight gates."
   },
   "source_snapshot": "原108项审计基线为Xor97a8506；G09/G10按后续真实源码/节点原件更新，不反写历史基线计数。",
   "source_file_search_count": 11697,
@@ -592,10 +592,10 @@
           "path": "crates/rcmg-calculus/src/integrate/monte_carlo.rs"
         }
       ],
-      "findings": "原自适应/固定规则已有限公开验收，固定成功不提供误差证书；既有采样积分现按Calculus唯一Owner收口，删除隐式LCG和Stats重复正文，原生合同/严格检查通过，MC本节点同源WASM/两独立演示本地通过，公开固定发行待验；生产性能/完整积分框架仍开放。",
-      "implementation_verification": "existing_sampling_owner_local_passed; public_fixed_source_pending; family_still_partial",
+      "findings": "原自适应/固定规则已有限公开验收，固定成功不提供误差证书；既有采样积分现按Calculus唯一Owner收口，删除隐式LCG和Stats重复正文，原生合同/严格检查通过，MC本节点同源WASM/两独立演示本地通过，公开固定6f5fe3e4三CI/Pages有限通过；生产性能/完整积分框架仍开放。",
+      "implementation_verification": "bounded_existing_sampling_public_passed_6f5fe3e4; family_still_partial",
       "native": "423 Core/Calculus/Stats and88 showcase consumers,10 docs passed;3 existing timing probes ignored; strict and Xor all-targets compile passed",
-      "wasm": "149cases392presets1795generated native-WASM; sampled integral and disk estimate16presets/128generated,16 actual JS/strictTS; formal SDK/platform matrix separate",
+      "wasm": "fixed6f5fe3e4149cases392presets1795generated plus2bare inputs; new16presets/128generated and16actualJS/TS, formal SDK/matrix separate",
       "performance": "not_certified_by_presence",
       "demo_ids": [
         "showcase-integration",
@@ -732,10 +732,10 @@
           "path": "crates/rcmg-stats/src/monte_carlo.rs"
         }
       ],
-      "findings": "Normal/Uniform/Poisson与重要性估计仍有独立输入/数值缺口；Sobol/Halton/Hammersley已归集。原圆比例估计现原生f32/f64、XY/预算/取消/Result，积分移至Calculus，原生合同通过但本MC同源WASM/两独立演示本地通过，公开节点待验；不宣称多元统计/估计框架完整。",
-      "implementation_verification": "existing_sampling_owner_local_passed; public_fixed_source_pending; family_still_partial",
+      "findings": "Normal/Uniform/Poisson与重要性估计仍有独立输入/数值缺口；Sobol/Halton/Hammersley已归集。原圆比例估计现原生f32/f64、XY/预算/取消/Result，积分移至Calculus，原生合同通过但本MC同源WASM/两独立演示本地通过，公开6f5fe3e4三CI/Pages有限通过；不宣称多元统计/估计框架完整。",
+      "implementation_verification": "bounded_existing_sampling_public_passed_6f5fe3e4; family_still_partial",
       "native": "423 Core/Calculus/Stats and88 showcase consumers,10 docs passed;3 existing timing probes ignored; strict and Xor all-targets compile passed",
-      "wasm": "149cases392presets1795generated native-WASM; sampled integral and disk estimate16presets/128generated,16 actual JS/strictTS; formal SDK/platform matrix separate",
+      "wasm": "fixed6f5fe3e4149cases392presets1795generated plus2bare inputs; new16presets/128generated and16actualJS/TS, formal SDK/matrix separate",
       "performance": "not_certified_by_presence",
       "demo_ids": [
         "showcase-normal-distribution",
@@ -2846,9 +2846,17 @@
         {
           "root": "rcmg",
           "path": "crates/rcmg-topo/src/face_outer_join/cycles.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-topo/src/derived_measurement.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-mesh/src/measurement/integration.rs"
         }
       ],
-      "findings": "派生BRep的三处假成功已替换为真实有界原子删除/合并，构造和拆边同步关联、外环/孔环；显式错误、完整稠密映射和孔Euler特征。精确作者BRepTopology仍独立，旧Shell/Solid测度精度等未随此完成。",
+      "findings": "派生BRep的三处假成功已替换为真实有界原子删除/合并，构造和拆边同步关联、外环/孔环；显式错误、完整稠密映射和孔Euler特征。精确作者BRepTopology仍独立，Euler节点未签收测度；测度由本次独立节点验证。 派生Shell/Solid测度现直接使用Mesh唯一面积/完整体积矩：凹形、孔、空腔、非对角惯性、非法输入与预算已本地回归；无自交及合法壳嵌套仍为调用方前置条件，不是空间认证。",
       "implementation_verification": "bounded_derived_euler_public_d5b6a0b; three_CI_1460_site_files_4_API_pages_8_browser_JS_TS",
       "native": "358_unit_11_independent_edit_2_owner_16_CAD_1_showcase_consumer; strict_no_default_and_Xor_check",
       "wasm": "128_cases_283_presets_1024_generated_native_wasm_consistent; new_8_browser_JS_TS",
@@ -2880,7 +2888,8 @@
       ],
       "depends_on": [],
       "consumer_boundary": "Xor只作作者/ECS/资源/设备/交互适配，不复制公共内核",
-      "contract_group": "cad-constraints"
+      "contract_group": "cad-constraints",
+      "derived_measurements": "bounded_local_passed; docs/examples/evidence/derived-measurements-20261211.json; public CI/Pages pending"
     },
     {
       "id": "B04",

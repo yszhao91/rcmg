@@ -77,7 +77,7 @@ fn create_outer_and_hole_all_input_windings_share_area_native_pcurves_and_signed
                 );
                 let mass = audit.mass_properties.unwrap();
                 near(mass.volume, 24.);
-                near(mass.centroid[0], 10. + distance * 0.5);
+                near(mass.centroid.x, 10. + distance * 0.5);
                 assert_eq!(source, frozen);
             }
         }

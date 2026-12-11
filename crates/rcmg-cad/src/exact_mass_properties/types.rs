@@ -44,23 +44,6 @@ impl ExactMassPropertiesOptions {
     }
 }
 
-/// 单位密度下的闭合实体质量属性。
-#[derive(Debug, Clone, PartialEq)]
-pub struct ExactMassProperties {
-    /// 输入边界原始绕序产生的有向体积；有效外壳为正，整体反向外壳为负。
-    pub boundary_signed_volume: f64,
-    /// 模型长度单位三次方表示的体积。
-    pub volume: f64,
-    /// 模型坐标中的体积质心。
-    pub centroid: [f64; 3],
-    /// 关于模型原点的单位密度惯性张量，行优先排列。
-    pub inertia_about_origin: [f64; 9],
-    /// 关于实体质心的单位密度惯性张量，行优先排列。
-    pub inertia_about_centroid: [f64; 9],
-    /// 实际参与积分的边界三角形数量。
-    pub triangle_count: usize,
-}
-
 /// B-Rep 质量属性计算失败。
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum ExactMassPropertiesError {
@@ -72,6 +55,8 @@ pub enum ExactMassPropertiesError {
     Tessellation(TessellationError),
     /// 边界积分没有形成有效正体积。
     DegenerateVolume,
+    /// 通用Mesh数值、索引、容量或退化错误，保留Owner原因。
+    Integration(rcmg_mesh::measurement::MeshMeasureError),
 }
 
 impl fmt::Display for ExactMassPropertiesError {
@@ -80,6 +65,7 @@ impl fmt::Display for ExactMassPropertiesError {
             Self::InvalidOptions(message) => write!(formatter, "质量属性参数无效: {message}"),
             Self::NotClosedSolid => formatter.write_str("质量属性要求全部面属于闭合实体壳"),
             Self::Tessellation(error) => write!(formatter, "质量属性边界离散失败: {error:?}"),
+            Self::Integration(e) => write!(formatter, "质量属性积分失败: {e}"),
             Self::DegenerateVolume => formatter.write_str("边界积分没有形成有效正体积"),
         }
     }

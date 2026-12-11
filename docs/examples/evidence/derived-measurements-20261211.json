@@ -1,0 +1,93 @@
+{
+  "status": "bounded_derived_measurement_local_passed",
+  "source_base": "640f92ef51cea307b97a75cd115e659b6c90fd13",
+  "owner": "rcmg-mesh::measurement; Core compensated reduction; Geometry triangle area; Topo/CAD author adapters",
+  "native": {
+    "passed": 2707,
+    "ignored": 6,
+    "suites": 144
+  },
+  "facade": {
+    "passed": 2,
+    "ignored": 0,
+    "suites": 1
+  },
+  "showcase_consumers": {
+    "passed": 91,
+    "ignored": 0,
+    "suites": 32
+  },
+  "host": {
+    "passed": 2,
+    "ignored": 0,
+    "suites": 1
+  },
+  "strict": "five Owner crates and showcase all-targets; no warnings; rustdoc fixed; Core bare no-default passed",
+  "native_wasm": {
+    "cases": 151,
+    "presets": 404,
+    "generated_inputs": 1891,
+    "composition": {
+      "source_reports": [
+        {
+          "file": "base-random-before-variant-expansion.json",
+          "sha256": "08018f4a3c5b81ccdd98869b44ca5842842ca3fbea25b21ca1d8a9c2960459d2"
+        },
+        {
+          "file": "measurement-surface-random.json",
+          "sha256": "970c4908f3314bee78006f7d9072d84480f5bf74e7f1be0d2b3890505899f8be"
+        },
+        {
+          "file": "measurement-solid-random.json",
+          "sha256": "41763c0d31262f8047fb7c83f64404f2c92497972acef9d2d2016db914b1eeea"
+        }
+      ],
+      "unaffected_records_reused": 1795,
+      "replaced_base_measurement_records": 16,
+      "new_measurement_records": 96,
+      "runtime_hashes": {
+        "change": "Only scenario selection expanded for the two measurement cases; unchanged algorithm/input generator/WASM/native CLI",
+        "old_script_sha256": "177cd980bb82154635d6b2e62a5acccc8d19885b548bb2a94a5ab502b35bcbe0",
+        "new_script_sha256": "9630f2dfd1b12ca36ff15fa443dd5061f3f581db469d37c004464a5c7b62bab5",
+        "cli_sha256": "9564cb5e5c0ac56031fcac925f3c6b4b488d43abc959322315aef48e52d0dd96",
+        "wasm_sha256": "09437a3f50e8cc8bb9d2d70d8f3c40c098ccaef06bdc24544223b3be49e337b7"
+      },
+      "Rust_sources_unchanged": true
+    }
+  },
+  "browser": {
+    "pages": 2,
+    "scenarios": 12,
+    "generated": 12,
+    "copied_JS": 12,
+    "copied_strict_TS": 12,
+    "dimension_edits": 2,
+    "author_mesh_edits": 2,
+    "budget_recovery": 2
+  },
+  "menu": {
+    "entries": 171,
+    "routes": 523,
+    "groups": 11,
+    "scenarios": 352
+  },
+  "limitations": [
+    "Surface area centroid is not volume centroid; uniform-density moments use one Mesh Owner and original XYZ/Mat3.",
+    "Caller certifies closed oriented embedded boundary and cavity nesting; winding/incidence is not a self-intersection certificate.",
+    "f32 input is widened to f64; lost author precision is not restored; no exact rounding/error certificate.",
+    "Kernel O(V+T), O(1) scratch; Topo projection/orientation has separate bounded storage/work. No production timing/peak-memory acceptance.",
+    "Showcase JS/TS is not a generic full-library SDK. Registries, final Release, full platform/f64/AD gates remain open.",
+    "Random receipt combines unchanged 149-case records and two expanded 48-input runs from identical frozen binaries; public CI will run the full 1891.",
+    "All 2172 frozen five-Owner/showcase/facade Rust files unchanged. Separate Calculus change is only a rustdoc comment escaping [a,b] and [0,1]; host adds two independent adapter tests."
+  ],
+  "red_inputs": [
+    "original-red.json",
+    "original-inertia-red.json"
+  ],
+  "registries": "not_published_by_this_node",
+  "archive_sha256": "477844c9bfd922c43853789af92c570ead27a776240003a071cc136d36c1c808",
+  "archive_files": 171,
+  "host_strict": "xor-cad --tests -- -D warnings passed",
+  "node_contract_tests": 51,
+  "supplement_archive_sha256": "04e68f900bc086588cf6f12c3eaf23264dc8221598ce92fa2ff61549ce8ccd6c"
+}

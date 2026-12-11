@@ -1,4 +1,3 @@
-
 use super::*;
 use crate::shell::Shell;
 
@@ -103,8 +102,9 @@ fn test_solid_volume() {
     let shells = vec![shell];
 
     let solid = Solid::new(0);
-    let volume = solid.volume(&shells, &brep).unwrap();
-
-    // 体积应该接近 1.0（单位立方体）
-    assert!(volume > 0.0);
+    // 原“两面立方体”输入保留，现作为闭合误判负控；真实六面立方体另有解析回归。
+    assert!(matches!(
+        solid.volume(&shells, &brep),
+        Err(crate::BRepOperationError::NotClosedBoundary)
+    ));
 }

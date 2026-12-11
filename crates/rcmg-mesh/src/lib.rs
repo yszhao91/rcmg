@@ -18,8 +18,10 @@ pub mod constrained;
 pub mod displacement;
 pub mod halfedge;
 pub mod isosurface;
+pub mod measurement;
 pub mod neighborhood;
 pub mod normal;
+pub mod orientation;
 pub mod presentation;
 pub mod primitives;
 pub mod simplification;
@@ -62,7 +64,8 @@ pub use triangulation::{
     PolygonTriangulationOptions, PolygonWorkError, triangulate_planar_polygon,
     triangulate_planar_polygon_with_boundary, triangulate_planar_polygon_with_provenance,
     triangulate_planar_polygon_with_provenance_and_work, triangulate_planar_polygon_with_work,
-    triangulate_planar_polygon_with_work_and_boundary, triangulate_simple_polygon_3d,
+    triangulate_planar_polygon_with_work_and_boundary, triangulate_polygon_3d_with_work,
+    triangulate_simple_polygon_3d,
 };
 
 pub use displacement::{

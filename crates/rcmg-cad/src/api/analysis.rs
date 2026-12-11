@@ -5,7 +5,7 @@ pub mod measurement {
     pub use crate::exact_curve_length::*;
     pub use crate::exact_face_area::*;
     pub use crate::exact_mass_properties::*;
-    pub use crate::measurement::*;
+    pub use rcmg_mesh::measurement::*;
 }
 
 /// 工程图、投影、剖视与标注。

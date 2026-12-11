@@ -2,6 +2,13 @@
 import {constraintObservations} from './constraint_guides.mjs';
 const guide = (question, observe, experiment) => ({ question, observe, experiment });
 const specific = {
+  'mesh-surface-properties':guide('凹口或偏心孔怎样改变面积与质心？ / Area and weighted centroid',
+    '蓝边是材料轮廓，绿色十字是原Mesh核返回的面积质心；不是所有顶点的平均。直接修改宽高和切除比例，观察质心移动。',
+    '六个情形各有独立页面。倾斜仍使用同一三维面积；可展开输入JSON改原顶点/三角索引，高级取消和坏索引保留拒绝。'),
+  'mesh-mass-properties':guide('空腔怎样改变体积、质心和惯性？ / Volume and full inertia',
+    '绿色十字是体积质心。切换偏心空腔并改变其位置，看质心偏向材料更多的一侧；回执提供完整3×3惯性张量。反向边界的有向体积变负，正体积和质量属性保持。',
+    '修改三方向尺寸，或选择四面体作解析对照。开放边界和容量不足明确拒绝；任意作者网格须满足闭合、无自交和正确空腔嵌套前提。单位密度惯性为m⁵，不是已乘实际密度的kg·m²。'),
+
   'sampled-integral':guide('样本怎样变成积分估计？ / Integral from supplied samples',
     '灰线是函数参考，蓝点和竖线显示真实样本高度，绿线是原积分返回值除区间宽度后的平均高度。直接比较原核估计与解析值；改变点数、函数或区间方向。Sobol数字移位是确定性输入，不是独立随机数或误差证书。',
     '样本预设各有独立页面；自定样本在输入JSON中编辑[u,v]数组，积分只使用u。高级预算和取消会明确拒绝，不给成功值；零域不求值。'),

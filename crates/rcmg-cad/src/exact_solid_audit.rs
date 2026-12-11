@@ -9,8 +9,7 @@ use rcmg_topo::{
 };
 
 use crate::exact_mass_properties::{
-    ExactMassProperties, ExactMassPropertiesError, ExactMassPropertiesOptions,
-    compute_exact_mass_properties,
+    ExactMassPropertiesError, ExactMassPropertiesOptions, compute_exact_mass_properties,
 };
 use rcmg_topo::diagnostics::{ExactBRepDiagnostics, diagnose_exact_brep};
 
@@ -102,7 +101,7 @@ pub struct ExactSolidAuditReport {
     /// CAD 层参数曲线、环、边界及实体归属诊断。
     pub diagnostics: Option<ExactBRepDiagnostics>,
     /// 验证成功后的正体积、质心和惯性张量。
-    pub mass_properties: Option<ExactMassProperties>,
+    pub mass_properties: Option<rcmg_mesh::measurement::BoundaryMassProperties>,
     /// 按稳定类型返回的全部阻断问题。
     pub issues: Vec<ExactSolidAuditIssue>,
 }

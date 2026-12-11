@@ -7,6 +7,12 @@ use alloc::vec::Vec;
 pub enum BRepOperationError {
     /// 来源或结果逻辑记录数超出显式上限或usize。
     Budget,
+    /// 派生三角测度Owner明确拒绝，保留数值/索引/容量原因。
+    Measurement(rcmg_mesh::measurement::MeshMeasureError),
+    /// 公共多边形Owner拒绝当前面材料域。
+    Triangulation(rcmg_mesh::PolygonTriangulationError),
+    /// 壳不是连通、闭合、可定向的流形边界。
+    NotClosedBoundary,
     /// 顶点引用越界。
     VertexNotFound(VertexIndex),
     /// 边引用越界。

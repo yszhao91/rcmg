@@ -40,5 +40,6 @@ mod sample_displacement;
 mod sample_geometry;
 mod polyline_turns;
 mod mesh_displacement;
+mod mesh_measurement;
 
 mod sample_estimates;

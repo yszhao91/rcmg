@@ -11,6 +11,7 @@ use super::{boolean_copy_array,boolean_precision};
 use serde_json::Value;
 pub fn run(id: &str, input: &Value) -> Result<Output, String> {
     match id {
+        "mesh-surface-properties" | "mesh-mass-properties" => super::mesh_measurement::run(id,input),
         "polyline-turns" => super::polyline_turns::run(input),
         "mesh-displacement" => super::mesh_displacement::run(input),
         "sample-displacement" => super::sample_displacement::run(input),

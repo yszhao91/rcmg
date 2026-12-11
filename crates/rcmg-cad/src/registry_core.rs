@@ -13,7 +13,6 @@ pub mod features_parametric_extended;
 pub mod fillet;
 pub mod hole;
 pub mod loft;
-pub mod measurement;
 pub mod mesh_blend;
 pub mod mesh_draft;
 pub mod mesh_instance;

@@ -9,6 +9,10 @@ pub use rcmg_traits::{BoundingVolume, Matrix, SquareMatrix, Topology, VectorSpac
 #[doc(inline)]
 pub use rcmg_traits::FloatConstants;
 
+/// Owner的通用范数、补偿归约和在线均值；不再在门面复制实现或状态。
+#[doc(inline)]
+pub use rcmg_core::reduction;
+
 /// 通用图、连通结构和离线区间调度；计算仍由唯一的rcmg-core实现。
 pub mod graph {
     pub use rcmg_core::directed_graph::*;

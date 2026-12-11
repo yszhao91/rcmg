@@ -73,5 +73,112 @@
     "Formal whole-SDK JS/TS bindings, production timing/peak memory, f64-Curve-AD-CAD and registries remain open",
     "Public fixed source/CI/Pages not accepted by local checks"
   ],
-  "archive_sha256": "34951623275472bac85eea6883a95a254eb01395c874bcefc27e4d9fb5bb12f2"
+  "archive_sha256": "34951623275472bac85eea6883a95a254eb01395c874bcefc27e4d9fb5bb12f2",
+  "public_CI_Pages": {
+    "implementation_source": "20beb8bc1c71826835598dc69fc8b156c064c166",
+    "CI_only_repair": "5c51a41dae9dc0d93d05b247f3f93496f168be1e",
+    "initial_public_not_accepted": "eee97fba824f5b8f18bc6c963b526f0bee2449df",
+    "initial_coverage_error": "Stats CI omitted four new contracts; preserved proof failure and reissued all integration tests, no math changes",
+    "unchanged_public_source": {
+      "changed": [
+        ".github/workflows/ci.yml",
+        "SOURCES.json"
+      ],
+      "all_other_source_files_identical": true,
+      "files": 3378
+    },
+    "status": "bounded_existing_monte_carlo_public_passed",
+    "private_source": "5c51a41dae9dc0d93d05b247f3f93496f168be1e",
+    "public_commit": "6f5fe3e47330581a7cec80d510fba7731869389c",
+    "remote_verified": true,
+    "public_tree_files": 3378,
+    "ci": [
+      {
+        "id": 48763304450,
+        "html_url": "https://github.com/yszhao91/rcmg/actions/runs/48763304450",
+        "conclusion": "success"
+      },
+      {
+        "id": 48763304678,
+        "html_url": "https://github.com/yszhao91/rcmg/actions/runs/48763304678",
+        "conclusion": "success"
+      },
+      {
+        "id": 48763304525,
+        "html_url": "https://github.com/yszhao91/rcmg/actions/runs/48763304525",
+        "conclusion": "success"
+      }
+    ],
+    "native_WASM": {
+      "cases": 149,
+      "presets": 392,
+      "generated": 1795,
+      "additional_original_bare_inputs": 2,
+      "new_presets": 16,
+      "new_generated": 128
+    },
+    "browser": {
+      "presets": 16,
+      "generated": 16,
+      "copied_JS": 16,
+      "copied_strict_TS": 16,
+      "point_count_and_seed": true,
+      "budget_recovery": true,
+      "author_points": true,
+      "menu_entries": 169,
+      "menu_routes": 509,
+      "errors": 0,
+      "warnings": 0
+    },
+    "online_files_same_CI": 1851,
+    "api": {
+      "status": "passed",
+      "files": [
+        {
+          "path": "api/rcmg/numerics/calculus/integrate/fn.monte_carlo.html",
+          "bytes": 5158,
+          "sha256": "f1f9c7e9faa9f347c789ae79288225df66a0b8aa1dbfb7a20401bf5f09f0f318",
+          "online_matches_CI": true
+        },
+        {
+          "path": "api/rcmg/numerics/calculus/integrate/fn.monte_carlo_with.html",
+          "bytes": 5403,
+          "sha256": "0ad15773fff6d425eae70c53be1ee9657cb070ad75b512d2ce8aa5f85c6a4c5e",
+          "online_matches_CI": true
+        },
+        {
+          "path": "api/rcmg/numerics/stats/struct.MonteCarlo.html",
+          "bytes": 22848,
+          "sha256": "abc2037df8ed7f2282cffd4313be8b1cbc03dff63bc46a317305693a7ed95069",
+          "online_matches_CI": true
+        },
+        {
+          "path": "api/rcmg/numerics/stats/enum.EstimationError.html",
+          "bytes": 44857,
+          "sha256": "c040fde97e7f568a90ffc5913dadcb53f7f8d6d3156ee061640707109eaffd4e",
+          "online_matches_CI": true
+        }
+      ],
+      "fresh_CI_removed_Algo_API": [],
+      "removed_online_404": [
+        "api/rcmg/algorithmic/generic/offset/index.html",
+        "api/rcmg/algorithmic/generic/fn.offset_curve.html",
+        "api/rcmg/algorithmic/generic/fn.offset_solid.html",
+        "api/rcmg/algorithmic/generic/fn.adaptive_offset_curve.html",
+        "api/rcmg/algorithmic/generic/struct.OffsetCurve.html",
+        "api/rcmg/algorithmic/generic/offset/fn.offset_curve.html",
+        "api/rcmg/algorithmic/generic/offset/fn.offset_solid.html",
+        "api/rcmg/algorithmic/generic/offset/fn.adaptive_offset_curve.html",
+        "api/rcmg/algorithmic/generic/offset/struct.OffsetCurve.html"
+      ]
+    },
+    "libm": "Existing0.2.16 retained by user; Core bare no-default compiled in independent public CI",
+    "archive_sha256": "f6e4f380c54dcf2d7d3c5713378c72956a7e2287e21abf2a50beb05b428a6f6f",
+    "limits": [
+      "Original eight Release gates unchanged; Gate2 derived measurements and remaining API contracts still open",
+      "Four actual compiled facade API pages verified; full per-Owner API documentation remains Gate7 work",
+      "Floating mean and deterministic Sobol input are not an exact or statistical error certificate",
+      "No whole formal JS SDK, production peak-memory/performance or final registry/Release acceptance"
+    ]
+  }
 }

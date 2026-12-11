@@ -25,15 +25,44 @@ pub fn norm<T: FloatScalar>(values: impl Iterator<Item = T> + Clone) -> T {
 
 /// 补偿求和，保留原谱分解的累加次序与舍入合同。
 pub fn sum<T: FloatScalar>(values: impl Iterator<Item = T>) -> T {
-    let mut total = T::zero();
-    let mut correction = T::zero();
+    let mut accumulator = CompensatedSum::new();
     for value in values {
-        let next = value - correction;
-        let updated = total + next;
-        correction = (updated - total) - next;
-        total = updated;
+        accumulator.add(value);
     }
-    total
+    accumulator.total()
+}
+
+/// 原补偿求和的流式状态；多路几何矩积分与迭代器归约共享同一正文。
+/// 不保证正确舍入；非有限值和中间溢出由数值调用方检查。
+#[derive(Clone, Copy, Debug)]
+pub struct CompensatedSum<T> {
+    total: T,
+    correction: T,
+}
+impl<T: FloatScalar> CompensatedSum<T> {
+    /// 创建零状态；累加项须使用同一量纲。
+    pub fn new() -> Self {
+        Self {
+            total: T::ZERO,
+            correction: T::ZERO,
+        }
+    }
+    /// 累加一项，保持原 `sum` 的次序和舍入合同。
+    pub fn add(&mut self, value: T) {
+        let next = value - self.correction;
+        let updated = self.total + next;
+        self.correction = (updated - self.total) - next;
+        self.total = updated;
+    }
+    /// 当前浮点和，不是误差区间。
+    pub fn total(&self) -> T {
+        self.total
+    }
+}
+impl<T: FloatScalar> Default for CompensatedSum<T> {
+    fn default() -> Self {
+        Self::new()
+    }
 }
 
 /// 在线均值的明确失败；不是统计方差或精度证书。

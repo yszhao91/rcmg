@@ -1,4 +1,3 @@
-
 use super::*;
 
 #[test]
@@ -51,7 +50,7 @@ fn test_boundary_edges() {
     let f1 = brep.add_face(vec![e3, e4, e1]);
 
     let shell = Shell::new(vec![f0, f1]);
-    let boundary = shell.boundary_edges(&brep);
+    let boundary = shell.boundary_edges(&brep).unwrap();
 
     // 边界边应该是 e0, e2, e3, e4（不包括共享边 e1）
     assert_eq!(boundary.len(), 4);
@@ -99,7 +98,7 @@ fn test_shell_centroid() {
     let f0 = brep.add_face(vec![e0, e1, e2, e3]);
 
     let shell = Shell::new(vec![f0]);
-    let centroid = shell.centroid(&brep);
+    let centroid = shell.centroid(&brep).unwrap();
 
     // 质心应该在 (0.5, 0.5, 0.0)
     assert!((centroid.x - 0.5).abs() < 0.1);

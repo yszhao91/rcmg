@@ -24,7 +24,7 @@ test('50 种原生约束均有专属观察说明，组合系统不冒充单个�
 test('全部示例按任务唯一归类，分类无空壳，过滤仍保留原归属',()=>{
   const groups=exampleDirectory(catalog),ids=groups.flatMap(g=>g.entries.map(e=>e.id));
   assert.equal(ids.length,catalog.examples.length);assert.equal(new Set(ids).size,ids.length);
-  assert.equal(groups.length,10);
+  assert.equal(groups.length,11);
   const workflows=catalog.examples.filter(e=>e.presentation_tier==='workflow');
   assert.equal(workflows.length,6);assert.equal(new Set(workflows.map(e=>e.showcase_order)).size,6);
   const rect=catalog.examples.find(e=>e.id==='showcase-constraint-system-rectangle');
