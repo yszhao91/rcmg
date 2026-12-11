@@ -10,6 +10,7 @@ use crate::model::Output;
 use serde_json::Value;
 pub fn run(id: &str, input: &Value) -> Result<Output, String> {
     match id {
+        "atan2-differentiation" => super::atan2_differentiation::run(input),
         "topo-manifold-check" => super::topology_validation::run(id, input),
         "topo-winding-check" => super::topology_validation::run(id, input),
         "mesh-surface-properties" => super::mesh_measurement::run(id, input),

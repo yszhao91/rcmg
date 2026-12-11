@@ -21,6 +21,7 @@ RCMG 是以 Rust 实现的通用数学与几何内核：同时提供**数据结�
 | 切分与区间截取 | [精确切分](https://yszhao91.github.io/rcmg/examples/showcase-curve-split.html) · [区间截取](https://yszhao91.github.io/rcmg/examples/showcase-curve-trim.html) | 原生参数、曲线族、有理权重与大坐标小特征 |
 | 输出可编辑的 Bezier 偏移段 | [三次偏移拟合](https://yszhao91.github.io/rcmg/examples/showcase-cubic-offset-fit.html) | 原生参数、拟合容差、控制多边形与累计预算 |
 | 曲线偏移和采样误差 | [平面](https://yszhao91.github.io/rcmg/examples/showcase-curve-offset-planar.html) · [空间](https://yszhao91.github.io/rcmg/examples/showcase-curve-offset-spatial.html) · [变距](https://yszhao91.github.io/rcmg/examples/showcase-curve-offset-variable.html) | 控制点、距离、采样策略、容差和预算 |
+| 极端尺度下方向角的真实导数 | [方向角自动微分](https://yszhao91.github.io/rcmg/examples/showcase-atan2-differentiation.html) | 方向、十进制尺度、求导变量和阶数 |
 | 几何约束如何共同作用 | [矩形约束系统](https://yszhao91.github.io/rcmg/examples/showcase-constraint-system-rectangle.html) | 目标尺寸与初始几何；更多约束见侧栏 |
 | 复制后逐孔布尔与周期曲面 | [三维复制阵列](https://yszhao91.github.io/rcmg/examples/showcase-boolean-copy-array.html) | 数量、间距、尺寸和操作步骤 |
 | 微小交体与数值表示的限制 | [三维布尔精度](https://yszhao91.github.io/rcmg/examples/showcase-boolean-precision.html) | 模型尺度、薄交体与存储精度情形 |
@@ -49,13 +50,13 @@ RCMG 是以 Rust 实现的通用数学与几何内核：同时提供**数据结�
 
 ```toml
 [dependencies]
-rcmg = { git = "https://github.com/yszhao91/rcmg", rev = "66e349d185ef1a448c476db395689fc286afb1da", default-features = false, features = ["algorithm"] }
+rcmg = { git = "https://github.com/yszhao91/rcmg", rev = "8039a08745094ba092e59c4389c3fa418c0fb207", default-features = false, features = ["algorithm"] }
 ```
 
 也可在自己的 Cargo 项目中直接运行：
 
 ```sh
-cargo add rcmg --git https://github.com/yszhao91/rcmg --rev 66e349d185ef1a448c476db395689fc286afb1da --no-default-features --features algorithm
+cargo add rcmg --git https://github.com/yszhao91/rcmg --rev 8039a08745094ba092e59c4389c3fa418c0fb207 --no-default-features --features algorithm
 ```
 
 将下面完整程序放入 `src/main.rs`，执行 `cargo run`。它计算两条平行线段的最近点与平方距离区间：

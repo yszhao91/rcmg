@@ -2,6 +2,12 @@
 use super::{Dual64, SecondOrderDual64};
 use rcmg_traits::DifferentiableScalar;
 
+// atan2对共同正尺度不变；仅选数值缩放，不把max的分支导入解析微分。
+pub(super) fn atan2_scale(y: f64, x: f64) -> f64 {
+    let scale = libm::fabs(y).max(libm::fabs(x));
+    if scale == 0.0 { 1.0 } else { scale }
+}
+
 impl DifferentiableScalar for Dual64 {
     fn has_differentials(&self) -> bool {
         !self.gradient().entries().is_empty()

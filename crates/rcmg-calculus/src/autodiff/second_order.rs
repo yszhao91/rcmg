@@ -107,26 +107,28 @@ impl SecondOrderDual64 {
 
     /// 二参数反正切 `atan2(self, other)`。
     pub fn atan2(self, other: Self) -> Self {
-        let denominator = self.value * self.value + other.value * other.value;
+        let value = libm::atan2(self.value, other.value);
+        let scale = super::scalar::atan2_scale(self.value, other.value);
+        let (y, x) = (self.value / scale, other.value / scale);
+        let dy = self.gradient.divided_by(scale);
+        let dx = other.gradient.divided_by(scale);
+        let hy = self.hessian.divided_by(scale);
+        let hx = other.hessian.divided_by(scale);
+        let denominator = y * y + x * x;
         let denominator_squared = denominator * denominator;
-        let first_self = other.value / denominator;
-        let first_other = -self.value / denominator;
-        let second_self = -2.0 * self.value * other.value / denominator_squared;
-        let second_other = 2.0 * self.value * other.value / denominator_squared;
-        let cross = (self.value * self.value - other.value * other.value) / denominator_squared;
+        let first_self = x / denominator;
+        let first_other = -y / denominator;
+        let second_self = -2.0 * y * x / denominator_squared;
+        let second_other = 2.0 * y * x / denominator_squared;
+        let cross = (y * y - x * x) / denominator_squared;
         let hessian = SparseHessian::binary_chain(
-            (&self.hessian, &self.gradient, first_self, second_self),
-            (&other.hessian, &other.gradient, first_other, second_other),
+            (&hy, &dy, first_self, second_self),
+            (&hx, &dx, first_other, second_other),
             cross,
         );
-        let gradient = SparseGradient::linear_combination(
-            &self.gradient,
-            first_self,
-            &other.gradient,
-            first_other,
-        );
+        let gradient = SparseGradient::linear_combination(&dy, first_self, &dx, first_other);
         Self {
-            value: libm::atan2(self.value, other.value),
+            value,
             gradient,
             hessian,
         }

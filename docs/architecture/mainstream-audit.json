@@ -458,15 +458,16 @@
           "path": "crates/rcmg-calculus/src/autodiff"
         }
       ],
-      "findings": "Dual、Jacobian、Hessian真实存在；可微原语范围与奇点分别检查",
-      "implementation_verification": "source_contract_review_only",
-      "native": "not_rerun_in_this_audit",
-      "wasm": "not_rerun_in_this_audit",
+      "findings": "原Dual/Jacobian/Hessian真实存在；本片修atan2原平方和导致的非零导数假零及组合Hessian范围失败，完整微分先归一化、复用稀疏Vec。五解析合同及505 scoped原生、158例434预设2131种子与四浏览器JS/TS本地通过；独立公开验收接续。并非所有表达式/分支/全f64范围认证。",
+      "implementation_verification": "bounded_atan2_AD_range_local_passed_20261212",
+      "native": "Calulus72、Curve255、CAD共享曲线2、示例2、Constraints143、CAD约束28、Xor作者3共505 scoped通过；不计过滤项，strict与Xor编译通过",
+      "wasm": "158例434预设2131种子Native-WASM，四JS/strict TS和实际变量/尺度/原点恢复本地通过；独立公开验收接续",
       "performance": "not_certified_by_presence",
       "demo_ids": [
-        "showcase-constraint-point-on-curve"
+        "showcase-constraint-point-on-curve",
+        "showcase-atan2-differentiation"
       ],
-      "binding": "not_implied_by_module_or_demo",
+      "binding": "示例JSON/WASM及复制JS/TS不是完整正式SDK；npm/crates.io尚未正式发布",
       "owner_status": "existing_or_proposed_with_existing_capability_family",
       "required_backends": "semantic_capability; alternative paper backends are not all mandatory",
       "acceptance": [
@@ -1486,10 +1487,10 @@
           "path": "crates/rcmg-curve/src/parametric/offset/jet.rs"
         }
       ],
-      "findings": "同一十族原生f32/f64求值/Jet、切分/截取与采样偏移；精确编辑已在公开66e349d1三CI/1980文件签收。本次可编辑Bezier偏移沿同一FloatScalar正文，修小尺度固定阈值和斜空间线XY法向错误；255 Curve、3真实Xor适配、7门面、2示例、157例430预设2099随机及四浏览器JS/TS本地通过，独立公开验收接续。样点误差不是连续证书，全f64 CAD作者和全族精度/性能未关闭",
-      "implementation_verification": "bounded_native_cubic_offset_local_passed_20261212",
+      "findings": "同一十族原生f32/f64求值/Jet、精确切分/截取，以及采样与可编辑Bezier偏移。后者公开8039a087三CI签收，修小尺度阈值/斜空间线XY法向错误，原native域和累计预算保留。样点不是连续证书；完整f64 CAD作者、全族精度及生产峰值/长尾仍未关闭。",
+      "implementation_verification": "bounded_native_cubic_offset_publicly_accepted_20261212",
       "native": "本节点255 Curve、3 Xor适配、7门面及2示例共267个不重复执行项；strict及Curve no-default通过；不计1181过滤项",
-      "wasm": "本节点157例430预设2099生成输入Native-WASM同源；四情形/四JS/严格TS及177入口556路径本地通过；独立公开CI/Pages接续",
+      "wasm": "公开8039a087三CI及157例430预设2099种子通过；四公网JS/严格TS、177入口556路径及1996同CI在线文件通过；不是完整正式SDK",
       "performance": "9个固定WASM JSON边界负载，各31样本/5预热；纯核/生产长尾与峰值未认证",
       "demo_ids": [
         "showcase-parametric-native",

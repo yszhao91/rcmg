@@ -17,7 +17,7 @@ function change(event){
  <div class="parameter-field" :title="control.label">
   <label :for="id">{{shortLabel(control.label)}}</label>
   <select :id="id" v-if="control.type==='select'" :data-parameter="path.length===1?control.key:undefined" :data-input-path="path.join('.')" :value="value" @change="change">
-   <option v-for="option in control.options" :key="option" :value="option">{{options[option]||option}}</option>
+   <option v-for="option in control.options" :key="option" :value="option">{{control.optionLabels?.[option]||options[option]||option}}</option>
   </select>
   <input :id="id" v-else-if="control.type==='checkbox'" type="checkbox" :checked="value" :data-input-path="path.join('.')" @change="change" />
   <template v-else>

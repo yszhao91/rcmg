@@ -34,6 +34,15 @@ impl SparseHessian {
         &self.entries
     }
 
+    // 正常量归一化只移动现有Vec，保规范稀疏身份，不经倒数平方/立方。
+    pub(super) fn divided_by(mut self, denominator: f64) -> Self {
+        for entry in &mut self.entries {
+            entry.derivative /= denominator;
+        }
+        self.entries.retain(|entry| entry.derivative != 0.0);
+        self
+    }
+
     pub(super) fn linear_combination(
         left: &Self,
         left_factor: f64,

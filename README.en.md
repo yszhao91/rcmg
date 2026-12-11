@@ -21,6 +21,7 @@ Use the categorized sidebar on the documentation homepage. Individual algorithms
 | Native curve split and trim | [Split](https://yszhao91.github.io/rcmg/examples/showcase-curve-split.html) · [Trim](https://yszhao91.github.io/rcmg/examples/showcase-curve-trim.html) | Native parameters, family, rational weights and small features at large coordinates |
 | Editable Bezier offset segments | [Cubic offset fitting](https://yszhao91.github.io/rcmg/examples/showcase-cubic-offset-fit.html) | Native intervals, fit tolerance, control polygons and cumulative budgets |
 | Curve offsets and sampling deviation | [Planar](https://yszhao91.github.io/rcmg/examples/showcase-curve-offset-planar.html) · [Spatial](https://yszhao91.github.io/rcmg/examples/showcase-curve-offset-spatial.html) · [Variable distance](https://yszhao91.github.io/rcmg/examples/showcase-curve-offset-variable.html) | Controls, distance, strategy, tolerance and budgets |
+| Angle derivatives at extreme scales | [Angle autodiff](https://yszhao91.github.io/rcmg/examples/showcase-atan2-differentiation.html) | Direction, decimal scale, derivative variables and order |
 | Interacting geometric constraints | [Rectangle constraint system](https://yszhao91.github.io/rcmg/examples/showcase-constraint-system-rectangle.html) | Target dimensions and initial geometry; more constraints in the sidebar |
 | Repeated cuts and periodic surfaces | [3D copy array](https://yszhao91.github.io/rcmg/examples/showcase-boolean-copy-array.html) | Count, spacing, size and operation steps |
 | Thin intersections and representation limits | [3D Boolean precision](https://yszhao91.github.io/rcmg/examples/showcase-boolean-precision.html) | Scale, thin intersections and storage-precision scenarios |
@@ -49,13 +50,13 @@ Requires **Rust 1.94+**. Until crates.io publication, use the public Git source.
 
 ```toml
 [dependencies]
-rcmg = { git = "https://github.com/yszhao91/rcmg", rev = "66e349d185ef1a448c476db395689fc286afb1da", default-features = false, features = ["algorithm"] }
+rcmg = { git = "https://github.com/yszhao91/rcmg", rev = "8039a08745094ba092e59c4389c3fa418c0fb207", default-features = false, features = ["algorithm"] }
 ```
 
 Alternatively, run this inside your Cargo project:
 
 ```sh
-cargo add rcmg --git https://github.com/yszhao91/rcmg --rev 66e349d185ef1a448c476db395689fc286afb1da --no-default-features --features algorithm
+cargo add rcmg --git https://github.com/yszhao91/rcmg --rev 8039a08745094ba092e59c4389c3fa418c0fb207 --no-default-features --features algorithm
 ```
 
 Save this complete program as `src/main.rs` and run `cargo run`. It finds closest points and a squared-distance interval for two parallel segments:

@@ -333,3 +333,6 @@ Rust、WASM/TS和Python映射同一checked入口。索引宽度、数组布局�
 
 
 2026-12-12 原第三门可编辑偏移有限节点：ParametricCurve<T>同一FloatScalar正文保Bezier、native域与累计控制点/Jet预算；修固定世界阈值及斜线XY单位方向。267 scoped Rust/56 Node、157例430预设2099种子与四复制JS/TS本地通过，独立公开验收接续。仍非连续认证、完整f64 CAD作者或正式发行；唯一状态见G04及首个Release八门，不另起后端。
+
+
+2026-12-12 N08有限范围修正：Calculus原atan2完整微分先共同缩放，规范Sparse Vec复用分配；原值/象限保留，不把非零可表示梯度静默置零。五解析合同、505 scoped原生、158例434预设2131种子及四JS/TS本地通过，公开节点接续。原N2 f64交点/重合等证书与首个Release七门仍开放；不新增标量/后端或把样例当完整SDK。

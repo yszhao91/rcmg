@@ -191,13 +191,14 @@
         "path": "crates/rcmg-calculus/src/lib.rs"
       },
       "module_doc": "crates/rcmg-calculus/README.md",
-      "data_structures": "OdeOptions / OdeSample / OdeSolution / OdeEvent / FourierPlan<T> / FftDirection / FourierBudget",
+      "data_structures": "Dual64 / SecondOrderDual64 / SparseGradient / SparseHessian / AutoDiffError / OdeOptions / OdeSample / OdeSolution / OdeEvent / FourierPlan<T> / FftDirection / FourierBudget",
       "algorithm_entrypoints": "finite_difference / integrate / ode / dae / autodiff / fourier (optional fft feature)",
       "example_ids": [
         "showcase-integration",
         "showcase-curve-differentiation",
         "showcase-adaptive-integration",
-        "showcase-sampled-integral"
+        "showcase-sampled-integral",
+        "showcase-atan2-differentiation"
       ],
       "gap": "仅所列入口的有限合同；源码/原生/WASM/网页验收分别记录，不表示该库全部算法已展示。",
       "scope": "代表性公开入口导航，不是逐函数能力认证或完整性声明",
@@ -30791,9 +30792,14 @@
           "scope": "本地同Owner原生、严格检查、同源WASM/可编辑网页和复制JS/TS通过；不代替独立CI/公网/正式包。"
         },
         "pages_online": {
-          "status": "not_verified",
-          "evidence": [],
-          "scope": "本节点候选，Owner、Xor、同源WASM/网页和公开发行分别验收。"
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-native-offset-20261212/publication.json"
+            }
+          ],
+          "scope": "公开8039a087三CI和1996同CI文件、四线上JS/TS与真实参数预算交互通过；不是正式npm/crates.io发行。"
         }
       },
       "description": "灰色原曲线、蓝色采样参考与橙色Bezier逼近；改变距离、形状和容差，直接观察可编辑分段与累计工作量。预算失败保留原始原因。",
@@ -30911,6 +30917,179 @@
         {
           "id": "precision",
           "preset": "大原点小特征 / World precision"
+        }
+      ]
+    },
+    {
+      "id": "showcase-atan2-differentiation",
+      "title": "方向角自动微分：尺度与真实导数",
+      "category": "numerics",
+      "kind": "web_lab",
+      "source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/cases/atan2_differentiation.rs"
+      },
+      "source_present": true,
+      "entry_selector": "atan2-differentiation",
+      "modules": [
+        "rcmg-calculus"
+      ],
+      "support_modules": [
+        "rcmg-core",
+        "rcmg-traits"
+      ],
+      "visual_url": "labs.html#showcase-atan2-differentiation",
+      "checks": {
+        "rust_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-atan2-range-20261212/local.json"
+            }
+          ],
+          "scope": "本地Owner/约束/Xor及同源WASM/真实网页/复制JS-TS通过；独立公开和正式SDK另验。"
+        },
+        "rust_native": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-atan2-range-20261212/local.json"
+            }
+          ],
+          "scope": "本地Owner/约束/Xor及同源WASM/真实网页/复制JS-TS通过；独立公开和正式SDK另验。"
+        },
+        "wasm_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-atan2-range-20261212/local.json"
+            }
+          ],
+          "scope": "本地Owner/约束/Xor及同源WASM/真实网页/复制JS-TS通过；独立公开和正式SDK另验。"
+        },
+        "wasm_run": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-atan2-range-20261212/local.json"
+            }
+          ],
+          "scope": "本地Owner/约束/Xor及同源WASM/真实网页/复制JS-TS通过；独立公开和正式SDK另验。"
+        },
+        "visual_interaction": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-atan2-range-20261212/local.json"
+            }
+          ],
+          "scope": "本地Owner/约束/Xor及同源WASM/真实网页/复制JS-TS通过；独立公开和正式SDK另验。"
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "当前AD范围候选；原生/同源WASM/网页/独立公开节点分别验收。"
+        }
+      },
+      "description": "改变X/Y方向和十进制尺度，观察同一方向角的Jacobian/Hessian。区分对参数求导和对世界坐标求导，非法零点或不可表示导数明确拒绝。",
+      "units": "世界坐标m；系数和10的指数无量纲；角度rad。参数微分为rad/parameter、rad/parameter²；世界微分为rad/m、rad/m²。极端尺度仅为数值压力测试。",
+      "web_adaptation": "视图只显示归一化方向，原世界坐标和各阶导数不缩放伪装。 / Display-only direction normalization.",
+      "capability_ids": [
+        "AutomaticDifferentiation"
+      ],
+      "runtime": {
+        "kind": "showcase",
+        "case_id": "atan2-differentiation",
+        "presets": {
+          "普通尺度 / Unit scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "x_exponent": 0.0,
+            "y_exponent": 0.0,
+            "differentiate": "parameters",
+            "order": "second"
+          },
+          "巨大尺度 / Large scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "x_exponent": 200.0,
+            "y_exponent": 200.0,
+            "differentiate": "parameters",
+            "order": "second"
+          },
+          "微小尺度 / Small scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "x_exponent": -200.0,
+            "y_exponent": -200.0,
+            "differentiate": "parameters",
+            "order": "second"
+          },
+          "轴向尺度悬殊 / Unequal axes": {
+            "x": 1.0,
+            "y": 1.0,
+            "x_exponent": 200.0,
+            "y_exponent": -200.0,
+            "differentiate": "world",
+            "order": "first"
+          }
+        }
+      },
+      "rust_command": "cargo run --manifest-path examples/showcase/Cargo.toml --bin rcmg-showcase-cli -- atan2-differentiation '<JSON>'",
+      "title_en": "Angle autodiff across coordinate scales",
+      "binding_source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/runtime.rs"
+      },
+      "kernel_sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-calculus/src/autodiff/dual.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-calculus/src/autodiff/second_order.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-calculus/src/autodiff/scalar.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-calculus/src/autodiff/gradient.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-calculus/src/autodiff/sparse_hessian.rs"
+        }
+      ],
+      "rustdoc_paths": [
+        "numerics/calculus/struct.Dual64.html",
+        "numerics/calculus/struct.SecondOrderDual64.html",
+        "numerics/calculus/enum.AutoDiffError.html"
+      ],
+      "navigation_group": "numerics",
+      "input_scenarios": [
+        {
+          "id": "unit",
+          "preset": "普通尺度 / Unit scale"
+        },
+        {
+          "id": "large",
+          "preset": "巨大尺度 / Large scale"
+        },
+        {
+          "id": "small",
+          "preset": "微小尺度 / Small scale"
+        },
+        {
+          "id": "anisotropic",
+          "preset": "轴向尺度悬殊 / Unequal axes"
         }
       ]
     }

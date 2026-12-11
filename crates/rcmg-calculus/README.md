@@ -1,6 +1,6 @@
 # rcmg-calculus：微分、积分与有终止报告的动力系统求解
 
-更新：2026-12-11。以下是当前源码入口与合同核对，不是全库完成率。
+更新：2026-12-12。以下是当前源码入口与合同核对，不是全库完成率。
 
 本库有实际有限差分、稀疏前向一/二阶自动微分、积分、RK45 事件定位和 BDF DAE。它不是仅有旧示例中的差分/欧拉框架。
 
@@ -26,7 +26,7 @@
 
 ## Rust、FFI 与 Web
 
-Rust：默认 std。源文件有 no_std 条件声明，但当前依赖含 linalg，不能据此承诺整个 no_std 闭包。FFI/Web：当前 JS 多项式示例来自 scalar，并非积分/ODE 的绑定；这些能力缺浏览器示例不等于未实现。
+Rust：默认 std。源文件有 no_std 条件声明，但当前依赖含 linalg，不能据此承诺整个 no_std 闭包。FFI/Web：正式JS绑定与Showcase JSON接口分别登记。积分、自适应/采样积分及曲线AD已有实际WASM示例；ODE/DAE与FFT尚无专用浏览器示例，不能因此低估其Rust实现，也不能把Showcase当成完整正式SDK。
 
 依赖与 features 以 [Cargo.toml](Cargo.toml) 为准；接入步骤见 [Rust/Web 指南](https://yszhao91.github.io/rcmg/guide.html)。本说明不把版本字段当成 crates.io 已发布证明。
 
@@ -114,3 +114,22 @@ can demonstrate the estimate but provide no automatic confidence interval, indep
 Native and WASM examples are consumers of this same kernel, not the formal whole-library JS SDK.
 [PBRT第四版§2.1](https://pbr-book.org/4ed/Monte_Carlo_Integration/Monte_Carlo_Basics)
 区分样本假设、估计和方差；本节点未复制其源码或新增随机数依赖。
+
+
+## 方向角微分 / Angle differentiation
+
+`Dual64::atan2(y,x)`与`SecondOrderDual64::atan2(y,x)`保原函数的值/象限，在原AD操作数及稀疏导数上作共同正尺度归一化，避免直接坐标平方/四次方造成可表示导数被误算为零或非有限。内部消费已有梯度/Hessian Vec逐项除数，复用分配，不先构造可能溢出的倒数。checked求值对零点或不可表示导数继续显式拒绝。
+
+```rust
+use rcmg_calculus::{SecondOrderDual64, evaluate_value_jacobian_hessians};
+let result = evaluate_value_jacobian_hessians(&[1.0, 1.0], |p| {
+    let scale = SecondOrderDual64::constant(1e200);
+    vec![(p[0].clone() * scale.clone()).atan2(p[1].clone() * scale)]
+}).expect("valid representable angle derivatives");
+let gradient = result.jacobian.to_dense().unwrap();
+assert!((gradient[(0, 0)] - 0.5).abs() < 1e-14);
+```
+
+The same forward AD owners preserve representable angle gradients and composed Hessians across the tested scales. Derivatives with respect to dimensionless parameters differ in units from derivatives with respect to world coordinates. Undefined origins, branch differentiability and arbitrary-expression/all-range certification are not silently accepted.
+
+原生解析合同见[atan2范围测试](tests/atan2_range_contract.rs)；独立[可调尺度演示](https://yszhao91.github.io/rcmg/examples/showcase-atan2-differentiation.html)的原生、WASM与公开状态按示例目录分别验收。只引用CppAD stable-2025的数学合同/测试方向，不复制第三方正文或新增运行时依赖。

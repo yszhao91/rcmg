@@ -111,6 +111,7 @@ export function inputControls(experiment, input) {
     number('tolerance_m','焊接容差 m / Weld tolerance',1e-14,.001,1e-9),
     number('max_work','工作预算 / Work budget',1,10000000,1),
   ];
+  if(id==='atan2-differentiation')return [number('x','X系数 / X coefficient',-4,4,.05),number('y','Y系数 / Y coefficient',-4,4,.05),number('x_exponent','X尺度 10^n / X exponent',-200,200,1),number('y_exponent','Y尺度 10^n / Y exponent',-200,200,1),{...select('differentiate','求导变量 / Differentiate',['parameters','world']),optionLabels:{parameters:'无量纲参数 / Parameters',world:'世界坐标 m / World'}},{...select('order','微分阶数 / Order',['first','second']),optionLabels:{first:'一阶 / First',second:'二阶 / Second'}}];
   if(id==='cubic-offset-fit')return [
     select('family','曲线族 / Curve',['line','sloped-line','circle','circular-arc','parabola','hyperbola','rational-quadratic','ellipse','elliptic-arc','bezier','bspline']),
     number('distance_m','左向偏移 m / Distance',-1e4,1e4,.01),

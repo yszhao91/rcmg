@@ -61,12 +61,16 @@ impl SparseGradient {
 
     // 从a=q*b微分：q'=(a'-q*b')/b。先抵消再逐项除，不能构造b²或1/b。
     pub(super) fn quotient(left: &Self, right: &Self, value: f64, denominator: f64) -> Self {
-        let mut result = Self::linear_combination(left, 1.0, right, -value);
-        for entry in &mut result.entries {
+        Self::linear_combination(left, 1.0, right, -value).divided_by(denominator)
+    }
+
+    // 消费已有条目逐项除数，复用分配；不能先形成可能溢出的倒数。
+    pub(super) fn divided_by(mut self, denominator: f64) -> Self {
+        for entry in &mut self.entries {
             entry.derivative /= denominator;
         }
-        result.entries.retain(|entry| entry.derivative != 0.0);
-        result
+        self.entries.retain(|entry| entry.derivative != 0.0);
+        self
     }
 
     pub(super) fn linear_combination(

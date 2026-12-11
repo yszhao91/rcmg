@@ -141,17 +141,16 @@ impl Dual64 {
 
     /// 二参数反正切 `atan2(self, other)`。
     pub fn atan2(self, other: Self) -> Self {
-        let denominator = self.value * self.value + other.value * other.value;
-        let gradient = SparseGradient::linear_combination(
-            &self.gradient,
-            other.value / denominator,
-            &other.gradient,
-            -self.value / denominator,
-        );
-        Self {
-            value: libm::atan2(self.value, other.value),
-            gradient,
-        }
+        let value = libm::atan2(self.value, other.value);
+        let scale = super::scalar::atan2_scale(self.value, other.value);
+        let (y, x) = (self.value / scale, other.value / scale);
+        // 先缩放完整梯度，不能先将角度偏导缩成零再乘上游大导数。
+        let dy = self.gradient.divided_by(scale);
+        let dx = other.gradient.divided_by(scale);
+        let denominator = y * y + x * x;
+        let gradient =
+            SparseGradient::linear_combination(&dy, x / denominator, &dx, -y / denominator);
+        Self { value, gradient }
     }
 }
 

@@ -1,6 +1,7 @@
 //! 每个例子只构造输入、调用原库和整理回执。
 mod adaptive_integration;
 mod analytic_precision;
+mod atan2_differentiation;
 mod boolean_copy_array;
 mod boolean_details;
 mod boolean_precision;
