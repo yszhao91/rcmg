@@ -1,0 +1,33 @@
+// Curve示例只生成调试输入；沿同一SHA256种子池借用抽样，不实现数学内核。
+export function randomCurveInput(id,value,{real,integer,preserveScenario}){
+  if(id==='curve-coincidence-proof'){
+    const a=integer(0,4)/16,b=integer(10,16)/16;value.scale_m=integer(2,16);value.origin_m=real(-2,2);
+    if(value.kind==='rounded-alias'){value.origin_m=1e16;value.scale_m=4*integer(1,4);value.first_fraction=Number.MIN_VALUE;value.last_fraction=b;value.other_first_fraction=1;value.other_last_fraction=1-b;}
+    else{value.first_fraction=a;value.last_fraction=b;value.other_first_fraction=value.kind==='reverse-line'?1-a:a;value.other_last_fraction=value.kind==='reverse-line'?1-b:b;}
+    if(value.kind==='different-nurbs')value.second_bend=real(1.2,1.8);value.display_separation=real(.15,.6);return value;
+  }
+  if(id==='curve-planar-degeneracy'){
+    value.scale_exponent=integer(-150,150);value.tolerance_ratio=value.kind==='line'?real(.15,1.8):real(.1,.4);
+    if(value.kind==='held-arc'){value.first_fraction=0;value.last_fraction=Number.EPSILON*real(.1,.8);}
+    else{value.first_fraction=integer(0,3)/16;value.last_fraction=integer(12,16)/16;}
+    return value;
+  }
+  if(id==='atan2-differentiation'){value.x=real(.5,3)*(integer(0,1)?1:-1);value.y=real(.5,3)*(integer(0,1)?1:-1);return value;}
+  if(id==='cubic-offset-fit'){
+    const scale=real(.8,1.2);value.scale_m*=scale;value.distance_m*=scale;value.tolerance_m*=scale;
+    value.shape_ratio=real(.7,1.4);value.weight=real(.5,3);return value;
+  }
+  if(['curve-split','curve-trim'].includes(id)){
+    value.first_fraction=real(.1,.45);value.second_fraction=real(.55,.9);value.scale_m*=real(.8,1.2);value.weight=real(.3,4);return value;
+  }
+  if(id==='curve-differentiation'||(preserveScenario&&id==='parametric-native')){
+    value.scale_m*=real(.8,1.2);if(value.fraction!==0&&value.fraction!==1)value.fraction=real(.05,.95);
+    return value;
+  }
+
+  if(id==='curve-plane-search'){
+    value.scale_exponent=integer(-30,30);value.normal_exponent=integer(-30,30);
+    value.plane_height_ratio=value.family==='tangent'?0:real(-.4,.3);value.tolerance_ratio=10**integer(-8,-5);return value;
+  }
+  return null;
+}

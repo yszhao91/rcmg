@@ -281,8 +281,8 @@
         "path": "crates/rcmg-curve/src/lib.rs"
       },
       "module_doc": "crates/rcmg-curve/README.md",
-      "data_structures": "ParametricCurve<T=f32> / CurveJet<T> / CurveControl / CurveEditError / ClosedCurveSegment / CubicBezier / QuadraticBezier / BSpline / NurbsCurve / CircleArc / PolylinePath<'a,T> / PolylineSample<T> / OffsetCurve<T> / OffsetDirection<T> / OffsetSampling<T> / OffsetOptions<T> / OffsetError / CurveOffsetApproximation<T> / CubicOffsetOptions<T>",
-      "algorithm_entrypoints": "原生参数求值、微分、fitting / intersection / offset / fillet_polyline / sample_offset_curve / displace_polyline_turns / split_at / segment_between / split_closed_at / offset_2d_with",
+      "data_structures": "ParametricCurve<T=f32> / CurveJet<T> / CurveControl / CurveEditError / ClosedCurveSegment / CubicBezier / QuadraticBezier / BSpline / NurbsCurve / CircleArc / PolylinePath<'a,T> / PolylineSample<T> / OffsetCurve<T> / OffsetDirection<T> / OffsetSampling<T> / OffsetOptions<T> / OffsetError / CurveOffsetApproximation<T> / CubicOffsetOptions<T> / CurveIntersectionOptions<T,N=2> / CurveIntersectionReport<T,N=2> / UnresolvedCurveRegion<T,N=2>",
+      "algorithm_entrypoints": "原生参数求值、微分、fitting / intersection / offset / fillet_polyline / sample_offset_curve / displace_polyline_turns / split_at / segment_between / split_closed_at / offset_2d_with / curve_plane_intersection_with_options",
       "example_ids": [
         "web-bezier",
         "showcase-polyline-stationing",
@@ -299,7 +299,8 @@
         "showcase-curve-trim",
         "showcase-cubic-offset-fit",
         "showcase-curve-coincidence-proof",
-        "showcase-curve-planar-degeneracy"
+        "showcase-curve-planar-degeneracy",
+        "showcase-curve-plane-search"
       ],
       "gap": "仅所列入口的有限合同；源码/原生/WASM/网页验收分别记录，不表示该库全部算法已展示。",
       "scope": "代表性公开入口导航，不是逐函数能力认证或完整性声明"
@@ -31434,6 +31435,218 @@
         {
           "id": "held",
           "preset": "显式弧端点平台 / Held arc endpoint"
+        }
+      ]
+    },
+    {
+      "id": "showcase-curve-plane-search",
+      "title": "曲线与平面求交",
+      "category": "geometry",
+      "kind": "web_lab",
+      "source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/cases/curve_plane.rs"
+      },
+      "source_present": true,
+      "entry_selector": "curve-plane-search",
+      "modules": [
+        "rcmg-curve"
+      ],
+      "support_modules": [
+        "rcmg-core",
+        "rcmg-geometry",
+        "rcmg-scalar"
+      ],
+      "visual_url": "labs.html#showcase-curve-plane-search",
+      "checks": {
+        "rust_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-plane-search-20261212/local.json"
+            }
+          ],
+          "scope": "本地275 scoped、161例447预设、2195已通过旧输入+修正后40新输入显式分段验证；五网页JS/TS/真实修改及181/577菜单通过。独立公开CI必须全量重跑，非完整SDK或性能认证。"
+        },
+        "rust_native": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-plane-search-20261212/local.json"
+            }
+          ],
+          "scope": "本地275 scoped、161例447预设、2195已通过旧输入+修正后40新输入显式分段验证；五网页JS/TS/真实修改及181/577菜单通过。独立公开CI必须全量重跑，非完整SDK或性能认证。"
+        },
+        "wasm_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-plane-search-20261212/local.json"
+            }
+          ],
+          "scope": "本地275 scoped、161例447预设、2195已通过旧输入+修正后40新输入显式分段验证；五网页JS/TS/真实修改及181/577菜单通过。独立公开CI必须全量重跑，非完整SDK或性能认证。"
+        },
+        "wasm_run": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-plane-search-20261212/local.json"
+            }
+          ],
+          "scope": "本地275 scoped、161例447预设、2195已通过旧输入+修正后40新输入显式分段验证；五网页JS/TS/真实修改及181/577菜单通过。独立公开CI必须全量重跑，非完整SDK或性能认证。"
+        },
+        "visual_interaction": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-plane-search-20261212/local.json"
+            }
+          ],
+          "scope": "本地275 scoped、161例447预设、2195已通过旧输入+修正后40新输入显式分段验证；五网页JS/TS/真实修改及181/577菜单通过。独立公开CI必须全量重跑，非完整SDK或性能认证。"
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "当前候选：原生/WASM/真实网页及独立公开分别验收，不继承旧曲线证书结果。"
+        }
+      },
+      "description": "同侧端点也可能有两个穿越；灰为曲线，蓝为平面截线，橙为候选，红为未完成域。保留原native参数和明确覆盖状态。",
+      "units": "坐标/几何容差m，native参数阈值按原曲线域；法向尺度/绘图归一化无量纲。",
+      "web_adaptation": "显示坐标除以名义m尺度，原始回执保留所有m值/native区间；红线仅最多64域，其余原始区间仍保留。",
+      "capability_ids": [
+        "Curves"
+      ],
+      "runtime": {
+        "kind": "showcase",
+        "case_id": "curve-plane-search",
+        "presets": {
+          "同侧两穿越 / Two crossings": {
+            "family": "bezier",
+            "scale_exponent": 0,
+            "plane_height_ratio": 0,
+            "tolerance_ratio": 1e-06,
+            "parameter_resolution": 0,
+            "normal_exponent": 0,
+            "maximum_regions": 4096,
+            "maximum_depth": 64,
+            "maximum_iterations": 32,
+            "segments": 64,
+            "provide_bounds": true
+          },
+          "原生NURBS / Native domain": {
+            "family": "nurbs",
+            "scale_exponent": 0,
+            "plane_height_ratio": 0,
+            "tolerance_ratio": 1e-06,
+            "parameter_resolution": 0,
+            "normal_exponent": 0,
+            "maximum_regions": 4096,
+            "maximum_depth": 64,
+            "maximum_iterations": 32,
+            "segments": 64,
+            "provide_bounds": true
+          },
+          "相切 / Tangency": {
+            "family": "tangent",
+            "scale_exponent": 0,
+            "plane_height_ratio": 0,
+            "tolerance_ratio": 1e-06,
+            "parameter_resolution": 0,
+            "normal_exponent": 0,
+            "maximum_regions": 4096,
+            "maximum_depth": 64,
+            "maximum_iterations": 32,
+            "segments": 64,
+            "provide_bounds": true
+          },
+          "区域预算耗尽 / Region budget": {
+            "family": "bezier",
+            "scale_exponent": 0,
+            "plane_height_ratio": 0,
+            "tolerance_ratio": 1e-06,
+            "parameter_resolution": 0,
+            "normal_exponent": 0,
+            "maximum_regions": 1,
+            "maximum_depth": 64,
+            "maximum_iterations": 32,
+            "segments": 64,
+            "provide_bounds": true
+          },
+          "没有保守界 / Missing bounds": {
+            "family": "bezier",
+            "scale_exponent": 0,
+            "plane_height_ratio": 0,
+            "tolerance_ratio": 1e-06,
+            "parameter_resolution": 0,
+            "normal_exponent": 0,
+            "maximum_regions": 4096,
+            "maximum_depth": 64,
+            "maximum_iterations": 32,
+            "segments": 64,
+            "provide_bounds": false
+          }
+        }
+      },
+      "rust_command": "cargo run --manifest-path examples/showcase/Cargo.toml --bin rcmg-showcase-cli -- curve-plane-search '<JSON>'",
+      "title_en": "Curve–plane intersection",
+      "binding_source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/runtime.rs"
+      },
+      "kernel_sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-curve/src/intersection/plane.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-curve/src/intersection/plane/evaluation.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-curve/src/intersection/plane/refinement.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-curve/src/intersection/types.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-curve/src/intersection/bounds.rs"
+        }
+      ],
+      "rustdoc_paths": [
+        "geometry/curve/fn.curve_plane_intersection.html",
+        "geometry/curve/fn.curve_plane_intersection_with_options.html",
+        "geometry/curve/struct.CurveIntersectionReport.html",
+        "geometry/curve/struct.CurveIntersectionOptions.html"
+      ],
+      "navigation_group": "curves",
+      "input_scenarios": [
+        {
+          "id": "crossings",
+          "preset": "同侧两穿越 / Two crossings"
+        },
+        {
+          "id": "native",
+          "preset": "原生NURBS / Native domain"
+        },
+        {
+          "id": "tangent",
+          "preset": "相切 / Tangency"
+        },
+        {
+          "id": "budget",
+          "preset": "区域预算耗尽 / Region budget"
+        },
+        {
+          "id": "bounds",
+          "preset": "没有保守界 / Missing bounds"
         }
       ]
     }

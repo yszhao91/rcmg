@@ -183,3 +183,28 @@ This is vertex displacement rather than a cleaned equidistant contour or continu
 
 *Native ranges and meter tolerances are explicit. Unknown is not false; rounded
 endpoint equality is not identity. Full-interval bounds are not sampled tests.*
+
+### 曲线与平面 / Curve–plane search
+
+```rust
+use rcmg_core::XYZ;
+use rcmg_curve::{ParametricCurve,curve_plane_intersection,CurveIntersectionError};
+use rcmg_geometry::Plane;
+fn main()->Result<(),CurveIntersectionError>{
+    let curve=ParametricCurve::<f64>::Line{start:XYZ::new(0.,-1.,0.),end:XYZ::new(1.,1.,0.)};
+    let report=curve_plane_intersection(&curve,&Plane::xz(),1e-6)?;
+    assert!(report.is_complete_within_tolerance());
+    assert_eq!(report.intersections.len(),1);
+    Ok(())
+}
+```
+
+原 `Plane<T>` 数据与 `Curve<T>` 直接消费，不建立第二平面类型。坐标/几何容差为 m；
+参数阈值沿曲线 native 域。返回同一 `CurveIntersectionReport<T,1>`；曲线对默认域数2。
+未知域在 `region.ranges` 内，预算耗尽不是无交。点是平面残差复验的候选；完整只表示
+空间容差覆盖，不认证互异根数、相切阶数或重合区间拓扑。
+
+*The plane API now returns a checked shared report instead of a failure-ambiguous Vec.
+Conservative whole-interval bounds control exclusion. Same-side endpoints do not prove
+separation. Unknown native ranges remain explicit. This is tolerance coverage, not a
+certificate of multiplicity or overlap topology; native f32/f64 share the same kernel.*

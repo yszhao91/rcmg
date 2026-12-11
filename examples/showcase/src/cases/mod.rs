@@ -11,6 +11,7 @@ mod curve_coincidence;
 mod curve_degeneracy;
 mod curve_differentiation;
 mod curve_edit;
+mod curve_plane;
 mod direct_owners;
 mod domains;
 mod exact_boolean;

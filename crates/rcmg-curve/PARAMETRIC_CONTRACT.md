@@ -163,3 +163,27 @@ continuous certificate, and the source author remains unchanged.*
 is not false. Exact parameter correspondence is distinct from rounded world-point
 aliasing; an XY-constant curve can still have nonzero 3D length. Outward bounds
 remain unresolved at uncertain thresholds. No sampled display is used as a proof.*
+
+## 一般平面求交 / Curve–plane search
+
+`curve_plane_intersection(&dyn Curve<T>, &Plane<T>, tolerance_m)` 及 with_options
+借用原 Curve/Geometry 数据，返回原共同 `CurveIntersectionReport<T,1>`。`N=1` 仅有
+曲线 native 参数；曲线对报告默认 `N=2`。未解决域统一用 `ranges`，没有平面伪参数。
+同侧端点不能排除整段；仅整个原生区间的保守界经 Scalar 向外平面投影可排除。
+
+提供者须保曲线数据合法及求值确定。平面原点有限 m，法向有限非零无量纲；不改原平面
+系数，以最大分量的向外区间缩放。候选的 `abs(dot/max_component)<=tolerance_m` 是
+垂直残差满足请求的充分条件，不能拿法向缩放偷偷改变距离单位。类型由局部切向估计。
+同号近零不是额外交点；明确异号括区或逐点向外投影不能排除零时才提出残差合格候选。
+相切根已存在的 native 子域继续查界，不重复发布端点附近的同号样点。
+
+有限总区域/深度/每域候选迭代与各 native 参数阈值沿原 Options；无保守界、到预算或
+不可再分都返回原区间及原因。区间只被保守排除或由已发布点在空间容差内覆盖时才关闭。
+它不声明精确互异根计数、重根阶、相切/重合拓扑，亦不把 AD 当前值当作区间证书。
+ParametricCurve 的 Line/Bezier 与 NurbsCurve 已有原界；其它可求值表示缺界时仍合法，
+报告保持未知。旧二维 Vec 候选及完整空间自交仍为独立合同，不能拿本结果冒充拓扑认证。
+
+*The same bounded search supports native f32/f64. Endpoint signs alone never exclude
+a region. Whole-curve bounds, checked residual candidates and unresolved domains have
+different meanings. Exhaustion is not disjointness; tolerance coverage is not exact
+root counting, multiplicity or overlap certification.*

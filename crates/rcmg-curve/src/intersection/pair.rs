@@ -110,7 +110,7 @@ pub(super) fn search_ranges<T: FloatScalar + Into<f64>>(
             options.maximum_iterations,
         )? {
             // 去重也使用同一覆盖判据；不能删掉提供了独立空间覆盖的候选。
-            let point_bounds = (widen(hit.point), widen(hit.point));
+            let point_bounds = bounds::point(hit.point);
             let existing = report
                 .intersections
                 .iter()
@@ -156,18 +156,13 @@ pub(super) fn search_ranges<T: FloatScalar + Into<f64>>(
     Ok(report)
 }
 
-fn widen<T: FloatScalar + Into<f64>>(point: rcmg_core::XYZ<T>) -> rcmg_core::XYZ<f64> {
-    rcmg_core::XYZ::new(point.x.into(), point.y.into(), point.z.into())
-}
-
 fn unresolved<T: FloatScalar>(
     report: &mut CurveIntersectionReport<T>,
     region: Region<T>,
     reason: UnresolvedReason,
 ) {
     report.unresolved.push(UnresolvedCurveRegion {
-        first: region.ranges[0],
-        second: region.ranges[1],
+        ranges: region.ranges,
         reason,
     });
 }

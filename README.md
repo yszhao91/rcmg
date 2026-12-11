@@ -21,6 +21,7 @@ RCMG 是以 Rust 实现的通用数学与几何内核：同时提供**数据结�
 | 切分与区间截取 | [精确切分](https://yszhao91.github.io/rcmg/examples/showcase-curve-split.html) · [区间截取](https://yszhao91.github.io/rcmg/examples/showcase-curve-trim.html) | 原生参数、曲线族、有理权重与大坐标小特征 |
 | 输出可编辑的 Bezier 偏移段 | [三次偏移拟合](https://yszhao91.github.io/rcmg/examples/showcase-cubic-offset-fit.html) | 原生参数、拟合容差、控制多边形与累计预算 |
 | 曲线偏移和采样误差 | [平面](https://yszhao91.github.io/rcmg/examples/showcase-curve-offset-planar.html) · [空间](https://yszhao91.github.io/rcmg/examples/showcase-curve-offset-spatial.html) · [变距](https://yszhao91.github.io/rcmg/examples/showcase-curve-offset-variable.html) | 控制点、距离、采样策略、容差和预算 |
+| 曲线穿越、相切与搜索是否完成 | [曲线—平面求交](https://yszhao91.github.io/rcmg/examples/showcase-curve-plane-search.html) | 平面高度、曲线族、容差与区域预算 |
 | 区间同一性与完整 XY 退化 | [重合证明](https://yszhao91.github.io/rcmg/examples/showcase-curve-coincidence-proof.html) · [XY 退化](https://yszhao91.github.io/rcmg/examples/showcase-curve-planar-degeneracy.html) | 双方参数范围、尺度、容差与舍入别名反例 |
 | 极端尺度下方向角的真实导数 | [方向角自动微分](https://yszhao91.github.io/rcmg/examples/showcase-atan2-differentiation.html) | 方向、十进制尺度、求导变量和阶数 |
 | 几何约束如何共同作用 | [矩形约束系统](https://yszhao91.github.io/rcmg/examples/showcase-constraint-system-rectangle.html) | 目标尺寸与初始几何；更多约束见侧栏 |

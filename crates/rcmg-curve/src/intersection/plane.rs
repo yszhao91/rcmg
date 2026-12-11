@@ -1,150 +1,142 @@
-//! 原曲线与平面入口；端点同侧漏根仍属独立开放项。
-use super::types::{IntersectionPoint, IntersectionType};
-use crate::operations::Curve;
-use alloc::vec::Vec;
-use rcmg_core::{FloatScalar, XYZ};
-/// 曲线与平面递归求交的局部状态。
-#[derive(Debug, Clone, Copy)]
-struct PlaneSearch<T> {
-    origin: XYZ<T>,
-    normal: XYZ<T>,
-    interval: (T, T),
-    depth: usize,
-    max_depth: usize,
+//! 完整界细分曲线—平面搜索；同侧端点不能排除区域，未完成域必须返回。
+mod evaluation;
+mod refinement;
+use super::{bounds, types::*};
+use crate::{operations::Curve, scalar::is_finite};
+use alloc::{vec, vec::Vec};
+use evaluation::PlaneEvaluation;
+use rcmg_core::FloatScalar;
+use rcmg_geometry::Plane;
+
+/// 以m容差和有限默认预算搜索；结果的唯一原生参数轴属于曲线，不给平面伪造参数。
+/// 未解决域不等于无交，空间覆盖不认证根数、重根阶或重合拓扑。
+pub fn curve_plane_intersection<T: FloatScalar + Into<f64>>(
+    curve: &dyn Curve<T>,
+    plane: &Plane<T>,
+    tolerance: T,
+) -> Result<CurveIntersectionReport<T, 1>, CurveIntersectionError> {
+    curve_plane_intersection_with_options(curve, plane, CurveIntersectionOptions::new(tolerance))
 }
 
-/// 去重交点
-fn deduplicate_intersections<T: FloatScalar>(
-    intersections: &mut Vec<IntersectionPoint<T>>,
-    tolerance: T,
-) {
-    let mut i = 0;
-    while i < intersections.len() {
-        let mut j = i + 1;
-        while j < intersections.len() {
-            let dist = (intersections[i].point - intersections[j].point).length();
-            if dist < tolerance {
-                intersections.remove(j);
-            } else {
-                j += 1;
+/// 完整参数域的向外界搜索。只有保守平面投影不含零才可排除区域。
+/// 原生参数阈值、最大访问域/深度及每域候选细分预算分别保留，不混为世界长度。
+pub fn curve_plane_intersection_with_options<T: FloatScalar + Into<f64>>(
+    curve: &dyn Curve<T>,
+    plane: &Plane<T>,
+    options: CurveIntersectionOptions<T, 1>,
+) -> Result<CurveIntersectionReport<T, 1>, CurveIntersectionError> {
+    let (a, b) = curve.parameter_range();
+    if !is_finite(options.geometric_tolerance)
+        || options.geometric_tolerance <= T::zero()
+        || options
+            .parameter_tolerance
+            .iter()
+            .any(|t| !is_finite(*t) || *t < T::zero())
+        || options.maximum_regions == 0
+        || options.maximum_depth == 0
+        || options.maximum_iterations == 0
+        || !is_finite(a)
+        || !is_finite(b)
+        || a == b
+    {
+        return Err(CurveIntersectionError::InvalidInput);
+    }
+    let evaluator = PlaneEvaluation::new(plane)?;
+    let mut report = CurveIntersectionReport {
+        intersections: Vec::new(),
+        unresolved: Vec::new(),
+        visited_regions: 0,
+    };
+    let mut pending = vec![((a.min(b), a.max(b)), 0usize)];
+    while let Some((range, depth)) = pending.pop() {
+        if report.visited_regions == options.maximum_regions {
+            unresolved(&mut report, range, UnresolvedReason::RegionBudget);
+            for (range, _) in pending {
+                unresolved(&mut report, range, UnresolvedReason::RegionBudget);
+            }
+            break;
+        }
+        report.visited_regions += 1;
+        let bound = bounds::checked(curve, range)?;
+        if let Some(bound) = bound {
+            if !evaluator.project(bound).contains_zero() {
+                continue;
+            }
+            if report
+                .intersections
+                .iter()
+                .any(|p| bounds::covered(bound, p.point, options.geometric_tolerance.value()))
+            {
+                continue;
             }
         }
-        i += 1;
-    }
-}
-
-/// 曲线与平面求交
-///
-/// # 参数
-/// - `curve`: 曲线
-/// - `plane_origin`: 平面上一点
-/// - `plane_normal`: 平面法向量（归一化）
-/// - `tolerance`: 容差
-///
-/// # 返回
-/// 交点列表
-pub fn curve_plane_intersection<T: FloatScalar>(
-    curve: &dyn Curve<T>,
-    plane_origin: XYZ<T>,
-    plane_normal: XYZ<T>,
-    tolerance: T,
-) -> Vec<IntersectionPoint<T>> {
-    let mut intersections = Vec::new();
-    let (t_min, t_max) = curve.parameter_range();
-
-    // 使用二分法查找所有交点
-    find_plane_intersections_recursive(
-        curve,
-        PlaneSearch {
-            origin: plane_origin,
-            normal: plane_normal,
-            interval: (t_min, t_max),
-            depth: 0,
-            max_depth: 20,
-        },
-        tolerance,
-        &mut intersections,
-    );
-
-    deduplicate_intersections(&mut intersections, tolerance);
-    intersections
-}
-
-/// 递归查找曲线与平面的交点
-fn find_plane_intersections_recursive<T: FloatScalar>(
-    curve: &dyn Curve<T>,
-    search: PlaneSearch<T>,
-    tolerance: T,
-    intersections: &mut Vec<IntersectionPoint<T>>,
-) {
-    if search.depth > search.max_depth {
-        return;
-    }
-
-    let (t_min, t_max) = search.interval;
-
-    let p_min = curve.evaluate(t_min);
-    let p_max = curve.evaluate(t_max);
-
-    let d_min = (p_min - search.origin).dot(search.normal);
-    let d_max = (p_max - search.origin).dot(search.normal);
-
-    // 两端点在平面同侧，无交点
-    if d_min * d_max > tolerance * tolerance {
-        return;
-    }
-
-    // 参数范围足够小，使用线性插值
-    if (t_max - t_min) < tolerance * T::from_f32(10.0) {
-        if d_min.abs() < tolerance {
-            intersections.push(IntersectionPoint {
-                point: p_min,
-                t1: t_min,
-                t2: None,
-                intersection_type: IntersectionType::Transversal,
-            });
-        } else if d_max.abs() < tolerance {
-            intersections.push(IntersectionPoint {
-                point: p_max,
-                t1: t_max,
-                t2: None,
-                intersection_type: IntersectionType::Transversal,
-            });
-        } else if d_min * d_max < T::zero() {
-            // 线性插值估计交点
-            let t = t_min + (t_max - t_min) * d_min.abs() / (d_min.abs() + d_max.abs());
-            let point = curve.evaluate(t);
-
-            intersections.push(IntersectionPoint {
-                point,
-                t1: t,
-                t2: None,
-                intersection_type: IntersectionType::Transversal,
-            });
+        // 已发布native参数仍在本域时先继续界细分，避免相切端点旁重复发布近零样点。
+        // 不能因此关闭整个域；其它根会在不含该参数的子域独立提出。
+        let has_candidate = report
+            .intersections
+            .iter()
+            .any(|hit| hit.t1 >= range.0 && hit.t1 <= range.1);
+        if let Some(hit) = if has_candidate {
+            None
+        } else {
+            refinement::candidate(
+                curve,
+                &evaluator,
+                range,
+                options.geometric_tolerance.value(),
+                options.maximum_iterations,
+            )?
+        } {
+            if !report.intersections.iter().any(|p| {
+                bounds::covered(
+                    bounds::point(hit.point),
+                    p.point,
+                    options.geometric_tolerance.value(),
+                )
+            }) {
+                report.intersections.push(hit);
+            }
+            if bound.is_some_and(|bound| {
+                report
+                    .intersections
+                    .iter()
+                    .any(|p| bounds::covered(bound, p.point, options.geometric_tolerance.value()))
+            }) {
+                continue;
+            }
         }
-        return;
+        let Some(_) = bound else {
+            unresolved(
+                &mut report,
+                range,
+                UnresolvedReason::MissingConservativeBounds,
+            );
+            continue;
+        };
+        if depth >= options.maximum_depth {
+            unresolved(&mut report, range, UnresolvedReason::DepthBudget);
+            continue;
+        }
+        let middle = T::from_f64(range.0.value().midpoint(range.1.value()));
+        if middle <= range.0
+            || middle >= range.1
+            || range.1 - range.0 <= options.parameter_tolerance[0]
+        {
+            unresolved(&mut report, range, UnresolvedReason::ParameterResolution);
+            continue;
+        }
+        pending.push(((middle, range.1), depth + 1));
+        pending.push(((range.0, middle), depth + 1));
     }
-
-    // 继续细分
-    let t_mid = (t_min + t_max) / T::from_f32(2.0);
-    find_plane_intersections_recursive(
-        curve,
-        PlaneSearch {
-            interval: (t_min, t_mid),
-            depth: search.depth + 1,
-            ..search
-        },
-        tolerance,
-        intersections,
-    );
-    find_plane_intersections_recursive(
-        curve,
-        PlaneSearch {
-            interval: (t_mid, t_max),
-            depth: search.depth + 1,
-            ..search
-        },
-        tolerance,
-        intersections,
-    );
+    Ok(report)
+}
+fn unresolved<T: FloatScalar>(
+    report: &mut CurveIntersectionReport<T, 1>,
+    range: (T, T),
+    reason: UnresolvedReason,
+) {
+    report.unresolved.push(UnresolvedCurveRegion {
+        ranges: [range],
+        reason,
+    });
 }

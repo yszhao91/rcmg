@@ -15,8 +15,7 @@ pub fn curve_self_intersection<T: FloatScalar + Into<f64>>(
     let mut report = CurveIntersectionReport {
         intersections: Vec::new(),
         unresolved: alloc::vec![UnresolvedCurveRegion {
-            first: (a, b),
-            second: (a, b),
+            ranges: [(a, b); 2],
             reason: UnresolvedReason::SelfIntersectionCoverage,
         }],
         visited_regions: 0,

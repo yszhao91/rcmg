@@ -70,7 +70,8 @@ pub use frame::{PolylineFrame, PolylineFrameError, rotation_minimizing_frames};
 pub use intersection::{
     CurveIntersectionError, CurveIntersectionOptions, CurveIntersectionReport, IntersectionPoint,
     IntersectionType, UnresolvedCurveRegion, UnresolvedReason, curve_curve_intersection,
-    curve_curve_intersection_with_options, curve_plane_intersection, curve_self_intersection,
+    curve_curve_intersection_with_options, curve_plane_intersection,
+    curve_plane_intersection_with_options, curve_self_intersection,
 };
 pub use involute::{Involute, InvoluteError};
 pub use jet::CurveJet;

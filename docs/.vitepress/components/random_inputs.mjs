@@ -1,3 +1,4 @@
+import {randomCurveInput} from './random_curve.mjs';
 // 仅生成调试输入；不求解、不计算几何结果。种子展开使用平台 WebCrypto，避免自建随机算法内核。
 import { constraintInput } from './random_constraints.mjs';
 import { modelingInput } from './random_modeling.mjs';
@@ -17,19 +18,7 @@ export async function randomInput(id, seed, template, preserveScenario=false) {
   const integer = (low, high) => Math.floor(real(low, high + 1));
   const vector = (count, low, high) => Array.from({ length: count }, () => Math.round(real(low, high) * 1000) / 1000);
   const value = structuredClone(template), xyz = () => vector(3, -5, 5);
-  if(id==='curve-coincidence-proof'){
-    const a=integer(0,4)/16,b=integer(10,16)/16;value.scale_m=integer(2,16);value.origin_m=real(-2,2);
-    if(value.kind==='rounded-alias'){value.origin_m=1e16;value.scale_m=4*integer(1,4);value.first_fraction=Number.MIN_VALUE;value.last_fraction=b;value.other_first_fraction=1;value.other_last_fraction=1-b;}
-    else{value.first_fraction=a;value.last_fraction=b;value.other_first_fraction=value.kind==='reverse-line'?1-a:a;value.other_last_fraction=value.kind==='reverse-line'?1-b:b;}
-    if(value.kind==='different-nurbs')value.second_bend=real(1.2,1.8);value.display_separation=real(.15,.6);return value;
-  }
-  if(id==='curve-planar-degeneracy'){
-    value.scale_exponent=integer(-150,150);value.tolerance_ratio=value.kind==='line'?real(.15,1.8):real(.1,.4);
-    if(value.kind==='held-arc'){value.first_fraction=0;value.last_fraction=Number.EPSILON*real(.1,.8);}
-    else{value.first_fraction=integer(0,3)/16;value.last_fraction=integer(12,16)/16;}
-    return value;
-  }
-  if(id==='atan2-differentiation'){value.x=real(.5,3)*(integer(0,1)?1:-1);value.y=real(.5,3)*(integer(0,1)?1:-1);return value;}
+  const curve=randomCurveInput(id,value,{real,integer,preserveScenario});if(curve)return curve;
   if(['topo-manifold-check','topo-winding-check'].includes(id)){
     value.scale_m=real(.5,4);value.height_m=real(.2,4);value.normal_length_m=.35*value.scale_m;
     if(!preserveScenario){if(value.shape==='pinched')value.split_vertex=Boolean(integer(0,1));else value.reverse_second=Boolean(integer(0,1));}
@@ -101,17 +90,6 @@ export async function randomInput(id, seed, template, preserveScenario=false) {
     if(id==='polygon-offset'){
       value.paths_m=paths(value.paths_m);value.distance_m*=scale;value.arc_tolerance_m*=scale;value.tolerance_m*=scale;
     }else{value.subject=paths(value.subject);value.clip=paths(value.clip);value.tolerance_m*=scale;}
-    return value;
-  }
-  if(id==='cubic-offset-fit'){
-    const scale=real(.8,1.2);value.scale_m*=scale;value.distance_m*=scale;value.tolerance_m*=scale;
-    value.shape_ratio=real(.7,1.4);value.weight=real(.5,3);return value;
-  }
-  if(['curve-split','curve-trim'].includes(id)){
-    value.first_fraction=real(.1,.45);value.second_fraction=real(.55,.9);value.scale_m*=real(.8,1.2);value.weight=real(.3,4);return value;
-  }
-  if(id==='curve-differentiation'||(preserveScenario&&id==='parametric-native')){
-    value.scale_m*=real(.8,1.2);if(value.fraction!==0&&value.fraction!==1)value.fraction=real(.05,.95);
     return value;
   }
   if(id.startsWith('constraint-'))return constraintInput(id,value,real,integer);

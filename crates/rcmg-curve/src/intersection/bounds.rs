@@ -76,3 +76,9 @@ pub(super) fn extent(bounds: Bounds) -> f64 {
 fn coordinates(point: XYZ<f64>) -> [f64; 3] {
     [point.x, point.y, point.z]
 }
+
+/// 原生点的零宽保守盒；原生f32可无损提升，不窄化f64。
+pub(super) fn point<T: FloatScalar>(point: XYZ<T>) -> Bounds {
+    let p = XYZ::new(point.x.value(), point.y.value(), point.z.value());
+    (p, p)
+}

@@ -29,12 +29,13 @@ pub enum IntersectionType {
 
 /// 原生参数与世界空间的预算分别配置，不混用单位。
 #[derive(Debug, Clone, Copy, PartialEq)]
-pub struct CurveIntersectionOptions<T: FloatScalar> {
+pub struct CurveIntersectionOptions<T: FloatScalar, const N: usize = 2> {
     /// 世界长度单位的残差及交点覆盖误差。
     pub geometric_tolerance: T,
-    /// 两条曲线各自原生参数单位的最小细分跨度；零表示只受浮点可表示性限制。
-    pub parameter_tolerance: [T; 2],
-    /// 最多访问的参数矩形数量，达到预算保留所有尚未解决的区域。
+    /// N个曲线域各自原生参数单位的最小细分跨度；平面求交N=1，曲线对N=2。
+    /// 零表示只受浮点可表示性限制。
+    pub parameter_tolerance: [T; N],
+    /// 最多访问的原生参数域数量，达到预算保留所有尚未解决的区域。
     pub maximum_regions: usize,
     /// 二叉细分最大深度，达到后不得据此判定无根。
     pub maximum_depth: usize,
@@ -42,12 +43,12 @@ pub struct CurveIntersectionOptions<T: FloatScalar> {
     pub maximum_iterations: usize,
 }
 
-impl<T: FloatScalar> CurveIntersectionOptions<T> {
+impl<T: FloatScalar, const N: usize> CurveIntersectionOptions<T, N> {
     /// 为指定几何误差建立有限默认工作预算；不抬高调用者的容差。
     pub fn new(geometric_tolerance: T) -> Self {
         Self {
             geometric_tolerance,
-            parameter_tolerance: [T::zero(); 2],
+            parameter_tolerance: [T::zero(); N],
             maximum_regions: 16_384,
             maximum_depth: 80,
             maximum_iterations: 32,
@@ -72,29 +73,27 @@ pub enum UnresolvedReason {
     SelfIntersectionCoverage,
 }
 
-/// 原生参数矩形及未解决原因；调用方可以保留输入并提高预算重试。
+/// 原生参数域及未解决原因；调用方可以保留输入并提高预算重试。
 #[derive(Debug, Clone, Copy, PartialEq)]
-pub struct UnresolvedCurveRegion<T: FloatScalar> {
-    /// 第一条曲线的闭参数区间。
-    pub first: (T, T),
-    /// 第二条曲线的闭参数区间。
-    pub second: (T, T),
+pub struct UnresolvedCurveRegion<T: FloatScalar, const N: usize = 2> {
+    /// 各曲线的闭原生参数域；平面没有伪造的第二参数。
+    pub ranges: [(T, T); N],
     /// 未能完成覆盖的原因。
     pub reason: UnresolvedReason,
 }
 
 /// 搜索证据。空间容差覆盖不声称互异根计数、相切阶数或重合区间拓扑认证。
 #[derive(Debug, Clone, PartialEq)]
-pub struct CurveIntersectionReport<T: FloatScalar> {
+pub struct CurveIntersectionReport<T: FloatScalar, const N: usize = 2> {
     /// 原曲线残差满足请求误差的交点。
     pub intersections: Vec<IntersectionPoint<T>>,
     /// 没有分离或覆盖证据的参数区域；不得被解释为 Disjoint。
-    pub unresolved: Vec<UnresolvedCurveRegion<T>>,
+    pub unresolved: Vec<UnresolvedCurveRegion<T, N>>,
     /// 实际访问的矩形数量。
     pub visited_regions: usize,
 }
 
-impl<T: FloatScalar> CurveIntersectionReport<T> {
+impl<T: FloatScalar, const N: usize> CurveIntersectionReport<T, N> {
     /// 所有搜索区域已被保守排除或已发布交点在几何容差内覆盖。
     pub fn is_complete_within_tolerance(&self) -> bool {
         self.unresolved.is_empty()

@@ -111,6 +111,18 @@ export function inputControls(experiment, input) {
     number('tolerance_m','焊接容差 m / Weld tolerance',1e-14,.001,1e-9),
     number('max_work','工作预算 / Work budget',1,10000000,1),
   ];
+  if(id==='curve-plane-search')return [
+    {...select('family','曲线 / Curve',['bezier','nurbs','tangent']),optionLabels:{bezier:'同侧端点Bezier',nurbs:'原生域NURBS',tangent:'相切二次Bezier'}},
+    number('plane_height_ratio','平面高度/尺度 / Plane height',-2,2,.05),
+    {...number('tolerance_ratio','几何容差/尺度 / Tolerance ratio',1e-12,.1,1e-6),advanced:false},
+    {...number('maximum_regions','访问区域预算 / Region budget',1,32768,1),advanced:false},
+    {...number('scale_exponent','名义尺度 10^n m / Size',-100,100,1),advanced:true},
+    {key:'provide_bounds',label:'提供完整保守界 / Conservative bounds',type:'checkbox',advanced:true},
+    {...number('parameter_resolution','参数阈值/原生域 / Parameter resolution',0,1,.01),advanced:true},
+    {...number('normal_exponent','法向尺度 10^n / Normal scale',-100,100,1),advanced:true},
+    {...number('maximum_depth','细分深度 / Depth budget',1,80,1),advanced:true},
+    {...number('maximum_iterations','每域候选细分预算 / Candidate iterations',1,64,1),advanced:true},
+    {...number('segments','显示采样段 / Display segments',16,128,1),advanced:true}];
   if(id==='curve-coincidence-proof')return [{...select('kind','同一性情形 / Scenario',['same-bezier','reverse-line','different-nurbs','rounded-alias']),optionLabels:{'same-bezier':'同表示Bezier','reverse-line':'精确反向Line','different-nurbs':'不同NURBS','rounded-alias':'世界点舍入别名'}},number('first_fraction','A起点比例 / A start',0,1,.01),number('last_fraction','A终点比例 / A end',0,1,.01),number('other_first_fraction','B起点比例 / B start',0,1,.01),number('other_last_fraction','B终点比例 / B end',0,1,.01),number('display_separation','分开显示倍率 / Display gap',0,1,.01),{...number('origin_m','世界X原点 m / Origin',-1e16,1e16,.125),advanced:true},{...number('scale_m','名义尺度 m / Size',1e-8,1e4,.1),advanced:true},...(input.kind==='different-nurbs'?[{...number('second_bend','B弯曲倍率 / B bend',.25,2,.05),advanced:true}]:[]),{...number('segments','显示采样段 / Display segments',16,128,1),advanced:true}];
   if(id==='curve-planar-degeneracy')return [{...select('kind','XY区间情形 / Scenario',['line','closed-bezier','vertical-nurbs','held-arc']),optionLabels:{line:'直线直径','closed-bezier':'端点闭合Bezier','vertical-nurbs':'XY恒定NURBS','held-arc':'显式弧端点平台'}},number('first_fraction','起点比例 / Start',0,1,.01),number('last_fraction','终点比例 / End',0,1,.01),number('scale_exponent','名义尺度 10^n m / Size exponent',-200,200,1),{...number('tolerance_ratio','容差/名义尺度 / Tolerance ratio',1e-16,4,.01),advanced:false},{...number('segments','显示采样段 / Display segments',16,128,1),advanced:true}];
   if(id==='atan2-differentiation')return [number('x','X系数 / X coefficient',-4,4,.05),number('y','Y系数 / Y coefficient',-4,4,.05),number('x_exponent','X尺度 10^n / X exponent',-200,200,1),number('y_exponent','Y尺度 10^n / Y exponent',-200,200,1),{...select('differentiate','求导变量 / Differentiate',['parameters','world']),optionLabels:{parameters:'无量纲参数 / Parameters',world:'世界坐标 m / World'}},{...select('order','微分阶数 / Order',['first','second']),optionLabels:{first:'一阶 / First',second:'二阶 / Second'}}];

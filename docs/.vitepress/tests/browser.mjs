@@ -1,3 +1,4 @@
+import {checkCurvePlane} from './browser_curve_plane.mjs';
 import {checkCurveCertificates} from './browser_curve_certificates.mjs';
 import {checkAngleAD} from './browser_atan2.mjs';
 import {checkCubicOffset} from './browser_cubic_offset.mjs';
@@ -50,6 +51,7 @@ await mkdir(output, { recursive: true });
 await writeFile(resolve(output,'browser_gjk.mjs'),await readFile(new URL('./browser_gjk.mjs',import.meta.url)));
 await writeFile(resolve(output,'browser_topology_validation.mjs'),await readFile(new URL('./browser_topology_validation.mjs',import.meta.url)));
 await writeFile(resolve(output,'browser_curve_certificates.mjs'),await readFile(new URL('./browser_curve_certificates.mjs',import.meta.url)));
+await writeFile(resolve(output,'browser_curve_plane.mjs'),await readFile(new URL('./browser_curve_plane.mjs',import.meta.url)));
 await writeFile(resolve(output,'browser_atan2.mjs'),await readFile(new URL('./browser_atan2.mjs',import.meta.url)));
 await writeFile(resolve(output,'browser_cubic_offset.mjs'),await readFile(new URL('./browser_cubic_offset.mjs',import.meta.url)));
 await writeFile(resolve(output,'browser_curve_edit.mjs'),await readFile(new URL('./browser_curve_edit.mjs',import.meta.url)));
@@ -140,6 +142,7 @@ async function returned(lab) { await page.waitForFunction(id =>
   assert.equal(await lab.locator('.rcmg-visual').getAttribute('data-preview-state'),'ready',(await lab.getByRole('alert').allTextContents()).join('; ')); }
 try {
   if(args.checks==='measurements'){await checkMeasurements({page,url,run,returned,pixels,output,catalog,requestClient:assetClient});}
+  else if(args.checks==='curve-plane'){await checkCurvePlane({page,url,run,returned,pixels,output,catalog,requestClient:assetClient});}
   else if(args.checks==='curve-certificates'){await checkCurveCertificates({page,url,run,returned,pixels,output,catalog,requestClient:assetClient});}
   else if(args.checks==='angle-ad'){await checkAngleAD({page,url,run,returned,pixels,output,catalog,requestClient:assetClient});}
   else if(args.checks==='cubic-offset'){await checkCubicOffset({page,url,run,returned,pixels,output,catalog,requestClient:assetClient});}

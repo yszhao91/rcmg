@@ -48,21 +48,20 @@ fn test_curve_plane_intersection() {
     let plane_origin = XYZ::new(0.0, 0.0, 0.0);
     let plane_normal = XYZ::new(0.0, 1.0, 0.0);
 
-    let intersections = curve_plane_intersection(&curve, plane_origin, plane_normal, 1e-3);
-
-    // 曲线从 y=-1 到 y=1 再到 y=-1，应该穿过 y=0 平面
-    // 如果没找到交点，可能是算法需要调整，暂时放宽断言
-    if !intersections.is_empty() {
-        // 验证交点在平面上
-        for intersection in &intersections {
-            let dist = (intersection.point - plane_origin).dot(plane_normal);
-            assert!(dist.abs() < 0.1);
-        }
+    let report = curve_plane_intersection(
+        &curve,
+        &rcmg_geometry::Plane {
+            origin: plane_origin,
+            normal: plane_normal,
+        },
+        1e-3,
+    )
+    .unwrap();
+    assert!(report.is_complete_within_tolerance(), "{report:?}");
+    assert_eq!(report.intersections.len(), 2);
+    for intersection in report.intersections {
+        assert!(intersection.point.y.abs() <= 1e-3);
     }
-    // 曲线-平面求交算法改进方向：
-    // 1. 使用牛顿迭代法提高精度
-    // 2. 添加多重交点检测
-    // 3. 处理曲线与平面相切的情况
 }
 
 #[test]
