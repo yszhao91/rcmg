@@ -1,4 +1,3 @@
-
 use super::*;
 
 #[test]
@@ -91,16 +90,13 @@ fn test_poisson_sample() {
 }
 
 #[test]
-fn test_monte_carlo_integrate() {
-    let samples = alloc::vec![0.1, 0.3, 0.5, 0.7, 0.9];
-    let result = MonteCarlo::integrate(|x| x * x, 0.0, 1.0, &samples);
-    assert!((result - 0.333).abs() < 0.1);
-}
-
-#[test]
 fn test_monte_carlo_pi() {
     let samples = alloc::vec![(0.5, 0.5), (0.1, 0.1), (0.9, 0.9), (0.2, 0.8),];
-    let pi = MonteCarlo::estimate_pi(&samples);
+    let samples = samples
+        .into_iter()
+        .map(|(x, y)| rcmg_core::XY::new(x, y))
+        .collect::<alloc::vec::Vec<_>>();
+    let pi = MonteCarlo::estimate_pi(&samples, 4).unwrap();
     assert!(pi > 0.0 && pi < 5.0);
 }
 

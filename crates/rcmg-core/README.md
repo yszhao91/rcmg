@@ -1,8 +1,8 @@
 # rcmg-core：数学类型与通用结构基础
 
-更新：2026-12-07。以下是当前源码入口与合同核对，不是全库完成率或本次重新运行测试的声明。
+更新：2026-12-11。以下是当前源码入口与合同核对，不是全库完成率或本次重新运行测试的声明。
 
-本库不仅包含向量、矩阵与四元数，还维护通用图、并查集、带代句柄、修订及派生缓存和结构工厂。它依赖 rcmg-simd、rcmg-traits，不是零依赖库。
+本库不仅包含向量、矩阵与四元数，还维护通用图、并查集、带代句柄、修订及派生缓存和结构工厂。它依赖 rcmg-simd、rcmg-traits和libm，不是零依赖库。
 
 ## 当前实现与使用入口
 
@@ -14,7 +14,7 @@
 | 有身份的存储 | `GenerationalArena`、`ScopedGenerationalArena` 及句柄类型；删除后陈旧句柄按原错误合同处理。 | [源码](src/generational_arena.rs) |
 | 修订与派生缓存 | `RevisionDag`、分支/修订元数据和 `RevisionDerivedCache`；缓存地址、晋升和失效有明确身份模型。 | [源码](src/revision/mod.rs) |
 | 结构策略与工厂 | `StructureBackendFactory`、`StructureFactoryRegistry` 和后端注册复用 traits 中的能力/兼容性合同。 | [源码](src/structure_factory.rs) |
-| 公共数值归约 | `reduction::norm` 先缩放再平方，`reduction::sum` 补偿累加；复用同一数值正文。 | [源码](src/reduction.rs) |
+| 公共数值归约 | `reduction::norm` 先缩放再平方，`reduction::sum`补偿累加、`reduction::mean`单遍在线平均及`MeanError`；避免极大常量的中间溢出，不提供精确舍入证书。 | [源码](src/reduction.rs) |
 | 非 Copy 标量的数据与代数 | 原 `XYZ<T>` 的构造、映射、分量访问与按值迭代不要求 `Scalar/Copy`；加减、点积、叉积等只要求实际标准运算及必要的 `Clone`。可直接承载 Calculus 原 Dual，不引入另一套微分向量。 | [原数据](src/xyz.rs)、[基础代数](src/xyz/algebra.rs) |
 
 ## 适用边界
@@ -28,7 +28,7 @@
 
 ## Rust、FFI 与 Web
 
-Rust：默认 std，支持配置 bytemuck/serde/libm，准确组合见 manifest。关闭自身 std 不替代全部依赖闭包的 no_std 验证。FFI/Web：基础矩阵/坐标被七个 JS 桥复用；图、修订、工厂不因此自动拥有 JS API。
+Rust：默认 std，bytemuck/serde可选；libm是现有no_std数学分支的明确依赖，关闭默认feature即可编译该入口，原多余libm开关已移除。关闭自身 std 不替代全部依赖闭包的 no_std 验证。FFI/Web：基础矩阵/坐标被七个 JS 桥复用；图、修订、工厂不因此自动拥有 JS API。
 
 依赖与 features 以 [Cargo.toml](Cargo.toml) 为准；接入步骤见 [Rust/Web 指南](https://yszhao91.github.io/rcmg/guide.html)。本说明不把版本字段当成 crates.io 已发布证明。
 

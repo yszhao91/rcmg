@@ -37,7 +37,7 @@ python tools/mainstream_audit.py --check
 
 ## P0：先纠正已知错误与误导接口
 
-- **N11 数值积分与误差/预算终止**：原自适应Simpson具有显式终止与原生f32/f64。原三固定规则正在按原IntegrationError收口，零/奇分区、非有限/预算与可失败回调不返回假成功；Owner和CAD有限回归通过，完整WASM/演示/固定发行尚待验。旧Monte Carlo的Calc/Stats重复及随机源仍开放；固定规则成功没有误差证书。
+- **N11 数值积分与误差/预算终止**：原自适应/固定规则已有限公开验收，固定成功不提供误差证书；既有采样积分现按Calculus唯一Owner收口，删除隐式LCG和Stats重复正文，原生合同/严格检查通过，MC本节点同源WASM/两独立演示本地通过，公开固定发行待验；生产性能/完整积分框架仍开放。
 - **B03 旧Euler删除/合并真实修改**：派生BRep的三处假成功已替换为真实有界原子删除/合并，构造和拆边同步关联、外环/孔环；显式错误、完整稠密映射和孔Euler特征。精确作者BRepTopology仍独立，旧Shell/Solid测度精度等未随此完成。
 - **P04 真实Sobol低差异序列**：真实二维32位Sobol与数字XOR移位、f64输出和明确耗尽已公开有限签收；同目录新增Halton/Hammersley与数字反转，Game旧正文移除，新采样候选仍待公开验收。非Owen扰乱，非任意维质量承诺。
 - **S01 GJK/EPA/SAT与支撑映射**：GJK固定32轮假无交已替换为米制容差/显式预算三态；静态四点工作集复用Core范数、Geometry最近点及认证符号。内置f32作者/f64相对工作，EPA种子/终止、原生f64形状/严格距离证书及性能仍另验；整族保持partial。
@@ -63,10 +63,10 @@ P0是下阶段算法修复顺序，本轮不靠修掉少量错误冒充全面补
 | N08 · `rcmg-calculus` | [稀疏前向一/二阶自动微分](../../crates/rcmg-calculus/src/autodiff) | 实现存在 | P1 · Dual、Jacobian、Hessian真实存在；可微原语范围与奇点分别检查 |
 | N09 · `rcmg-traits` | [共用普通浮点/AD接口](../../crates/rcmg-traits/src/lib.rs) | 冻结候选 | P1 · 接口已实现，583项与CAD910/七库strict通过；宿主/WASM/320行保真仍待验，源码冻结 |
 | N10 · `rcmg-calculus` | [反向AD、tape与着色压缩](../../crates/rcmg-calculus/src/lib.rs) | 未定位公共实现 | P3 · 公开文档明确无反向tape；不是已有前向AD的同义词 |
-| N11 · `rcmg-calculus` | [数值积分与误差/预算终止](../../crates/rcmg-calculus/src/integrate/adaptive.rs) | 部分/有缺口 | P0 · 原自适应Simpson具有显式终止与原生f32/f64。原三固定规则正在按原IntegrationError收口，零/奇分区、非有限/预算与可失败回调不返回假成功；Owner和CAD有限回归通过，完整WASM/演示/固定发行尚待验。旧Monte Carlo的Calc/Stats重复及随机源仍开放；固定规则成功没有误差证书。 |
+| N11 · `rcmg-calculus` | [数值积分与误差/预算终止](../../crates/rcmg-calculus/src/integrate/adaptive.rs) | 部分/有缺口 | P0 · 原自适应/固定规则已有限公开验收，固定成功不提供误差证书；既有采样积分现按Calculus唯一Owner收口，删除隐式LCG和Stats重复正文，原生合同/严格检查通过，MC本节点同源WASM/两独立演示本地通过，公开固定发行待验；生产性能/完整积分框架仍开放。 |
 | N12 · `rcmg-calculus` | [ODE事件与BDF DAE](../../crates/rcmg-calculus/src/ode) | 实现存在 | P2 · 自适应RK45/事件及BDF有状态报告；不等于通用FEM/PDE场求解器 |
 | N13 · `rcmg-calculus` | [频域FFT与复数规范数据](../../crates/rcmg-calculus/src/fourier.rs) | 实现存在 | P2 · FFT可选后端RustFFT与原Complex已归集；专用Web绑定/演示待补 |
-| N14 · `rcmg-stats` | [概率分布、统计与采样](../../crates/rcmg-stats/src/lib.rs) | 部分/有缺口 | P2 · 当前仅Normal/Uniform/Poisson及MonteCarlo/importance接口；未形成多元统计/估计器完整框架，不能称通用统计全覆盖 |
+| N14 · `rcmg-stats` | [概率分布、统计与采样](../../crates/rcmg-stats/src/lib.rs) | 部分/有缺口 | P2 · Normal/Uniform/Poisson与重要性估计仍有独立输入/数值缺口；Sobol/Halton/Hammersley已归集。原圆比例估计现原生f32/f64、XY/预算/取消/Result，积分移至Calculus，原生合同通过但本MC同源WASM/两独立演示本地通过，公开节点待验；不宣称多元统计/估计框架完整。 |
 | N15 · `rcmg-optim` | [局部非线性优化与约束最小二乘](../../crates/rcmg-optim/src/least_squares) | 实现存在 | P1 · LM/Newton/信赖域等原核已有；全局最优不属于其保证 |
 | N16 · `rcmg-optim` | [通用LP/MILP与全局优化](../../crates/rcmg-optim/src/lib.rs) | 未定位公共实现 | P3 · 未定位独立通用LP/MILP求解器；点在面内部interior_point不能算内点优化法 |
 | N17 · `rcmg-traits` | [标量接口和数学原语的残留重叠](../../crates/rcmg-core/src/scalar.rs) | 部分/有缺口 | P1 · Core与Scalar尚有不同数学trait；共用AD接口归集不能掩盖剩余std/libm与适用域差异，先设计归属再删除 |

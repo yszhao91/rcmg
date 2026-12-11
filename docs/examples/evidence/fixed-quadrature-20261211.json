@@ -85,5 +85,112 @@
       "No math algorithm or core scalar change in this repair",
       "MC remains paused; original eight Release gates unchanged"
     ]
+  },
+  "public_CI_Pages": {
+    "status": "bounded_fixed_quadrature_original_consumer_public_passed",
+    "private_source": "7fd599fd3d8c4abba6bcd39bb4f01ae8505f432e",
+    "public_commit": "7d6a65534c460695422d0bc9803805929318371d",
+    "remote_verified": true,
+    "public_tree_files": 3368,
+    "ci": [
+      {
+        "id": 48745049514,
+        "html_url": "https://github.com/yszhao91/rcmg/actions/runs/48745049514",
+        "conclusion": "success"
+      },
+      {
+        "id": 48745049400,
+        "html_url": "https://github.com/yszhao91/rcmg/actions/runs/48745049400",
+        "conclusion": "success"
+      },
+      {
+        "id": 48745049415,
+        "html_url": "https://github.com/yszhao91/rcmg/actions/runs/48745049415",
+        "conclusion": "success"
+      }
+    ],
+    "original_failed_public": "ffa0fdf26b878786113dac2c328db3c63eda0eca",
+    "original_failed_CI": 48742036901,
+    "repair": "optional defaults and explicit per-rule rejection; original inputs retained; whole showcase suite mandatory",
+    "native_WASM": {
+      "cases": 147,
+      "presets": 376,
+      "generated": 1667,
+      "additional_original_bare_inputs": 2
+    },
+    "online_files_same_CI": 1797,
+    "api": {
+      "status": "passed",
+      "files": [
+        {
+          "path": "api/rcmg/all.html",
+          "bytes": 827851,
+          "sha256": "dab9a89d648ab7292c9c202bf22f61ad38c07a278076e0c954b42853256807ab",
+          "online_matches_CI": true
+        },
+        {
+          "path": "api/rcmg/numerics/calculus/integrate/fn.simpson.html",
+          "bytes": 5050,
+          "sha256": "b8ba38d16b630fd8b814bd13ff5718cc01e5b4aceda09782c0d5ed498c1697ae",
+          "online_matches_CI": true
+        },
+        {
+          "path": "api/rcmg/numerics/calculus/integrate/fn.integrate_fixed_with.html",
+          "bytes": 5367,
+          "sha256": "f4d00fb31cc375f7a087c3a79bfcd801a475910efa5fc14836eca4bcb7a7e223",
+          "online_matches_CI": true
+        },
+        {
+          "path": "api/rcmg/numerics/calculus/integrate/fn.gauss_legendre_5.html",
+          "bytes": 4982,
+          "sha256": "b335b5b9117599a1ffbb58dfa58dd27cbbf8e6abec0a69fad1f9bd622645fe29",
+          "online_matches_CI": true
+        },
+        {
+          "path": "api/rcmg/numerics/calculus/integrate/enum.FixedRule.html",
+          "bytes": 37481,
+          "sha256": "7d85a9049f8210164c5b799afea628e8c34ec4b1a32e82d53be138bd593539ef",
+          "online_matches_CI": true
+        },
+        {
+          "path": "api/rcmg/numerics/calculus/fn.trapezoidal.html",
+          "bytes": 4951,
+          "sha256": "1827deb75813260dd10bd7dd63b12511fffe78c1446767014ba4e0d08083aa0a",
+          "online_matches_CI": true
+        }
+      ],
+      "fresh_CI_removed_Algo_API": [],
+      "removed_online_404": [
+        "api/rcmg/algorithmic/generic/offset/index.html",
+        "api/rcmg/algorithmic/generic/fn.offset_curve.html",
+        "api/rcmg/algorithmic/generic/fn.offset_solid.html",
+        "api/rcmg/algorithmic/generic/fn.adaptive_offset_curve.html",
+        "api/rcmg/algorithmic/generic/struct.OffsetCurve.html",
+        "api/rcmg/algorithmic/generic/offset/fn.offset_curve.html",
+        "api/rcmg/algorithmic/generic/offset/fn.offset_solid.html",
+        "api/rcmg/algorithmic/generic/offset/fn.adaptive_offset_curve.html",
+        "api/rcmg/algorithmic/generic/offset/struct.OffsetCurve.html"
+      ]
+    },
+    "browser": {
+      "presets": 9,
+      "generated": 9,
+      "copied_JS": 9,
+      "copied_strict_TS": 9,
+      "menu_entries": 167,
+      "menu_routes": 491,
+      "function_edit": true,
+      "odd_count_recovery": true,
+      "reverse_domain": true,
+      "budget_recovery": true,
+      "errors": 0,
+      "warnings": 0
+    },
+    "archive_sha256": "367a6f2adb649f4f919d4a9ad82cbc4858db3f1cc219157b5d2a2cde52cba546",
+    "limits": [
+      "Original eight Release gates unchanged; Gate2 Monte Carlo/RNG and derived shell/solid measures remain open",
+      "No fixed quadrature continuous error certificate or production timing claim",
+      "Preparing npm inputs is not publishing npm/crates.io; formal Release unfinished"
+    ]
   }
 }

@@ -55,6 +55,18 @@ fn test_adaptive_simpson() {
 #[test]
 fn test_monte_carlo() {
     let f = |x: f64| x * x;
-    let result = monte_carlo(f, 0.0, 1.0, 10000);
+    // 保原x²积分回归；样本现在由调用方明确给出，不再内藏LCG。
+    let samples = (0..10000)
+        .map(|i| (i as f64 + 0.5) / 10000.)
+        .collect::<alloc::vec::Vec<_>>();
+    let result = monte_carlo(f, 0.0, 1.0, &samples).unwrap();
     assert!((result - 1.0 / 3.0).abs() < 0.01);
+}
+
+// 原Stats::MonteCarlo::integrate的同输入回归，随唯一积分正文归集。
+#[test]
+fn test_stats_monte_carlo_integrate_original_samples() {
+    let samples = [0.1_f32, 0.3, 0.5, 0.7, 0.9];
+    let result = monte_carlo(|x| x * x, 0., 1., &samples).unwrap();
+    assert!((result - 0.33).abs() < 1e-6);
 }

@@ -17,6 +17,12 @@ export async function randomInput(id, seed, template, preserveScenario=false) {
   const integer = (low, high) => Math.floor(real(low, high + 1));
   const vector = (count, low, high) => Array.from({ length: count }, () => Math.round(real(low, high) * 1000) / 1000);
   const value = structuredClone(template), xyz = () => vector(3, -5, 5);
+  if(['sampled-integral','pi-estimate'].includes(id)){
+    value.seed=integer(0,0xffffffff);if(value.count>0)value.count=2**integer(3,8);
+    if(Array.isArray(value.samples))value.samples=value.samples.map(p=>p.map(x=>Math.abs(x)>1?x*real(1.01,1.1):Math.max(id==='pi-estimate'?-1:0,Math.min(1,x+real(-.03,.03)))));
+    if(id==='sampled-integral'){const a=real(-1,.5),b=real(.8,3);[value.a,value.b]=value.a===value.b?[a,a]:value.a<value.b?[a,b]:[b,a];}
+    return value;
+  }
   if(id==='integration'){
     const low=real(-1,.5),high=real(.8,3);
     [value.a,value.b]=value.a===value.b?[low,low]:value.a<value.b?[low,high]:[high,low];

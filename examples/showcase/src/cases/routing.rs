@@ -41,6 +41,8 @@ pub fn run(id: &str, input: &Value) -> Result<Output, String> {
         "parametric-native" => parametric_native::run(input),
         "linear-solve" => numerics::linear_solve(input),
         "integration" => numerics::integration(input),
+        "sampled-integral" => super::sample_estimates::run(id,input),
+        "pi-estimate" => super::sample_estimates::run(id,input),
         "normal-distribution" => numerics::normal(input),
         "tensor-matmul" => numerics::tensor(input),
         "optimization" => numerics::optimization(input),

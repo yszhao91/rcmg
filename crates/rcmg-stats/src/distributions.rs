@@ -123,30 +123,6 @@ impl Poisson {
     }
 }
 
-/// 蒙特卡洛采样
-pub struct MonteCarlo;
-
-impl MonteCarlo {
-    /// 估计积分 ∫f(x)dx over [a, b]
-    pub fn integrate<F>(f: F, a: f32, b: f32, samples: &[f32]) -> f32
-    where
-        F: Fn(f32) -> f32,
-    {
-        let n = samples.len() as f32;
-        let sum: f32 = samples.iter().map(|&u| f(a + u * (b - a))).sum();
-        (b - a) * sum / n
-    }
-
-    /// 估计圆周率（通过单位圆采样）
-    pub fn estimate_pi(samples: &[(f32, f32)]) -> f32 {
-        let inside = samples
-            .iter()
-            .filter(|&&(x, y)| x * x + y * y <= 1.0)
-            .count();
-        4.0 * inside as f32 / samples.len() as f32
-    }
-}
-
 /// 重要性采样
 pub struct ImportanceSampling;
 

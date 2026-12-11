@@ -51,6 +51,7 @@ jobs:
           cargo test --locked -p rcmg --no-default-features --features geometry,algorithm,cad --test spatial_catalog_facade
           cargo test --locked -p rcmg-game --test noise_texture_contract
           cargo test --locked -p rcmg-traits -p rcmg-core -p rcmg-scalar -p rcmg-geometry -p rcmg-curve -p rcmg-spatial --lib --tests
+          cargo check --locked -p rcmg-core --no-default-features --lib
           cargo test --locked -p rcmg-geometry --features serde --test direction_invariant_contract --test serde_contract
           cargo test --locked -p rcmg-mesh --test mesh_displacement_contract --test small_polygon_normal_contract
           cargo clippy --locked -p rcmg-geometry --features serde --test direction_invariant_contract --test serde_contract -- -D warnings

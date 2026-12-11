@@ -195,7 +195,8 @@
       "algorithm_entrypoints": "finite_difference / integrate / ode / dae / autodiff / fourier (optional fft feature)",
       "example_ids": [
         "showcase-integration",
-        "showcase-adaptive-integration"
+        "showcase-adaptive-integration",
+        "showcase-sampled-integral"
       ],
       "gap": "仅所列入口的有限合同；源码/原生/WASM/网页验收分别记录，不表示该库全部算法已展示。",
       "scope": "代表性公开入口导航，不是逐函数能力认证或完整性声明",
@@ -221,7 +222,8 @@
         "showcase-halton-2d",
         "showcase-halton-3d",
         "showcase-hammersley-2d",
-        "showcase-hammersley-hemisphere"
+        "showcase-hammersley-hemisphere",
+        "showcase-pi-estimate"
       ],
       "gap": "仅所列入口的有限合同；源码/原生/WASM/网页验收分别记录，不表示该库全部算法已展示。",
       "scope": "代表性公开入口导航，不是逐函数能力认证或完整性声明"
@@ -2352,17 +2354,17 @@
           "scope": "同源九情形72生成、9JS/严格TS及函数/分区/方向/预算编辑；公开固定CI/Pages另验，不签所有积分或正式SDK"
         },
         "pages_online": {
-          "status": "not_verified",
+          "status": "passed",
           "evidence": [
             {
               "root": "rcmg",
               "path": "docs/examples/evidence/fixed-quadrature-20261211.json"
             }
           ],
-          "scope": "同源九情形72生成、9JS/严格TS及函数/分区/方向/预算编辑；公开固定CI/Pages另验，不签所有积分或正式SDK"
+          "scope": "修复后7d6a6553三CI；147例376预设1667生成另含2裸输入；9实际JS/严格TS与调参，167入口491路由，1797站点文件/6API同CI；不是全部积分或正式注册包"
         }
       },
-      "description": "改变区间与分段数，比较梯形、Simpson和五点Gauss积分与x²的解析积分。蓝线为被积函数，绿线为区间。 / Compare three original quadrature kernels against the analytic integral of x².",
+      "description": "改变函数（x²、x⁸、sin）、区间与分段数，比较原三种固定规则和解析参考；预算/奇数分区拒绝保留原回执。 / Compare three fixed rules on x², x⁸ and sin with explicit rule-specific rejections.",
       "units": "示例x及函数值无量纲；库API的结果量纲为函数值×参数。预算对每种规则分别累计。",
       "web_adaptation": "调用原三种固定规则的同一公开执行器，借用失败回调、原生f64及实际求值数；解析比较不是误差估计。图形独立采样，不计入数值操作预算；拒绝的梯形不画成功填充。",
       "capability_ids": [
@@ -28827,6 +28829,504 @@
         ]
       },
       "view_up_axis": "z"
+    },
+    {
+      "id": "showcase-sampled-integral",
+      "title": "外部样本积分",
+      "category": "numerics",
+      "kind": "web_lab",
+      "source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/cases/sample_estimates.rs"
+      },
+      "source_present": true,
+      "entry_selector": "sampled-integral",
+      "modules": [
+        "rcmg-calculus"
+      ],
+      "support_modules": [
+        "rcmg-core",
+        "rcmg-stats"
+      ],
+      "visual_url": "labs.html#showcase-sampled-integral",
+      "checks": {
+        "rust_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/monte-carlo-owner-20261211.json"
+            }
+          ],
+          "scope": "两独立页16情形128生成，原Owner/JS/严格TS与参数/作者/预算编辑通过；公开固定CI/Pages另验，非所有统计或正式SDK"
+        },
+        "rust_native": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/monte-carlo-owner-20261211.json"
+            }
+          ],
+          "scope": "两独立页16情形128生成，原Owner/JS/严格TS与参数/作者/预算编辑通过；公开固定CI/Pages另验，非所有统计或正式SDK"
+        },
+        "wasm_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/monte-carlo-owner-20261211.json"
+            }
+          ],
+          "scope": "两独立页16情形128生成，原Owner/JS/严格TS与参数/作者/预算编辑通过；公开固定CI/Pages另验，非所有统计或正式SDK"
+        },
+        "wasm_run": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/monte-carlo-owner-20261211.json"
+            }
+          ],
+          "scope": "两独立页16情形128生成，原Owner/JS/严格TS与参数/作者/预算编辑通过；公开固定CI/Pages另验，非所有统计或正式SDK"
+        },
+        "visual_interaction": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/monte-carlo-owner-20261211.json"
+            }
+          ],
+          "scope": "两独立页16情形128生成，原Owner/JS/严格TS与参数/作者/预算编辑通过；公开固定CI/Pages另验，非所有统计或正式SDK"
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/monte-carlo-owner-20261211.json"
+            }
+          ],
+          "scope": "两独立页16情形128生成，原Owner/JS/严格TS与参数/作者/预算编辑通过；公开固定CI/Pages另验，非所有统计或正式SDK"
+        }
+      },
+      "description": "蓝点是实际函数求值；改变样本点数、移位种子和区间，与解析值比较。可编辑自定义点、预算及取消。 / Blue dots are actual evaluations; change samples, shift seed and domain, retaining rejections.",
+      "units": "无量纲示例；积分一般结果量纲为函数值×参数单位，圆比例及点坐标无量纲。",
+      "web_adaptation": "原生f64同Owner，作者XY样本不窄化；默认Sobol数字移位来自Stats，不冒充独立随机数或误差/置信证书。",
+      "capability_ids": [
+        "NumericalIntegration"
+      ],
+      "runtime": {
+        "kind": "showcase",
+        "case_id": "sampled-integral",
+        "presets": {
+          "64点平方函数 / Square64": {
+            "count": 64,
+            "seed": 1357911,
+            "max_samples": 4096,
+            "cancel_after": 4096,
+            "samples": null,
+            "a": 0.0,
+            "b": 1.0,
+            "function": "square"
+          },
+          "正弦函数 / Sine": {
+            "count": 128,
+            "seed": 1357911,
+            "max_samples": 4096,
+            "cancel_after": 4096,
+            "samples": null,
+            "a": 0.0,
+            "b": 3.141592653589793,
+            "function": "sin"
+          },
+          "逆向区间 / Reversed": {
+            "count": 64,
+            "seed": 1357911,
+            "max_samples": 4096,
+            "cancel_after": 4096,
+            "samples": null,
+            "a": 1.0,
+            "b": 0.0,
+            "function": "square"
+          },
+          "零域不求值 / Zero domain": {
+            "count": 64,
+            "seed": 1357911,
+            "max_samples": 4096,
+            "cancel_after": 4096,
+            "samples": null,
+            "a": 1.0,
+            "b": 1.0,
+            "function": "square"
+          },
+          "空样本 / Empty": {
+            "count": 0,
+            "seed": 1357911,
+            "max_samples": 4096,
+            "cancel_after": 4096,
+            "samples": null,
+            "a": 0.0,
+            "b": 1.0,
+            "function": "square"
+          },
+          "容量拒绝 / Budget": {
+            "count": 64,
+            "seed": 1357911,
+            "max_samples": 2,
+            "cancel_after": 4096,
+            "samples": null,
+            "a": 0.0,
+            "b": 1.0,
+            "function": "square"
+          },
+          "回调取消 / Cancelled": {
+            "count": 64,
+            "seed": 1357911,
+            "max_samples": 4096,
+            "cancel_after": 2,
+            "samples": null,
+            "a": 0.0,
+            "b": 1.0,
+            "function": "square"
+          },
+          "自定样本 / Author samples": {
+            "count": 64,
+            "seed": 1357911,
+            "max_samples": 4096,
+            "cancel_after": 4096,
+            "samples": [
+              [
+                0.1,
+                0.0
+              ],
+              [
+                0.3,
+                0.0
+              ],
+              [
+                0.5,
+                0.0
+              ],
+              [
+                0.7,
+                0.0
+              ],
+              [
+                0.9,
+                0.0
+              ]
+            ],
+            "a": 0.0,
+            "b": 1.0,
+            "function": "square"
+          },
+          "样本越界 / Invalid sample": {
+            "count": 64,
+            "seed": 1357911,
+            "max_samples": 4096,
+            "cancel_after": 4096,
+            "samples": [
+              [
+                0.25,
+                0.0
+              ],
+              [
+                1.2,
+                0.0
+              ]
+            ],
+            "a": 0.0,
+            "b": 1.0,
+            "function": "square"
+          }
+        }
+      },
+      "rust_command": "cargo run --manifest-path examples/showcase/Cargo.toml --bin rcmg-showcase-cli -- sampled-integral '<JSON>'",
+      "title_en": "Integral from supplied samples",
+      "binding_source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/runtime.rs"
+      },
+      "kernel_sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-calculus/src/integrate/monte_carlo.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-core/src/reduction.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-stats/src/low_discrepancy/sobol.rs"
+        }
+      ],
+      "rustdoc_paths": [
+        "numerics/calculus/integrate/fn.monte_carlo_with.html"
+      ],
+      "navigation_group": "numerics",
+      "input_scenarios": [
+        {
+          "id": "square64",
+          "preset": "64点平方函数 / Square64"
+        },
+        {
+          "id": "sine",
+          "preset": "正弦函数 / Sine"
+        },
+        {
+          "id": "reversed",
+          "preset": "逆向区间 / Reversed"
+        },
+        {
+          "id": "zero-domain",
+          "preset": "零域不求值 / Zero domain"
+        },
+        {
+          "id": "empty",
+          "preset": "空样本 / Empty"
+        },
+        {
+          "id": "budget",
+          "preset": "容量拒绝 / Budget"
+        },
+        {
+          "id": "cancelled",
+          "preset": "回调取消 / Cancelled"
+        },
+        {
+          "id": "author-samples",
+          "preset": "自定样本 / Author samples"
+        },
+        {
+          "id": "invalid-sample",
+          "preset": "样本越界 / Invalid sample"
+        }
+      ]
+    },
+    {
+      "id": "showcase-pi-estimate",
+      "title": "单位圆采样与圆周率",
+      "category": "numerics",
+      "kind": "web_lab",
+      "source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/cases/sample_estimates.rs"
+      },
+      "source_present": true,
+      "entry_selector": "pi-estimate",
+      "modules": [
+        "rcmg-stats"
+      ],
+      "support_modules": [
+        "rcmg-core"
+      ],
+      "visual_url": "labs.html#showcase-pi-estimate",
+      "checks": {
+        "rust_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/monte-carlo-owner-20261211.json"
+            }
+          ],
+          "scope": "两独立页16情形128生成，原Owner/JS/严格TS与参数/作者/预算编辑通过；公开固定CI/Pages另验，非所有统计或正式SDK"
+        },
+        "rust_native": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/monte-carlo-owner-20261211.json"
+            }
+          ],
+          "scope": "两独立页16情形128生成，原Owner/JS/严格TS与参数/作者/预算编辑通过；公开固定CI/Pages另验，非所有统计或正式SDK"
+        },
+        "wasm_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/monte-carlo-owner-20261211.json"
+            }
+          ],
+          "scope": "两独立页16情形128生成，原Owner/JS/严格TS与参数/作者/预算编辑通过；公开固定CI/Pages另验，非所有统计或正式SDK"
+        },
+        "wasm_run": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/monte-carlo-owner-20261211.json"
+            }
+          ],
+          "scope": "两独立页16情形128生成，原Owner/JS/严格TS与参数/作者/预算编辑通过；公开固定CI/Pages另验，非所有统计或正式SDK"
+        },
+        "visual_interaction": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/monte-carlo-owner-20261211.json"
+            }
+          ],
+          "scope": "两独立页16情形128生成，原Owner/JS/严格TS与参数/作者/预算编辑通过；公开固定CI/Pages另验，非所有统计或正式SDK"
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/monte-carlo-owner-20261211.json"
+            }
+          ],
+          "scope": "两独立页16情形128生成，原Owner/JS/严格TS与参数/作者/预算编辑通过；公开固定CI/Pages另验，非所有统计或正式SDK"
+        }
+      },
+      "description": "蓝点在圆内，橙点在圆外；观察原Stats返回的4倍比例与π差异。支持自定点、预算和取消；确定性采样没有随机置信区间。 / Inspect the original Stats proportion using editable samples, budgets and cancellation.",
+      "units": "无量纲示例；积分一般结果量纲为函数值×参数单位，圆比例及点坐标无量纲。",
+      "web_adaptation": "原生f64同Owner，作者XY样本不窄化；默认Sobol数字移位来自Stats，不冒充独立随机数或误差/置信证书。",
+      "capability_ids": [
+        "Statistics"
+      ],
+      "runtime": {
+        "kind": "showcase",
+        "case_id": "pi-estimate",
+        "presets": {
+          "64点圆内比例 / Disk64": {
+            "count": 64,
+            "seed": 1357911,
+            "max_samples": 4096,
+            "cancel_after": 4096,
+            "samples": null
+          },
+          "256点观察误差 / Disk256": {
+            "count": 256,
+            "seed": 1357911,
+            "max_samples": 4096,
+            "cancel_after": 4096,
+            "samples": null
+          },
+          "自定四点 / Author four": {
+            "count": 64,
+            "seed": 1357911,
+            "max_samples": 4096,
+            "cancel_after": 4096,
+            "samples": [
+              [
+                0.5,
+                0.5
+              ],
+              [
+                0.1,
+                0.1
+              ],
+              [
+                0.9,
+                0.9
+              ],
+              [
+                0.2,
+                0.8
+              ]
+            ]
+          },
+          "空样本 / Empty": {
+            "count": 0,
+            "seed": 1357911,
+            "max_samples": 4096,
+            "cancel_after": 4096,
+            "samples": null
+          },
+          "容量拒绝 / Budget": {
+            "count": 64,
+            "seed": 1357911,
+            "max_samples": 2,
+            "cancel_after": 4096,
+            "samples": null
+          },
+          "处理取消 / Cancelled": {
+            "count": 64,
+            "seed": 1357911,
+            "max_samples": 4096,
+            "cancel_after": 2,
+            "samples": null
+          },
+          "点越界 / Invalid point": {
+            "count": 64,
+            "seed": 1357911,
+            "max_samples": 4096,
+            "cancel_after": 4096,
+            "samples": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                1.2,
+                0.0
+              ]
+            ]
+          }
+        }
+      },
+      "rust_command": "cargo run --manifest-path examples/showcase/Cargo.toml --bin rcmg-showcase-cli -- pi-estimate '<JSON>'",
+      "title_en": "Unit-disk sampling and pi",
+      "binding_source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/runtime.rs"
+      },
+      "kernel_sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-stats/src/monte_carlo.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-core/src/reduction.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-stats/src/low_discrepancy/sobol.rs"
+        }
+      ],
+      "rustdoc_paths": [
+        "numerics/stats/struct.MonteCarlo.html"
+      ],
+      "navigation_group": "numerics",
+      "input_scenarios": [
+        {
+          "id": "disk64",
+          "preset": "64点圆内比例 / Disk64"
+        },
+        {
+          "id": "disk256",
+          "preset": "256点观察误差 / Disk256"
+        },
+        {
+          "id": "author-four",
+          "preset": "自定四点 / Author four"
+        },
+        {
+          "id": "empty",
+          "preset": "空样本 / Empty"
+        },
+        {
+          "id": "budget",
+          "preset": "容量拒绝 / Budget"
+        },
+        {
+          "id": "cancelled",
+          "preset": "处理取消 / Cancelled"
+        },
+        {
+          "id": "invalid-point",
+          "preset": "点越界 / Invalid point"
+        }
+      ]
     }
   ],
   "library_checks": [

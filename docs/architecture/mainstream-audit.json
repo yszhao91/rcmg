@@ -8,7 +8,7 @@
     "delivery": "每节点分别记录Owner、规范数据、真实消费者、独立oracle、native/WASM、复杂输入/预设/随机种子、复制代码及性能；Git/CI/Pages/注册包分开签收",
     "p0": "产品非预期错误优先；相关P0优先修复，不把无关P0全量清理作为高收益功能的前置",
     "reuse": "优先直接吸收成熟开源实现：固定源码/版本，保规范原类型与唯一Owner，来源许可、退化域、性能差分和同源demo同节点验证。",
-    "next_node": "先纠正Algo旧偏移的平移/点位移/真实材料与实体语义及Owner；其余API、f64-CAD-AD、性能、平台和注册包按原八门继续"
+    "next_node": "原八门继续：先封存现有MC归集的公开固定节点，随后派生Shell/Solid测度；f64-Curve-AD-CAD、生产性能、正式绑定和注册包不删减"
   },
   "source_snapshot": "原108项审计基线为Xor97a8506；G09/G10按后续真实源码/节点原件更新，不反写历史基线计数。",
   "source_file_search_count": 11697,
@@ -592,14 +592,15 @@
           "path": "crates/rcmg-calculus/src/integrate/monte_carlo.rs"
         }
       ],
-      "findings": "原自适应Simpson具有显式终止与原生f32/f64。原三固定规则正在按原IntegrationError收口，零/奇分区、非有限/预算与可失败回调不返回假成功；Owner和CAD有限回归通过，完整WASM/演示/固定发行尚待验。旧Monte Carlo的Calc/Stats重复及随机源仍开放；固定规则成功没有误差证书。",
-      "implementation_verification": "bounded_adaptive_owner_and_actual_curve_consumer_locally_verified; independent_public_snapshot_pending",
-      "native": "owner_and_curve_termination_contracts_passed; xor_workspace_all_targets_check_passed",
-      "wasm": "124_showcase_cases_275_presets_and_992_seeded_inputs_native_wasm; bounded_demo_not_full_feature_matrix",
+      "findings": "原自适应/固定规则已有限公开验收，固定成功不提供误差证书；既有采样积分现按Calculus唯一Owner收口，删除隐式LCG和Stats重复正文，原生合同/严格检查通过，MC本节点同源WASM/两独立演示本地通过，公开固定发行待验；生产性能/完整积分框架仍开放。",
+      "implementation_verification": "existing_sampling_owner_local_passed; public_fixed_source_pending; family_still_partial",
+      "native": "423 Core/Calculus/Stats and88 showcase consumers,10 docs passed;3 existing timing probes ignored; strict and Xor all-targets compile passed",
+      "wasm": "149cases392presets1795generated native-WASM; sampled integral and disk estimate16presets/128generated,16 actual JS/strictTS; formal SDK/platform matrix separate",
       "performance": "not_certified_by_presence",
       "demo_ids": [
         "showcase-integration",
-        "showcase-adaptive-integration"
+        "showcase-adaptive-integration",
+        "showcase-sampled-integral"
       ],
       "binding": "not_implied_by_module_or_demo",
       "owner_status": "existing_or_proposed_with_existing_capability_family",
@@ -725,15 +726,20 @@
         {
           "root": "rcmg",
           "path": "crates/rcmg-stats/src/lib.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-stats/src/monte_carlo.rs"
         }
       ],
-      "findings": "当前仅Normal/Uniform/Poisson及MonteCarlo/importance接口；未形成多元统计/估计器完整框架，不能称通用统计全覆盖",
-      "implementation_verification": "source_contract_review_only",
-      "native": "not_rerun_in_this_audit",
-      "wasm": "not_rerun_in_this_audit",
+      "findings": "Normal/Uniform/Poisson与重要性估计仍有独立输入/数值缺口；Sobol/Halton/Hammersley已归集。原圆比例估计现原生f32/f64、XY/预算/取消/Result，积分移至Calculus，原生合同通过但本MC同源WASM/两独立演示本地通过，公开节点待验；不宣称多元统计/估计框架完整。",
+      "implementation_verification": "existing_sampling_owner_local_passed; public_fixed_source_pending; family_still_partial",
+      "native": "423 Core/Calculus/Stats and88 showcase consumers,10 docs passed;3 existing timing probes ignored; strict and Xor all-targets compile passed",
+      "wasm": "149cases392presets1795generated native-WASM; sampled integral and disk estimate16presets/128generated,16 actual JS/strictTS; formal SDK/platform matrix separate",
       "performance": "not_certified_by_presence",
       "demo_ids": [
-        "showcase-normal-distribution"
+        "showcase-normal-distribution",
+        "showcase-pi-estimate"
       ],
       "binding": "not_implied_by_module_or_demo",
       "owner_status": "existing_or_proposed_with_existing_capability_family",

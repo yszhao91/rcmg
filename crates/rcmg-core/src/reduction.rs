@@ -36,6 +36,70 @@ pub fn sum<T: FloatScalar>(values: impl Iterator<Item = T>) -> T {
     total
 }
 
+/// 在线均值的明确失败；不是统计方差或精度证书。
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum MeanError {
+    /// 没有输入值。
+    Empty,
+    /// 输入含非有限值。
+    NonFinite,
+    /// 计数溢出或不能由工作标量精确表示。
+    CountRange,
+    /// 中间值不能由工作标量表示。
+    ArithmeticRange,
+}
+impl core::fmt::Display for MeanError {
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+        f.write_str(match self {
+            Self::Empty => "均值输入为空",
+            Self::NonFinite => "均值输入非有限",
+            Self::CountRange => "均值计数超出工作标量范围",
+            Self::ArithmeticRange => "均值运算超出工作标量范围",
+        })
+    }
+}
+impl core::error::Error for MeanError {}
+
+/// 无分配、单遍的原生浮点均值；避免先求总和及逐项除n的中间溢出。
+///
+/// 使用增量差更新；异号大数的差溢出时改用凸组合。不重放迭代器/回调。
+/// 返回值单位与输入相同；空/非有限/计数范围明确报错。
+/// 调用方限定迭代器工作量；本函数不检查样本独立性，不提供误差/正确舍入证书。
+/// 舍入与抵消仍可能丢失小量；不是超累加器或精确有理平均。
+pub fn mean<T: FloatScalar + Into<f64>>(values: impl Iterator<Item = T>) -> Result<T, MeanError> {
+    let mut count = 0_usize;
+    let mut result = T::ZERO;
+    for value in values {
+        if !value.into().is_finite() {
+            return Err(MeanError::NonFinite);
+        }
+        count = count.checked_add(1).ok_or(MeanError::CountRange)?;
+        if count as u128 > (1_u128 << T::MANTISSA_DIGITS.min(usize::BITS)) {
+            return Err(MeanError::CountRange);
+        }
+        if count == 1 {
+            result = value;
+            continue;
+        }
+        let n = T::from_f64(count as f64);
+        let difference = value - result;
+        result = if difference.into().is_finite() {
+            result + difference / n
+        } else {
+            let t = T::ONE / n;
+            result * (T::ONE - t) + value * t
+        };
+        if !result.into().is_finite() {
+            return Err(MeanError::ArithmeticRange);
+        }
+    }
+    if count == 0 {
+        Err(MeanError::Empty)
+    } else {
+        Ok(result)
+    }
+}
+
 /// Core坐标/四元数共用的检查归一化；固定维度栈数组，热路径无分配。
 /// 将原Quat的缩放正文归集于此，XYZ和Quat不各留一套尺度/有限值准入。
 pub(crate) fn unit_array<T: FloatScalar, const N: usize>(values: [T; N]) -> Option<[T; N]> {

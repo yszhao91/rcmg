@@ -1,6 +1,6 @@
 # rcmg-calculus：微分、积分与有终止报告的动力系统求解
 
-更新：2026-12-04。以下是当前源码入口与合同核对，不是全库完成率。
+更新：2026-12-11。以下是当前源码入口与合同核对，不是全库完成率。
 
 本库有实际有限差分、稀疏前向一/二阶自动微分、积分、RK45 事件定位和 BDF DAE。它不是仅有旧示例中的差分/欧拉框架。
 
@@ -10,7 +10,7 @@
 | --- | --- | --- |
 | 有限差分 | `finite_difference_jacobian` / `try_finite_difference_jacobian`、Hessian 和方向导数入口带选项、实际步长及错误报告；旧标量 diff 函数仍保留。 | [源码](src/finite_difference.rs) |
 | 自动微分 | `Dual64`、`SecondOrderDual64`、`SparseGradient`、`SparseHessian`，以及梯度/Jacobian/Hessian 评估；当前是稀疏前向模式。 | [源码](src/autodiff/mod.rs) |
-| 数值积分 | `trapezoidal`、`simpson`、`gauss_legendre_5`、`adaptive_simpson`、`monte_carlo`。这些便捷函数不统一返回 checked 报告。 | [源码](src/integrate.rs) |
+| 数值积分 | `trapezoidal`、`simpson`、`gauss_legendre_5`、`adaptive_simpson`、`monte_carlo`。固定规则与采样积分返回Result，自适应高级入口另含误差/终止报告。 | [源码](src/integrate.rs) |
 | ODE 与事件 | `solve_rk45`、`OdeOptions`、`OdeEvent`、`EventDirection`、`OdeSolution`、`OdeTermination` 和 `OdeSolveError`。 | [源码](src/ode/mod.rs) |
 | DAE | `solve_bdf`、`DaeSystem`、`DaeLinearSolver` / `DenseDaeLinearSolver`、`BdfOrder` 和 `DaeSolveError`。 | [源码](src/dae/mod.rs) |
 | 可选复数 FFT | `fft` feature 下的 `FourierPlan<f32/f64>`、`FourierScalar`、`FourierBudget`与RCMG自有`FftDirection`；复数统一采用Scalar的`Complex<T>`，不泄漏后端trait。计划及scratch复用、借用输入、正逆不归一化。计算委托RustFFT。 | [源码](src/fourier.rs) |
@@ -62,7 +62,7 @@ Enable the `fft` feature on `rcmg-calculus`. Plans reuse scratch storage and bor
 `integrate_fixed_with` 借用可失败回调，原生f32/f64、`FixedRule`及累计求值预算；
 回调取消/错误保留原E。固定规则没有误差估计，不以误差0冒充误差证书。
 O(分区数)时间/O(1)工作区，归约复用Core；并不保证所有有限函数值的加权中间量均可表示。
-旧Monte Carlo的Owner与随机源仍在审查，不能据本片认定整个积分/Stats API已收口。
+Monte Carlo现在消费外部样本，原隐式LCG和Stats重复积分已移除；本项仍不认定整个积分/Stats API已成熟。
 
 ```rust
 use rcmg_calculus::{FixedRule, integrate_fixed_with};
@@ -78,3 +78,27 @@ including caller cancellation, retain their original type. A successful fixed ru
 error estimate. Native precision, real consumer adaptation and Web demos are verified separately.
 [参考SciPy 1.18 fixed_quad](https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.fixed_quad.html)
 的固定规则/无误差估计区分；沿用RCMG原公式/五点表，没有复制SciPy实现或新增运行时依赖。
+
+
+## 外部样本积分 / Supplied-sample integration
+
+`monte_carlo(f,a,b,&samples)`不再接收隐藏固定种子的样本数量；高级
+`monte_carlo_with`还接收可失败回调和有限预算。原`Stats::MonteCarlo::integrate`迁移至此；
+积分唯一Owner仍是Calculus，Stats只产生样本或执行本域统计估计。f32/f64不先缩窄，
+样本借用且不改写，空集、非有限/越界样本、预算和回调错误明确拒绝；零域不求值，保有向域符号。
+样本按a+u×(b-a)映射；反转区间会改变同一u对应的位置，有限非对称样本不保证结果恰好取负。
+Core在线均值单遍/O(1)，避免极大常量先求和或逐项除n的中间溢出；
+仍有浮点舍入/抵消，非精确平均/超累加器。检出的非有限中间量，以及非零浮点均值在域缩放时下溢为0，会明确失败；不认证均值自身舍入所丢的小量。
+
+```rust
+let samples=[0.1_f64,0.3,0.5,0.7,0.9];
+let value=rcmg_calculus::monte_carlo(|x| x*x,0.,1.,&samples).unwrap();
+assert!((value-0.33).abs()<1e-14);
+```
+
+The integral consumes caller-supplied unit samples; it does not own a random generator.
+Uniform independent sampling is the caller's statistical assumption. Deterministic Sobol inputs
+can demonstrate the estimate but provide no automatic confidence interval, independence or error certificate.
+Native and WASM examples are consumers of this same kernel, not the formal whole-library JS SDK.
+[PBRT第四版§2.1](https://pbr-book.org/4ed/Monte_Carlo_Integration/Monte_Carlo_Basics)
+区分样本假设、估计和方差；本节点未复制其源码或新增随机数依赖。

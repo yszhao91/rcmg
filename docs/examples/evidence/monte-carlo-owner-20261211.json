@@ -1,0 +1,77 @@
+{
+  "status": "bounded_existing_monte_carlo_owner_local_passed",
+  "scope": "Original Release Gate2 existing integral and disk-estimate APIs; no new algorithm family",
+  "owners": {
+    "integral": "rcmg-calculus",
+    "mean": "rcmg-core::reduction",
+    "sample_sequences_and_disk_estimate": "rcmg-stats",
+    "math_backend": "one resolved libm0.2.16, user explicitly retained"
+  },
+  "native": {
+    "passed": 423,
+    "ignored": 3,
+    "suites": 30
+  },
+  "consumer_tests": {
+    "passed": 88,
+    "ignored": 0,
+    "suites": 31
+  },
+  "doctests": {
+    "passed": 10,
+    "ignored": 0,
+    "suites": 2
+  },
+  "new_owner_contracts": {
+    "core_mean": 4,
+    "integral": 6,
+    "disk": 4
+  },
+  "native_WASM": {
+    "cases": 149,
+    "presets": 392,
+    "generated": 1795,
+    "additional_original_bare_inputs": 2,
+    "new_cases": 2,
+    "new_presets": 16,
+    "new_generated": 128,
+    "actual_demo_precision": "f64; f32 separately native-tested"
+  },
+  "browser": {
+    "presets": 16,
+    "generated": 16,
+    "copied_JS": 16,
+    "copied_strict_TS": 16,
+    "point_count_and_seed": true,
+    "budget_recovery": true,
+    "author_point_edit": true,
+    "menu_entries": 169,
+    "menu_routes": 509,
+    "errors": 0,
+    "warnings": 0
+  },
+  "strict": true,
+  "Xor": "workspace/all-targets compilation passed; no unrelated UI/Renderer acceptance",
+  "core_no_default": "bare no-default library check passed after declaring existing libm backend; obsolete feature removed, no same-name compatibility facade",
+  "registry_runtime_count": 31,
+  "registry_unresolved": [],
+  "negative_observations": [
+    "Five original runtime failures retained: empty estimates, invalid domain still invokes callback, nonfinite callback escapes numerically",
+    "First candidate divided contributions by n and overflowed a largest-constant mean; fixed in sole Core online mean",
+    "Bare Core no-default failed on undeclared optional libm; existing backend now explicit, no primitive algorithms rewritten",
+    "Showcase locked closure needed refresh for required libm; same31 registry runtime packages",
+    "Catalog rejected combined route syntax; explicit two routes restored",
+    "New scenario counts required current menu/input test totals169/509 and149/392",
+    "Site rejected missing dependency notices; generated from actual locked target graph",
+    "Visual helper strict check rejected nested if; flattened, no warning suppression"
+  ],
+  "limits": [
+    "First Release eight gates unchanged, Gate2 derived Shell/Solid measures remain open",
+    "Online mean is finite floating arithmetic, not an exact sum, superaccumulator or error certificate; cancellation may lose small terms",
+    "Directed unit mapping changes sample positions when reversed; finite asymmetric samples need not give exact negation",
+    "Uniform/independent sampling is caller responsibility; Sobol digital shift provides no automatic confidence interval",
+    "Formal whole-SDK JS/TS bindings, production timing/peak memory, f64-Curve-AD-CAD and registries remain open",
+    "Public fixed source/CI/Pages not accepted by local checks"
+  ],
+  "archive_sha256": "34951623275472bac85eea6883a95a254eb01395c874bcefc27e4d9fb5bb12f2"
+}

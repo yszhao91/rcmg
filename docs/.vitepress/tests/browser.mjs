@@ -1,3 +1,4 @@
+import {checkSampleEstimates} from './browser_sample_estimates.mjs';
 import {checkFixedQuadrature} from './browser_fixed_quadrature.mjs';
 import {checkDisplacements} from './browser_displacement.mjs';
 import {checkSampleDisplacement} from './browser_sample_displacement.mjs';
@@ -49,7 +50,7 @@ await writeFile(resolve(output,'browser_curve_offset.mjs'),await readFile(new UR
 await writeFile(resolve(output,'runner.mjs'),await readFile(fileURLToPath(import.meta.url)));
 await writeFile(resolve(output,'browser_showcase.mjs'),await readFile(new URL('./browser_showcase.mjs',import.meta.url)));
 await writeFile(resolve(output,'browser_geometry.mjs'),await readFile(new URL('./browser_geometry.mjs',import.meta.url)));
-for(const file of ['browser_fixed_quadrature.mjs','browser_displacement.mjs','browser_clarity.mjs','browser_select.mjs','browser_interface.mjs','browser_independent.mjs','browser_seam.mjs','browser_hydration.mjs','browser_euler.mjs','browser_adaptive.mjs','browser_sobol.mjs']) await writeFile(resolve(output,file),await readFile(new URL('./'+file,import.meta.url)));
+for(const file of ['browser_sample_estimates.mjs','browser_fixed_quadrature.mjs','browser_displacement.mjs','browser_clarity.mjs','browser_select.mjs','browser_interface.mjs','browser_independent.mjs','browser_seam.mjs','browser_hydration.mjs','browser_euler.mjs','browser_adaptive.mjs','browser_sobol.mjs']) await writeFile(resolve(output,file),await readFile(new URL('./'+file,import.meta.url)));
 const directory = args['site-directory'] ? resolve(args['site-directory']) : resolve(here, 'dist');
 await writeFile(resolve(output,'browser_polygon.mjs'),await readFile(new URL('./browser_polygon.mjs',import.meta.url)));
 await writeFile(resolve(output,'browser_offset.mjs'),await readFile(new URL('./browser_offset.mjs',import.meta.url)));
@@ -136,6 +137,7 @@ try {
   else if(args.checks==='adaptive') {await checkAdaptive({page,url,run,returned,output});}
   else if(args.checks==='sobol') {await checkSobol({page,url,run,returned,pixels,output});}
   else if(args.checks==='hydration') {await checkHydrationNavigation({page,url,run,returned});}
+  else if(args.checks==='sample-estimates') {await checkSampleEstimates({page,url,run,returned,pixels,output,catalog});}
   else if(args.checks==='seam') {await checkCylinderSeam({page,url,run,returned,catalog,pixels,output});}
   else if(args.checks==='independent') {await checkIndependent({page,url,run,returned,catalog,pixels,output,directory});await checkCylinderSeam({page,url,run,returned,catalog,pixels,output});}
   else if(args.checks==='independent-delivery') {await checkHydrationNavigation({page,url,run,returned});await checkIndependent({page,url,run,returned,catalog,pixels,output,directory,delivery:true});await checkCylinderSeam({page,url,run,returned,catalog,pixels,output});}

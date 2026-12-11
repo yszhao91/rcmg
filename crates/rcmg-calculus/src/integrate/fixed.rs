@@ -172,17 +172,7 @@ where
     if !mean.into().is_finite() || (mean == T::ZERO && total != T::ZERO) {
         return Err(Error::ArithmeticRange);
     }
-    // 全长可表示时用全长，保一ulp/subnormal小域；只有全长溢出才分成两个半宽乘积。
-    let result = if length.into().is_finite() {
-        mean * length
-    } else {
-        let half_result = mean * half;
-        half_result + half_result
-    };
-    if !result.into().is_finite() || (result == T::ZERO && mean != T::ZERO) {
-        return Err(Error::ArithmeticRange);
-    }
-    Ok(result)
+    super::arithmetic::scale_mean(mean, length, half)
 }
 
 /// 原复合梯形规则；正分区，最多100万次求值，失败返回原IntegrationError。

@@ -23,10 +23,16 @@ const controls = [
 // 旧统一输入包含其它案例的字段；条件过滤后的无关字段不能被通用表单重新加入。
 export function conditionalParameter(experiment,key){
  const id=experiment.entry?.runtime?.case_id||experiment.id;
+ if(['sampled-integral','pi-estimate'].includes(id)&&['count','seed','a','b','function','max_samples','cancel_after'].includes(key))return true;
  return /^(constraint-|model-|boolean-exact-)/.test(id)&&controls.some(control=>control.key===key);
 }
 export function inputControls(experiment, input) {
   const id = experiment.entry?.runtime?.case_id || experiment.id;
+  if(['sampled-integral','pi-estimate'].includes(id))return [
+    ...(id==='sampled-integral'?[select('function','被积函数 / Function',['square','sin']),number('a','起点 / Start',-8,8,.05),number('b','终点 / End',-8,8,.05)]:[]),
+    ...(!Array.isArray(input.samples)?[number('count','样本点数 / Samples',0,1024,1),number('seed','数字移位种子 / Digital shift seed',0,4294967295,1)]:[]),
+    {...number('max_samples','样本容量预算 / Sample budget',0,4096,1),advanced:true},
+    {...number('cancel_after','处理多少样本后取消 / Cancel after',0,4096,1),advanced:true}];
   if(id==='integration')return [select('function','同一被积函数 / Function',['square','degree8','sin']),number('a','区间起点 / Start',-4,4,.05),number('b','区间终点 / End',-4,4,.05),number('intervals','等分数（Simpson须正偶数） / Intervals',0,128,1),{...number('max_evaluations','每规则求值预算 / Evaluations per rule',0,8192,1),advanced:true}];
   if(id==='mesh-displacement')return [number('distance_m','顶点位移距离 m / Vertex displacement',-1,1,.01),...['max_vertices','max_faces','max_corners','max_face_corners'].map(key=>({...number(key,'记录预算 / '+key,0,8192,1),advanced:true}))];
   if(id==='polyline-turns')return [number('distance_m','位移基值 m / Base displacement',-1,1,.01),number('turn_gain','转角权重（非曲率） / Turn gain',-2,2,.05),select('normal_policy','法向策略 / Normal policy',['cross','projected']),{...number('max_output_points','输出点预算 / Point budget',0,1024,1),advanced:true}];

@@ -2,6 +2,12 @@
 import {constraintObservations} from './constraint_guides.mjs';
 const guide = (question, observe, experiment) => ({ question, observe, experiment });
 const specific = {
+  'sampled-integral':guide('样本怎样变成积分估计？ / Integral from supplied samples',
+    '灰线是函数参考，蓝点和竖线显示真实样本高度，绿线是原积分返回值除区间宽度后的平均高度。直接比较原核估计与解析值；改变点数、函数或区间方向。Sobol数字移位是确定性输入，不是独立随机数或误差证书。',
+    '样本预设各有独立页面；自定样本在输入JSON中编辑[u,v]数组，积分只使用u。高级预算和取消会明确拒绝，不给成功值；零域不求值。'),
+  'pi-estimate':guide('圆内样本比例怎样估计π？ / Sampling the unit disk',
+    '灰色单位圆是参考，蓝点在圆内，橙点在圆外；原Stats返回4倍圆内比例。调整点数与数字移位观察结果变化；点更密不保证每次误差都更小。',
+    '自定点保留原坐标，可在输入JSON中编辑。预算、空集、越界与取消分别显示原拒绝；浮点边界分类不是精确谓词，确定性点没有随机置信区间。'),
   'integration':guide('同一函数与分区，三种固定规则为什么有不同误差？ / Fixed quadrature',
     '曲线为同一原函数，填充只表示已成功的梯形近似；数值均来自Calculus原核。切到x⁸看五点Gauss的阶数优势，调等分数比较误差。解析值是参考，不是固定规则给出的误差证书。',
     '可改区间方向、等分数和每规则预算。零域不求值；零分区或奇数Simpson明确拒绝，其他合法规则仍返回自己的结果。高级预算恢复后重新计算；绘图采样单列，不伪装成操作求值次数。'),
@@ -168,6 +174,11 @@ Object.assign(names,{midpoint:'中点 / Midpoint',inside:'位于区间内 / Insi
   output_vertices:'结果点 / Output vertices',work_units:'工作数 / Work',operation:'操作 / Operation',fill_rule:'填充规则 / Fill rule'});
 export function resultFacts(summary) {
   if (!summary) return [];
+  if(['sampled-integral','pi-estimate'].includes(summary.demo))return [
+    {label:'原核结果 / Result',value:summary.status==='rejected'?'明确拒绝 / '+summary.error_reason:Number(summary.value.toPrecision(8))},
+    {label:'输入样本 / Samples',value:summary.sample_count},
+    ...(summary.demo==='sampled-integral'?[{label:'已计算函数值 / Function values',value:summary.evaluations}]:[]),
+    ...(summary.status==='rejected'?[]:[{label:'与解析参考的差（非证书） / Difference',value:Number(summary.absolute_difference.toPrecision(5))}])];
   if(summary.demo==='fixed-quadrature')return [
     ...summary.rules.map(r=>({label:({trapezoid:'梯形 / Trapezoid',simpson:'Simpson',gauss5:'五点 Gauss'})[r.method],value:r.status==='rejected'?'明确拒绝 / '+r.error_reason:`${Number(r.value.toPrecision(8))} (${r.evaluations} 次求值)`})),
     {label:'解析参考（非误差证书） / Analytic',value:Number(summary.analytic.toPrecision(8))},

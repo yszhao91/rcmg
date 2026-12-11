@@ -47,8 +47,8 @@ pub use hessian::{
     FiniteDifferenceHessianReport, finite_difference_hessian, try_finite_difference_hessian,
 };
 pub use integrate::{
-    FixedRule, adaptive_simpson, gauss_legendre_5, integrate_fixed_with, monte_carlo, simpson,
-    trapezoidal,
+    FixedRule, adaptive_simpson, gauss_legendre_5, integrate_fixed_with, monte_carlo,
+    monte_carlo_with, simpson, trapezoidal,
 };
 pub use ode::{
     EventDirection, OdeEvent, OdeEventOccurrence, OdeOptions, OdeSample, OdeSolution,
