@@ -1,6 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {resultFacts} from '../components/lab_guides.mjs';
+import {resultFacts,labGuide} from '../components/lab_guides.mjs';
+
+test('固定积分可切换函数，说明不能仍把每张图称为y=x²',()=>{
+ const description=labGuide({id:'integration'});
+ assert.match(description.observe,/原函数/);
+ assert.match(description.experiment,/零分区/);
+ assert.doesNotMatch(description.observe,/y=x²/);
+});
 test('未产生原回执时诊断为空；圆角拒绝不显示为已圆整',()=>{
  assert.deepEqual(resultFacts(undefined),[]);
  const facts=resultFacts({demo:'polyline-fillet',status:'rejected',error_reason:'SampleBudget',output_points:0,max_output_points:3,radius_m:.2,chord_tolerance_m:.001});

@@ -53,3 +53,28 @@ fn main() -> Result<(), FourierError> {
 2026-12-04 已执行3项独立 DFT/脉冲/预算合同测试、严格 Clippy 和 wasm32 编译。预算限制变换长度与 scratch 元素数，不承诺 RustFFT 内部 planner 的总分配预算；非有限输入按 IEEE 传播。逆变换后须自行除以 N。当前是 Rust/WASM 编译接口，尚无 FFT 专用 JavaScript 绑定或可视化示例。
 
 Enable the `fft` feature on `rcmg-calculus`. Plans reuse scratch storage and borrow the caller's f32/f64 samples. Both directions are unnormalized; divide a round trip by N. Native contract tests and wasm32 compilation are verified, while a dedicated JS binding and visual FFT example remain open.
+
+## 固定规则积分的明确结果 / Checked fixed quadrature
+
+原 `trapezoidal/simpson/gauss_legendre_5` 保留原规则，现返回 `Result<f64, IntegrationError<Infallible>>`。
+零分区、奇数Simpson、非有限边界/函数、求值预算或不可表示的中间数值不再返回NaN/Inf或panic。
+零域不调用函数，逆向参数保留积分符号；既有大域和subnormal合同保留。
+`integrate_fixed_with` 借用可失败回调，原生f32/f64、`FixedRule`及累计求值预算；
+回调取消/错误保留原E。固定规则没有误差估计，不以误差0冒充误差证书。
+O(分区数)时间/O(1)工作区，归约复用Core；并不保证所有有限函数值的加权中间量均可表示。
+旧Monte Carlo的Owner与随机源仍在审查，不能据本片认定整个积分/Stats API已收口。
+
+```rust
+use rcmg_calculus::{FixedRule, integrate_fixed_with};
+let value = integrate_fixed_with(
+    |x: f64| Ok::<_, core::convert::Infallible>(x*x),
+    0., 1., FixedRule::Simpson { intervals: 32 }, 33,
+).expect("valid interval and callback");
+assert!((value-1./3.).abs()<1e-12);
+```
+
+Fixed rules now return errors instead of non-finite success values or panics. Callback errors,
+including caller cancellation, retain their original type. A successful fixed rule provides no
+error estimate. Native precision, real consumer adaptation and Web demos are verified separately.
+[参考SciPy 1.18 fixed_quad](https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.fixed_quad.html)
+的固定规则/无误差估计区分；沿用RCMG原公式/五点表，没有复制SciPy实现或新增运行时依赖。

@@ -2305,66 +2305,66 @@
           "status": "passed",
           "evidence": [
             {
-              "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-local-r1/manifest.json"
+              "root": "rcmg",
+              "path": "docs/examples/evidence/fixed-quadrature-20261211.json"
             }
           ],
-          "scope": "有限综合案例：52原生、11前端测试及strict通过；109消费者210预设/872随机原生-WASM一致；同字节本地站13+7去重20浏览器组、115例226预设/575随机、341复制JS执行与341TS严格检查通过。保留失败重试；不是公网、全库完备或性能认证。"
+          "scope": "同源九情形72生成、9JS/严格TS及函数/分区/方向/预算编辑；公开固定CI/Pages另验，不签所有积分或正式SDK"
         },
         "rust_native": {
           "status": "passed",
           "evidence": [
             {
-              "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-local-r1/manifest.json"
+              "root": "rcmg",
+              "path": "docs/examples/evidence/fixed-quadrature-20261211.json"
             }
           ],
-          "scope": "有限综合案例：52原生、11前端测试及strict通过；109消费者210预设/872随机原生-WASM一致；同字节本地站13+7去重20浏览器组、115例226预设/575随机、341复制JS执行与341TS严格检查通过。保留失败重试；不是公网、全库完备或性能认证。"
+          "scope": "同源九情形72生成、9JS/严格TS及函数/分区/方向/预算编辑；公开固定CI/Pages另验，不签所有积分或正式SDK"
         },
         "wasm_compile": {
           "status": "passed",
           "evidence": [
             {
-              "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-local-r1/manifest.json"
+              "root": "rcmg",
+              "path": "docs/examples/evidence/fixed-quadrature-20261211.json"
             }
           ],
-          "scope": "有限综合案例：52原生、11前端测试及strict通过；109消费者210预设/872随机原生-WASM一致；同字节本地站13+7去重20浏览器组、115例226预设/575随机、341复制JS执行与341TS严格检查通过。保留失败重试；不是公网、全库完备或性能认证。"
+          "scope": "同源九情形72生成、9JS/严格TS及函数/分区/方向/预算编辑；公开固定CI/Pages另验，不签所有积分或正式SDK"
         },
         "wasm_run": {
           "status": "passed",
           "evidence": [
             {
-              "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-local-r1/manifest.json"
+              "root": "rcmg",
+              "path": "docs/examples/evidence/fixed-quadrature-20261211.json"
             }
           ],
-          "scope": "有限综合案例：52原生、11前端测试及strict通过；109消费者210预设/872随机原生-WASM一致；同字节本地站13+7去重20浏览器组、115例226预设/575随机、341复制JS执行与341TS严格检查通过。保留失败重试；不是公网、全库完备或性能认证。"
+          "scope": "同源九情形72生成、9JS/严格TS及函数/分区/方向/预算编辑；公开固定CI/Pages另验，不签所有积分或正式SDK"
         },
         "visual_interaction": {
           "status": "passed",
           "evidence": [
             {
-              "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-local-r1/manifest.json"
+              "root": "rcmg",
+              "path": "docs/examples/evidence/fixed-quadrature-20261211.json"
             }
           ],
-          "scope": "有限综合案例：52原生、11前端测试及strict通过；109消费者210预设/872随机原生-WASM一致；同字节本地站13+7去重20浏览器组、115例226预设/575随机、341复制JS执行与341TS严格检查通过。保留失败重试；不是公网、全库完备或性能认证。"
+          "scope": "同源九情形72生成、9JS/严格TS及函数/分区/方向/预算编辑；公开固定CI/Pages另验，不签所有积分或正式SDK"
         },
         "pages_online": {
-          "status": "passed",
+          "status": "not_verified",
           "evidence": [
             {
-              "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/workflow-online-r1/manifest.json"
+              "root": "rcmg",
+              "path": "docs/examples/evidence/fixed-quadrature-20261211.json"
             }
           ],
-          "scope": "公开64c74b3/Pages47250251246真实Chrome：115例226预设/575随机与重放、341复制JS执行与341TS严格检查、20组通过，10文件与CI同字节。只认证该快照及有限输入，不推断全算法、任意几何或性能完备。"
+          "scope": "同源九情形72生成、9JS/严格TS及函数/分区/方向/预算编辑；公开固定CI/Pages另验，不签所有积分或正式SDK"
         }
       },
       "description": "改变区间与分段数，比较梯形、Simpson和五点Gauss积分与x²的解析积分。蓝线为被积函数，绿线为区间。 / Compare three original quadrature kernels against the analytic integral of x².",
-      "units": "x使用一致单位，积分为x³ / consistent x; integral in x³",
-      "web_adaptation": "原算法在WASM计算；Three.js只消费显示回执。",
+      "units": "示例x及函数值无量纲；库API的结果量纲为函数值×参数。预算对每种规则分别累计。",
+      "web_adaptation": "调用原三种固定规则的同一公开执行器，借用失败回调、原生f64及实际求值数；解析比较不是误差估计。图形独立采样，不计入数值操作预算；拒绝的梯形不画成功填充。",
       "capability_ids": [
         "NumericalIntegration"
       ],
@@ -2375,12 +2375,65 @@
           "Unit interval": {
             "a": 0,
             "b": 1,
-            "intervals": 16
+            "intervals": 16,
+            "function": "square",
+            "max_evaluations": 4096
           },
           "Across zero": {
             "a": -1,
             "b": 2,
-            "intervals": 32
+            "intervals": 32,
+            "function": "square",
+            "max_evaluations": 4096
+          },
+          "八次函数区分规则阶数 / Degree eight": {
+            "a": 0,
+            "b": 1,
+            "intervals": 4,
+            "function": "degree8",
+            "max_evaluations": 4096
+          },
+          "正弦函数 / Sine": {
+            "a": 0,
+            "b": 3.141592653589793,
+            "intervals": 8,
+            "function": "sin",
+            "max_evaluations": 4096
+          },
+          "逆向保符号 / Reversed domain": {
+            "a": 1,
+            "b": 0,
+            "intervals": 4,
+            "function": "degree8",
+            "max_evaluations": 4096
+          },
+          "零域不求值 / Zero domain": {
+            "a": 1,
+            "b": 1,
+            "intervals": 4,
+            "function": "degree8",
+            "max_evaluations": 0
+          },
+          "零分区明确拒绝 / Zero subdivisions": {
+            "a": 0,
+            "b": 1,
+            "intervals": 0,
+            "function": "degree8",
+            "max_evaluations": 4096
+          },
+          "奇数Simpson拒绝 / Odd Simpson count": {
+            "a": 0,
+            "b": 1,
+            "intervals": 3,
+            "function": "degree8",
+            "max_evaluations": 4096
+          },
+          "求值预算不足 / Evaluation budget": {
+            "a": 0,
+            "b": 1,
+            "intervals": 16,
+            "function": "degree8",
+            "max_evaluations": 4
           }
         }
       },
@@ -2393,7 +2446,11 @@
       "kernel_sources": [
         {
           "root": "rcmg",
-          "path": "crates/rcmg-calculus/src/integrate.rs"
+          "path": "crates/rcmg-calculus/src/integrate/fixed.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-core/src/reduction.rs"
         }
       ],
       "rustdoc_paths": [
@@ -2409,6 +2466,34 @@
         {
           "id": "across-zero",
           "preset": "Across zero"
+        },
+        {
+          "id": "degree-eight",
+          "preset": "八次函数区分规则阶数 / Degree eight"
+        },
+        {
+          "id": "sine",
+          "preset": "正弦函数 / Sine"
+        },
+        {
+          "id": "reversed",
+          "preset": "逆向保符号 / Reversed domain"
+        },
+        {
+          "id": "zero-domain",
+          "preset": "零域不求值 / Zero domain"
+        },
+        {
+          "id": "zero-subdivisions",
+          "preset": "零分区明确拒绝 / Zero subdivisions"
+        },
+        {
+          "id": "odd-simpson",
+          "preset": "奇数Simpson拒绝 / Odd Simpson count"
+        },
+        {
+          "id": "budget",
+          "preset": "求值预算不足 / Evaluation budget"
         }
       ]
     },
@@ -27919,14 +28004,14 @@
           "scope": "本地13情形104生成、13JS/严格TS及实际调参/索引/预算恢复；新公开CI/Pages另验，不签真实实体壳"
         },
         "pages_online": {
-          "status": "not_verified",
+          "status": "passed",
           "evidence": [
             {
               "root": "rcmg",
               "path": "docs/examples/evidence/legacy-offset-closure-20261211.json"
             }
           ],
-          "scope": "本地13情形104生成、13JS/严格TS及实际调参/索引/预算恢复；新公开CI/Pages另验，不签真实实体壳"
+          "scope": "固定cb025519三CI/13实际JS-TS，167入口484路由；1776站点文件及6API同CI，9旧路径404；不是B05壳偏移"
         }
       },
       "description": "折线转角加权位移（非曲率） / Turn-weighted polyline displacement",
@@ -28263,14 +28348,14 @@
           "scope": "本地13情形104生成、13JS/严格TS及实际调参/索引/预算恢复；新公开CI/Pages另验，不签真实实体壳"
         },
         "pages_online": {
-          "status": "not_verified",
+          "status": "passed",
           "evidence": [
             {
               "root": "rcmg",
               "path": "docs/examples/evidence/legacy-offset-closure-20261211.json"
             }
           ],
-          "scope": "本地13情形104生成、13JS/严格TS及实际调参/索引/预算恢复；新公开CI/Pages另验，不签真实实体壳"
+          "scope": "固定cb025519三CI/13实际JS-TS，167入口484路由；1776站点文件及6API同CI，9旧路径404；不是B05壳偏移"
         }
       },
       "description": "网格顶点法线变形（非实体壳） / Mesh vertex deformation, not shell offset",

@@ -27,7 +27,7 @@
 | WASM 编译 | 153 | 11 | 0 | 0 | 3 |
 | WASM 实际运行 | 153 | 11 | 0 | 0 | 3 |
 | 可视化交互 | 152 | 12 | 0 | 0 | 3 |
-| 线上 | 133 | 33 | 0 | 0 | 1 |
+| 线上 | 134 | 32 | 0 | 0 | 1 |
 
 ## 共享构建与验收边界
 
@@ -103,7 +103,7 @@
 | `web-bvh` · BVH 层次与区域查询 | `web_lab` | rcmg-spatial, rcmg-core, rcmg-ffi | 不适用 / 不适用 / 通过 / 通过 / 通过 / 通过 |
 | `web-roots` · 多项式实根隔离 | `web_lab` | rcmg-scalar, rcmg-ffi | 不适用 / 不适用 / 通过 / 通过 / 通过 / 通过 |
 | `showcase-linear-solve` · 线性方程与LU分解 | `web_lab` | rcmg-linalg | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
-| `showcase-integration` · 数值积分方法与误差 | `web_lab` | rcmg-calculus | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
+| `showcase-integration` · 数值积分方法与误差 | `web_lab` | rcmg-calculus | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
 | `showcase-normal-distribution` · 正态分布与采样 | `web_lab` | rcmg-stats | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
 | `showcase-tensor-matmul` · 张量矩阵乘法 | `web_lab` | rcmg-tensor | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
 | `showcase-optimization` · 优化轨迹与真实误差 | `web_lab` | rcmg-optim | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
@@ -250,8 +250,8 @@
 | `showcase-curve-offset-spatial` · 空间曲线偏移：参考方向投影 | `web_lab` | rcmg-curve | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
 | `showcase-curve-offset-variable` · 变距曲线偏移：正负距离与细分 | `web_lab` | rcmg-curve | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
 | `showcase-sample-displacement` · 采样点行：逐点位移与形状校验 | `web_lab` | rcmg-surface | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
-| `showcase-polyline-turns` · 折线转角加权位移（非曲率） | `web_lab` | rcmg-curve | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
-| `showcase-mesh-displacement` · 网格顶点法线变形（非实体壳） | `web_lab` | rcmg-mesh | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
+| `showcase-polyline-turns` · 折线转角加权位移（非曲率） | `web_lab` | rcmg-curve | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
+| `showcase-mesh-displacement` · 网格顶点法线变形（非实体壳） | `web_lab` | rcmg-mesh | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
 
 ## 数据结构与算法模块
 

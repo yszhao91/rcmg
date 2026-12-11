@@ -71,7 +71,7 @@ jobs:
           cargo test --locked -p rcmg-stats --lib --test low_discrepancy_contract
           cargo clippy --locked -p rcmg-stats -p rcmg-game --all-targets -- -D warnings
           cargo check --locked -p rcmg-stats --no-default-features --lib
-          cargo test --locked -p rcmg-calculus --features fft --lib
+          cargo test --locked -p rcmg-calculus --features fft --lib --tests
           cargo test --locked -p rcmg-algo --lib --test pointcloud_checked_contract --test pointcloud_regression --test icp_native_contract --test ndt_contract
           cargo test --locked -p rcmg-autonomous --lib
           cargo clippy --locked -p rcmg-algo -p rcmg-autonomous --all-targets -- -D warnings

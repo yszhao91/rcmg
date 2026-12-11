@@ -1,0 +1,58 @@
+{
+  "status": "bounded_fixed_quadrature_local_passed",
+  "scope": "Original Release Gate2 fixed-rule boundary and real CAD consumer; no new integration methods",
+  "owner": "rcmg-calculus",
+  "data_and_error": "Original FloatScalar f32/f64 and IntegrationError; FixedRule selects original three formulas",
+  "four_original_runtime_failures_preserved": true,
+  "native": {
+    "calculus_existing_suite": 49,
+    "scope": "includes nine initial fixed tests; tenth regression separately passed, do not add overlapping counts",
+    "fixed_contracts_now": 10,
+    "original_large_domain_contracts": 5,
+    "doctests": 9,
+    "cad_lib": 910,
+    "strict": true
+  },
+  "Xor": {
+    "workspace_all_targets": "compile passed; no unrelated UI/Renderer acceptance",
+    "CAD_callback": "Original FaceAreaError boundary mapping retained; no NaN sentinel, no claim all inner error codes preserved"
+  },
+  "native_WASM": {
+    "cases": 147,
+    "presets": 376,
+    "generated": 1667,
+    "fixed_presets": 9,
+    "fixed_generated": 72,
+    "actual_demo_precision": "f64; f32 separately native-tested, not all f32 WASM APIs certified"
+  },
+  "browser": {
+    "presets": 9,
+    "generated": 9,
+    "copied_JS": 9,
+    "copied_strict_TS": 9,
+    "menu_entries": 167,
+    "menu_routes": 491,
+    "function_edit": true,
+    "odd_count_recovery": true,
+    "reversal": true,
+    "budget_recovery": true,
+    "errors": 0,
+    "warnings": 0
+  },
+  "node_tests": 51,
+  "exporter_tests": 24,
+  "negative_observations": [
+    "Old zero subdivisions returned Inf; odd Simpson panicked; invalid Gauss bounds still evaluated five callbacks",
+    "Initial test invocation mixed --doc/--tests; retained and corrected",
+    "Initial CAD error-type mapping did not compile; retained and corrected at original FaceAreaError boundary",
+    "Screenshot exposed duplicate old x²-only guide overriding new text; removed and regression-tested"
+  ],
+  "limits": [
+    "Fixed rule gives no error estimate or continuous certificate",
+    "Budget per rule; graph preview sampling is separate",
+    "Weighted intermediate range is explicit; no promise all finite integrands avoid arithmetic range failure",
+    "Legacy Calc/Stats Monte Carlo ownership and RNG cleanup and derived Shell/Solid measurement remain open",
+    "Full f64/Curve/AD/CAD, production performance, formal bindings, registries and original eight Release gates remain open"
+  ],
+  "archive_sha256": "2a1fc758ba24f3980fcb3b7668af620999c80d2da908d87d648f98a634975576"
+}

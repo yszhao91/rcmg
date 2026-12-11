@@ -1,39 +1,96 @@
+//! 同一被积函数对比原三规则；原核独立回执与解析值分开，不把拒绝伪装为0。
 use crate::model::*;
+use core::convert::Infallible;
+use rcmg_calculus::{FixedRule, integrate_fixed_with};
 use serde_json::{Value, json};
-
-/// 同一 x² 函数比较原三种积分核；解析值只用于示例误差核对。
+use std::cell::Cell;
+fn value(kind: &str, x: f64) -> f64 {
+    match kind {
+        "degree8" => x.powi(8),
+        "sin" => x.sin(),
+        _ => x * x,
+    }
+}
+fn primitive(kind: &str, x: f64) -> f64 {
+    match kind {
+        "degree8" => x.powi(9) / 9.,
+        "sin" => -x.cos(),
+        _ => x * x * x / 3.,
+    }
+}
+/// 同一作者输入送原三规则；绘图独立取样，不计入数值操作的求值预算。
 pub fn integration(v: &Value) -> Result<Output, String> {
     let a = number(v, "a", -100., 100.)?;
     let b = number(v, "b", -100., 100.)?;
-    if a >= b {
-        return Err("Interval must increase".into());
+    let n = count(v, "intervals", 0, 4096)?;
+    let budget = count(v, "max_evaluations", 0, 8192)?;
+    let kind = v["function"]
+        .as_str()
+        .filter(|s| matches!(*s, "square" | "degree8" | "sin"))
+        .ok_or("Unknown demo function")?;
+    let analytic = primitive(kind, b) - primitive(kind, a);
+    let mut summary = serde_json::Map::new();
+    let mut reports = vec![];
+    let mut trapezoid_ok = false;
+    for (name, rule) in [
+        ("trapezoid", FixedRule::Trapezoidal { intervals: n }),
+        ("simpson", FixedRule::Simpson { intervals: n }),
+        ("gauss5", FixedRule::GaussLegendre5),
+    ] {
+        let calls = Cell::new(0);
+        let result = integrate_fixed_with(
+            |x| {
+                calls.set(calls.get() + 1);
+                Ok::<_, Infallible>(value(kind, x))
+            },
+            a,
+            b,
+            rule,
+            budget,
+        );
+        let actual = result.as_ref().ok().copied();
+        let error = result.as_ref().err().map(|e| format!("{e:?}"));
+        summary.insert(name.into(), json!(actual));
+        summary.insert(
+            format!("{name}_error"),
+            json!(actual.map(|x| (x - analytic).abs())),
+        );
+        if name == "trapezoid" {
+            trapezoid_ok = actual.is_some();
+        }
+        reports.push(json!({"method":name,"status":if actual.is_some(){"evaluated"}else{"rejected"},"value":actual,
+            "error_reason":error,"evaluations":calls.get(),"max_evaluations":budget}));
     }
-    let n = count(v, "intervals", 2, 4096)?;
-    if n % 2 != 0 {
-        return Err("Simpson requires an even interval count".into());
-    }
-    use rcmg_calculus::integrate::{gauss_legendre_5, simpson, trapezoidal};
-    let t = trapezoidal(|x| x * x, a, b, n);
-    let s = simpson(|x| x * x, a, b, n);
-    let g = gauss_legendre_5(|x| x * x, a, b);
+    summary.extend(
+        json!({"demo":"fixed-quadrature","function":kind,"rules":reports,
+        "analytic":analytic,"intervals":n,"max_evaluations":budget,
+        "budget_scope":"Each rule separately; graph samples are a separate display operation",
+        "error_estimate":null,"error_is_analytic_comparison_not_certificate":true})
+        .as_object()
+        .unwrap()
+        .clone(),
+    );
     let points = (0..=64)
         .map(|i| {
             let x = a + (b - a) * i as f64 / 64.;
-            [x, x * x, 0.]
+            [x, value(kind, x), 0.]
         })
         .collect();
-    let analytic = (b * b * b - a * a * a) / 3.;
-    // 展示同一积分区间的真实梯形分区，不用一条无说明曲线代表三种积分算法。
     let mut trapezoids = vec![];
-    for i in 0..n {
-        let x0 = a + (b - a) * i as f64 / n as f64;
-        let x1 = a + (b - a) * (i + 1) as f64 / n as f64;
-        trapezoids.push([[x0, 0., 0.], [x1, 0., 0.], [x1, x1 * x1, 0.]]);
-        trapezoids.push([[x0, 0., 0.], [x1, x1 * x1, 0.], [x0, x0 * x0, 0.]]);
+    if trapezoid_ok && a != b {
+        for i in 0..n {
+            let x0 = a + (b - a) * i as f64 / n as f64;
+            let x1 = a + (b - a) * (i + 1) as f64 / n as f64;
+            trapezoids.push([[x0, 0., 0.], [x1, 0., 0.], [x1, value(kind, x1), 0.]]);
+            trapezoids.push([
+                [x0, 0., 0.],
+                [x1, value(kind, x1), 0.],
+                [x0, value(kind, x0), 0.],
+            ]);
+        }
     }
     let mut output = Output::mesh(
-        json!({"trapezoid":t,"simpson":s,"gauss5":g,"analytic":analytic,
-            "trapezoid_error":(t-analytic).abs(),"simpson_error":(s-analytic).abs(),"gauss5_error":(g-analytic).abs(),"intervals":n}),
+        Value::Object(summary),
         trapezoids,
         vec![
             line(points, "#285ed0"),
@@ -43,12 +100,17 @@ pub fn integration(v: &Value) -> Result<Output, String> {
     output.scene.dimension = 2;
     output.scene.labels = vec![
         Label {
-            point: [a, a * a, 0.],
-            text: "y = x²".into(),
+            point: [a, value(kind, a), 0.],
+            text: match kind {
+                "degree8" => "y = x⁸",
+                "sin" => "y = sin(x)",
+                _ => "y = x²",
+            }
+            .into(),
         },
         Label {
             point: [b, 0., 0.],
-            text: format!("x · {n} trapezoids"),
+            text: format!("x · {n} intervals; budget per rule"),
         },
     ];
     Ok(output)

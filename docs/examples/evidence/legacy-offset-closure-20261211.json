@@ -60,5 +60,108 @@
     "Formal SDK bindings, full f64/Curve/AD/CAD and registry uploads remain open",
     "Original eight Release gates unchanged; no formal tag or registry upload"
   ],
-  "archive_sha256": "ffd326766bc07dc9dcd4a815dd6788d3eea5121e2c2f6846c26a3e4f84f2eae2"
+  "archive_sha256": "ffd326766bc07dc9dcd4a815dd6788d3eea5121e2c2f6846c26a3e4f84f2eae2",
+  "public_CI_Pages": {
+    "status": "bounded_legacy_offset_owner_and_direction_public_passed",
+    "private_source": "542a89bd43d51916acc209658cda1b26ce81d5d9",
+    "public_commit": "cb025519caeff097931f9125135b036b07c93ca6",
+    "remote_verified": true,
+    "public_tree_files": 3360,
+    "ci": [
+      {
+        "id": 48732897559,
+        "html_url": "https://github.com/yszhao91/rcmg/actions/runs/48732897559",
+        "conclusion": "success"
+      },
+      {
+        "id": 48732896929,
+        "html_url": "https://github.com/yszhao91/rcmg/actions/runs/48732896929",
+        "conclusion": "success"
+      },
+      {
+        "id": 48732897013,
+        "html_url": "https://github.com/yszhao91/rcmg/actions/runs/48732897013",
+        "conclusion": "success"
+      }
+    ],
+    "native_WASM": {
+      "cases": 147,
+      "presets": 369,
+      "generated": 1603
+    },
+    "online_files_same_CI": 1776,
+    "api": {
+      "status": "passed",
+      "files": [
+        {
+          "path": "api/rcmg/core/struct.XY.html",
+          "bytes": 75035,
+          "sha256": "5a7cdc3accbddf729dceefcc191b2dfb6cc6f633606bb78cefba1e6a37aa59c0",
+          "online_matches_CI": true
+        },
+        {
+          "path": "api/rcmg/geometry/mesh/fn.displace_vertices_by_face_normals.html",
+          "bytes": 5625,
+          "sha256": "7640a94cc5db0b68eec367cdc51529e7fff8095f05fe32bb91991f8e760f56ee",
+          "online_matches_CI": true
+        },
+        {
+          "path": "api/rcmg/geometry/mesh/fn.polygon_unit_normal.html",
+          "bytes": 4258,
+          "sha256": "ac1edfdef735560aa278fe9d65481cfa2cb11a4d8d475fc33bf2f2ba389fd12c",
+          "online_matches_CI": true
+        },
+        {
+          "path": "api/rcmg/geometry/curve/fn.displace_polyline_turns.html",
+          "bytes": 5220,
+          "sha256": "c29981df40fa4b526bc63bb721c011be9bb9f2501c500a846cd49b127ed23398",
+          "online_matches_CI": true
+        },
+        {
+          "path": "api/rcmg/geometry/primitives/struct.Direction3.html",
+          "bytes": 44603,
+          "sha256": "1c3afdfa0fe7b7c2e2f47731a99c9e7927d3d795bc237792bb13ebd8b247e213",
+          "online_matches_CI": true
+        },
+        {
+          "path": "api/rcmg/all.html",
+          "bytes": 827409,
+          "sha256": "ec555fa3a2578ce76aff4918662316b3e7c138e9c006eb7f18252828ec50dff6",
+          "online_matches_CI": true
+        }
+      ],
+      "fresh_CI_removed_Algo_API": [],
+      "removed_online_404": [
+        "api/rcmg/algorithmic/generic/offset/index.html",
+        "api/rcmg/algorithmic/generic/fn.offset_curve.html",
+        "api/rcmg/algorithmic/generic/fn.offset_solid.html",
+        "api/rcmg/algorithmic/generic/fn.adaptive_offset_curve.html",
+        "api/rcmg/algorithmic/generic/struct.OffsetCurve.html",
+        "api/rcmg/algorithmic/generic/offset/fn.offset_curve.html",
+        "api/rcmg/algorithmic/generic/offset/fn.offset_solid.html",
+        "api/rcmg/algorithmic/generic/offset/fn.adaptive_offset_curve.html",
+        "api/rcmg/algorithmic/generic/offset/struct.OffsetCurve.html"
+      ]
+    },
+    "browser": {
+      "presets": 13,
+      "generated": 13,
+      "copied_JS": 13,
+      "copied_strict_TS": 13,
+      "menu_entries": 167,
+      "menu_routes": 484,
+      "live_distance": true,
+      "turn_gain": true,
+      "index_recovery": true,
+      "budget_recovery": true,
+      "errors": 0,
+      "warnings": 0
+    },
+    "archive_sha256": "ca6936d2879dca07f8f462db3b9f68278dbd69e97ea6c0957fceeb5882dd3b75",
+    "limits": [
+      "Original Release eight gates unchanged; Gate2 and B05 still open",
+      "Vertex deformation and turn weighting do not implement equidistant solid shells",
+      "CI npm-input preparation is not npm/crates.io publishing; no formal Release"
+    ]
+  }
 }

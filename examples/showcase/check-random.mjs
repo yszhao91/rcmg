@@ -1,3 +1,4 @@
+import {assertFixedQuadrature} from './fixed-quadrature-oracle.mjs';
 import {assertDisplacement} from './displacement-oracle.mjs';
 import {assertSampleDisplacement} from './sample-displacement-oracle.mjs';
 import {assertCurveOffset} from './curve-offset-oracle.mjs';
@@ -34,7 +35,7 @@ const report = { status: 'running', selection:args.case||'all', seeds, records, 
 try {
   for (const entry of selectCases(catalog.examples.filter(entry => entry.kind === 'web_lab'),args.case)) {
     const booleanCase=['boolean-copy-array','boolean-precision'].includes(entry.runtime?.case_id);
-    const allVariants=['polyline-turns','mesh-displacement','sample-displacement'].includes(entry.runtime?.case_id)||booleanCase||entry.runtime?.case_id==='polygon-offset'||entry.runtime?.case_id?.startsWith('curve-offset-');
+    const allVariants=['integration','polyline-turns','mesh-displacement','sample-displacement'].includes(entry.runtime?.case_id)||booleanCase||entry.runtime?.case_id==='polygon-offset'||entry.runtime?.case_id?.startsWith('curve-offset-');
     const templates = Object.entries(entry.runtime?.presets || {});
     // 正式六类由真实浏览器使用原 preset/适配核验，这里只执行原生共用消费者。
     if (!templates.length) continue;
@@ -49,6 +50,7 @@ try {
       assert.equal(native.status, 0, `${id}/${seed}: ${native.stderr||String(native.error||'')}`);
       const actual = JSON.parse(api.runExample(id, JSON.stringify(input))), expected = JSON.parse(native.stdout);
       if(['polyline-turns','mesh-displacement'].includes(id))assertDisplacement(actual,input,id);
+      if(id==='integration')assertFixedQuadrature(actual,input);
       if(id==='sample-displacement')assertSampleDisplacement(actual,input);
       if(id.startsWith('curve-offset-'))assertCurveOffset(actual,input,id);
       if(id==='polyline-fillet')assertPolylineFillet(actual,input);

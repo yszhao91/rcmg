@@ -11,7 +11,7 @@ fn assert_close(actual: f64, expected: f64) {
 
 #[test]
 fn reciprocal_on_large_positive_domain_matches_logarithmic_integral() {
-    let result = gauss_legendre_5(|x| 1.0 / x, 1.0e308, 1.1e308);
+    let result = gauss_legendre_5(|x| 1.0 / x, 1.0e308, 1.1e308).unwrap();
     assert_close(result, 1.1_f64.ln());
 }
 
@@ -31,7 +31,8 @@ fn reversed_and_negative_large_domains_preserve_orientation() {
             },
             start,
             end,
-        );
+        )
+        .unwrap();
         assert_eq!(evaluations.get(), 5, "固定规则不应引入无界细分");
         assert_close(result, expected);
     }
@@ -48,7 +49,8 @@ fn opposite_sign_large_endpoints_have_finite_half_width_and_integral() {
             },
             start,
             end,
-        );
+        )
+        .unwrap();
         assert_close(result, expected);
     }
 }
@@ -63,15 +65,16 @@ fn zero_width_large_domain_does_not_evaluate_infinity() {
             },
             endpoint,
             endpoint,
-        );
+        )
+        .unwrap();
         assert_eq!(result, 0.0);
     }
 }
 
 #[test]
 fn ordinary_polynomial_and_representable_subnormal_width_stay_correct() {
-    assert_close(gauss_legendre_5(|x| x * x, 0.0, 2.0), 8.0 / 3.0);
+    assert_close(gauss_legendre_5(|x| x * x, 0.0, 2.0).unwrap(), 8.0 / 3.0);
     let unit = f64::from_bits(1);
-    let result = gauss_legendre_5(|_| 1.0, unit, 3.0 * unit);
+    let result = gauss_legendre_5(|_| 1.0, unit, 3.0 * unit).unwrap();
     assert_eq!(result, 2.0 * unit, "稳定大域映射不能破坏可表示的极小半宽");
 }

@@ -25,13 +25,13 @@ pub struct IntegrationReport<T> {
 /// 明确区分非法输入、函数失败、数值域和终止。
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum IntegrationError<E> {
-    /// 参数或误差目标不合法。
+    /// 参数、分区数或误差目标不合法。
     InvalidInput,
     /// 回调失败，保留原始错误。
     Function(E),
     /// 回调返回非有限值。
     NonFiniteValue,
-    /// 算术结果溢出。
+    /// 运算溢出或非零加权量/结果下溢，无法可靠表示。
     ArithmeticRange,
     /// 函数求值预算不足。
     EvaluationBudget,
@@ -49,7 +49,7 @@ impl<E: core::fmt::Display> core::fmt::Display for IntegrationError<E> {
             InvalidInput => f.write_str("积分参数/误差目标无效"),
             NonFiniteValue => f.write_str("积分回调返回非有限数"),
             ArithmeticRange => f.write_str("积分运算超出可表示范围"),
-            EvaluationBudget => f.write_str("积分尚未收敛，函数求值预算耗尽"),
+            EvaluationBudget => f.write_str("积分函数求值预算不足或耗尽"),
             DepthLimit => f.write_str("积分尚未收敛，细分深度耗尽"),
             RoundoffLimit => f.write_str("积分参数无法继续细分"),
         }
@@ -206,4 +206,32 @@ where
         estimated_error: error,
         evaluations,
     })
+}
+
+/// 自适应辛普森积分
+///
+/// 根据误差估计自动调整步长
+///
+/// 返回Result，预算/细分耗尽不返回近似成功值。需要控制工作量与诊断时使用
+/// `adaptive_simpson_with`。误差为Simpson局部估计，不是认证区间上界。
+pub fn adaptive_simpson<F>(
+    f: F,
+    a: f64,
+    b: f64,
+    epsilon: f64,
+) -> Result<f64, IntegrationError<core::convert::Infallible>>
+where
+    F: Fn(f64) -> f64,
+{
+    adaptive_simpson_with(
+        |x| Ok(f(x)),
+        a,
+        b,
+        IntegrationOptions {
+            absolute_error: epsilon,
+            max_evaluations: 1_000_000,
+            max_depth: 32,
+        },
+    )
+    .map(|report| report.value)
 }

@@ -581,18 +581,18 @@
       "sources": [
         {
           "root": "rcmg",
-          "path": "crates/rcmg-calculus/src/integrate.rs"
-        },
-        {
-          "root": "rcmg",
-          "path": "crates/rcmg-curve/src/operations.rs"
-        },
-        {
-          "root": "rcmg",
           "path": "crates/rcmg-calculus/src/integrate/adaptive.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-calculus/src/integrate/fixed.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-calculus/src/integrate/monte_carlo.rs"
         }
       ],
-      "findings": "自适应Simpson唯一Owner为Calculus，误差/求值/深度/舍入/回调错误显式Result；Curve弧长删除忽略容差副本并直接消费。误差为启发式估计，非严格证书；其它固定步长积分的退化输入/预算合同未在本节点收口，家族仍partial。",
+      "findings": "原自适应Simpson具有显式终止与原生f32/f64。原三固定规则正在按原IntegrationError收口，零/奇分区、非有限/预算与可失败回调不返回假成功；Owner和CAD有限回归通过，完整WASM/演示/固定发行尚待验。旧Monte Carlo的Calc/Stats重复及随机源仍开放；固定规则成功没有误差证书。",
       "implementation_verification": "bounded_adaptive_owner_and_actual_curve_consumer_locally_verified; independent_public_snapshot_pending",
       "native": "owner_and_curve_termination_contracts_passed; xor_workspace_all_targets_check_passed",
       "wasm": "124_showcase_cases_275_presets_and_992_seeded_inputs_native_wasm; bounded_demo_not_full_feature_matrix",

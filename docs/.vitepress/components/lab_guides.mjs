@@ -2,6 +2,9 @@
 import {constraintObservations} from './constraint_guides.mjs';
 const guide = (question, observe, experiment) => ({ question, observe, experiment });
 const specific = {
+  'integration':guide('同一函数与分区，三种固定规则为什么有不同误差？ / Fixed quadrature',
+    '曲线为同一原函数，填充只表示已成功的梯形近似；数值均来自Calculus原核。切到x⁸看五点Gauss的阶数优势，调等分数比较误差。解析值是参考，不是固定规则给出的误差证书。',
+    '可改区间方向、等分数和每规则预算。零域不求值；零分区或奇数Simpson明确拒绝，其他合法规则仍返回自己的结果。高级预算恢复后重新计算；绘图采样单列，不伪装成操作求值次数。'),
   'polyline-turns':guide('转弯越急，顶点位移为什么变化？ / Turn-weighted displacement',
     '灰线是原折线，蓝线是Curve输出，橙线连接同序顶点。转角权重无量纲，不是连续曲率；开放端点使用单侧切向，首点重复才闭合。这里不修复自交或重建材料域。',
     '调整距离和转角权重，展开编辑XYZ或参考方向。比较开线、显式闭环、三维投影和自返尖点；输出预算恢复后应重新成功。'),
@@ -104,9 +107,6 @@ const specific = {
   'tensor-matmul':guide('矩阵乘法与逐元素相乘有什么不同？ / Matrix product versus elementwise product',
     '三个表格分别显示输入 A、B 与原生 A×B；图中高度来自结果各元素。张量数据为行主序，区别于 Mat3 列主序。',
     '比较一般乘积与单位矩阵；修改 a、b 中的元素，检查结果整行/整列怎样改变。'),
-  integration: guide('增加分区后，三种积分算法的误差如何变化？ / Integration accuracy versus subdivisions',
-    '蓝线是 y=x²，填色为梯形法近似面积；下方误差分别来自梯形、Simpson、Gauss 原核结果与解析积分之差。',
-    '把分区数从 2 改到 4、16、64；梯形误差应减小，而 Simpson 对二次多项式已足够精确。'),
   'spatial-kd': guide('KD 树的近邻、半径查询与插入如何区别？ / KD nearest, radius and insertion',
     '橙色十字为查询点，绿色为半径内对象；KD 返回的近邻距离字段是距离平方。插入后的最近邻在独立回执字段中。',
     '改变 target、radius 和 insert_point；比较 nearest 与 after_insert_and_rebalance，不把未画出的新增点误当作没有插入。'),
@@ -168,6 +168,10 @@ Object.assign(names,{midpoint:'中点 / Midpoint',inside:'位于区间内 / Insi
   output_vertices:'结果点 / Output vertices',work_units:'工作数 / Work',operation:'操作 / Operation',fill_rule:'填充规则 / Fill rule'});
 export function resultFacts(summary) {
   if (!summary) return [];
+  if(summary.demo==='fixed-quadrature')return [
+    ...summary.rules.map(r=>({label:({trapezoid:'梯形 / Trapezoid',simpson:'Simpson',gauss5:'五点 Gauss'})[r.method],value:r.status==='rejected'?'明确拒绝 / '+r.error_reason:`${Number(r.value.toPrecision(8))} (${r.evaluations} 次求值)`})),
+    {label:'解析参考（非误差证书） / Analytic',value:Number(summary.analytic.toPrecision(8))},
+    {label:'预算 / Budget',value:'对每种规则分别计数 / Per rule'}];
   if(['polyline-turns','mesh-displacement'].includes(summary.demo))return [
     {label:'原核状态 / Status',value:summary.status==='rejected'?'明确拒绝 / Rejected':'已位移 / Displaced'},
     ...(summary.error_reason?[{label:'原因 / Reason',value:summary.error_reason}]:[

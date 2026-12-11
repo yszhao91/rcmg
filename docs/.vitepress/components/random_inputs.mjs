@@ -17,6 +17,12 @@ export async function randomInput(id, seed, template, preserveScenario=false) {
   const integer = (low, high) => Math.floor(real(low, high + 1));
   const vector = (count, low, high) => Array.from({ length: count }, () => Math.round(real(low, high) * 1000) / 1000);
   const value = structuredClone(template), xyz = () => vector(3, -5, 5);
+  if(id==='integration'){
+    const low=real(-1,.5),high=real(.8,3);
+    [value.a,value.b]=value.a===value.b?[low,low]:value.a<value.b?[low,high]:[high,low];
+    if(value.intervals!==0)value.intervals=2*integer(2,16)+(value.intervals%2?1:0);
+    return value;
+  }
   if(['polyline-turns','mesh-displacement'].includes(id)){
     const scale=real(.7,1.4),shift=vector(3,-.3,.3),key=id==='polyline-turns'?'points_m':'vertices_m';
     value[key]=value[key].map(p=>p.map((x,i)=>x*scale+(id==='polyline-turns'&&i===2&&value.normal_policy==='cross'?0:shift[i])));
