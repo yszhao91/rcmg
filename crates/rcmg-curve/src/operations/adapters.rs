@@ -31,16 +31,7 @@ impl<T: DifferentiableScalar> Curve<T> for ParametricCurve<T> {
     where
         T: FloatScalar,
     {
-        match self {
-            Self::Line { start, end } => {
-                crate::bezier::interval_control_bounds(&[*start, *end], range)
-            }
-            Self::Bezier { control_points } => {
-                crate::bezier::interval_control_bounds(control_points, range)
-            }
-            // 原BSpline含小分母回退，不能直接冒用另一求值器的NURBS证书。
-            _ => None,
-        }
+        crate::parametric::bounds::curve_bounds(self, range)
     }
 }
 

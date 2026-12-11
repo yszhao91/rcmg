@@ -22,6 +22,7 @@ mod inner_boundary;
 mod interval_midpoint;
 mod low_discrepancy;
 mod modeling;
+mod native_domain;
 mod numerics;
 mod parametric_native;
 mod path_stationing;

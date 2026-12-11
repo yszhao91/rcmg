@@ -5,7 +5,7 @@ use rcmg_core::{FloatScalar, XYZ};
 use rcmg_scalar::Interval64 as I;
 
 /// 调用方已验证正权/完整两端节点；只借用原表示，分割遍历唯一复用Bezier Owner。
-pub(super) fn bounds<T: FloatScalar + Into<f64>>(
+pub(super) fn bounds<T: FloatScalar>(
     controls: &[XYZ<T>],
     weights: &[T],
     domain: (f64, f64),
@@ -13,22 +13,22 @@ pub(super) fn bounds<T: FloatScalar + Into<f64>>(
 ) -> Option<[I; 3]> {
     let zero = I::point(0.).ok()?;
     let one = I::point(1.).ok()?;
-    let scale = weights.iter().map(|w| (*w).into()).fold(0., f64::max);
+    let scale = weights.iter().map(|w| (*w).value()).fold(0., f64::max);
     let scaled = I::point(scale).ok()?;
     let mut points: Vec<[I; 4]> = controls
         .iter()
         .zip(weights)
         .map(|(point, weight)| {
-            let weight = (*weight).into();
+            let weight = (*weight).value();
             let weight = if weight == scale {
                 one
             } else {
                 I::point(weight).ok()?.div_outward(scaled).ok()?
             };
             Some([
-                I::point(point.x.into()).ok()? * weight,
-                I::point(point.y.into()).ok()? * weight,
-                I::point(point.z.into()).ok()? * weight,
+                I::point(point.x.value()).ok()? * weight,
+                I::point(point.y.value()).ok()? * weight,
+                I::point(point.z.value()).ok()? * weight,
                 weight,
             ])
         })

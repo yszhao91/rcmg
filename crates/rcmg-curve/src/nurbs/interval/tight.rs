@@ -5,7 +5,7 @@ use rcmg_scalar::Interval64 as I;
 /// 对原生闭区间给出向外f64界，复用原控制界准入及唯一局部基函数递推。
 /// 每次最多64阶局部基函数、4096个span、65536个控制点；超预算保持未知。
 /// 不重新建曲线，不做采样包围盒；不认证浮点求值器的累计舍入。
-pub fn interval_evaluation_bounds<T: FloatScalar + Into<f64>>(
+pub fn interval_evaluation_bounds<T: FloatScalar>(
     controls: &[XYZ<T>],
     weights: &[T],
     knots: &[T],
@@ -29,8 +29,8 @@ pub fn interval_evaluation_bounds<T: FloatScalar + Into<f64>>(
             continue;
         }
         let domain = I::new(
-            low.max(knots[span]).into(),
-            high.min(knots[span + 1]).into(),
+            low.max(knots[span]).value(),
+            high.min(knots[span + 1]).value(),
         )
         .ok()?;
         let values = span_bounds(controls, weights, knots, degree, span, domain)?;
@@ -40,8 +40,8 @@ pub fn interval_evaluation_bounds<T: FloatScalar + Into<f64>>(
         });
     }
     let hull = hull?;
-    let coarse_low = [coarse.0.x.into(), coarse.0.y.into(), coarse.0.z.into()];
-    let coarse_high = [coarse.1.x.into(), coarse.1.y.into(), coarse.1.z.into()];
+    let coarse_low = [coarse.0.x.value(), coarse.0.y.value(), coarse.0.z.value()];
+    let coarse_high = [coarse.1.x.value(), coarse.1.y.value(), coarse.1.z.value()];
     // 原控制凸包也是真实证书；相交收紧避免依赖展开使常量曲线凭空变宽。
     let mut bounded = hull;
     for i in 0..3 {
@@ -53,7 +53,7 @@ pub fn interval_evaluation_bounds<T: FloatScalar + Into<f64>>(
     ))
 }
 
-fn span_bounds<T: FloatScalar + Into<f64>>(
+fn span_bounds<T: FloatScalar>(
     controls: &[XYZ<T>],
     weights: &[T],
     knots: &[T],
@@ -69,7 +69,7 @@ fn span_bounds<T: FloatScalar + Into<f64>>(
         return super::clamped::bounds(
             controls,
             weights,
-            (knots[degree].into(), knots[degree + 1].into()),
+            (knots[degree].value(), knots[degree + 1].value()),
             parameter,
         );
     }
@@ -77,8 +77,8 @@ fn span_bounds<T: FloatScalar + Into<f64>>(
     let one = I::point(1.).ok()?;
     let mut failed = false;
     let basis = crate::spline_basis::basis_recurrence(degree, zero, one, |column, row| {
-        let a = knots[span + 1 - column + row].into();
-        let b = knots[span + row + 1].into();
+        let a = knots[span + 1 - column + row].value();
+        let b = knots[span + row + 1].value();
         if a == b {
             return (zero, zero);
         }
@@ -101,7 +101,7 @@ fn span_bounds<T: FloatScalar + Into<f64>>(
     let start = span - degree;
     let scale = weights[start..=span]
         .iter()
-        .map(|w| (*w).into())
+        .map(|w| (*w).value())
         .fold(0., f64::max);
     let scale = I::point(scale).ok()?;
     let mut numerator = [zero; 3];
@@ -109,7 +109,7 @@ fn span_bounds<T: FloatScalar + Into<f64>>(
     let mut minimum_weight = f64::INFINITY;
     for (local, value) in basis.into_iter().enumerate() {
         let index = start + local;
-        let weight = I::point(weights[index].into())
+        let weight = I::point(weights[index].value())
             .ok()?
             .div_outward(scale)
             .ok()?;
@@ -118,7 +118,7 @@ fn span_bounds<T: FloatScalar + Into<f64>>(
         let factor = weight * value;
         let point = controls[index];
         for (i, coordinate) in [point.x, point.y, point.z].into_iter().enumerate() {
-            numerator[i] = numerator[i] + I::point(coordinate.into()).ok()? * factor;
+            numerator[i] = numerator[i] + I::point(coordinate.value()).ok()? * factor;
         }
         denominator = denominator + factor;
     }

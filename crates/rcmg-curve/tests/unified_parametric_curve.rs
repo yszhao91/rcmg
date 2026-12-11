@@ -58,7 +58,7 @@ fn bezier_bounds_reuse_original_owner_and_contain_analytic_extremum() {
 }
 
 #[test]
-fn unsupported_bounds_stay_unknown_for_legacy_rational_evaluation() {
+fn tiny_positive_weights_use_the_same_native_evaluator_and_certified_bounds() {
     let curve: ParametricCurve<f32> = ParametricCurve::BSpline {
         degree: 1,
         control_points: vec![XYZ::new(0.0, 0.0, 0.0), XYZ::new(2.0, 0.0, 0.0)],
@@ -68,5 +68,7 @@ fn unsupported_bounds_stay_unknown_for_legacy_rational_evaluation() {
     };
     assert!(curve.is_valid());
     assert_eq!(Curve::parameter_range(&curve), (2.0, 5.0));
-    assert_eq!(Curve::conservative_bounds(&curve, (3.0, 4.0)), None);
+    let (low, high) = Curve::conservative_bounds(&curve, (3., 4.)).expect("同一正权核已有证书");
+    assert!(low.x <= 2. / 3. && high.x >= 4. / 3.);
+    assert_eq!(curve.point_at(3.5), XYZ::new(1., 0., 0.));
 }

@@ -1,4 +1,5 @@
 //! 原生参数曲线的唯一数据与数学Owner；位置m，角度rad，参数域见各表示。
+pub(crate) mod bounds;
 mod certification;
 mod circular;
 mod control;

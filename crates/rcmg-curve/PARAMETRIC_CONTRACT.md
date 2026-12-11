@@ -50,7 +50,7 @@ CAD的`CurveSolverState`保留原优化变量顺序、固定法向/方向/权重
 | point_at/jet | 同一解析核，修复旧有限差分端点偏差 | 十种表示解析导数，有理曲线复用NURBS内核 |
 | length/nearest_parameter | 弧长Result；64段估计/64种子12步候选 | 同预算估计/候选，缩放范数及相对停止判断；无全局证书 |
 | operations::Curve<T> | 原适配 | 支持同一采样/长度消费者，导数保 native 参数 |
-| conservative_bounds | Line/Bezier | Line/Bezier；其它暂返回未知，不借用无效证书 |
+| conservative_bounds | Line/Bezier/原正权BSpline | 同一NURBS区间核；闭合终点并入，容量或其它表示仍未知 |
 | 精确切分/截取及闭合互补 | 同一实现，合法微区间不再固定拒绝 | 原生f64；保源节点域、次数/权重，详见下文 |
 | 三次Bezier偏移逼近 | 同一方向公式，移除固定长度/速度拒绝，失败改Result | 原生f64，累计预算/取消和源区间，样点误差不冒充连续证明 |
 | 完整区间同一性/XY退化证书 | 原有限合同保留，拒绝非法来源 | 同一FloatScalar正文；已证明/未证明分开，见下文 |
@@ -187,3 +187,22 @@ ParametricCurve 的 Line/Bezier 与 NurbsCurve 已有原界；其它可求值表
 a region. Whole-curve bounds, checked residual candidates and unresolved domains have
 different meanings. Exhaustion is not disjointness; tolerance coverage is not exact
 root counting, multiplicity or overlap certification.*
+
+## 原生域保真与B-Spline界 / Native domain and spline bounds
+
+周期曲线在 `[start,end)` 内直接保留原参数。大起点/周期下的 `value-start` 和余数可能
+丢掉低位，不能对已在域内的值再做该运算。`domain end` 仍沿原商分支回到 start；AD
+保当前分支与混合Hessian，未改变域外浮点回绕，也不声称任意巨大参数的精确约简。
+
+Parametric B-Spline的求值现与NURBS共享同一内核，旧“小分母回退因此不能给界”的
+说明已过时。`Curve::conservative_bounds`直接复用原正权 `interval_evaluation_bounds`，
+没有采样包围盒或重建作者；原生f32/f64通过Scalar唯一value投影到向外f64界。
+closed终点仍是真实start点，跨该点的界显式合并它，不假设控制网端点已经连续闭合。
+合法但超过原核容量（最多63阶、4096 spans、65536控制点）仍未知；不把容量不足判为
+几何非法。负权、域外/零区间和其它未认证表示不伪造界。
+
+*Within a periodic native half-open domain, the parameter is preserved directly.
+The endpoint and external-remainder branch policies remain distinct. The original
+ParametricCurve B-Spline now consumes the same positive-weight NURBS interval kernel;
+closed endpoint mapping is included in its bounds. Missing/capacity-limited bounds
+remain unknown, and bounds do not certify all evaluator rounding or full intersections.*

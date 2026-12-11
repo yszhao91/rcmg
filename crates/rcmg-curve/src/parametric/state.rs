@@ -53,6 +53,11 @@ pub(crate) fn parameter_in_domain<T: DifferentiableScalar>(
     value: T,
 ) -> T {
     if periodic {
+        // 已在半开原生域内无需回绕；大跨度的value-start会丢低位，甚至在终点前别名到start。
+        // 原值直接返回也保AD的恒等映射；domain end仍沿原商分支回绕及微分政策。
+        if value.value() >= start.value() && value.value() < end.value() {
+            return value;
+        }
         let span = end - start.clone();
         if span.value() == 0.0 {
             start

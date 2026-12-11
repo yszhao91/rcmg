@@ -208,3 +208,14 @@ fn main()->Result<(),CurveIntersectionError>{
 Conservative whole-interval bounds control exclusion. Same-side endpoints do not prove
 separation. Unknown native ranges remain explicit. This is tolerance coverage, not a
 certificate of multiplicity or overlap topology; native f32/f64 share the same kernel.*
+
+### 原生周期参数 / Periodic native parameters
+
+已在半开域内的参数直接保留；不让大跨度余数运算提前回绕。真正的周期终点仍回起点。
+B-Spline同一 `ParametricCurve<T>` 现在可给原正权NURBS完整界，含显式闭端点；
+不需要另建NurbsCurve或业务包装才能供通用求交消费。其它表示/超预算仍保持未知。
+[合法域与精度](PARAMETRIC_CONTRACT.md#原生域保真与b-spline界--native-domain-and-spline-bounds)。
+
+*Native values inside a periodic domain are no longer rewritten by remainder rounding.
+The existing B-Spline data type now reuses certified positive-weight NURBS bounds;
+endpoint mapping and interval-capacity limits remain explicit.*

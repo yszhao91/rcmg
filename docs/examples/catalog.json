@@ -300,7 +300,8 @@
         "showcase-cubic-offset-fit",
         "showcase-curve-coincidence-proof",
         "showcase-curve-planar-degeneracy",
-        "showcase-curve-plane-search"
+        "showcase-curve-plane-search",
+        "showcase-native-domain-mapping"
       ],
       "gap": "仅所列入口的有限合同；源码/原生/WASM/网页验收分别记录，不表示该库全部算法已展示。",
       "scope": "代表性公开入口导航，不是逐函数能力认证或完整性声明"
@@ -31649,6 +31650,175 @@
           "preset": "没有保守界 / Missing bounds"
         }
       ]
+    },
+    {
+      "id": "showcase-native-domain-mapping",
+      "title": "原生参数与周期回绕",
+      "category": "geometry",
+      "kind": "web_lab",
+      "source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/cases/native_domain.rs"
+      },
+      "source_present": true,
+      "entry_selector": "native-domain-mapping",
+      "modules": [
+        "rcmg-curve"
+      ],
+      "support_modules": [
+        "rcmg-core",
+        "rcmg-scalar"
+      ],
+      "visual_url": "labs.html#showcase-native-domain-mapping",
+      "checks": {
+        "rust_compile": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "本轮周期参数/同一B-Spline界候选，原生/WASM/真实网页与公开固定节点分别验收。"
+        },
+        "rust_native": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "本轮周期参数/同一B-Spline界候选，原生/WASM/真实网页与公开固定节点分别验收。"
+        },
+        "wasm_compile": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "本轮周期参数/同一B-Spline界候选，原生/WASM/真实网页与公开固定节点分别验收。"
+        },
+        "wasm_run": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "本轮周期参数/同一B-Spline界候选，原生/WASM/真实网页与公开固定节点分别验收。"
+        },
+        "visual_interaction": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "本轮周期参数/同一B-Spline界候选，原生/WASM/真实网页与公开固定节点分别验收。"
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "本轮周期参数/同一B-Spline界候选，原生/WASM/真实网页与公开固定节点分别验收。"
+        }
+      },
+      "description": "显示最后原生跨度0..5：横轴t、纵轴x(m)。蓝点来自真实Owner，灰为开放源，橙为闭合/开放源；周期终点独立标记，不画伪连续线。",
+      "units": "原生t无量纲，位置x为m；显示图的两个轴单位不同，不是物理几何比例。f32/f64由输入显式选择，回执显示实际参数。",
+      "web_adaptation": "只图示最后native跨度[0,5]；完整作者域保留在summary.source_domain。图没有重新求解曲线或编辑作者。",
+      "capability_ids": [
+        "Curves"
+      ],
+      "runtime": {
+        "kind": "showcase",
+        "case_id": "native-domain-mapping",
+        "presets": {
+          "普通域 / Ordinary domain": {
+            "precision": "f64",
+            "start_exponent": 2,
+            "native_parameter": 4,
+            "last_x_m": 6,
+            "closed": true,
+            "segments": 64
+          },
+          "大跨度f64 / Wide f64": {
+            "precision": "f64",
+            "start_exponent": 16,
+            "native_parameter": 4,
+            "last_x_m": 6,
+            "closed": true,
+            "segments": 64
+          },
+          "大跨度f32 / Wide f32": {
+            "precision": "f32",
+            "start_exponent": 8,
+            "native_parameter": 4,
+            "last_x_m": 6,
+            "closed": true,
+            "segments": 64
+          },
+          "周期终点 / Period end": {
+            "precision": "f64",
+            "start_exponent": 16,
+            "native_parameter": 5,
+            "last_x_m": 6,
+            "closed": true,
+            "segments": 64
+          },
+          "开放终点 / Open end": {
+            "precision": "f64",
+            "start_exponent": 16,
+            "native_parameter": 5,
+            "last_x_m": 6,
+            "closed": false,
+            "segments": 64
+          }
+        }
+      },
+      "rust_command": "cargo run --manifest-path examples/showcase/Cargo.toml --bin rcmg-showcase-cli -- native-domain-mapping '<JSON>'",
+      "title_en": "Native parameter preservation",
+      "binding_source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/runtime.rs"
+      },
+      "kernel_sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-curve/src/parametric/state.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-curve/src/parametric/bounds.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-curve/src/nurbs/interval/tight.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-curve/src/nurbs/interval/clamped.rs"
+        }
+      ],
+      "rustdoc_paths": [
+        "geometry/curve/enum.ParametricCurve.html",
+        "geometry/curve/nurbs/fn.interval_evaluation_bounds.html"
+      ],
+      "navigation_group": "curves",
+      "input_scenarios": [
+        {
+          "id": "ordinary",
+          "preset": "普通域 / Ordinary domain"
+        },
+        {
+          "id": "wide64",
+          "preset": "大跨度f64 / Wide f64"
+        },
+        {
+          "id": "wide32",
+          "preset": "大跨度f32 / Wide f32"
+        },
+        {
+          "id": "seam",
+          "preset": "周期终点 / Period end"
+        },
+        {
+          "id": "open",
+          "preset": "开放终点 / Open end"
+        }
+      ],
+      "view_frame": {
+        "bounds": [
+          [
+            0,
+            -0.5,
+            0
+          ],
+          [
+            5,
+            8.5,
+            0
+          ]
+        ]
+      }
     }
   ],
   "library_checks": [

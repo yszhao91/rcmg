@@ -10,6 +10,7 @@ use crate::model::Output;
 use serde_json::Value;
 pub fn run(id: &str, input: &Value) -> Result<Output, String> {
     match id {
+        "native-domain-mapping" => super::native_domain::run(input),
         "curve-plane-search" => super::curve_plane::run(input),
         "curve-coincidence-proof" => super::curve_coincidence::run(input),
         "curve-planar-degeneracy" => super::curve_degeneracy::run(input),

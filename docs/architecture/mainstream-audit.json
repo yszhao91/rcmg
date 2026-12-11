@@ -8,7 +8,7 @@
     "delivery": "每节点分别记录Owner、规范数据、真实消费者、独立oracle、native/WASM、复杂输入/预设/随机种子、复制代码及性能；Git/CI/Pages/注册包分开签收",
     "p0": "产品非预期错误优先；相关P0优先修复，不把无关P0全量清理作为高收益功能的前置",
     "reuse": "优先直接吸收成熟开源实现：固定源码/版本，保规范原类型与唯一Owner，来源许可、退化域、性能差分和同源demo同节点验证。",
-    "next_node": "Seal and publish original Gate3 shared Curve/AD/CAD node, verify public CI/Pages; continue remaining original f64 editing/CAD and release gates, no new algorithm families."
+    "next_node": "Finish original Gate3 native-domain/BSpline bound consumer node and publish fixed source; then remaining legacy planar/offset/API, performance, bindings and registry gates. No new algorithm families."
   },
   "source_snapshot": "原108项审计基线为Xor97a8506；G09/G10按后续真实源码/节点原件更新，不反写历史基线计数。",
   "source_file_search_count": 11697,
@@ -1497,12 +1497,28 @@
         {
           "root": "rcmg",
           "path": "crates/rcmg-curve/src/parametric/planar_interval.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-curve/src/parametric/state.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-curve/src/parametric/bounds.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-curve/src/nurbs/interval/tight.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-curve/src/nurbs/interval/clamped.rs"
         }
       ],
-      "findings": "同一十族原生f32/f64求值/Jet、精确切分/截取，以及采样与可编辑Bezier偏移。后者公开8039a087三CI签收，修小尺度阈值/斜空间线XY法向错误，原native域和累计预算保留。样点不是连续证书；完整f64 CAD作者、全族精度及生产峰值/长尾仍未关闭。 原完整区间同一性/XY退化证书已沿同一类型支持f64，修非法Z获证；精确互补参数与向外界三态分开。282 scoped、160例442预设2195种子及两网页八JS/TS通过；公开5c3e25bc三CI、2038同CI在线文件签收。旧二维求交、曲线平面求交仍须原N2收口。",
-      "implementation_verification": "bounded_native_interval_certificates_publicly_accepted_20261212",
-      "native": "本片Curve263/CAD16/Topo1/示例2共282不重复通过；Curve/Showcase strict、Xor全workspace/all-targets与全Rustdoc通过；不是全CAD双精度作者验收",
-      "wasm": "原生区间证书公开5c3e25bc三CI、160例442预设2195种子、八公网JS/TS、180入口571路径与2038在线文件同CI通过；其它G04能力各见先前固定节点，不是完整SDK",
+      "findings": "同一十族原生f32/f64求值/Jet、精确切分/截取，以及采样与可编辑Bezier偏移。后者公开8039a087三CI签收，修小尺度阈值/斜空间线XY法向错误，原native域和累计预算保留。样点不是连续证书；完整f64 CAD作者、全族精度及生产峰值/长尾仍未关闭。 原完整区间同一性/XY退化证书已沿同一类型支持f64，修非法Z获证；精确互补参数与向外界三态分开。282 scoped、160例442预设2195种子及两网页八JS/TS通过；公开5c3e25bc三CI、2038同CI在线文件签收。曲线平面有界搜索公开68b3355f签收，旧二维候选仍开放。 同一ParametricCurve正权BSpline直接复用NURBS向外界；修原生域内周期运算大平移消差造成提前回绕，保留真正终点和域外原周期政策。477项Owner/约束/CAD/Xor作者链通过，独立参数域demo及全量162例452预设2275随机本地通过，公开验收接续。",
+      "implementation_verification": "bounded_native_domain_mapping_local_passed_20261212",
+      "native": "Curve280/CAD18/Topo1/示例4/约束143/CAD约束28/Xor作者3，共477不重复通过，0忽略。原生f32/f64误差反例和共享二阶AD混合Hessian回归通过；strict/no-default/Xor全工作区all-target与全Rustdoc通过。不是全CAD双精度作者。",
+      "wasm": "本片162例452预设2275随机同源全量通过；网页和公开CI另验。既往原生证书公开5c3e25bc及曲线平面68b3355f签收，各固定节点单列，不合并计数。",
       "performance": "9个固定WASM JSON边界负载，各31样本/5预热；纯核/生产长尾与峰值未认证",
       "demo_ids": [
         "showcase-parametric-native",
@@ -1513,7 +1529,8 @@
         "showcase-curve-trim",
         "showcase-cubic-offset-fit",
         "showcase-curve-coincidence-proof",
-        "showcase-curve-planar-degeneracy"
+        "showcase-curve-planar-degeneracy",
+        "showcase-native-domain-mapping"
       ],
       "binding": "本片真实WASM/复制JS-TS；不等于正式npm/crates.io已发布",
       "owner_status": "existing_or_proposed_with_existing_capability_family",
@@ -1678,10 +1695,10 @@
           "path": "crates/rcmg-curve/src/intersection/bounds.rs"
         }
       ],
-      "findings": "局部追踪及有限搜索存在；全分支发现/周期接缝/重合域未整体认证 曲线平面旧同侧漏根和预算静默丢失已在原Curve Owner修正，按一/二原生域复用同一报告，法向尺度不改距离。新搜索/五情形demo本地验收通过，公开接续；不是根数/重根/重合拓扑认证，曲面全分支和旧二维候选仍开放。",
-      "implementation_verification": "bounded_curve_plane_search_local_passed_20261212",
+      "findings": "局部追踪及有限搜索存在；全分支发现/周期接缝/重合域未整体认证 曲线平面旧同侧漏根和预算静默丢失已在原Curve Owner修正，按一/二原生域复用同一报告，法向尺度不改距离。新搜索/五情形demo公开68b3355f三CI及2060在线文件验收通过；不是根数/重根/重合拓扑认证，曲面全分支和旧二维候选仍开放。",
+      "implementation_verification": "bounded_curve_plane_search_publicly_accepted_20261212",
       "native": "Curve271既有/新增8搜索合同+另验2斜平面/错误合同+2真实demo，共275 scoped；重复执行不累加。Curve/Showcase strict与no-default、Xor全工作区all-target检查通过",
-      "wasm": "161例447预设同源通过；随机为已通过2195记录与修正分派后40新输入的显式分段回执，非不间断全量。本地五JS/TS、六修改标记和181/577菜单通过；公开须重新全量验证",
+      "wasm": "公开68b3355f固定源三CI完整161例447预设2235随机通过；五公网JS/TS、六修改标记、181入口577路径、2060在线文件及五API页同CI制品。原本地分段回执保留原件，不替代公开全量结果。",
       "performance": "固定优化WASM JSON入口9负载×31样本/5预热：普通穿越中位0.476ms/NURBS0.718ms；1e-12相切12.192ms且4096访问/2021未解决。不是纯核、生产峰值/尾部认证。",
       "demo_ids": [
         "showcase-curve-plane-search"

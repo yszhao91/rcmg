@@ -2,8 +2,8 @@
 use crate::model::{Output, count, line, number};
 use rcmg_core::XYZ;
 use rcmg_curve::{
-    Curve, CurveIntersectionOptions, NurbsCurve, ParametricCurve,
-    curve_plane_intersection_with_options, sample_curve,
+    Curve, CurveIntersectionOptions, ParametricCurve, curve_plane_intersection_with_options,
+    sample_curve,
 };
 use rcmg_geometry::Plane;
 use serde_json::{Value, json};
@@ -40,12 +40,13 @@ pub fn run(input: &Value) -> Result<Output, String> {
         "bezier" | "tangent" => Box::new(ParametricCurve::<f64>::Bezier {
             control_points: controls,
         }),
-        "nurbs" => Box::new(NurbsCurve::new(
-            controls,
-            vec![1.; 4],
-            vec![2., 2., 2., 2., 5., 5., 5., 5.],
-            3,
-        )),
+        "nurbs" => Box::new(ParametricCurve::<f64>::BSpline {
+            degree: 3,
+            control_points: controls,
+            weights: vec![1.; 4],
+            knots: vec![2., 2., 2., 2., 5., 5., 5., 5.],
+            closed: false,
+        }),
         _ => return Err("未知曲线族".into()),
     };
     let adapter = BoundsView {

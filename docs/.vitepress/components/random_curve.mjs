@@ -29,5 +29,9 @@ export function randomCurveInput(id,value,{real,integer,preserveScenario}){
     value.scale_exponent=integer(-30,30);value.normal_exponent=integer(-30,30);
     value.plane_height_ratio=value.family==='tangent'?0:real(-.4,.3);value.tolerance_ratio=10**integer(-8,-5);return value;
   }
+  if(id==='native-domain-mapping'){
+    value.start_exponent=value.start_exponent>4?integer(value.precision==='f32'?7:15,value.precision==='f32'?10:20):integer(2,4);
+    if(value.native_parameter!==5)value.native_parameter=real(.2,4.8);value.last_x_m=real(4,8);return value;
+  }
   return null;
 }

@@ -111,6 +111,7 @@ export function inputControls(experiment, input) {
     number('tolerance_m','焊接容差 m / Weld tolerance',1e-14,.001,1e-9),
     number('max_work','工作预算 / Work budget',1,10000000,1),
   ];
+  if(id==='native-domain-mapping')return [{...select('precision','原生精度 / Precision',['f64','f32']),optionLabels:{f64:'f64 双精度',f32:'f32 单精度'}},number('native_parameter','原生参数 t / Native t',0,5,.1),number('last_x_m','终控制点 x m / Last control',2,8,.1),{key:'closed',label:'周期回绕 / Periodic',type:'checkbox',advanced:false},{...number('start_exponent','原生起点 -10^n / Start exponent',2,20,1),advanced:true},{...number('segments','显示采样段 / Display segments',16,128,1),advanced:true}];
   if(id==='curve-plane-search')return [
     {...select('family','曲线 / Curve',['bezier','nurbs','tangent']),optionLabels:{bezier:'同侧端点Bezier',nurbs:'原生域NURBS',tangent:'相切二次Bezier'}},
     number('plane_height_ratio','平面高度/尺度 / Plane height',-2,2,.05),
