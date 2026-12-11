@@ -1,0 +1,51 @@
+{
+  "status": "bounded_checked_direction_local_passed",
+  "owner": "rcmg-core",
+  "canonical_implementation": "reduction::unit_array (private)",
+  "public_APIs": [
+    "XYZ::try_normalize",
+    "Vec3::try_normalize",
+    "Quat::try_normalize",
+    "rcmg_geometry::Direction3::try_from_vec"
+  ],
+  "real_consumers": [
+    "rcmg-curve offset",
+    "Xor assembly vector/quaternion mapping"
+  ],
+  "native_tests": {
+    "passed": 1177,
+    "ignored": 3,
+    "failed": 0,
+    "strict": true
+  },
+  "xor_consumer": {
+    "passed": 36,
+    "ignored": 1,
+    "filtered": 1139,
+    "strict": true,
+    "actual_reflection_rotation": true
+  },
+  "browser": {
+    "cases": 3,
+    "presets": 12,
+    "generated": 12,
+    "native_WASM_generated": 96,
+    "copied_JS": 12,
+    "copied_strict_TS": 12,
+    "menu_entries": 165,
+    "menu_routes": 469,
+    "errors": 0,
+    "warnings": 0
+  },
+  "node_tests": 50,
+  "original_three_red_tests_preserved": true,
+  "archive_sha256": "b55574e63a251074679f24cb93e4125c79b7b668adf3aaa5ead395b25ece87db",
+  "limits": [
+    "Original eight Release gates unchanged and still open",
+    "Direct demo covers f64 Curve consumers; not all f32/WASM/AD or all math APIs certified",
+    "Existing explicit owner/performance tests remain ignored; no speed or peak-memory claim",
+    "Unchecked Direction3 constructors/cross/serde and XY/Direction2 remain in Gate2",
+    "Other pending workspace UI/Renderer changes were not accepted by the scoped Xor assembly tests"
+  ],
+  "archive_unique_names": true
+}

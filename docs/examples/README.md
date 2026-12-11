@@ -27,7 +27,7 @@
 | WASM 编译 | 151 | 11 | 0 | 0 | 3 |
 | WASM 实际运行 | 151 | 11 | 0 | 0 | 3 |
 | 可视化交互 | 150 | 12 | 0 | 0 | 3 |
-| 线上 | 132 | 32 | 0 | 0 | 1 |
+| 线上 | 130 | 34 | 0 | 0 | 1 |
 
 ## 共享构建与验收边界
 
@@ -246,10 +246,10 @@
 | `showcase-boolean-copy-array` · 复制阵列：逐孔布尔与闭合曲面 | `web_lab` | rcmg-cad | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
 | `showcase-boolean-precision` · 三维布尔：薄交体与存储精度 | `web_lab` | rcmg-cad | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
 | `showcase-polyline-fillet` · 开放折线圆角：真实圆弧与点预算 | `web_lab` | rcmg-curve | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
-| `showcase-curve-offset-planar` · 平面曲线偏移：采样与终止 | `web_lab` | rcmg-curve | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
-| `showcase-curve-offset-spatial` · 空间曲线偏移：参考方向投影 | `web_lab` | rcmg-curve | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
-| `showcase-curve-offset-variable` · 变距曲线偏移：正负距离与细分 | `web_lab` | rcmg-curve | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
-| `showcase-sample-displacement` · 采样点行：逐点位移与形状校验 | `web_lab` | rcmg-surface | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
+| `showcase-curve-offset-planar` · 平面曲线偏移：采样与终止 | `web_lab` | rcmg-curve | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
+| `showcase-curve-offset-spatial` · 空间曲线偏移：参考方向投影 | `web_lab` | rcmg-curve | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
+| `showcase-curve-offset-variable` · 变距曲线偏移：正负距离与细分 | `web_lab` | rcmg-curve | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
+| `showcase-sample-displacement` · 采样点行：逐点位移与形状校验 | `web_lab` | rcmg-surface | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
 
 ## 数据结构与算法模块
 

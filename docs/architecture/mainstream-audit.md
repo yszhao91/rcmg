@@ -53,7 +53,7 @@ P0是下阶段算法修复顺序，本轮不靠修掉少量错误冒充全面补
 
 | 编号 / Owner | 能力与原入口 | 状态 | 缺口、边界及顺序 |
 | --- | --- | --- | --- |
-| N01 · `rcmg-core` | [原生标量、向量、矩阵与四元数](../../crates/rcmg-core/src/scalar.rs) | 实现存在 | P1 · f32/f64原生基础存在；全CAD数据域不因此已经f64化 |
+| N01 · `rcmg-core` | [原生标量、向量、矩阵与四元数](../../crates/rcmg-core/src/scalar.rs) | 实现存在 | P1 · f32/f64原生基础存在；全CAD数据域不因此已经f64化；2026-12-11三维checked向量/四元数归一化统一到Core私有固定维内核，原生f32/f64极端方向与实际Curve/Xor装配有限验收；不把XY/Direction2或unchecked/serde和完整AD顺便签收 |
 | N02 · `rcmg-scalar` | [向外区间与浮点展开数值核](../../crates/rcmg-scalar/src/interval) | 实现存在 | P1 · 提供明确机器指数域的符号/向外界；不是任意精确几何构造 |
 | N03 · `rcmg-linalg` | [稠密LU、QR、SVD、Eigen](../../crates/rcmg-linalg/src/dynamic) | 实现存在 | P1 · 固定/动态入口已有；精度、秩与失败合同逐接口；不表示任意规模高效 |
 | N04 · `rcmg-linalg` | [COO/CSR/CSC、稀疏迭代与预条件](../../crates/rcmg-linalg/src/sparse/mod.rs) | 实现存在 | P1 · CG/BiCGSTAB/GMRES/LSQR、ILU0/IC0与LDLT已有；不可再列为全部缺失 |

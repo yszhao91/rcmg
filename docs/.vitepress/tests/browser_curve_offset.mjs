@@ -9,7 +9,7 @@ async function visible(field){
  assert.ok(await field.isVisible());return field;
 }
 export async function checkCurveOffsets({page,url,run,returned,pixels,output,catalog}){
- await run('三个独立曲线偏移入口：10情形、结构/标量编辑、预算恢复与真实JS-TS',async item=>{
+ await run('三个独立曲线偏移入口：12情形、结构/标量编辑、预算恢复与真实JS-TS',async item=>{
   const entries=catalog.examples.filter(e=>e.runtime?.case_id?.startsWith('curve-offset-'));
   const types=resolve(output,'types');await mkdir(resolve(types,'showcase'),{recursive:true});
   for(const name of ['rcmg_showcase.d.ts','rcmg_showcase_bg.wasm.d.ts']){const r=await page.request.get(url+'demos/showcase/'+name);assert.equal(r.status(),200);await writeFile(resolve(types,'showcase',name),await r.body());}

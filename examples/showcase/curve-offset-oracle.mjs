@@ -1,7 +1,7 @@
 // 独立三次Bernstein/解析导数oracle；仅测试，不参与页面结果计算。
 import assert from 'node:assert/strict';
 const add=(a,b)=>a.map((x,i)=>x+b[i]),sub=(a,b)=>a.map((x,i)=>x-b[i]),mul=(a,s)=>a.map(x=>x*s);
-const dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0),norm=a=>Math.hypot(...a),unit=a=>mul(a,1/norm(a));
+const dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0),norm=a=>Math.hypot(...a),unit=a=>{const scale=Math.max(...a.map(Math.abs));const reduced=a.map(x=>x/scale);return reduced.map(x=>x/norm(reduced));};
 const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
 function expected(input,id,t){
  const u=(t-input.native_domain[0])/(input.native_domain[1]-input.native_domain[0]),v=1-u,c=input.control_points_m;

@@ -49,16 +49,10 @@ impl<T: FloatScalar> Direction3<T> {
         Self { inner: normalized }
     }
 
-    /// 尝试从向量创建方向（如果长度为零则返回 None）
+    /// 从原标量向量检查创建方向；零或非有限返回None，复用Core的尺度无关准入。
     #[inline]
     pub fn try_from_vec(v: XYZ<T>) -> Option<Self> {
-        let len = v.length();
-        let epsilon = T::from_f32(1e-10);
-        if len > epsilon {
-            Some(Self { inner: v / len })
-        } else {
-            None
-        }
+        v.try_normalize().map(|inner| Self { inner })
     }
 
     /// 创建 X 轴方向

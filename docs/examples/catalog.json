@@ -26121,60 +26121,60 @@
           "evidence": [
             {
               "root": "rcmg",
-              "path": "docs/examples/evidence/curve-offset-release-20261211.json"
+              "path": "docs/examples/evidence/checked-direction-20261211.json"
             }
           ],
-          "scope": "三个独立偏移采样：10预设/80种子，真实参数编辑、错误恢复及JS/TS；非全区间连续证书"
+          "scope": "共享Core方向核；12预设96生成、12JS/严格TS与真实参数/预算恢复；非连续误差证明"
         },
         "rust_native": {
           "status": "passed",
           "evidence": [
             {
               "root": "rcmg",
-              "path": "docs/examples/evidence/curve-offset-release-20261211.json"
+              "path": "docs/examples/evidence/checked-direction-20261211.json"
             }
           ],
-          "scope": "三个独立偏移采样：10预设/80种子，真实参数编辑、错误恢复及JS/TS；非全区间连续证书"
+          "scope": "共享Core方向核；12预设96生成、12JS/严格TS与真实参数/预算恢复；非连续误差证明"
         },
         "wasm_compile": {
           "status": "passed",
           "evidence": [
             {
               "root": "rcmg",
-              "path": "docs/examples/evidence/curve-offset-release-20261211.json"
+              "path": "docs/examples/evidence/checked-direction-20261211.json"
             }
           ],
-          "scope": "三个独立偏移采样：10预设/80种子，真实参数编辑、错误恢复及JS/TS；非全区间连续证书"
+          "scope": "共享Core方向核；12预设96生成、12JS/严格TS与真实参数/预算恢复；非连续误差证明"
         },
         "wasm_run": {
           "status": "passed",
           "evidence": [
             {
               "root": "rcmg",
-              "path": "docs/examples/evidence/curve-offset-release-20261211.json"
+              "path": "docs/examples/evidence/checked-direction-20261211.json"
             }
           ],
-          "scope": "三个独立偏移采样：10预设/80种子，真实参数编辑、错误恢复及JS/TS；非全区间连续证书"
+          "scope": "共享Core方向核；12预设96生成、12JS/严格TS与真实参数/预算恢复；非连续误差证明"
         },
         "visual_interaction": {
           "status": "passed",
           "evidence": [
             {
               "root": "rcmg",
-              "path": "docs/examples/evidence/curve-offset-release-20261211.json"
+              "path": "docs/examples/evidence/checked-direction-20261211.json"
             }
           ],
-          "scope": "三个独立偏移采样：10预设/80种子，真实参数编辑、错误恢复及JS/TS；非全区间连续证书"
+          "scope": "共享Core方向核；12预设96生成、12JS/严格TS与真实参数/预算恢复；非连续误差证明"
         },
         "pages_online": {
-          "status": "passed",
+          "status": "not_verified",
           "evidence": [
             {
               "root": "rcmg",
-              "path": "docs/examples/evidence/curve-offset-release-20261211.json"
+              "path": "docs/examples/evidence/checked-direction-20261211.json"
             }
           ],
-          "scope": "固定公开b057dc4f3，三CI/10情形10JS-TS/164入口459路由及同CI在线字节"
+          "scope": "本节点公开CI/Pages另验；历史公开曲线节点仍见原件"
         }
       },
       "description": "直接调用同一Curve采样偏移核；原生f64参数、真实样点和累计预算。 / Native f64 sampled offsets with explicit limits.",
@@ -26537,60 +26537,60 @@
           "evidence": [
             {
               "root": "rcmg",
-              "path": "docs/examples/evidence/curve-offset-release-20261211.json"
+              "path": "docs/examples/evidence/checked-direction-20261211.json"
             }
           ],
-          "scope": "三个独立偏移采样：10预设/80种子，真实参数编辑、错误恢复及JS/TS；非全区间连续证书"
+          "scope": "共享Core方向核；12预设96生成、12JS/严格TS与真实参数/预算恢复；非连续误差证明"
         },
         "rust_native": {
           "status": "passed",
           "evidence": [
             {
               "root": "rcmg",
-              "path": "docs/examples/evidence/curve-offset-release-20261211.json"
+              "path": "docs/examples/evidence/checked-direction-20261211.json"
             }
           ],
-          "scope": "三个独立偏移采样：10预设/80种子，真实参数编辑、错误恢复及JS/TS；非全区间连续证书"
+          "scope": "共享Core方向核；12预设96生成、12JS/严格TS与真实参数/预算恢复；非连续误差证明"
         },
         "wasm_compile": {
           "status": "passed",
           "evidence": [
             {
               "root": "rcmg",
-              "path": "docs/examples/evidence/curve-offset-release-20261211.json"
+              "path": "docs/examples/evidence/checked-direction-20261211.json"
             }
           ],
-          "scope": "三个独立偏移采样：10预设/80种子，真实参数编辑、错误恢复及JS/TS；非全区间连续证书"
+          "scope": "共享Core方向核；12预设96生成、12JS/严格TS与真实参数/预算恢复；非连续误差证明"
         },
         "wasm_run": {
           "status": "passed",
           "evidence": [
             {
               "root": "rcmg",
-              "path": "docs/examples/evidence/curve-offset-release-20261211.json"
+              "path": "docs/examples/evidence/checked-direction-20261211.json"
             }
           ],
-          "scope": "三个独立偏移采样：10预设/80种子，真实参数编辑、错误恢复及JS/TS；非全区间连续证书"
+          "scope": "共享Core方向核；12预设96生成、12JS/严格TS与真实参数/预算恢复；非连续误差证明"
         },
         "visual_interaction": {
           "status": "passed",
           "evidence": [
             {
               "root": "rcmg",
-              "path": "docs/examples/evidence/curve-offset-release-20261211.json"
+              "path": "docs/examples/evidence/checked-direction-20261211.json"
             }
           ],
-          "scope": "三个独立偏移采样：10预设/80种子，真实参数编辑、错误恢复及JS/TS；非全区间连续证书"
+          "scope": "共享Core方向核；12预设96生成、12JS/严格TS与真实参数/预算恢复；非连续误差证明"
         },
         "pages_online": {
-          "status": "passed",
+          "status": "not_verified",
           "evidence": [
             {
               "root": "rcmg",
-              "path": "docs/examples/evidence/curve-offset-release-20261211.json"
+              "path": "docs/examples/evidence/checked-direction-20261211.json"
             }
           ],
-          "scope": "固定公开b057dc4f3，三CI/10情形10JS-TS/164入口459路由及同CI在线字节"
+          "scope": "本节点公开CI/Pages另验；历史公开曲线节点仍见原件"
         }
       },
       "description": "直接调用同一Curve采样偏移核；原生f64参数、真实样点和累计预算。 / Native f64 sampled offsets with explicit limits.",
@@ -26684,6 +26684,88 @@
             "max_depth": 20,
             "max_output_points": 2048,
             "max_evaluations": 8192
+          },
+          "极大有限参考方向 / Huge finite reference": {
+            "control_points_m": [
+              [
+                -1.0,
+                0.0,
+                0.0
+              ],
+              [
+                -0.5,
+                1.2,
+                0.6
+              ],
+              [
+                0.5,
+                -1.2,
+                1.0
+              ],
+              [
+                1.0,
+                0.0,
+                0.2
+              ]
+            ],
+            "native_domain": [
+              0.0,
+              1.0
+            ],
+            "reference_direction": [
+              1.7e+308,
+              -1.7e+308,
+              1.7e+308
+            ],
+            "distance_m": 0.15,
+            "chord_tolerance_m": 0.001,
+            "sampling": "adaptive",
+            "sample_points": 16,
+            "initial_segments": 4,
+            "max_depth": 20,
+            "max_output_points": 2048,
+            "max_evaluations": 8192
+          },
+          "极小非零参考方向 / Tiny nonzero reference": {
+            "control_points_m": [
+              [
+                -1.0,
+                0.0,
+                0.0
+              ],
+              [
+                -0.5,
+                1.2,
+                0.6
+              ],
+              [
+                0.5,
+                -1.2,
+                1.0
+              ],
+              [
+                1.0,
+                0.0,
+                0.2
+              ]
+            ],
+            "native_domain": [
+              0.0,
+              1.0
+            ],
+            "reference_direction": [
+              1e-308,
+              -1e-308,
+              1e-308
+            ],
+            "distance_m": 0.15,
+            "chord_tolerance_m": 0.001,
+            "sampling": "adaptive",
+            "sample_points": 16,
+            "initial_segments": 4,
+            "max_depth": 20,
+            "max_output_points": 2048,
+            "max_evaluations": 8192
           }
         }
       },
@@ -26730,6 +26812,14 @@
         {
           "id": "2",
           "preset": "平行方向明确拒绝 / Parallel reference rejection"
+        },
+        {
+          "id": "reference-large",
+          "preset": "极大有限参考方向 / Huge finite reference"
+        },
+        {
+          "id": "reference-tiny",
+          "preset": "极小非零参考方向 / Tiny nonzero reference"
         }
       ],
       "view_frame": {
@@ -26774,60 +26864,60 @@
           "evidence": [
             {
               "root": "rcmg",
-              "path": "docs/examples/evidence/curve-offset-release-20261211.json"
+              "path": "docs/examples/evidence/checked-direction-20261211.json"
             }
           ],
-          "scope": "三个独立偏移采样：10预设/80种子，真实参数编辑、错误恢复及JS/TS；非全区间连续证书"
+          "scope": "共享Core方向核；12预设96生成、12JS/严格TS与真实参数/预算恢复；非连续误差证明"
         },
         "rust_native": {
           "status": "passed",
           "evidence": [
             {
               "root": "rcmg",
-              "path": "docs/examples/evidence/curve-offset-release-20261211.json"
+              "path": "docs/examples/evidence/checked-direction-20261211.json"
             }
           ],
-          "scope": "三个独立偏移采样：10预设/80种子，真实参数编辑、错误恢复及JS/TS；非全区间连续证书"
+          "scope": "共享Core方向核；12预设96生成、12JS/严格TS与真实参数/预算恢复；非连续误差证明"
         },
         "wasm_compile": {
           "status": "passed",
           "evidence": [
             {
               "root": "rcmg",
-              "path": "docs/examples/evidence/curve-offset-release-20261211.json"
+              "path": "docs/examples/evidence/checked-direction-20261211.json"
             }
           ],
-          "scope": "三个独立偏移采样：10预设/80种子，真实参数编辑、错误恢复及JS/TS；非全区间连续证书"
+          "scope": "共享Core方向核；12预设96生成、12JS/严格TS与真实参数/预算恢复；非连续误差证明"
         },
         "wasm_run": {
           "status": "passed",
           "evidence": [
             {
               "root": "rcmg",
-              "path": "docs/examples/evidence/curve-offset-release-20261211.json"
+              "path": "docs/examples/evidence/checked-direction-20261211.json"
             }
           ],
-          "scope": "三个独立偏移采样：10预设/80种子，真实参数编辑、错误恢复及JS/TS；非全区间连续证书"
+          "scope": "共享Core方向核；12预设96生成、12JS/严格TS与真实参数/预算恢复；非连续误差证明"
         },
         "visual_interaction": {
           "status": "passed",
           "evidence": [
             {
               "root": "rcmg",
-              "path": "docs/examples/evidence/curve-offset-release-20261211.json"
+              "path": "docs/examples/evidence/checked-direction-20261211.json"
             }
           ],
-          "scope": "三个独立偏移采样：10预设/80种子，真实参数编辑、错误恢复及JS/TS；非全区间连续证书"
+          "scope": "共享Core方向核；12预设96生成、12JS/严格TS与真实参数/预算恢复；非连续误差证明"
         },
         "pages_online": {
-          "status": "passed",
+          "status": "not_verified",
           "evidence": [
             {
               "root": "rcmg",
-              "path": "docs/examples/evidence/curve-offset-release-20261211.json"
+              "path": "docs/examples/evidence/checked-direction-20261211.json"
             }
           ],
-          "scope": "固定公开b057dc4f3，三CI/10情形10JS-TS/164入口459路由及同CI在线字节"
+          "scope": "本节点公开CI/Pages另验；历史公开曲线节点仍见原件"
         }
       },
       "description": "直接调用同一Curve采样偏移核；原生f64参数、真实样点和累计预算。 / Native f64 sampled offsets with explicit limits.",
@@ -27057,14 +27147,14 @@
           "scope": "6预设48生成、6JS/严格TS，真实坐标/倍率/预算恢复；只位移样本，不签等距曲面或实体"
         },
         "pages_online": {
-          "status": "not_verified",
+          "status": "passed",
           "evidence": [
             {
               "root": "rcmg",
               "path": "docs/examples/evidence/sample-displacement-20261211.json"
             }
           ],
-          "scope": "本节点公开部署另验"
+          "scope": "固定公开1aaf34e，三CI/6JS-TS及真实坐标/倍率/预算恢复，1725站点文件和3个API页面同CI；旧Algo函数/类型404"
         }
       },
       "description": "灰色原采样行、蓝色结果、橙色位移；直接调用Surface原核，拒绝静默丢点。 / Borrowed sample rows and displacement fields.",

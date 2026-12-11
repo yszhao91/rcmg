@@ -36,6 +36,24 @@ pub fn sum<T: FloatScalar>(values: impl Iterator<Item = T>) -> T {
     total
 }
 
+/// Core坐标/四元数共用的检查归一化；固定维度栈数组，热路径无分配。
+/// 将原Quat的缩放正文归集于此，XYZ和Quat不各留一套尺度/有限值准入。
+pub(crate) fn unit_array<T: FloatScalar, const N: usize>(values: [T; N]) -> Option<[T; N]> {
+    let mut scale = T::ZERO;
+    for x in values {
+        if x.abs().partial_cmp(&(T::ONE / T::ZERO)) != Some(core::cmp::Ordering::Less) {
+            return None;
+        }
+        scale = scale.max(x.abs());
+    }
+    if scale == T::ZERO {
+        return None;
+    }
+    let values = values.map(|v| v / scale);
+    let length = norm(values.into_iter());
+    Some(values.map(|v| v / length))
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

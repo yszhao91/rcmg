@@ -1,4 +1,4 @@
-//! 原浮点几何运算；保f32/f64算序和既有准入策略。
+//! 原浮点坐标运算；checked归一化复用Core缩放范数，不把世界尺度当作零阈值。
 use super::XYZ;
 use crate::scalar::FloatScalar;
 // 浮点数专用方法
@@ -9,11 +9,8 @@ impl<T: FloatScalar> XYZ<T> {
         self.length_squared().sqrt()
     }
 
-    /// 归一化（返回单位坐标）
-    ///
-    /// # Panics
-    ///
-    /// 如果长度为 0，则 panic
+    /// 按原平方范数直接归一化；调用方保证非零有限且中间量可表示。
+    /// 非法/超范围输入按IEEE算术传播，不承诺panic；需要检查时用try_normalize。
     #[inline]
     pub fn normalize(self) -> Self {
         let len = self.length();
@@ -24,24 +21,16 @@ impl<T: FloatScalar> XYZ<T> {
         }
     }
 
-    /// 安全归一化（如果长度为 0，返回 None）
+    /// 检查并归一化：零或非有限向量返回None；非零不使用固定长度阈值。
+    /// 先消除输入尺度，再复用Core范数，避免平方下溢或真实长度溢出。
+    /// 结果为原标量的近似单位向量，不提供各分量方向误差证书。
     #[inline]
     pub fn try_normalize(self) -> Option<Self> {
-        let len_sq = self.length_squared();
-        let epsilon = T::from_f32(1e-10);
-        if len_sq > epsilon {
-            let len = len_sq.sqrt();
-            Some(Self {
-                x: self.x / len,
-                y: self.y / len,
-                z: self.z / len,
-            })
-        } else {
-            None
-        }
+        let [x, y, z] = crate::reduction::unit_array([self.x, self.y, self.z])?;
+        Some(Self::new(x, y, z))
     }
 
-    /// 归一化，如果长度为 0 则返回零向量
+    /// 检查归一化；零或非有限输入显式回退零向量。需要区分失败时使用try_normalize。
     #[inline]
     pub fn normalize_or_zero(self) -> Self {
         self.try_normalize().unwrap_or(Self::ZERO)

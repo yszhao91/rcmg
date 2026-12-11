@@ -131,7 +131,7 @@
           "path": "crates/rcmg-core/src/xyz.rs"
         }
       ],
-      "findings": "f32/f64原生基础存在；全CAD数据域不因此已经f64化",
+      "findings": "f32/f64原生基础存在；全CAD数据域不因此已经f64化；2026-12-11三维checked向量/四元数归一化统一到Core私有固定维内核，原生f32/f64极端方向与实际Curve/Xor装配有限验收；不把XY/Direction2或unchecked/serde和完整AD顺便签收",
       "implementation_verification": "source_contract_review_only",
       "native": "not_rerun_in_this_audit",
       "wasm": "not_rerun_in_this_audit",

@@ -1,22 +1,13 @@
 //! 偏移方向公式的唯一状态求值；范数复用Core。
 use super::{OffsetDirection, OffsetError};
 use crate::{operations::Curve, scalar::is_finite};
-use rcmg_core::{FloatScalar, XYZ, reduction::norm};
+use rcmg_core::{FloatScalar, XYZ};
 
 pub(super) fn finite_point<T: FloatScalar>(p: XYZ<T>) -> bool {
     [p.x, p.y, p.z].into_iter().all(is_finite)
 }
 pub(super) fn unit<T: FloatScalar>(v: XYZ<T>) -> Result<XYZ<T>, OffsetError> {
-    if !finite_point(v) {
-        return Err(OffsetError::InvalidDirection);
-    }
-    // 方向只关心比例；先消除输入尺度，避免真实范数超过T::MAX而误拒绝有限方向。
-    let scale = v.x.abs().max(v.y.abs()).max(v.z.abs());
-    if scale == T::ZERO {
-        return Err(OffsetError::InvalidDirection);
-    }
-    let v = v / scale;
-    Ok(v / norm([v.x, v.y, v.z].into_iter()))
+    v.try_normalize().ok_or(OffsetError::InvalidDirection)
 }
 pub(super) fn sample<T: FloatScalar>(
     curve: &(impl Curve<T> + ?Sized),
