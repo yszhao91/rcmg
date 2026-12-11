@@ -1,4 +1,5 @@
 import {assertMeasurement,measurementCases} from './measurement-oracle.mjs';
+import {assertTopologyValidation,topologyValidationCases} from './topology-validation-oracle.mjs';
 import {assertSampleEstimate,sampleEstimateCases} from './sample-estimate-oracle.mjs';
 import {assertFixedQuadrature} from './fixed-quadrature-oracle.mjs';
 import {assertDisplacement} from './displacement-oracle.mjs';
@@ -47,6 +48,7 @@ for (const entry of selectCases(catalog.examples.filter(entry => entry.runtime?.
     if(entry.runtime.case_id==='integration')assertFixedQuadrature(actual,input);
     if(sampleEstimateCases.includes(entry.runtime.case_id))assertSampleEstimate(actual,input,entry.runtime.case_id);
     if(measurementCases.includes(entry.runtime.case_id))assertMeasurement(actual,input,entry.runtime.case_id);
+    if(topologyValidationCases.includes(entry.runtime.case_id))assertTopologyValidation(actual,input,entry.runtime.case_id);
     if(entry.runtime.case_id==='sample-displacement')assertSampleDisplacement(actual,input);
     if(entry.runtime.case_id.startsWith('curve-offset-'))assertCurveOffset(actual,input,entry.runtime.case_id);
     if(entry.runtime.case_id==='polyline-fillet')assertPolylineFillet(actual,input);
@@ -55,7 +57,7 @@ for (const entry of selectCases(catalog.examples.filter(entry => entry.runtime?.
     if(entry.runtime.case_id==='analytic-precision')assertAnalyticPrecision(actual,input);
     if(entry.runtime.case_id==='parametric-native')assertParametricNative(actual,input);
     if(entry.runtime.case_id==='interval-midpoint')assertMidpoint(actual,input);
-    if(entry.runtime.case_id.startsWith('topo-'))assertEuler(actual,input,entry.runtime.case_id);
+    if(['topo-delete-leaf','topo-split-edge','topo-join-faces','topo-join-edges'].includes(entry.runtime.case_id))assertEuler(actual,input,entry.runtime.case_id);
     if(entry.runtime.case_id==='sobol-2d')assertSobol(actual,input);
     if(entry.runtime.case_id==='adaptive-integration')assertAdaptive(actual,input);
     if(entry.runtime.case_id.startsWith('gjk-'))assertGjk(actual,input);

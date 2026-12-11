@@ -1,4 +1,5 @@
 import {checkMeasurements} from './browser_measurement.mjs';
+import {checkTopologyValidation} from './browser_topology_validation.mjs';
 import {checkSampleEstimates} from './browser_sample_estimates.mjs';
 import {checkFixedQuadrature} from './browser_fixed_quadrature.mjs';
 import {checkDisplacements} from './browser_displacement.mjs';
@@ -42,6 +43,7 @@ for (const key of ['playwright', 'browser', 'evidence']) if (!args[key]) throw n
 const output = resolve(args.evidence);
 await mkdir(output, { recursive: true });
 await writeFile(resolve(output,'browser_gjk.mjs'),await readFile(new URL('./browser_gjk.mjs',import.meta.url)));
+await writeFile(resolve(output,'browser_topology_validation.mjs'),await readFile(new URL('./browser_topology_validation.mjs',import.meta.url)));
 await writeFile(resolve(output,'browser_registration.mjs'),await readFile(new URL('./browser_registration.mjs',import.meta.url)));
 await writeFile(resolve(output,'browser_menu.mjs'),await readFile(new URL('./browser_menu.mjs',import.meta.url)));
 await writeFile(resolve(output,'browser_sampling.mjs'),await readFile(new URL('./browser_sampling.mjs',import.meta.url)));
@@ -74,10 +76,12 @@ const server = createServer(async (request, response) => {
 });
 if (!args.url) await new Promise(accept => server.listen(0, '127.0.0.1', accept));
 const url = args.url || `http://127.0.0.1:${server.address().port}/rcmg/`;
-const { chromium } = createRequire(import.meta.url)(resolve(args.playwright));
+const { chromium, request } = createRequire(import.meta.url)(resolve(args.playwright));
 const browser = await chromium.launch({ executablePath: resolve(args.browser), headless: true,
   ...(args.proxy ? {proxy:{server:args.proxy}} : {}) });
 const page = await browser.newPage({ viewport: { width: 1400, height: 1000 } });
+// 接口取字节与Chrome页面可分别选路；始终访问同一公网URL并逐字节核对，绝不本地替换资源。
+const assetClient = args.url && args['asset-transport'] === 'direct' ? await request.newContext() : null;
 await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
 const entryIds={segments:'web_segment_pair',polygons:'web_polygon',transform:'web-transform',bezier:'web-bezier',bvh:'web-bvh',roots:'web-roots'};
 const report = { url, framework: 'vitepress@1.6.4', runtime: 'real_browser_wasm', status: 'running', cases: [], errors: [], warnings:[],
@@ -91,16 +95,17 @@ for (const path of ['index.html', 'labs.html', 'catalog.html', 'docs/examples/ca
   const bytes = await readFile(resolve(directory, path));
   const sha256 = createHash('sha256').update(bytes).digest('hex');
   if (args.url) {
-    const response = await page.request.get(url + path + `?verify=${Date.now()}`,{timeout:httpTimeout});
+    const response = await (assetClient || page.request).get(url + path + `?verify=${Date.now()}`,{timeout:httpTimeout});
     assert.equal(response.status(), 200, path);
     assert.equal(createHash('sha256').update(await response.body()).digest('hex'), sha256, `Published bytes differ: ${path}`);
   }
   report.artifacts.push({ path, bytes: bytes.length, sha256, online_matches: Boolean(args.url) });
 }
+report.asset_transport = assetClient ? 'direct API bytes; original Chrome route unchanged' : 'page context';
 } catch(error) {
   report.status='failed'; report.error=String(error.stack||error);
   await writeFile(resolve(output,'browser.json'),JSON.stringify(report,null,2)+'\n','utf8');
-  await browser.close(); if(server.listening) await new Promise(accept=>server.close(accept));
+  await assetClient?.dispose(); await browser.close(); if(server.listening) await new Promise(accept=>server.close(accept));
   throw error;
 }
 page.on('pageerror', error => report.errors.push(String(error)));
@@ -124,7 +129,8 @@ async function returned(lab) { await page.waitForFunction(id =>
   await page.waitForFunction(id=>['ready','error'].includes(document.querySelector(`[data-lab="${id}"] .rcmg-visual`)?.dataset.previewState),await lab.getAttribute('data-lab'));
   assert.equal(await lab.locator('.rcmg-visual').getAttribute('data-preview-state'),'ready',(await lab.getByRole('alert').allTextContents()).join('; ')); }
 try {
-  if(args.checks==='measurements'){await checkMeasurements({page,url,run,returned,pixels,output,catalog});}
+  if(args.checks==='measurements'){await checkMeasurements({page,url,run,returned,pixels,output,catalog,requestClient:assetClient});}
+  else if(args.checks==='topology-validation'){await checkTopologyValidation({page,url,run,returned,pixels,output,catalog,requestClient:assetClient});}
   else if(args.checks==='menu') {await checkExampleMenu({page,url,run,returned,output,catalog,directory});}
   else if(args.checks==='sampling') {await checkSampling({page,url,run,returned,pixels,output,catalog});}
   else if(args.checks==='boolean') {await checkBoolean({page,url,run,returned,pixels,output,catalog});}
@@ -324,6 +330,7 @@ try {
 } catch (error) { report.status = 'failed'; report.error = String(error.stack || error); process.exitCode = 1; }
 finally {
   await writeFile(resolve(output, 'browser.json'), JSON.stringify(report, null, 2) + '\n', 'utf8');
+  await assetClient?.dispose();
   await browser.close(); if (server.listening) await new Promise(accept => server.close(accept));
   console.log(JSON.stringify({ status: report.status, cases: report.cases.map(x => [x.name, x.status]), errors: report.errors }));
 }

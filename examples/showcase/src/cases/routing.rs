@@ -11,6 +11,8 @@ use super::{boolean_copy_array,boolean_precision};
 use serde_json::Value;
 pub fn run(id: &str, input: &Value) -> Result<Output, String> {
     match id {
+        "topo-manifold-check" => super::topology_validation::run(id,input),
+        "topo-winding-check" => super::topology_validation::run(id,input),
         "mesh-surface-properties" => super::mesh_measurement::run(id,input),
         "mesh-mass-properties" => super::mesh_measurement::run(id,input),
         "polyline-turns" => super::polyline_turns::run(input),

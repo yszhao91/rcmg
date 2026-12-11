@@ -23,12 +23,20 @@ const controls = [
 // 旧统一输入包含其它案例的字段；条件过滤后的无关字段不能被通用表单重新加入。
 export function conditionalParameter(experiment,key){
  const id=experiment.entry?.runtime?.case_id||experiment.id;
+ if(['topo-manifold-check','topo-winding-check'].includes(id)&&['shape','scale_m','height_m','split_vertex','reverse_second','normal_length_m'].includes(key))return true;
  if(['mesh-surface-properties','mesh-mass-properties'].includes(id)&&['width_m','height_m','depth_m','shift_m','tilt_degrees','cut_ratio','cavity_offset','shape','max_vertices','max_work','cancel_after'].includes(key))return true;
  if(['sampled-integral','pi-estimate'].includes(id)&&['count','seed','a','b','function','max_samples','cancel_after'].includes(key))return true;
  return /^(constraint-|model-|boolean-exact-)/.test(id)&&controls.some(control=>control.key===key);
 }
 export function inputControls(experiment, input) {
   const id = experiment.entry?.runtime?.case_id || experiment.id;
+  if(['topo-manifold-check','topo-winding-check'].includes(id))return [
+   ...(!Array.isArray(input.vertices_m)?[
+    select('shape','关联情形 / Incidence',id==='topo-manifold-check'?['pair','pinched','hole_overuse','bad_reference']:['pair','hole_pair']),
+    number('scale_m','平面尺寸 m / Planar size',.05,6,.05),number('height_m','折面高度 m / Fold height',.02,6,.05),
+    ...(input.shape==='pinched'?[{key:'split_vertex',label:'拆开夹点（独立身份） / Split vertex identity',type:'checkbox'}]:[]),
+    ...(input.shape==='pair'||input.shape==='hole_pair'?[{key:'reverse_second',label:'反转第二面 / Reverse second face',type:'checkbox'}]:[])]:[]),
+   {...number('normal_length_m','法向标记长度 m / Normal marker',.001,2,.01),advanced:true}];
   if(['mesh-surface-properties','mesh-mass-properties'].includes(id))return [
     ...(!Array.isArray(input.vertices_m)?[
       select('shape','形状 / Shape',id==='mesh-surface-properties'?['u','hole','triangle']:['cube','tetrahedron','cavity','reversed','open']),

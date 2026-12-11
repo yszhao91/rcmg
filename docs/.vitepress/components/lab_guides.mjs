@@ -2,6 +2,12 @@
 import {constraintObservations} from './constraint_guides.mjs';
 const guide = (question, observe, experiment) => ({ question, observe, experiment });
 const specific = {
+  'topo-manifold-check':guide('两张面碰在一点，为什么不一定是流形？ / Vertex and edge manifoldness',
+    '蓝绿边是原面，红色标记来自Topo真实拒绝。夹点只有原V0一个身份；勾选拆开夹点后，坐标仍重合但身份分成V0/V5。这里只检查所选壳的边use与顶点邻域；开放或多分量可以通过，不代表几何嵌入合法。',
+    '先切夹点并切换独立身份，再看孔边被三面使用及坏引用。高度改变空间形状；翻面不会改变流形性。可展开JSON编辑原顶点、边start/end及面outer/holes（均为原边ID）。'),
+  'topo-winding-check':guide('共边方向相同，为什么两个面不一致？ / Provided face winding',
+    '蓝绿线段是原面，F编号后的n表示原环正法向，标记从真实材料面片起始；同向共边由Owner标红。孔环密集时只标外部顶点编号，全部原身份保留在JSON。反转第二面只改变原环次序。通过不代表实体外向、闭合、无自交或空腔包含。',
+    '切换反转第二面，观察法向和真实通过/拒绝。孔壁预设可检查外环之外的共享边。尺寸、高度和种子均可改；原始索引与拒绝原因在回执内。'),
   'mesh-surface-properties':guide('凹口或偏心孔怎样改变面积与质心？ / Area and weighted centroid',
     '蓝边是材料轮廓，绿色十字是原Mesh核返回的面积质心；不是所有顶点的平均。直接修改宽高和切除比例，观察质心移动。',
     '六个情形各有独立页面。倾斜仍使用同一三维面积；可展开输入JSON改原顶点/三角索引，高级取消和坏索引保留拒绝。'),
@@ -180,6 +186,12 @@ Object.assign(names,{trapezoid:'梯形积分 / Trapezoid',simpson:'Simpson 积�
 Object.assign(names,{midpoint:'中点 / Midpoint',inside:'位于区间内 / Inside',midpoint_bits_hex:'f64位模式 / Bits',regions:'材料区域 / Regions',holes:'孔 / Holes',input_vertices:'输入点 / Input vertices',
   output_vertices:'结果点 / Output vertices',work_units:'工作数 / Work',operation:'操作 / Operation',fill_rule:'填充规则 / Fill rule'});
 export function resultFacts(summary) {
+  if(['topo-manifold-check','topo-winding-check'].includes(summary?.operation))return [
+    {label:'所选检查 / Check',value:summary.operation==='topo-manifold-check'?'流形 / Manifold':'局部绕序 / Winding'},
+    {label:'结果 / Result',value:summary.accepted?'通过 / Pass':'拒绝 / Rejected'},
+    ...(summary.error?[{label:'原始拒绝 / Owner error',value:summary.error}]:[]),
+    {label:'原顶点 / Vertices',value:summary.source.vertices_m.length},
+    {label:'所选面 / Selected faces',value:summary.shell_faces.length}];
   if (!summary) return [];
   if(['sampled-integral','pi-estimate'].includes(summary.demo))return [
     {label:'原核结果 / Result',value:summary.status==='rejected'?'明确拒绝 / '+summary.error_reason:Number(summary.value.toPrecision(8))},

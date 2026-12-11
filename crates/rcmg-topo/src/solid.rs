@@ -5,7 +5,7 @@
 extern crate alloc;
 use crate::brep::BRep;
 use crate::shell::{Shell, ShellIndex};
-use alloc::{vec, vec::Vec};
+use alloc::{collections::BTreeSet, vec, vec::Vec};
 use rcmg_core::XYZ;
 
 /// Solid 索引
@@ -44,7 +44,7 @@ impl Solid {
         shells
     }
 
-    /// 验证 Solid 的拓扑一致性
+    /// 验证派生关联、闭合及互异壳身份；不证明空间嵌入或空腔包含关系。
     pub fn validate(&self, shells: &[Shell], brep: &BRep) -> bool {
         // 检查外壳索引有效
         if self.outer_shell >= shells.len() {
@@ -61,8 +61,12 @@ impl Solid {
             return false;
         }
 
-        // 检查所有内壳
+        let mut seen = BTreeSet::from([self.outer_shell]);
+        // 原壳身份不能作为自己的空腔，也不能重复相减。
         for &shell_idx in &self.inner_shells {
+            if !seen.insert(shell_idx) {
+                return false;
+            }
             if shell_idx >= shells.len() {
                 return false;
             }
@@ -90,11 +94,11 @@ impl Solid {
     ) -> Result<rcmg_mesh::measurement::BoundaryMassProperties, crate::BRepOperationError> {
         crate::derived_measurement::mass(self, shells, brep)
     }
-    /// 体积m³；闭合声明不是闭合证书，坏输入明确拒绝。
+    /// 体积L³（Xor为m³）；闭合声明不是闭合证书，坏输入明确拒绝。
     pub fn volume(&self, shells: &[Shell], brep: &BRep) -> Result<f64, crate::BRepOperationError> {
         Ok(self.mass_properties(shells, brep)?.volume)
     }
-    /// 合法实体边界面积m²，含空腔表面。
+    /// 合法实体边界面积L²（Xor为m²），含空腔表面。
     pub fn surface_area(
         &self,
         shells: &[Shell],

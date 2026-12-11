@@ -1,5 +1,6 @@
 //! 派生直边BRep到Mesh测度Owner的最小映射，不保存第二份作者或积分算法。
-use crate::{BRep, BRepOperationError as Error, FaceIndex, Shell, Solid};
+use crate::brep::incidence::{BoundaryIncidence, charge};
+use crate::{BRep, BRepOperationError as Error, Shell, Solid};
 use alloc::{
     collections::{BTreeMap, BTreeSet},
     vec::Vec,
@@ -11,70 +12,16 @@ use rcmg_mesh::{
     orientation::orient_triangle_winding_with_work,
 };
 
-const MAX_WORK: usize = 32_000_000;
-pub(crate) fn charge(used: &mut usize, amount: usize) -> Result<(), Error> {
-    *used = used
-        .checked_add(amount)
-        .filter(|n| *n <= MAX_WORK)
-        .ok_or(Error::Budget)?;
-    Ok(())
-}
-pub(crate) fn incidence(faces: &[FaceIndex], brep: &BRep) -> Result<BTreeMap<usize, usize>, Error> {
-    let mut used = 0;
-    incidence_with_work(faces, brep, &mut |n| charge(&mut used, n))
-}
-fn incidence_with_work(
-    faces: &[FaceIndex],
-    brep: &BRep,
-    work: &mut impl FnMut(usize) -> Result<(), Error>,
-) -> Result<BTreeMap<usize, usize>, Error> {
-    let mut seen = BTreeSet::new();
-    let mut edges = BTreeMap::new();
-    if faces.is_empty() {
-        return Err(Error::InvalidBoundary);
-    }
-    work(faces.len())?;
-    for &id in faces {
-        if !seen.insert(id) {
-            return Err(Error::InvalidLoop(id));
-        }
-        let face = brep.faces.get(id).ok_or(Error::FaceNotFound(id))?;
-        let mut face_edges = BTreeSet::new();
-        for ring in core::iter::once(&face.outer_loop).chain(face.inner_loops.iter()) {
-            work(ring.len())?;
-            let vertices = brep
-                .boundary_vertices(ring)
-                .map_err(|_| Error::InvalidLoop(id))?;
-            for v in vertices {
-                let p = brep.vertices[v].position;
-                if !p.x.is_finite() || !p.y.is_finite() || !p.z.is_finite() {
-                    return Err(Error::NonFinitePosition(v));
-                }
-            }
-            for &edge in ring {
-                if !face_edges.insert(edge) {
-                    return Err(Error::NonManifoldEdge(edge));
-                }
-                let count = edges.entry(edge).or_insert(0);
-                *count += 1;
-                if *count > 2 {
-                    return Err(Error::NonManifoldEdge(edge));
-                }
-            }
-        }
-    }
-    Ok(edges)
-}
 struct Projection {
     vertices: Vec<XYZ<f64>>,
     triangles: Vec<[usize; 3]>,
 }
 fn project(
-    faces: &[FaceIndex],
-    brep: &BRep,
+    boundary: &BoundaryIncidence<'_>,
     work: &mut impl FnMut(usize) -> Result<(), Error>,
 ) -> Result<Projection, Error> {
-    incidence_with_work(faces, brep, work)?;
+    let faces = boundary.faces;
+    let brep = boundary.brep;
     let mut map = BTreeMap::new();
     let mut vertices = Vec::new();
     let mut triangles = Vec::new();
@@ -123,9 +70,13 @@ fn project(
     })
 }
 pub(crate) fn surface(shell: &Shell, brep: &BRep) -> Result<SurfaceProperties, Error> {
+    if shell.faces.is_empty() {
+        return Err(Error::InvalidBoundary);
+    }
     let mut used = 0;
     let mut work = |n| charge(&mut used, n);
-    let mesh = project(&shell.faces, brep, &mut work)?;
+    let boundary = BoundaryIncidence::collect_with_work(brep, &shell.faces, &mut work)?;
+    let mesh = project(&boundary, &mut work)?;
     measurement::measure_triangle_surface_with_work(
         &mesh.vertices,
         &mesh.triangles,
@@ -159,19 +110,17 @@ pub(crate) fn mass(
             return Err(Error::InvalidBoundary);
         }
         let shell = shells.get(id).ok_or(Error::ShellNotFound(id))?;
-        if !shell.is_closed
-            || incidence_with_work(&shell.faces, brep, &mut work)?
-                .values()
-                .any(|n| *n != 2)
-        {
+        let boundary = BoundaryIncidence::collect_with_work(brep, &shell.faces, &mut work)?;
+        if !shell.is_closed || !boundary.is_closed() {
             return Err(Error::NotClosedBoundary);
         }
+        boundary.check_manifold(&mut work)?;
         for &face in &shell.faces {
             if !selected_faces.insert(face) {
                 return Err(Error::InvalidBoundary);
             }
         }
-        let mut mesh = project(&shell.faces, brep, &mut work)?;
+        let mut mesh = project(&boundary, &mut work)?;
         let winding = orient_triangle_winding_with_work(&mesh.triangles, &mut work)?;
         if !winding.consistent
             || !winding.closed_incidence

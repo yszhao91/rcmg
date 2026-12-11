@@ -3,7 +3,9 @@ import {useId} from 'vue';
 import {sliderBounds,shortLabel} from './input_fields.mjs';
 const props=defineProps({control:Object,value:[String,Number,Boolean],path:Array});
 const emit=defineEmits(['edit','invalid']);const id=useId();
-const options={offset:'材料内外偏移', 'open-stroke':'开放线加宽','closed-stroke':'闭合线加宽',miter:'尖角',bevel:'斜角',square:'方角',round:'圆角',butt:'平端',union:'并集',intersection:'交集',difference:'差集',xor:'异或',evenodd:'奇偶填充',nonzero:'非零填充',cylinder:'圆柱',rectangle:'矩形'};
+const options={offset:'材料内外偏移', 'open-stroke':'开放线加宽','closed-stroke':'闭合线加宽',miter:'尖角',bevel:'斜角',square:'方角',round:'圆角',butt:'平端',union:'并集',intersection:'交集',difference:'差集',xor:'异或',evenodd:'奇偶填充',nonzero:'非零填充',cylinder:'圆柱',rectangle:'矩形',
+ pair:'共边 / Shared edge',pinched:'夹点 / Pinched',hole_overuse:'孔边三面 / Overuse',bad_reference:'坏引用 / Bad ID',hole_pair:'孔壁 / Hole wall',
+ u:'凹形U / U-shape',hole:'带孔 / Holed',triangle:'三角形 / Triangle',cube:'长方体 / Box',tetrahedron:'四面体 / Tetrahedron',cavity:'偏心空腔 / Cavity',reversed:'反向边界 / Reversed',open:'开放边界 / Open'};
 function change(event){
  const type=props.control.type;
  const value=type==='checkbox'?event.target.checked:['number','range'].includes(type)?event.target.valueAsNumber:event.target.value;

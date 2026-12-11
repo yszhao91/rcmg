@@ -358,6 +358,8 @@
         "showcase-polygon-offset",
         "polygon_scaling",
         "polygon_offset_scaling",
+        "showcase-topo-manifold-check",
+        "showcase-topo-winding-check",
         "showcase-topo-delete-leaf",
         "showcase-topo-join-faces",
         "showcase-topo-join-edges",
@@ -23338,6 +23340,340 @@
       ]
     },
     {
+      "id": "showcase-topo-manifold-check",
+      "title": "顶点与边的流形检查",
+      "category": "geometry",
+      "kind": "web_lab",
+      "source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/cases/topology_validation.rs"
+      },
+      "source_present": true,
+      "entry_selector": "topo-manifold-check",
+      "modules": [
+        "rcmg-topo"
+      ],
+      "support_modules": [
+        "rcmg-core",
+        "rcmg-mesh"
+      ],
+      "visual_url": "labs.html#showcase-topo-manifold-check",
+      "checks": {
+        "rust_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/topology-validation-20261211.json"
+            }
+          ],
+          "scope": "bounded local real native/WASM and Chrome JS/TS; not full solid certification or registry publication"
+        },
+        "rust_native": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/topology-validation-20261211.json"
+            }
+          ],
+          "scope": "bounded local real native/WASM and Chrome JS/TS; not full solid certification or registry publication"
+        },
+        "wasm_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/topology-validation-20261211.json"
+            }
+          ],
+          "scope": "bounded local real native/WASM and Chrome JS/TS; not full solid certification or registry publication"
+        },
+        "wasm_run": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/topology-validation-20261211.json"
+            }
+          ],
+          "scope": "bounded local real native/WASM and Chrome JS/TS; not full solid certification or registry publication"
+        },
+        "visual_interaction": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/topology-validation-20261211.json"
+            }
+          ],
+          "scope": "bounded local real native/WASM and Chrome JS/TS; not full solid certification or registry publication"
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "本节点候选；Owner回归与演示、原生/WASM、复制JS/TS及公开发行分别验收"
+        }
+      },
+      "description": "原BRep验证器直接计算；两类谓词分开，原顶点/边/面身份和局部法向可见，支持尺寸、身份/绕序开关及作者JSON。",
+      "units": "原派生f32 BRep；长度m，方向无量纲。Demo输入128顶点/256边/64面，索引u32；Owner按原usize处理且默认最多3200万逻辑工作项。不是f64作者或空间嵌入证书。",
+      "web_adaptation": "原算法在WASM计算；Three.js只消费显示回执。",
+      "capability_ids": [
+        "TopologyAlgorithms"
+      ],
+      "runtime": {
+        "kind": "showcase",
+        "case_id": "topo-manifold-check",
+        "presets": {
+          "两面共边 / Shared edge": {
+            "shape": "pair",
+            "scale_m": 1.0,
+            "height_m": 1.0,
+            "normal_length_m": 0.35,
+            "reverse_second": true,
+            "split_vertex": false,
+            "vertices_m": null,
+            "edges": null,
+            "faces": null,
+            "shell_faces": null
+          },
+          "仅共顶点 / Pinched vertex": {
+            "shape": "pinched",
+            "scale_m": 1.0,
+            "height_m": 1.0,
+            "normal_length_m": 0.35,
+            "reverse_second": true,
+            "split_vertex": false,
+            "vertices_m": null,
+            "edges": null,
+            "faces": null,
+            "shell_faces": null
+          },
+          "孔边三面 / Hole edge overuse": {
+            "shape": "hole_overuse",
+            "scale_m": 1.0,
+            "height_m": 1.0,
+            "normal_length_m": 0.35,
+            "reverse_second": false,
+            "split_vertex": false,
+            "vertices_m": null,
+            "edges": null,
+            "faces": null,
+            "shell_faces": null
+          },
+          "坏边引用 / Bad edge reference": {
+            "shape": "bad_reference",
+            "scale_m": 1.0,
+            "height_m": 1.0,
+            "normal_length_m": 0.35,
+            "reverse_second": true,
+            "split_vertex": false,
+            "vertices_m": null,
+            "edges": null,
+            "faces": null,
+            "shell_faces": null
+          }
+        }
+      },
+      "rust_command": "cargo run --manifest-path examples/showcase/Cargo.toml --bin rcmg-showcase-cli -- topo-manifold-check '<JSON>'",
+      "title_en": "Vertex and edge manifoldness",
+      "binding_source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/runtime.rs"
+      },
+      "kernel_sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-topo/src/validation.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-topo/src/brep/incidence.rs"
+        }
+      ],
+      "rustdoc_paths": [
+        "geometry/topology/struct.TopologyValidator.html"
+      ],
+      "navigation_group": "modeling",
+      "input_scenarios": [
+        {
+          "id": "shared",
+          "preset": "两面共边 / Shared edge"
+        },
+        {
+          "id": "pinched",
+          "preset": "仅共顶点 / Pinched vertex"
+        },
+        {
+          "id": "hole",
+          "preset": "孔边三面 / Hole edge overuse"
+        },
+        {
+          "id": "bad-reference",
+          "preset": "坏边引用 / Bad edge reference"
+        }
+      ]
+    },
+    {
+      "id": "showcase-topo-winding-check",
+      "title": "相邻面的绕序",
+      "category": "geometry",
+      "kind": "web_lab",
+      "source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/cases/topology_validation.rs"
+      },
+      "source_present": true,
+      "entry_selector": "topo-winding-check",
+      "modules": [
+        "rcmg-topo"
+      ],
+      "support_modules": [
+        "rcmg-core",
+        "rcmg-mesh"
+      ],
+      "visual_url": "labs.html#showcase-topo-winding-check",
+      "checks": {
+        "rust_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/topology-validation-20261211.json"
+            }
+          ],
+          "scope": "bounded local real native/WASM and Chrome JS/TS; not full solid certification or registry publication"
+        },
+        "rust_native": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/topology-validation-20261211.json"
+            }
+          ],
+          "scope": "bounded local real native/WASM and Chrome JS/TS; not full solid certification or registry publication"
+        },
+        "wasm_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/topology-validation-20261211.json"
+            }
+          ],
+          "scope": "bounded local real native/WASM and Chrome JS/TS; not full solid certification or registry publication"
+        },
+        "wasm_run": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/topology-validation-20261211.json"
+            }
+          ],
+          "scope": "bounded local real native/WASM and Chrome JS/TS; not full solid certification or registry publication"
+        },
+        "visual_interaction": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/topology-validation-20261211.json"
+            }
+          ],
+          "scope": "bounded local real native/WASM and Chrome JS/TS; not full solid certification or registry publication"
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "本节点候选；Owner回归与演示、原生/WASM、复制JS/TS及公开发行分别验收"
+        }
+      },
+      "description": "原BRep验证器直接计算；两类谓词分开，原顶点/边/面身份和局部法向可见，支持尺寸、身份/绕序开关及作者JSON。",
+      "units": "原派生f32 BRep；长度m，方向无量纲。Demo输入128顶点/256边/64面，索引u32；Owner按原usize处理且默认最多3200万逻辑工作项。不是f64作者或空间嵌入证书。",
+      "web_adaptation": "原算法在WASM计算；Three.js只消费显示回执。",
+      "capability_ids": [
+        "TopologyAlgorithms"
+      ],
+      "runtime": {
+        "kind": "showcase",
+        "case_id": "topo-winding-check",
+        "presets": {
+          "共边反向 / Opposite uses": {
+            "shape": "pair",
+            "scale_m": 1.0,
+            "height_m": 1.0,
+            "normal_length_m": 0.35,
+            "reverse_second": true,
+            "split_vertex": false,
+            "vertices_m": null,
+            "edges": null,
+            "faces": null,
+            "shell_faces": null
+          },
+          "共边同向 / Same uses": {
+            "shape": "pair",
+            "scale_m": 1.0,
+            "height_m": 1.0,
+            "normal_length_m": 0.35,
+            "reverse_second": false,
+            "split_vertex": false,
+            "vertices_m": null,
+            "edges": null,
+            "faces": null,
+            "shell_faces": null
+          },
+          "孔壁反向 / Hole wall": {
+            "shape": "hole_pair",
+            "scale_m": 1.0,
+            "height_m": 1.0,
+            "normal_length_m": 0.35,
+            "reverse_second": true,
+            "split_vertex": false,
+            "vertices_m": null,
+            "edges": null,
+            "faces": null,
+            "shell_faces": null
+          }
+        }
+      },
+      "rust_command": "cargo run --manifest-path examples/showcase/Cargo.toml --bin rcmg-showcase-cli -- topo-winding-check '<JSON>'",
+      "title_en": "Provided face winding",
+      "binding_source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/runtime.rs"
+      },
+      "kernel_sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-topo/src/validation.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-topo/src/brep/incidence.rs"
+        }
+      ],
+      "rustdoc_paths": [
+        "geometry/topology/struct.TopologyValidator.html"
+      ],
+      "navigation_group": "modeling",
+      "input_scenarios": [
+        {
+          "id": "opposite",
+          "preset": "共边反向 / Opposite uses"
+        },
+        {
+          "id": "same",
+          "preset": "共边同向 / Same uses"
+        },
+        {
+          "id": "hole",
+          "preset": "孔壁反向 / Hole wall"
+        }
+      ]
+    },
+    {
       "id": "showcase-topo-delete-leaf",
       "title": "删除悬枝与叶端点",
       "category": "geometry",
@@ -29519,9 +29855,14 @@
           "scope": "bounded local real native/WASM and Chrome JS/TS; not registry or full-family maturity"
         },
         "pages_online": {
-          "status": "not_verified",
-          "evidence": [],
-          "scope": "本次候选，原生/WASM/交互/公开发行尚未签收"
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/derived-measurements-20261211.json"
+            }
+          ],
+          "scope": "Actual public 92f99e1 CI/Chrome JS/TS and 1901 same-CI bytes; bounded measurement family only"
         }
       },
       "kernel_sources": [
@@ -29737,9 +30078,14 @@
           "scope": "bounded local real native/WASM and Chrome JS/TS; not registry or full-family maturity"
         },
         "pages_online": {
-          "status": "not_verified",
-          "evidence": [],
-          "scope": "本次候选，原生/WASM/交互/公开发行尚未签收"
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/derived-measurements-20261211.json"
+            }
+          ],
+          "scope": "Actual public 92f99e1 CI/Chrome JS/TS and 1901 same-CI bytes; bounded measurement family only"
         }
       },
       "kernel_sources": [

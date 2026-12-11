@@ -3,3 +3,4 @@ mod author;
 mod display;
 mod execute;
 pub use execute::run;
+pub(crate) use display::describe_boundary;

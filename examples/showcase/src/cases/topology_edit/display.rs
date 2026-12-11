@@ -5,12 +5,26 @@ use rcmg_mesh::triangulation::{
 };
 use rcmg_topo::BRep;
 use serde_json::{Value, json};
-pub(super) fn describe(m: &BRep) -> Value {
+pub(crate) fn describe(m: &BRep) -> Value {
+    let mut data = describe_boundary(m);
+    data["vertex_edges"] = json!(m.vertices.iter().map(|v| &v.edges).collect::<Vec<_>>());
+    for (value, edge) in data["edges"]
+        .as_array_mut()
+        .expect("内部边投影为数组")
+        .iter_mut()
+        .zip(&m.edges)
+    {
+        value["faces"] = json!([edge.left_face, edge.right_face]);
+    }
+    data["counts"] = json!([m.vertices.len(), m.edges.len(), m.faces.len()]);
+    data["euler"] = json!(m.euler_characteristic());
+    data
+}
+/// 验证示例只投影原引用；不把可能过期的全局邻接缓存当成所选壳的真实关联。
+pub(crate) fn describe_boundary(m: &BRep) -> Value {
     json!({"vertices_m":m.vertices.iter().map(|v|[v.position.x,v.position.y,v.position.z]).collect::<Vec<_>>(),
-        "edges":m.edges.iter().map(|e|json!({"start":e.start,"end":e.end,"faces":[e.left_face,e.right_face]})).collect::<Vec<_>>(),
-        "vertex_edges":m.vertices.iter().map(|v|&v.edges).collect::<Vec<_>>(),
-        "faces":m.faces.iter().map(|f|json!({"outer":f.outer_loop,"holes":f.inner_loops})).collect::<Vec<_>>(),
-        "counts":[m.vertices.len(),m.edges.len(),m.faces.len()],"euler":m.euler_characteristic()})
+        "edges":m.edges.iter().map(|e|json!({"start":e.start,"end":e.end})).collect::<Vec<_>>(),
+        "faces":m.faces.iter().map(|f|json!({"outer":f.outer_loop,"holes":f.inner_loops})).collect::<Vec<_>>()})
 }
 pub(super) fn scene(m: &BRep, after: bool) -> Result<Scene, String> {
     let coordinates = m

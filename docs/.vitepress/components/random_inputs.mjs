@@ -17,6 +17,17 @@ export async function randomInput(id, seed, template, preserveScenario=false) {
   const integer = (low, high) => Math.floor(real(low, high + 1));
   const vector = (count, low, high) => Array.from({ length: count }, () => Math.round(real(low, high) * 1000) / 1000);
   const value = structuredClone(template), xyz = () => vector(3, -5, 5);
+  if(['topo-manifold-check','topo-winding-check'].includes(id)){
+    value.scale_m=real(.5,4);value.height_m=real(.2,4);value.normal_length_m=.35*value.scale_m;
+    if(!preserveScenario){if(value.shape==='pinched')value.split_vertex=Boolean(integer(0,1));else value.reverse_second=Boolean(integer(0,1));}
+    if(Array.isArray(value.vertices_m)){
+      const absolute=value.vertices_m.flat().map(Math.abs);
+      if(!absolute.every(x=>Number.isFinite(x)&&x<=1000))throw new Error('Demo author coordinates must remain within ±1000m');
+      const scale=real(.5,Math.min(1.5,998/Math.max(1,...absolute))),d=vector(3,-2,2);
+      value.vertices_m=value.vertices_m.map(p=>p.map((x,i)=>x*scale+d[i]));
+    }
+    return value;
+  }
   if(['mesh-surface-properties','mesh-mass-properties'].includes(id)){
     value.width_m=real(.5,8);value.height_m=real(.5,8);value.shift_m=real(-8,8);value.cut_ratio=real(.2,.7);
     if(id==='mesh-mass-properties'){value.depth_m=real(.5,8);value.cavity_offset=real(.2,.8);}else value.tilt_degrees=real(-65,65);

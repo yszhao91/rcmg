@@ -8,7 +8,7 @@
     "delivery": "每节点分别记录Owner、规范数据、真实消费者、独立oracle、native/WASM、复杂输入/预设/随机种子、复制代码及性能；Git/CI/Pages/注册包分开签收",
     "p0": "产品非预期错误优先；相关P0优先修复，不把无关P0全量清理作为高收益功能的前置",
     "reuse": "优先直接吸收成熟开源实现：固定源码/版本，保规范原类型与唯一Owner，来源许可、退化域、性能差分和同源demo同节点验证。",
-    "next_node": "Seal original Gate2 derived measurement publication, then remaining original API/f64/Curve/AD/CAD gates; do not add algorithm families or shrink eight gates."
+    "next_node": "Seal original Gate2 validation API and visible demo publication, review remaining original Gate2 hygiene, then original f64/Curve/AD/CAD and release gates; no new algorithm families."
   },
   "source_snapshot": "原108项审计基线为Xor97a8506；G09/G10按后续真实源码/节点原件更新，不反写历史基线计数。",
   "source_file_search_count": 11697,
@@ -2854,9 +2854,17 @@
         {
           "root": "rcmg",
           "path": "crates/rcmg-mesh/src/measurement/integration.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-topo/src/brep/incidence.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-topo/tests/validation_contract.rs"
         }
       ],
-      "findings": "派生BRep的三处假成功已替换为真实有界原子删除/合并，构造和拆边同步关联、外环/孔环；显式错误、完整稠密映射和孔Euler特征。精确作者BRepTopology仍独立，Euler节点未签收测度；测度由本次独立节点验证。 派生Shell/Solid测度现直接使用Mesh唯一面积/完整体积矩：凹形、孔、空腔、非对角惯性、非法输入与预算已本地回归；无自交及合法壳嵌套仍为调用方前置条件，不是空间认证。",
+      "findings": "派生BRep的三处假成功已替换为真实有界原子删除/合并，构造和拆边同步关联、外环/孔环；显式错误、完整稠密映射和孔Euler特征。精确作者BRepTopology仍独立，Euler节点未签收测度；测度由本次独立节点验证。 派生Shell/Solid测度现直接使用Mesh唯一面积/完整体积矩：凹形、孔、空腔、非对角惯性、非法输入与预算已本地回归；无自交及合法壳嵌套仍为调用方前置条件，不是空间认证。 原派生验证器的坏引用/夹点/同向共边假成功已由同一原关联实现纠正并本地有限验收；不增加整实体几何合法性认证。",
       "implementation_verification": "bounded_derived_euler_public_d5b6a0b; three_CI_1460_site_files_4_API_pages_8_browser_JS_TS",
       "native": "358_unit_11_independent_edit_2_owner_16_CAD_1_showcase_consumer; strict_no_default_and_Xor_check",
       "wasm": "128_cases_283_presets_1024_generated_native_wasm_consistent; new_8_browser_JS_TS",
@@ -2889,7 +2897,8 @@
       "depends_on": [],
       "consumer_boundary": "Xor只作作者/ECS/资源/设备/交互适配，不复制公共内核",
       "contract_group": "cad-constraints",
-      "derived_measurements": "bounded_local_passed; docs/examples/evidence/derived-measurements-20261211.json; public CI/Pages pending"
+      "derived_measurements": "bounded_public_92f99e1; docs/examples/evidence/derived-measurements-20261211.json public_acceptance; not full physical validity",
+      "derived_validation": "bounded_local_passed; docs/examples/evidence/topology-validation-20261211.json; public CI/Pages pending"
     },
     {
       "id": "B04",

@@ -31,14 +31,18 @@ assert_eq!(removed.map.vertices[added.created_vertex.unwrap()], None);
 
 此模型处理简单直边环图：不做坐标焊接，不授予共面、几何自交、孔包含、顶点流形扇或
 精确曲面证书。度2折线并边会将弯折替换为两端直弦，改变几何；调用者必须明确授权。
-`make_edge_face`闭合指定线网路径，不冒充已有面的通用分面。旧Shell/Solid测度仍为
-扇形近似，非凸/孔洞及一般精确质量属性尚待收口；本节点只纠正方向投影和错误传播。
+`make_edge_face`闭合指定线网路径，不冒充已有面的通用分面。
+Shell/Solid派生测度已迁到Mesh唯一三角面积与完整体积矩积分，支持凹形、孔和指定空腔；
+面积、体积、质心和完整惯性张量不再使用旧扇形近似。空间无自交、合法壳嵌套仍由调用方认证，
+原f32作者坐标转f64计算不会恢复已损失的精度。
 
 **English:** Derived `BRep` editing is distinct from exact CAD topology. All six operations
 return typed failures or a committed dense-index map; apply that map to external holders.
 Vertex incidence is undirected, split updates every loop use, and a merged face retains holes.
 These operations certify bounded combinatorial edits, not arbitrary geometric validity.
-The legacy derived measurement family remains approximate and is not certified by this node.
+Derived measurements now use the single Mesh surface/moment kernel, including concavity, holes,
+specified cavities and full inertia. Embeddedness and valid shell nesting remain caller preconditions;
+widening f32 author coordinates does not recover lost precision.
 
 四个独立WASM示例：
 [删悬枝](https://yszhao91.github.io/rcmg/examples/showcase-topo-delete-leaf.html)、
@@ -46,6 +50,24 @@ The legacy derived measurement family remains approximate and is not certified b
 [两边合并](https://yszhao91.github.io/rcmg/examples/showcase-topo-join-edges.html)、
 [共边拆分](https://yszhao91.github.io/rcmg/examples/showcase-topo-split-edge.html)。
 链接是部署目标；本地八情形、参数/种子、前后帧和复制JS/TS已验，公开固定提交另验。
+
+### 原关联、流形与局部绕序 / Incidence, manifoldness and winding
+
+`TopologyValidator`、`Shell`及派生测度共享原BRep关联实现，包含全部外环与孔环，
+检查原索引/有限坐标、边use和顶点link；不按坐标自动焊接。`is_manifold`与
+`check_orientation`分别判断连通顶点扇及共享边反向use，局部绕序不等同外向。
+空选择可满足集合谓词，但不通过非空Shell/闭合测度准入。`validate_shell`累计上限为
+3200万逻辑工作项，失败不返回部分成功；此预算不是墙钟或峰值内存保证。
+
+独立示例：[流形检查](https://yszhao91.github.io/rcmg/examples/showcase-topo-manifold-check.html)、
+[局部绕序](https://yszhao91.github.io/rcmg/examples/showcase-topo-winding-check.html)。
+可调整尺寸、原顶点身份、翻面与完整索引JSON，含夹点、孔边过用及坏引用；部署状态以节点回执为准。
+
+**English:** Validation, Shell queries and derived measures share original boundary incidence,
+including hole loops. Vertex links must be a connected path or cycle; adjacent face uses must have
+opposite direction. Coincident coordinates keep distinct author IDs. Empty-set predicates do not
+certify a nonempty shell. Validation is bounded by 32 million logical work items, not a time or memory
+guarantee. None of these predicates certifies outward orientation, embedding or cavity containment.
 
 ## 最小调用
 
@@ -86,7 +108,7 @@ assert_eq!(prepared.classify([1.0, 1.0]), ParameterFaceLocation::Inside);
 
 净边界追踪吸收 [iOverlay 9.2.1](https://github.com/iShape-Rust/iOverlay/tree/88895f195236a07a501cc6ef0e5abf67e4dc6c7d) 的单出口快路径与半平面旋向选择。方向选择归 Geometry 的 `AngularNearest2`，沿原认证方向谓词和 `XY<f64>`；材料/孔组织归本库，空间候选归 Spatial。上游复杂孔接触测试输入保留在 `tests/polygon_upstream.rs`，原 MIT 许可和署名见 [NOTICE](NOTICE)。固定上游的独立整数后端用于面积/集合差分，不在宿主再实现一套布尔。
 
-Boundary traversal adapts iOverlay's single-exit and nearest-direction strategy. RCMG keeps canonical data and source-edge lineage; the independent upstream float-to-integer engine is a differential reference, not a claim of exact f64 construction or equivalent cancellation/performance contracts. All four winding rules are explicit: even-odd, nonzero, positive and negative. Offsets remain a separate unfinished capability.
+Boundary traversal adapts iOverlay's single-exit and nearest-direction strategy. RCMG keeps canonical data and source-edge lineage; the independent upstream float-to-integer engine is a differential reference, not a claim of exact f64 construction or equivalent cancellation/performance contracts. All four winding rules are explicit: even-odd, nonzero, positive and negative. Offsets use the separate Curve stroke/Topo material API and its bounded acceptance, not an implicit boolean option.
 
 后续材料分类沿已分割原子图的连续单出口链复用有向绕数，分叉与独立/嵌套分量继续实际定位；每边核对来源增量。求交、种子净空与两输入的绕数射线共用同一原边索引，避免重建四棵索引及重复边表。Geometry 原线段核先认证共享端点/共线及明确同侧，仅需要交点面积比时进入精确展开式。没有另造公共坐标或拓扑模型，预算/取消和原边参数不变。[有限验证和计时边界](https://github.com/yszhao91/rcmg/blob/HEAD/docs/examples/evidence/polygon-arc-20261207.json)；该两圆直边负载不能代表完整 CAD 或生产性能。
 

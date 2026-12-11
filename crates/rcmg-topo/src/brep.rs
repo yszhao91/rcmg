@@ -4,6 +4,7 @@
 
 mod ring;
 pub(crate) use ring::ring_uses;
+pub(crate) mod incidence;
 
 extern crate alloc;
 use alloc::vec::Vec;
@@ -19,7 +20,7 @@ pub type FaceIndex = usize;
 /// 拓扑顶点
 #[derive(Debug, Clone)]
 pub struct Vertex {
-    /// 几何位置
+    /// 几何位置，整份模型保持同一长度单位L；Xor适配使用m。
     pub position: XYZ<f32>,
     /// 关联的全部无向边；构造/编辑接口维护，直接改公开表后须重建邻接
     pub edges: Vec<EdgeIndex>,

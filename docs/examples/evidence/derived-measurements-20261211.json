@@ -117,5 +117,56 @@
     "fresh_generated_inputs": 1891,
     "original_composed_receipt_retained": true,
     "wasm_sha256": "e14abd7e29146dff61b56bae3172cb846008e429beb959779d3c40e860aa44b5"
+  },
+  "public_acceptance": {
+    "status": "bounded_derived_measurements_publicly_accepted",
+    "public_commit": "92f99e1d32f7ff1cf56e2a63f75dec1db0ab8cfa",
+    "CI": [
+      {
+        "id": 48809820146,
+        "name": "Prepare verified RCMG npm inputs",
+        "head_sha": "92f99e1d32f7ff1cf56e2a63f75dec1db0ab8cfa",
+        "conclusion": "success",
+        "html_url": "https://github.com/yszhao91/rcmg/actions/runs/48809820146"
+      },
+      {
+        "id": 48809820435,
+        "name": "Independent Rust and Web",
+        "head_sha": "92f99e1d32f7ff1cf56e2a63f75dec1db0ab8cfa",
+        "conclusion": "success",
+        "html_url": "https://github.com/yszhao91/rcmg/actions/runs/48809820435"
+      },
+      {
+        "id": 48809820180,
+        "name": "rcmg documentation and browser demos",
+        "head_sha": "92f99e1d32f7ff1cf56e2a63f75dec1db0ab8cfa",
+        "conclusion": "success",
+        "html_url": "https://github.com/yszhao91/rcmg/actions/runs/48809820180"
+      }
+    ],
+    "named_public_tests": 29,
+    "CI_native_wasm": {
+      "cases": 151,
+      "presets": 404,
+      "generated": 1891,
+      "fresh_full_run": true
+    },
+    "browser": {
+      "pages": 2,
+      "presets": 12,
+      "generated": 12,
+      "copied_JS": 12,
+      "strict_TS": 12,
+      "dimension_and_author_edits": 2,
+      "budget_recoveries": 2,
+      "errors": 0,
+      "warnings": 0
+    },
+    "menu": {
+      "entries": 171,
+      "routes": 523,
+      "actual_search_current_page_English_mobile_lazy_WASM": true
+    },
+    "online_files_same_CI": 1901
   }
 }

@@ -4,11 +4,11 @@ import {resolve} from 'node:path';
 import {examplePath,scenarios} from '../example_routes.mjs';
 import {executeCopiedJS} from './browser_showcase.mjs';
 import {assertMeasurement,measurementCases} from '../../../examples/showcase/measurement-oracle.mjs';
-export async function checkMeasurements({page,url,run,returned,pixels,output,catalog}){
+export async function checkMeasurements({page,url,run,returned,pixels,output,catalog,requestClient}){
  await run('两页测度：12情形、真实JS/TS、尺寸、取消恢复与作者网格',async item=>{
   const entries=catalog.examples.filter(e=>measurementCases.includes(e.runtime?.case_id));assert.equal(entries.length,2);
   const types=resolve(output,'types');await mkdir(resolve(types,'showcase'),{recursive:true});
-  for(const n of ['rcmg_showcase.d.ts','rcmg_showcase_bg.wasm.d.ts']){const r=await page.request.get(url+'demos/showcase/'+n);assert.equal(r.status(),200);await writeFile(resolve(types,'showcase',n),await r.body());}
+  for(const n of ['rcmg_showcase.d.ts','rcmg_showcase_bg.wasm.d.ts']){const r=await (requestClient||page.request).get(url+'demos/showcase/'+n);assert.equal(r.status(),200);await writeFile(resolve(types,'showcase',n),await r.body());}
   const read=lab=>lab.locator('.rcmg-result').textContent().then(JSON.parse);item.cases=[];item.copied_js_executed=0;item.edits=[];
   for(const entry of entries){const id=entry.runtime.case_id;
    for(const variant of scenarios(entry)){

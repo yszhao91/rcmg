@@ -27,12 +27,16 @@ pub enum BRepOperationError {
     DegenerateEdge(EdgeIndex),
     /// f32几何中点与端点重合，无法表达真实拆分。
     UnrepresentableSplit(EdgeIndex),
-    /// 外环或孔环开口、重复边/顶点或少于三边。
+    /// 外环或孔环开口、重复边/顶点、少于三边，或壳重复引用该面。
     InvalidLoop(FaceIndex),
     /// 给定边界切片不是本模型的简单闭环。
     InvalidBoundary,
     /// 同边超过两个面use，或同一面重用一条边。
     NonManifoldEdge(EdgeIndex),
+    /// 顶点邻域不是一个连通圆盘或半圆盘。
+    NonManifoldVertex(VertexIndex),
+    /// 原相邻面环在共享边上使用相同方向；不是空间外向判断。
+    InconsistentOrientation(EdgeIndex),
     /// 无向边度不满足操作前置条件。
     InvalidDegree {
         /// 目标点。

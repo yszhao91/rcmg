@@ -1,4 +1,3 @@
-
 use super::*;
 use rcmg_core::XYZ;
 
@@ -46,14 +45,15 @@ fn test_non_manifold_edge() {
     let e2 = brep.add_edge(v2, v0);
 
     let e3 = brep.add_edge(v1, v3);
-    let e4 = brep.add_edge(v3, v2);
+    let e4 = brep.add_edge(v3, v0);
 
     let e5 = brep.add_edge(v1, v4);
     let e6 = brep.add_edge(v4, v0);
 
     // 三个面都使用 e0，形成非流形
     let f0 = brep.add_face(vec![e0, e1, e2]);
-    let f1 = brep.add_face(vec![e0, e3, e4, e1]); // 使用 e0
+    // 三张面各自必须先是合法闭环，才能单独验证三面共边的非流形错误。
+    let f1 = brep.add_face(vec![e0, e3, e4]);
     let f2 = brep.add_face(vec![e0, e5, e6]); // 使用 e0
 
     let shell = Shell::new(vec![f0, f1, f2]);

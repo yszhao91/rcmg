@@ -7,9 +7,10 @@
 //! - 拓扑完整性
 
 extern crate alloc;
+use crate::BRepOperationError as BoundaryError;
+use crate::brep::incidence::{BoundaryIncidence, charge};
 use crate::brep::{BRep, EdgeIndex, FaceIndex};
 use crate::shell::Shell;
-use alloc::collections::BTreeMap;
 use alloc::vec::Vec;
 
 /// 拓扑验证结果
@@ -47,60 +48,26 @@ impl<'a> TopologyValidator<'a> {
     /// 流形条件：
     /// 1. 每条边最多被两个面使用
     /// 2. 每个顶点的相邻面形成连续的扇形区域
+    ///
+    /// 空选择按集合谓词通过；不因此将空对象认证为可测度的Shell或Solid。
     pub fn is_manifold(&self, shell: &Shell) -> Result<(), ValidationError> {
-        // 统计每条边被使用的次数
-        let mut edge_usage = BTreeMap::new();
-
-        for &face_idx in &shell.faces {
-            if face_idx >= self.brep.faces.len() {
-                return Err(ValidationError::InvalidReference);
-            }
-
-            for &edge_idx in &self.brep.faces[face_idx].outer_loop {
-                *edge_usage.entry(edge_idx).or_insert(0) += 1;
-            }
-        }
-
-        // 检查边的使用次数
-        for (&edge_idx, &count) in &edge_usage {
-            if count > 2 {
-                return Err(ValidationError::NonManifoldEdge(edge_idx));
-            }
-        }
-
-        Ok(())
+        let mut used = 0;
+        let mut work = |n| charge(&mut used, n);
+        BoundaryIncidence::collect_with_work(self.brep, &shell.faces, &mut work)
+            .and_then(|boundary| boundary.check_manifold(&mut work))
+            .map_err(boundary_error)
     }
 
     /// 检查 Shell 的方向一致性
     ///
-    /// 对于闭合流形，所有面的法向量应该指向外部。
-    /// 相邻面共享的边应该有相反的方向。
+    /// 相邻面原环在共享边上的use必须反向，包含孔环。
+    /// 仅判断局部绕序一致性，不认证实体外向、空间嵌入或壳的内外关系。
     pub fn check_orientation(&self, shell: &Shell) -> Result<(), ValidationError> {
-        // 构建边到面的映射
-        let mut edge_to_faces: BTreeMap<EdgeIndex, Vec<FaceIndex>> = BTreeMap::new();
-
-        for &face_idx in &shell.faces {
-            if face_idx >= self.brep.faces.len() {
-                return Err(ValidationError::InvalidReference);
-            }
-
-            for &edge_idx in &self.brep.faces[face_idx].outer_loop {
-                edge_to_faces.entry(edge_idx).or_default().push(face_idx);
-            }
-        }
-
-        // 检查共享边的方向
-        for (&edge_idx, faces) in &edge_to_faces {
-            if faces.len() == 2 {
-                // 共享边应该在两个面中有相反的方向
-                // 这里简化处理，实际需要检查边在面的环中的方向
-                if edge_idx >= self.brep.edges.len() {
-                    return Err(ValidationError::InvalidReference);
-                }
-            }
-        }
-
-        Ok(())
+        let mut used = 0;
+        let mut work = |n| charge(&mut used, n);
+        BoundaryIncidence::collect_with_work(self.brep, &shell.faces, &mut work)
+            .and_then(|boundary| boundary.check_orientation(&mut work))
+            .map_err(boundary_error)
     }
 
     /// 检查面的环是否闭合
@@ -133,6 +100,9 @@ impl<'a> TopologyValidator<'a> {
 
     /// 检查 Shell 是否闭合
     pub fn is_closed(&self, shell: &Shell) -> Result<(), ValidationError> {
+        if shell.faces.is_empty() {
+            return Err(ValidationError::Boundary(BoundaryError::InvalidBoundary));
+        }
         let boundary = shell
             .boundary_edges(self.brep)
             .map_err(ValidationError::Boundary)?;
@@ -144,25 +114,42 @@ impl<'a> TopologyValidator<'a> {
         Ok(())
     }
 
-    /// 完整验证 Shell
+    /// 验证原关联、顶点link、局部绕序和闭合声明，最多3200万累计逻辑工作项。
+    /// 不证明无自交、曲面几何有效性或实体外向；未通过时不返回部分成功。
     pub fn validate_shell(&self, shell: &Shell) -> Result<(), ValidationError> {
-        // 检查流形性
-        self.is_manifold(shell)?;
-
-        // 检查方向一致性
-        self.check_orientation(shell)?;
-
-        // 检查所有面的环
-        for &face_idx in &shell.faces {
-            self.check_face_loops(face_idx)?;
+        if shell.faces.is_empty() {
+            return Err(ValidationError::Boundary(BoundaryError::InvalidBoundary));
         }
-
-        // 如果声明为闭合，检查是否真的闭合
-        if shell.is_closed {
-            self.is_closed(shell)?;
+        let mut used = 0;
+        let mut work = |n| charge(&mut used, n);
+        let boundary = BoundaryIncidence::collect_with_work(self.brep, &shell.faces, &mut work)
+            .map_err(boundary_error)?;
+        boundary.check_manifold(&mut work).map_err(boundary_error)?;
+        boundary
+            .check_orientation(&mut work)
+            .map_err(boundary_error)?;
+        if shell.is_closed && !boundary.is_closed() {
+            return Err(ValidationError::NotClosed(
+                boundary.boundary_edges().collect(),
+            ));
         }
 
         Ok(())
+    }
+}
+
+fn boundary_error(error: BoundaryError) -> ValidationError {
+    match error {
+        BoundaryError::FaceNotFound(_)
+        | BoundaryError::EdgeNotFound(_)
+        | BoundaryError::VertexNotFound(_) => ValidationError::InvalidReference,
+        BoundaryError::InvalidLoop(face) => ValidationError::OpenLoop(face),
+        BoundaryError::NonManifoldEdge(edge) => ValidationError::NonManifoldEdge(edge),
+        BoundaryError::NonManifoldVertex(vertex) => ValidationError::NonManifoldVertex(vertex),
+        BoundaryError::InconsistentOrientation(edge) => {
+            ValidationError::InconsistentOrientation(edge)
+        }
+        error => ValidationError::Boundary(error),
     }
 }
 
@@ -190,7 +177,7 @@ impl<'a> TopologyRepairer<'a> {
         Self { brep }
     }
 
-    /// 分析拓扑问题并给出修复建议
+    /// 仅给出非流形边/边界孔的现有建议；不执行修复，也不是完备诊断报告。
     pub fn analyze(&self, shell: &Shell) -> Vec<RepairSuggestion> {
         let mut suggestions = Vec::new();
         let validator = TopologyValidator::new(self.brep);

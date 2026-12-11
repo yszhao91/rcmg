@@ -58,6 +58,7 @@ fn invalid_reference_and_duplicate_shell_are_explicit() {
     let shells = [shell];
     let mut solid = Solid::new(0);
     solid.add_cavity(0);
+    assert!(!solid.validate(&shells, &b));
     assert_eq!(
         solid.volume(&shells, &b),
         Err(BRepOperationError::InvalidBoundary)
@@ -67,6 +68,28 @@ fn invalid_reference_and_duplicate_shell_are_explicit() {
         Err(BRepOperationError::ShellNotFound(9))
     );
     assert!(Shell::new(vec![]).centroid(&b).is_err());
+}
+
+#[test]
+fn two_closed_boxes_pinched_at_one_original_vertex_are_not_one_manifold_shell() {
+    let mut b = BRep::new();
+    let outer = cube(&mut b, 1., XYZ::ZERO);
+    let other = cube(&mut b, 1., XYZ::splat(-1.));
+    // 第二盒局部角6(原ID14)与第一盒原点相同，但显式共用ID才构成拓扑夹点。
+    for edge in &mut b.edges {
+        if edge.start == 14 {
+            edge.start = 0;
+        }
+        if edge.end == 14 {
+            edge.end = 0;
+        }
+    }
+    let shell = Shell::new_closed(outer.faces.into_iter().chain(other.faces).collect());
+    assert!(!shell.validate(&b));
+    assert!(matches!(
+        Solid::new(0).mass_properties(&[shell], &b),
+        Err(BRepOperationError::NonManifoldVertex(0))
+    ));
 }
 #[test]
 fn holes_participate_in_boundary_and_bad_ids_are_not_silently_skipped() {

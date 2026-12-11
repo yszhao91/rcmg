@@ -1,0 +1,45 @@
+{
+  "status": "bounded_topology_validation_local_passed",
+  "original_three_runtime_reds": "missing reference, disconnected vertex fan and same-direction shared edge all returned Ok in original cached library; original executable/log/hash preserved",
+  "native": {
+    "owner_passed": 455,
+    "owner_existing_ignored": 1,
+    "showcase_consumers": 95,
+    "strict": "Topo and Showcase all-targets, zero warnings"
+  },
+  "host": "Xor workspace all-targets check passed; no new product geometry implementation",
+  "native_wasm": {
+    "cases": 153,
+    "presets": 411,
+    "generated_inputs": 1947,
+    "composition": "Fresh full 153 cases / 411 presets / 1947 generated inputs after final display revision; public CI independently reruns frozen exported snapshot."
+  },
+  "browser": {
+    "independent_pages": 2,
+    "presets": 7,
+    "generated": 7,
+    "copied_JS": 7,
+    "strict_TS": 7,
+    "height_edits": 2,
+    "winding_flip": true,
+    "identity_split": true,
+    "same_coordinate_ids": true,
+    "author_bad_reference_recovery": true
+  },
+  "menu": {
+    "entries": 173,
+    "routes": 532,
+    "actual_home_search_current_English_mobile_lazy_WASM": true
+  },
+  "shared_consumer_regression": "Existing Euler eight scenarios and measurement twelve scenarios, copied JS, parameters and author edits passed on revised build",
+  "limitations": [
+    "Original f32 derived BRep is not exact CAD BRepTopology; no coordinate welding.",
+    "Shared complete-ring incidence checks references, finite positions, edge uses and connected vertex links; local winding is not outward orientation, embeddedness or cavity containment.",
+    "32,000,000 logical work items bounds validator operations, not wall-clock or peak memory; no production performance certificate.",
+    "Empty set predicates differ from nonempty shell/measurement preconditions; error/preview rejections remain explicit.",
+    "Sparse labels preserve full source IDs in JSON; face normal marker is anchored in actual triangulated material, not hole centre.",
+    "Showcase is not formal full SDK; npm/crates.io and original remaining Release gates are open."
+  ],
+  "archive_sha256": "21312d202158471cc089a611d73d1ce1ec5831f6914520355dd4a639ddaf7e6b",
+  "evidence_schema": "Authoritative root/path references verified by examples_catalog render/check after metadata repair; original failed log preserved."
+}
