@@ -1439,17 +1439,28 @@
         {
           "root": "rcmg",
           "path": "crates/rcmg-curve/src/parametric/evaluation.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-curve/src/offset/sampling.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-curve/src/offset/types.rs"
         }
       ],
-      "findings": "私有有限节点已验原生求值/Jet；公开旧版本不同，f64编辑/偏移/证书未齐",
-      "implementation_verification": "source_contract_review_only",
-      "native": "not_rerun_in_this_audit",
-      "wasm": "not_rerun_in_this_audit",
-      "performance": "not_certified_by_presence",
+      "findings": "原十族原生f32/f64求值/Jet及sample_offset_curve有限采样合同；原四采样入口归集，参数域/方向/累计预算明确；完整f64编辑/Bezier偏置逼近、连续证书、CAD作者与AD仍未齐",
+      "implementation_verification": "bounded_curve_sampling_owner_and_demo_verified_20261211",
+      "native": "Curve221+15doctests；Topo迁移/材料15，strict/no-default通过",
+      "wasm": "新增三独立入口10预设80种子native-WASM一致，实际浏览器10JS与10严格TS通过；全量公共CI另验",
+      "performance": "9个固定WASM JSON边界负载，各31样本/5预热；纯核/生产长尾与峰值未认证",
       "demo_ids": [
-        "showcase-parametric-native"
+        "showcase-parametric-native",
+        "showcase-curve-offset-planar",
+        "showcase-curve-offset-spatial",
+        "showcase-curve-offset-variable"
       ],
-      "binding": "not_implied_by_module_or_demo",
+      "binding": "本片真实WASM/复制JS-TS；不等于正式npm/crates.io已发布",
       "owner_status": "existing_or_proposed_with_existing_capability_family",
       "required_backends": "semantic_capability; alternative paper backends are not all mandatory",
       "acceptance": [
@@ -2934,7 +2945,7 @@
           "path": "crates/rcmg-algo/src/offset.rs"
         }
       ],
-      "findings": "控制点法向位移不保证原曲面等距；凹部/相交/裁剪/拓扑重建未完整",
+      "findings": "控制点法向位移不保证原曲面等距；凹部/相交/裁剪/拓扑重建未完整；Algo同名离散偏移/错误壳位移仍是待迁项，本轮Curve点列采样不关闭本项",
       "implementation_verification": "source_contract_review_only",
       "native": "not_rerun_in_this_audit",
       "wasm": "not_rerun_in_this_audit",

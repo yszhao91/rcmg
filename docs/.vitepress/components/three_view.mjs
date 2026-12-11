@@ -1,3 +1,4 @@
+import {perspectiveDistance,viewDirection} from './view_framing.mjs';
 // Three.js文档展示层；只读取原回执，坐标、法线和参考网格均不写回算法。
 import {Scene,Color,PerspectiveCamera,OrthographicCamera,WebGLRenderer,BufferGeometry,Float32BufferAttribute,
  Points,PointsMaterial,Box3,Box3Helper,Vector3,MOUSE,ACESFilmicToneMapping,SRGBColorSpace,PCFShadowMap} from 'three';
@@ -47,8 +48,8 @@ export function createThreeView(canvas,host,upAxis='y',viewFrame,onFrame){
    const h=Math.max(size.y/2,size.x/(2*aspect),.1)*1.4;
    Object.assign(camera,{left:-h*aspect,right:h*aspect,top:h,bottom:-h,zoom:1});camera.position.copy(center).add(new Vector3(0,0,radius*5));
   }else{
-   const vertical=camera.fov*Math.PI/360,horizontal=Math.atan(Math.tan(vertical)*aspect);
-   camera.position.copy(center).addScaledVector(new Vector3(1,.8,1.4).normalize(),radius*1.55/Math.sin(Math.min(vertical,horizontal)));
+   const direction=viewDirection(viewFrame?.orientation,upAxis);
+   camera.position.copy(center).addScaledVector(direction,perspectiveDistance(extent,direction,camera.up,camera.fov,aspect));
   }
   camera.near=Math.max(radius*.001,1e-5);camera.far=Math.max(radius*1000,100);camera.updateProjectionMatrix();
   controls.target.copy(center);controls.update();
@@ -103,5 +104,5 @@ export function createThreeView(canvas,host,upAxis='y',viewFrame,onFrame){
  canvas.addEventListener('pointerdown',axisDown,true);canvas.addEventListener('pointerup',axisUp);canvas.addEventListener('pointercancel',axisCancel);
  controls.addEventListener('change',draw);const observer=new ResizeObserver(resize);observer.observe(host);
  canvas.dataset.renderer='three@0.187.0';canvas.dataset.upAxis=upAxis;canvas.dataset.frames='0';
- return {update,orient(kind){if(dimension!==3)return;const distance=camera.position.distanceTo(controls.target);const direction=kind==='top'?(upAxis==='z'?new Vector3(.001,0,1):new Vector3(0,1,.001)):kind==='front'?(upAxis==='z'?new Vector3(0,-1,0):new Vector3(0,0,1)):new Vector3(1,.8,1.4);camera.position.copy(controls.target).addScaledVector(direction.normalize(),distance);controls.update();draw();},surface(mode){if(mode===surfaceMode)return;surfaceMode=mode;for(const mesh of surfaces)mesh.visible=mode==='solid';canvas.dataset.surfaceMode=mode;draw();},reset(){if(lastArgs)update(...lastArgs,true);},dispose(){disposed=true;observer.disconnect();controls.removeEventListener('change',draw);controls.dispose();canvas.removeEventListener('pointerdown',axisDown,true);canvas.removeEventListener('pointerup',axisUp);canvas.removeEventListener('pointercancel',axisCancel);helper.dispose();clear();environmentTarget?.dispose();renderer.dispose();renderer.forceContextLoss();overlay.remove();}};
+ return {update,orient(kind){if(dimension!==3)return;const distance=camera.position.distanceTo(controls.target);const direction=viewDirection(kind,upAxis);camera.position.copy(controls.target).addScaledVector(direction,distance);controls.update();draw();},surface(mode){if(mode===surfaceMode)return;surfaceMode=mode;for(const mesh of surfaces)mesh.visible=mode==='solid';canvas.dataset.surfaceMode=mode;draw();},reset(){if(lastArgs)update(...lastArgs,true);},dispose(){disposed=true;observer.disconnect();controls.removeEventListener('change',draw);controls.dispose();canvas.removeEventListener('pointerdown',axisDown,true);canvas.removeEventListener('pointerup',axisUp);canvas.removeEventListener('pointercancel',axisCancel);helper.dispose();clear();environmentTarget?.dispose();renderer.dispose();renderer.forceContextLoss();overlay.remove();}};
 }

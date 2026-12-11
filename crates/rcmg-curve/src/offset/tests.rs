@@ -1,94 +1,105 @@
-use super::intersection::segments_intersect;
-use alloc::vec;
-
+//! 原平面/空间/变距行为保留并加强，不以非空点列签收正确性。
 use super::*;
-use crate::bezier::CubicBezier;
-
+use crate::{CubicBezier, QuadraticBezier};
+use rcmg_core::XYZ;
+fn adaptive() -> OffsetOptions<f32> {
+    OffsetOptions {
+        sampling: OffsetSampling::Adaptive {
+            chord_tolerance: 1e-4,
+            initial_segments: 4,
+            max_depth: 20,
+        },
+        max_output_points: 4096,
+        max_evaluations: 16384,
+    }
+}
 #[test]
 fn test_offset_curve_2d() {
     let curve = CubicBezier::new(
-        XYZ::new(0.0_f32, 0.0, 0.0),
-        XYZ::new(1.0, 1.0, 0.0),
-        XYZ::new(2.0, 1.0, 0.0),
-        XYZ::new(3.0, 0.0, 0.0),
+        XYZ::ZERO,
+        XYZ::new(1., 1., 0.),
+        XYZ::new(2., 1., 0.),
+        XYZ::new(3., 0., 0.),
     );
-
-    let plane_normal = XYZ::new(0.0_f32, 0.0, 1.0);
-    let offset = offset_curve_2d(&curve, 0.5_f32, plane_normal, 1e-3_f32);
-
-    assert!(!offset.points.is_empty());
-    assert_eq!(offset.points.len(), offset.parameters.len());
+    let result = sample_offset_curve(
+        &curve,
+        |_| 0.5,
+        OffsetDirection::CrossTangent(XYZ::Z),
+        adaptive(),
+        |_| true,
+    )
+    .unwrap();
+    assert_eq!(result.points.len(), result.parameters.len());
+    for (&p, &t) in result.points.iter().zip(&result.parameters) {
+        let source = crate::Curve::evaluate(&curve, t);
+        let tangent = crate::Curve::tangent(&curve, t);
+        assert!(((p - source).length() - 0.5).abs() < 2e-6);
+        assert!((p - source).dot(tangent).abs() < 2e-6);
+        assert_eq!(p.z, 0.);
+    }
 }
-
 #[test]
 fn test_offset_curve_3d() {
     let curve = CubicBezier::new(
-        XYZ::new(0.0_f32, 0.0, 0.0),
-        XYZ::new(1.0, 1.0, 1.0),
-        XYZ::new(2.0, 1.0, 1.0),
-        XYZ::new(3.0, 0.0, 0.0),
+        XYZ::ZERO,
+        XYZ::new(1., 1., 1.),
+        XYZ::new(2., 1., 1.),
+        XYZ::new(3., 0., 0.),
     );
-
-    let reference = XYZ::new(0.0_f32, 0.0, 1.0);
-    let offset = offset_curve_3d(&curve, 0.5_f32, reference, 1e-3_f32);
-
-    assert!(!offset.points.is_empty());
+    let result = sample_offset_curve(
+        &curve,
+        |_| 0.5,
+        OffsetDirection::ProjectedReference(XYZ::Z),
+        adaptive(),
+        |_| true,
+    )
+    .unwrap();
+    for (&p, &t) in result.points.iter().zip(&result.parameters) {
+        let source = crate::Curve::evaluate(&curve, t);
+        let tangent = crate::Curve::tangent(&curve, t);
+        assert!(((p - source).length() - 0.5).abs() < 2e-6);
+        assert!((p - source).dot(tangent).abs() < 2e-6);
+    }
 }
-
 #[test]
 fn test_offset_curve_variable() {
     let curve = CubicBezier::new(
-        XYZ::new(0.0_f32, 0.0, 0.0),
-        XYZ::new(1.0, 1.0, 0.0),
-        XYZ::new(2.0, 1.0, 0.0),
-        XYZ::new(3.0, 0.0, 0.0),
+        XYZ::ZERO,
+        XYZ::new(1., 1., 0.),
+        XYZ::new(2., 1., 0.),
+        XYZ::new(3., 0., 0.),
     );
-
-    let plane_normal = XYZ::new(0.0_f32, 0.0, 1.0);
-    let distance_func = |t: f32| 0.5 * t;
-
-    let offset = offset_curve_variable(&curve, distance_func, plane_normal, 1e-3_f32);
-
-    assert!(!offset.points.is_empty());
+    let result = sample_offset_curve(
+        &curve,
+        |t| 0.5 * t,
+        OffsetDirection::CrossTangent(XYZ::Z),
+        adaptive(),
+        |_| true,
+    )
+    .unwrap();
+    for (&p, &t) in result.points.iter().zip(&result.parameters) {
+        assert!(((p - crate::Curve::evaluate(&curve, t)).length() - 0.5 * t).abs() < 2e-6);
+    }
 }
-
 #[test]
-fn test_detect_self_intersection() {
-    // 自相交的点集（X形）
-    let points = vec![
-        XYZ::new(0.0, 0.0, 0.0),
-        XYZ::new(1.0, 1.0, 0.0),
-        XYZ::new(0.0, 1.0, 0.0),
-        XYZ::new(1.0, 0.0, 0.0),
-    ];
-
-    let has_intersection = detect_self_intersection(&points, 1e-3);
-    assert!(has_intersection);
-}
-
-#[test]
-fn test_segments_intersect() {
-    let p1 = XYZ::new(0.0, 0.0, 0.0);
-    let p2 = XYZ::new(1.0, 1.0, 0.0);
-    let p3 = XYZ::new(0.0, 1.0, 0.0);
-    let p4 = XYZ::new(1.0, 0.0, 0.0);
-
-    assert!(segments_intersect(p1, p2, p3, p4, 1e-6));
-}
-
-#[test]
-fn test_trim_self_intersections() {
-    let offset = OffsetCurve {
-        points: vec![
-            XYZ::new(0.0, 0.0, 0.0),
-            XYZ::new(1.0, 1.0, 0.0),
-            XYZ::new(1.0, -1.0, 0.0),
-            XYZ::new(0.0, 0.0, 0.0),
-        ],
-        parameters: vec![0.0, 0.33, 0.66, 1.0],
-        has_self_intersection: true,
-    };
-
-    let trimmed = trim_self_intersections(&offset, 1e-3);
-    assert!(!trimmed.is_empty());
+fn fixed_samples_preserve_source_and_have_no_error_certificate() {
+    let curve = QuadraticBezier::new(XYZ::ZERO, XYZ::X, XYZ::X * 2.);
+    let result = sample_offset_curve(
+        &curve,
+        |_| 0.25,
+        OffsetDirection::CrossTangent(XYZ::Z),
+        OffsetOptions {
+            sampling: OffsetSampling::Uniform { points: 10 },
+            max_output_points: 10,
+            max_evaluations: 10,
+        },
+        |_| true,
+    )
+    .unwrap();
+    assert_eq!(result.evaluations, 10);
+    assert_eq!(result.points.len(), 10);
+    assert_eq!(result.max_sampled_deviation, None);
+    for p in result.points {
+        assert!((p.y - 0.25).abs() < 2e-6);
+    }
 }

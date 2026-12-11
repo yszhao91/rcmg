@@ -76,11 +76,10 @@ pub use jet::CurveJet;
 pub use fillet::fillet_polyline;
 pub use nurbs::NurbsCurve;
 pub use offset::{
-    OffsetCurve, offset_curve_2d, offset_curve_3d, offset_curve_variable,
-    trim_self_intersections,
+    OffsetCurve, OffsetDirection, OffsetError, OffsetOptions, OffsetSampling, sample_offset_curve,
 };
 pub use operations::{
-    Curve, adaptive_subdivide, curve_length, intersect_curves, offset_curve,
+    Curve, adaptive_subdivide, curve_length, intersect_curves,
     project_point_to_curve, sample_curve,
 };
 pub use polyline::{

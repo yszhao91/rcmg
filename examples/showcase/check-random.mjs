@@ -1,3 +1,5 @@
+import {assertCurveOffset} from './curve-offset-oracle.mjs';
+import {selectCases} from './case-selection.mjs';
 import {assertRegistration} from './registration-oracle.mjs';
 import {assertSampling,samplingCases} from './sampling-oracle.mjs';
 import {assertBoolean} from './boolean-oracle.mjs';
@@ -26,16 +28,17 @@ const api = await import(pathToFileURL(resolve(pkg, 'rcmg_showcase.js')).href);
 await api.default({ module_or_path: await readFile(resolve(pkg, 'rcmg_showcase_bg.wasm')) });
 const catalog = JSON.parse(await readFile(resolve(here, '../../docs/examples/catalog.json'), 'utf8'));
 const records = [], seeds = [0,1,2,7,42,137,65535,4294967295];
-const report = { status: 'running', seeds, records, limitations: ['Bounded debug input domain, not fuzzing or full numerical certification'] };
+const report = { status: 'running', selection:args.case||'all', seeds, records, limitations: ['Bounded debug input domain, not fuzzing or full numerical certification'] };
 try {
-  for (const entry of catalog.examples.filter(entry => entry.kind === 'web_lab')) {
+  for (const entry of selectCases(catalog.examples.filter(entry => entry.kind === 'web_lab'),args.case)) {
     const booleanCase=['boolean-copy-array','boolean-precision'].includes(entry.runtime?.case_id);
+    const allVariants=booleanCase||entry.runtime?.case_id?.startsWith('curve-offset-');
     const templates = Object.entries(entry.runtime?.presets || {});
     // 正式六类由真实浏览器使用原 preset/适配核验，这里只执行原生共用消费者。
     if (!templates.length) continue;
     const outputs = new Set();
     // 布尔必须覆盖全部拓扑/精度情形；首个模板的随机值不足以验证大原点和薄交体。
-    for(const [preset,template] of (booleanCase?templates:templates.slice(0,1)))
+    for(const [preset,template] of (allVariants?templates:templates.slice(0,1)))
     for (const seed of (booleanCase?[...seeds,3]:seeds)) {
       const id = entry.runtime.case_id, input = await randomInput(id, seed, template);
       assert.deepEqual(input, await randomInput(id, seed, template), `${id}: seed replay`);
@@ -43,6 +46,7 @@ try {
       const native = spawnSync(resolve(args.native), [id, JSON.stringify(input)], { encoding: 'utf8',maxBuffer:16*1024*1024,timeout:60000 });
       assert.equal(native.status, 0, `${id}/${seed}: ${native.stderr||String(native.error||'')}`);
       const actual = JSON.parse(api.runExample(id, JSON.stringify(input))), expected = JSON.parse(native.stdout);
+      if(id.startsWith('curve-offset-'))assertCurveOffset(actual,input,id);
       if(id==='polyline-fillet')assertPolylineFillet(actual,input);
       if(id==='polygon-offset')record.comparison=comparePolygonOffset(actual,expected,input);
       else compareResults(actual,expected,`${id}/${seed}`);

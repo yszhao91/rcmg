@@ -1,3 +1,5 @@
+import {assertCurveOffset} from './curve-offset-oracle.mjs';
+import {selectCases} from './case-selection.mjs';
 import {assertRegistration} from './registration-oracle.mjs';
 import {assertSampling,samplingCases} from './sampling-oracle.mjs';
 import {assertBoolean} from './boolean-oracle.mjs';
@@ -28,7 +30,7 @@ const catalog = JSON.parse(await readFile(resolve(here, '../../docs/examples/cat
 const records = [];
 let currentCase;
 try {
-for (const entry of catalog.examples.filter(entry => entry.runtime?.kind === 'showcase')) {
+for (const entry of selectCases(catalog.examples.filter(entry => entry.runtime?.kind === 'showcase'),args.case)) {
   for (const [preset, input] of Object.entries(entry.runtime.presets)) {
     currentCase={id:entry.id,preset,input};
     // 完整逐步模型可超过Node默认1MiB输出；16MiB是宿主传输预算，不是内核内存上限。
@@ -36,6 +38,7 @@ for (const entry of catalog.examples.filter(entry => entry.runtime?.kind === 'sh
     currentCase.native={status:native.status,signal:native.signal,error:String(native.error||''),stderr:native.stderr};
     assert.equal(native.status, 0, native.stderr||String(native.error||''));
     const expected = JSON.parse(native.stdout), actual = JSON.parse(api.runExample(entry.runtime.case_id, JSON.stringify(input)));
+    if(entry.runtime.case_id.startsWith('curve-offset-'))assertCurveOffset(actual,input,entry.runtime.case_id);
     if(entry.runtime.case_id==='polyline-fillet')assertPolylineFillet(actual,input);
     if(entry.runtime.case_id==='polygon-offset')comparePolygonOffset(actual,expected,input);
     else compareResults(actual, expected, `${entry.id}/${preset}`);
@@ -120,6 +123,6 @@ for (const input of Object.values(physics.runtime.presets)) {
 const registry = JSON.parse(api.capabilityCatalog());
 for (const entry of catalog.examples) for (const id of entry.capability_ids || []) assert.ok(registry.some(row => row.id === id), `${entry.id}: ${id}`);
 await writeFile(resolve(args.report), JSON.stringify({ status: 'passed',
-  scope: 'All new catalog presets, native vs WASM; tolerances 1e-5, independent numerical tests remain separate',
+  selection:args.case||'all', scope: args.case?'Selected case presets plus original global negative controls':'All catalog presets, native vs WASM; independent numerical tests remain separate',
   cases: new Set(records.map(record => record.id)).size, presets: records.length, registered_families: registry.length, records }, null, 2) + '\n', 'utf8');
 console.log(JSON.stringify({ cases: new Set(records.map(record => record.id)).size, presets: records.length, status: 'passed' }));

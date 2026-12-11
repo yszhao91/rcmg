@@ -11,6 +11,9 @@ use super::{boolean_copy_array,boolean_precision};
 use serde_json::Value;
 pub fn run(id: &str, input: &Value) -> Result<Output, String> {
     match id {
+        "curve-offset-planar" => super::curve_offset::run(id,input),
+        "curve-offset-spatial" => super::curve_offset::run(id,input),
+        "curve-offset-variable" => super::curve_offset::run(id,input),
         "polyline-fillet" => super::polyline_fillet::run(input),
         "radical-inverse" => super::low_discrepancy::run(id,input),
         "halton-2d" => super::low_discrepancy::run(id,input),

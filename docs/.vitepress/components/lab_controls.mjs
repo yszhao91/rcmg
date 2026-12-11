@@ -27,6 +27,12 @@ export function conditionalParameter(experiment,key){
 }
 export function inputControls(experiment, input) {
   const id = experiment.entry?.runtime?.case_id || experiment.id;
+  if(id.startsWith('curve-offset-'))return [number('distance_m','偏移基值 m / Distance',-1,1,.01),
+    ...(id==='curve-offset-variable'?[number('distance_change_m','域内距离变化 m / Distance change',-1,1,.01)]:[]),
+    select('sampling','采样策略 / Sampling',['adaptive','uniform']),
+    ...(input.sampling==='uniform'?[number('sample_points','固定点数 / Sample points',0,8192,1)]:[
+      {...number('chord_tolerance_m','样点弦差 m（非连续证书） / Sample tolerance',1e-6,.02,.0001),advanced:false},{...number('initial_segments','初始段数 / Seed segments',1,32,1),advanced:true},{...number('max_depth','最大细分深度 / Depth',0,32,1),advanced:true}]),
+    {...number('max_output_points','累计输出点预算 / Output budget',0,8192,1),advanced:true},{...number('max_evaluations','累计求值预算 / Evaluation budget',0,65536,1),advanced:true}];
   if(id==='polyline-fillet')return [number('radius_m','圆角半径 m / Radius',0,1,.01),number('chord_tolerance_m','弦高 m / Chord tolerance',1e-6,.02,.0001),number('max_output_points','总输出点预算 / Point budget',0,8192,1)];
   if(id==='boolean-copy-array')return [select('shape','刀具原型 / Prototype',['cylinder','rectangle']),
     number('rows','行数 / Rows',1,3,1),number('columns','列数 / Columns',1,3,1),

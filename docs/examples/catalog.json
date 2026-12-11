@@ -277,15 +277,18 @@
         "path": "crates/rcmg-curve/src/lib.rs"
       },
       "module_doc": "crates/rcmg-curve/README.md",
-      "data_structures": "CubicBezier / QuadraticBezier / BSpline / NurbsCurve / CircleArc / PolylinePath<'a,T> / PolylineSample<T>",
-      "algorithm_entrypoints": "原生参数求值、微分、fitting / intersection / offset / fillet_polyline",
+      "data_structures": "CubicBezier / QuadraticBezier / BSpline / NurbsCurve / CircleArc / PolylinePath<'a,T> / PolylineSample<T> / OffsetCurve<T> / OffsetDirection<T> / OffsetSampling<T> / OffsetOptions<T> / OffsetError",
+      "algorithm_entrypoints": "原生参数求值、微分、fitting / intersection / offset / fillet_polyline / sample_offset_curve",
       "example_ids": [
         "web-bezier",
         "showcase-polyline-stationing",
         "showcase-curve-segment",
         "showcase-analytic-precision",
         "showcase-parametric-native",
-        "showcase-polyline-fillet"
+        "showcase-polyline-fillet",
+        "showcase-curve-offset-planar",
+        "showcase-curve-offset-spatial",
+        "showcase-curve-offset-variable"
       ],
       "gap": "仅所列入口的有限合同；源码/原生/WASM/网页验收分别记录，不表示该库全部算法已展示。",
       "scope": "代表性公开入口导航，不是逐函数能力认证或完整性声明"
@@ -25835,14 +25838,14 @@
           "scope": "开放折线圆角有限合同，5种情形/真实原核，公开CI/Pages另验"
         },
         "pages_online": {
-          "status": "not_verified",
+          "status": "passed",
           "evidence": [
             {
               "root": "rcmg",
               "path": "docs/examples/evidence/polyline-fillet-release-20261211.json"
             }
           ],
-          "scope": "当前节点尚未公开部署"
+          "scope": "固定公开593a30d，三CI/5情形5JS-TS/161入口446路由及同CI文件核验"
         }
       },
       "description": "直接调用Curve原切圆和采样核，保留原端点；拒绝和合法空结果分开。 / Native constant-radius fillets; explicit errors and total output budget.",
@@ -26046,6 +26049,897 @@
             1,
             1,
             1
+          ]
+        ]
+      },
+      "view_up_axis": "z"
+    },
+    {
+      "id": "showcase-curve-offset-planar",
+      "title": "平面曲线偏移：采样与终止",
+      "category": "algorithms",
+      "kind": "web_lab",
+      "source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/cases/curve_offset.rs"
+      },
+      "source_present": true,
+      "entry_selector": "curve-offset-planar",
+      "modules": [
+        "rcmg-curve"
+      ],
+      "support_modules": [
+        "rcmg-core",
+        "rcmg-geometry"
+      ],
+      "visual_url": "labs.html#showcase-curve-offset-planar",
+      "checks": {
+        "rust_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/curve-offset-release-20261211.json"
+            }
+          ],
+          "scope": "三个独立偏移采样：10预设/80种子，真实参数编辑、错误恢复及JS/TS；非全区间连续证书"
+        },
+        "rust_native": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/curve-offset-release-20261211.json"
+            }
+          ],
+          "scope": "三个独立偏移采样：10预设/80种子，真实参数编辑、错误恢复及JS/TS；非全区间连续证书"
+        },
+        "wasm_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/curve-offset-release-20261211.json"
+            }
+          ],
+          "scope": "三个独立偏移采样：10预设/80种子，真实参数编辑、错误恢复及JS/TS；非全区间连续证书"
+        },
+        "wasm_run": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/curve-offset-release-20261211.json"
+            }
+          ],
+          "scope": "三个独立偏移采样：10预设/80种子，真实参数编辑、错误恢复及JS/TS；非全区间连续证书"
+        },
+        "visual_interaction": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/curve-offset-release-20261211.json"
+            }
+          ],
+          "scope": "三个独立偏移采样：10预设/80种子，真实参数编辑、错误恢复及JS/TS；非全区间连续证书"
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/curve-offset-release-20261211.json"
+            }
+          ],
+          "scope": "新节点尚未公开部署"
+        }
+      },
+      "description": "直接调用同一Curve采样偏移核；原生f64参数、真实样点和累计预算。 / Native f64 sampled offsets with explicit limits.",
+      "units": "坐标、偏移距离和弦差m；参考方向无量纲，native_domain为原作者参数，点数/求值为累计预算。",
+      "web_adaptation": "三个入口共享同一原核；Four XYZ controls定义原f64 B样条。显示源曲线用独立零偏移预算，不冒充连续误差证书或净材料修复。",
+      "capability_ids": [
+        "Curves"
+      ],
+      "runtime": {
+        "kind": "showcase",
+        "case_id": "curve-offset-planar",
+        "presets": {
+          "恒距与自适应采样 / Constant distance": {
+            "control_points_m": [
+              [
+                -1.0,
+                0.0,
+                0.0
+              ],
+              [
+                -0.5,
+                1.2,
+                0.0
+              ],
+              [
+                0.5,
+                -1.2,
+                0.0
+              ],
+              [
+                1.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "native_domain": [
+              0.0,
+              1.0
+            ],
+            "reference_direction": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "distance_m": 0.15,
+            "chord_tolerance_m": 0.001,
+            "sampling": "adaptive",
+            "sample_points": 16,
+            "initial_segments": 4,
+            "max_depth": 20,
+            "max_output_points": 2048,
+            "max_evaluations": 8192
+          },
+          "固定点数 / Uniform sample count": {
+            "control_points_m": [
+              [
+                -1.0,
+                0.0,
+                0.0
+              ],
+              [
+                -0.5,
+                1.2,
+                0.0
+              ],
+              [
+                0.5,
+                -1.2,
+                0.0
+              ],
+              [
+                1.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "native_domain": [
+              0.0,
+              1.0
+            ],
+            "reference_direction": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "distance_m": 0.15,
+            "chord_tolerance_m": 0.001,
+            "sampling": "uniform",
+            "sample_points": 16,
+            "initial_segments": 4,
+            "max_depth": 20,
+            "max_output_points": 2048,
+            "max_evaluations": 8192
+          },
+          "零偏移保留作者 / Zero distance": {
+            "control_points_m": [
+              [
+                -1.0,
+                0.0,
+                0.0
+              ],
+              [
+                -0.5,
+                1.2,
+                0.0
+              ],
+              [
+                0.5,
+                -1.2,
+                0.0
+              ],
+              [
+                1.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "native_domain": [
+              0.0,
+              1.0
+            ],
+            "reference_direction": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "distance_m": 0.0,
+            "chord_tolerance_m": 0.001,
+            "sampling": "adaptive",
+            "sample_points": 16,
+            "initial_segments": 4,
+            "max_depth": 20,
+            "max_output_points": 2048,
+            "max_evaluations": 8192
+          },
+          "输出点预算 / Output point budget": {
+            "control_points_m": [
+              [
+                -1.0,
+                0.0,
+                0.0
+              ],
+              [
+                -0.5,
+                1.2,
+                0.0
+              ],
+              [
+                0.5,
+                -1.2,
+                0.0
+              ],
+              [
+                1.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "native_domain": [
+              0.0,
+              1.0
+            ],
+            "reference_direction": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "distance_m": 0.15,
+            "chord_tolerance_m": 0.001,
+            "sampling": "adaptive",
+            "sample_points": 16,
+            "initial_segments": 4,
+            "max_depth": 20,
+            "max_output_points": 5,
+            "max_evaluations": 8192
+          },
+          "累计求值预算 / Evaluation budget": {
+            "control_points_m": [
+              [
+                -1.0,
+                0.0,
+                0.0
+              ],
+              [
+                -0.5,
+                1.2,
+                0.0
+              ],
+              [
+                0.5,
+                -1.2,
+                0.0
+              ],
+              [
+                1.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "native_domain": [
+              0.0,
+              1.0
+            ],
+            "reference_direction": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "distance_m": 0.15,
+            "chord_tolerance_m": 0.001,
+            "sampling": "adaptive",
+            "sample_points": 16,
+            "initial_segments": 4,
+            "max_depth": 20,
+            "max_output_points": 2048,
+            "max_evaluations": 8
+          },
+          "不可细分的大参数 / Parameter resolution": {
+            "control_points_m": [
+              [
+                -1.0,
+                0.0,
+                0.0
+              ],
+              [
+                -0.5,
+                1.2,
+                0.0
+              ],
+              [
+                0.5,
+                -1.2,
+                0.0
+              ],
+              [
+                1.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "native_domain": [
+              1e+20,
+              1.0000000000000002e+20
+            ],
+            "reference_direction": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "distance_m": 0.15,
+            "chord_tolerance_m": 0.001,
+            "sampling": "adaptive",
+            "sample_points": 16,
+            "initial_segments": 4,
+            "max_depth": 20,
+            "max_output_points": 2048,
+            "max_evaluations": 8192
+          }
+        }
+      },
+      "rust_command": "cargo run --manifest-path examples/showcase/Cargo.toml --bin rcmg-showcase-cli -- curve-offset-planar '<JSON>'",
+      "title_en": "Planar curve offset and termination",
+      "binding_source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/runtime.rs"
+      },
+      "kernel_sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-curve/src/offset/sampling.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-curve/src/offset/evaluate.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-curve/src/offset/types.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-core/src/reduction.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-geometry/src/segment_pair/kernel.rs"
+        }
+      ],
+      "rustdoc_paths": [
+        "geometry/curve/fn.sample_offset_curve.html"
+      ],
+      "structure_ids": [],
+      "constraint_variants": [],
+      "scenario_group": "curve-offset-planar",
+      "navigation_group": "curves",
+      "input_scenarios": [
+        {
+          "id": "1",
+          "preset": "恒距与自适应采样 / Constant distance"
+        },
+        {
+          "id": "2",
+          "preset": "固定点数 / Uniform sample count"
+        },
+        {
+          "id": "3",
+          "preset": "零偏移保留作者 / Zero distance"
+        },
+        {
+          "id": "4",
+          "preset": "输出点预算 / Output point budget"
+        },
+        {
+          "id": "5",
+          "preset": "累计求值预算 / Evaluation budget"
+        },
+        {
+          "id": "6",
+          "preset": "不可细分的大参数 / Parameter resolution"
+        }
+      ],
+      "view_frame": {
+        "bounds": [
+          [
+            -1.2,
+            -0.65,
+            0.0
+          ],
+          [
+            1.2,
+            0.65,
+            0.0
+          ]
+        ]
+      },
+      "view_up_axis": "z"
+    },
+    {
+      "id": "showcase-curve-offset-spatial",
+      "title": "空间曲线偏移：参考方向投影",
+      "category": "algorithms",
+      "kind": "web_lab",
+      "source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/cases/curve_offset.rs"
+      },
+      "source_present": true,
+      "entry_selector": "curve-offset-spatial",
+      "modules": [
+        "rcmg-curve"
+      ],
+      "support_modules": [
+        "rcmg-core",
+        "rcmg-geometry"
+      ],
+      "visual_url": "labs.html#showcase-curve-offset-spatial",
+      "checks": {
+        "rust_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/curve-offset-release-20261211.json"
+            }
+          ],
+          "scope": "三个独立偏移采样：10预设/80种子，真实参数编辑、错误恢复及JS/TS；非全区间连续证书"
+        },
+        "rust_native": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/curve-offset-release-20261211.json"
+            }
+          ],
+          "scope": "三个独立偏移采样：10预设/80种子，真实参数编辑、错误恢复及JS/TS；非全区间连续证书"
+        },
+        "wasm_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/curve-offset-release-20261211.json"
+            }
+          ],
+          "scope": "三个独立偏移采样：10预设/80种子，真实参数编辑、错误恢复及JS/TS；非全区间连续证书"
+        },
+        "wasm_run": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/curve-offset-release-20261211.json"
+            }
+          ],
+          "scope": "三个独立偏移采样：10预设/80种子，真实参数编辑、错误恢复及JS/TS；非全区间连续证书"
+        },
+        "visual_interaction": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/curve-offset-release-20261211.json"
+            }
+          ],
+          "scope": "三个独立偏移采样：10预设/80种子，真实参数编辑、错误恢复及JS/TS；非全区间连续证书"
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/curve-offset-release-20261211.json"
+            }
+          ],
+          "scope": "新节点尚未公开部署"
+        }
+      },
+      "description": "直接调用同一Curve采样偏移核；原生f64参数、真实样点和累计预算。 / Native f64 sampled offsets with explicit limits.",
+      "units": "坐标、偏移距离和弦差m；参考方向无量纲，native_domain为原作者参数，点数/求值为累计预算。",
+      "web_adaptation": "三个入口共享同一原核；Four XYZ controls定义原f64 B样条。显示源曲线用独立零偏移预算，不冒充连续误差证书或净材料修复。",
+      "capability_ids": [
+        "Curves"
+      ],
+      "runtime": {
+        "kind": "showcase",
+        "case_id": "curve-offset-spatial",
+        "presets": {
+          "空间曲线 / Spatial curve": {
+            "control_points_m": [
+              [
+                -1.0,
+                0.0,
+                0.0
+              ],
+              [
+                -0.5,
+                1.2,
+                0.6
+              ],
+              [
+                0.5,
+                -1.2,
+                1.0
+              ],
+              [
+                1.0,
+                0.0,
+                0.2
+              ]
+            ],
+            "native_domain": [
+              0.0,
+              1.0
+            ],
+            "reference_direction": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "distance_m": 0.15,
+            "chord_tolerance_m": 0.001,
+            "sampling": "adaptive",
+            "sample_points": 16,
+            "initial_segments": 4,
+            "max_depth": 20,
+            "max_output_points": 2048,
+            "max_evaluations": 8192
+          },
+          "平行方向明确拒绝 / Parallel reference rejection": {
+            "control_points_m": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.3
+              ],
+              [
+                0.0,
+                0.0,
+                0.6
+              ],
+              [
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "native_domain": [
+              0.0,
+              1.0
+            ],
+            "reference_direction": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "distance_m": 0.15,
+            "chord_tolerance_m": 0.001,
+            "sampling": "adaptive",
+            "sample_points": 16,
+            "initial_segments": 4,
+            "max_depth": 20,
+            "max_output_points": 2048,
+            "max_evaluations": 8192
+          }
+        }
+      },
+      "rust_command": "cargo run --manifest-path examples/showcase/Cargo.toml --bin rcmg-showcase-cli -- curve-offset-spatial '<JSON>'",
+      "title_en": "Spatial offset with a projected reference",
+      "binding_source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/runtime.rs"
+      },
+      "kernel_sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-curve/src/offset/sampling.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-curve/src/offset/evaluate.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-curve/src/offset/types.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-core/src/reduction.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-geometry/src/segment_pair/kernel.rs"
+        }
+      ],
+      "rustdoc_paths": [
+        "geometry/curve/fn.sample_offset_curve.html"
+      ],
+      "structure_ids": [],
+      "constraint_variants": [],
+      "scenario_group": "curve-offset-spatial",
+      "navigation_group": "curves",
+      "input_scenarios": [
+        {
+          "id": "1",
+          "preset": "空间曲线 / Spatial curve"
+        },
+        {
+          "id": "2",
+          "preset": "平行方向明确拒绝 / Parallel reference rejection"
+        }
+      ],
+      "view_frame": {
+        "bounds": [
+          [
+            -1.2,
+            -0.65,
+            0.0
+          ],
+          [
+            1.2,
+            0.65,
+            1.2
+          ]
+        ],
+        "orientation": "front"
+      },
+      "view_up_axis": "z"
+    },
+    {
+      "id": "showcase-curve-offset-variable",
+      "title": "变距曲线偏移：正负距离与细分",
+      "category": "algorithms",
+      "kind": "web_lab",
+      "source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/cases/curve_offset.rs"
+      },
+      "source_present": true,
+      "entry_selector": "curve-offset-variable",
+      "modules": [
+        "rcmg-curve"
+      ],
+      "support_modules": [
+        "rcmg-core",
+        "rcmg-geometry"
+      ],
+      "visual_url": "labs.html#showcase-curve-offset-variable",
+      "checks": {
+        "rust_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/curve-offset-release-20261211.json"
+            }
+          ],
+          "scope": "三个独立偏移采样：10预设/80种子，真实参数编辑、错误恢复及JS/TS；非全区间连续证书"
+        },
+        "rust_native": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/curve-offset-release-20261211.json"
+            }
+          ],
+          "scope": "三个独立偏移采样：10预设/80种子，真实参数编辑、错误恢复及JS/TS；非全区间连续证书"
+        },
+        "wasm_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/curve-offset-release-20261211.json"
+            }
+          ],
+          "scope": "三个独立偏移采样：10预设/80种子，真实参数编辑、错误恢复及JS/TS；非全区间连续证书"
+        },
+        "wasm_run": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/curve-offset-release-20261211.json"
+            }
+          ],
+          "scope": "三个独立偏移采样：10预设/80种子，真实参数编辑、错误恢复及JS/TS；非全区间连续证书"
+        },
+        "visual_interaction": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/curve-offset-release-20261211.json"
+            }
+          ],
+          "scope": "三个独立偏移采样：10预设/80种子，真实参数编辑、错误恢复及JS/TS；非全区间连续证书"
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/curve-offset-release-20261211.json"
+            }
+          ],
+          "scope": "新节点尚未公开部署"
+        }
+      },
+      "description": "直接调用同一Curve采样偏移核；原生f64参数、真实样点和累计预算。 / Native f64 sampled offsets with explicit limits.",
+      "units": "坐标、偏移距离和弦差m；参考方向无量纲，native_domain为原作者参数，点数/求值为累计预算。",
+      "web_adaptation": "三个入口共享同一原核；Four XYZ controls定义原f64 B样条。显示源曲线用独立零偏移预算，不冒充连续误差证书或净材料修复。",
+      "capability_ids": [
+        "Curves"
+      ],
+      "runtime": {
+        "kind": "showcase",
+        "case_id": "curve-offset-variable",
+        "presets": {
+          "距离跨越零 / Signed distance": {
+            "control_points_m": [
+              [
+                -1.0,
+                0.0,
+                0.0
+              ],
+              [
+                -0.5,
+                1.2,
+                0.0
+              ],
+              [
+                0.5,
+                -1.2,
+                0.0
+              ],
+              [
+                1.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "native_domain": [
+              0.0,
+              1.0
+            ],
+            "reference_direction": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "distance_m": -0.2,
+            "chord_tolerance_m": 0.001,
+            "sampling": "adaptive",
+            "sample_points": 16,
+            "initial_segments": 4,
+            "max_depth": 20,
+            "max_output_points": 2048,
+            "max_evaluations": 8192,
+            "distance_change_m": 0.4
+          },
+          "深度耗尽 / Depth exhaustion": {
+            "control_points_m": [
+              [
+                -1.0,
+                0.0,
+                0.0
+              ],
+              [
+                -0.5,
+                1.2,
+                0.0
+              ],
+              [
+                0.5,
+                -1.2,
+                0.0
+              ],
+              [
+                1.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "native_domain": [
+              0.0,
+              1.0
+            ],
+            "reference_direction": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "distance_m": 0.15,
+            "chord_tolerance_m": 1e-07,
+            "sampling": "adaptive",
+            "sample_points": 16,
+            "initial_segments": 4,
+            "max_depth": 0,
+            "max_output_points": 2048,
+            "max_evaluations": 8192,
+            "distance_change_m": 0.25
+          }
+        }
+      },
+      "rust_command": "cargo run --manifest-path examples/showcase/Cargo.toml --bin rcmg-showcase-cli -- curve-offset-variable '<JSON>'",
+      "title_en": "Variable-distance offset and subdivision",
+      "binding_source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/runtime.rs"
+      },
+      "kernel_sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-curve/src/offset/sampling.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-curve/src/offset/evaluate.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-curve/src/offset/types.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-core/src/reduction.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-geometry/src/segment_pair/kernel.rs"
+        }
+      ],
+      "rustdoc_paths": [
+        "geometry/curve/fn.sample_offset_curve.html"
+      ],
+      "structure_ids": [],
+      "constraint_variants": [],
+      "scenario_group": "curve-offset-variable",
+      "navigation_group": "curves",
+      "input_scenarios": [
+        {
+          "id": "1",
+          "preset": "距离跨越零 / Signed distance"
+        },
+        {
+          "id": "2",
+          "preset": "深度耗尽 / Depth exhaustion"
+        }
+      ],
+      "view_frame": {
+        "bounds": [
+          [
+            -1.2,
+            -0.65,
+            0.0
+          ],
+          [
+            1.2,
+            0.65,
+            0.0
           ]
         ]
       },

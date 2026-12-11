@@ -2,12 +2,12 @@
 import {computed} from 'vue';
 import ParameterField from './ParameterField.vue';
 import InputTree from './InputTree.vue';
-import {parameterControls,advancedKey} from './input_fields.mjs';
+import {parameterControls,advancedControl} from './input_fields.mjs';
 const props=defineProps({experiment:Object,input:Object,presetName:String,automatic:Boolean,busy:Boolean,ready:Boolean,error:String});
 const emit=defineEmits(['edit','invalid','preset','randomize','run','automatic','reset']);
 const controls=computed(()=>parameterControls(props.experiment,props.input));
-const primary=computed(()=>controls.value.filter(c=>!advancedKey(c.key)));
-const advanced=computed(()=>controls.value.filter(c=>advancedKey(c.key)));
+const primary=computed(()=>controls.value.filter(c=>!advancedControl(c)));
+const advanced=computed(()=>controls.value.filter(c=>advancedControl(c)));
 const structured=computed(()=>Object.fromEntries(Object.entries(props.input).filter(([,v])=>v!==null&&typeof v==='object')));
 </script>
 <template>

@@ -38,7 +38,7 @@ fn test_offset_curve() {
         XYZ::new(2.0, 0.0, 0.0),
     );
 
-    let offset = offset_curve(&curve, 0.5, 10);
+    let offset = checked_offset(&curve, 0.5);
     assert_eq!(offset.len(), 10);
 }
 
@@ -92,7 +92,7 @@ fn test_offset_curve_zero_distance() {
         XYZ::new(2.0, 0.0, 0.0),
     );
 
-    let offset = offset_curve(&curve, 0.0, 10);
+    let offset = checked_offset(&curve, 0.0);
     assert_eq!(offset.len(), 10);
 
     // 零偏移应该接近原曲线
@@ -127,4 +127,22 @@ fn test_adaptive_subdivide_straight_line() {
     // 直线不需要太多细分
     assert!(points.len() >= 5);
     assert!(points.len() <= 100);
+}
+
+// 原两项偏移断言直接消费唯一Curve入口；不恢复生产转发层。
+fn checked_offset(curve: &impl Curve<f32>, distance: f32) -> alloc::vec::Vec<XYZ<f32>> {
+    use crate::offset::*;
+    sample_offset_curve(
+        curve,
+        |_| distance,
+        OffsetDirection::CrossTangent(XYZ::Z),
+        OffsetOptions {
+            sampling: OffsetSampling::Uniform { points: 10 },
+            max_output_points: 10,
+            max_evaluations: 10,
+        },
+        |_| true,
+    )
+    .unwrap()
+    .points
 }

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {parameterControls,replaceField,inputChanges,sliderBounds} from '../components/input_fields.mjs';
+import {parameterControls,replaceField,inputChanges,sliderBounds,advancedControl} from '../components/input_fields.mjs';
 test('点、矩阵嵌套编辑只改选定值，不改预设或邻居数据、不窄化f64',()=>{
  const input={points:[[1e9+.125,0,0],[2,3,4]],matrix:[1,0,0,1]};const before=structuredClone(input);
  const next=replaceField(input,['points','0','1'],.1234567890123456);
@@ -19,7 +19,7 @@ test('所有当前showcase预设都有普通或结构化参数入口，条件隐
    if(entry.runtime.case_id==='polygon-offset'&&input.mode!=='open-stroke')assert.ok(!controls.some(c=>c.key==='cap'));
   }cases++;
  }
- assert.equal(cases,141);assert.equal(presets,337);
+ assert.equal(cases,144);assert.equal(presets,347);
 });
 test('滑块只使用明确的案例参数范围，不为未知字段编造合法域',()=>{
  assert.equal(sliderBounds({key:'custom'},3),null);
@@ -29,4 +29,21 @@ test('滑块只使用明确的案例参数范围，不为未知字段编造合�
 test('三维圆柱案例不显示其它布尔案例专用的角度、刀具数与位置关系',()=>{
  const controls=parameterControls({id:'boolean-exact-cylinder',presets:{}},{scale:1,radius:.3,operation:'difference',angle:.4,cutters:2,relation:'overlap'});
  assert.deepEqual(controls.map(c=>c.key),['scale','radius','operation']);
+});
+
+test('曲线偏移切换策略时隐藏不适用参数，实际结构和随机输入仍可编辑',async()=>{
+ const {examples}=JSON.parse(await readFile(new URL('../../examples/catalog.json',import.meta.url),'utf8'));
+ const entry=examples.find(e=>e.id==='showcase-curve-offset-planar'),input=structuredClone(Object.values(entry.runtime.presets)[0]);input.sampling='uniform';
+ const controls=parameterControls({id:entry.id,entry,presets:entry.runtime.presets},input);
+ for(const key of ['chord_tolerance_m','initial_segments','max_depth'])assert.ok(!controls.some(c=>c.key===key));
+ assert.ok(controls.some(c=>c.key==='sample_points'));
+});
+
+test('偏移主面板只保留距离/采样/弦差，资源和深度归高级；其它控件沿原规则',async()=>{
+ const {examples}=JSON.parse(await readFile(new URL('../../examples/catalog.json',import.meta.url),'utf8'));const entry=examples.find(e=>e.id==='showcase-curve-offset-planar');const input=Object.values(entry.runtime.presets)[0];
+ const controls=parameterControls({id:entry.id,entry,presets:entry.runtime.presets},input);
+ assert.deepEqual(controls.filter(c=>!advancedControl(c)).map(c=>c.key),['distance_m','sampling','chord_tolerance_m']);
+ assert.equal(sliderBounds(controls.find(c=>c.key==='max_output_points'),input.max_output_points),null);
+ assert.ok(sliderBounds(controls.find(c=>c.key==='chord_tolerance_m'),input.chord_tolerance_m));
+ assert.equal(advancedControl({key:'iterations'}),true);
 });

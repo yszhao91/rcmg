@@ -1,3 +1,4 @@
+import {checkCurveOffsets} from './browser_curve_offset.mjs';
 import {checkEuler} from './browser_euler.mjs';
 import {checkGjk} from './browser_gjk.mjs';
 import {checkRegistration} from './browser_registration.mjs';
@@ -41,6 +42,7 @@ await writeFile(resolve(output,'browser_menu.mjs'),await readFile(new URL('./bro
 await writeFile(resolve(output,'browser_sampling.mjs'),await readFile(new URL('./browser_sampling.mjs',import.meta.url)));
 await writeFile(resolve(output,'browser_boolean.mjs'),await readFile(new URL('./browser_boolean.mjs',import.meta.url)));
 await writeFile(resolve(output,'browser_fillet.mjs'),await readFile(new URL('./browser_fillet.mjs',import.meta.url)));
+await writeFile(resolve(output,'browser_curve_offset.mjs'),await readFile(new URL('./browser_curve_offset.mjs',import.meta.url)));
 await writeFile(resolve(output,'runner.mjs'),await readFile(fileURLToPath(import.meta.url)));
 await writeFile(resolve(output,'browser_showcase.mjs'),await readFile(new URL('./browser_showcase.mjs',import.meta.url)));
 await writeFile(resolve(output,'browser_geometry.mjs'),await readFile(new URL('./browser_geometry.mjs',import.meta.url)));
@@ -120,6 +122,7 @@ try {
   if(args.checks==='menu') {await checkExampleMenu({page,url,run,returned,output,catalog,directory});}
   else if(args.checks==='sampling') {await checkSampling({page,url,run,returned,pixels,output,catalog});}
   else if(args.checks==='boolean') {await checkBoolean({page,url,run,returned,pixels,output,catalog});}
+  else if(args.checks==='curve-offset') {await checkCurveOffsets({page,url,run,returned,pixels,output,catalog});}
   else if(args.checks==='fillet') {await checkPolylineFillet({page,url,run,returned,pixels,output,catalog});}
   else if(args.checks==='registration') {await checkRegistration({page,url,run,returned,pixels,output});}
   else if(args.checks==='gjk') {await checkGjk({page,url,run,returned,pixels,output});}

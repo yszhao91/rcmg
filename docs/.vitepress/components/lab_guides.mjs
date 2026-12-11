@@ -2,6 +2,15 @@
 import {constraintObservations} from './constraint_guides.mjs';
 const guide = (question, observe, experiment) => ({ question, observe, experiment });
 const specific = {
+  'curve-offset-planar':guide('曲线如何按左法向偏移，并在预算耗尽时停止？ / Planar sampled offset',
+    '灰线是原曲线，蓝线为原核偏移，橙线/标注是三个实际样点的偏移向量和有向距离。符号沿normal×tangent，不是一律向外；这里不修复自交或生成净材料。',
+    '调距离、控制点、策略和累计预算。固定点数无误差估计，自适应只核四分样点；大参数不可细分会拒绝。'),
+  'curve-offset-spatial':guide('空间曲线如何按参考方向在切向正交平面中的投影偏移？ / Spatial offset',
+    '完整三维计算，不投影到XY猜自交。参考与切向平行且距离非零时法向未定义，明确拒绝。',
+    '编辑三维控制点和参考方向，旋转比较。将平行拒绝情形距离调到0，可保留原点；参考法不是Frenet标架。'),
+  'curve-offset-variable':guide('偏移距离跨越零时，结果如何变化？ / Variable-distance offset',
+    '每个原生参数处的距离由原Rust回调计算。蓝线读原核结果；前端不重写偏移算法。',
+    '调距离基值、域内变化、弦差和最大深度；比较正负距离和深度耗尽，样点估计不是全区间证明。'),
   'polyline-fillet':guide('怎样用真实切圆替代折线尖角，并限制整个输出的点数？ / Rounded polyline',
     '灰线是原点片，蓝线完全来自Curve原恒半径圆角。首尾端点保留，不补闭环或消解自交；空间折线也可比较。',
     '调点坐标、半径、弦高和总点预算。预算不足或相邻圆角重叠会明确拒绝并保留原折线，不能将空输出当作成功。'),
@@ -150,6 +159,12 @@ Object.assign(names,{midpoint:'中点 / Midpoint',inside:'位于区间内 / Insi
   output_vertices:'结果点 / Output vertices',work_units:'工作数 / Work',operation:'操作 / Operation',fill_rule:'填充规则 / Fill rule'});
 export function resultFacts(summary) {
   if (!summary) return [];
+  if(summary.demo==='curve-offset')return [
+    {label:'原核状态 / Status',value:summary.status==='rejected'?'明确拒绝 / Rejected':'已采样 / Sampled'},
+    ...(summary.error_reason?[{label:'原因 / Reason',value:summary.error_reason}]:[
+      {label:'输出点数 / Points',value:summary.output_points},{label:'累计求值 / Evaluations',value:summary.evaluations},
+      {label:'实测样点弦差 m / Sample deviation',value:summary.max_sampled_deviation_m===null?'固定点数，无误差估计':Number(summary.max_sampled_deviation_m.toPrecision(5))}]),
+    {label:'灰线来源 / Source',value:summary.source_preview==='source_curve'?'原曲线采样':'仅作者控制多边形（域分辨率受限）'}];
   if(summary.demo==='polyline-fillet')return [
     {label:'原核状态 / Status',value:summary.status==='rejected'?'明确拒绝 / '+summary.error_reason:summary.output_points===0?'合法空结果 / Empty':'已圆整 / Rounded'},
     {label:'输出点数 / Points',value:`${summary.output_points}/${summary.max_output_points}`},

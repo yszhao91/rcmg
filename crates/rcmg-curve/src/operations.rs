@@ -31,43 +31,6 @@ pub fn intersect_curves<T: FloatScalar + Into<f64>>(
     )
 }
 
-/// 曲线偏移
-///
-/// 将曲线沿法向量方向偏移指定距离。
-///
-/// # 参数
-///
-/// - `curve`: 原始曲线
-/// - `distance`: 偏移距离（正值向外，负值向内）
-/// - `samples`: 采样点数量
-///
-/// # 返回
-///
-/// 偏移后的曲线点集
-pub fn offset_curve<T: FloatScalar>(
-    curve: &dyn Curve<T>,
-    distance: T,
-    samples: usize,
-) -> Vec<XYZ<T>> {
-    let (t_min, t_max) = curve.parameter_range();
-    let mut result = Vec::with_capacity(samples);
-
-    for i in 0..samples {
-        let t = t_min + (t_max - t_min) * T::from_f32(i as f32) / T::from_f32((samples - 1) as f32);
-        let point = curve.evaluate(t);
-        let tangent = curve.tangent(t);
-
-        // 计算法向量（假设在 XY 平面）
-        let normal = XYZ::new(T::zero() - tangent.y, tangent.x, T::zero()).normalize();
-
-        // 偏移点
-        let offset_point = point + normal * distance;
-        result.push(offset_point);
-    }
-
-    result
-}
-
 /// 点到曲线的投影
 ///
 /// 找到曲线上距离给定点最近的点。

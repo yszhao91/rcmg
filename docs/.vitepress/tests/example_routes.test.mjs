@@ -4,9 +4,9 @@ import {readFile} from 'node:fs/promises';
 import {examplePath,legacyExample,scenarios,validateRoutes} from '../example_routes.mjs';
 import {randomInput} from '../components/random_inputs.mjs';
 const catalog=JSON.parse(await readFile(new URL('../../examples/catalog.json',import.meta.url),'utf8'));
-test('161原入口和285输入情形各有唯一页面，情形引用原预设，不另存输入或冒充新算法',()=>{
- const paths=validateRoutes(catalog);assert.equal(catalog.examples.length,161);assert.equal(paths.size,446);
- assert.equal(catalog.examples.flatMap(scenarios).length,285);
+test('164原入口和295输入情形各有唯一页面，情形引用原预设，不另存输入或冒充新算法',()=>{
+ const paths=validateRoutes(catalog);assert.equal(catalog.examples.length,164);assert.equal(paths.size,459);
+ assert.equal(catalog.examples.flatMap(scenarios).length,295);
  for(const entry of catalog.examples){
   assert.ok(paths.has(examplePath(entry)));
   for(const scenario of scenarios(entry)){assert.ok(!Object.hasOwn(scenario,'input'));assert.ok(Object.hasOwn(entry.runtime.presets,scenario.preset));}
@@ -31,5 +31,15 @@ test('材料操作和曲线族页面随机化不切换到另一种算法选项',
    if(id==='polygon-material'){assert.equal(value.operation,template.operation);assert.equal(value.fill_rule,template.fill_rule);assert.deepEqual(value.subject.map(p=>p.length),template.subject.map(p=>p.length));}
    else{assert.equal(value.family,template.family);assert.equal(value.origin_m,template.origin_m);}
   }
+ }
+});
+
+test('曲线偏移种子改变真实控制点和距离，但保留拒绝情形与原参数域',async()=>{
+ const entries=catalog.examples.filter(e=>e.runtime?.case_id?.startsWith('curve-offset-'));
+ for(const e of entries)for(const input of Object.values(e.runtime.presets)){
+  const a=await randomInput(e.runtime.case_id,42,input),b=await randomInput(e.runtime.case_id,137,input);
+  assert.deepEqual(a,await randomInput(e.runtime.case_id,42,input));assert.notDeepEqual(a.control_points_m,b.control_points_m);
+  for(const key of ['native_domain','sampling','max_depth','max_output_points','max_evaluations'])assert.deepEqual(a[key],input[key]);
+  if(e.runtime.case_id==='curve-offset-spatial'&&input.control_points_m.every(p=>p[0]===0&&p[1]===0))assert.ok(a.control_points_m.every(p=>p[0]===0&&p[1]===0));
  }
 });

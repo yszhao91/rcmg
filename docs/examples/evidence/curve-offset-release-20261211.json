@@ -1,0 +1,171 @@
+{
+  "status": "bounded_curve_offset_local_passed",
+  "owner": "rcmg-curve",
+  "api": "sample_offset_curve<T:FloatScalar,C:Curve<T>+?Sized>(borrowed curve, distance callback, OffsetDirection, OffsetOptions, cancellation) -> Result<OffsetCurve<T>,OffsetError>",
+  "owner_native_tests": 221,
+  "owner_doctests": 15,
+  "topo_migration_and_material_tests": 15,
+  "strict": "Curve, Topo migration and showcase passed",
+  "no_default": "Curve library passed",
+  "node_tests": 50,
+  "export_workflow_tests": 36,
+  "native_wasm": {
+    "selection": "only three new curve-offset cases; full CI separately",
+    "cases": 3,
+    "presets": 10,
+    "generated": 80
+  },
+  "browser": {
+    "scenarios": 10,
+    "generated": 10,
+    "copied_JS": 10,
+    "copied_strict_TS": 10,
+    "live_distance": true,
+    "control_point_edit": true,
+    "sampling_strategy": true,
+    "budget_rejection_recovery": true,
+    "interface_groups": 5,
+    "seam_groups": 1,
+    "menu_entries": 164,
+    "menu_routes": 459,
+    "errors": 0,
+    "warnings": 0
+  },
+  "performance": {
+    "status": "passed",
+    "node": "v26.5.0",
+    "cpu": "11th Gen Intel(R) Core(TM) i7-11800H @ 2.30GHz",
+    "logical_cpus": 16,
+    "measurements_per_case": 31,
+    "warmups": 5,
+    "records": [
+      {
+        "id": "curve-offset-planar",
+        "chord_tolerance_m": 0.001,
+        "output_points": 66,
+        "evaluations": 261,
+        "wasm_JSON_call_and_parse_ms": {
+          "median": 0.38409999999998945,
+          "p95": 0.7725999999998976,
+          "max": 0.8560999999999694
+        },
+        "native_dev_process_wall_ms": 840.2897
+      },
+      {
+        "id": "curve-offset-planar",
+        "chord_tolerance_m": 0.0001,
+        "output_points": 197,
+        "evaluations": 785,
+        "wasm_JSON_call_and_parse_ms": {
+          "median": 0.6478000000000748,
+          "p95": 0.8914000000000897,
+          "max": 1.0783999999999878
+        },
+        "native_dev_process_wall_ms": 15.213700000000017
+      },
+      {
+        "id": "curve-offset-planar",
+        "chord_tolerance_m": 1e-05,
+        "output_points": 607,
+        "evaluations": 2425,
+        "wasm_JSON_call_and_parse_ms": {
+          "median": 2.0341000000000804,
+          "p95": 2.226699999999937,
+          "max": 2.25529999999992
+        },
+        "native_dev_process_wall_ms": 27.122199999999907
+      },
+      {
+        "id": "curve-offset-spatial",
+        "chord_tolerance_m": 0.001,
+        "output_points": 78,
+        "evaluations": 309,
+        "wasm_JSON_call_and_parse_ms": {
+          "median": 0.36009999999987485,
+          "p95": 0.9291000000000622,
+          "max": 1.9873000000000047
+        },
+        "native_dev_process_wall_ms": 14.359699999999975
+      },
+      {
+        "id": "curve-offset-spatial",
+        "chord_tolerance_m": 0.0001,
+        "output_points": 231,
+        "evaluations": 921,
+        "wasm_JSON_call_and_parse_ms": {
+          "median": 0.7357999999999265,
+          "p95": 0.7807999999999993,
+          "max": 0.8138000000001284
+        },
+        "native_dev_process_wall_ms": 18.302200000000084
+      },
+      {
+        "id": "curve-offset-spatial",
+        "chord_tolerance_m": 1e-05,
+        "output_points": 730,
+        "evaluations": 2917,
+        "wasm_JSON_call_and_parse_ms": {
+          "median": 2.425000000000182,
+          "p95": 2.7848999999998796,
+          "max": 2.791400000000067
+        },
+        "native_dev_process_wall_ms": 38.087400000000116
+      },
+      {
+        "id": "curve-offset-variable",
+        "chord_tolerance_m": 0.001,
+        "output_points": 59,
+        "evaluations": 233,
+        "wasm_JSON_call_and_parse_ms": {
+          "median": 0.29169999999999163,
+          "p95": 0.3404000000000451,
+          "max": 0.5524000000000342
+        },
+        "native_dev_process_wall_ms": 13.680500000000166
+      },
+      {
+        "id": "curve-offset-variable",
+        "chord_tolerance_m": 0.0001,
+        "output_points": 185,
+        "evaluations": 737,
+        "wasm_JSON_call_and_parse_ms": {
+          "median": 0.6770999999998821,
+          "p95": 0.7696000000000822,
+          "max": 1.1683000000000447
+        },
+        "native_dev_process_wall_ms": 14.92470000000003
+      },
+      {
+        "id": "curve-offset-variable",
+        "chord_tolerance_m": 1e-05,
+        "output_points": 519,
+        "evaluations": 2073,
+        "wasm_JSON_call_and_parse_ms": {
+          "median": 1.401200000000017,
+          "p95": 1.524599999999964,
+          "max": 1.5569000000000415
+        },
+        "native_dev_process_wall_ms": 25.607400000000098
+      }
+    ],
+    "wasm_linear_memory_bytes": {
+      "before": 1441792,
+      "observed_max": 1703936,
+      "after": 1703936
+    },
+    "limitations": [
+      "WASM release JSON call + serialization + parse, not pure Rust kernel time",
+      "Native dev process wall includes process startup; not a direct performance comparison",
+      "Observed WASM reserved linear memory is not allocator live bytes, process peak memory or a production memory certificate",
+      "Fixed 9 workloads in this host only; no commercial software speed or whole library performance claim"
+    ]
+  },
+  "archive_sha256": "ad1be5ac7a207732ba87402c5e21c23798f622eb56de87595820428f3b5e0f55",
+  "limitations": [
+    "Adaptive quarter-point error is an estimate, not a continuous certificate for arbitrary curves; acceptance reserves half requested tolerance",
+    "Seed 65535 dense failure and input preserved; original failing prototype WASM binary was not separately archived",
+    "Sampled curve does not certify planarity, self-intersection or repaired solid boundary; Topo owns normalized closed coplanar material",
+    "Function evaluations/output budgets are not wall time, allocator bytes or process peak memory",
+    "Algo legacy offsets, f64 CAD/AD, production performance, registry upload and first mature Release remain open"
+  ]
+}

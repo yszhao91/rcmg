@@ -17,7 +17,7 @@
 | 求交覆盖 | `curve_curve_intersection_with_options` 返回 `CurveIntersectionReport`，区分残差通过的交点与 `UnresolvedCurveRegion`；保原生参数和世界容差单位。 | [源码](src/intersection/types.rs) |
 | 标架与截面 | `rotation_minimizing_frames`、闭截面的重采样/对齐/对应、`ClosedSectionOptions` 和错误报告。 | [源码](src/frame.rs) |
 | 折线站位 | `PolylinePath<'a, T = f64>`复用`XYZ<T>`/`FloatScalar`；支持自有/借用点列、累计米距离、源段参数/切向、裁剪与等弧长采样。 | [数据](src/polyline/types.rs) · [算法](src/polyline/sample.rs) |
-| 偏移与圆角 | 历史`offset_curve_2d/3d`、变距偏移返回采样点/参数。开放折线圆角统一使用`fillet::fillet_polyline`，借用原XYZ点片、返回Result并约束总输出点数。 | [偏移](src/offset.rs) · [圆角](src/fillet/polyline.rs) |
+| 偏移与圆角 | `sample_offset_curve`共用恒距/变距、参考方向和Uniform/Adaptive策略，返回Result及累计预算回执。开放折线圆角使用`fillet_polyline`。 | [采样合同](src/offset/types.rs) · [唯一采样体](src/offset/sampling.rs) · [圆角](src/fillet/polyline.rs) |
 | 直边笔划构造 | `offset::stroke::{stroke_pieces, stroke_pieces_with}`；原生f64、Miter/Bevel/Square/Round连接及Butt/Square/Round端帽，连续有向轮廓含逐边原边/角/帽来源。净材料裁剪归Topo。 | [合同](src/offset/stroke/types.rs) · [构造](src/offset/stroke/build.rs) |
 
 ### 开放折线圆角 API 迁移
@@ -36,6 +36,28 @@ It borrows the existing XYZ slice, preserves endpoints and native scalar precisi
 and returns explicit errors. Empty valid input is distinct from failure; the limit
 applies to the entire output, not each corner.*
 
+### 采样偏移 API 迁移
+
+`operations::offset_curve`与`offset_curve_2d/3d/variable`统一改用`sample_offset_curve`，
+传入原`Curve<T>`、距离回调、`OffsetDirection`、`OffsetOptions`和取消回调。
+方向为`CrossTangent(normal)`或`ProjectedReference(reference)`；正值不是一律“向外”。
+`Uniform { points }`保固定点数（至少2），`Adaptive`声明弦差、种子段与最大深度。
+距离回调须同参同值；探测顺序不是参数递增，FnMut可用于计数或缓存。
+所有面板共用总输出/求值预算；不可细分、超差、非有限、方向未定义及取消均返回错误。
+零偏移不要求该点正则切向；原作者只借用，f64不经f32采样参数。
+
+结果仍是原`OffsetCurve`的points/parameters，新增evaluations及可选max_sampled_deviation。
+删除未经认证的has_self_intersection布尔值。旧`trim_self_intersections`只跳过顶点，已退役；
+对于**作者明确闭合的共面环**，直接使用Topo原`project_polygon_contours`、`normalize_polygons`
+和`restore_polygon_boundaries`，保留真实交点、全部区域/孔及逐边来源。开放点列仍保持开放，
+不能为了裁剪随意补环。任意空间曲线的净材料修复不是此API承诺。
+
+*Migration: use one `sample_offset_curve` API with the original curve, a distance law,
+an explicit direction/sampling policy, cumulative budgets and cancellation. Errors never
+become empty success. Uniform sampling carries no error estimate; adaptive quarter-point
+checks are not a continuous error certificate. For authored closed planar material contours,
+use the existing Topo normalization API instead of the retired vertex-skipping heuristic.*
+
 ## 适用边界
 
 - `CircleArc<T>/EllipseArc<T>`的圆心、半径/长短半轴使用m，起止角使用rad；`evaluate(t)`的归一化t无量纲，法向为无量纲方向。完整周期使用共享`T::TAU`，f64不再经f32周期常量；不新增曲线模型，也不把闭合回归当作一般曲线偏移或退化输入认证。
@@ -44,7 +66,7 @@ applies to the entire output, not each corner.*
 - 求交报告完整只指参数搜索区域在给定几何容差内被排除或覆盖，不是互异根数、接触重数或重合区间拓扑的完整认证；unresolved 非空不能解释为无交点。
 - 曲线偏移输出为采样折线；旧自交检查/裁剪按 XY 投影扫描，不能证明一般 3D、自接触、嵌套环或共线重叠拓扑已正确处理。
 - `stroke`不同于上述旧采样偏移：输入`XY<f64>`折线与正半宽m，生成的有向轮廓不是净材料。每次生成有输入/顶点/工作预算与取消；连续重复点忽略但保原索引，无非零段的路径为空。圆角按m弦高离散，尖角超限采用Square截角；不是解析BRep或完整曲线偏移。按Positive绕数裁剪后才是净材料，最终外扩/内缩/笔划统一调用`rcmg_topo::polygon`。成熟构造来源及许可见[NOTICE](NOTICE)。
-- 旧 operations::offset_curve 假定 XY 平面法向，不能与更明确的 offset 模块入口混称精确空间偏置。
+- 采样offset保留原生f32/f64参数与方向；均匀采样没有误差估计，自适应以半请求误差作四分样点通过阈值、报告实测弦差，不是连续误差证书或净材料边界。
 - 路径不改变拓扑作者，不自动闭合或焊点；内部拐角通过`PolylineVertexSide`选择入段/出段，终点取入段。样本段索引只属于原路径快照，坐标/长度/间距使用m，重复段拒绝。闭截面及两处CAD路径阵列已消费同一内核；WASM、产品进程与性能须按各自证据核验，不能由归集源码推断整个Path能力完成。
 
 ## 原生双精度与公共 Curve / Native f64 and shared Curve

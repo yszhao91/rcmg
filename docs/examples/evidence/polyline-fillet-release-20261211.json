@@ -35,5 +35,46 @@
     "Total point budget is not peak allocation bytes or wall time",
     "CAD BRep f64/AD, old sampled offset, production performance, formal bindings and registry Release remain open",
     "Initial stale WASM mismatch and busy build checks retained; correct cdylib rebuilt and repeated"
-  ]
+  ],
+  "public_CI_Pages": {
+    "status": "bounded_polyline_fillet_public_passed",
+    "private_source": "48cbd76a70722e29df12064155a2bec01854079e",
+    "public_commit": "593a30d05a78c7fee66fe33d485a23135e21becd",
+    "public_tree_files_matched": 3320,
+    "remote_verified": true,
+    "ci": [
+      {
+        "id": 48695709046,
+        "url": "https://github.com/yszhao91/rcmg/actions/runs/48695709046",
+        "conclusion": "success"
+      },
+      {
+        "id": 48695709130,
+        "url": "https://github.com/yszhao91/rcmg/actions/runs/48695709130",
+        "conclusion": "success"
+      },
+      {
+        "id": 48695709116,
+        "url": "https://github.com/yszhao91/rcmg/actions/runs/48695709116",
+        "conclusion": "success"
+      }
+    ],
+    "online_site_files_same_CI": 1662,
+    "additional_API_pages_same_CI": 2,
+    "browser": {
+      "scenarios": 5,
+      "generated": 5,
+      "copied_JS": 5,
+      "copied_strict_TS": 5,
+      "menu_entries": 161,
+      "menu_routes": 446,
+      "errors": 0,
+      "warnings": 0
+    },
+    "archive_sha256": "eec3419fbc6748c7af7b0076cd4aba2f33cc85b8b76b57072d2020c282e701e3",
+    "limits": [
+      "Open-polyline fillets only; not implicit closure, material repair or general solid rolling-ball fillet",
+      "Package archive consumer acceptance is separate; registry uploads and first mature Release remain open"
+    ]
+  }
 }
