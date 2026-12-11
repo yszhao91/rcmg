@@ -4,9 +4,9 @@ import {readFile} from 'node:fs/promises';
 import {examplePath,legacyExample,scenarios,validateRoutes} from '../example_routes.mjs';
 import {randomInput} from '../components/random_inputs.mjs';
 const catalog=JSON.parse(await readFile(new URL('../../examples/catalog.json',import.meta.url),'utf8'));
-test('178原入口和383输入情形各有唯一页面，情形引用原预设，不另存输入或冒充新算法',()=>{
- const paths=validateRoutes(catalog);assert.equal(catalog.examples.length,178);assert.equal(paths.size,561);
- assert.equal(catalog.examples.flatMap(scenarios).length,383);
+test('180原入口和391输入情形各有唯一页面，情形引用原预设，不另存输入或冒充新算法',()=>{
+ const paths=validateRoutes(catalog);assert.equal(catalog.examples.length,180);assert.equal(paths.size,571);
+ assert.equal(catalog.examples.flatMap(scenarios).length,391);
  for(const entry of catalog.examples){
   assert.ok(paths.has(examplePath(entry)));
   for(const scenario of scenarios(entry)){assert.ok(!Object.hasOwn(scenario,'input'));assert.ok(Object.hasOwn(entry.runtime.presets,scenario.preset));}

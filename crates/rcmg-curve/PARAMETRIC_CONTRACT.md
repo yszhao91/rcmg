@@ -53,7 +53,8 @@ CAD的`CurveSolverState`保留原优化变量顺序、固定法向/方向/权重
 | conservative_bounds | Line/Bezier | Line/Bezier；其它暂返回未知，不借用无效证书 |
 | 精确切分/截取及闭合互补 | 同一实现，合法微区间不再固定拒绝 | 原生f64；保源节点域、次数/权重，详见下文 |
 | 三次Bezier偏移逼近 | 同一方向公式，移除固定长度/速度拒绝，失败改Result | 原生f64，累计预算/取消和源区间，样点误差不冒充连续证明 |
-| 旧二维交点/重合证书 | 既有有限范围 | 尚未泛型化；通用Curve求交报告另有原生泛型入口 |
+| 完整区间同一性/XY退化证书 | 原有限合同保留，拒绝非法来源 | 同一FloatScalar正文；已证明/未证明分开，见下文 |
+| 旧二维交点候选 | 既有有限范围 | 旧Vec入口仍f32；通用Curve求交报告另有原生泛型入口 |
 | 公共AD求值、Jet、控制及固定弧长 | 同一表示/Owner支持非Copy AD | CAD共享实际求值核；作者存储仍f32，不等于完整f64 CAD编辑 |
 
 `Curve::tangent`要求该点导数有限且非零；数学结构合法不代表各点均正则。
@@ -137,3 +138,28 @@ It preserves native source ranges, owns editable Bezier controls and reports cum
 Jet work. Fixed world-scale rejections are removed. A zero offset needs no normal;
 nonzero offsets follow normalized Z×tangent and preserve Z. Sampling error is not a
 continuous certificate, and the source author remains unchanged.*
+
+## 完整区间证书 / Full-interval certificates
+
+原 `coincident_interval` 与 `planar_interval_is_degenerate` 直接接收 f32/f64 原类型、
+原生参数区间与 m 容差。先校验全部来源（含 Z）、区间有限且非零、在原域内；非法数据
+不能因 XY 看似恒定获证。`Some(true)` 是该方法所定义的证明，`None` 是未知，绝非
+不重合、无交或非退化。Bezier/NURBS 的宽控制盒不能证明非退化。
+
+同一性只认证相同原表示的同区间/反向区间，或来源端点精确反向的 Line 及精确互补参数。
+沿 Scalar 原 Expansion64 的加减判对应，参数在 [0,1]，不以舍入的 `1-u` 或世界点相等
+替代证明。最小正 f64 参数也须保留；大坐标舍入端点别名不赋予拓扑身份。
+
+退化只衡量完整 **XY 投影**，不是三维弧长。Line 在原 f32 及已证 f64 EFT 运算域精确比较
+直径与容差，能证明真假；f64 域外使用原向外 Interval64，并在平方前按正容差归一化。
+区间跨阈值仍未知，不能抬高世界容差。f64 EFT 原量为零或 2^-100..2^100；此为四因子
+运算的安全域，不是几何合法性范围。Bezier/NURBS 复用原完整控制界，只认证包含成立。
+原闭 NURBS 的 domain-end→start 与圆弧显式端点平台保持，显示采样从不充当证书。
+
+两个独立网页实验分别调 A/B native 区间与显示间距、XY 范围/尺度/容差，保完整原始结果。
+它们不表示旧二维交点候选、任意曲线连续求交或 CAD 作者已全面迁移到 f64。
+
+*Full-interval identity and XY-degeneracy use the original f32/f64 types. Unknown
+is not false. Exact parameter correspondence is distinct from rounded world-point
+aliasing; an XY-constant curve can still have nonzero 3D length. Outward bounds
+remain unresolved at uncertain thresholds. No sampled display is used as a proof.*

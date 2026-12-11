@@ -17,6 +17,18 @@ export async function randomInput(id, seed, template, preserveScenario=false) {
   const integer = (low, high) => Math.floor(real(low, high + 1));
   const vector = (count, low, high) => Array.from({ length: count }, () => Math.round(real(low, high) * 1000) / 1000);
   const value = structuredClone(template), xyz = () => vector(3, -5, 5);
+  if(id==='curve-coincidence-proof'){
+    const a=integer(0,4)/16,b=integer(10,16)/16;value.scale_m=integer(2,16);value.origin_m=real(-2,2);
+    if(value.kind==='rounded-alias'){value.origin_m=1e16;value.scale_m=4*integer(1,4);value.first_fraction=Number.MIN_VALUE;value.last_fraction=b;value.other_first_fraction=1;value.other_last_fraction=1-b;}
+    else{value.first_fraction=a;value.last_fraction=b;value.other_first_fraction=value.kind==='reverse-line'?1-a:a;value.other_last_fraction=value.kind==='reverse-line'?1-b:b;}
+    if(value.kind==='different-nurbs')value.second_bend=real(1.2,1.8);value.display_separation=real(.15,.6);return value;
+  }
+  if(id==='curve-planar-degeneracy'){
+    value.scale_exponent=integer(-150,150);value.tolerance_ratio=value.kind==='line'?real(.15,1.8):real(.1,.4);
+    if(value.kind==='held-arc'){value.first_fraction=0;value.last_fraction=Number.EPSILON*real(.1,.8);}
+    else{value.first_fraction=integer(0,3)/16;value.last_fraction=integer(12,16)/16;}
+    return value;
+  }
   if(id==='atan2-differentiation'){value.x=real(.5,3)*(integer(0,1)?1:-1);value.y=real(.5,3)*(integer(0,1)?1:-1);return value;}
   if(['topo-manifold-check','topo-winding-check'].includes(id)){
     value.scale_m=real(.5,4);value.height_m=real(.2,4);value.normal_length_m=.35*value.scale_m;

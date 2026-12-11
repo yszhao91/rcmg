@@ -7,6 +7,8 @@ mod boolean_details;
 mod boolean_precision;
 mod constraints;
 mod cubic_offset;
+mod curve_coincidence;
+mod curve_degeneracy;
 mod curve_differentiation;
 mod curve_edit;
 mod direct_owners;

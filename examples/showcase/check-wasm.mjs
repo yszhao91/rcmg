@@ -1,3 +1,4 @@
+import {assertCurveCertificate} from './curve-certificate-oracle.mjs';
 import {assertAngleAD} from './atan2-oracle.mjs';
 import {assertCubicOffset} from './cubic-offset-oracle.mjs';
 import {assertCurveEdit} from './curve-edit-oracle.mjs';
@@ -50,6 +51,7 @@ for (const entry of selectCases(catalog.examples.filter(entry => entry.runtime?.
     const expected = JSON.parse(native.stdout), actual = JSON.parse(api.runExample(entry.runtime.case_id, JSON.stringify(input)));
     currentCase.native_output=expected;currentCase.wasm_output=actual;
     if(['polyline-turns','mesh-displacement'].includes(entry.runtime.case_id))assertDisplacement(actual,input,entry.runtime.case_id);
+    if(['curve-coincidence-proof','curve-planar-degeneracy'].includes(entry.runtime.case_id))assertCurveCertificate(actual,input,entry.runtime.case_id);
     if(entry.runtime.case_id==='atan2-differentiation')assertAngleAD(actual,input);
     if(entry.runtime.case_id==='cubic-offset-fit')assertCubicOffset(actual,input);
     if(['curve-split','curve-trim'].includes(entry.runtime.case_id))assertCurveEdit(actual,input,entry.runtime.case_id);

@@ -173,3 +173,13 @@ Rust：crate 自身为 no_std+alloc，但依赖闭包需另核，不能由根属
 The original checked PolylinePath is borrowed without introducing another author model.
 Turn weighting is dimensionless, open endpoints are one-sided and closure is explicit.
 This is vertex displacement rather than a cleaned equidistant contour or continuous-curvature offset.
+
+### 区间证书 / Interval certificates
+
+`curve.coincident_interval(&other, native_a, native_b, tolerance_m)` 和
+`curve.planar_interval_is_degenerate(native_a, tolerance_m)` 沿原类型支持 f32/f64。
+`Some(true)` 与 `None`（未认证）不同；XY 退化不是三维长度为零。重合只认证原表示/
+精确反向参数对应，舍入后的世界点相同不构成证明。[完整合法域](PARAMETRIC_CONTRACT.md#完整区间证书--full-interval-certificates)。
+
+*Native ranges and meter tolerances are explicit. Unknown is not false; rounded
+endpoint equality is not identity. Full-interval bounds are not sampled tests.*

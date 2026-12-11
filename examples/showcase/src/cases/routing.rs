@@ -10,6 +10,8 @@ use crate::model::Output;
 use serde_json::Value;
 pub fn run(id: &str, input: &Value) -> Result<Output, String> {
     match id {
+        "curve-coincidence-proof" => super::curve_coincidence::run(input),
+        "curve-planar-degeneracy" => super::curve_degeneracy::run(input),
         "atan2-differentiation" => super::atan2_differentiation::run(input),
         "topo-manifold-check" => super::topology_validation::run(id, input),
         "topo-winding-check" => super::topology_validation::run(id, input),

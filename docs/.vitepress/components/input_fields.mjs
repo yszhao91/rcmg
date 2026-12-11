@@ -16,6 +16,7 @@ export function parameterControls(experiment,input){
   if(id.startsWith('curve-offset-')&&((input.sampling==='uniform'&&['chord_tolerance_m','initial_segments','max_depth'].includes(key))||(input.sampling==='adaptive'&&key==='sample_points')))continue;
   if(id==='polygon-offset'&&['cap','miter_limit','arc_tolerance_m','fill_rule'].includes(key))continue;
   if(['parametric-native','curve-differentiation','curve-split','curve-trim'].includes(id)&&key==='weight')continue;
+  if(id==='curve-coincidence-proof'&&key==='second_bend'&&input.kind!=='different-nurbs')continue;
   if(id==='cubic-offset-fit'&&((input.family==='circle'&&key==='shape_ratio')||key==='weight'))continue;
   if(id==='curve-trim'&&key==='display_separation')continue;
   if(id==='curve-split'&&key==='second_fraction'&&!['circle','ellipse'].includes(input.family))continue;

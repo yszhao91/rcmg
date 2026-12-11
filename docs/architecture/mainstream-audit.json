@@ -458,10 +458,10 @@
           "path": "crates/rcmg-calculus/src/autodiff"
         }
       ],
-      "findings": "原Dual/Jacobian/Hessian真实存在；本片修atan2原平方和导致的非零导数假零及组合Hessian范围失败，完整微分先归一化、复用稀疏Vec。五解析合同及505 scoped原生、158例434预设2131种子与四浏览器JS/TS本地通过；独立公开验收接续。并非所有表达式/分支/全f64范围认证。",
-      "implementation_verification": "bounded_atan2_AD_range_local_passed_20261212",
-      "native": "Calulus72、Curve255、CAD共享曲线2、示例2、Constraints143、CAD约束28、Xor作者3共505 scoped通过；不计过滤项，strict与Xor编译通过",
-      "wasm": "158例434预设2131种子Native-WASM，四JS/strict TS和实际变量/尺度/原点恢复本地通过；独立公开验收接续",
+      "findings": "原Dual/Jacobian/Hessian真实存在；本片修atan2原平方和导致的非零导数假零及组合Hessian范围失败，完整微分先归一化、复用稀疏Vec。五解析合同及505 scoped原生、158例434预设2131种子与四浏览器JS/TS通过；公开ed0da9b5三CI及2010同CI在线文件签收。并非所有表达式/分支/全f64范围认证。",
+      "implementation_verification": "bounded_atan2_AD_range_publicly_accepted_20261212",
+      "native": "Calculus72、Curve255、CAD共享曲线2、示例2、Constraints143、CAD约束28、Xor作者3共505 scoped通过；不计过滤项，strict与Xor编译通过",
+      "wasm": "公开ed0da9b5三CI、158例434预设2131种子Native-WASM、四JS/strict TS及178入口561路径通过；2010同CI在线文件核验，不是全库SDK",
       "performance": "not_certified_by_presence",
       "demo_ids": [
         "showcase-constraint-point-on-curve",
@@ -1485,12 +1485,24 @@
         {
           "root": "rcmg",
           "path": "crates/rcmg-curve/src/parametric/offset/jet.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-curve/src/parametric/certification.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-curve/src/parametric/identity.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-curve/src/parametric/planar_interval.rs"
         }
       ],
-      "findings": "同一十族原生f32/f64求值/Jet、精确切分/截取，以及采样与可编辑Bezier偏移。后者公开8039a087三CI签收，修小尺度阈值/斜空间线XY法向错误，原native域和累计预算保留。样点不是连续证书；完整f64 CAD作者、全族精度及生产峰值/长尾仍未关闭。",
-      "implementation_verification": "bounded_native_cubic_offset_publicly_accepted_20261212",
-      "native": "本节点255 Curve、3 Xor适配、7门面及2示例共267个不重复执行项；strict及Curve no-default通过；不计1181过滤项",
-      "wasm": "公开8039a087三CI及157例430预设2099种子通过；四公网JS/严格TS、177入口556路径及1996同CI在线文件通过；不是完整正式SDK",
+      "findings": "同一十族原生f32/f64求值/Jet、精确切分/截取，以及采样与可编辑Bezier偏移。后者公开8039a087三CI签收，修小尺度阈值/斜空间线XY法向错误，原native域和累计预算保留。样点不是连续证书；完整f64 CAD作者、全族精度及生产峰值/长尾仍未关闭。 原完整区间同一性/XY退化证书已沿同一类型支持f64，修非法Z获证；精确互补参数与向外界三态分开。282 scoped、160例442预设2195种子及两网页八JS/TS本地通过，独立公开接续。旧二维求交、曲线平面求交仍须原N2收口。",
+      "implementation_verification": "bounded_native_interval_certificates_local_passed_20261212",
+      "native": "本片Curve263/CAD16/Topo1/示例2共282不重复通过；Curve/Showcase strict、Xor全workspace/all-targets与全Rustdoc通过；不是全CAD双精度作者验收",
+      "wasm": "同源160例442预设2195种子、两独立网页八情形/复制JS与严格TS、180入口571路径本地通过；独立公开接续",
       "performance": "9个固定WASM JSON边界负载，各31样本/5预热；纯核/生产长尾与峰值未认证",
       "demo_ids": [
         "showcase-parametric-native",
@@ -1499,7 +1511,9 @@
         "showcase-curve-offset-variable",
         "showcase-curve-split",
         "showcase-curve-trim",
-        "showcase-cubic-offset-fit"
+        "showcase-cubic-offset-fit",
+        "showcase-curve-coincidence-proof",
+        "showcase-curve-planar-degeneracy"
       ],
       "binding": "本片真实WASM/复制JS-TS；不等于正式npm/crates.io已发布",
       "owner_status": "existing_or_proposed_with_existing_capability_family",

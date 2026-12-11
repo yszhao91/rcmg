@@ -297,7 +297,9 @@
         "showcase-polyline-turns",
         "showcase-curve-split",
         "showcase-curve-trim",
-        "showcase-cubic-offset-fit"
+        "showcase-cubic-offset-fit",
+        "showcase-curve-coincidence-proof",
+        "showcase-curve-planar-degeneracy"
       ],
       "gap": "仅所列入口的有限合同；源码/原生/WASM/网页验收分别记录，不表示该库全部算法已展示。",
       "scope": "代表性公开入口导航，不是逐函数能力认证或完整性声明"
@@ -31090,6 +31092,348 @@
         {
           "id": "anisotropic",
           "preset": "轴向尺度悬殊 / Unequal axes"
+        }
+      ]
+    },
+    {
+      "id": "showcase-curve-coincidence-proof",
+      "title": "曲线完整区间同一性：认证与未知",
+      "category": "geometry",
+      "kind": "web_lab",
+      "source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/cases/curve_coincidence.rs"
+      },
+      "source_present": true,
+      "entry_selector": "curve-coincidence-proof",
+      "modules": [
+        "rcmg-curve"
+      ],
+      "support_modules": [
+        "rcmg-core",
+        "rcmg-scalar"
+      ],
+      "visual_url": "labs.html#showcase-curve-coincidence-proof",
+      "checks": {
+        "rust_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-native-certificates-20261212/local.json"
+            }
+          ],
+          "scope": "本地282 scoped、160例442预设2195随机Native/WASM；两独立页面八情形/复制JS/严格TS及真实编辑通过。独立公开CI/Pages另验，非完整SDK或生产性能。"
+        },
+        "rust_native": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-native-certificates-20261212/local.json"
+            }
+          ],
+          "scope": "本地282 scoped、160例442预设2195随机Native/WASM；两独立页面八情形/复制JS/严格TS及真实编辑通过。独立公开CI/Pages另验，非完整SDK或生产性能。"
+        },
+        "wasm_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-native-certificates-20261212/local.json"
+            }
+          ],
+          "scope": "本地282 scoped、160例442预设2195随机Native/WASM；两独立页面八情形/复制JS/严格TS及真实编辑通过。独立公开CI/Pages另验，非完整SDK或生产性能。"
+        },
+        "wasm_run": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-native-certificates-20261212/local.json"
+            }
+          ],
+          "scope": "本地282 scoped、160例442预设2195随机Native/WASM；两独立页面八情形/复制JS/严格TS及真实编辑通过。独立公开CI/Pages另验，非完整SDK或生产性能。"
+        },
+        "visual_interaction": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-native-certificates-20261212/local.json"
+            }
+          ],
+          "scope": "本地282 scoped、160例442预设2195随机Native/WASM；两独立页面八情形/复制JS/严格TS及真实编辑通过。独立公开CI/Pages另验，非完整SDK或生产性能。"
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "原N2证书候选，原生/同源WASM/真实网页及独立公开节点分别验收。"
+        }
+      },
+      "description": "蓝/橙分别为两个原native区间，分开仅为显示。原表示同值或精确反向Line可获证书，采样点重合不是证明。",
+      "units": "原点/尺度和原位置m；参数各用native域。显示分开倍率无量纲，只影响视图；符号证书tolerance=0。",
+      "web_adaptation": "仅把原输出投影/分开显示；原世界坐标和native参数保留。 / Presentation only; native/world data preserved.",
+      "capability_ids": [
+        "Curves"
+      ],
+      "runtime": {
+        "kind": "showcase",
+        "case_id": "curve-coincidence-proof",
+        "presets": {
+          "同表示Bezier / Same representation": {
+            "kind": "same-bezier",
+            "origin_m": 0.0,
+            "scale_m": 1.0,
+            "second_bend": 1.0,
+            "first_fraction": 0.0,
+            "last_fraction": 1.0,
+            "other_first_fraction": 0.0,
+            "other_last_fraction": 1.0,
+            "display_separation": 0.3,
+            "segments": 64
+          },
+          "精确反向Line / Reversed line": {
+            "kind": "reverse-line",
+            "origin_m": 0.0,
+            "scale_m": 1.0,
+            "second_bend": 1.0,
+            "first_fraction": 0.125,
+            "last_fraction": 0.75,
+            "other_first_fraction": 0.875,
+            "other_last_fraction": 0.25,
+            "display_separation": 0.3,
+            "segments": 64
+          },
+          "不同NURBS / Different NURBS": {
+            "kind": "different-nurbs",
+            "origin_m": 0.0,
+            "scale_m": 1.0,
+            "second_bend": 1.5,
+            "first_fraction": 0.0,
+            "last_fraction": 1.0,
+            "other_first_fraction": 0.0,
+            "other_last_fraction": 1.0,
+            "display_separation": 0.3,
+            "segments": 64
+          },
+          "世界点舍入别名 / Rounded world alias": {
+            "kind": "rounded-alias",
+            "origin_m": 1e+16,
+            "scale_m": 4.0,
+            "second_bend": 1.0,
+            "first_fraction": 5e-324,
+            "last_fraction": 0.5,
+            "other_first_fraction": 1.0,
+            "other_last_fraction": 0.5,
+            "display_separation": 0.3,
+            "segments": 64
+          }
+        }
+      },
+      "rust_command": "cargo run --manifest-path examples/showcase/Cargo.toml --bin rcmg-showcase-cli -- curve-coincidence-proof '<JSON>'",
+      "title_en": "Certified interval identity",
+      "binding_source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/runtime.rs"
+      },
+      "kernel_sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-curve/src/parametric/certification.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-curve/src/parametric/identity.rs"
+        }
+      ],
+      "rustdoc_paths": [
+        "geometry/curve/enum.ParametricCurve.html"
+      ],
+      "navigation_group": "curves",
+      "input_scenarios": [
+        {
+          "id": "same",
+          "preset": "同表示Bezier / Same representation"
+        },
+        {
+          "id": "reverse",
+          "preset": "精确反向Line / Reversed line"
+        },
+        {
+          "id": "different",
+          "preset": "不同NURBS / Different NURBS"
+        },
+        {
+          "id": "alias",
+          "preset": "世界点舍入别名 / Rounded world alias"
+        }
+      ]
+    },
+    {
+      "id": "showcase-curve-planar-degeneracy",
+      "title": "XY区间退化：证明与未知",
+      "category": "geometry",
+      "kind": "web_lab",
+      "source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/cases/curve_degeneracy.rs"
+      },
+      "source_present": true,
+      "entry_selector": "curve-planar-degeneracy",
+      "modules": [
+        "rcmg-curve"
+      ],
+      "support_modules": [
+        "rcmg-core",
+        "rcmg-scalar"
+      ],
+      "visual_url": "labs.html#showcase-curve-planar-degeneracy",
+      "checks": {
+        "rust_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-native-certificates-20261212/local.json"
+            }
+          ],
+          "scope": "本地282 scoped、160例442预设2195随机Native/WASM；两独立页面八情形/复制JS/严格TS及真实编辑通过。独立公开CI/Pages另验，非完整SDK或生产性能。"
+        },
+        "rust_native": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-native-certificates-20261212/local.json"
+            }
+          ],
+          "scope": "本地282 scoped、160例442预设2195随机Native/WASM；两独立页面八情形/复制JS/严格TS及真实编辑通过。独立公开CI/Pages另验，非完整SDK或生产性能。"
+        },
+        "wasm_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-native-certificates-20261212/local.json"
+            }
+          ],
+          "scope": "本地282 scoped、160例442预设2195随机Native/WASM；两独立页面八情形/复制JS/严格TS及真实编辑通过。独立公开CI/Pages另验，非完整SDK或生产性能。"
+        },
+        "wasm_run": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-native-certificates-20261212/local.json"
+            }
+          ],
+          "scope": "本地282 scoped、160例442预设2195随机Native/WASM；两独立页面八情形/复制JS/严格TS及真实编辑通过。独立公开CI/Pages另验，非完整SDK或生产性能。"
+        },
+        "visual_interaction": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-native-certificates-20261212/local.json"
+            }
+          ],
+          "scope": "本地282 scoped、160例442预设2195随机Native/WASM；两独立页面八情形/复制JS/严格TS及真实编辑通过。独立公开CI/Pages另验，非完整SDK或生产性能。"
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "原N2证书候选，原生/同源WASM/真实网页及独立公开节点分别验收。"
+        }
+      },
+      "description": "灰色完整曲线、橙色原native区间，蓝色标尺表示容差。区分已证退化、已证非退化和未知，不能只看端点或把XY投影当三维长度。",
+      "units": "世界XYZ/容差m；尺度指数与容差比例无量纲。NURBS保native[2,5]域；显示只取XY并除名义尺度，不改原始m坐标。",
+      "web_adaptation": "仅把原输出投影/分开显示；原世界坐标和native参数保留。 / Presentation only; native/world data preserved.",
+      "capability_ids": [
+        "Curves"
+      ],
+      "runtime": {
+        "kind": "showcase",
+        "case_id": "curve-planar-degeneracy",
+        "presets": {
+          "直线完整区间 / Line diameter": {
+            "kind": "line",
+            "scale_exponent": 0.0,
+            "tolerance_ratio": 0.25,
+            "first_fraction": 0.0,
+            "last_fraction": 1.0,
+            "segments": 64
+          },
+          "端点闭合Bezier / Closed endpoints": {
+            "kind": "closed-bezier",
+            "scale_exponent": 0.0,
+            "tolerance_ratio": 0.25,
+            "first_fraction": 0.0,
+            "last_fraction": 1.0,
+            "segments": 64
+          },
+          "XY恒定NURBS / Constant XY": {
+            "kind": "vertical-nurbs",
+            "scale_exponent": 0.0,
+            "tolerance_ratio": 0.25,
+            "first_fraction": 0.0,
+            "last_fraction": 1.0,
+            "segments": 64
+          },
+          "显式弧端点平台 / Held arc endpoint": {
+            "kind": "held-arc",
+            "scale_exponent": 0.0,
+            "tolerance_ratio": 1e-12,
+            "first_fraction": 0.0,
+            "last_fraction": 1.1102230246251565e-16,
+            "segments": 64
+          }
+        }
+      },
+      "rust_command": "cargo run --manifest-path examples/showcase/Cargo.toml --bin rcmg-showcase-cli -- curve-planar-degeneracy '<JSON>'",
+      "title_en": "Complete XY interval degeneracy",
+      "binding_source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/runtime.rs"
+      },
+      "kernel_sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-curve/src/parametric/certification.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-curve/src/parametric/planar_interval.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-curve/src/bezier/interval.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-curve/src/nurbs/interval.rs"
+        }
+      ],
+      "rustdoc_paths": [
+        "geometry/curve/enum.ParametricCurve.html"
+      ],
+      "navigation_group": "curves",
+      "input_scenarios": [
+        {
+          "id": "line",
+          "preset": "直线完整区间 / Line diameter"
+        },
+        {
+          "id": "loop",
+          "preset": "端点闭合Bezier / Closed endpoints"
+        },
+        {
+          "id": "vertical",
+          "preset": "XY恒定NURBS / Constant XY"
+        },
+        {
+          "id": "held",
+          "preset": "显式弧端点平台 / Held arc endpoint"
         }
       ]
     }
