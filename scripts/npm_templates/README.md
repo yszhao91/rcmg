@@ -23,6 +23,25 @@ console.log(samplePolynomial(new Float64Array([1, 2]), new Float64Array([3]), 32
 
 浏览器默认读取模块相邻的 `rcmg_ffi_bg.wasm`。打包器应保留该资源，或显式调用 `await init({ module_or_path: wasmUrlOrBytes })`。裸浏览器需 import map 或实际部署后的 `/web/rcmg_ffi.js` URL，不能把裸包名当 URL；通过 HTTP(S) 服务，WASM 类型为 `application/wasm`，不支持 `file://`。根条件入口在 Node 选 Node，非 Node 工具选 Web；显式 `/web` 能更清楚表达异步初始化合同。
 
+
+浏览器 + TypeScript（Vite 项目，包含 `vite/client` 类型）的完整初始化示例：
+
+```ts
+import init, { samplePolynomial } from '@PACKAGE@/web';
+import wasmUrl from '@PACKAGE@/web/rcmg_ffi_bg.wasm?url';
+
+async function main() {
+  await init({ module_or_path: wasmUrl });
+  const values: Float64Array = samplePolynomial(
+    new Float64Array([1, 2]), new Float64Array([3]), 32,
+  );
+  console.log(values[0]); // 7
+}
+void main();
+```
+
+`?url` 负责把真实 WASM 文件交给打包器部署；`.d.ts` 随包提供，不需要 `@types/rcmg`。Rust/Cargo 的安装、feature 和完整调用示例见[库 README](https://github.com/yszhao91/rcmg#rust-快速接入)，npm 包不是 Rust Cargo 包。
+
 ### 能力与限制
 
 | API | 数据结构与计算 | 适用边界 |
@@ -59,6 +78,25 @@ console.log(samplePolynomial(new Float64Array([1, 2]), new Float64Array([3]), 32
 Browsers use `@PACKAGE@/web` and must `await init()`. TypeScript should use `NodeNext` or `Bundler` package resolution; no external `@types` package is needed. The [seven API examples](#seven-api-examples) below share one initialization.
 
 Web initialization loads the adjacent `rcmg_ffi_bg.wasm` by default. Bundlers must preserve that asset, or pass `await init({ module_or_path: wasmUrlOrBytes })`. A bare browser needs an import map or the deployed `/web/rcmg_ffi.js` URL; a bare package specifier is not a URL. Serve over HTTP(S), with `application/wasm`; loading via `file://` is unsupported. Root conditional exports select Node in Node and Web elsewhere. Explicit `/web` makes the async initialization contract clear.
+
+
+Complete browser + TypeScript initialization for a Vite project with `vite/client` types:
+
+```ts
+import init, { samplePolynomial } from '@PACKAGE@/web';
+import wasmUrl from '@PACKAGE@/web/rcmg_ffi_bg.wasm?url';
+
+async function main() {
+  await init({ module_or_path: wasmUrl });
+  const values: Float64Array = samplePolynomial(
+    new Float64Array([1, 2]), new Float64Array([3]), 32,
+  );
+  console.log(values[0]); // 7
+}
+void main();
+```
+
+`?url` makes the bundler deploy the actual WASM asset. Types are bundled; no `@types/rcmg` is required. For Rust/Cargo installation, features and a complete call example, see the [library README](https://github.com/yszhao91/rcmg/blob/HEAD/README.en.md#rust-quick-start). The npm package is not a Rust Cargo package.
 
 ### Capabilities and limits
 

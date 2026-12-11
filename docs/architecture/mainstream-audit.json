@@ -4,11 +4,11 @@
   "scope": "主流能力合同反向审查，不是每一公开函数等价性或全行业穷尽证明",
   "implementation_phase": "审计/11组合同基线保留；G09/G10按本文件后续有限实现和验收更新，不把实现存在当生产/性能成熟。",
   "execution_policy": {
-    "current": "2026-12-11首个Release八道门：五类初始P0有范围公开签收；全站分类侧栏公开通过；Halton/Hammersley归集及五独立demo本地接续，正式Release未完成。",
+    "current": "首个Release收口：初始五类P0、分类侧栏、采样、复杂布尔、圆角与采样曲线offset有限公开签收；中英文接入更新，正式Release未完成",
     "delivery": "每节点分别记录Owner、规范数据、真实消费者、独立oracle、native/WASM、复杂输入/预设/随机种子、复制代码及性能；Git/CI/Pages/注册包分开签收",
     "p0": "产品非预期错误优先；相关P0优先修复，不把无关P0全量清理作为高收益功能的前置",
     "reuse": "优先直接吸收成熟开源实现：固定源码/版本，保规范原类型与唯一Owner，来源许可、退化域、性能差分和同源demo同节点验证。",
-    "next_node": "采样非法域/唯一Owner与独立demo同节点；复杂三维布尔精度案例、API、f64/AD、性能、平台及正式注册包继续。"
+    "next_node": "先纠正Algo旧偏移的平移/点位移/真实材料与实体语义及Owner；其余API、f64-CAD-AD、性能、平台和注册包按原八门继续"
   },
   "source_snapshot": "原108项审计基线为Xor97a8506；G09/G10按后续真实源码/节点原件更新，不反写历史基线计数。",
   "source_file_search_count": 11697,
@@ -1452,7 +1452,7 @@
       "findings": "原十族原生f32/f64求值/Jet及sample_offset_curve有限采样合同；原四采样入口归集，参数域/方向/累计预算明确；完整f64编辑/Bezier偏置逼近、连续证书、CAD作者与AD仍未齐",
       "implementation_verification": "bounded_curve_sampling_owner_and_demo_verified_20261211",
       "native": "Curve221+15doctests；Topo迁移/材料15，strict/no-default通过",
-      "wasm": "新增三独立入口10预设80种子native-WASM一致，实际浏览器10JS与10严格TS通过；全量公共CI另验",
+      "wasm": "公开b057dc4f三CI通过；144例347预设1291生成native-WASM同源；本片10浏览器JS/严格TS及164入口459路由通过",
       "performance": "9个固定WASM JSON边界负载，各31样本/5预热；纯核/生产长尾与峰值未认证",
       "demo_ids": [
         "showcase-parametric-native",

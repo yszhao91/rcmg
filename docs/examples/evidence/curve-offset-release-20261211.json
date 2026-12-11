@@ -167,5 +167,107 @@
     "Sampled curve does not certify planarity, self-intersection or repaired solid boundary; Topo owns normalized closed coplanar material",
     "Function evaluations/output budgets are not wall time, allocator bytes or process peak memory",
     "Algo legacy offsets, f64 CAD/AD, production performance, registry upload and first mature Release remain open"
-  ]
+  ],
+  "public_CI_Pages": {
+    "status": "bounded_curve_offset_public_passed",
+    "private_source": "5e76fe99ba4d2474c09d49588eeb77b1c61c57fe",
+    "public_commit": "b057dc4f34ca73a13ea8a3489c5c72083a37cea4",
+    "public_tree_files_matched": 3331,
+    "remote_verified": true,
+    "ci": [
+      {
+        "id": 48706410598,
+        "url": "https://github.com/yszhao91/rcmg/actions/runs/48706410598",
+        "conclusion": "success"
+      },
+      {
+        "id": 48706410490,
+        "url": "https://github.com/yszhao91/rcmg/actions/runs/48706410490",
+        "conclusion": "success"
+      },
+      {
+        "id": 48706410655,
+        "url": "https://github.com/yszhao91/rcmg/actions/runs/48706410655",
+        "conclusion": "success"
+      }
+    ],
+    "online_site_files_same_CI": 1701,
+    "additional_API_pages_same_CI": 2,
+    "native_wasm": {
+      "cases": 144,
+      "presets": 347,
+      "generated": 1291
+    },
+    "browser": {
+      "scenarios": 10,
+      "generated": 10,
+      "copied_JS": 10,
+      "copied_strict_TS": 10,
+      "menu_entries": 164,
+      "menu_routes": 459,
+      "interface_groups": 5,
+      "seam_groups": 1,
+      "errors": 0,
+      "warnings": 0
+    },
+    "archive_sha256": "3d26ef6360187c3f2d9dac9b5213b79ed5976d8c580c0aa501a273e100d6c8f2",
+    "limits": [
+      "Quarter-point deviation is sampled, not an arbitrary-curve continuous certificate",
+      "Full CAD f64/AD, production performance, registry uploads and mature Release remain open"
+    ]
+  },
+  "archive_consumer": {
+    "status": "passed_bounded_archive_consumer",
+    "private_source": "5e76fe99ba4d2474c09d49588eeb77b1c61c57fe",
+    "public_source": "b057dc4f34ca73a13ea8a3489c5c72083a37cea4",
+    "package": "rcmg-curve@0.1.0",
+    "package_sha256": "a39882ef1be78535efba8bcf23c8045efb2567c6b701f20969720fb22e8c72a3",
+    "native_contract_tests": 8,
+    "wasm_consumer_library": "passed",
+    "peer_owner_source_checks": [
+      {
+        "name": "rcmg-calculus",
+        "source_files_matched": 28
+      },
+      {
+        "name": "rcmg-core",
+        "source_files_matched": 85
+      },
+      {
+        "name": "rcmg-curve",
+        "source_files_matched": 104
+      },
+      {
+        "name": "rcmg-geometry",
+        "source_files_matched": 118
+      },
+      {
+        "name": "rcmg-linalg",
+        "source_files_matched": 65
+      },
+      {
+        "name": "rcmg-optim",
+        "source_files_matched": 28
+      },
+      {
+        "name": "rcmg-scalar",
+        "source_files_matched": 21
+      },
+      {
+        "name": "rcmg-simd",
+        "source_files_matched": 13
+      },
+      {
+        "name": "rcmg-traits",
+        "source_files_matched": 10
+      }
+    ],
+    "scope": "Actual current Curve Cargo archive and peer archive local patches; not crates.io installation. Unused optional patch warnings retained.",
+    "registry_uploaded": false,
+    "failures_preserved": [
+      "Initial package config pointed to not-yet-created current Curve archive; corrected package patch excludes own package",
+      "External test harness initially omitted its direct Geometry oracle dependency; added direct dependency and repeated"
+    ],
+    "archive_sha256": "bf0aa41113686078bc0218e2e2b6ae29e4e64599d9ac8051ce61e44fa3d77850"
+  }
 }
