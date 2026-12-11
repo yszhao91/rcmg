@@ -1,7 +1,7 @@
 {
   "source_state": "committed",
-  "source_commit": "5b795f456c4ac07d6124d62b014156a0e4763bbf",
-  "base_commit": "5b795f456c4ac07d6124d62b014156a0e4763bbf",
+  "source_commit": "7fd599fd3d8c4abba6bcd39bb4f01ae8505f432e",
+  "base_commit": "7fd599fd3d8c4abba6bcd39bb4f01ae8505f432e",
   "recipe": {
     "inputs": [
       {
@@ -397,7 +397,7 @@
     "rcmg-topo",
     "rcmg-traits"
   ],
-  "files": 3291,
+  "files": 3292,
   "resources": [
     {
       "source": "rcmg/crates/rcmg-algo/tests/boolean_material_contract.rs",
@@ -22550,8 +22550,8 @@
     {
       "source": "rcmg/docs/examples/evidence/fixed-quadrature-20261211.json",
       "path": "docs/examples/evidence/fixed-quadrature-20261211.json",
-      "source_sha256": "6b9b3e9fdc55b2cecd459737b1ee7d1e11ac6d81867726318301ae4d11aa6e50",
-      "sha256": "6b9b3e9fdc55b2cecd459737b1ee7d1e11ac6d81867726318301ae4d11aa6e50",
+      "source_sha256": "d80d8020fa007e8ef70d2ce8d11442fc908201b0b4a9d20b7407752991e22fc6",
+      "sha256": "d80d8020fa007e8ef70d2ce8d11442fc908201b0b4a9d20b7407752991e22fc6",
       "transformed": false
     },
     {
@@ -23019,8 +23019,8 @@
     {
       "source": "rcmg/examples/showcase/check-wasm.mjs",
       "path": "examples/showcase/check-wasm.mjs",
-      "source_sha256": "7d1ee46468a84f4d6610d8343e7701e69f7f1e053f16663d10b82e1b59d282f1",
-      "sha256": "7d1ee46468a84f4d6610d8343e7701e69f7f1e053f16663d10b82e1b59d282f1",
+      "source_sha256": "4ecf492d3327febf4ea5a3d1b8c9e5be7f91ad1fc4d66303633876b2224f0cd8",
+      "sha256": "4ecf492d3327febf4ea5a3d1b8c9e5be7f91ad1fc4d66303633876b2224f0cd8",
       "transformed": false
     },
     {
@@ -23061,8 +23061,8 @@
     {
       "source": "rcmg/examples/showcase/fixed-quadrature-oracle.mjs",
       "path": "examples/showcase/fixed-quadrature-oracle.mjs",
-      "source_sha256": "9383dbbb2a89991a00e0ec361802391bd4e5779a6cc9053af95dca61b83c3a39",
-      "sha256": "9383dbbb2a89991a00e0ec361802391bd4e5779a6cc9053af95dca61b83c3a39",
+      "source_sha256": "a6688f1ed90b2c3110d03ab1607b76bb8baf9eed0c673ffc3b526a040e2f24e4",
+      "sha256": "a6688f1ed90b2c3110d03ab1607b76bb8baf9eed0c673ffc3b526a040e2f24e4",
       "transformed": false
     },
     {
@@ -23096,8 +23096,8 @@
     {
       "source": "rcmg/examples/showcase/README.md",
       "path": "examples/showcase/README.md",
-      "source_sha256": "272e46a3707517aa6b8fc90cfdfcff3e9b67cff87e0b80179980adfeba989f2f",
-      "sha256": "272e46a3707517aa6b8fc90cfdfcff3e9b67cff87e0b80179980adfeba989f2f",
+      "source_sha256": "7ba61d17c50337eb6b06c3d0c39f46b147f64c9cf3ac0e49c5d21b5d62a0de59",
+      "sha256": "7ba61d17c50337eb6b06c3d0c39f46b147f64c9cf3ac0e49c5d21b5d62a0de59",
       "transformed": false
     },
     {
@@ -23432,8 +23432,8 @@
     {
       "source": "rcmg/examples/showcase/src/cases/numerics/integration.rs",
       "path": "examples/showcase/src/cases/numerics/integration.rs",
-      "source_sha256": "d31b23104230f97b4effd118387b7bd7342157b1f295e7ff78b5c399c645acd4",
-      "sha256": "d31b23104230f97b4effd118387b7bd7342157b1f295e7ff78b5c399c645acd4",
+      "source_sha256": "aed892ec13af715e86093944b5ce61300ecba872ccdf9d7f82bed2eae2907168",
+      "sha256": "aed892ec13af715e86093944b5ce61300ecba872ccdf9d7f82bed2eae2907168",
       "transformed": false
     },
     {
@@ -23810,8 +23810,8 @@
     {
       "source": "rcmg/examples/showcase/tests/contracts/group2.rs",
       "path": "examples/showcase/tests/contracts/group2.rs",
-      "source_sha256": "a5d8c399ca2f2cbb9e9f84811086f47ce3d1bac374feec1a5873e147da1433ef",
-      "sha256": "a5d8c399ca2f2cbb9e9f84811086f47ce3d1bac374feec1a5873e147da1433ef",
+      "source_sha256": "0938f63f431bd83b76c22b61b34124b0cfa52ec803dad45609aec9d53acedb23",
+      "sha256": "0938f63f431bd83b76c22b61b34124b0cfa52ec803dad45609aec9d53acedb23",
       "transformed": false
     },
     {
@@ -23882,6 +23882,13 @@
       "path": "examples/showcase/tests/inner_boundary_assignment.rs",
       "source_sha256": "3a6c01327c926ebabf9ad5922388ae5954aaac6d3a0336b7974d1e2fa70c28c8",
       "sha256": "3a6c01327c926ebabf9ad5922388ae5954aaac6d3a0336b7974d1e2fa70c28c8",
+      "transformed": false
+    },
+    {
+      "source": "rcmg/examples/showcase/tests/integration_defaults.rs",
+      "path": "examples/showcase/tests/integration_defaults.rs",
+      "source_sha256": "c7b6a20ac1a93b52a040ad67aba3f8cc33dce04281092993c6ea285db0df4a66",
+      "sha256": "c7b6a20ac1a93b52a040ad67aba3f8cc33dce04281092993c6ea285db0df4a66",
       "transformed": false
     },
     {

@@ -56,8 +56,18 @@ fn procedural_samples_and_paths_change_from_inputs() {
 }
 #[test]
 fn invalid_inputs_are_not_successful_outputs() {
+    // 原奇数分区输入保留：对比请求逐规则回执，Simpson失败不能伪造为成功值。
+    let integration = run("integration", json!({"a":0,"b":1,"intervals":3}));
+    assert_eq!(integration["summary"]["status"], "contains_rejections");
+    let rules = integration["summary"]["rules"].as_array().unwrap();
+    assert_eq!(rules[1]["method"], "simpson");
+    assert_eq!(rules[1]["status"], "rejected");
+    assert_eq!(rules[1]["error_reason"], "InvalidInput");
+    assert_eq!(rules[1]["value"], Value::Null);
+    assert_eq!(rules[1]["evaluations"], 0);
+    assert_eq!(rules[0]["status"], "evaluated");
+    assert_eq!(rules[2]["status"], "evaluated");
     for (id, input) in [
-        ("integration", json!({"a":0,"b":1,"intervals":3})),
         ("loop-subdivision", json!({"iterations":20})),
         ("cad-extrusion", json!({"width":2,"height":1,"distance":0})),
         ("normal-distribution", json!({"mean":0,"sigma":0})),

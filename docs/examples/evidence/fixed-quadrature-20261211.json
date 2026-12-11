@@ -54,5 +54,36 @@
     "Legacy Calc/Stats Monte Carlo ownership and RNG cleanup and derived Shell/Solid measurement remain open",
     "Full f64/Curve/AD/CAD, production performance, formal bindings, registries and original eight Release gates remain open"
   ],
-  "archive_sha256": "2a1fc758ba24f3980fcb3b7668af620999c80d2da908d87d648f98a634975576"
+  "archive_sha256": "2a1fc758ba24f3980fcb3b7668af620999c80d2da908d87d648f98a634975576",
+  "original_consumer_repair": {
+    "status": "original_showcase_consumer_repair_local_passed",
+    "failed_public": "ffa0fdf26b878786113dac2c328db3c63eda0eca",
+    "failed_CI": 48742036901,
+    "root_cause": "new optional controls were incorrectly required; local verification omitted complete showcase --tests",
+    "repair": "original a/b/intervals defaults square and8192; explicit invalid controls rejected; original odd-count input retained with explicit overall/per-rule rejection assertions",
+    "showcase_tests": 86,
+    "ignored": 0,
+    "strict": true,
+    "native_WASM": {
+      "cases": 147,
+      "presets": 376,
+      "generated": 1667,
+      "additional_original_bare_inputs": 2
+    },
+    "browser": {
+      "cases": 1,
+      "presets": 9,
+      "generated": 9,
+      "copied_JS": 9,
+      "copied_strict_TS": 9,
+      "errors": 0,
+      "warnings": 0
+    },
+    "archive_sha256": "db3f2bcc6a0d28f77f069846ba61307419f3a2e0eab13f069062b89e2b64b37c",
+    "limits": [
+      "new fixed-rule public node remains unaccepted until corrected CI/Pages verification",
+      "No math algorithm or core scalar change in this repair",
+      "MC remains paused; original eight Release gates unchanged"
+    ]
+  }
 }

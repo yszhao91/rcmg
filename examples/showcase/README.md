@@ -104,3 +104,5 @@ The browser lists all entries by task and starts with an editable dimensioned re
 机构显示视域按catalog中的基准坐标与scale长度字段组合，不改变求解值；驱动时保留相机平移和缩放，避免自动取景让固定杆看似伸缩。步骤切换同样保留视角。/ The configured display frame preserves scale and the user camera during driven motion; it does not change computational results.
 
 这些案例调用原计算Owner，不是Xor App作者事务、撤销历史、加工认证或全部装配约束的验收。详细原始回执、完整JSON与代码在工作台中按需打开。
+
+原生消费者合同：`cargo test --locked --manifest-path examples/showcase/Cargo.toml --tests`。目录预设与WASM对比不能替代原裸输入/失败合同。

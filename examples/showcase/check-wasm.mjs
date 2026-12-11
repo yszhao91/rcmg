@@ -126,9 +126,19 @@ for (const input of Object.values(physics.runtime.presets)) {
   }
   assert.doesNotThrow(() => api.runExample('physics-body-data', JSON.stringify(input)));
 }
+// 目录预设不代替既有裸输入消费者；新增控件缺省值同样穿过真正Native/WASM。
+const defaultConsumerChecks=[];
+if(!args.case||args.case==='integration')for(const input of [{a:0,b:1,intervals:16},{a:-1,b:2,intervals:32}]){
+ const native=spawnSync(resolve(args.native),['integration',JSON.stringify(input)],{encoding:'utf8',maxBuffer:16*1024*1024,timeout:60000});
+ assert.equal(native.status,0,native.stderr||String(native.error||''));
+ const actual=JSON.parse(api.runExample('integration',JSON.stringify(input))),expected=JSON.parse(native.stdout);
+ compareResults(actual,expected,'original integration consumer');
+ assertFixedQuadrature(actual,{...input,function:'square',max_evaluations:8192});
+ defaultConsumerChecks.push({input,summary:actual.summary});
+}
 const registry = JSON.parse(api.capabilityCatalog());
 for (const entry of catalog.examples) for (const id of entry.capability_ids || []) assert.ok(registry.some(row => row.id === id), `${entry.id}: ${id}`);
 await writeFile(resolve(args.report), JSON.stringify({ status: 'passed',
   selection:args.case||'all', scope: args.case?'Selected case presets plus original global negative controls':'All catalog presets, native vs WASM; independent numerical tests remain separate',
-  cases: new Set(records.map(record => record.id)).size, presets: records.length, registered_families: registry.length, records }, null, 2) + '\n', 'utf8');
+  cases: new Set(records.map(record => record.id)).size, presets: records.length, registered_families: registry.length, defaultConsumerChecks, records }, null, 2) + '\n', 'utf8');
 console.log(JSON.stringify({ cases: new Set(records.map(record => record.id)).size, presets: records.length, status: 'passed' }));

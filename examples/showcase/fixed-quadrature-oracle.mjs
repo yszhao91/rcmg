@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 const near=(a,b,scale=1)=>assert.ok(Math.abs(a-b)<2e-11*Math.max(1,Math.abs(b),scale),`${a} != ${b}`);
 export function assertFixedQuadrature(output,input){
  const s=output.summary;assert.equal(s.demo,'fixed-quadrature');assert.equal(s.error_estimate,null);
+ assert.equal(s.status,s.rules.some(r=>r.status==='rejected')?'contains_rejections':'evaluated');
  const a=input.a,b=input.b,n=input.intervals,width=b-a;
  const primitive=x=>input.function==='degree8'?x**9/9:input.function==='sin'?-Math.cos(x):x**3/3;
  const analytic=primitive(b)-primitive(a);near(s.analytic,analytic);

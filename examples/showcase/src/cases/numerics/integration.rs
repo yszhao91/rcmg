@@ -23,11 +23,19 @@ pub fn integration(v: &Value) -> Result<Output, String> {
     let a = number(v, "a", -100., 100.)?;
     let b = number(v, "b", -100., 100.)?;
     let n = count(v, "intervals", 0, 4096)?;
-    let budget = count(v, "max_evaluations", 0, 8192)?;
-    let kind = v["function"]
-        .as_str()
-        .filter(|s| matches!(*s, "square" | "degree8" | "sin"))
-        .ok_or("Unknown demo function")?;
+    // 原a/b/intervals调用保持x²与有限默认预算；显式传入非法值仍拒绝。
+    let budget = if v.get("max_evaluations").is_none() {
+        8192
+    } else {
+        count(v, "max_evaluations", 0, 8192)?
+    };
+    let kind = match v.get("function") {
+        None => "square",
+        Some(value) => value
+            .as_str()
+            .filter(|s| matches!(*s, "square" | "degree8" | "sin"))
+            .ok_or("Unknown demo function")?,
+    };
     let analytic = primitive(kind, b) - primitive(kind, a);
     let mut summary = serde_json::Map::new();
     let mut reports = vec![];
@@ -61,8 +69,13 @@ pub fn integration(v: &Value) -> Result<Output, String> {
         reports.push(json!({"method":name,"status":if actual.is_some(){"evaluated"}else{"rejected"},"value":actual,
             "error_reason":error,"evaluations":calls.get(),"max_evaluations":budget}));
     }
+    let status = if reports.iter().any(|r| r["status"] == "rejected") {
+        "contains_rejections"
+    } else {
+        "evaluated"
+    };
     summary.extend(
-        json!({"demo":"fixed-quadrature","function":kind,"rules":reports,
+        json!({"demo":"fixed-quadrature","status":status,"function":kind,"rules":reports,
         "analytic":analytic,"intervals":n,"max_evaluations":budget,
         "budget_scope":"Each rule separately; graph samples are a separate display operation",
         "error_estimate":null,"error_is_analytic_comparison_not_certificate":true})
