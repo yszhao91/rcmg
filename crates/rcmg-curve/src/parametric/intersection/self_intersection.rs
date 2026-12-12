@@ -126,7 +126,7 @@ fn requires_search(curve: &ParametricCurve) -> bool {
     match curve {
         // 仅原Curve Owner获证单射才免自交搜索；未知不是无交，原Metric正文继续处理。
         ParametricCurve::Bezier { control_points } => {
-            !crate::bezier::monotone_coordinate(control_points).is_some_and(|axis| axis < 2)
+            crate::bezier::monotone_coordinate(control_points).is_none_or(|axis| axis >= 2)
         }
         ParametricCurve::RationalQuadratic { .. } | ParametricCurve::BSpline { .. } => true,
         _ => false,

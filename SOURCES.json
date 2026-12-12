@@ -1,7 +1,7 @@
 {
   "source_state": "committed",
-  "source_commit": "5cc37c393508d9f865599057ff156a95152034d3",
-  "base_commit": "5cc37c393508d9f865599057ff156a95152034d3",
+  "source_commit": "deae25bc1b033ad319773bec14c79bbdf4466f08",
+  "base_commit": "deae25bc1b033ad319773bec14c79bbdf4466f08",
   "recipe": {
     "inputs": [
       {
@@ -13523,8 +13523,8 @@
     {
       "source": "rcmg/crates/rcmg-curve/src/parametric/intersection/self_intersection.rs",
       "path": "crates/rcmg-curve/src/parametric/intersection/self_intersection.rs",
-      "source_sha256": "6a409f183a7e9d030a380b59232e41f097e196a7b13e6883bcb28e9f1e2d813a",
-      "sha256": "6a409f183a7e9d030a380b59232e41f097e196a7b13e6883bcb28e9f1e2d813a",
+      "source_sha256": "1e17b71da865bfbe5ff4952a36593924d61c06b79820db475976c767206b9d26",
+      "sha256": "1e17b71da865bfbe5ff4952a36593924d61c06b79820db475976c767206b9d26",
       "transformed": false
     },
     {
