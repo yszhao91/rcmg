@@ -1,5 +1,15 @@
 // Curve示例只生成调试输入；沿同一SHA256种子池借用抽样，不实现数学内核。
 export function randomCurveInput(id,value,{real,integer,preserveScenario}){
+  if(['linear-domains','curve-linear-query'].includes(id)){
+    value.scale_exponent=integer(-12,12);
+    if(id==='linear-domains'){
+      if(value.angle_degrees>0&&value.angle_degrees<180)value.angle_degrees=integer(35,145);
+      else if(value.origin_y_ratio!==0)value.origin_y_ratio=real(.3,.8);
+      value.origin_x_ratio=value.origin_x_ratio===2?real(1.2,1.8):value.origin_x_ratio<0?real(-1.5,-.2):real(.2,.8);
+    }else if(value.line_height_ratio>1)value.line_height_ratio=real(1.2,2);
+    else value.origin_x_ratio=value.line_height_ratio===-.5?real(.05,.15):real(-.15,.15);
+    return value;
+  }
   if(id==='planar-self-query'){
     value.scale_exponent=integer(-12,12);value.height_ratio=real(.8,4.5);value.z_slope_ratio=real(-3,3);
     if(value.return_x_ratio===13)value.end_x_ratio=real(17,22);

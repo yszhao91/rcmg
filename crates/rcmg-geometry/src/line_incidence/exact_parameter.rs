@@ -1,9 +1,9 @@
-//! 原Line ratio的可缓存精确参数证书；只授权当前局部[0,1]排序与端点等价。
+//! 原Line ratio的可缓存精确参数证书；保持原两点参数排序和0/1端点等价。
 use super::{CertifiedLinePoint, LineIncidenceError};
 use core::cmp::Ordering;
 use rcmg_scalar::Expansion64;
 
-/// 从原有限非零Line的唯一Point或已认证Overlap端点得到N/D。
+/// 从原有限非零两点定义的Line唯一Point或已认证Overlap有限边界得到N/D。
 /// 不能从任意Expansion/近似参数注入；整段重叠不冒充一个参数。
 #[derive(Debug, Clone)]
 pub struct ExactLineParameter {
@@ -14,7 +14,7 @@ impl ExactLineParameter {
     pub(super) fn ratio(&self) -> (&Expansion64, &Expansion64) {
         (&self.numerator, &self.denominator)
     }
-    /// 精确比较两个局部参数；借用缓存展开，不重复求交或克隆展开。
+    /// 精确比较两个原生局部参数（可超出`[0,1]`）；借用缓存展开，不重复求交。
     pub fn compare(&self, other: &Self) -> Ordering {
         // f32差为2^-149格点且绝对值<2^129；二阶N/D格点2^-298、界<2^259。
         // 四阶交乘差格点2^-596、界<2^519；splitter额外2^27仍远低f64上限。

@@ -24,5 +24,4 @@ mod validation;
 
 pub use definition::ParametricCurve;
 pub use editing::{ClosedCurveSegment, CurveEditError};
-pub use intersection::{CurveIntersection, LineParameterDomain};
 pub use offset::{CubicOffsetOptions, CurveOffsetApproximation};

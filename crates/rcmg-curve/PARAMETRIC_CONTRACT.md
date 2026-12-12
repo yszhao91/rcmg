@@ -234,12 +234,12 @@ remain unknown, and bounds do not certify all evaluator rounding or full interse
 其它表示保原解析/分段候选，并使用同一有界最小二乘正文精化XY残差；
 完整原生参数矩形始终保UncertifiedCoverage。固定每侧最多384分段、最多147456片对；
 这是访问片对的界，不是任意输入次数/控制点数量的总运算量界或性能保证。
-空候选不能解释为Disjoint，也不证明根数/唯一性/自交/材料区域。自交沿下节共同报告处理；隐式直线接口仍是另列待收口的f32候选入口，不能混算完成。
+空候选不能解释为Disjoint，也不证明根数/唯一性/自交/材料区域。自交与隐式直线入口沿下节共同检查报告处理，平台/完整根认证分别记录。
 
 Topo策略直接接收同一检查报告；查询错误是Error，未解决范围是Warning并保原生数据，
 且增量移除/替换后从当前Records再投影诊断，不缓存跨来源旧警告。认证Line策略沿原证据路径。
-Xor查询响应新增coverage：complete_within_tolerance、partial、legacy_unverified；
-最后一种明确指旧无界候选，不能与已覆盖空数组混淆。原Metric裁剪/延伸仍消费候选，
+Xor查询响应区分有限曲线complete_within_tolerance/partial、线性集合complete_linear_relation及partial_storage；
+连续重叠和无界边界直接投影Geometry证据，不给无界参数轴填假范围。原Metric裁剪/延伸仍消费候选，
 不声称全域根已枚举；实际错误向上传递，不再unwrap_or_default伪造无命中。
 
 
@@ -262,5 +262,33 @@ Topo策略直接消费报告，默认未实现策略是未知；丢弃坏候选�
 *The native f32 XY self-query now returns the same checked report. Invalid sources/tolerances are errors;
 only an established XY injectivity proof permits complete empty output. Other branches retain
 SelfIntersectionCoverage. Refinement is shared, but candidate acceptance cannot grant interval coverage.
-Original parameters and source data are preserved; generic 3D/f64 queries and legacy implicit-line
-queries keep their separate documented contracts.*
+Original parameters and source data are preserved; generic 3D/f64 queries retain their own contracts.
+The original implicit-line entry now uses the checked single-curve-axis contract below.*
+
+
+## 原隐式线检查报告 / Implicit-line query
+
+`intersections_with_line(&line, domain, tolerance_m)`借用原ParametricCurve::Line的start/end，
+直线参数为`start+(end-start)t`，不接收在f32中预先相减后的方向。domain直接采用Geometry的
+LineParameterDomain；零XY方向、非法来源或非正/非有限容差为错误。原Z须有限、输出Z=0。
+返回共同Result/`CurveIntersectionReport<f32,1>`，唯一范围属于有限曲线，不伪造无限线范围。
+交点t1为曲线原参数，t2为直线原两点参数，非距离；Line分支使用Geometry精确关系和统一
+存储投影。连续重合仍保未认证覆盖，不能把两个边界说成全部离散根。
+
+非线性分支精确提升原f32系数至同一泛型f64模型供搜索，并沿唯一曲线—平面核获取候选。
+有保守界时使用默认16,384区域/80层/32次局部迭代预算；缺界时最多384原采样域各用同一
+公共有界精化，原生范围未获证始终保留UncertifiedCoverage。降回f32的原参数/求值、线性
+重建残差和请求容差再次核对；原周期政策只认领接缝，不按空间epsilon合并不同原生根。
+这不是完整非线性根数/阶数/重合拓扑认证，不签任意f64作者编辑或CAD拓扑修改。
+
+*The implicit-line API now borrows the original two-point Line and returns a checked one-axis
+report. It shares Geometry incidence/projection and the common plane search, with no private Newton
+or tolerance floor. Nonlinear coverage remains explicitly unresolved; display clipping never narrows
+an unbounded computation domain.*
+
+
+原`CurveIntersection`公开导出已撤销，原裸Vec调用迁移至上述Result/Report及
+`IntersectionPoint<T>`。解析候选内部只保双方原生参数种子；最终空间点/接触分类
+由共同Owner处理，不携带第二套结果数据。有限与隐式Line入口共用同一存储投影和
+原Curve局部接触政策，修正共线端点接触在两入口被分别标为Tangent/Transversal的问题。
+本分类仍为局部切向估计，不新增重根阶数或连续重合证书。

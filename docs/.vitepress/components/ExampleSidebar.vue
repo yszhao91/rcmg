@@ -37,13 +37,17 @@ watch(()=>route.path,()=>{query.value='';if(ready.value)locate();});
   </div>
   <details v-for="group in navigation.groups" :key="group.id" :open="!!query||openGroups.has(group.id)" class="example-menu-group" @toggle="toggleGroup(group.id,$event)">
    <summary :title="group.title_en">{{label(group)}}<small>{{group.entries.length}}</small></summary>
+   <template v-if="!!query||openGroups.has(group.id)">
    <div v-for="entry in group.entries" :key="entry.id" :data-example-menu-entry="entry.id">
     <details v-if="entry.variants.length" :open="!!query||openEntries.has(entry.id)" class="example-menu-entry" @toggle="toggleEntry(entry.id,$event)">
      <summary><a :href="href(entry)" :title="entry.title+' / '+entry.title_en" :aria-current="active(entry)?'page':undefined">{{label(entry)}}</a><small>{{entry.variants.length}}</small></summary>
-     <a v-for="variant in entry.variants" :key="variant.id" class="example-menu-variant" :href="href(entry,variant)" :aria-current="active(entry,variant)?'page':undefined">{{variant.preset}}</a>
+     <template v-if="!!query||openEntries.has(entry.id)">
+      <a v-for="variant in entry.variants" :key="variant.id" class="example-menu-variant" :href="href(entry,variant)" :aria-current="active(entry,variant)?'page':undefined">{{variant.preset}}</a>
+     </template>
     </details>
     <a v-else class="example-menu-leaf" :href="href(entry)" :title="entry.title_en" :aria-current="active(entry)?'page':undefined">{{label(entry)}}</a>
    </div>
+   </template>
   </details>
   <p v-if="!navigation.matched" class="example-menu-empty" role="status">没有匹配示例，请更换关键词。</p>
  </nav>

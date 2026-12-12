@@ -145,7 +145,7 @@ pub fn certify_line_incidence_3d_exact_f32(
             LineIncidenceExact::Point(point) => LineIncidence3DExact::Point(wrap(point)),
             LineIncidenceExact::Overlap(overlap) => {
                 LineIncidence3DExact::Overlap(CertifiedLineOverlap3D {
-                    ends: overlap.into_ends().map(wrap),
+                    ends: overlap.into_ends()?.map(wrap),
                 })
             }
         },

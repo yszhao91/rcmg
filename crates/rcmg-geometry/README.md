@@ -3,7 +3,7 @@
 `collinear3d_checked`在原认证谓词Owner组合三次二维方向认证，使用原`XYZ<f64>`并覆盖全部有限f32精确扩宽输入；重复点视为共线。它区分已认证共线、已认证非共线与未认证数值域，不把普通叉积的数值零当作退化；Physics网格验证消费同一实现。
 
 
-更新：2026-12-03。以下是当前源码入口与合同核对，不是全库完成率或本次重新运行测试的声明。
+更新：2026-12-12。以下是当前源码入口与合同核对，不是全库完成率或本次重新运行测试的声明。
 
 本库同时提供基础图元和带数值合同的通用查询。线段最近点、射线查询、精确谓词、凸选择体与稳定三角法向都已有原公共 Owner，不能因旧概览漏列而当成算法缺口。
 
@@ -18,6 +18,26 @@
 | 选择和裁剪 | `ConvexVolume`、`HalfSpace3`、`ConvexClipRegion` 及凸交顶点；不依赖 UI/App 状态。 | [源码](src/convex_volume.rs) |
 | 拓扑前置查询 | `line_incidence`、线支撑关系、平面架关系、绕数和有向面积；根据原报告区分几何关系与数值拒绝。 | [源码](src/line_support_relation.rs) |
 | 稳定法向/环面 | `triangle_unit_normal_f32` 复用精确子式与缩放范数；`ray_torus` 复用多项式实根核。 | [源码](src/triangle/normal.rs) |
+
+### 线性集合 / Linear domains
+
+`line_incidence::certify_line_incidence_domains_f32(first, first_domain, second, second_domain)`
+使用原两点定义`a+(b-a)t`，`LineParameterDomain::{Segment,Ray,Infinite}`分别为[0,1]、
+[0,+∞)和整实数域。不使用世界epsilon改变相交资格，不先窄化方向；不同长度单位
+必须在调用边界统一，Xor使用m。结果`LineIncidenceExact`区分Disjoint/Point/Overlap，
+认证失败是Result错误，不是无交。
+
+重叠`boundaries()`按第一来源参数升序保两个可选边界；首/尾None分别代表负/正无界，
+两个None是整线重合。`ends/into_ends`只投影有限双端并返回Result，不人工截断无限线。
+每个有限边界/交点复用原`CertifiedLineIntersection`缓存参数和ties-even舍入；
+`RoundedLineIntersection`是派生存储值，唯一Owner登记在根架构表；不是空间索引后端，
+不为它新建结构族。公开字段不提供认证资格，不能拿用户构造的存储值替代原私有证书。
+`round_within(tolerance)`校验正有限长度误差，None表示f32存储不足，不改变几何关系。
+`project_point_parameter_f32`只是原点到线域的候选参数/重建残差验证，不是精确交点证书。
+
+*The original f32 two-point model and exact parameter evidence are reused for segment, ray and
+infinite-line sets. Continuous overlap, unbounded boundaries and storage precision remain explicit.
+No new author model, world-space welding epsilon or false empty result is introduced.*
 
 ## 适用边界
 

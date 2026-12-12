@@ -2,6 +2,23 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { displayCoordinates, spatialData } from '../components/view_data.mjs';
 
+test('无界线的显示截断不是几何端点，只有Owner显式返回的点能成为点标记',()=>{
+ for(const demo of ['linear-domains','curve-linear-query']){
+  const output={summary:{demo},scene:{dimension:2,triangles:[],labels:[],lines:[
+   {points:[[-3,0,0],[4,0,0]],color:'#2963c3'},
+   {points:[[-3,0,0],[4,0,0]],color:'#d56b19'},
+   {points:[[0,0,0]],color:'#d56b19',points_only:true}
+  ]}};
+  if(demo==='curve-linear-query')output.scene.labels=[{point:[0,0,0],text:'t=0'},{point:[1,0,0],text:'curve 0.2113 / line -0.5774'},{point:[4,0,0],text:'→ +∞'}];
+  const before=structuredClone(output),data=spatialData(demo,{},output);
+  assert.deepEqual(data.lines.map(line=>line.dots),[false,false,true]);
+  if(demo==='curve-linear-query')assert.deepEqual(data.labels.map(label=>label.text),['t=0.2113','→ +∞']);
+  assert.deepEqual(output,before);
+ }
+ const ordinary={scene:{dimension:2,triangles:[],labels:[],lines:[{points:[[0,0,0],[1,0,0]],color:'#000'}]}};
+ assert.equal(spatialData('ordinary',{},ordinary).lines[0].dots,true);
+});
+
 test('机构驱动使用固定视域，不能随构型重新缩放而使固定杆看似伸缩',()=>{
   const frame={bounds:[[-3,-3,0],[7,3,0]],scale_field:'scale'};
   const scene=x=>({dimension:2,lines:[{color:'#000',points:[[0,0,0],[4,0,0],[x,2,0]]}],triangles:[],labels:[]});

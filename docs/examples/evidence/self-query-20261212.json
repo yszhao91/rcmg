@@ -1,6 +1,6 @@
 {
   "status": "bounded_self_query_local_passed",
-  "source_state": "Tested local scope; fixed public CI/Pages still separate",
+  "source_state": "Original bounded local snapshot plus separately fixed public acceptance; later implicit-line work is not included.",
   "owner": "Curve canonical report and Optim refinement; Topo current-source coverage",
   "native_math_and_demo_passed": 1669,
   "native_math_timing_ignored": 1,
@@ -45,5 +45,21 @@
     "Only established nonzero XY Line / polynomial Bezier XY monotonicity permits complete empty self report; other branches retain SelfIntersectionCoverage. No all-curve/global-self certificate.",
     "Implicit-line and host unbounded algebra remain next original API slice. No whole App physical-pointer or production peak/tail claim.",
     "Formal SDK/platform/feature/registry and other original seven Release gates remain open; no npm/crates.io/tag/Release."
-  ]
+  ],
+  "public_fixed_acceptance": {
+    "public_commit": "527bef9bb3ae78db496371605345508a77b8d36f",
+    "private_source": "deae25bc1b033ad319773bec14c79bbdf4466f08",
+    "private_evidence": "fea0669f7586161a9120ea4896849ce6561ad8d7",
+    "CI": [
+      48920504345,
+      48920504380,
+      48920504427
+    ],
+    "CI_status": "success",
+    "online_files_same_CI": 2171,
+    "copied_JS_TS": 17,
+    "menu_entries": 187,
+    "menu_routes": 614,
+    "scope": "Six self scenarios plus eleven original pair regressions; exact fixed public source. Original local scope2802/64 preserved separately. No formal SDK or whole-App certification."
+  }
 }

@@ -1,3 +1,4 @@
+import {assertLinearQuery} from './linear-query-oracle.mjs';
 import {assertPlanarSelfQuery} from './planar-self-query-oracle.mjs';
 import {assertPlanarQuery} from './planar-query-oracle.mjs';
 import {assertAnalyticOffset} from './analytic-offset-oracle.mjs';
@@ -48,7 +49,7 @@ const report = { status: 'running', selection:args.case||'all', seeds, records, 
 try {
   for (const entry of selectCases(catalog.examples.filter(entry => entry.kind === 'web_lab'),args.case)) {
     const booleanCase=['boolean-copy-array','boolean-precision'].includes(entry.runtime?.case_id);
-    const allVariants=topologyValidationCases.includes(entry.runtime?.case_id)||measurementCases.includes(entry.runtime?.case_id)||['planar-self-query','planar-line-query','planar-bezier-query','analytic-line-offset','analytic-circular-offset','native-domain-mapping','curve-plane-search','curve-coincidence-proof','curve-planar-degeneracy','atan2-differentiation','cubic-offset-fit','curve-split','curve-trim','curve-differentiation','constraint-curve-length','sampled-integral','pi-estimate','integration','polyline-turns','mesh-displacement','sample-displacement'].includes(entry.runtime?.case_id)||booleanCase||entry.runtime?.case_id==='polygon-offset'||entry.runtime?.case_id?.startsWith('curve-offset-');
+    const allVariants=topologyValidationCases.includes(entry.runtime?.case_id)||measurementCases.includes(entry.runtime?.case_id)||['linear-domains','curve-linear-query','planar-self-query','planar-line-query','planar-bezier-query','analytic-line-offset','analytic-circular-offset','native-domain-mapping','curve-plane-search','curve-coincidence-proof','curve-planar-degeneracy','atan2-differentiation','cubic-offset-fit','curve-split','curve-trim','curve-differentiation','constraint-curve-length','sampled-integral','pi-estimate','integration','polyline-turns','mesh-displacement','sample-displacement'].includes(entry.runtime?.case_id)||booleanCase||entry.runtime?.case_id==='polygon-offset'||entry.runtime?.case_id?.startsWith('curve-offset-');
     const templates = Object.entries(entry.runtime?.presets || {});
     // 正式六类由真实浏览器使用原 preset/适配核验，这里只执行原生共用消费者。
     if (!templates.length) continue;
@@ -62,6 +63,7 @@ try {
       const native = spawnSync(resolve(args.native), [id, JSON.stringify(input)], { encoding: 'utf8',maxBuffer:16*1024*1024,timeout:60000 });
       assert.equal(native.status, 0, `${id}/${seed}: ${native.stderr||String(native.error||'')}`);
       const actual = JSON.parse(api.runExample(id, JSON.stringify(input))), expected = JSON.parse(native.stdout);
+      if(['linear-domains','curve-linear-query'].includes(id))assertLinearQuery(actual,input);
       if(id==='planar-self-query')assertPlanarSelfQuery(actual,input);
       if(['planar-line-query','planar-bezier-query'].includes(id))assertPlanarQuery(actual,input);
       if(['analytic-line-offset','analytic-circular-offset'].includes(id))assertAnalyticOffset(actual,input);

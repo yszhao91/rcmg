@@ -1,3 +1,4 @@
+import {checkLinearQuery} from './browser_linear_query.mjs';
 import {checkSelfQuery} from './browser_self_query.mjs';
 import {checkPlanarQuery} from './browser_planar_query.mjs';
 import {checkNativeDomain} from './browser_native_domain.mjs';
@@ -149,6 +150,7 @@ try {
   if(args.checks==='measurements'){await checkMeasurements({page,url,run,returned,pixels,output,catalog,requestClient:assetClient});}
   else if(args.checks==='native-domain'){await checkNativeDomain({page,url,run,returned,pixels,output,catalog,requestClient:assetClient});}
   else if(args.checks==='self-query'){await checkSelfQuery({page,url,run,returned,pixels,output,catalog,requestClient:assetClient});}
+  else if(args.checks==='linear-query'){await checkLinearQuery({page,url,run,returned,pixels,output,catalog,requestClient:assetClient});}
   else if(args.checks==='planar-query'){await checkPlanarQuery({page,url,run,returned,pixels,output,catalog,requestClient:assetClient});}
   else if(args.checks==='analytic-offset'){await checkAnalyticOffset({page,url,run,returned,pixels,output,catalog,requestClient:assetClient});}
   else if(args.checks==='curve-plane'){await checkCurvePlane({page,url,run,returned,pixels,output,catalog,requestClient:assetClient});}

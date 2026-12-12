@@ -1,0 +1,83 @@
+{
+  "status": "bounded_linear_query_local_passed",
+  "owner": "Geometry original exact linear incidence/domain and checked projection; Curve canonical reports/common plane/refinement; Topo and Xor adapters only.",
+  "phased_native_suites": {
+    "curve-tests": {
+      "passed": 874,
+      "ignored": 0
+    },
+    "topo-tests": {
+      "passed": 459,
+      "ignored": 1
+    },
+    "cad-library": {
+      "passed": 884,
+      "ignored": 0
+    },
+    "cad-consumer": {
+      "passed": 18,
+      "ignored": 0
+    },
+    "demo-tests": {
+      "passed": 13,
+      "ignored": 0
+    },
+    "xor-library": {
+      "passed": 1136,
+      "ignored": 63
+    },
+    "consolidated-curve": {
+      "passed": 305,
+      "ignored": 0
+    },
+    "consolidated-root": {
+      "passed": 15,
+      "ignored": 0
+    },
+    "consolidated-demo": {
+      "passed": 7,
+      "ignored": 0
+    },
+    "consolidated-xor-query": {
+      "passed": 6,
+      "ignored": 0
+    }
+  },
+  "counting": "Do not sum repeated old/final suites or filtered host tests. Initial whole host1136/63 and full workspace check are original snapshot; final source changes separately tested. Four initial doc warnings and exact endpoint red preserved; final doc/strict zero warnings.",
+  "native_wasm": {
+    "cases": 169,
+    "presets": 492,
+    "generated": 2595
+  },
+  "browser": {
+    "presets": 14,
+    "generated": 14,
+    "JS_TS": 14,
+    "actual_changes": {
+      "direction_changes_pixels": true,
+      "origin_edit": true,
+      "linear_domain_switch": true,
+      "curve_domain_filters_root": true,
+      "empty_retains_unknown": true,
+      "tiny_scale": true,
+      "fit_preserves_result": true
+    }
+  },
+  "menu": {
+    "name": "文档主页分类侧栏：全部入口/情形、搜索直达、定位、中英文、窄屏和延迟WASM",
+    "status": "passed",
+    "entries": 189,
+    "routes": 630,
+    "homepage_wasm_requests": 0,
+    "initial_entries": 0,
+    "keyboard_expand_collapse_preserves_all_links": true
+  },
+  "wasm_raw_sha256": "21cf2ba223ae7ba0808c35b4617e8d0283522b524694b7c48b41c62c1807bd84",
+  "bindgen_wasm_sha256": "5587abbcdd0aac5ab5c1cca2707779177150a31c66d7beb23c406d069217bceb",
+  "limits": [
+    "Initial whole host1136/63 and workspace check are original snapshot; final Curve305/root15/demo7/actual host query6 and full strict/doc checked separately. No repeated suite or filtered test sum.",
+    "Nonlinear implicit-line candidates retain whole native curve unknown coverage; no root-count, multiplicity, nearest or full topology certificate.",
+    "No whole App pointer, production peak/tail, full formal SDK, stable registry, tag or Release claim. Seven original gates remain open."
+  ],
+  "source_state": "Bounded local fixed Rust/WASM source and actual browser checks; public fixed CI/Pages pending separately."
+}

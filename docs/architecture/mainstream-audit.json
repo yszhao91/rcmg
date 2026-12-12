@@ -1373,14 +1373,20 @@
         {
           "root": "rcmg",
           "path": "crates/rcmg-geometry/src/line_incidence.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-geometry/src/line_incidence/domains.rs"
         }
       ],
-      "findings": "分支/重合/切触、环面与尺度边界仍需专项；非空接口不证明全覆盖",
+      "findings": "分支/重合/切触、环面与尺度边界仍需专项；非空接口不证明全覆盖 原两点定义的线段/射线/整线关系已进入原Release候选：复用同次精确参数和存储投影，连续重合/无界边界不当空集；本片验收与公开发行尚未完成，不改原状态分类。",
       "implementation_verification": "source_contract_review_only",
       "native": "not_rerun_in_this_audit",
       "wasm": "not_rerun_in_this_audit",
       "performance": "not_certified_by_presence",
-      "demo_ids": [],
+      "demo_ids": [
+        "showcase-linear-domains"
+      ],
       "binding": "not_implied_by_module_or_demo",
       "owner_status": "existing_or_proposed_with_existing_capability_family",
       "required_backends": "semantic_capability; alternative paper backends are not all mandatory",
@@ -1537,10 +1543,18 @@
         {
           "root": "rcmg",
           "path": "crates/rcmg-curve/src/intersection/refine.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-curve/src/parametric/intersection/implicit_line.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-curve/src/parametric/intersection/implicit_line/nonlinear.rs"
         }
       ],
-      "findings": "同一ParametricCurve十族原生f32/f64求值/Jet、切分/截取、采样及可编辑Bezier偏移已有有限合同；支持原生域、完整区间同一性/XY退化、NURBS向外界和有界平面搜索。解析XY保型偏移公开4a9e434，原二维pair检查报告公开98684aa已有限签收。原XY self改共同Result/Report，复用同一精化，保原生双参数和SelfIntersectionCoverage；只在原XY单射证书成立时完整空结果，本片本地2802项不重复通过、64项原有未执行，公开另验。旧隐式线/宿主无界代数、完整自交/全域根数或材料证书、完整f64 CAD作者、全族精度和生产峰值/长尾仍开放。源码存在或这些演示不等于整族成熟。",
-      "implementation_verification": "bounded_self_query_local_passed_20261212",
+      "findings": "同一ParametricCurve十族原生f32/f64求值/Jet、切分/截取、采样及可编辑Bezier偏移已有有限合同；支持原生域、完整区间同一性/XY退化、NURBS向外界和有界平面搜索。解析XY保型偏移公开4a9e434，原二维pair检查报告公开98684aa已有限签收。原XY self改共同Result/Report，复用同一精化，保原生双参数和SelfIntersectionCoverage；只在原XY单射证书成立时完整空结果，本片本地2802项不重复通过、64项原有未执行，公开另验。隐式线/宿主无界代数正在原Release节点迁移：Geometry域证据、N=1Curve报告与两独立演示已为候选，固定源完整验证尚未签收；完整自交/全域根数或材料证书、完整f64 CAD作者、全族精度和生产峰值/长尾仍开放。源码存在或这些演示不等于整族成熟。",
+      "implementation_verification": "bounded_self_query_publicly_accepted; implicit_linear_query_candidate_not_accepted",
       "native": "Curve298/Topo459/CAD884+18/示例10=1669；完整XorCAD1133通过/63原有未执行，合计2802不重复通过/64未执行，旧查询3/裁剪1不再另加。strict/no-default/全Xorall-target/全Rustdoc通过；非整个App指针/生产签收。",
       "wasm": "167例478预设2483生成；自交6情形及48生成，六本地复制JS/严格TS、187/614菜单通过。图像改清晰输入后只复验变更范围，保同Rust/native/WASM哈希和2435未变输入原回执；公开另验。",
       "performance": "9个固定WASM JSON边界负载，各31样本/5预热；纯核/生产长尾与峰值未认证",
@@ -1559,7 +1573,8 @@
         "showcase-analytic-circular-offset",
         "showcase-planar-line-query",
         "showcase-planar-bezier-query",
-        "showcase-planar-self-query"
+        "showcase-planar-self-query",
+        "showcase-curve-linear-query"
       ],
       "binding": "本片真实WASM/复制JS-TS；不等于正式npm/crates.io已发布",
       "owner_status": "existing_or_proposed_with_existing_capability_family",

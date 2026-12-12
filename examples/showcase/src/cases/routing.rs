@@ -10,6 +10,8 @@ use crate::model::Output;
 use serde_json::Value;
 pub fn run(id: &str, input: &Value) -> Result<Output, String> {
     match id {
+        "linear-domains" => super::linear_queries::run(input, true),
+        "curve-linear-query" => super::linear_queries::run(input, false),
         "planar-self-query" => super::planar_self_query::run(input),
         "planar-line-query" => super::planar_query::run(input, false),
         "planar-bezier-query" => super::planar_query::run(input, true),

@@ -1,8 +1,10 @@
-//! 二维参数曲线交点候选与双参数 Newton 精化。
+//! 二维原参数求交入口；复用共同精化和规范覆盖报告。
 
 extern crate alloc;
 
 mod analytic;
+mod implicit_line;
+mod line_projection;
 mod planar_pair;
 mod self_intersection;
 
@@ -10,23 +12,6 @@ use alloc::vec::Vec;
 use rcmg_core::XYZ;
 
 use super::ParametricCurve;
-
-/// 两条曲线在草图平面内的交点及双方参数。
-#[derive(Debug, Clone, Copy)]
-pub struct CurveIntersection {
-    pub point: XYZ<f32>,
-    pub parameter_a: f32,
-    pub parameter_b: f32,
-    pub tangent: bool,
-}
-
-/// 直线参数 `origin + direction * t` 的有效域。
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum LineParameterDomain {
-    Segment,
-    Ray,
-    Infinite,
-}
 
 impl ParametricCurve {
     /// 检测同一曲线XY投影中分离参数分支的候选，坐标/正容差为m，输出Z=0。
@@ -38,79 +23,16 @@ impl ParametricCurve {
         self_intersection::intersections(self, tolerance)
     }
 
-    /// 计算参数曲线与有限线段、射线或无限直线的交点。
+    /// 在XY投影中求交原Line两点所定义的线段/射线/整线；返回有限曲线域报告。
+    /// line必须是合法非零XY的Line，参数相对原start/end；不接收先窄化的方向。
+    /// 非线性分支保留未认证覆盖，不把空候选当作无交；输出Z=0，误差单位为m。
     pub fn intersections_with_line(
         &self,
-        origin: XYZ<f32>,
-        direction: XYZ<f32>,
-        domain: LineParameterDomain,
+        line: &ParametricCurve,
+        domain: rcmg_geometry::line_incidence::LineParameterDomain,
         tolerance: f32,
-    ) -> Vec<CurveIntersection> {
-        let tolerance = tolerance.max(1.0e-6);
-        let direction_length2 = direction.dot(direction);
-        if direction_length2 <= 1.0e-12 {
-            return Vec::new();
-        }
-        let samples = sampled_parameters(self, sample_count(self));
-        let mut seeds = Vec::new();
-        for index in 0..samples.len() {
-            let value = line_residual(samples[index].1, origin, direction);
-            if value.abs() <= tolerance * direction_length2.sqrt() {
-                seeds.push(samples[index].0);
-            }
-            if index + 1 < samples.len() {
-                let next = line_residual(samples[index + 1].1, origin, direction);
-                if value.signum() != next.signum() {
-                    let ratio = value.abs() / (value.abs() + next.abs()).max(1.0e-12);
-                    seeds.push(lerp(samples[index].0, samples[index + 1].0, ratio));
-                }
-            }
-            if index > 0 && index + 1 < samples.len() {
-                let previous = line_residual(samples[index - 1].1, origin, direction).abs();
-                let next = line_residual(samples[index + 1].1, origin, direction).abs();
-                if value.abs() < previous && value.abs() < next {
-                    seeds.push(samples[index].0);
-                }
-            }
-        }
-        let mut result: Vec<CurveIntersection> = Vec::new();
-        for mut parameter in seeds {
-            for _ in 0..16 {
-                let jet = self.jet(parameter);
-                let residual = line_residual(jet.point, origin, direction);
-                let derivative = cross2(jet.first, direction);
-                if residual.abs() <= tolerance * direction_length2.sqrt()
-                    || derivative.abs() <= 1.0e-10
-                {
-                    break;
-                }
-                parameter = clamp_domain(self, parameter - residual / derivative);
-            }
-            let jet = self.jet(parameter);
-            if line_residual(jet.point, origin, direction).abs()
-                > tolerance * direction_length2.sqrt() * 2.0
-            {
-                continue;
-            }
-            let line_parameter = (jet.point - origin).dot(direction) / direction_length2;
-            if !line_parameter_valid(domain, line_parameter) {
-                continue;
-            }
-            let candidate = CurveIntersection {
-                point: jet.point,
-                parameter_a: parameter,
-                parameter_b: line_parameter,
-                tangent: cross2(jet.first, direction).abs()
-                    <= jet.first.length() * direction_length2.sqrt() * 1.0e-4,
-            };
-            if !result.iter().any(|existing| {
-                squared_distance(existing.point, candidate.point) <= tolerance * tolerance
-            }) {
-                result.push(candidate);
-            }
-        }
-        result.sort_by(|left, right| left.parameter_a.total_cmp(&right.parameter_a));
-        result
+    ) -> Result<crate::CurveIntersectionReport<f32, 1>, crate::CurveIntersectionError> {
+        implicit_line::query(self, line, domain, tolerance)
     }
 }
 
@@ -178,26 +100,6 @@ fn segment_closest(a: XYZ<f32>, b: XYZ<f32>, c: XYZ<f32>, d: XYZ<f32>) -> Option
     ))
 }
 
-fn clamp_domain(curve: &ParametricCurve, parameter: f32) -> f32 {
-    curve.normalized_parameter(parameter)
-}
-fn line_parameter_valid(domain: LineParameterDomain, parameter: f32) -> bool {
-    match domain {
-        LineParameterDomain::Segment => (-1.0e-5..=1.00001).contains(&parameter),
-        LineParameterDomain::Ray => parameter >= -1.0e-5,
-        LineParameterDomain::Infinite => true,
-    }
-}
-fn line_residual(point: XYZ<f32>, origin: XYZ<f32>, direction: XYZ<f32>) -> f32 {
-    cross2(point - origin, direction)
-}
-fn cross2(a: XYZ<f32>, b: XYZ<f32>) -> f32 {
-    a.x * b.y - a.y * b.x
-}
-fn squared_distance(a: XYZ<f32>, b: XYZ<f32>) -> f32 {
-    let delta = a - b;
-    delta.dot(delta)
-}
 fn lerp(a: f32, b: f32, t: f32) -> f32 {
     a + (b - a) * t
 }

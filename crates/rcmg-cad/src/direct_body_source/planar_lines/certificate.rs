@@ -70,7 +70,10 @@ pub(in crate::direct_body_source) fn build<P: Projection>(
                 }
                 LineIncidenceExact::Overlap(overlap) if projection.overlap_allowed(a, b) => {
                     // 两端是两个独立事件；按双方source端口绑定node，UV只作后验，不能充当身份键。
-                    for evidence in overlap.into_ends() {
+                    for evidence in overlap
+                        .into_ends()
+                        .map_err(|_| Error::UncertifiedJunction)?
+                    {
                         let wanted = [
                             evidence
                                 .round_parameter(0, [0., 1.])

@@ -266,7 +266,8 @@
         "rust_consumer",
         "web_segment_pair",
         "showcase-ray-batch",
-        "showcase-analytic-precision"
+        "showcase-analytic-precision",
+        "showcase-linear-domains"
       ],
       "gap": "仅所列入口的有限合同；源码/原生/WASM/网页验收分别记录，不表示该库全部算法已展示。",
       "scope": "代表性公开入口导航，不是逐函数能力认证或完整性声明"
@@ -306,7 +307,8 @@
         "showcase-analytic-circular-offset",
         "showcase-planar-line-query",
         "showcase-planar-bezier-query",
-        "showcase-planar-self-query"
+        "showcase-planar-self-query",
+        "showcase-curve-linear-query"
       ],
       "gap": "仅所列入口的有限合同；源码/原生/WASM/网页验收分别记录，不表示该库全部算法已展示。",
       "scope": "代表性公开入口导航，不是逐函数能力认证或完整性声明"
@@ -32742,9 +32744,14 @@
           "scope": "Bounded local native/WASM and actual Chrome JS/TS; fixed public source separate, not formal SDK."
         },
         "pages_online": {
-          "status": "not_verified",
-          "evidence": [],
-          "scope": "首个Release原自交API迁移候选，最终native/WASM/实际交互与公开固定提交尚待验收。"
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/self-query-20261212.json"
+            }
+          ],
+          "scope": "Bounded fixed public527bef9, three CI, six self and eleven pair JS/TS and2171same-CI files accepted; not a claim about later source, full SDK or production."
         }
       },
       "description": "只看一条曲线：改变回折和末端位置，观察同一位置的两个原生参数；单调证明、空候选未认证、首尾闭合各自展示。",
@@ -32870,6 +32877,413 @@
         {
           "id": "closed",
           "preset": "首尾闭合 / Closed endpoints"
+        }
+      ]
+    },
+    {
+      "id": "showcase-linear-domains",
+      "title": "线段、射线与整线",
+      "category": "geometry",
+      "kind": "web_lab",
+      "source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/cases/linear_queries/linear_set.rs"
+      },
+      "source_present": true,
+      "entry_selector": "linear-domains",
+      "modules": [
+        "rcmg-geometry"
+      ],
+      "support_modules": [
+        "rcmg-core",
+        "rcmg-scalar"
+      ],
+      "visual_url": "labs.html#showcase-linear-domains",
+      "checks": {
+        "rust_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/linear-query-20261212.json"
+            }
+          ],
+          "scope": "原线性域/隐式线有界本地验收：实际Rust/WASM、14可编辑情形/复制JS-TS；非线性全域未知保留，非完整SDK/拓扑证书。"
+        },
+        "rust_native": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/linear-query-20261212.json"
+            }
+          ],
+          "scope": "原线性域/隐式线有界本地验收：实际Rust/WASM、14可编辑情形/复制JS-TS；非线性全域未知保留，非完整SDK/拓扑证书。"
+        },
+        "wasm_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/linear-query-20261212.json"
+            }
+          ],
+          "scope": "原线性域/隐式线有界本地验收：实际Rust/WASM、14可编辑情形/复制JS-TS；非线性全域未知保留，非完整SDK/拓扑证书。"
+        },
+        "wasm_run": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/linear-query-20261212.json"
+            }
+          ],
+          "scope": "原线性域/隐式线有界本地验收：实际Rust/WASM、14可编辑情形/复制JS-TS；非线性全域未知保留，非完整SDK/拓扑证书。"
+        },
+        "visual_interaction": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/linear-query-20261212.json"
+            }
+          ],
+          "scope": "原线性域/隐式线有界本地验收：实际Rust/WASM、14可编辑情形/复制JS-TS；非线性全域未知保留，非完整SDK/拓扑证书。"
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "原Release隐式线与无界关系候选，未验收；不计入成熟能力。"
+        }
+      },
+      "description": "区分离散交点、连续重叠和无界集合；改变域、位置与方向，观察真实原参数。",
+      "units": "计算来源/误差为m；显示坐标显式除display_scale_m。角度为度、原参数无量纲；不把有限画布当作原无限域。",
+      "web_adaptation": "直接调用Geometry唯一认证关系，显示窗口不裁剪计算域。",
+      "capability_ids": [
+        "GeometryPrimitives"
+      ],
+      "runtime": {
+        "kind": "showcase",
+        "case_id": "linear-domains",
+        "presets": {
+          "唯一交点 / Crossing": {
+            "first_domain": "ray",
+            "second_domain": "infinite",
+            "angle_degrees": 90,
+            "origin_x_ratio": 0.5,
+            "origin_y_ratio": -1,
+            "scale_exponent": 0,
+            "tolerance_ratio": 1e-05
+          },
+          "射线背后 / Behind ray": {
+            "first_domain": "ray",
+            "second_domain": "infinite",
+            "angle_degrees": 90,
+            "origin_x_ratio": -0.5,
+            "origin_y_ratio": -1,
+            "scale_exponent": 0,
+            "tolerance_ratio": 1e-05
+          },
+          "平行无交 / Parallel": {
+            "first_domain": "ray",
+            "second_domain": "infinite",
+            "angle_degrees": 0,
+            "origin_x_ratio": 0.5,
+            "origin_y_ratio": 0.5,
+            "scale_exponent": 0,
+            "tolerance_ratio": 1e-05
+          },
+          "整线重合 / Whole overlap": {
+            "first_domain": "infinite",
+            "second_domain": "infinite",
+            "angle_degrees": 0,
+            "origin_x_ratio": 0.5,
+            "origin_y_ratio": 0,
+            "scale_exponent": 0,
+            "tolerance_ratio": 1e-05
+          },
+          "同向射线重叠 / Half overlap": {
+            "first_domain": "ray",
+            "second_domain": "ray",
+            "angle_degrees": 0,
+            "origin_x_ratio": 0.5,
+            "origin_y_ratio": 0,
+            "scale_exponent": 0,
+            "tolerance_ratio": 1e-05
+          },
+          "反向射线重叠 / Bounded overlap": {
+            "first_domain": "ray",
+            "second_domain": "ray",
+            "angle_degrees": 180,
+            "origin_x_ratio": 2,
+            "origin_y_ratio": 0,
+            "scale_exponent": 0,
+            "tolerance_ratio": 1e-05
+          },
+          "微小来源 / Tiny sources": {
+            "first_domain": "ray",
+            "second_domain": "infinite",
+            "angle_degrees": 90,
+            "origin_x_ratio": 0.5,
+            "origin_y_ratio": -1,
+            "scale_exponent": -12,
+            "tolerance_ratio": 1e-05
+          }
+        }
+      },
+      "rust_command": "cargo run --manifest-path examples/showcase/Cargo.toml --bin rcmg-showcase-cli -- linear-domains '<JSON>'",
+      "title_en": "Linear set intersections",
+      "binding_source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/runtime.rs"
+      },
+      "kernel_sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-geometry/src/line_incidence/domains.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-geometry/src/line_incidence/evidence/projection.rs"
+        }
+      ],
+      "rustdoc_paths": [
+        "geometry/primitives/line_incidence/fn.certify_line_incidence_domains_f32.html"
+      ],
+      "navigation_group": "queries",
+      "input_scenarios": [
+        {
+          "id": "crossing",
+          "preset": "唯一交点 / Crossing"
+        },
+        {
+          "id": "behind",
+          "preset": "射线背后 / Behind ray"
+        },
+        {
+          "id": "parallel",
+          "preset": "平行无交 / Parallel"
+        },
+        {
+          "id": "whole",
+          "preset": "整线重合 / Whole overlap"
+        },
+        {
+          "id": "half",
+          "preset": "同向射线重叠 / Half overlap"
+        },
+        {
+          "id": "bounded",
+          "preset": "反向射线重叠 / Bounded overlap"
+        },
+        {
+          "id": "tiny",
+          "preset": "微小来源 / Tiny sources"
+        }
+      ]
+    },
+    {
+      "id": "showcase-curve-linear-query",
+      "title": "曲线与射线求交",
+      "category": "geometry",
+      "kind": "web_lab",
+      "source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/cases/linear_queries/curve_line.rs"
+      },
+      "source_present": true,
+      "entry_selector": "curve-linear-query",
+      "modules": [
+        "rcmg-curve"
+      ],
+      "support_modules": [
+        "rcmg-core",
+        "rcmg-geometry",
+        "rcmg-scalar",
+        "rcmg-optim"
+      ],
+      "visual_url": "labs.html#showcase-curve-linear-query",
+      "checks": {
+        "rust_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/linear-query-20261212.json"
+            }
+          ],
+          "scope": "原线性域/隐式线有界本地验收：实际Rust/WASM、14可编辑情形/复制JS-TS；非线性全域未知保留，非完整SDK/拓扑证书。"
+        },
+        "rust_native": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/linear-query-20261212.json"
+            }
+          ],
+          "scope": "原线性域/隐式线有界本地验收：实际Rust/WASM、14可编辑情形/复制JS-TS；非线性全域未知保留，非完整SDK/拓扑证书。"
+        },
+        "wasm_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/linear-query-20261212.json"
+            }
+          ],
+          "scope": "原线性域/隐式线有界本地验收：实际Rust/WASM、14可编辑情形/复制JS-TS；非线性全域未知保留，非完整SDK/拓扑证书。"
+        },
+        "wasm_run": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/linear-query-20261212.json"
+            }
+          ],
+          "scope": "原线性域/隐式线有界本地验收：实际Rust/WASM、14可编辑情形/复制JS-TS；非线性全域未知保留，非完整SDK/拓扑证书。"
+        },
+        "visual_interaction": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/linear-query-20261212.json"
+            }
+          ],
+          "scope": "原线性域/隐式线有界本地验收：实际Rust/WASM、14可编辑情形/复制JS-TS；非线性全域未知保留，非完整SDK/拓扑证书。"
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "原Release隐式线与无界关系候选，未验收；不计入成熟能力。"
+        }
+      },
+      "description": "同一条曲线，改变直线高度和参数域，查看哪些交点属于射线或线段；未获证区域明确保留。",
+      "units": "计算来源/误差为m；显示坐标显式除display_scale_m。角度为度、原参数无量纲；不把有限画布当作原无限域。",
+      "web_adaptation": "直接调用Curve检查报告；非线性分支保留未认证覆盖，不拿空候选证明无交。",
+      "capability_ids": [
+        "Curves"
+      ],
+      "runtime": {
+        "kind": "showcase",
+        "case_id": "curve-linear-query",
+        "presets": {
+          "两处横交 / Two crossings": {
+            "domain": "infinite",
+            "family": "bezier",
+            "line_height_ratio": 0,
+            "origin_x_ratio": 0,
+            "scale_exponent": 0,
+            "tolerance_ratio": 1e-05,
+            "segments": 128
+          },
+          "射线保留一处 / One ray crossing": {
+            "domain": "ray",
+            "family": "bezier",
+            "line_height_ratio": 0,
+            "origin_x_ratio": 0,
+            "scale_exponent": 0,
+            "tolerance_ratio": 1e-05,
+            "segments": 128
+          },
+          "有限线段 / Finite segment": {
+            "domain": "segment",
+            "family": "bezier",
+            "line_height_ratio": 0,
+            "origin_x_ratio": 0,
+            "scale_exponent": 0,
+            "tolerance_ratio": 1e-05,
+            "segments": 128
+          },
+          "移出曲线 / Outside": {
+            "domain": "infinite",
+            "family": "bezier",
+            "line_height_ratio": 2,
+            "origin_x_ratio": 0,
+            "scale_exponent": 0,
+            "tolerance_ratio": 1e-05,
+            "segments": 128
+          },
+          "相切候选 / Tangency": {
+            "domain": "infinite",
+            "family": "bezier",
+            "line_height_ratio": -0.5,
+            "origin_x_ratio": 0,
+            "scale_exponent": 0,
+            "tolerance_ratio": 1e-05,
+            "segments": 128
+          },
+          "圆与整线 / Circle": {
+            "domain": "infinite",
+            "family": "circle",
+            "line_height_ratio": 0,
+            "origin_x_ratio": 0,
+            "scale_exponent": 0,
+            "tolerance_ratio": 1e-05,
+            "segments": 128
+          },
+          "微小来源 / Tiny sources": {
+            "domain": "infinite",
+            "family": "bezier",
+            "line_height_ratio": 0,
+            "origin_x_ratio": 0,
+            "scale_exponent": -12,
+            "tolerance_ratio": 1e-05,
+            "segments": 128
+          }
+        }
+      },
+      "rust_command": "cargo run --manifest-path examples/showcase/Cargo.toml --bin rcmg-showcase-cli -- curve-linear-query '<JSON>'",
+      "title_en": "Curve and unbounded line",
+      "binding_source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/runtime.rs"
+      },
+      "kernel_sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-curve/src/parametric/intersection/implicit_line.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-curve/src/intersection/plane.rs"
+        }
+      ],
+      "rustdoc_paths": [
+        "geometry/curve/enum.ParametricCurve.html",
+        "geometry/curve/struct.CurveIntersectionReport.html"
+      ],
+      "navigation_group": "curves",
+      "input_scenarios": [
+        {
+          "id": "two",
+          "preset": "两处横交 / Two crossings"
+        },
+        {
+          "id": "ray",
+          "preset": "射线保留一处 / One ray crossing"
+        },
+        {
+          "id": "segment",
+          "preset": "有限线段 / Finite segment"
+        },
+        {
+          "id": "outside",
+          "preset": "移出曲线 / Outside"
+        },
+        {
+          "id": "tangent",
+          "preset": "相切候选 / Tangency"
+        },
+        {
+          "id": "circle",
+          "preset": "圆与整线 / Circle"
+        },
+        {
+          "id": "tiny",
+          "preset": "微小来源 / Tiny sources"
         }
       ]
     }

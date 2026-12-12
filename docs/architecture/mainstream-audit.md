@@ -103,9 +103,9 @@ P0是下阶段算法修复顺序，本轮不靠修掉少量错误冒充全面补
 | 编号 / Owner | 能力与原入口 | 状态 | 缺口、边界及顺序 |
 | --- | --- | --- | --- |
 | G01 · `rcmg-geometry` | [基本图元距离、投影和线段对](../../crates/rcmg-geometry/src/segment_pair.rs) | 实现存在 | P1 · 线段-线段及有限图元有实际公共核；cga.js全查询组合仍未逐项等价 |
-| G02 · `rcmg-geometry` | [射线、解析曲线和曲面求交](../../crates/rcmg-geometry/src/intersection) | 部分/有缺口 | P1 · 分支/重合/切触、环面与尺度边界仍需专项；非空接口不证明全覆盖 |
+| G02 · `rcmg-geometry` | [射线、解析曲线和曲面求交](../../crates/rcmg-geometry/src/intersection) | 部分/有缺口 | P1 · 分支/重合/切触、环面与尺度边界仍需专项；非空接口不证明全覆盖 原两点定义的线段/射线/整线关系已进入原Release候选：复用同次精确参数和存储投影，连续重合/无界边界不当空集；本片验收与公开发行尚未完成，不改原状态分类。 |
 | G03 · `rcmg-geometry` | [2D/3D凸包构造](../../crates/rcmg-geometry/src/lib.rs) | 未定位公共实现 | P1 · 未定位RCMG通用构造API；控制凸包界及宿主ConvexHull形状不能算构造器 |
-| G04 · `rcmg-curve` | [原十族参数曲线原生f32/f64](../../crates/rcmg-curve/src/parametric/definition.rs) | 实现存在 | P1 · 同一ParametricCurve十族原生f32/f64求值/Jet、切分/截取、采样及可编辑Bezier偏移已有有限合同；支持原生域、完整区间同一性/XY退化、NURBS向外界和有界平面搜索。解析XY保型偏移公开4a9e434，原二维pair检查报告公开98684aa已有限签收。原XY self改共同Result/Report，复用同一精化，保原生双参数和SelfIntersectionCoverage；只在原XY单射证书成立时完整空结果，本片本地2802项不重复通过、64项原有未执行，公开另验。旧隐式线/宿主无界代数、完整自交/全域根数或材料证书、完整f64 CAD作者、全族精度和生产峰值/长尾仍开放。源码存在或这些演示不等于整族成熟。 |
+| G04 · `rcmg-curve` | [原十族参数曲线原生f32/f64](../../crates/rcmg-curve/src/parametric/definition.rs) | 实现存在 | P1 · 同一ParametricCurve十族原生f32/f64求值/Jet、切分/截取、采样及可编辑Bezier偏移已有有限合同；支持原生域、完整区间同一性/XY退化、NURBS向外界和有界平面搜索。解析XY保型偏移公开4a9e434，原二维pair检查报告公开98684aa已有限签收。原XY self改共同Result/Report，复用同一精化，保原生双参数和SelfIntersectionCoverage；只在原XY单射证书成立时完整空结果，本片本地2802项不重复通过、64项原有未执行，公开另验。隐式线/宿主无界代数正在原Release节点迁移：Geometry域证据、N=1Curve报告与两独立演示已为候选，固定源完整验证尚未签收；完整自交/全域根数或材料证书、完整f64 CAD作者、全族精度和生产峰值/长尾仍开放。源码存在或这些演示不等于整族成熟。 |
 | G05 · `rcmg-curve` | [十族公共Curve AD与借用状态投影](../../crates/rcmg-curve/src/operations/curve.rs) | 部分/有缺口 | P1 · 局部样条共享已验；其余私有Bezier/Jet/积分仍在，公共Curve仍FloatScalar约束 |
 | G06 · `rcmg-surface` | [NURBS/解析曲面与微分](../../crates/rcmg-surface/src/nurbs_differential) | 实现存在 | P1 · 已有原生域/Jet/曲率；参数曲面曲率不等于离散网格曲率场 |
 | G07 · `rcmg-surface` | [全局曲线/曲面求交与逆投影](../../crates/rcmg-surface/src/intersection) | 部分/有缺口 | P1 · 局部追踪及有限搜索存在；全分支发现/周期接缝/重合域未整体认证 曲线平面旧同侧漏根和预算静默丢失已在原Curve Owner修正，按一/二原生域复用同一报告，法向尺度不改距离。新搜索/五情形demo公开68b3355f三CI及2060在线文件验收通过；不是根数/重根/重合拓扑认证，曲面全分支和旧二维候选仍开放。 |

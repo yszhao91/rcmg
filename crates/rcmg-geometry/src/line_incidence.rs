@@ -1,14 +1,19 @@
-//! 两条有限f32线段的真实相交与参数包围；候选搜索、身份和容差焊接不属于本核。
+//! 原f32两点定义的线性集合关系与参数包围；搜索、身份和容差焊接不属于本核。
 use crate::{PredicateSign, orient2d_sign};
 use rcmg_scalar::Interval64;
+mod domains;
 mod evidence;
+pub use domains::{LineParameterDomain, certify_line_incidence_domains_f32};
 mod exact_parameter;
 pub use evidence::{
-    CertifiedLineIntersection, LineIncidenceExact, certify_line_incidence_exact_f32,
+    CertifiedLineIntersection, LineIncidenceExact, RoundedLineIntersection,
+    certify_line_incidence_exact_f32,
 };
 mod linear64;
 mod overlap;
 mod parameter;
+mod point_projection;
+pub use point_projection::project_point_parameter_f32;
 mod spatial;
 pub use exact_parameter::{ExactLineParameter, exact_line_parameters_f32};
 pub use linear64::{SegmentIntersection2, intersect_segments_2d};
@@ -31,7 +36,7 @@ pub enum LineIncidenceError {
 /// 单个真实交点的参数与坐标区间；不认证任何给定f32存储点的误差。
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct CertifiedLinePoint {
-    /// 按输入线段顺序的局部`[0,1]`参数包围。
+    /// 按原输入两点顺序的局部参数包围；线段在`[0,1]`，射线/整线可超出该域。
     pub parameters: [Interval64; 2],
     /// 同一个数学交点的二维包围。
     pub point: [Interval64; 2],
@@ -103,6 +108,18 @@ pub fn certify_line_incidence_f32(
             };
         }
     }
+    let mut hit = support_hit(first, second)?;
+    hit.parameters = [unit(hit.parameters[0])?, unit(hit.parameters[1])?];
+    Ok(LineIncidence::Point(hit))
+}
+
+// 已验证输入及非平行关系后，有限/无界域共用唯一保守交点构造。
+fn support_hit(
+    first: [[f32; 2]; 2],
+    second: [[f32; 2]; 2],
+) -> Result<CertifiedLinePoint, LineIncidenceError> {
+    let [a, b] = first;
+    let [c, d] = second;
     let ab = delta(a, b);
     let cd = delta(c, d);
     let ac = delta(a, c);
@@ -113,15 +130,12 @@ pub fn certify_line_incidence_f32(
     let u = cross(ac, ab)
         .div_outward(denominator)
         .map_err(|_| LineIncidenceError::Uncertain)?;
-    let parameters = [unit(t)?, unit(u)?];
+    let parameters = [t, u];
     let x = eval(first, t);
     let y = eval(second, u);
     let point = [intersect(x[0], y[0])?, intersect(x[1], y[1])?];
     finite(point)?;
-    Ok(LineIncidence::Point(CertifiedLinePoint {
-        parameters,
-        point,
-    }))
+    Ok(CertifiedLinePoint { parameters, point })
 }
 
 fn sign(a: [f32; 2], b: [f32; 2], c: [f32; 2]) -> Result<PredicateSign, LineIncidenceError> {
@@ -166,6 +180,9 @@ fn finite<const N: usize>(values: [Interval64; N]) -> Result<(), LineIncidenceEr
     }
 }
 fn parameter(line: [[f32; 2]; 2], p: [f32; 2]) -> Result<Interval64, LineIncidenceError> {
+    unit(parameter_unbounded(line, p)?)
+}
+fn parameter_unbounded(line: [[f32; 2]; 2], p: [f32; 2]) -> Result<Interval64, LineIncidenceError> {
     if p == line[0] {
         return Ok(scalar(0.));
     }
@@ -173,11 +190,9 @@ fn parameter(line: [[f32; 2]; 2], p: [f32; 2]) -> Result<Interval64, LineInciden
         return Ok(scalar(1.));
     }
     let i = usize::from(line[0][0] == line[1][0]);
-    unit(
-        (scalar(p[i]) - scalar(line[0][i]))
-            .div_outward(scalar(line[1][i]) - scalar(line[0][i]))
-            .map_err(|_| LineIncidenceError::Uncertain)?,
-    )
+    (scalar(p[i]) - scalar(line[0][i]))
+        .div_outward(scalar(line[1][i]) - scalar(line[0][i]))
+        .map_err(|_| LineIncidenceError::Uncertain)
 }
 // 已由调用者认证共线；旧unit关系和新双端证据共用同一闭区间计算。
 fn collinear_bounds(first: [[f32; 2]; 2], second: [[f32; 2]; 2]) -> (usize, f32, f32) {

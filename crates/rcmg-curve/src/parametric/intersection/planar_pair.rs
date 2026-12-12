@@ -8,7 +8,7 @@ use crate::{
     UnresolvedCurveRegion, UnresolvedReason,
 };
 use alloc::{vec, vec::Vec};
-use rcmg_core::XYZ;
+use rcmg_core::{FloatScalar, XYZ};
 mod lines;
 
 impl ParametricCurve {
@@ -29,7 +29,7 @@ impl ParametricCurve {
         let mut seeds = Vec::new();
         let visited_regions;
         if let Some(hits) = analytic::intersections(self, other, tolerance) {
-            seeds.extend(hits.into_iter().map(|h| [h.parameter_a, h.parameter_b]));
+            seeds.extend(hits);
             visited_regions = 1;
         } else {
             visited_regions = (a.len() - 1) * (b.len() - 1);
@@ -92,23 +92,28 @@ pub(super) fn samples(curve: &ParametricCurve) -> Result<Vec<(f32, XYZ<f32>)>, E
 }
 
 /// 借用原表示的XY投影，不复制控制点、不建立第二份曲线数据。
-pub(super) struct Planar<'a>(pub(super) &'a ParametricCurve);
-impl Curve<f32> for Planar<'_> {
-    fn evaluate(&self, t: f32) -> XYZ<f32> {
+pub(super) struct Planar<'a, T = f32>(pub(super) &'a ParametricCurve<T>);
+impl<T: FloatScalar> Curve<T> for Planar<'_, T> {
+    fn evaluate(&self, t: T) -> XYZ<T> {
         xy(self.0.point_at(t))
     }
-    fn derivative(&self, t: f32) -> XYZ<f32> {
+    fn derivative(&self, t: T) -> XYZ<T> {
         xy(self.0.jet(t).first)
     }
-    fn tangent(&self, t: f32) -> XYZ<f32> {
+    fn tangent(&self, t: T) -> XYZ<T> {
         self.derivative(t).normalize()
     }
-    fn parameter_range(&self) -> (f32, f32) {
+    fn conservative_bounds(&self, range: (T, T)) -> Option<(XYZ<f64>, XYZ<f64>)> {
+        self.0
+            .conservative_bounds(range)
+            .map(|(a, b)| (xy(a), xy(b)))
+    }
+    fn parameter_range(&self) -> (T, T) {
         self.0.domain()
     }
 }
-fn xy(p: XYZ<f32>) -> XYZ<f32> {
-    XYZ::new(p.x, p.y, 0.)
+fn xy<T: FloatScalar>(p: XYZ<T>) -> XYZ<T> {
+    XYZ::new(p.x, p.y, T::zero())
 }
 fn finite(p: XYZ<f32>) -> bool {
     [p.x, p.y, p.z].into_iter().all(f32::is_finite)

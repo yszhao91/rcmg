@@ -1,16 +1,16 @@
-//! 常用二维解析曲线对的闭式交点。
+//! 常用二维解析曲线对只产生原双参数种子；最终点/接触分类由共同精化核负责。
 
 use alloc::{vec, vec::Vec};
 use rcmg_core::XYZ;
 
-use super::{CurveIntersection, ParametricCurve};
+use super::ParametricCurve;
 
 /// Some只表示该曲线组合有解析候选公式，不证明数值域或覆盖完整。
 pub(super) fn intersections(
     first: &ParametricCurve,
     second: &ParametricCurve,
     tolerance: f32,
-) -> Option<Vec<CurveIntersection>> {
+) -> Option<Vec<[f32; 2]>> {
     match (first, second) {
         (ParametricCurve::Line { start, end }, curve) if circle(curve).is_some() => {
             Some(line_circle(*start, *end, curve, tolerance))
@@ -36,7 +36,7 @@ fn line_circle(
     end: XYZ<f32>,
     curve: &ParametricCurve,
     tolerance: f32,
-) -> Vec<CurveIntersection> {
+) -> Vec<[f32; 2]> {
     let (center, radius) = circle(curve).expect("解析分派已确认圆曲线");
     let direction = end - start;
     let relative = start - center;
@@ -51,13 +51,7 @@ fn line_circle(
             }
             let point = start + direction * line_parameter;
             let curve_parameter = accepted_parameter(curve, point, tolerance)?;
-            Some(CurveIntersection {
-                point,
-                parameter_a: line_parameter.clamp(0.0, 1.0),
-                parameter_b: curve_parameter,
-                tangent: (dot2(direction, point - center)).abs()
-                    <= tolerance * direction.length().max(1.0) * radius.max(1.0),
-            })
+            Some([line_parameter.clamp(0.0, 1.0), curve_parameter])
         })
         .collect()
 }
@@ -66,7 +60,7 @@ fn circle_circle(
     first: &ParametricCurve,
     second: &ParametricCurve,
     tolerance: f32,
-) -> Vec<CurveIntersection> {
+) -> Vec<[f32; 2]> {
     let (a, radius_a) = circle(first).expect("解析分派已确认第一条圆曲线");
     let (b, radius_b) = circle(second).expect("解析分派已确认第二条圆曲线");
     let delta = b - a;
@@ -89,12 +83,10 @@ fn circle_circle(
         .filter_map(|index| {
             let sign = if index == 0 { 1.0 } else { -1.0 };
             let point = base + normal * (height * sign);
-            Some(CurveIntersection {
-                point,
-                parameter_a: accepted_parameter(first, point, tolerance)?,
-                parameter_b: accepted_parameter(second, point, tolerance)?,
-                tangent: height <= tolerance,
-            })
+            Some([
+                accepted_parameter(first, point, tolerance)?,
+                accepted_parameter(second, point, tolerance)?,
+            ])
         })
         .collect()
 }
@@ -104,7 +96,7 @@ fn line_ellipse(
     end: XYZ<f32>,
     curve: &ParametricCurve,
     tolerance: f32,
-) -> Vec<CurveIntersection> {
+) -> Vec<[f32; 2]> {
     let (center, axis_u, axis_v) = ellipse(curve).expect("解析分派已确认椭圆曲线");
     let determinant = axis_u.x * axis_v.y - axis_u.y * axis_v.x;
     if determinant.abs() <= tolerance * tolerance {
@@ -131,12 +123,10 @@ fn line_ellipse(
                 return None;
             }
             let point = start + world_direction * line_parameter;
-            Some(CurveIntersection {
-                point,
-                parameter_a: line_parameter.clamp(0.0, 1.0),
-                parameter_b: accepted_parameter(curve, point, tolerance)?,
-                tangent: (b * b - 4.0 * a * c).abs() <= tolerance * tolerance * 16.0,
-            })
+            Some([
+                line_parameter.clamp(0.0, 1.0),
+                accepted_parameter(curve, point, tolerance)?,
+            ])
         })
         .collect()
 }
@@ -208,15 +198,8 @@ fn roots(a: f32, b: f32, c: f32, tolerance: f32) -> Vec<f32> {
     vec![(-b - root) / (2.0 * a), (-b + root) / (2.0 * a)]
 }
 
-fn swapped(values: Vec<CurveIntersection>) -> Vec<CurveIntersection> {
-    values
-        .into_iter()
-        .map(|value| CurveIntersection {
-            parameter_a: value.parameter_b,
-            parameter_b: value.parameter_a,
-            ..value
-        })
-        .collect()
+fn swapped(values: Vec<[f32; 2]>) -> Vec<[f32; 2]> {
+    values.into_iter().map(|[a, b]| [b, a]).collect()
 }
 
 fn in_unit_domain(value: f32, tolerance: f32, length: f32) -> bool {

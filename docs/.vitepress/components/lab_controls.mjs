@@ -33,6 +33,17 @@ export function inputControls(experiment, input) {
   const lengthId=experiment.entry?.runtime?.case_id||experiment.id;
   if(lengthId==='constraint-curve-length')return [number('initial_length_m','初始长度 m / Initial',.01,16,.01),number('target_length_m','目标长度 m / Target',.01,16,.01),{key:'fixed_source',label:'固定原曲线 / Fixed source',type:'checkbox'},select('method','求解方法 / Solver',['auto','lm','dogleg','gauss-newton','newton','gradient']),number('iterations','迭代预算 / Iterations',1,400,1)];
   const id = experiment.entry?.runtime?.case_id || experiment.id;
+  if(id==='linear-domains')return [
+    select('first_domain','蓝色来源',['segment','ray','infinite']),select('second_domain','灰色来源',['segment','ray','infinite']),
+    number('angle_degrees','灰线方向 °',0,180,1),number('origin_x_ratio','灰线原点 X',-2,2,.05),number('origin_y_ratio','灰线原点 Y',-2,2,.05),
+    {...number('scale_exponent','尺寸10^指数 m',-12,12,1),advanced:true},
+    {...number('tolerance_ratio','容差 ÷ scale',1e-8,.001,1e-6),advanced:true}];
+  if(id==='curve-linear-query')return [
+    select('domain','查询线域',['segment','ray','infinite']),number('line_height_ratio','直线高度',-1,2,.05),
+    number('origin_x_ratio','直线原点 X',-2,2,.05),select('family','曲线类型',['bezier','circle']),
+    {...number('scale_exponent','尺寸10^指数 m',-12,12,1),advanced:true},
+    {...number('tolerance_ratio','容差 ÷ scale',1e-8,.001,1e-6),advanced:true},
+    {...number('segments','只影响绘图',32,256,1),advanced:true}];
   if(id==='planar-self-query')return [
     number('end_x_ratio','末端位置X / End X',0,22,.1),number('return_x_ratio','回折控点X / Return X',-3,15,.1),
     {key:'show_controls',label:'显示控制线 / Control polygon',type:'checkbox'},

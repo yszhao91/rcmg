@@ -1,5 +1,7 @@
 // 只拆读输入/原核回执并平移缩放显示坐标；不在 JS 重新计算任何算法结果。
 export const spatialCases = new Set(['segments', 'transform', 'bezier', 'bvh']);
+// 这些页面已由原回执显式提供点标记；显示窗口端点不能伪装成算法边界。
+const explicitPointCases=new Set(['cubic-offset-fit','linear-domains','curve-linear-query']);
 const blue = '#285ed0', green = '#148563', pink = '#bd3657';
 function chunks(values, width) {
   return Array.from({ length: values.length / width }, (_, i) => values.slice(i * width, i * width + 3));
@@ -7,9 +9,14 @@ function chunks(values, width) {
 export function spatialData(id, input, output, viewFrame) {
   if (output?.scene) {
     const lines = [...(output.overlay_scene?.lines || []).map(line => ({...line,color:'#b5bdcc',dots:false})),
-      ...output.scene.lines.map(line => ({ ...line, dots: !!line.points_only || output.summary?.demo!=='cubic-offset-fit' && output.scene.triangles.length === 0 && line.points.length < 16 }))];
+      ...output.scene.lines.map(line => ({ ...line, dots: !!line.points_only || !explicitPointCases.has(output.summary?.demo) && output.scene.triangles.length === 0 && line.points.length < 16 }))];
     const triangles = output.scene.triangles;
-    const labels = output.scene.labels || [];
+    const sourceLabels = output.scene.labels || [];
+    if(sourceLabels.some(label=>typeof label.text!=='string' || label.text.length>80))throw new Error('Invalid display label');
+    // 两个近邻交点仅显示曲线参数，完整双参数仍保留在原回执；文字不遮住交点。
+    const labels = output.summary?.demo==='curve-linear-query'
+      ? sourceLabels.filter(label=>label.text!=='t=0').map(label=>({...label,text:label.text.replace(/^curve (\S+) \/ line \S+$/,'t=$1')}))
+      : sourceLabels;
     // 各步骤共用整个原回执的包围范围，不能逐步自动缩放而掩盖真实变化。
     const reference = (output.frames || []).flatMap(frame => [
       ...frame.scene.lines.flatMap(line => line.points), ...frame.scene.triangles.flat(),

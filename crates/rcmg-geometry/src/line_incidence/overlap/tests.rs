@@ -31,7 +31,7 @@ fn partial_overlap_retains_both_events_and_each_direction_native_parameters() {
             b.reverse();
         }
         let value = overlap(a, b);
-        for (at, end) in value.ends().iter().enumerate() {
+        for (at, end) in value.ends().unwrap().iter().enumerate() {
             assert_eq!(end.round_point().unwrap(), [points[at], 0.]);
             for (side, &parameter) in parameters[at].iter().enumerate() {
                 assert_eq!(end.round_parameter(side, [0., 1.]).unwrap(), parameter);
@@ -61,7 +61,7 @@ fn partial_overlap_retains_both_events_and_each_direction_native_parameters() {
             );
             assert_eq!([bounds[1].lower(), bounds[1].upper()], [0.; 2]);
         }
-        let [first, last] = value.into_ends().map(|end| end.into_parameters());
+        let [first, last] = value.into_ends().unwrap().map(|end| end.into_parameters());
         assert_eq!(first[0].compare(&last[0]), Ordering::Less);
         assert_eq!(
             first[1].compare(&last[1]),
@@ -82,7 +82,7 @@ fn containment_uses_original_endpoints_and_reuses_exact_nondyadic_comparison() {
         .into_iter()
         .enumerate()
     {
-        let end = &value.ends()[at];
+        let end = &value.ends().unwrap()[at];
         assert_eq!(end.round_point().unwrap(), [coordinate, 0.]);
         assert_eq!(
             end.round_parameter(0, [0., 1.]).unwrap().to_bits(),
@@ -100,7 +100,7 @@ fn containment_uses_original_endpoints_and_reuses_exact_nondyadic_comparison() {
     else {
         panic!()
     };
-    let [first, last] = value.into_ends().map(|end| end.into_parameters());
+    let [first, last] = value.into_ends().unwrap().map(|end| end.into_parameters());
     assert_eq!(
         first[0].compare(&point.into_parameters()[0]),
         Ordering::Equal
@@ -115,17 +115,17 @@ fn identical_and_vertical_negative_axis_are_ordered_by_first_local_domain() {
     let a = [[-3., 2.], [5., 2.]];
     for b in [a, [a[1], a[0]]] {
         let value = overlap(a, b);
-        assert_eq!(value.ends()[0].round_point().unwrap(), a[0]);
-        assert_eq!(value.ends()[1].round_point().unwrap(), a[1]);
+        assert_eq!(value.ends().unwrap()[0].round_point().unwrap(), a[0]);
+        assert_eq!(value.ends().unwrap()[1].round_point().unwrap(), a[1]);
         assert_eq!(
-            value.ends()[0]
+            value.ends().unwrap()[0]
                 .round_parameter(0, [-0., 7.])
                 .unwrap()
                 .to_bits(),
             (-0_f32).to_bits()
         );
         assert_eq!(
-            value.ends()[1]
+            value.ends().unwrap()[1]
                 .round_parameter(0, [7., -0.])
                 .unwrap()
                 .to_bits(),
@@ -134,13 +134,17 @@ fn identical_and_vertical_negative_axis_are_ordered_by_first_local_domain() {
     }
     let value = overlap([[2., 4.], [2., -4.]], [[2., -2.], [2., 2.]]);
     for (at, (y, first, second)) in [(2., 0.25, 1.), (-2., 0.75, 0.)].into_iter().enumerate() {
-        assert_eq!(value.ends()[at].round_point().unwrap(), [2., y]);
+        assert_eq!(value.ends().unwrap()[at].round_point().unwrap(), [2., y]);
         assert_eq!(
-            value.ends()[at].round_parameter(0, [0., 1.]).unwrap(),
+            value.ends().unwrap()[at]
+                .round_parameter(0, [0., 1.])
+                .unwrap(),
             first
         );
         assert_eq!(
-            value.ends()[at].round_parameter(1, [0., 1.]).unwrap(),
+            value.ends().unwrap()[at]
+                .round_parameter(1, [0., 1.])
+                .unwrap(),
             second
         );
     }
@@ -150,9 +154,15 @@ fn identical_and_vertical_negative_axis_are_ordered_by_first_local_domain() {
 fn subnormal_points_and_midpoint_rounds_keep_existing_scalar_contracts() {
     let tiny = f32::from_bits(1);
     let value = overlap([[0., 0.], [tiny * 4., 0.]], [[tiny, 0.], [tiny * 2., 0.]]);
-    assert_eq!(value.ends()[0].round_point().unwrap()[0].to_bits(), 1);
-    assert_eq!(value.ends()[1].round_point().unwrap()[0].to_bits(), 2);
-    let end = &value.ends()[1]; // 第一侧alpha=1/2，不是整线唯一交点。
+    assert_eq!(
+        value.ends().unwrap()[0].round_point().unwrap()[0].to_bits(),
+        1
+    );
+    assert_eq!(
+        value.ends().unwrap()[1].round_point().unwrap()[0].to_bits(),
+        2
+    );
+    let end = &value.ends().unwrap()[1]; // 第一侧alpha=1/2，不是整线唯一交点。
     for (range, bits) in [
         ([0., tiny], 0),
         ([-tiny, 0.], 0x80000000),
@@ -177,7 +187,7 @@ fn subnormal_points_and_midpoint_rounds_keep_existing_scalar_contracts() {
     // 真值MAX*2^-149非零；原非相邻宽区间仍拒绝，不因Overlap放松资格。
     let broad = overlap([[-1., 0.], [1., 0.]], [[tiny, 0.], [2., 0.]]);
     assert_eq!(
-        broad.ends()[0].round_parameter(0, [-f32::MAX, f32::MAX]),
+        broad.ends().unwrap()[0].round_parameter(0, [-f32::MAX, f32::MAX]),
         Err(LineIncidenceError::Uncertain)
     );
 }

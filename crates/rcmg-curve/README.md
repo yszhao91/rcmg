@@ -249,4 +249,21 @@ Xor只作原图元/身份转换及原圆弧“正值向外”的命令符号适�
 只在XY单射证据成立时签完整空结果，不把Z单调或采样无交冒充证明。默认Topo策略也保未知。
 独立[自交示例](https://yszhao91.github.io/rcmg/examples/showcase-planar-self-query.html)展示回折、单调、
 空候选、不同Z、微小尺度与首尾闭合，可编辑控制点、尺度、方向与种子。
-本片已本地有限签收；公开固定源/CI/Pages另验，隐式线仍待收口。
+自交已在公开527bef9有限签收；下述隐式线本地节点单独验收，不复用旧CI作为新实现证据。
+
+
+## 隐式线与无界域 / Implicit lines and unbounded domains
+
+`intersections_with_line`现返回`Result<CurveIntersectionReport<f32,1>, _>`，原曲线域
+是唯一有限轴；查询线域直接使用Geometry的`LineParameterDomain`（Segment/Ray/Infinite）。
+输入是原两点的Line，不提前在f32作差。精确线性关系及舍入误差检查归Geometry，
+原二维pair和本入口共用结果投影；删除旧`CurveIntersection`重复公共结果。
+完整连续重叠可有无界边界，不能用空点集或伪造[0,1]表达。非线性候选复用原曲线—
+平面搜索，原生参数/周期身份保留，完整曲线未知区间不因未命中而删除。
+本节点本地通过，公开固定源另验；不是全根认证、完整CAD或正式Release。
+
+*Implicit-line queries now use the checked shared report and Geometry-owned native
+linear domains. Exact linear sets preserve unbounded overlap. Nonlinear candidates
+retain unresolved native coverage, rather than treating an empty candidate list as
+proof of separation. The original finite-pair path shares the same checked projection.
+The duplicate public `CurveIntersection` result has been removed.*

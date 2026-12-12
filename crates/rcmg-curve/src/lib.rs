@@ -49,8 +49,8 @@ pub mod offset;
 pub mod operations;
 pub mod parametric;
 pub use parametric::{
-    ClosedCurveSegment, CubicOffsetOptions, CurveEditError, CurveIntersection,
-    CurveOffsetApproximation, LineParameterDomain, ParametricCurve,
+    ClosedCurveSegment, CubicOffsetOptions, CurveEditError, CurveOffsetApproximation,
+    ParametricCurve,
 };
 pub mod polyline;
 pub mod profile;

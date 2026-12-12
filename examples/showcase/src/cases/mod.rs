@@ -21,6 +21,7 @@ mod geometry;
 mod gjk_proximity;
 mod inner_boundary;
 mod interval_midpoint;
+mod linear_queries;
 mod low_discrepancy;
 mod modeling;
 mod native_domain;

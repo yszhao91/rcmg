@@ -219,7 +219,7 @@ where
         LineIncidenceExact::Disjoint => Ok(ExactPair::Disjoint),
         LineIncidenceExact::Point(evidence) => point(evidence, false).map(ExactPair::Point),
         LineIncidenceExact::Overlap(overlap) => {
-            let [first, second] = overlap.into_ends();
+            let [first, second] = overlap.into_ends().map_err(|_| ())?;
             Ok(ExactPair::Overlap([
                 point(first, true)?,
                 point(second, true)?,

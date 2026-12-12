@@ -7,12 +7,32 @@ export async function checkExampleMenu({page,url,run,returned,output,catalog,dir
   const requested=[];const track=r=>{if(r.url().endsWith('.wasm'))requested.push(r.url());};page.on('request',track);
   await page.goto(url);const menu=page.locator('[data-example-sidebar]');
   await menu.getByRole('searchbox').waitFor();await page.waitForFunction(()=>!document.querySelector('[data-example-sidebar] input').disabled);
-  assert.equal(await menu.locator('[data-example-menu-entry]').count(),catalog.examples.length);
+  const initialEntries=await menu.locator('[data-example-menu-entry]').count();
+  assert.equal(initialEntries,0,'折叠分类不应预先生成全部入口DOM');
+  assert.equal(await menu.locator('.example-menu-variant').count(),0);
   await page.waitForTimeout(150);assert.equal(requested.length,0,'主页分类菜单不得加载示例WASM');
+  // 按真实键盘展开分类和条目后核验全覆盖；不能以删掉目录或链接节省体积。
+  const groups=menu.locator('details.example-menu-group');
+  for(let i=0;i<await groups.count();i++){
+   const group=groups.nth(i);await group.locator(':scope > summary').press('Space');
+   await group.locator('[data-example-menu-entry]').first().waitFor({state:'attached'});
+  }
+  assert.equal(await menu.locator('[data-example-menu-entry]').count(),catalog.examples.length);
+  const entries=menu.locator('details.example-menu-entry');
+  for(let i=0;i<await entries.count();i++){
+   const entry=entries.nth(i);await entry.locator(':scope > summary').press('Space');
+   await entry.locator('.example-menu-variant').first().waitFor({state:'attached'});
+  }
   const paths=catalog.examples.flatMap(e=>[examplePath(e),...scenarios(e).map(s=>examplePath(e,s))]);
   const actual=await menu.locator('a[href]').evaluateAll(links=>links.map(a=>new URL(a.href).pathname));
   for(const path of paths){assert.ok(actual.includes('/rcmg'+path),path);assert.ok((await stat(resolve(directory,path.slice(1)))).isFile(),path);}
-  item.entries=catalog.examples.length;item.routes=paths.length;item.homepage_wasm_requests=0;
+  assert.equal(requested.length,0,'展开目录也不得运行示例WASM');
+  for(let i=0;i<await entries.count();i++)await entries.nth(i).locator(':scope > summary').press('Space');
+  await page.waitForFunction(()=>document.querySelectorAll('[data-example-sidebar] .example-menu-variant').length===0);
+  for(let i=0;i<await groups.count();i++)await groups.nth(i).locator(':scope > summary').press('Space');
+  await page.waitForFunction(()=>document.querySelectorAll('[data-example-menu-entry]').length===0);
+  await menu.getByRole('searchbox').focus();
+  item.entries=catalog.examples.length;item.routes=paths.length;item.homepage_wasm_requests=0;item.initial_entries=initialEntries;item.keyboard_expand_collapse_preserves_all_links=true;
   await page.screenshot({path:resolve(output,'homepage-categories.png'),fullPage:true});
   await menu.getByRole('searchbox').fill('圆柱');
   const entry=catalog.examples.find(e=>e.runtime?.case_id==='boolean-exact-cylinder'),variant=scenarios(entry)[0];
