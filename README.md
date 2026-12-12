@@ -8,7 +8,7 @@ RCMG 是以 Rust 实现的通用数学与几何内核：同时提供**数据结�
 
 **快速接入：** [Rust / Cargo](#rust-快速接入) · [npm / Node / 浏览器 TypeScript](#npm)
 
-> **当前处于首个正式 Release 收口阶段。** GitHub 源码和交互式 Pages 已公开；crates.io 尚未发布。npm 正式版本 `@xort/rcmg@0.1.0` 已发布并完成注册站安装、JS/TS调用和同制品核验，提供七个显式 JS/TS 接口，不能代表最新 Rust 能力已全部进入 npm。
+> **RCMG 0.1.0 的交付范围。** GitHub源码和交互式Pages已公开；Rust crate与npm为独立渠道，实际可用版本分别查看[crates.io版本记录](https://crates.io/crates/rcmg/versions)和[npm](https://www.npmjs.com/package/@xort/rcmg)。npm 正式版本 `@xort/rcmg@0.1.0` 已发布并完成注册站安装、JS/TS调用和同制品核验，提供七个显式 JS/TS 接口，不能代表最新 Rust 能力已全部进入 npm。
 
 ## 先看效果
 
@@ -52,18 +52,20 @@ RCMG 是以 Rust 实现的通用数学与几何内核：同时提供**数据结�
 
 ## Rust 快速接入
 
-需要 **Rust 1.94+**。crates.io 发布前使用公开 Git 源；以下固定到已验收的完整提交：
+需要 **Rust 1.94+**。以下为本版本的crates.io依赖声明。首次注册按依赖分批进行，安装前需确认注册站已存在该版本；固定源码接入方式另列于下方：
 
 ```toml
 [dependencies]
-rcmg = { git = "https://github.com/yszhao91/rcmg", rev = "61d147a5aea04ffb85b80c0ea11a7b7a154cc94a", default-features = false, features = ["algorithm"] }
+rcmg = { version = "=0.1.0", default-features = false, features = ["algorithm"] }
 ```
 
 也可在自己的 Cargo 项目中直接运行：
 
 ```sh
-cargo add rcmg --git https://github.com/yszhao91/rcmg --rev 61d147a5aea04ffb85b80c0ea11a7b7a154cc94a --no-default-features --features algorithm
+cargo add rcmg@0.1.0 --no-default-features --features algorithm
 ```
+
+需要固定Git源码时，可将依赖替换为 `rcmg = { git = "https://github.com/yszhao91/rcmg", rev = "61d147a5aea04ffb85b80c0ea11a7b7a154cc94a", default-features = false, features = ["algorithm"] }`。共享RCMG类型应统一来源/提交；注册包和Git包具有不同类型身份。
 
 将下面完整程序放入 `src/main.rs`，执行 `cargo run`。它计算两条平行线段的最近点与平方距离区间：
 
@@ -147,7 +149,7 @@ Vite 的 TS 项目须包含 `vite/client` 类型。包内已有 `.d.ts`，不需
 - 平面材料布尔、轮廓偏移与采样曲线偏移是不同合同；采样弦差不是任意曲线的连续精度证书。
 - 严格 PSLG 输入须预先分割为不交叉原子约束。候选查询不是精确命中；拒绝、未知、未收敛和空结果不能混为成功。
 - 旧点列平移接口已退役；材料域偏移、曲线偏移与实体偏移须按各自输入域使用。CUDA/CANN 未实现后端明确拒绝，不返回假成功；GPU 接口存在不代表已验加速。
-- 指定原生 f64/Curve/AD 合同已有界验收；BRep 作者仍为 f32，非线性完备证书、一般曲面关系及全部算法的生产规模仍有缺口。八孔与Curve性能只适用于已记录的机器、优化配置和语料，Cargo注册及最终Release仍待完成，详见[审计与实施顺序](docs/architecture/mainstream-audit.md)。
+- 指定原生 f64/Curve/AD 合同已有界验收；BRep 作者仍为 f32，非线性完备证书、一般曲面关系及全部算法的生产规模仍有缺口。八孔与Curve性能只适用于已记录的机器、优化配置和语料，包的实际可用性、消费者运行证据与发行标签分别核对，不能用一个渠道的成功代替另一渠道，详见[审计与实施顺序](docs/architecture/mainstream-audit.md)。
 
 [变更与 API 迁移](docs/CHANGELOG.md)记录当前变更。GitHub 推送、CI、Pages、Cargo 归档验证和注册发布分别验收；`preview` 不是正式 Release，打包成功也不是 crates.io 安装成功。
 

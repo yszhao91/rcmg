@@ -8,7 +8,7 @@ RCMG is a reusable Rust mathematics and geometry kernel, combining **data struct
 
 **Quick start:** [Rust / Cargo](#rust-quick-start) · [npm / Node / browser TypeScript](#npm)
 
-> **The first non-preview Release is being prepared.** Source and interactive Pages are public; crates.io packages have not been uploaded. The non-preview npm package `@xort/rcmg@0.1.0` is published: registry installation, identical-artifact verification and JS/TS execution passed. It exposes seven explicit JS/TS APIs. It does not include bindings for every capability in the latest Rust source.
+> **RCMG 0.1.0 delivery scope.** Source and interactive Pages are public. Rust crates and npm are separate channels; consult their [crates.io versions](https://crates.io/crates/rcmg/versions) and [npm record](https://www.npmjs.com/package/@xort/rcmg) for availability. The non-preview npm package `@xort/rcmg@0.1.0` is published: registry installation, identical-artifact verification and JS/TS execution passed. It exposes seven explicit JS/TS APIs. It does not include bindings for every capability in the latest Rust source.
 
 ## See the algorithms
 
@@ -52,18 +52,20 @@ The root `rcmg` assembles these crates through features; consumers may depend di
 
 ## Rust quick start
 
-Requires **Rust 1.94+**. Until crates.io publication, use the public Git source. This example pins a complete validated revision:
+Requires **Rust 1.94+**. This is the crates.io declaration for this version. First-time registration proceeds in dependency order; the package version must be present on crates.io before installing. A fixed-source alternative follows below:
 
 ```toml
 [dependencies]
-rcmg = { git = "https://github.com/yszhao91/rcmg", rev = "61d147a5aea04ffb85b80c0ea11a7b7a154cc94a", default-features = false, features = ["algorithm"] }
+rcmg = { version = "=0.1.0", default-features = false, features = ["algorithm"] }
 ```
 
 Alternatively, run this inside your Cargo project:
 
 ```sh
-cargo add rcmg --git https://github.com/yszhao91/rcmg --rev 61d147a5aea04ffb85b80c0ea11a7b7a154cc94a --no-default-features --features algorithm
+cargo add rcmg@0.1.0 --no-default-features --features algorithm
 ```
+
+For a fixed Git source, replace the dependency with `rcmg = { git = "https://github.com/yszhao91/rcmg", rev = "61d147a5aea04ffb85b80c0ea11a7b7a154cc94a", default-features = false, features = ["algorithm"] }`. Use one consistent source/revision for shared RCMG types; a registry package and a Git package have distinct identities.
 
 Save this complete program as `src/main.rs` and run `cargo run`. It finds closest points and a squared-distance interval for two parallel segments:
 
@@ -147,7 +149,7 @@ Arrays incur copies across the WASM boundary. Budgets usually count work items o
 - Material Boolean, contour offset and sampled curve offset have different contracts. Sampled deviation is not a continuous certificate for arbitrary curves.
 - Strict PSLGs require noncrossing atomic constraints prepared by the caller. Candidates are not exact hits; rejection, unknown, nonconvergence and empty results are distinct states.
 - The legacy point-translation offset entry is retired. Material, curve and solid offsets have distinct input contracts. Unimplemented CUDA/CANN backends explicitly reject operations rather than acknowledging fake success; GPU interfaces do not certify acceleration.
-- The specified native f64/Curve/AD contracts have bounded acceptance. BRep authors still use f32; complete nonlinear certificates, general surface relationships and production-scale acceptance for every algorithm remain open. Eight-hole and Curve timings apply only to the recorded CPU, optimization settings and corpus. Cargo publication and the final Release are still pending. See the [audit and implementation order](docs/architecture/mainstream-audit.md).
+- The specified native f64/Curve/AD contracts have bounded acceptance. BRep authors still use f32; complete nonlinear certificates, general surface relationships and production-scale acceptance for every algorithm remain open. Eight-hole and Curve timings apply only to the recorded CPU, optimization settings and corpus. Package availability, executable consumer evidence and release tags are separate checks; consult the corresponding channel records. See the [audit and implementation order](docs/architecture/mainstream-audit.md).
 
 [Changes and API migrations](docs/CHANGELOG.md) track current work. GitHub, CI, Pages, Cargo archive verification and registry publication have separate acceptance checks. A preview is not a non-preview Release; successful packaging is not installation from crates.io.
 
