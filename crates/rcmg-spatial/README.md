@@ -12,7 +12,9 @@ use rcmg_spatial::BVH;
 use rcmg_core::XYZ;
 let bounds = AABB::try_from_min_max(XYZ::new(0.0, 0.0, 0.0), XYZ::new(1.0, 1.0, 1.0))?;
 let mut index = BVH::try_build_with_options(&[bounds], Default::default(), 1)?;
-assert_eq!(index.query_aabb_intersections(&bounds)?, vec![0]);
+let hits = index.query_aabb_intersections(&bounds)
+    .map_err(|error| format!("{error:?}"))?;
+assert_eq!(hits, vec![0]);
 index.refit_checked(&[bounds])?;
 # Ok::<(), Box<dyn std::error::Error>>(())
 ```

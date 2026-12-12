@@ -1,7 +1,7 @@
 {
   "source_state": "committed",
-  "source_commit": "bedbf95b0efa7beff2a2ddad9bc2cd39a32b1231",
-  "base_commit": "bedbf95b0efa7beff2a2ddad9bc2cd39a32b1231",
+  "source_commit": "3a968e4176662c2c2d5057792109447336250ed6",
+  "base_commit": "3a968e4176662c2c2d5057792109447336250ed6",
   "recipe": {
     "inputs": [
       {
@@ -197,7 +197,7 @@
       {
         "path": "scripts/oss_release/documentation.py",
         "kind": "generator",
-        "sha256": "c368e4dcc50e0698eade0c11338ebaa6d64ad2b4fa6fb59e2793f9062b83d575"
+        "sha256": "75a9afb8f618b15024bd6985b4a298663b624611b5e0937e022ac360ececb288"
       },
       {
         "path": "scripts/oss_release/export.py",
@@ -371,7 +371,7 @@
       "dependency_revisions": {},
       "distribution": "crates-io"
     },
-    "sha256": "3ea323f1b215ab15324ecc3e9de51be44dc92027ca44a5a62241308a5e8a5ad9"
+    "sha256": "3af47d1382ebc75dedb4a499b530f633ab5656791270d9eef346310b079547d0"
   },
   "repository": "rcmg",
   "mode": "release",
@@ -407,7 +407,7 @@
     "rcmg-topo",
     "rcmg-traits"
   ],
-  "files": 3456,
+  "files": 3457,
   "resources": [
     {
       "source": "rcmg/crates/rcmg-algo/tests/boolean_material_contract.rs",
@@ -1741,8 +1741,8 @@
     {
       "source": "rcmg/ARCHITECTURE.md",
       "path": "ARCHITECTURE.md",
-      "source_sha256": "cc0f832adcc029ac80795808b90415835190c70b48557d8871f8afae5b49ef32",
-      "sha256": "cc0f832adcc029ac80795808b90415835190c70b48557d8871f8afae5b49ef32",
+      "source_sha256": "25eb3f0471515c88aa835e01d43f1443f241dd2af655010d4f27894de370d44c",
+      "sha256": "25eb3f0471515c88aa835e01d43f1443f241dd2af655010d4f27894de370d44c",
       "transformed": false
     },
     {
@@ -18065,8 +18065,8 @@
     {
       "source": "rcmg/crates/rcmg-spatial/README.md",
       "path": "crates/rcmg-spatial/README.md",
-      "source_sha256": "963a798186db37caf1ec2d8e11b056aab5ddd43d794bcf0b087eaeecf4341592",
-      "sha256": "963a798186db37caf1ec2d8e11b056aab5ddd43d794bcf0b087eaeecf4341592",
+      "source_sha256": "01d67ae38b7c6095131a73cfd445dd026ded4298ec27adfe71f52c880e8b36c9",
+      "sha256": "01d67ae38b7c6095131a73cfd445dd026ded4298ec27adfe71f52c880e8b36c9",
       "transformed": false
     },
     {
@@ -23219,6 +23219,13 @@
       "path": "docs/ARCHITECTURE_GOVERNANCE.md",
       "source_sha256": "c9cad5bbf3be88816a0458afc99152b157776176bf6a51f7f53e64f9ee2b269e",
       "sha256": "c9cad5bbf3be88816a0458afc99152b157776176bf6a51f7f53e64f9ee2b269e",
+      "transformed": false
+    },
+    {
+      "source": "rcmg/docs/CHANGELOG.md",
+      "path": "docs/CHANGELOG.md",
+      "source_sha256": "b92fec1d5fdbaa56892c58a3a226818a88292bbc914dab647cd577b912fccf8c",
+      "sha256": "b92fec1d5fdbaa56892c58a3a226818a88292bbc914dab647cd577b912fccf8c",
       "transformed": false
     },
     {
