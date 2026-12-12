@@ -195,8 +195,8 @@ fn test_can_broadcast() {
             .is_some()
     );
     assert!(
-        !Tensor::zeros(alloc::vec![2, 3])
+        Tensor::zeros(alloc::vec![2, 3])
             .broadcast_to(&[2, 4])
-            .is_some()
+            .is_none()
     );
 }
