@@ -8,7 +8,7 @@ RCMG 的 Rust / WebAssembly 数学与几何绑定，供 Node.js、浏览器和 T
 
 ### 安装与调用方式
 
-已发布的预览版通过 `npm install @PACKAGE@@next` 安装；本地构建使用 `npm install ./实际包文件.tgz`。版本与可用标签以 npm 注册站为准，`PROVENANCE.json` 提供对应源码、编译和许可材料的身份。
+本版本的安装命令为 `npm install @PACKAGE@@@VERSION@`；发布前可用 `npm install ./实际包文件.tgz` 验证同一制品。是否已上传及可用标签以 npm 注册站为准，`PROVENANCE.json` 提供对应源码、编译和许可材料的身份。
 
 Node 的根入口和 `/node` 同步初始化；ESM 重导出同一 CommonJS 实例，不调用浏览器的 `init`：
 
@@ -64,7 +64,7 @@ RCMG provides Rust/WebAssembly mathematics and geometry bindings for Node.js, br
 
 ### Installation and entry points
 
-Install a published preview with `npm install @PACKAGE@@next`, or use `npm install ./actual-package-file.tgz` for a local build. Available versions and tags come from the npm registry. `PROVENANCE.json` identifies the corresponding source, build and license materials.
+Install this version with `npm install @PACKAGE@@@VERSION@`, or validate the same artifact before publication with `npm install ./actual-package-file.tgz`. Availability and tags come from the npm registry. `PROVENANCE.json` identifies the corresponding source, build and license materials.
 
 The Node root and `/node` entries initialize synchronously. ESM re-exports the same CommonJS instance; do not call the browser's `init`:
 

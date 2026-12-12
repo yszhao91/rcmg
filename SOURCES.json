@@ -1,7 +1,7 @@
 {
   "source_state": "committed",
-  "source_commit": "84d2d6de6ca900f90c0e18873ce6c039959118c7",
-  "base_commit": "84d2d6de6ca900f90c0e18873ce6c039959118c7",
+  "source_commit": "95ef98c1b6c1414fd86e0e5d9286fa258802c538",
+  "base_commit": "95ef98c1b6c1414fd86e0e5d9286fa258802c538",
   "recipe": {
     "inputs": [
       {
@@ -42,7 +42,7 @@
       {
         "path": "rcmg/crates/rcmg-calculus/Cargo.toml",
         "kind": "manifest",
-        "sha256": "6bea3b96b7783f3b3c054b286a16f02128d9f6da88ff9fccb74fcbc93b2734d5"
+        "sha256": "999ffb63695351b0dc1eebb425810aaa2bf45a86212c53d2a974fea23e06c433"
       },
       {
         "path": "rcmg/crates/rcmg-collision/Cargo.toml",
@@ -170,6 +170,11 @@
         "sha256": "bcb7d521b03fe7fd216a72fbe24ad4df4e5c7cb9bafea7ed89ee72e04afcbc9c"
       },
       {
+        "path": "scripts/oss_release/browser_support.mjs",
+        "kind": "generator",
+        "sha256": "580c98b93071832ae3da84f778906c7ae995f489d701d51bfa7c925deae77fd1"
+      },
+      {
         "path": "scripts/oss_release/build_space.py",
         "kind": "generator",
         "sha256": "cf73e2a5ee3bf6e4f110463433a221e86ecebee8e27abd0d0064cd11b5339469"
@@ -232,7 +237,7 @@
       {
         "path": "scripts/oss_release/npm_package.py",
         "kind": "generator",
-        "sha256": "fbf455fc77838f49670de3ef5a28edd5afb9c2a40d6b120e286abb2bbcff7a1c"
+        "sha256": "7f566409dc34c39a19e9692f1fe3533b2bfd1f48394faa3af2735fd6ce19bec6"
       },
       {
         "path": "scripts/oss_release/npm_templates/browser.mts",
@@ -242,7 +247,7 @@
       {
         "path": "scripts/oss_release/npm_templates/browser_consumer.check.mjs",
         "kind": "generator",
-        "sha256": "5ee1cdddeed2c571c4a6bb41bd6e76d634fb4c94f23bcb1a499fc89ac66d47be"
+        "sha256": "417ac8e4e6d99f379bdf7176274261457410f2085371a771c4eb8c75c7ce1628"
       },
       {
         "path": "scripts/oss_release/npm_templates/browser_consumer.html",
@@ -272,7 +277,7 @@
       {
         "path": "scripts/oss_release/npm_templates/README.md",
         "kind": "generator",
-        "sha256": "f198cad03a67b730c66f5742de908476102ca111b4fd450327ff504b5e5aa1a0"
+        "sha256": "75b99961cc2c110cbdbc82a019165222c542d60a8828279748e793d6d4ee32ea"
       },
       {
         "path": "scripts/oss_release/npm_templates/verify_package.py",
@@ -282,7 +287,7 @@
       {
         "path": "scripts/oss_release/npm_workflow.py",
         "kind": "generator",
-        "sha256": "3124122870e12ccba44b650398aa9c747f90ed1ff22014d79a7992000fe899b1"
+        "sha256": "a96982b5c489e569d453395a461875933869e39eb2f4399b8dad9b5a3cbd1bb1"
       },
       {
         "path": "scripts/oss_release/package_licenses.py",
@@ -302,7 +307,7 @@
       {
         "path": "scripts/oss_release/publishing.py",
         "kind": "generator",
-        "sha256": "c284c4cff72d1f002a7df1468c79a5bdf787f151f7081153d67df13f901f961c"
+        "sha256": "ea4c8d241d1a0fba04c3402db80c55e352641db282f9ed6b695889673b55c6b8"
       },
       {
         "path": "scripts/oss_release/registry.py",
@@ -364,13 +369,13 @@
       "repository": "rcmg",
       "local_dependencies": false,
       "dependency_revisions": {},
-      "distribution": "git"
+      "distribution": "crates-io"
     },
-    "sha256": "309ebef470a5dda90c8562fe55e0aeb8139ce5a470cf5c9ba7340b170722d87b"
+    "sha256": "3ea323f1b215ab15324ecc3e9de51be44dc92027ca44a5a62241308a5e8a5ad9"
   },
   "repository": "rcmg",
   "mode": "release",
-  "distribution": "git",
+  "distribution": "crates-io",
   "packages": [
     "cadcraft-dxf",
     "rcmg",
@@ -1576,7 +1581,7 @@
       "source": "examples/oss-rcmg-rust/Cargo.toml",
       "path": "examples/oss-rcmg-rust/Cargo.toml",
       "source_sha256": "4f4bf7b7d123a5f4ea510d332e6e37cb22df9cf8cb5869d24c2209035a804c46",
-      "sha256": "3266b10c09b1716d31c455a18481285b7c2447685e00ae71e898d63ea1dce88e",
+      "sha256": "e2f020309851aa93445ccf50e0e9acb0fd3cd8a661199129524bbe62c7cf00c9",
       "transformed": true
     },
     {
@@ -1772,7 +1777,7 @@
       "source": "rcmg/Cargo.toml",
       "path": "Cargo.toml",
       "source_sha256": "6150cc9062ebcb06af3eefa34f04f15a3da1975ce82cb22260af30588694f39c",
-      "sha256": "4bd20ac55aaf9ae3ffb64f5ca3d934962fc093f8598be0d270b825bdcb3d4650",
+      "sha256": "da63191861c6eae4b5678fa1b05816245857102f153e6351855ca63a4370d926",
       "transformed": true
     },
     {
@@ -2430,7 +2435,7 @@
       "source": "rcmg/crates/rcmg-cad/Cargo.toml",
       "path": "crates/rcmg-cad/Cargo.toml",
       "source_sha256": "83c20c7b008048a278f339c79aea32ccea46453e7e2a2d4fa02b128e4d684c7b",
-      "sha256": "c6ba1027db79de48c72f235a4839f8bf48b9f71e08a90e8625dee123f5471ba6",
+      "sha256": "19df28798596d77d4b13eb9dfc1e5a56102af574ead1cd49ad282a07dcc2f801",
       "transformed": true
     },
     {
@@ -11347,8 +11352,8 @@
     {
       "source": "rcmg/crates/rcmg-calculus/Cargo.toml",
       "path": "crates/rcmg-calculus/Cargo.toml",
-      "source_sha256": "6bea3b96b7783f3b3c054b286a16f02128d9f6da88ff9fccb74fcbc93b2734d5",
-      "sha256": "4eaf4d07473bd0adf16e7fe1b3c54446898eddd2ba377e08f93fc46ac0b1fc9a",
+      "source_sha256": "999ffb63695351b0dc1eebb425810aaa2bf45a86212c53d2a974fea23e06c433",
+      "sha256": "2069dae2b3ef7a37875d24c2c24a24eabd0bb85e284e22d0943b704903690c66",
       "transformed": true
     },
     {
@@ -23836,7 +23841,7 @@
       "source": "rcmg/examples/showcase/Cargo.toml",
       "path": "examples/showcase/Cargo.toml",
       "source_sha256": "72a43baa108084879cd999dc569581df7fb6b2d3d9052e76d2c1358d32a85ca7",
-      "sha256": "36a5b723f9416e36a3fee639a51cbadaaaba9fb8302d097f6653b435c27c29b8",
+      "sha256": "f469ed060a509c26fd7eb69ec10622a3c4a47a4d73ed36e843f5c0545a6ab43b",
       "transformed": true
     },
     {
@@ -25698,7 +25703,7 @@
       "source": "vendor/cadcraft-dxf/Cargo.toml",
       "path": "vendor/cadcraft-dxf/Cargo.toml",
       "source_sha256": "b53053b4b254211ae338d6f4a2e22894c88e4323539e5eaedcb6d39f3b2e3d1a",
-      "sha256": "03ecf7ff608be697b201110602a12fcf7c76d116ef4344d541b04f7025240568",
+      "sha256": "13cbfb98d2f25a273be0f17c8091edcee26b4f5f63d0b91afc7dab004880741a",
       "transformed": true
     },
     {
@@ -25790,7 +25795,7 @@
     {
       "source": null,
       "path": "scripts/npm_package.py",
-      "sha256": "fbf455fc77838f49670de3ef5a28edd5afb9c2a40d6b120e286abb2bbcff7a1c",
+      "sha256": "7f566409dc34c39a19e9692f1fe3533b2bfd1f48394faa3af2735fd6ce19bec6",
       "transformed": true
     },
     {
@@ -25807,6 +25812,12 @@
     },
     {
       "source": null,
+      "path": "scripts/browser_support.mjs",
+      "sha256": "580c98b93071832ae3da84f778906c7ae995f489d701d51bfa7c925deae77fd1",
+      "transformed": true
+    },
+    {
+      "source": null,
       "path": "scripts/registry_package_audit.py",
       "sha256": "b9e848d7b3d37ef55c1ae6c36512677d8a6d10ffae524e4109fa8bd50ae96b9b",
       "transformed": true
@@ -25814,7 +25825,7 @@
     {
       "source": null,
       "path": "scripts/npm_templates/README.md",
-      "sha256": "f198cad03a67b730c66f5742de908476102ca111b4fd450327ff504b5e5aa1a0",
+      "sha256": "75b99961cc2c110cbdbc82a019165222c542d60a8828279748e793d6d4ee32ea",
       "transformed": true
     },
     {
@@ -25856,7 +25867,7 @@
     {
       "source": null,
       "path": "scripts/npm_templates/browser_consumer.check.mjs",
-      "sha256": "5ee1cdddeed2c571c4a6bb41bd6e76d634fb4c94f23bcb1a499fc89ac66d47be",
+      "sha256": "417ac8e4e6d99f379bdf7176274261457410f2085371a771c4eb8c75c7ce1628",
       "transformed": true
     },
     {
@@ -25868,7 +25879,7 @@
     {
       "source": null,
       "path": ".github/workflows/npm-prepare.yml",
-      "sha256": "1063bf20fe387e93dccee403d3a682454eb28fa975abe9cb83f0a6ade55659ab",
+      "sha256": "a1d50956238faa7f22ece3a0a7b95acf58053231e77f6c0e0884b773f2e85cd3",
       "transformed": true
     },
     {
@@ -26258,7 +26269,7 @@
     {
       "source": null,
       "path": "EXPORT.md",
-      "sha256": "954996709c4e1ac6857d91aa1b73b79517c36f3d78f60f360057fe7f2860feb2",
+      "sha256": "57ae7860a30312c4094eb87de3040725c7950b4a515aa5ca99ea49a387868056",
       "transformed": true
     }
   ]

@@ -13,6 +13,7 @@ else:
 APIS = ("segmentClosestPair", "triangulatePolygon", "transformPoints4", "sampleBezier3",
         "queryBvh", "isolatePolynomialRoots", "samplePolynomial")
 TEMPLATES = Path(__file__).with_name("npm_templates")
+DEFAULT_VERSION = "0.1.0"
 
 
 def sha(data):
@@ -39,7 +40,7 @@ def entrypoints():
 
 
 def prepare(web: Path, node: Path, legal: Path, output: Path, *, name="@xort/rcmg",
-            version="0.1.0-preview.1", build_note, registry_report: Path,
+            version=DEFAULT_VERSION, build_note, registry_report: Path,
             registry_report_sha256: str, expected_lock_sha256: str, extra_legal=()):
     """可供导出器/CI调用；新目录只写白名单字节，并保留各生成产物独立SHA。"""
     identity(name, version)
@@ -70,7 +71,7 @@ def prepare(web: Path, node: Path, legal: Path, output: Path, *, name="@xort/rcm
         legal, registry_report, registry_report_sha256, expected_lock_sha256, extra_legal)
     payloads.update(legal_payloads)
     inputs.extend(legal_inputs)
-    payloads["README.md"] = (TEMPLATES / "README.md").read_text(encoding="utf-8").replace("@PACKAGE@", name).encode("utf-8")
+    payloads["README.md"] = (TEMPLATES / "README.md").read_text(encoding="utf-8").replace("@PACKAGE@", name).replace("@VERSION@", version).encode("utf-8")
     payloads["package.json"] = json_bytes({
         "name": name, "version": version, "description": "RCMG 七项有限 Rust/WASM 数学与几何接口",
         "type": "module", "private": True, "license": "MIT OR Apache-2.0",
@@ -100,7 +101,7 @@ def main():
     parser.add_argument("--registry-report", type=Path, required=True)
     parser.add_argument("--registry-report-sha256", required=True)
     parser.add_argument("--expected-lock-sha256", required=True)
-    parser.add_argument("--version", default="0.1.0-preview.1")
+    parser.add_argument("--version", default=DEFAULT_VERSION)
     parser.add_argument("--build-note", required=True)
     parser.add_argument("--extra-legal", action="append", default=[], metavar="RELATIVE_PATH=SOURCE")
     args = parser.parse_args()

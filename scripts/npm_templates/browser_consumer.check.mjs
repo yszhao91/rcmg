@@ -9,7 +9,7 @@ import { spawnSync } from 'node:child_process';
 import { collectPage, failureMessages, pixelEvidence, serve } from '../browser_support.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url)), root = resolve(here, '../../..');
-const options = { tarball:'', name:'@yszhao91/rcmg', output:'', port:8806,
+const options = { tarball:'', name:'@xort/rcmg', output:'', port:8806,
   vite:resolve(root,'rcmg/docs/node_modules/vite'), playwright:resolve(root,'apps/xor-app/editor-web/node_modules/playwright'),
   chrome:'C:/Program Files/Google/Chrome/Application/chrome.exe', npmCli:resolve(dirname(process.execPath),'node_modules/npm/bin/npm-cli.js') };
 for (let i=2;i<process.argv.length;i++) {
