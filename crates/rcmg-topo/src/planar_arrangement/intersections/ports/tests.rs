@@ -18,8 +18,16 @@ impl PlanarArrangementCurve for Curve {
     fn derivative(&self, _: f32) -> [f32; 2] {
         [1., 0.]
     }
-    fn intersections(&self, _: &Self, _: f32) -> Vec<PlanarCurveIntersection> {
-        Vec::new()
+    fn intersections(
+        &self,
+        other_curve: &Self,
+        _: f32,
+    ) -> Result<rcmg_curve::CurveIntersectionReport<f32>, rcmg_curve::CurveIntersectionError> {
+        Ok(crate::planar_arrangement::query_fixture_report(
+            Vec::new(),
+            self.parameter_range(),
+            other_curve.parameter_range(),
+        ))
     }
 }
 fn input(id: u8) -> PlanarCurveInput<u8, Curve> {

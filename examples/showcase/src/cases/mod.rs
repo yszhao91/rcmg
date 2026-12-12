@@ -28,6 +28,7 @@ mod numerics;
 mod parametric_native;
 mod path_stationing;
 mod physics_data;
+mod planar_query;
 mod polygon_material;
 mod polygon_offset;
 mod polyline_fillet;

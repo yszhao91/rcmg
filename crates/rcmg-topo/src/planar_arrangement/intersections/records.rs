@@ -5,6 +5,11 @@ use alloc::{
     collections::{BTreeMap, BTreeSet},
     vec::Vec,
 };
+// 内部同一pair的覆盖缓存别名，不定义第二份报告或错误数据。
+type PairQueryCoverage<I> = BTreeMap<
+    (I, I),
+    Result<Vec<rcmg_curve::UnresolvedCurveRegion<f32>>, rcmg_curve::CurveIntersectionError>,
+>;
 #[derive(Debug, Clone)]
 pub(in crate::planar_arrangement) struct PlanarIntersectionRecords<I> {
     pub self_hits: BTreeMap<I, Vec<PlanarCurveIntersection>>,
@@ -15,6 +20,8 @@ pub(in crate::planar_arrangement) struct PlanarIntersectionRecords<I> {
     base_ports: usize,
     pair_ports: usize,
     pub uncertified: BTreeSet<(I, I)>,
+    /// 同次查询的原覆盖区间/错误，不从点数或诊断字符串反推质量。
+    pub query_coverage: PairQueryCoverage<I>,
 }
 
 impl<I> Default for PlanarIntersectionRecords<I> {
@@ -28,6 +35,7 @@ impl<I> Default for PlanarIntersectionRecords<I> {
             base_ports: 0,
             pair_ports: 0,
             uncertified: BTreeSet::new(),
+            query_coverage: BTreeMap::new(),
         }
     }
 }

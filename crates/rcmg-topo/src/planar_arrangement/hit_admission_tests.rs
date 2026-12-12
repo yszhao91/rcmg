@@ -16,6 +16,7 @@ enum Shape {
 #[derive(Clone)]
 struct Curve {
     shape: Shape,
+    missing_t2: bool,
     pair_hits: Vec<PlanarCurveIntersection>,
     self_hits: Vec<PlanarCurveIntersection>,
 }
@@ -42,8 +43,22 @@ impl PlanarArrangementCurve for Curve {
             Shape::SelfCrossing => [2.0 * t, 3.0 * t * t - 1.0],
         }
     }
-    fn intersections(&self, _other: &Self, _tolerance: f32) -> Vec<PlanarCurveIntersection> {
-        self.pair_hits.clone()
+    fn intersections(
+        &self,
+        _other: &Self,
+        _tolerance: f32,
+    ) -> Result<rcmg_curve::CurveIntersectionReport<f32>, rcmg_curve::CurveIntersectionError> {
+        let mut report = crate::planar_arrangement::query_fixture_report(
+            self.pair_hits.clone(),
+            self.parameter_range(),
+            _other.parameter_range(),
+        );
+        if self.missing_t2 {
+            for hit in &mut report.intersections {
+                hit.t2 = None;
+            }
+        }
+        Ok(report)
     }
     fn self_intersections(&self, _tolerance: f32) -> Vec<PlanarCurveIntersection> {
         self.self_hits.clone()
@@ -55,6 +70,7 @@ fn input(id: &'static str, shape: Shape) -> PlanarCurveInput<&'static str, Curve
         source_id: id,
         curve: Curve {
             shape,
+            missing_t2: false,
             pair_hits: Vec::new(),
             self_hits: Vec::new(),
         },
@@ -110,6 +126,30 @@ fn cache(
     PlanarArrangementCache::build(inputs, PlanarArrangementOptions::default())
 }
 
+fn assert_rejected_pair_keeps_geometry_and_reports_unknown(
+    actual: &super::PlanarArrangement<&'static str>,
+    expected: &super::PlanarArrangement<&'static str>,
+) {
+    let mut geometry = actual.clone();
+    let quality: Vec<_> = geometry
+        .diagnostics
+        .iter()
+        .filter(|d| d.code == PlanarDiagnosticCode::IntersectionQuery)
+        .collect();
+    assert_eq!(quality.len(), 1);
+    assert_eq!(
+        quality[0].severity,
+        super::PlanarDiagnosticSeverity::Warning
+    );
+    assert!(
+        matches!(&quality[0].intersection_query,Some(Ok(ranges)) if !ranges.is_empty() && ranges[0].ranges==[(0.,1.);2])
+    );
+    geometry
+        .diagnostics
+        .retain(|d| d.code != PlanarDiagnosticCode::IntersectionQuery);
+    assert_eq!(&geometry, expected);
+}
+
 #[test]
 fn pair_nan_inf_and_residual_candidates_match_cold_admission() {
     let valid = hit(0.5, 0.5);
@@ -124,12 +164,11 @@ fn pair_nan_inf_and_residual_candidates_match_cold_admission() {
         let mut incremental = cache([input("a", Shape::Horizontal), b]);
         incremental.update([PlanarCurveChange::Upsert(poisoned_a)]);
 
-        assert_eq!(cold.arrangement(), expected.arrangement(), "{invalid:?}");
-        assert_eq!(
-            incremental.arrangement(),
+        assert_rejected_pair_keeps_geometry_and_reports_unknown(
+            cold.arrangement(),
             expected.arrangement(),
-            "{invalid:?}"
         );
+        assert_eq!(incremental.arrangement(), cold.arrangement(), "{invalid:?}");
         // 独立几何答案：两正交线段在原点分成四条无向边、五个节点。
         assert_eq!(expected.arrangement().nodes.len(), 5);
         assert_eq!(expected.arrangement().half_edges.len(), 8);
@@ -190,14 +229,20 @@ fn rejected_hits_do_not_connect_disjoint_curves_and_removal_clears_evidence() {
     let mut incremental = cache([input("a", Shape::Horizontal), b.clone()]);
     incremental.update([PlanarCurveChange::Upsert(poisoned.clone())]);
     let clean = cache([input("a", Shape::Horizontal), b.clone()]);
-    assert_eq!(incremental.arrangement(), clean.arrangement());
+    assert_rejected_pair_keeps_geometry_and_reports_unknown(
+        incremental.arrangement(),
+        clean.arrangement(),
+    );
     assert_eq!(incremental.component_count(), 2);
     assert_eq!(incremental.arrangement().half_edges.len(), 4);
 
     incremental.update([PlanarCurveChange::Remove("a")]);
     assert_eq!(incremental.arrangement(), cache([b.clone()]).arrangement());
     incremental.update([PlanarCurveChange::Upsert(poisoned)]);
-    assert_eq!(incremental.arrangement(), clean.arrangement());
+    assert_rejected_pair_keeps_geometry_and_reports_unknown(
+        incremental.arrangement(),
+        clean.arrangement(),
+    );
     // 调用者取消改动时回放原来源；旧恶意证据不能留在缓存。
     incremental.update([PlanarCurveChange::Upsert(input("a", Shape::Horizontal))]);
     assert_eq!(incremental.arrangement(), clean.arrangement());
@@ -223,4 +268,20 @@ fn valid_pair_after_rejection_is_not_lost_and_delete_then_restore_matches_cold()
     assert_eq!(incremental.arrangement(), cache([a]).arrangement());
     incremental.update([PlanarCurveChange::Upsert(b)]);
     assert_eq!(incremental.arrangement(), expected.arrangement());
+}
+
+#[test]
+fn missing_second_parameter_is_a_typed_error_and_replacement_recovers() {
+    let b = input("b", Shape::Vertical);
+    let mut a = input("a", Shape::Horizontal);
+    a.curve.pair_hits = vec![hit(0.5, 0.5)];
+    a.curve.missing_t2 = true;
+    let mut current = cache([a.clone(), b.clone()]);
+    assert!(current.arrangement().diagnostics.iter().any(
+        |d| d.intersection_query == Some(Err(rcmg_curve::CurveIntersectionError::InvalidInput))
+    ));
+    a.curve.missing_t2 = false;
+    current.update([PlanarCurveChange::Upsert(a.clone())]);
+    assert_eq!(current.arrangement(), cache([a, b]).arrangement());
+    assert_eq!(current.arrangement().nodes.len(), 5);
 }

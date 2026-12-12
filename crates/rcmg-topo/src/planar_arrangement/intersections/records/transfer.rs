@@ -27,6 +27,14 @@ impl<I: Ord> PlanarIntersectionRecords<I> {
         {
             return Err(());
         }
+        if other
+            .query_coverage
+            .keys()
+            .any(|key| self.query_coverage.contains_key(key))
+        {
+            return Err(());
+        }
+        self.query_coverage.append(&mut other.query_coverage);
         self.self_hits.append(&mut other.self_hits);
         self.pair_hits.append(&mut other.pair_hits);
         self.overlaps.append(&mut other.overlaps);
@@ -45,6 +53,7 @@ impl<I: Ord> PlanarIntersectionRecords<I> {
             line_evidence: take_map(&mut self.line_evidence, included),
             overlap_evidence: take_map(&mut self.overlap_evidence, included),
             uncertified: take_set(&mut self.uncertified, included),
+            query_coverage: take_map(&mut self.query_coverage, included),
             ..Default::default()
         }
     }

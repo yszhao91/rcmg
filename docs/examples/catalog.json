@@ -303,7 +303,9 @@
         "showcase-curve-plane-search",
         "showcase-native-domain-mapping",
         "showcase-analytic-line-offset",
-        "showcase-analytic-circular-offset"
+        "showcase-analytic-circular-offset",
+        "showcase-planar-line-query",
+        "showcase-planar-bezier-query"
       ],
       "gap": "仅所列入口的有限合同；源码/原生/WASM/网页验收分别记录，不表示该库全部算法已展示。",
       "scope": "代表性公开入口导航，不是逐函数能力认证或完整性声明"
@@ -31873,34 +31875,64 @@
       "visual_url": "labs.html#showcase-analytic-line-offset",
       "checks": {
         "rust_compile": {
-          "status": "not_verified",
-          "evidence": [],
-          "scope": "本片解析保型及真实CAD消费候选；Owner/命令历史、原生/WASM/网页与公开固定节点逐项验收。"
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-analytic-offset-20261212/publication.json"
+            }
+          ],
+          "scope": "公开4a9e434三CI；164例461预设2347生成输入，9公网JS/TS，2108同CI文件的有限验收；非完整SDK/生产性能保证。"
         },
         "rust_native": {
-          "status": "not_verified",
-          "evidence": [],
-          "scope": "本片解析保型及真实CAD消费候选；Owner/命令历史、原生/WASM/网页与公开固定节点逐项验收。"
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-analytic-offset-20261212/publication.json"
+            }
+          ],
+          "scope": "公开4a9e434三CI；164例461预设2347生成输入，9公网JS/TS，2108同CI文件的有限验收；非完整SDK/生产性能保证。"
         },
         "wasm_compile": {
-          "status": "not_verified",
-          "evidence": [],
-          "scope": "本片解析保型及真实CAD消费候选；Owner/命令历史、原生/WASM/网页与公开固定节点逐项验收。"
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-analytic-offset-20261212/publication.json"
+            }
+          ],
+          "scope": "公开4a9e434三CI；164例461预设2347生成输入，9公网JS/TS，2108同CI文件的有限验收；非完整SDK/生产性能保证。"
         },
         "wasm_run": {
-          "status": "not_verified",
-          "evidence": [],
-          "scope": "本片解析保型及真实CAD消费候选；Owner/命令历史、原生/WASM/网页与公开固定节点逐项验收。"
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-analytic-offset-20261212/publication.json"
+            }
+          ],
+          "scope": "公开4a9e434三CI；164例461预设2347生成输入，9公网JS/TS，2108同CI文件的有限验收；非完整SDK/生产性能保证。"
         },
         "visual_interaction": {
-          "status": "not_verified",
-          "evidence": [],
-          "scope": "本片解析保型及真实CAD消费候选；Owner/命令历史、原生/WASM/网页与公开固定节点逐项验收。"
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-analytic-offset-20261212/publication.json"
+            }
+          ],
+          "scope": "公开4a9e434三CI；164例461预设2347生成输入，9公网JS/TS，2108同CI文件的有限验收；非完整SDK/生产性能保证。"
         },
         "pages_online": {
-          "status": "not_verified",
-          "evidence": [],
-          "scope": "本片解析保型及真实CAD消费候选；Owner/命令历史、原生/WASM/网页与公开固定节点逐项验收。"
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-analytic-offset-20261212/publication.json"
+            }
+          ],
+          "scope": "公开4a9e434三CI；164例461预设2347生成输入，9公网JS/TS，2108同CI文件的有限验收；非完整SDK/生产性能保证。"
         }
       },
       "description": "灰色来源、橙色同类型解析结果、蓝色拾取点；明确有向左侧、原单位和半径消失拒绝。直线与圆弧分开入口，不与采样偏移混算。",
@@ -32030,34 +32062,64 @@
       "visual_url": "labs.html#showcase-analytic-circular-offset",
       "checks": {
         "rust_compile": {
-          "status": "not_verified",
-          "evidence": [],
-          "scope": "本片解析保型及真实CAD消费候选；Owner/命令历史、原生/WASM/网页与公开固定节点逐项验收。"
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-analytic-offset-20261212/publication.json"
+            }
+          ],
+          "scope": "公开4a9e434三CI；164例461预设2347生成输入，9公网JS/TS，2108同CI文件的有限验收；非完整SDK/生产性能保证。"
         },
         "rust_native": {
-          "status": "not_verified",
-          "evidence": [],
-          "scope": "本片解析保型及真实CAD消费候选；Owner/命令历史、原生/WASM/网页与公开固定节点逐项验收。"
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-analytic-offset-20261212/publication.json"
+            }
+          ],
+          "scope": "公开4a9e434三CI；164例461预设2347生成输入，9公网JS/TS，2108同CI文件的有限验收；非完整SDK/生产性能保证。"
         },
         "wasm_compile": {
-          "status": "not_verified",
-          "evidence": [],
-          "scope": "本片解析保型及真实CAD消费候选；Owner/命令历史、原生/WASM/网页与公开固定节点逐项验收。"
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-analytic-offset-20261212/publication.json"
+            }
+          ],
+          "scope": "公开4a9e434三CI；164例461预设2347生成输入，9公网JS/TS，2108同CI文件的有限验收；非完整SDK/生产性能保证。"
         },
         "wasm_run": {
-          "status": "not_verified",
-          "evidence": [],
-          "scope": "本片解析保型及真实CAD消费候选；Owner/命令历史、原生/WASM/网页与公开固定节点逐项验收。"
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-analytic-offset-20261212/publication.json"
+            }
+          ],
+          "scope": "公开4a9e434三CI；164例461预设2347生成输入，9公网JS/TS，2108同CI文件的有限验收；非完整SDK/生产性能保证。"
         },
         "visual_interaction": {
-          "status": "not_verified",
-          "evidence": [],
-          "scope": "本片解析保型及真实CAD消费候选；Owner/命令历史、原生/WASM/网页与公开固定节点逐项验收。"
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-analytic-offset-20261212/publication.json"
+            }
+          ],
+          "scope": "公开4a9e434三CI；164例461预设2347生成输入，9公网JS/TS，2108同CI文件的有限验收；非完整SDK/生产性能保证。"
         },
         "pages_online": {
-          "status": "not_verified",
-          "evidence": [],
-          "scope": "本片解析保型及真实CAD消费候选；Owner/命令历史、原生/WASM/网页与公开固定节点逐项验收。"
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-analytic-offset-20261212/publication.json"
+            }
+          ],
+          "scope": "公开4a9e434三CI；164例461预设2347生成输入，9公网JS/TS，2108同CI文件的有限验收；非完整SDK/生产性能保证。"
         }
       },
       "description": "灰色来源、橙色同类型解析结果、蓝色拾取点；明确有向左侧、原单位和半径消失拒绝。直线与圆弧分开入口，不与采样偏移混算。",
@@ -32173,6 +32235,362 @@
         {
           "id": "collapse",
           "preset": "半径消失 / Collapsed radius"
+        }
+      ],
+      "view_frame": {
+        "bounds": [
+          [
+            -1.4,
+            -1.4,
+            0
+          ],
+          [
+            1.4,
+            1.4,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "showcase-planar-line-query",
+      "title": "线段求交与精度",
+      "category": "geometry",
+      "kind": "web_lab",
+      "source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/cases/planar_query.rs"
+      },
+      "source_present": true,
+      "entry_selector": "planar-line-query",
+      "modules": [
+        "rcmg-curve"
+      ],
+      "support_modules": [
+        "rcmg-core",
+        "rcmg-geometry",
+        "rcmg-optim",
+        "rcmg-scalar"
+      ],
+      "visual_url": "labs.html#showcase-planar-line-query",
+      "checks": {
+        "rust_compile": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "原Release旧二维曲线对接口候选，未封存或发行；不含旧自交/无界线完整性收口。"
+        },
+        "rust_native": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "原Release旧二维曲线对接口候选，未封存或发行；不含旧自交/无界线完整性收口。"
+        },
+        "wasm_compile": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "原Release旧二维曲线对接口候选，未封存或发行；不含旧自交/无界线完整性收口。"
+        },
+        "wasm_run": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "原Release旧二维曲线对接口候选，未封存或发行；不含旧自交/无界线完整性收口。"
+        },
+        "visual_interaction": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "原Release旧二维曲线对接口候选，未封存或发行；不含旧自交/无界线完整性收口。"
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "原Release旧二维曲线对接口候选，未封存或发行；不含旧自交/无界线完整性收口。"
+        }
+      },
+      "description": "蓝色第一来源、灰色第二来源，橙点是原RCMG返回的交点；状态明确区分已覆盖、部分结果和原生精度不足。两种查询分开页面，不把采样空候选当成无交。",
+      "units": "原生f32作者坐标及容差为m；画布每单位等于display_scale_m米，只做显式显示换算。角度输入degree，原生Line/Bezier参数[0,1]无量纲。",
+      "web_adaptation": "直接调用同一ParametricCurve::intersections_with；返回共同CurveIntersectionReport。浏览器不实现求交内核。投影XY不表示原三维曲线相交。",
+      "capability_ids": [
+        "Curves"
+      ],
+      "runtime": {
+        "kind": "showcase",
+        "case_id": "planar-line-query",
+        "presets": {
+          "内部交叉 / Crossing": {
+            "scale_exponent": 0,
+            "tolerance_ratio": 1e-05,
+            "angle_degrees": 90,
+            "offset_x_ratio": 0,
+            "offset_y_ratio": 0,
+            "z_offset_ratio": 0,
+            "reverse": false,
+            "segments": 64
+          },
+          "微小合法线段 / Tiny valid segments": {
+            "scale_exponent": -12,
+            "tolerance_ratio": 1e-05,
+            "angle_degrees": 90,
+            "offset_x_ratio": 0,
+            "offset_y_ratio": 0,
+            "z_offset_ratio": 0,
+            "reverse": false,
+            "segments": 64
+          },
+          "近乎平行 / Shallow angle": {
+            "scale_exponent": 0,
+            "tolerance_ratio": 1e-05,
+            "angle_degrees": 1e-06,
+            "offset_x_ratio": 0,
+            "offset_y_ratio": 0,
+            "z_offset_ratio": 0,
+            "reverse": false,
+            "segments": 64
+          },
+          "已证无交 / Disjoint": {
+            "scale_exponent": 0,
+            "tolerance_ratio": 1e-05,
+            "angle_degrees": 0,
+            "offset_x_ratio": 0,
+            "offset_y_ratio": 0.4,
+            "z_offset_ratio": 0,
+            "reverse": false,
+            "segments": 64
+          },
+          "连续重叠 / Overlap": {
+            "scale_exponent": 0,
+            "tolerance_ratio": 1e-05,
+            "angle_degrees": 0,
+            "offset_x_ratio": 0.5,
+            "offset_y_ratio": 0,
+            "z_offset_ratio": 0,
+            "reverse": false,
+            "segments": 64
+          },
+          "共线端点接触 / Endpoint contact": {
+            "scale_exponent": 0,
+            "tolerance_ratio": 1e-05,
+            "angle_degrees": 0,
+            "offset_x_ratio": 2,
+            "offset_y_ratio": 0,
+            "z_offset_ratio": 0,
+            "reverse": false,
+            "segments": 64
+          },
+          "请求超出f32点精度 / Storage resolution": {
+            "scale_exponent": 0,
+            "tolerance_ratio": 1e-12,
+            "angle_degrees": 60,
+            "offset_x_ratio": 0.2,
+            "offset_y_ratio": 0.3,
+            "z_offset_ratio": 0,
+            "reverse": false,
+            "segments": 64
+          }
+        }
+      },
+      "rust_command": "cargo run --manifest-path examples/showcase/Cargo.toml --bin rcmg-showcase-cli -- planar-line-query '<JSON>'",
+      "title_en": "Segment intersections and precision",
+      "binding_source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/runtime.rs"
+      },
+      "kernel_sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-curve/src/parametric/intersection/planar_pair.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-geometry/src/line_incidence.rs"
+        }
+      ],
+      "rustdoc_paths": [
+        "geometry/curve/enum.ParametricCurve.html",
+        "geometry/curve/struct.CurveIntersectionReport.html"
+      ],
+      "navigation_group": "curves",
+      "input_scenarios": [
+        {
+          "id": "crossing",
+          "preset": "内部交叉 / Crossing"
+        },
+        {
+          "id": "tiny",
+          "preset": "微小合法线段 / Tiny valid segments"
+        },
+        {
+          "id": "shallow",
+          "preset": "近乎平行 / Shallow angle"
+        },
+        {
+          "id": "disjoint",
+          "preset": "已证无交 / Disjoint"
+        },
+        {
+          "id": "overlap",
+          "preset": "连续重叠 / Overlap"
+        },
+        {
+          "id": "touching",
+          "preset": "共线端点接触 / Endpoint contact"
+        },
+        {
+          "id": "resolution",
+          "preset": "请求超出f32点精度 / Storage resolution"
+        }
+      ],
+      "view_frame": {
+        "bounds": [
+          [
+            -1.4,
+            -1.4,
+            0
+          ],
+          [
+            1.4,
+            1.4,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "showcase-planar-bezier-query",
+      "title": "贝塞尔与直线求交",
+      "category": "geometry",
+      "kind": "web_lab",
+      "source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/cases/planar_query.rs"
+      },
+      "source_present": true,
+      "entry_selector": "planar-bezier-query",
+      "modules": [
+        "rcmg-curve"
+      ],
+      "support_modules": [
+        "rcmg-core",
+        "rcmg-geometry",
+        "rcmg-optim",
+        "rcmg-scalar"
+      ],
+      "visual_url": "labs.html#showcase-planar-bezier-query",
+      "checks": {
+        "rust_compile": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "原Release旧二维曲线对接口候选，未封存或发行；不含旧自交/无界线完整性收口。"
+        },
+        "rust_native": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "原Release旧二维曲线对接口候选，未封存或发行；不含旧自交/无界线完整性收口。"
+        },
+        "wasm_compile": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "原Release旧二维曲线对接口候选，未封存或发行；不含旧自交/无界线完整性收口。"
+        },
+        "wasm_run": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "原Release旧二维曲线对接口候选，未封存或发行；不含旧自交/无界线完整性收口。"
+        },
+        "visual_interaction": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "原Release旧二维曲线对接口候选，未封存或发行；不含旧自交/无界线完整性收口。"
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "原Release旧二维曲线对接口候选，未封存或发行；不含旧自交/无界线完整性收口。"
+        }
+      },
+      "description": "蓝色第一来源、灰色第二来源，橙点是原RCMG返回的交点；状态明确区分已覆盖、部分结果和原生精度不足。两种查询分开页面，不把采样空候选当成无交。",
+      "units": "原生f32作者坐标及容差为m；画布每单位等于display_scale_m米，只做显式显示换算。角度输入degree，原生Line/Bezier参数[0,1]无量纲。",
+      "web_adaptation": "直接调用同一ParametricCurve::intersections_with；返回共同CurveIntersectionReport。浏览器不实现求交内核。投影XY不表示原三维曲线相交。",
+      "capability_ids": [
+        "Curves"
+      ],
+      "runtime": {
+        "kind": "showcase",
+        "case_id": "planar-bezier-query",
+        "presets": {
+          "一个交点 / One crossing": {
+            "scale_exponent": 0,
+            "tolerance_ratio": 1e-05,
+            "bend_ratio": 0,
+            "cut_x_ratio": 0,
+            "z_offset_ratio": 0,
+            "reverse": false,
+            "segments": 128
+          },
+          "三个交点 / Three crossings": {
+            "scale_exponent": 0,
+            "tolerance_ratio": 1e-05,
+            "bend_ratio": 4,
+            "cut_x_ratio": 0,
+            "z_offset_ratio": 0,
+            "reverse": false,
+            "segments": 128
+          },
+          "空候选仍未认证 / Empty is not disjoint": {
+            "scale_exponent": 0,
+            "tolerance_ratio": 1e-05,
+            "bend_ratio": 0,
+            "cut_x_ratio": 1.5,
+            "z_offset_ratio": 0,
+            "reverse": false,
+            "segments": 128
+          },
+          "不同Z的XY投影 / XY projection": {
+            "scale_exponent": 0,
+            "tolerance_ratio": 1e-05,
+            "bend_ratio": 4,
+            "cut_x_ratio": 0,
+            "z_offset_ratio": 10,
+            "reverse": false,
+            "segments": 128
+          }
+        }
+      },
+      "rust_command": "cargo run --manifest-path examples/showcase/Cargo.toml --bin rcmg-showcase-cli -- planar-bezier-query '<JSON>'",
+      "title_en": "Bezier–line intersections",
+      "binding_source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/runtime.rs"
+      },
+      "kernel_sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-curve/src/parametric/intersection/planar_pair.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-geometry/src/line_incidence.rs"
+        }
+      ],
+      "rustdoc_paths": [
+        "geometry/curve/enum.ParametricCurve.html",
+        "geometry/curve/struct.CurveIntersectionReport.html"
+      ],
+      "navigation_group": "curves",
+      "input_scenarios": [
+        {
+          "id": "single",
+          "preset": "一个交点 / One crossing"
+        },
+        {
+          "id": "three",
+          "preset": "三个交点 / Three crossings"
+        },
+        {
+          "id": "outside",
+          "preset": "空候选仍未认证 / Empty is not disjoint"
+        },
+        {
+          "id": "projected",
+          "preset": "不同Z的XY投影 / XY projection"
         }
       ],
       "view_frame": {

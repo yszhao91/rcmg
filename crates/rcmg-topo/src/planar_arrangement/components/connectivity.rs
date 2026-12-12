@@ -25,6 +25,13 @@ where
         .keys()
         .chain(records.overlaps.iter())
         .chain(records.uncertified.iter())
+        .chain(
+            records
+                .query_coverage
+                .iter()
+                .filter(|(_, q)| q.is_err())
+                .map(|(pair, _)| pair),
+        )
     {
         connect(&mut adjacency, first, second);
     }

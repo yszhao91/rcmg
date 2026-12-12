@@ -92,6 +92,7 @@ fn uncertified<I: Clone + Ord, C>(
     records: &PlanarIntersectionRecords<I>,
     diagnostics: &mut Vec<PlanarDiagnostic<I>>,
 ) {
+    super::coverage::append(inputs, records, diagnostics);
     for (a, b) in &records.uncertified {
         if inputs
             .iter()

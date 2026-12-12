@@ -3,7 +3,7 @@ mod bounds;
 mod discrete;
 mod input;
 mod points;
-pub(super) use input::box_lines;
 pub use bounds::run as bounds;
 pub use discrete::{events, interval, morton, sweep};
+pub(super) use input::box_lines;
 pub use points::run as points;

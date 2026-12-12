@@ -6,6 +6,8 @@ use core::fmt::Display;
 use super::diagnostic::{PlanarDiagnostic, PlanarDiagnosticCode};
 use super::types::{PlanarArrangementCurve, PlanarCurveInput, PlanarCurveIntersection};
 mod apply;
+mod coverage;
+pub(super) use coverage::append as append_query_coverage;
 mod ports;
 pub(super) use apply::{apply, apply_certified};
 pub(super) use ports::{EventRef, SplitOccurrence};

@@ -5,19 +5,13 @@ use rcmg_core::XYZ;
 
 use super::{CurveIntersection, ParametricCurve};
 
-mod shared_endpoint;
-
-/// 返回 `Some` 表示该曲线组合已由解析分派完整处理。
+/// Some只表示该曲线组合有解析候选公式，不证明数值域或覆盖完整。
 pub(super) fn intersections(
     first: &ParametricCurve,
     second: &ParametricCurve,
     tolerance: f32,
 ) -> Option<Vec<CurveIntersection>> {
     match (first, second) {
-        (
-            ParametricCurve::Line { start: a, end: b },
-            ParametricCurve::Line { start: c, end: d },
-        ) => Some(line_line(*a, *b, *c, *d, tolerance)),
         (ParametricCurve::Line { start, end }, curve) if circle(curve).is_some() => {
             Some(line_circle(*start, *end, curve, tolerance))
         }
@@ -35,41 +29,6 @@ pub(super) fn intersections(
         }
         _ => None,
     }
-}
-
-fn line_line(
-    a: XYZ<f32>,
-    b: XYZ<f32>,
-    c: XYZ<f32>,
-    d: XYZ<f32>,
-    tolerance: f32,
-) -> Vec<CurveIntersection> {
-    let first = b - a;
-    let second = d - c;
-    let denominator = cross(first, second);
-    if denominator.abs() <= tolerance * first.length().max(second.length()).max(1.0) {
-        return Vec::new();
-    }
-    // 精确共享原端点只消费公共证书，避免求交舍入制造近端微边。
-    if denominator.is_finite()
-        && let Some(hit) = shared_endpoint::intersection(a, b, c, d)
-    {
-        return vec![hit];
-    }
-    let offset = c - a;
-    let ta = cross(offset, second) / denominator;
-    let tb = cross(offset, first) / denominator;
-    if !in_unit_domain(ta, tolerance, first.length())
-        || !in_unit_domain(tb, tolerance, second.length())
-    {
-        return Vec::new();
-    }
-    vec![CurveIntersection {
-        point: a + first * ta,
-        parameter_a: ta.clamp(0.0, 1.0),
-        parameter_b: tb.clamp(0.0, 1.0),
-        tangent: false,
-    }]
 }
 
 fn line_circle(
@@ -184,8 +143,20 @@ fn line_ellipse(
 
 fn circle(curve: &ParametricCurve) -> Option<(XYZ<f32>, f32)> {
     match curve {
-        ParametricCurve::Circle { center, rim, .. } => Some((*center, (*rim - *center).length())),
-        ParametricCurve::CircularArc { center, start, .. } => {
+        ParametricCurve::Circle {
+            center,
+            rim,
+            normal,
+        } if normal.x == 0. && normal.y == 0. && rim.z == center.z => {
+            Some((*center, (*rim - *center).length()))
+        }
+        ParametricCurve::CircularArc {
+            center,
+            start,
+            end,
+            normal,
+            ..
+        } if normal.x == 0. && normal.y == 0. && start.z == center.z && end.z == center.z => {
             Some((*center, (*start - *center).length()))
         }
         _ => None,
@@ -204,14 +175,18 @@ fn ellipse(curve: &ParametricCurve) -> Option<(XYZ<f32>, XYZ<f32>, XYZ<f32>)> {
             major,
             minor,
             ..
-        } => Some((*center, *major, *minor)),
+        } if major.z == 0. && minor.z == 0. => Some((*center, *major, *minor)),
         _ => None,
     }
 }
 
 fn accepted_parameter(curve: &ParametricCurve, point: XYZ<f32>, tolerance: f32) -> Option<f32> {
+    // 已确认XY支持面的解析分派；原Z仅验证有限，不能把投影求交当3D距离。
+    let point = XYZ::new(point.x, point.y, curve.point_at(curve.domain().0).z);
     let parameter = curve.nearest_parameter(point);
-    ((curve.point_at(parameter) - point).length() <= tolerance * 4.0).then_some(parameter)
+    let delta = curve.point_at(parameter) - point;
+    (rcmg_core::reduction::norm([delta.x, delta.y].into_iter()) <= tolerance * 4.0)
+        .then_some(parameter)
 }
 
 fn roots(a: f32, b: f32, c: f32, tolerance: f32) -> Vec<f32> {
@@ -250,7 +225,4 @@ fn in_unit_domain(value: f32, tolerance: f32, length: f32) -> bool {
 }
 fn dot2(a: XYZ<f32>, b: XYZ<f32>) -> f32 {
     a.x * b.x + a.y * b.y
-}
-fn cross(a: XYZ<f32>, b: XYZ<f32>) -> f32 {
-    a.x * b.y - a.y * b.x
 }

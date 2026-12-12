@@ -25,17 +25,27 @@ impl PlanarArrangementCurve for AxisLine {
     fn derivative(&self, _: f32) -> [f32; 2] {
         if self.horizontal { [1., 0.] } else { [0., 1.] }
     }
-    fn intersections(&self, other: &Self, _: f32) -> Vec<PlanarCurveIntersection> {
-        if self.horizontal == other.horizontal {
-            return Vec::new();
-        }
-        let x = if self.horizontal { other.x } else { self.x };
-        vec![PlanarCurveIntersection {
-            point: [x, 0.],
-            first_parameter: if self.horizontal { x } else { 0.5 },
-            second_parameter: if self.horizontal { 0.5 } else { x },
-            tangent: false,
-        }]
+    fn intersections(
+        &self,
+        other: &Self,
+        _: f32,
+    ) -> Result<rcmg_curve::CurveIntersectionReport<f32>, rcmg_curve::CurveIntersectionError> {
+        Ok(crate::planar_arrangement::query_fixture_report(
+            (|| {
+                if self.horizontal == other.horizontal {
+                    return Vec::new();
+                }
+                let x = if self.horizontal { other.x } else { self.x };
+                vec![PlanarCurveIntersection {
+                    point: [x, 0.],
+                    first_parameter: if self.horizontal { x } else { 0.5 },
+                    second_parameter: if self.horizontal { 0.5 } else { x },
+                    tangent: false,
+                }]
+            })(),
+            self.parameter_range(),
+            other.parameter_range(),
+        ))
     }
 }
 fn input(id: u8, x: f32) -> PlanarCurveInput<u8, AxisLine> {

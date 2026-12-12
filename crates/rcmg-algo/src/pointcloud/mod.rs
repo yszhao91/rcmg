@@ -3,8 +3,8 @@ mod numerics;
 mod rigid;
 pub use numerics::PointCloudError;
 pub mod icp;
-pub mod normal;
 pub mod ndt;
+pub mod normal;
 pub mod sampling;
 
 // 既有便利导出随唯一正文迁入，不保留旧AI路径转发。

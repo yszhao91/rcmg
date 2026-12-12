@@ -121,6 +121,7 @@ fn pair_error(error: PlanarQueryError, pair: Option<(&usize, &usize)>) -> Error 
         && let Some((&a, &b)) = pair
     {
         return Error::Arrangement(alloc::vec![PlanarDiagnostic {
+            intersection_query: None,
             code: PlanarDiagnosticCode::UncertifiedInterval,
             severity: PlanarDiagnosticSeverity::Error,
             message: "原Line pair没有获得认证连接证书".into(),

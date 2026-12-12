@@ -33,6 +33,13 @@ export function inputControls(experiment, input) {
   const lengthId=experiment.entry?.runtime?.case_id||experiment.id;
   if(lengthId==='constraint-curve-length')return [number('initial_length_m','初始长度 m / Initial',.01,16,.01),number('target_length_m','目标长度 m / Target',.01,16,.01),{key:'fixed_source',label:'固定原曲线 / Fixed source',type:'checkbox'},select('method','求解方法 / Solver',['auto','lm','dogleg','gauss-newton','newton','gradient']),number('iterations','迭代预算 / Iterations',1,400,1)];
   const id = experiment.entry?.runtime?.case_id || experiment.id;
+  if(['planar-line-query','planar-bezier-query'].includes(id))return [
+    ...(id==='planar-line-query'?[number('angle_degrees','第二线角度 ° / Angle',0,180,.1),number('offset_x_ratio','第二线中心X ÷ scale / Offset X',-2,2,.05),number('offset_y_ratio','第二线中心Y ÷ scale / Offset Y',-2,2,.05)]:[number('bend_ratio','弯曲程度 / Bend',-1,5,.05),number('cut_x_ratio','查询线X ÷ scale / Query X',-2,2,.05)]),
+    {...number('scale_exponent','尺寸10^指数 m / Scale',-12,12,1),advanced:true},
+    {...number('tolerance_ratio','容差 ÷ scale / Tolerance',1e-12,.01,1e-6),advanced:true},
+    {key:'reverse',label:'反向第二来源 / Reverse second',type:'checkbox',advanced:true},
+    {...number('z_offset_ratio','原Z ÷ scale（只投影XY） / Source Z',-20,20,.5),advanced:true},
+    {...number('segments','只影响绘图 / Display segments',16,256,1),advanced:true}];
   if(['analytic-line-offset','analytic-circular-offset'].includes(id))return [
     ...(id==='analytic-circular-offset'?[select('family','原解析类型 / Curve',['circle','arc'])]:[number('angle_degrees','直线方向 ° / Angle',-180,180,5)]),
     number('distance_ratio','左偏移 ÷ scale / Signed offset',-1.5,1.5,.05),

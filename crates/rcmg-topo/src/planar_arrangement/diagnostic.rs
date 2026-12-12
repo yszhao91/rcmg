@@ -15,6 +15,8 @@ pub enum PlanarDiagnosticCode {
     SelfIntersection,
     /// 完整区间未获退化证书，或其几何无法进行有限数验证。
     UncertifiedInterval,
+    /// 曲线查询错误或仍有未认证原生区间；严重级别区分两者。
+    IntersectionQuery,
     /// 连通分量包含开放端点。
     OpenComponent,
 }
@@ -41,6 +43,10 @@ pub struct PlanarDiagnostic<I> {
     pub source_ids: Vec<I>,
     /// 可选诊断位置。
     pub point: Option<[f32; 2]>,
+    /// 原Curve查询的未解决参数域或明确错误；普通拓扑诊断为None。
+    pub intersection_query: Option<
+        Result<Vec<rcmg_curve::UnresolvedCurveRegion<f32>>, rcmg_curve::CurveIntersectionError>,
+    >,
 }
 
 impl<I> PlanarDiagnostic<I> {
@@ -56,6 +62,7 @@ impl<I> PlanarDiagnostic<I> {
             message: message.into(),
             source_ids,
             point,
+            intersection_query: None,
         }
     }
 
@@ -71,6 +78,7 @@ impl<I> PlanarDiagnostic<I> {
             message: message.into(),
             source_ids,
             point,
+            intersection_query: None,
         }
     }
 }

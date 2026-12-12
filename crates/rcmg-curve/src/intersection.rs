@@ -3,6 +3,7 @@ mod bounds;
 mod pair;
 mod plane;
 mod refine;
+pub(crate) use refine::refine_from_seed;
 mod self_intersection;
 #[cfg(test)]
 mod tests;

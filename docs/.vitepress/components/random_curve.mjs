@@ -1,5 +1,18 @@
 // Curve示例只生成调试输入；沿同一SHA256种子池借用抽样，不实现数学内核。
 export function randomCurveInput(id,value,{real,integer,preserveScenario}){
+  if(['planar-line-query','planar-bezier-query'].includes(id)){
+    value.scale_exponent=integer(-12,12);value.z_offset_ratio=real(-5,5);
+    if(id==='planar-bezier-query')value.bend_ratio=value.bend_ratio>1.5?real(3.5,4.5):real(-.1,.5);
+    else {
+      if(value.angle_degrees>0&&value.angle_degrees<.001)value.angle_degrees=10**real(-6,-3);
+      else if(value.offset_x_ratio===0&&value.offset_y_ratio===0)value.angle_degrees=real(25,150);
+      else if(value.angle_degrees===0&&value.offset_y_ratio!==0)value.offset_y_ratio=real(.2,.7);
+      else if(value.angle_degrees===0&&value.offset_x_ratio<1)value.offset_x_ratio=real(.2,.8);
+      else if(value.angle_degrees>0){value.angle_degrees=real(40,130);value.offset_x_ratio=real(-.3,.3);value.offset_y_ratio=real(.2,.6);}
+      if(!preserveScenario)value.reverse=Boolean(integer(0,1));
+    }
+    return value;
+  }
   if(['analytic-line-offset','analytic-circular-offset'].includes(id)){
     value.scale_exponent=integer(value.precision==='f32'?-24:-100,value.precision==='f32'?24:100);
     value.pick_x_ratio=real(.1,2.5);value.pick_y_ratio=real(.1,2.5);

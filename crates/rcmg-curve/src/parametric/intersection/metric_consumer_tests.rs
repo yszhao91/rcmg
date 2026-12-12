@@ -22,19 +22,25 @@ fn sampled_curve_pair_returns_one_real_crossing_and_no_parallel_fake_hit() {
     let first = bezier([-1., -1., 0.], [1., 1., 0.]);
     let second = bezier([-1., 1., 0.], [1., -1., 0.]);
     for (a, b) in [(&first, &second), (&second, &first)] {
-        let hits = a.intersections_with(b, 1e-5);
+        let hits = a.intersections_with(b, 1e-5).unwrap().intersections;
         assert_eq!(hits.len(), 1, "{hits:?}");
         let h = hits[0];
-        near(h.parameter_a, 0.5);
-        near(h.parameter_b, 0.5);
+        near(h.t1, 0.5);
+        near(h.t2.unwrap(), 0.5);
         near(h.point.x, 0.);
         near(h.point.y, 0.);
         near(h.point.z, 0.);
-        assert!(!h.tangent);
-        assert!((a.point_at(h.parameter_a) - b.point_at(h.parameter_b)).length() <= 2e-5);
+        assert_eq!(h.intersection_type, crate::IntersectionType::Transversal);
+        assert!((a.point_at(h.t1) - b.point_at(h.t2.unwrap())).length() <= 2e-5);
     }
     let parallel = bezier([-1., 1., 0.], [1., 3., 0.]);
-    assert!(first.intersections_with(&parallel, 1e-5).is_empty());
+    assert!(
+        first
+            .intersections_with(&parallel, 1e-5)
+            .unwrap()
+            .intersections
+            .is_empty()
+    );
 }
 #[test]
 fn sampled_self_intersection_uses_same_metric_adapter_and_keeps_real_parameter_separation() {

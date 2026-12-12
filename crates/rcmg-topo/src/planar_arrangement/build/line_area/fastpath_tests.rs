@@ -1,5 +1,5 @@
 //! 唯一RN及严格非零符号门不访问来源oracle，保原真微面165。
-use super::super::super::types::{PlanarCurveIntersection, PlanarHalfEdge, PlanarNode};
+use super::super::super::types::{PlanarHalfEdge, PlanarNode};
 use super::*;
 use alloc::vec;
 
@@ -15,8 +15,16 @@ impl PlanarArrangementCurve for UnusedCurve {
     fn derivative(&self, _: f32) -> [f32; 2] {
         panic!("不应访问oracle")
     }
-    fn intersections(&self, _: &Self, _: f32) -> Vec<PlanarCurveIntersection> {
-        Vec::new()
+    fn intersections(
+        &self,
+        other_curve: &Self,
+        _: f32,
+    ) -> Result<rcmg_curve::CurveIntersectionReport<f32>, rcmg_curve::CurveIntersectionError> {
+        Ok(crate::planar_arrangement::query_fixture_report(
+            Vec::new(),
+            self.parameter_range(),
+            other_curve.parameter_range(),
+        ))
     }
 }
 

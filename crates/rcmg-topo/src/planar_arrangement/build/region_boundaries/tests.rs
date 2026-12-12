@@ -1,8 +1,6 @@
 //! 固定端点已拆分图，不在测试里实现另一求交器；CAD端到端另验原TX。
 use super::*;
-use crate::planar_arrangement::{
-    PlanarArrangementOptions, PlanarCurveIntersection, build_planar_arrangement,
-};
+use crate::planar_arrangement::{PlanarArrangementOptions, build_planar_arrangement};
 use alloc::vec;
 #[derive(Clone)]
 struct Segment([f32; 2], [f32; 2]);
@@ -16,8 +14,16 @@ impl PlanarArrangementCurve for Segment {
     fn derivative(&self, _: f32) -> [f32; 2] {
         core::array::from_fn(|a| self.1[a] - self.0[a])
     }
-    fn intersections(&self, _: &Self, _: f32) -> Vec<PlanarCurveIntersection> {
-        Vec::new()
+    fn intersections(
+        &self,
+        other_curve: &Self,
+        _: f32,
+    ) -> Result<rcmg_curve::CurveIntersectionReport<f32>, rcmg_curve::CurveIntersectionError> {
+        Ok(crate::planar_arrangement::query_fixture_report(
+            Vec::new(),
+            self.parameter_range(),
+            other_curve.parameter_range(),
+        ))
     }
 }
 fn input(pairs: &[[[f32; 2]; 2]]) -> Vec<PlanarCurveInput<usize, Segment>> {

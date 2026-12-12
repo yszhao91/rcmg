@@ -55,6 +55,9 @@ where
         self.records
             .uncertified
             .retain(|(a, b)| !affected.contains(a) && !affected.contains(b));
+        self.records
+            .query_coverage
+            .retain(|(a, b), _| !affected.contains(a) && !affected.contains(b));
         let capacity = capacity_ok(self.curves.len(), &self.connections)
             && (!P::CERTIFIED_LINES
                 || self
@@ -110,6 +113,7 @@ where
         self.components = components;
         self.arrangement = merge(
             &self.components,
+            &self.records,
             &self.curves,
             self.options,
             &self.connections,

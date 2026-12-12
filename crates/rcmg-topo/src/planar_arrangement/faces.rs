@@ -207,7 +207,7 @@ mod tests {
 
     use super::super::{
         PlanarArrangementCurve, PlanarArrangementOptions, PlanarCurveInput,
-        PlanarCurveIntersection, build_planar_arrangement,
+        build_planar_arrangement,
     };
 
     #[derive(Clone)]
@@ -235,8 +235,17 @@ mod tests {
         fn is_closed(&self) -> bool {
             true
         }
-        fn intersections(&self, _other: &Self, _tolerance: f32) -> Vec<PlanarCurveIntersection> {
-            Vec::new()
+        fn intersections(
+            &self,
+            _other: &Self,
+            _tolerance: f32,
+        ) -> Result<rcmg_curve::CurveIntersectionReport<f32>, rcmg_curve::CurveIntersectionError>
+        {
+            Ok(crate::planar_arrangement::query_fixture_report(
+                Vec::new(),
+                self.parameter_range(),
+                _other.parameter_range(),
+            ))
         }
     }
 

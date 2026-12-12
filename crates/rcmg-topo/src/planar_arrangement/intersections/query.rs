@@ -62,11 +62,51 @@ pub(in crate::planar_arrangement) fn pair_query<I, C, P>(
             records.overlaps.insert(key());
             return;
         }
-        let mut hits =
-            a.1.intersections(b.1, tolerance)
-                .into_iter()
-                .filter(|hit| intersection_matches(a.1, b.1, hit, tolerance))
-                .collect::<Vec<_>>();
+        let mut report = match a.1.intersections(b.1, tolerance) {
+            Ok(report) => report,
+            Err(error) => {
+                records.query_coverage.insert(key(), Err(error));
+                return;
+            }
+        };
+        let mut hits = Vec::new();
+        let mut rejected = false;
+        for hit in report.intersections {
+            let Some(t2) = hit.t2 else {
+                // 这不是合法的曲线对报告；不能把误传的平面结果静默变成空相交。
+                records
+                    .query_coverage
+                    .insert(key(), Err(rcmg_curve::CurveIntersectionError::InvalidInput));
+                return;
+            };
+            let hit = PlanarCurveIntersection {
+                point: [hit.point.x, hit.point.y],
+                first_parameter: hit.t1,
+                second_parameter: t2,
+                tangent: hit.intersection_type != rcmg_curve::IntersectionType::Transversal,
+            };
+            if intersection_matches(a.1, b.1, &hit, tolerance) {
+                hits.push(hit)
+            } else {
+                rejected = true
+            }
+        }
+        if rejected {
+            // 原防御式admission仍不允许坏点切图，但丢弃点后不能保留“完整无交”的假证书。
+            report.unresolved.push(rcmg_curve::UnresolvedCurveRegion {
+                ranges: [a.1.parameter_range(), b.1.parameter_range()],
+                reason: rcmg_curve::UnresolvedReason::UncertifiedCoverage,
+            });
+        }
+        if !report.unresolved.is_empty() {
+            let mut ranges = report.unresolved;
+            if reversed {
+                for region in &mut ranges {
+                    region.ranges.swap(0, 1);
+                }
+            }
+            records.query_coverage.insert(key(), Ok(ranges));
+        }
         if reversed {
             swap_parameters(&mut hits);
         }

@@ -232,3 +232,12 @@ f32/f64同一正文、长度m、正值沿Z×T左侧。Line可保斜空间段原Z
 该接口与 `offset_2d` 的Bezier逼近、sample_offset_curve的采样折线、Topo材料offset职责不同。
 Xor只作原图元/身份转换及原圆弧“正值向外”的命令符号适配，已去除宿主私有范数/固定世界阈值。
 本轮最终原生/真实CAD历史、WASM和独立网页验收进行中；接口存在不等于Release完成。
+
+
+## 二维求交的质量与精度
+
+原f32二维`intersections_with`现在返回共同检查报告，见[参数合同](PARAMETRIC_CONTRACT.md#原二维曲线对的覆盖报告)。
+[线段关系](https://yszhao91.github.io/rcmg/examples/showcase-planar-line-query.html)与
+[Bezier候选](https://yszhao91.github.io/rcmg/examples/showcase-planar-bezier-query.html)分开演示。
+原生f64三维共同Curve查询仍使用`curve_curve_intersection_with_options`，不把二维投影冒充空间求交。
+当前二维节点尚在固定源码验收；旧自交/无界线、完整正式绑定及注册包门继续原计划。

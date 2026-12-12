@@ -1,3 +1,4 @@
+import {assertPlanarQuery} from './planar-query-oracle.mjs';
 import {assertAnalyticOffset} from './analytic-offset-oracle.mjs';
 import {assertNativeDomain} from './native-domain-oracle.mjs';
 import {assertPlaneSearch} from './plane-search-oracle.mjs';
@@ -53,6 +54,7 @@ for (const entry of selectCases(catalog.examples.filter(entry => entry.runtime?.
     assert.equal(native.status, 0, native.stderr||String(native.error||''));
     const expected = JSON.parse(native.stdout), actual = JSON.parse(api.runExample(entry.runtime.case_id, JSON.stringify(input)));
     currentCase.native_output=expected;currentCase.wasm_output=actual;
+    if(['planar-line-query','planar-bezier-query'].includes(entry.runtime.case_id))assertPlanarQuery(actual,input);
     if(['analytic-line-offset','analytic-circular-offset'].includes(entry.runtime.case_id))assertAnalyticOffset(actual,input);
     if(entry.runtime.case_id==='native-domain-mapping')assertNativeDomain(actual,input);
     if(entry.runtime.case_id==='curve-plane-search')assertPlaneSearch(actual,input);

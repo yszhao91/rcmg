@@ -11,6 +11,38 @@ pub(super) fn refine<T: FloatScalar>(
     tolerance: T,
     maximum_iterations: usize,
 ) -> Result<Option<IntersectionPoint<T>>, CurveIntersectionError> {
+    refine_impl(first, second, ranges, None, tolerance, maximum_iterations)
+}
+
+/// 已存在的候选只提供原生参数种子；仍复用同一个有界最小二乘和残差检查。
+pub(crate) fn refine_from_seed<T: FloatScalar>(
+    first: &dyn Curve<T>,
+    second: &dyn Curve<T>,
+    ranges: [(T, T); 2],
+    seed: [T; 2],
+    tolerance: T,
+    maximum_iterations: usize,
+) -> Result<Option<IntersectionPoint<T>>, CurveIntersectionError> {
+    if seed.into_iter().any(|t| !is_finite(t)) {
+        return Err(CurveIntersectionError::NonFiniteEvaluation);
+    }
+    refine_impl(
+        first,
+        second,
+        ranges,
+        Some(seed),
+        tolerance,
+        maximum_iterations,
+    )
+}
+fn refine_impl<T: FloatScalar>(
+    first: &dyn Curve<T>,
+    second: &dyn Curve<T>,
+    ranges: [(T, T); 2],
+    seed: Option<[T; 2]>,
+    tolerance: T,
+    maximum_iterations: usize,
+) -> Result<Option<IntersectionPoint<T>>, CurveIntersectionError> {
     let half = T::from_f32(0.5);
     let spans = ranges.map(|(low, high)| high - low);
     if spans
@@ -34,7 +66,13 @@ pub(super) fn refine<T: FloatScalar>(
         return Err(CurveIntersectionError::NumericalRange);
     }
     let refined = solve_bounded_least_squares_2::<T, 3, _>(
-        [half; 2],
+        seed.map_or([half; 2], |seed| {
+            [0, 1].map(|i| {
+                ((seed[i] - ranges[i].0) / spans[i])
+                    .max(T::zero())
+                    .min(T::one())
+            })
+        }),
         [[T::zero(), T::one()]; 2],
         LocalRefinement2Options {
             maximum_iterations,

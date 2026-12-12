@@ -3,8 +3,8 @@ use alloc::vec::Vec;
 
 use super::super::{
     PlanarArrangement, PlanarArrangementCache, PlanarArrangementCurve, PlanarArrangementOptions,
-    PlanarCurveChange, PlanarCurveInput, PlanarCurveIntersection, PlanarDiagnosticCode,
-    PlanarDiagnosticSeverity, PlanarPointLocation, build_planar_arrangement, locate_planar_point,
+    PlanarCurveChange, PlanarCurveInput, PlanarDiagnosticCode, PlanarDiagnosticSeverity,
+    PlanarPointLocation, build_planar_arrangement, locate_planar_point,
     validate_planar_arrangement,
 };
 
@@ -35,8 +35,16 @@ impl PlanarArrangementCurve for Leaf {
     fn interval_is_degenerate(&self, _range: (f32, f32), _tol: f32) -> Option<bool> {
         self.constant.then_some(true)
     }
-    fn intersections(&self, _other: &Self, _tol: f32) -> Vec<PlanarCurveIntersection> {
-        Vec::new()
+    fn intersections(
+        &self,
+        _other: &Self,
+        _tol: f32,
+    ) -> Result<rcmg_curve::CurveIntersectionReport<f32>, rcmg_curve::CurveIntersectionError> {
+        Ok(crate::planar_arrangement::query_fixture_report(
+            Vec::new(),
+            self.parameter_range(),
+            _other.parameter_range(),
+        ))
     }
 }
 fn input(reverse: bool) -> PlanarCurveInput<&'static str, Leaf> {
@@ -173,8 +181,17 @@ fn certified_constant_is_removed_but_unknown_fixed_quarter_alias_is_retained() {
                     .sum::<f32>();
             [derivative, p + t * derivative]
         }
-        fn intersections(&self, _other: &Self, _tol: f32) -> Vec<PlanarCurveIntersection> {
-            Vec::new()
+        fn intersections(
+            &self,
+            _other: &Self,
+            _tol: f32,
+        ) -> Result<rcmg_curve::CurveIntersectionReport<f32>, rcmg_curve::CurveIntersectionError>
+        {
+            Ok(crate::planar_arrangement::query_fixture_report(
+                Vec::new(),
+                self.parameter_range(),
+                _other.parameter_range(),
+            ))
         }
     }
     for t in [0.0, 0.25, 0.5, 0.75, 1.0] {

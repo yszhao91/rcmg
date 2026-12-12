@@ -33,16 +33,12 @@ impl PlanarArrangementCurve for ParametricCurve {
         )
     }
 
-    fn intersections(&self, other: &Self, tolerance: f32) -> Vec<PlanarCurveIntersection> {
+    fn intersections(
+        &self,
+        other: &Self,
+        tolerance: f32,
+    ) -> Result<rcmg_curve::CurveIntersectionReport<f32>, rcmg_curve::CurveIntersectionError> {
         self.intersections_with(other, tolerance)
-            .into_iter()
-            .map(|value| PlanarCurveIntersection {
-                point: [value.point.x, value.point.y],
-                first_parameter: value.parameter_a,
-                second_parameter: value.parameter_b,
-                tangent: value.tangent,
-            })
-            .collect()
     }
 
     fn self_intersections(&self, tolerance: f32) -> Vec<PlanarCurveIntersection> {

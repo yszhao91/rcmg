@@ -2,6 +2,7 @@
 use super::*;
 pub(in crate::planar_arrangement) fn merge<I, C, P>(
     components: &[PlanarComponent<I>],
+    records: &PlanarIntersectionRecords<I>,
     curves: &BTreeMap<I, C>,
     options: PlanarArrangementOptions,
     connections: &P,
@@ -129,9 +130,16 @@ where
                 }),
         );
         merged.open_components += component.arrangement.open_components;
-        merged
-            .diagnostics
-            .extend(component.arrangement.diagnostics.iter().cloned());
+        merged.diagnostics.extend(
+            component
+                .arrangement
+                .diagnostics
+                .iter()
+                .filter(|d| {
+                    d.code != super::super::diagnostic::PlanarDiagnosticCode::IntersectionQuery
+                })
+                .cloned(),
+        );
     }
     // 节点、半边和周期按连通分量增量复用；面包含关系必须在全部周期上统一组装，
     // 否则互不相交的嵌套闭环会丢失孔环并产生重叠区域。
@@ -142,6 +150,7 @@ where
             curve: curve.clone(),
         })
         .collect::<Vec<_>>();
+    super::super::intersections::append_query_coverage(&inputs, records, &mut merged.diagnostics);
     assemble_faces(&inputs, &mut merged, options.tolerance.max(1.0e-7));
     merged
 }

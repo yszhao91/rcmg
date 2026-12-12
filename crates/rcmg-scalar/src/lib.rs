@@ -62,11 +62,11 @@ pub mod tolerance;
 pub mod trig;
 
 pub use approx::{ApproxEq, clamp, inverse_lerp, is_zero, is_zero_default, lerp, remap};
-/// 规范复数值；直接采用通用数值类型，实部/虚部同量纲，不依赖FFT或宿主。
-pub use num_complex::Complex;
 pub use exp_log::ExpLog;
 pub use expansion::{Expansion64, expansion_determinant};
 pub use interval::{Interval64, IntervalError};
+/// 规范复数值；直接采用通用数值类型，实部/虚部同量纲，不依赖FFT或宿主。
+pub use num_complex::Complex;
 pub use polynomial::{
     ExpansionArithmetic, Polynomial64, PolynomialError, RealRootInterval, RootIsolationOptions,
     RootIsolationReport, RootIsolationTermination, isolate_expansion_roots, isolate_real_roots,

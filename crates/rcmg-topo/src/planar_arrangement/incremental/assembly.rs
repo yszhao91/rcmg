@@ -44,6 +44,12 @@ where
             limit: port_limit,
         };
         self.components = build_all(&self.curves, &self.records, self.options, &connections);
-        self.arrangement = merge(&self.components, &self.curves, self.options, &connections);
+        self.arrangement = merge(
+            &self.components,
+            &self.records,
+            &self.curves,
+            self.options,
+            &connections,
+        );
     }
 }

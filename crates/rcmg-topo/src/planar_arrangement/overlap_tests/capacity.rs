@@ -97,8 +97,17 @@ fn source_port_unit_is_not_directed_half_count_and_metric_overlap_rejection_rema
         fn derivative(&self, _: f32) -> [f32; 2] {
             [1., 0.]
         }
-        fn intersections(&self, _: &Self, _: f32) -> Vec<PlanarCurveIntersection> {
-            vec![]
+        fn intersections(
+            &self,
+            other_curve: &Self,
+            _: f32,
+        ) -> Result<rcmg_curve::CurveIntersectionReport<f32>, rcmg_curve::CurveIntersectionError>
+        {
+            Ok(crate::planar_arrangement::query_fixture_report(
+                vec![],
+                self.parameter_range(),
+                other_curve.parameter_range(),
+            ))
         }
         fn overlaps(&self, _: &Self, _: f32) -> bool {
             true

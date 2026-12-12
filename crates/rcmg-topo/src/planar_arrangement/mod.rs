@@ -19,7 +19,11 @@ mod incremental;
 mod incremental_endpoint_tests;
 mod intersections;
 mod location;
+#[cfg(test)]
+mod query_fixture;
 mod query_receipt;
+#[cfg(test)]
+use query_fixture::query_fixture_report;
 pub use query_receipt::{PlanarPairRelation, PlanarQueryError, PlanarQueryReceipt};
 mod owners;
 mod parametric;

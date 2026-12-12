@@ -171,10 +171,7 @@ fn ten_families_use_the_same_original_curve_with_noncopy_ad() {
                 close(actual.values[axis], oracle.values[axis]);
                 let h = actual.hessians[axis].to_dense().unwrap();
                 let expected_h = oracle.hessians[axis].to_dense().unwrap();
-                close(
-                    jet.first.into_iter().nth(axis).unwrap(),
-                    b[(axis, 2)],
-                );
+                close(jet.first.into_iter().nth(axis).unwrap(), b[(axis, 2)]);
                 close(
                     jet.second.into_iter().nth(axis).unwrap(),
                     expected_h[(2, 2)],

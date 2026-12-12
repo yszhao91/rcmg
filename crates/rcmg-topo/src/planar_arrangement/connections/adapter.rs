@@ -18,7 +18,11 @@ impl PlanarArrangementCurve for Line {
     fn derivative(&self, _: f32) -> [f32; 2] {
         core::array::from_fn(|i| self.points[1][i] - self.points[0][i])
     }
-    fn intersections(&self, _: &Self, _: f32) -> Vec<PlanarCurveIntersection> {
+    fn intersections(
+        &self,
+        _: &Self,
+        _: f32,
+    ) -> Result<rcmg_curve::CurveIntersectionReport<f32>, rcmg_curve::CurveIntersectionError> {
         panic!("认证测试不得回原近似intersections")
     }
     fn overlaps(&self, _: &Self, _: f32) -> bool {

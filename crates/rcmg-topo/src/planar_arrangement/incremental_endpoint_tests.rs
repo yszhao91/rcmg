@@ -27,17 +27,27 @@ impl PlanarArrangementCurve for Segment {
     fn derivative(&self, _parameter: f32) -> [f32; 2] {
         [self.end[0] - self.start[0], self.end[1] - self.start[1]]
     }
-    fn intersections(&self, _other: &Self, _tolerance: f32) -> Vec<PlanarCurveIntersection> {
-        if self.false_hit {
-            vec![PlanarCurveIntersection {
-                point: [3.0e-4, 0.0],
-                first_parameter: 3.0e-4,
-                second_parameter: 0.0,
-                tangent: true,
-            }]
-        } else {
-            Vec::new()
-        }
+    fn intersections(
+        &self,
+        _other: &Self,
+        _tolerance: f32,
+    ) -> Result<rcmg_curve::CurveIntersectionReport<f32>, rcmg_curve::CurveIntersectionError> {
+        Ok(crate::planar_arrangement::query_fixture_report(
+            {
+                if self.false_hit {
+                    vec![PlanarCurveIntersection {
+                        point: [3.0e-4, 0.0],
+                        first_parameter: 3.0e-4,
+                        second_parameter: 0.0,
+                        tangent: true,
+                    }]
+                } else {
+                    Vec::new()
+                }
+            },
+            self.parameter_range(),
+            _other.parameter_range(),
+        ))
     }
 }
 

@@ -1,8 +1,7 @@
 //! 真实Skew f32输入与泛型策略：只抵消确证twin，不掩盖非有限积分。
 use super::super::{
     PlanarArrangement, PlanarArrangementCache, PlanarArrangementCurve, PlanarArrangementOptions,
-    PlanarCurveChange, PlanarCurveInput, PlanarCurveIntersection, PlanarDiagnosticCode,
-    build_planar_arrangement,
+    PlanarCurveChange, PlanarCurveInput, PlanarDiagnosticCode, build_planar_arrangement,
 };
 use alloc::{rc::Rc, vec, vec::Vec};
 use core::cell::Cell;
@@ -42,9 +41,19 @@ impl PlanarArrangementCurve for Segment {
         }
         [self.b[0] - self.a[0], self.b[1] - self.a[1]]
     }
-    fn intersections(&self, _other: &Self, _tolerance: f32) -> Vec<PlanarCurveIntersection> {
-        // 固定fixture仅在原端点连接；不伪装成通用求交器。
-        Vec::new()
+    fn intersections(
+        &self,
+        _other: &Self,
+        _tolerance: f32,
+    ) -> Result<rcmg_curve::CurveIntersectionReport<f32>, rcmg_curve::CurveIntersectionError> {
+        Ok(crate::planar_arrangement::query_fixture_report(
+            {
+                // 固定fixture仅在原端点连接；不伪装成通用求交器。
+                Vec::new()
+            },
+            self.parameter_range(),
+            _other.parameter_range(),
+        ))
     }
 }
 fn line(id: usize, a: [f32; 2], b: [f32; 2], weighted: bool) -> PlanarCurveInput<usize, Segment> {

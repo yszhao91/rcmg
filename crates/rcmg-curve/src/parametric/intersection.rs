@@ -3,6 +3,7 @@
 extern crate alloc;
 
 mod analytic;
+mod planar_pair;
 mod refinement;
 mod self_intersection;
 use refinement::refine;
@@ -30,47 +31,6 @@ pub enum LineParameterDomain {
 }
 
 impl ParametricCurve {
-    /// 计算二维草图曲线交点，并用解析导数精化参数。
-    pub fn intersections_with(&self, other: &Self, tolerance: f32) -> Vec<CurveIntersection> {
-        let tolerance = tolerance.max(1.0e-6);
-        if let Some(intersections) = analytic::intersections(self, other, tolerance) {
-            return intersections;
-        }
-        let samples_a = sampled_parameters(self, sample_count(self));
-        let samples_b = sampled_parameters(other, sample_count(other));
-        let mut seeds = Vec::new();
-        for window_a in samples_a.windows(2) {
-            let (ta0, a0) = window_a[0];
-            let (ta1, a1) = window_a[1];
-            for window_b in samples_b.windows(2) {
-                let (tb0, b0) = window_b[0];
-                let (tb1, b1) = window_b[1];
-                if let Some((u, v)) = segment_intersection(a0, a1, b0, b1, tolerance) {
-                    seeds.push((lerp(ta0, ta1, u), lerp(tb0, tb1, v)));
-                } else if let Some((u, v, distance)) = segment_closest(a0, a1, b0, b1)
-                    && distance <= tolerance * 4.0
-                {
-                    seeds.push((lerp(ta0, ta1, u), lerp(tb0, tb1, v)));
-                }
-            }
-        }
-        let mut result: Vec<CurveIntersection> = Vec::new();
-        for (parameter_a, parameter_b) in seeds {
-            let Some(intersection) = refine(self, other, parameter_a, parameter_b, tolerance)
-            else {
-                continue;
-            };
-            if result.iter().any(|existing| {
-                squared_distance(existing.point, intersection.point) <= tolerance * tolerance
-            }) {
-                continue;
-            }
-            result.push(intersection);
-        }
-        result.sort_by(|left, right| left.parameter_a.total_cmp(&right.parameter_a));
-        result
-    }
-
     /// 检测同一参数曲线中相互分离的参数分支交点。
     pub fn self_intersections(&self, tolerance: f32) -> Vec<CurveIntersection> {
         self_intersection::intersections(self, tolerance.max(1.0e-6))
@@ -171,7 +131,7 @@ fn sample_count(curve: &ParametricCurve) -> usize {
         | ParametricCurve::EllipticArc { .. } => 96,
         ParametricCurve::Bezier { control_points }
         | ParametricCurve::BSpline { control_points, .. } => {
-            (control_points.len() * 24).clamp(64, 384)
+            control_points.len().saturating_mul(24).clamp(64, 384)
         }
         _ => 128,
     }
@@ -184,16 +144,20 @@ fn segment_intersection(
     d: XYZ<f32>,
     tolerance: f32,
 ) -> Option<(f32, f32)> {
-    let r = b - a;
-    let s = d - c;
-    let denominator = cross2(r, s);
-    if denominator.abs() <= tolerance * 1.0e-3 {
-        return None;
+    use rcmg_core::XY;
+    use rcmg_geometry::line_incidence::{SegmentIntersection2, intersect_segments_2d};
+    let xy = |p: XYZ<f32>| XY::new(f64::from(p.x), f64::from(p.y));
+    // 只取种子，舍入f64参数不作为拓扑证书；关系算法只归Geometry。
+    let _ = tolerance;
+    match intersect_segments_2d([xy(a), xy(b)], [xy(c), xy(d)]).ok()? {
+        SegmentIntersection2::Point { parameters, .. } => {
+            Some((parameters[0] as f32, parameters[1] as f32))
+        }
+        SegmentIntersection2::Overlap { first, second, .. } => {
+            Some((first[0] as f32, second[0] as f32))
+        }
+        SegmentIntersection2::Disjoint => None,
     }
-    let offset = c - a;
-    let u = cross2(offset, s) / denominator;
-    let v = cross2(offset, r) / denominator;
-    ((-1.0e-5..=1.00001).contains(&u) && (-1.0e-5..=1.00001).contains(&v)).then_some((u, v))
 }
 
 /// 仍是Metric采样候选，不认证拓扑相交；原短段门保持，最近点计算只有Geometry一份。
@@ -213,15 +177,7 @@ fn segment_closest(a: XYZ<f32>, b: XYZ<f32>, c: XYZ<f32>, d: XYZ<f32>) -> Option
 }
 
 fn clamp_domain(curve: &ParametricCurve, parameter: f32) -> f32 {
-    let (start, end) = curve.domain();
-    match curve {
-        ParametricCurve::Circle { .. }
-        | ParametricCurve::Ellipse { .. }
-        | ParametricCurve::BSpline { closed: true, .. } => {
-            start + (parameter - start).rem_euclid(end - start)
-        }
-        _ => parameter.clamp(start.min(end), start.max(end)),
-    }
+    curve.normalized_parameter(parameter)
 }
 fn line_parameter_valid(domain: LineParameterDomain, parameter: f32) -> bool {
     match domain {
