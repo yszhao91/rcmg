@@ -57,6 +57,7 @@ jobs:
           cargo test --locked -p rcmg-mesh --test measurement_contract --test triangle_winding_contract
           cargo test --locked -p rcmg-topo --test derived_measures_contract --test derived_solid_properties
           cargo test --locked -p rcmg-topo --test validation_contract
+          cargo test --locked -p rcmg-topo --test planar_query_coverage
           cargo test --locked -p rcmg-cad --test curve_shared_evaluation
           cargo test --locked -p rcmg-cad --test arrangement_interval_identity_contract
           cargo clippy --locked -p rcmg-traits -p rcmg-core -p rcmg-calculus -p rcmg-curve -p rcmg-cad --all-targets -- -D warnings
