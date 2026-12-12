@@ -94,9 +94,12 @@ fn actual_native_cubic_self_intersection_preserves_inner_leaf_with_open_branches
             xyz(3.0, 6.0),
         ],
     };
-    let hits = curve.self_intersections(1.0e-5);
-    assert!(hits.iter().any(|h| (h.parameter_a-0.25).abs()<1.0e-4
-        && (h.parameter_b-0.75).abs()<1.0e-4),"{hits:?}");
+    let hits = curve.self_intersections(1.0e-5).unwrap().intersections;
+    assert!(
+        hits.iter()
+            .any(|h| (h.t1 - 0.25).abs() < 1.0e-4 && (h.t2.unwrap() - 0.75).abs() < 1.0e-4),
+        "{hits:?}"
+    );
     let result = build_planar_arrangement(&[input(curve)], options());
     assert_eq!(result.faces.len(), 1);
     assert!(
@@ -146,9 +149,17 @@ fn native_line_certifies_only_valid_intervals_and_exact_tolerance_boundary() {
     );
     let result = build_planar_arrangement(&[input(constant)], options());
     assert!(result.half_edges.is_empty());
-    assert_eq!(
-        result.diagnostics[0].code,
-        PlanarDiagnosticCode::ZeroLengthEdge
+    assert!(
+        result
+            .diagnostics
+            .iter()
+            .any(|d| d.code == PlanarDiagnosticCode::ZeroLengthEdge)
+    );
+    assert!(
+        result
+            .diagnostics
+            .iter()
+            .any(|d| d.intersection_query.is_some())
     );
     let tol = 0.25_f32;
     for (length, expected) in [(tol, Some(true)), (tol.next_up(), Some(false))] {
@@ -199,11 +210,11 @@ fn native_quarter_alias_is_not_certified_constant_and_keeps_four_real_regions() 
     }
     assert!(curve.point_at(0.125).x.abs() > 0.5);
     assert_eq!(curve.interval_is_degenerate((0.0, 1.0), 1.0e-5), None);
-    let hits = curve.self_intersections(1.0e-5);
+    let hits = curve.self_intersections(1.0e-5).unwrap().intersections;
     assert!(!hits.is_empty());
     assert!(
         hits.iter()
-            .all(|h| (0.0..=1.0).contains(&h.parameter_a) && (0.0..=1.0).contains(&h.parameter_b)),
+            .all(|h| (0.0..=1.0).contains(&h.t1) && (0.0..=1.0).contains(&h.t2.unwrap())),
         "{hits:?}"
     );
     let result = build_planar_arrangement(&[input(curve)], options());

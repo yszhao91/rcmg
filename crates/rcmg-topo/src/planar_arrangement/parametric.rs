@@ -1,8 +1,6 @@
 //! Curve原类型到Topo平面排列的唯一适配；当前trait合同为f32。
 
-use alloc::vec::Vec;
-
-use super::{PlanarArrangementCurve, PlanarCurveIntersection, PlanarCurveProjection};
+use super::{PlanarArrangementCurve, PlanarCurveProjection};
 use rcmg_core::XYZ;
 
 use rcmg_curve::ParametricCurve;
@@ -41,16 +39,11 @@ impl PlanarArrangementCurve for ParametricCurve {
         self.intersections_with(other, tolerance)
     }
 
-    fn self_intersections(&self, tolerance: f32) -> Vec<PlanarCurveIntersection> {
+    fn self_intersections(
+        &self,
+        tolerance: f32,
+    ) -> Result<rcmg_curve::CurveIntersectionReport<f32>, rcmg_curve::CurveIntersectionError> {
         ParametricCurve::self_intersections(self, tolerance)
-            .into_iter()
-            .map(|value| PlanarCurveIntersection {
-                point: [value.point.x, value.point.y],
-                first_parameter: value.parameter_a,
-                second_parameter: value.parameter_b,
-                tangent: value.tangent,
-            })
-            .collect()
     }
 
     fn overlaps(&self, other: &Self, tolerance: f32) -> bool {

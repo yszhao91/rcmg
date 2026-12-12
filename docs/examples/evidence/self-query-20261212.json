@@ -1,0 +1,49 @@
+{
+  "status": "bounded_self_query_local_passed",
+  "source_state": "Tested local scope; fixed public CI/Pages still separate",
+  "owner": "Curve canonical report and Optim refinement; Topo current-source coverage",
+  "native_math_and_demo_passed": 1669,
+  "native_math_timing_ignored": 1,
+  "private_Xor_host": {
+    "passed": 1133,
+    "ignored": 63,
+    "scope": "Full CAD library; filtered query/trim tests included, not added again; not entire App pointer acceptance"
+  },
+  "native_wasm": {
+    "cases": 167,
+    "presets": 478,
+    "generated": 2483,
+    "self_presets": 6,
+    "self_generated": 48,
+    "reuse": "After visual-only change, full478 presets replayed; identical Rust/native/WASM and unchanged2435 inputs preserved, changed48 replayed with raw provenance."
+  },
+  "browser": {
+    "pages": 1,
+    "scenario_routes": 6,
+    "presets": 6,
+    "generated": 6,
+    "copied_JS_executed": 6,
+    "strict_TS": 6,
+    "actual_changes": {
+      "control_polygon_changes_pixels": true,
+      "end_edit_removes_candidates": true,
+      "monotone_edit_proves_injectivity": true,
+      "tiny_scale": true,
+      "projected_Z": true,
+      "native_reverse": true,
+      "fit_preserves_result": true
+    },
+    "menu_entries": 187,
+    "menu_routes": 614,
+    "errors": 0,
+    "warnings": 0,
+    "visual": "Initial tiny loop rejected for presentation; final real input endX=3, larger visible loop and auto fitting reviewed. Original exact1/4,3/4 native oracle retained."
+  },
+  "wasm_sha256": "c8723daeb3a8d705d413c159d7d3f66891a2734e65d9274a9f73414f5f3245db",
+  "bindgen_wasm_sha256": "fa677d43bb4fd59109502b716c21ff8ae08f00aed5c7d2b4fd6d6c79649bd02c",
+  "limits": [
+    "Only established nonzero XY Line / polynomial Bezier XY monotonicity permits complete empty self report; other branches retain SelfIntersectionCoverage. No all-curve/global-self certificate.",
+    "Implicit-line and host unbounded algebra remain next original API slice. No whole App physical-pointer or production peak/tail claim.",
+    "Formal SDK/platform/feature/registry and other original seven Release gates remain open; no npm/crates.io/tag/Release."
+  ]
+}

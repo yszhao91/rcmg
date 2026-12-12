@@ -240,4 +240,13 @@ Xor只作原图元/身份转换及原圆弧“正值向外”的命令符号适�
 [线段关系](https://yszhao91.github.io/rcmg/examples/showcase-planar-line-query.html)与
 [Bezier候选](https://yszhao91.github.io/rcmg/examples/showcase-planar-bezier-query.html)分开演示。
 原生f64三维共同Curve查询仍使用`curve_curve_intersection_with_options`，不把二维投影冒充空间求交。
-当前二维节点尚在固定源码验收；旧自交/无界线、完整正式绑定及注册包门继续原计划。
+原二维pair已在公开98684aa有限签收；无界线、完整正式绑定及注册包门继续原计划。
+
+
+## 自交报告与独立示例
+
+原f32 `self_intersections`改用共同Result/Report；正容差不抬高，原XY投影、双参数与未确认范围保留。
+只在XY单射证据成立时签完整空结果，不把Z单调或采样无交冒充证明。默认Topo策略也保未知。
+独立[自交示例](https://yszhao91.github.io/rcmg/examples/showcase-planar-self-query.html)展示回折、单调、
+空候选、不同Z、微小尺度与首尾闭合，可编辑控制点、尺度、方向与种子。
+本片已本地有限签收；公开固定源/CI/Pages另验，隐式线仍待收口。

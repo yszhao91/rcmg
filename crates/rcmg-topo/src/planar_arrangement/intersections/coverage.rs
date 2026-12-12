@@ -15,14 +15,22 @@ pub(in crate::planar_arrangement) fn append<I: Clone + Ord, C>(
         let mut diagnostic = match quality {
             Ok(ranges) => PlanarDiagnostic::warning(
                 PlanarDiagnosticCode::IntersectionQuery,
-                format!("曲线对尚有未认证原生区间: {ranges:?}"),
-                vec![a.clone(), b.clone()],
+                format!("曲线求交尚有未认证原生区间: {ranges:?}"),
+                if a == b {
+                    vec![a.clone()]
+                } else {
+                    vec![a.clone(), b.clone()]
+                },
                 None,
             ),
             Err(error) => PlanarDiagnostic::error(
                 PlanarDiagnosticCode::IntersectionQuery,
-                format!("曲线对查询失败: {error}"),
-                vec![a.clone(), b.clone()],
+                format!("曲线求交失败: {error}"),
+                if a == b {
+                    vec![a.clone()]
+                } else {
+                    vec![a.clone(), b.clone()]
+                },
                 None,
             ),
         };

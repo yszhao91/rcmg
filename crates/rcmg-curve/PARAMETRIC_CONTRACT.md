@@ -234,11 +234,33 @@ remain unknown, and bounds do not certify all evaluator rounding or full interse
 其它表示保原解析/分段候选，并使用同一有界最小二乘正文精化XY残差；
 完整原生参数矩形始终保UncertifiedCoverage。固定每侧最多384分段、最多147456片对；
 这是访问片对的界，不是任意输入次数/控制点数量的总运算量界或性能保证。
-空候选不能解释为Disjoint，也不证明根数/唯一性/自交/材料区域。旧自交与隐式直线接口
-仍是另列待收口的f32候选入口，本片不冒充三者已整体完成。
+空候选不能解释为Disjoint，也不证明根数/唯一性/自交/材料区域。自交沿下节共同报告处理；隐式直线接口仍是另列待收口的f32候选入口，不能混算完成。
 
 Topo策略直接接收同一检查报告；查询错误是Error，未解决范围是Warning并保原生数据，
 且增量移除/替换后从当前Records再投影诊断，不缓存跨来源旧警告。认证Line策略沿原证据路径。
 Xor查询响应新增coverage：complete_within_tolerance、partial、legacy_unverified；
 最后一种明确指旧无界候选，不能与已覆盖空数组混淆。原Metric裁剪/延伸仍消费候选，
 不声称全域根已枚举；实际错误向上传递，不再unwrap_or_default伪造无命中。
+
+
+## 原生XY自交报告
+
+`ParametricCurve<f32>::self_intersections(tolerance_m)`返回同一Result/Report，原Z须有限、输出Z=0。
+无效来源或非正/非有限容差明确InvalidInput，不再抬到1e-6m；畸形节点须在domain索引前拒绝。
+交点保原生有序t1/t2；旧分段访问、非邻资格、周期首尾与同段/相邻段覆盖缺口分别处理。
+仅非零XY Line和原Bezier的X/Y单调坐标证明允许完整空结果；Z单调不能证明XY投影单射。
+其它情形保完整原生参数方形及SelfIntersectionCoverage。没有候选不等于无自交；首尾闭合不等于内部交叉。
+
+分段候选在原叶参数域内调用同一Optim精化，不保第二份Newton。区间求交保持原1/8收敛目标；
+自交仅候选模式按请求世界误差复验，在f32存储限制下不强制更严的内部目标，但始终保未认证范围。
+去重须同时核对几何距离与两个原生参数，不用世界误差直接作为参数阈值。
+原精化端点夹域/越界拒绝测试迁到共同核，未删除；完整自交认证和大规模性能不在此片签收。
+
+Topo策略直接消费报告，默认未实现策略是未知；丢弃坏候选后保覆盖缺口，缺双参数或查询失败为明确错误。
+覆盖只保同一Records并沿原生命周期移除/替换，不保过期来源；自交诊断只列一个来源ID。
+
+*The native f32 XY self-query now returns the same checked report. Invalid sources/tolerances are errors;
+only an established XY injectivity proof permits complete empty output. Other branches retain
+SelfIntersectionCoverage. Refinement is shared, but candidate acceptance cannot grant interval coverage.
+Original parameters and source data are preserved; generic 3D/f64 queries and legacy implicit-line
+queries keep their separate documented contracts.*

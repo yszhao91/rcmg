@@ -1529,12 +1529,20 @@
         {
           "root": "rcmg",
           "path": "crates/rcmg-topo/src/planar_arrangement/intersections/query.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-curve/src/parametric/intersection/self_intersection.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-curve/src/intersection/refine.rs"
         }
       ],
-      "findings": "同一十族原生f32/f64求值/Jet、精确切分/截取，以及采样与可编辑Bezier偏移。后者公开8039a087三CI签收，修小尺度阈值/斜空间线XY法向错误，原native域和累计预算保留。样点不是连续证书；完整f64 CAD作者、全族精度及生产峰值/长尾仍未关闭。 原完整区间同一性/XY退化证书已沿同一类型支持f64，修非法Z获证；精确互补参数与向外界三态分开。282 scoped、160例442预设2195种子及两网页八JS/TS通过；公开5c3e25bc三CI、2038同CI在线文件签收。曲线平面有界搜索公开68b3355f签收，旧二维候选仍开放。 同一ParametricCurve正权BSpline直接复用NURBS向外界；修原生域内周期运算大平移消差造成提前回绕，保留真正终点和域外原周期政策。477项Owner/约束/CAD/Xor作者链通过，独立参数域demo及全量162例452预设2275随机公开21605501三CI、2075同CI在线文件签收。 原解析XY保型偏移和支持线/圆拾取已在同一Curve归集并本地有界签收，移除Xor固定世界尺度阈值；325 scoped、164/461/2347同源、两个独立页九JS/TS及184/594菜单通过，公开接续。 原二维pair检查报告正在收口：Line直接Geometry认证，采样/解析候选保完整未认证域；Topo与Xor响应质量同步。旧self/隐式线仍开放，当前候选不计完成。",
-      "implementation_verification": "bounded_planar_pair_local_passed_20261212",
-      "native": "本片Curve294/Topo458/CAD884+18/示例8/Xor查询3裁剪1，共1666不重复通过，1原有计时探针忽略；strict/no-default/全Xorall-target/Rustdoc通过。前序节点不重复加总。原CAD作者f32；self/隐式线和无界代数仍开放。",
-      "wasm": "本片166例472预设2435生成同源全量通过；两独立页11JS/TS与8真实参数变化、186/607菜单通过，公开另验；不是完整SDK或全域根数证明。",
+      "findings": "同一ParametricCurve十族原生f32/f64求值/Jet、切分/截取、采样及可编辑Bezier偏移已有有限合同；支持原生域、完整区间同一性/XY退化、NURBS向外界和有界平面搜索。解析XY保型偏移公开4a9e434，原二维pair检查报告公开98684aa已有限签收。原XY self改共同Result/Report，复用同一精化，保原生双参数和SelfIntersectionCoverage；只在原XY单射证书成立时完整空结果，本片本地2802项不重复通过、64项原有未执行，公开另验。旧隐式线/宿主无界代数、完整自交/全域根数或材料证书、完整f64 CAD作者、全族精度和生产峰值/长尾仍开放。源码存在或这些演示不等于整族成熟。",
+      "implementation_verification": "bounded_self_query_local_passed_20261212",
+      "native": "Curve298/Topo459/CAD884+18/示例10=1669；完整XorCAD1133通过/63原有未执行，合计2802不重复通过/64未执行，旧查询3/裁剪1不再另加。strict/no-default/全Xorall-target/全Rustdoc通过；非整个App指针/生产签收。",
+      "wasm": "167例478预设2483生成；自交6情形及48生成，六本地复制JS/严格TS、187/614菜单通过。图像改清晰输入后只复验变更范围，保同Rust/native/WASM哈希和2435未变输入原回执；公开另验。",
       "performance": "9个固定WASM JSON边界负载，各31样本/5预热；纯核/生产长尾与峰值未认证",
       "demo_ids": [
         "showcase-parametric-native",
@@ -1550,7 +1558,8 @@
         "showcase-analytic-line-offset",
         "showcase-analytic-circular-offset",
         "showcase-planar-line-query",
-        "showcase-planar-bezier-query"
+        "showcase-planar-bezier-query",
+        "showcase-planar-self-query"
       ],
       "binding": "本片真实WASM/复制JS-TS；不等于正式npm/crates.io已发布",
       "owner_status": "existing_or_proposed_with_existing_capability_family",

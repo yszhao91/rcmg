@@ -56,6 +56,7 @@ impl ParametricCurve {
                 seed,
                 tolerance,
                 32,
+                false,
             )?
             else {
                 continue;
@@ -79,7 +80,7 @@ impl ParametricCurve {
     }
 }
 
-fn samples(curve: &ParametricCurve) -> Result<Vec<(f32, XYZ<f32>)>, Error> {
+pub(super) fn samples(curve: &ParametricCurve) -> Result<Vec<(f32, XYZ<f32>)>, Error> {
     let samples = sampled_parameters(curve, sample_count(curve));
     for &(t, point) in &samples {
         let derivative = curve.jet(t).first;
@@ -91,7 +92,7 @@ fn samples(curve: &ParametricCurve) -> Result<Vec<(f32, XYZ<f32>)>, Error> {
 }
 
 /// 借用原表示的XY投影，不复制控制点、不建立第二份曲线数据。
-struct Planar<'a>(&'a ParametricCurve);
+pub(super) struct Planar<'a>(pub(super) &'a ParametricCurve);
 impl Curve<f32> for Planar<'_> {
     fn evaluate(&self, t: f32) -> XYZ<f32> {
         xy(self.0.point_at(t))

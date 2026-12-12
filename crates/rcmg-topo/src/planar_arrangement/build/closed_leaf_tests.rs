@@ -146,10 +146,16 @@ fn certified_constant_is_removed_but_unknown_fixed_quarter_alias_is_retained() {
     };
     let result = build_planar_arrangement(&[constant], options());
     assert!(result.nodes.is_empty() && result.half_edges.is_empty() && result.faces.is_empty());
-    assert_eq!(
-        result.diagnostics[0].code,
-        PlanarDiagnosticCode::ZeroLengthEdge
+    assert!(
+        result
+            .diagnostics
+            .iter()
+            .any(|d| d.code == PlanarDiagnosticCode::ZeroLengthEdge)
     );
+    assert!(result.diagnostics.iter().any(|d| matches!(
+        &d.intersection_query,
+        Some(Ok(ranges)) if ranges.iter().any(|r| r.reason == rcmg_curve::UnresolvedReason::SelfIntersectionCoverage)
+    )));
 
     #[derive(Clone)]
     struct Alias;

@@ -29,12 +29,44 @@ pub(in crate::planar_arrangement) fn self_query<I, C, P>(
         }
         return;
     }
-    let hits = input
-        .1
-        .self_intersections(tolerance)
-        .into_iter()
-        .filter(|hit| intersection_matches(input.1, input.1, hit, tolerance))
-        .collect::<Vec<_>>();
+    let key = (input.0.clone(), input.0.clone());
+    let mut report = match input.1.self_intersections(tolerance) {
+        Ok(report) => report,
+        Err(error) => {
+            records.query_coverage.insert(key, Err(error));
+            return;
+        }
+    };
+    let mut hits = Vec::new();
+    let mut rejected = false;
+    for hit in report.intersections {
+        let Some(t2) = hit.t2 else {
+            records
+                .query_coverage
+                .insert(key, Err(rcmg_curve::CurveIntersectionError::InvalidInput));
+            return;
+        };
+        let projected = PlanarCurveIntersection {
+            point: [hit.point.x, hit.point.y],
+            first_parameter: hit.t1,
+            second_parameter: t2,
+            tangent: hit.intersection_type != rcmg_curve::IntersectionType::Transversal,
+        };
+        if intersection_matches(input.1, input.1, &projected, tolerance) {
+            hits.push(projected);
+        } else {
+            rejected = true;
+        }
+    }
+    if rejected {
+        report.unresolved.push(rcmg_curve::UnresolvedCurveRegion {
+            ranges: [input.1.parameter_range(); 2],
+            reason: rcmg_curve::UnresolvedReason::UncertifiedCoverage,
+        });
+    }
+    if !report.unresolved.is_empty() {
+        records.query_coverage.insert(key, Ok(report.unresolved));
+    }
     if !hits.is_empty() {
         records.self_hits.insert(input.0.clone(), hits);
     }

@@ -11,10 +11,20 @@ pub(super) fn refine<T: FloatScalar>(
     tolerance: T,
     maximum_iterations: usize,
 ) -> Result<Option<IntersectionPoint<T>>, CurveIntersectionError> {
-    refine_impl(first, second, ranges, None, tolerance, maximum_iterations)
+    refine_impl(
+        first,
+        second,
+        ranges,
+        None,
+        tolerance,
+        maximum_iterations,
+        false,
+    )
 }
 
-/// 已存在的候选只提供原生参数种子；仍复用同一个有界最小二乘和残差检查。
+/// 提供原生参数种子，复用同一个有界最小二乘和世界残差检查。
+/// candidate_only仅用于显式未认证的自交候选：允许存储精度下满足世界误差的点；
+/// 其余现有调用保留原内部收敛余量，不能因迁移自交而改变其它查询的候选行为。
 pub(crate) fn refine_from_seed<T: FloatScalar>(
     first: &dyn Curve<T>,
     second: &dyn Curve<T>,
@@ -22,6 +32,7 @@ pub(crate) fn refine_from_seed<T: FloatScalar>(
     seed: [T; 2],
     tolerance: T,
     maximum_iterations: usize,
+    candidate_only: bool,
 ) -> Result<Option<IntersectionPoint<T>>, CurveIntersectionError> {
     if seed.into_iter().any(|t| !is_finite(t)) {
         return Err(CurveIntersectionError::NonFiniteEvaluation);
@@ -33,6 +44,7 @@ pub(crate) fn refine_from_seed<T: FloatScalar>(
         Some(seed),
         tolerance,
         maximum_iterations,
+        candidate_only,
     )
 }
 fn refine_impl<T: FloatScalar>(
@@ -42,6 +54,7 @@ fn refine_impl<T: FloatScalar>(
     seed: Option<[T; 2]>,
     tolerance: T,
     maximum_iterations: usize,
+    candidate_only: bool,
 ) -> Result<Option<IntersectionPoint<T>>, CurveIntersectionError> {
     let half = T::from_f32(0.5);
     let spans = ranges.map(|(low, high)| high - low);
@@ -112,7 +125,9 @@ fn refine_impl<T: FloatScalar>(
     if !is_finite(distance) {
         return Err(CurveIntersectionError::NonFiniteEvaluation);
     }
-    if distance > tolerance || refined.residual_norm > normalized_tolerance {
+    // 区间搜索保原1/8收敛余量，避免提前接纳相邻叶中的低精度候选。
+    // 仅候选入口允许f32存储限制下满足原世界误差的点，但不带完整覆盖证书。
+    if distance > tolerance || (!candidate_only && refined.residual_norm > normalized_tolerance) {
         return Ok(None);
     }
     let first_tangent = first.derivative(t1).try_normalize();

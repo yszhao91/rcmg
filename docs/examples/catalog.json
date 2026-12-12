@@ -305,7 +305,8 @@
         "showcase-analytic-line-offset",
         "showcase-analytic-circular-offset",
         "showcase-planar-line-query",
-        "showcase-planar-bezier-query"
+        "showcase-planar-bezier-query",
+        "showcase-planar-self-query"
       ],
       "gap": "仅所列入口的有限合同；源码/原生/WASM/网页验收分别记录，不表示该库全部算法已展示。",
       "scope": "代表性公开入口导航，不是逐函数能力认证或完整性声明"
@@ -32275,34 +32276,64 @@
       "visual_url": "labs.html#showcase-planar-line-query",
       "checks": {
         "rust_compile": {
-          "status": "not_verified",
-          "evidence": [],
-          "scope": "原Release旧二维曲线对接口候选，未封存或发行；不含旧自交/无界线完整性收口。"
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/planar-query-20261212.json"
+            }
+          ],
+          "scope": "Accepted public98684aa threeCI/fifteen named contracts/actual11JS-TS and2149 same-CI files; native f32 XY pair scope only."
         },
         "rust_native": {
-          "status": "not_verified",
-          "evidence": [],
-          "scope": "原Release旧二维曲线对接口候选，未封存或发行；不含旧自交/无界线完整性收口。"
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/planar-query-20261212.json"
+            }
+          ],
+          "scope": "Accepted public98684aa threeCI/fifteen named contracts/actual11JS-TS and2149 same-CI files; native f32 XY pair scope only."
         },
         "wasm_compile": {
-          "status": "not_verified",
-          "evidence": [],
-          "scope": "原Release旧二维曲线对接口候选，未封存或发行；不含旧自交/无界线完整性收口。"
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/planar-query-20261212.json"
+            }
+          ],
+          "scope": "Accepted public98684aa threeCI/fifteen named contracts/actual11JS-TS and2149 same-CI files; native f32 XY pair scope only."
         },
         "wasm_run": {
-          "status": "not_verified",
-          "evidence": [],
-          "scope": "原Release旧二维曲线对接口候选，未封存或发行；不含旧自交/无界线完整性收口。"
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/planar-query-20261212.json"
+            }
+          ],
+          "scope": "Accepted public98684aa threeCI/fifteen named contracts/actual11JS-TS and2149 same-CI files; native f32 XY pair scope only."
         },
         "visual_interaction": {
-          "status": "not_verified",
-          "evidence": [],
-          "scope": "原Release旧二维曲线对接口候选，未封存或发行；不含旧自交/无界线完整性收口。"
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/planar-query-20261212.json"
+            }
+          ],
+          "scope": "Accepted public98684aa threeCI/fifteen named contracts/actual11JS-TS and2149 same-CI files; native f32 XY pair scope only."
         },
         "pages_online": {
-          "status": "not_verified",
-          "evidence": [],
-          "scope": "原Release旧二维曲线对接口候选，未封存或发行；不含旧自交/无界线完整性收口。"
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/planar-query-20261212.json"
+            }
+          ],
+          "scope": "Accepted public98684aa threeCI/fifteen named contracts/actual11JS-TS and2149 same-CI files; native f32 XY pair scope only."
         }
       },
       "description": "蓝色第一来源、灰色第二来源，橙点是原RCMG返回的交点；状态明确区分已覆盖、部分结果和原生精度不足。两种查询分开页面，不把采样空候选当成无交。",
@@ -32476,34 +32507,64 @@
       "visual_url": "labs.html#showcase-planar-bezier-query",
       "checks": {
         "rust_compile": {
-          "status": "not_verified",
-          "evidence": [],
-          "scope": "原Release旧二维曲线对接口候选，未封存或发行；不含旧自交/无界线完整性收口。"
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/planar-query-20261212.json"
+            }
+          ],
+          "scope": "Accepted public98684aa threeCI/fifteen named contracts/actual11JS-TS and2149 same-CI files; native f32 XY pair scope only."
         },
         "rust_native": {
-          "status": "not_verified",
-          "evidence": [],
-          "scope": "原Release旧二维曲线对接口候选，未封存或发行；不含旧自交/无界线完整性收口。"
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/planar-query-20261212.json"
+            }
+          ],
+          "scope": "Accepted public98684aa threeCI/fifteen named contracts/actual11JS-TS and2149 same-CI files; native f32 XY pair scope only."
         },
         "wasm_compile": {
-          "status": "not_verified",
-          "evidence": [],
-          "scope": "原Release旧二维曲线对接口候选，未封存或发行；不含旧自交/无界线完整性收口。"
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/planar-query-20261212.json"
+            }
+          ],
+          "scope": "Accepted public98684aa threeCI/fifteen named contracts/actual11JS-TS and2149 same-CI files; native f32 XY pair scope only."
         },
         "wasm_run": {
-          "status": "not_verified",
-          "evidence": [],
-          "scope": "原Release旧二维曲线对接口候选，未封存或发行；不含旧自交/无界线完整性收口。"
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/planar-query-20261212.json"
+            }
+          ],
+          "scope": "Accepted public98684aa threeCI/fifteen named contracts/actual11JS-TS and2149 same-CI files; native f32 XY pair scope only."
         },
         "visual_interaction": {
-          "status": "not_verified",
-          "evidence": [],
-          "scope": "原Release旧二维曲线对接口候选，未封存或发行；不含旧自交/无界线完整性收口。"
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/planar-query-20261212.json"
+            }
+          ],
+          "scope": "Accepted public98684aa threeCI/fifteen named contracts/actual11JS-TS and2149 same-CI files; native f32 XY pair scope only."
         },
         "pages_online": {
-          "status": "not_verified",
-          "evidence": [],
-          "scope": "原Release旧二维曲线对接口候选，未封存或发行；不含旧自交/无界线完整性收口。"
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/planar-query-20261212.json"
+            }
+          ],
+          "scope": "Accepted public98684aa threeCI/fifteen named contracts/actual11JS-TS and2149 same-CI files; native f32 XY pair scope only."
         }
       },
       "description": "蓝色第一来源、灰色第二来源，橙点是原RCMG返回的交点；状态明确区分已覆盖、部分结果和原生精度不足。两种查询分开页面，不把采样空候选当成无交。",
@@ -32607,6 +32668,210 @@
           ]
         ]
       }
+    },
+    {
+      "id": "showcase-planar-self-query",
+      "title": "曲线自交",
+      "category": "geometry",
+      "kind": "web_lab",
+      "source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/cases/planar_self_query.rs"
+      },
+      "source_present": true,
+      "entry_selector": "planar-self-query",
+      "modules": [
+        "rcmg-curve"
+      ],
+      "support_modules": [
+        "rcmg-core",
+        "rcmg-geometry",
+        "rcmg-optim",
+        "rcmg-scalar"
+      ],
+      "visual_url": "labs.html#showcase-planar-self-query",
+      "checks": {
+        "rust_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/self-query-20261212.json"
+            }
+          ],
+          "scope": "Bounded local native/WASM and actual Chrome JS/TS; fixed public source separate, not formal SDK."
+        },
+        "rust_native": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/self-query-20261212.json"
+            }
+          ],
+          "scope": "Bounded local native/WASM and actual Chrome JS/TS; fixed public source separate, not formal SDK."
+        },
+        "wasm_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/self-query-20261212.json"
+            }
+          ],
+          "scope": "Bounded local native/WASM and actual Chrome JS/TS; fixed public source separate, not formal SDK."
+        },
+        "wasm_run": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/self-query-20261212.json"
+            }
+          ],
+          "scope": "Bounded local native/WASM and actual Chrome JS/TS; fixed public source separate, not formal SDK."
+        },
+        "visual_interaction": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/self-query-20261212.json"
+            }
+          ],
+          "scope": "Bounded local native/WASM and actual Chrome JS/TS; fixed public source separate, not formal SDK."
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "首个Release原自交API迁移候选，最终native/WASM/实际交互与公开固定提交尚待验收。"
+        }
+      },
+      "description": "只看一条曲线：改变回折和末端位置，观察同一位置的两个原生参数；单调证明、空候选未认证、首尾闭合各自展示。",
+      "units": "原生f32控制点/容差为m；显示坐标=原m/display_scale_m，Bezier参数[0,1]无量纲。末端X、回折X、高度和Z梯度都是乘同一scale的无量纲系数；反向只改变来源参数方向。",
+      "web_adaptation": "直接消费原ParametricCurve::self_intersections共同报告。空候选不是无自交证明，未实现的覆盖不隐藏。",
+      "capability_ids": [
+        "Curves"
+      ],
+      "runtime": {
+        "kind": "showcase",
+        "case_id": "planar-self-query",
+        "presets": {
+          "回折自交 / Self-crossing": {
+            "scale_exponent": 0,
+            "tolerance_ratio": 1e-05,
+            "end_x_ratio": 3,
+            "return_x_ratio": 0,
+            "height_ratio": 3,
+            "z_slope_ratio": 0,
+            "segments": 128,
+            "reverse": false,
+            "show_controls": false
+          },
+          "单调证明 / Monotone proof": {
+            "scale_exponent": 0,
+            "tolerance_ratio": 1e-05,
+            "end_x_ratio": 18,
+            "return_x_ratio": 13,
+            "height_ratio": 3,
+            "z_slope_ratio": 0,
+            "segments": 128,
+            "reverse": false,
+            "show_controls": false
+          },
+          "空候选未认证 / Empty is unknown": {
+            "scale_exponent": 0,
+            "tolerance_ratio": 1e-05,
+            "end_x_ratio": 18,
+            "return_x_ratio": 0,
+            "height_ratio": 3,
+            "z_slope_ratio": 0,
+            "segments": 128,
+            "reverse": false,
+            "show_controls": false
+          },
+          "不同Z的XY自交 / XY projection": {
+            "scale_exponent": 0,
+            "tolerance_ratio": 1e-05,
+            "end_x_ratio": 3,
+            "return_x_ratio": 0,
+            "height_ratio": 3,
+            "z_slope_ratio": 3,
+            "segments": 128,
+            "reverse": false,
+            "show_controls": false
+          },
+          "微小尺度 / Tiny scale": {
+            "scale_exponent": -12,
+            "tolerance_ratio": 1e-05,
+            "end_x_ratio": 3,
+            "return_x_ratio": 0,
+            "height_ratio": 3,
+            "z_slope_ratio": 0,
+            "segments": 128,
+            "reverse": false,
+            "show_controls": false
+          },
+          "首尾闭合 / Closed endpoints": {
+            "scale_exponent": 0,
+            "tolerance_ratio": 1e-05,
+            "end_x_ratio": 0,
+            "return_x_ratio": 0,
+            "height_ratio": 3,
+            "z_slope_ratio": 0,
+            "segments": 128,
+            "reverse": false,
+            "show_controls": false
+          }
+        }
+      },
+      "rust_command": "cargo run --manifest-path examples/showcase/Cargo.toml --bin rcmg-showcase-cli -- planar-self-query '<JSON>'",
+      "title_en": "Curve self-intersections",
+      "binding_source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/runtime.rs"
+      },
+      "kernel_sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-curve/src/parametric/intersection/self_intersection.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-curve/src/intersection/refine.rs"
+        }
+      ],
+      "rustdoc_paths": [
+        "geometry/curve/enum.ParametricCurve.html",
+        "geometry/curve/struct.CurveIntersectionReport.html"
+      ],
+      "navigation_group": "curves",
+      "input_scenarios": [
+        {
+          "id": "crossing",
+          "preset": "回折自交 / Self-crossing"
+        },
+        {
+          "id": "monotone",
+          "preset": "单调证明 / Monotone proof"
+        },
+        {
+          "id": "outside",
+          "preset": "空候选未认证 / Empty is unknown"
+        },
+        {
+          "id": "projected",
+          "preset": "不同Z的XY自交 / XY projection"
+        },
+        {
+          "id": "tiny",
+          "preset": "微小尺度 / Tiny scale"
+        },
+        {
+          "id": "closed",
+          "preset": "首尾闭合 / Closed endpoints"
+        }
+      ]
     }
   ],
   "library_checks": [

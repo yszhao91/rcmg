@@ -22,6 +22,7 @@ RCMG 是以 Rust 实现的通用数学与几何内核：同时提供**数据结�
 | 输出可编辑的 Bezier 偏移段 | [三次偏移拟合](https://yszhao91.github.io/rcmg/examples/showcase-cubic-offset-fit.html) | 原生参数、拟合容差、控制多边形与累计预算 |
 | 曲线偏移和采样误差 | [平面](https://yszhao91.github.io/rcmg/examples/showcase-curve-offset-planar.html) · [空间](https://yszhao91.github.io/rcmg/examples/showcase-curve-offset-spatial.html) · [变距](https://yszhao91.github.io/rcmg/examples/showcase-curve-offset-variable.html) | 控制点、距离、采样策略、容差和预算 |
 | 二维求交、误差与覆盖 | [线段](https://yszhao91.github.io/rcmg/examples/showcase-planar-line-query.html) · [Bezier](https://yszhao91.github.io/rcmg/examples/showcase-planar-bezier-query.html) | 尺度、浅角、重叠、多个交点与未认证域；原生f32的XY查询 |
+| 一条曲线的自交 | [原参数与覆盖](https://yszhao91.github.io/rcmg/examples/showcase-planar-self-query.html) | 回折、单调证明、XY投影与首尾闭合；独立可调参数，当前候选另验 |
 | 保留原Line／Circle／Arc的解析偏移 | [直线](https://yszhao91.github.io/rcmg/examples/showcase-analytic-line-offset.html) · [圆与圆弧](https://yszhao91.github.io/rcmg/examples/showcase-analytic-circular-offset.html) | 左侧方向、精度、尺度、支持线/圆拾取和半径消失 |
 | 大跨度原生参数与周期终点 | [原生参数保真](https://yszhao91.github.io/rcmg/examples/showcase-native-domain-mapping.html) | f32/f64、参数、控制点与周期回绕 |
 | 曲线穿越、相切与搜索是否完成 | [曲线—平面求交](https://yszhao91.github.io/rcmg/examples/showcase-curve-plane-search.html) | 平面高度、曲线族、容差与区域预算 |

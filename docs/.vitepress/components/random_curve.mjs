@@ -1,5 +1,11 @@
 // Curve示例只生成调试输入；沿同一SHA256种子池借用抽样，不实现数学内核。
 export function randomCurveInput(id,value,{real,integer,preserveScenario}){
+  if(id==='planar-self-query'){
+    value.scale_exponent=integer(-12,12);value.height_ratio=real(.8,4.5);value.z_slope_ratio=real(-3,3);
+    if(value.return_x_ratio===13)value.end_x_ratio=real(17,22);
+    else if(value.end_x_ratio===18)value.end_x_ratio=real(16,22);
+    value.reverse=Boolean(integer(0,1));return value;
+  }
   if(['planar-line-query','planar-bezier-query'].includes(id)){
     value.scale_exponent=integer(-12,12);value.z_offset_ratio=real(-5,5);
     if(id==='planar-bezier-query')value.bend_ratio=value.bend_ratio>1.5?real(3.5,4.5):real(-.1,.5);

@@ -33,6 +33,15 @@ export function inputControls(experiment, input) {
   const lengthId=experiment.entry?.runtime?.case_id||experiment.id;
   if(lengthId==='constraint-curve-length')return [number('initial_length_m','初始长度 m / Initial',.01,16,.01),number('target_length_m','目标长度 m / Target',.01,16,.01),{key:'fixed_source',label:'固定原曲线 / Fixed source',type:'checkbox'},select('method','求解方法 / Solver',['auto','lm','dogleg','gauss-newton','newton','gradient']),number('iterations','迭代预算 / Iterations',1,400,1)];
   const id = experiment.entry?.runtime?.case_id || experiment.id;
+  if(id==='planar-self-query')return [
+    number('end_x_ratio','末端位置X / End X',0,22,.1),number('return_x_ratio','回折控点X / Return X',-3,15,.1),
+    {key:'show_controls',label:'显示控制线 / Control polygon',type:'checkbox'},
+    {...number('height_ratio','高度 ÷ scale / Height',.5,5,.1),advanced:true},
+    {...number('scale_exponent','尺寸10^指数 m / Scale',-12,12,1),advanced:true},
+    {...number('tolerance_ratio','容差 ÷ scale / Tolerance',1e-8,.001,1e-6),advanced:true},
+    {...number('z_slope_ratio','原Z梯度（只投影XY） / Source Z',-5,5,.5),advanced:true},
+    {key:'reverse',label:'反向原曲线 / Reverse source',type:'checkbox',advanced:true},
+    {...number('segments','只影响绘图 / Display segments',32,256,1),advanced:true}];
   if(['planar-line-query','planar-bezier-query'].includes(id))return [
     ...(id==='planar-line-query'?[number('angle_degrees','第二线角度 ° / Angle',0,180,.1),number('offset_x_ratio','第二线中心X ÷ scale / Offset X',-2,2,.05),number('offset_y_ratio','第二线中心Y ÷ scale / Offset Y',-2,2,.05)]:[number('bend_ratio','弯曲程度 / Bend',-1,5,.05),number('cut_x_ratio','查询线X ÷ scale / Query X',-2,2,.05)]),
     {...number('scale_exponent','尺寸10^指数 m / Scale',-12,12,1),advanced:true},

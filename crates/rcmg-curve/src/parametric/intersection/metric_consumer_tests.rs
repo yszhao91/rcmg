@@ -57,16 +57,16 @@ fn sampled_self_intersection_uses_same_metric_adapter_and_keeps_real_parameter_s
         weights: vec![1.; 4],
         closed: false,
     };
-    let hits = curve.self_intersections(1e-5);
+    let hits = curve.self_intersections(1e-5).unwrap().intersections;
     assert_eq!(hits.len(), 1, "{hits:?}");
     let h = hits[0];
-    near(h.parameter_a, 1. / 8.);
-    near(h.parameter_b, 7. / 8.);
+    near(h.t1, 1. / 8.);
+    near(h.t2.unwrap(), 7. / 8.);
     near(h.point.x, 0.);
     near(h.point.y, 0.);
     near(h.point.z, 0.);
-    assert!(h.parameter_b - h.parameter_a > 0.5);
-    assert!((curve.point_at(h.parameter_a) - curve.point_at(h.parameter_b)).length() <= 2e-5);
+    assert!(h.t2.unwrap() - h.t1 > 0.5);
+    assert!((curve.point_at(h.t1) - curve.point_at(h.t2.unwrap())).length() <= 2e-5);
     // 单调折线没有非邻自交；原分支不得把近点seed当最终交点。
     let simple = ParametricCurve::BSpline {
         degree: 1,
@@ -80,5 +80,11 @@ fn sampled_self_intersection_uses_same_metric_adapter_and_keeps_real_parameter_s
         weights: vec![1.; 4],
         closed: false,
     };
-    assert!(simple.self_intersections(1e-5).is_empty());
+    assert!(
+        simple
+            .self_intersections(1e-5)
+            .unwrap()
+            .intersections
+            .is_empty()
+    );
 }

@@ -8,6 +8,18 @@ impl PlanarArrangementCurve for Segment {
     fn parameter_range(&self) -> (f32, f32) {
         (0., 1.)
     }
+    fn self_intersections(
+        &self,
+        tolerance: f32,
+    ) -> Result<rcmg_curve::CurveIntersectionReport<f32>, rcmg_curve::CurveIntersectionError> {
+        // 本夹具本身就是非零Line；调用同一Owner的单射证明，不能默认空列表假定获证。
+        let p = |xy: [f32; 2]| rcmg_core::XYZ::new(xy[0], xy[1], 0.);
+        rcmg_curve::ParametricCurve::Line {
+            start: p(self.0),
+            end: p(self.1),
+        }
+        .self_intersections(tolerance)
+    }
     fn point(&self, t: f32) -> [f32; 2] {
         core::array::from_fn(|a| self.0[a] + (self.1[a] - self.0[a]) * t)
     }

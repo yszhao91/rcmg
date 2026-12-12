@@ -26,13 +26,21 @@ fn actual_gear_zero_tangent_flanks_have_no_self_hit_in_either_parameter_directio
             control_points: points.clone(),
         };
         assert!(!requires_search(&curve));
-        assert!(curve.self_intersections(1.0e-4).is_empty());
+        assert!(
+            curve
+                .self_intersections(1.0e-4)
+                .unwrap()
+                .intersections
+                .is_empty()
+        );
         points.reverse();
         assert!(
             ParametricCurve::Bezier {
                 control_points: points
             }
             .self_intersections(1.0e-4)
+            .unwrap()
+            .intersections
             .is_empty()
         );
     }
@@ -48,10 +56,10 @@ fn backtracking_bezier_keeps_real_self_intersection_and_closed_unknown_keeps_sea
     let b = curve.point_at(0.75);
     assert_eq!(a, p(45. / 8., 27. / 16.));
     assert_eq!(b, a);
-    let hits = curve.self_intersections(1.0e-5);
+    let hits = curve.self_intersections(1.0e-5).unwrap().intersections;
     assert!(
-        hits.iter().any(|h| (h.parameter_a - 0.25).abs() < 1.0e-4
-            && (h.parameter_b - 0.75).abs() < 1.0e-4
+        hits.iter().any(|h| (h.t1 - 0.25).abs() < 1.0e-4
+            && (h.t2.unwrap() - 0.75).abs() < 1.0e-4
             && (h.point - a).length() < 1.0e-4),
         "{hits:?}"
     );

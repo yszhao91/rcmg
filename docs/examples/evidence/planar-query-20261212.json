@@ -1,0 +1,60 @@
+{
+  "status": "bounded_planar_pair_publicly_accepted",
+  "public_commit": "98684aa247a27e01c64e4bd32ce5f5b1730eb1a9",
+  "CI": [
+    {
+      "id": 48915456629,
+      "name": "Prepare verified RCMG npm inputs",
+      "head_sha": "98684aa247a27e01c64e4bd32ce5f5b1730eb1a9",
+      "conclusion": "success",
+      "html_url": "https://github.com/yszhao91/rcmg/actions/runs/48915456629"
+    },
+    {
+      "id": 48915456685,
+      "name": "Independent Rust and Web",
+      "head_sha": "98684aa247a27e01c64e4bd32ce5f5b1730eb1a9",
+      "conclusion": "success",
+      "html_url": "https://github.com/yszhao91/rcmg/actions/runs/48915456685"
+    },
+    {
+      "id": 48915456636,
+      "name": "rcmg documentation and browser demos",
+      "head_sha": "98684aa247a27e01c64e4bd32ce5f5b1730eb1a9",
+      "conclusion": "success",
+      "html_url": "https://github.com/yszhao91/rcmg/actions/runs/48915456636"
+    }
+  ],
+  "named_contracts": 15,
+  "native_wasm": {
+    "cases": 166,
+    "presets": 472,
+    "generated_inputs": 2435
+  },
+  "browser": {
+    "independent_pages": 2,
+    "scenario_routes": 11,
+    "presets": 11,
+    "generated": 11,
+    "copied_JS_executed": 11,
+    "strict_TS": 11,
+    "actual_changes": {
+      "line_angle_changes_pixels": true,
+      "line_center_edit": true,
+      "line_reverse_preserves_native_parameters": true,
+      "bend_changes_root_candidates": true,
+      "empty_is_not_disjoint": true,
+      "tiny_source_scale_edit": true,
+      "original_z_edit": true,
+      "reset_preserves_result": true
+    },
+    "errors": 0,
+    "warnings": 0
+  },
+  "menu": {
+    "entries": 186,
+    "routes": 607,
+    "home_search_current_English_mobile_lazy_WASM": true
+  },
+  "online_files_same_CI": 2149,
+  "scope": "Native f32 XY planar pair only; nonlinear candidates retain unresolved domains; no full-geometry or formal-SDK claim."
+}

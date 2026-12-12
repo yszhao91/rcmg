@@ -60,8 +60,15 @@ impl PlanarArrangementCurve for Curve {
         }
         Ok(report)
     }
-    fn self_intersections(&self, _tolerance: f32) -> Vec<PlanarCurveIntersection> {
-        self.self_hits.clone()
+    fn self_intersections(
+        &self,
+        _tolerance: f32,
+    ) -> Result<rcmg_curve::CurveIntersectionReport<f32>, rcmg_curve::CurveIntersectionError> {
+        Ok(super::query_fixture_report(
+            self.self_hits.clone(),
+            self.parameter_range(),
+            self.parameter_range(),
+        ))
     }
 }
 
@@ -129,6 +136,7 @@ fn cache(
 fn assert_rejected_pair_keeps_geometry_and_reports_unknown(
     actual: &super::PlanarArrangement<&'static str>,
     expected: &super::PlanarArrangement<&'static str>,
+    expected_ranges: [(f32, f32); 2],
 ) {
     let mut geometry = actual.clone();
     let quality: Vec<_> = geometry
@@ -142,7 +150,7 @@ fn assert_rejected_pair_keeps_geometry_and_reports_unknown(
         super::PlanarDiagnosticSeverity::Warning
     );
     assert!(
-        matches!(&quality[0].intersection_query,Some(Ok(ranges)) if !ranges.is_empty() && ranges[0].ranges==[(0.,1.);2])
+        matches!(&quality[0].intersection_query,Some(Ok(ranges)) if !ranges.is_empty() && ranges[0].ranges==expected_ranges)
     );
     geometry
         .diagnostics
@@ -167,6 +175,7 @@ fn pair_nan_inf_and_residual_candidates_match_cold_admission() {
         assert_rejected_pair_keeps_geometry_and_reports_unknown(
             cold.arrangement(),
             expected.arrangement(),
+            [(0., 1.); 2],
         );
         assert_eq!(incremental.arrangement(), cold.arrangement(), "{invalid:?}");
         // 独立几何答案：两正交线段在原点分成四条无向边、五个节点。
@@ -198,12 +207,12 @@ fn self_nan_inf_and_residual_candidates_match_cold_admission() {
         let mut incremental = cache([input("self", Shape::SelfCrossing)]);
         incremental.update([PlanarCurveChange::Upsert(poisoned)]);
 
-        assert_eq!(cold.arrangement(), expected.arrangement(), "{invalid:?}");
-        assert_eq!(
-            incremental.arrangement(),
+        assert_rejected_pair_keeps_geometry_and_reports_unknown(
+            cold.arrangement(),
             expected.arrangement(),
-            "{invalid:?}"
+            [(-2., 2.); 2],
         );
+        assert_eq!(incremental.arrangement(), cold.arrangement(), "{invalid:?}");
         let diagnostic_count = incremental
             .arrangement()
             .diagnostics
@@ -232,6 +241,7 @@ fn rejected_hits_do_not_connect_disjoint_curves_and_removal_clears_evidence() {
     assert_rejected_pair_keeps_geometry_and_reports_unknown(
         incremental.arrangement(),
         clean.arrangement(),
+        [(0., 1.); 2],
     );
     assert_eq!(incremental.component_count(), 2);
     assert_eq!(incremental.arrangement().half_edges.len(), 4);
@@ -242,6 +252,7 @@ fn rejected_hits_do_not_connect_disjoint_curves_and_removal_clears_evidence() {
     assert_rejected_pair_keeps_geometry_and_reports_unknown(
         incremental.arrangement(),
         clean.arrangement(),
+        [(0., 1.); 2],
     );
     // 调用者取消改动时回放原来源；旧恶意证据不能留在缓存。
     incremental.update([PlanarCurveChange::Upsert(input("a", Shape::Horizontal))]);

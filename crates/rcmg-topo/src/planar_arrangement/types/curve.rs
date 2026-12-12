@@ -1,7 +1,5 @@
 //! 平面排列的曲线策略合同，不另造公共求交报告。
-use super::PlanarCurveIntersection;
 use super::PlanarCurveProjection;
-use alloc::vec::Vec;
 /// 可进入通用平面排列的参数曲线能力。
 pub trait PlanarArrangementCurve: Clone {
     /// 有效参数域。
@@ -28,9 +26,28 @@ pub trait PlanarArrangementCurve: Clone {
         other: &Self,
         tolerance: f32,
     ) -> Result<rcmg_curve::CurveIntersectionReport<f32>, rcmg_curve::CurveIntersectionError>;
-    /// 曲线自身的非相邻参数交点。
-    fn self_intersections(&self, _tolerance: f32) -> Vec<PlanarCurveIntersection> {
-        Vec::new()
+    /// 原生自交报告；未实现的策略默认未知，不能用空候选证明无自交。
+    fn self_intersections(
+        &self,
+        tolerance: f32,
+    ) -> Result<rcmg_curve::CurveIntersectionReport<f32>, rcmg_curve::CurveIntersectionError> {
+        let range = self.parameter_range();
+        if !tolerance.is_finite()
+            || tolerance <= 0.
+            || !range.0.is_finite()
+            || !range.1.is_finite()
+            || range.0 >= range.1
+        {
+            return Err(rcmg_curve::CurveIntersectionError::InvalidInput);
+        }
+        Ok(rcmg_curve::CurveIntersectionReport {
+            intersections: alloc::vec::Vec::new(),
+            unresolved: alloc::vec![rcmg_curve::UnresolvedCurveRegion {
+                ranges: [range; 2],
+                reason: rcmg_curve::UnresolvedReason::SelfIntersectionCoverage
+            }],
+            visited_regions: 0,
+        })
     }
     /// 是否存在连续重合区间。
     fn overlaps(&self, _other: &Self, _tolerance: f32) -> bool {

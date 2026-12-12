@@ -4,9 +4,7 @@ extern crate alloc;
 
 mod analytic;
 mod planar_pair;
-mod refinement;
 mod self_intersection;
-use refinement::refine;
 
 use alloc::vec::Vec;
 use rcmg_core::XYZ;
@@ -31,9 +29,13 @@ pub enum LineParameterDomain {
 }
 
 impl ParametricCurve {
-    /// 检测同一参数曲线中相互分离的参数分支交点。
-    pub fn self_intersections(&self, tolerance: f32) -> Vec<CurveIntersection> {
-        self_intersection::intersections(self, tolerance.max(1.0e-6))
+    /// 检测同一曲线XY投影中分离参数分支的候选，坐标/正容差为m，输出Z=0。
+    /// 单调投影之外仍保SelfIntersectionCoverage；未找到点不能作为无自交证明。
+    pub fn self_intersections(
+        &self,
+        tolerance: f32,
+    ) -> Result<crate::CurveIntersectionReport<f32>, crate::CurveIntersectionError> {
+        self_intersection::intersections(self, tolerance)
     }
 
     /// 计算参数曲线与有限线段、射线或无限直线的交点。
@@ -204,3 +206,6 @@ fn lerp(a: f32, b: f32, t: f32) -> f32 {
 mod metric_consumer_tests;
 #[cfg(test)]
 mod metric_segment_tests;
+
+#[cfg(test)]
+mod metric_refinement_tests;
