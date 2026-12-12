@@ -1,7 +1,7 @@
 {
   "source_state": "committed",
-  "source_commit": "3a968e4176662c2c2d5057792109447336250ed6",
-  "base_commit": "3a968e4176662c2c2d5057792109447336250ed6",
+  "source_commit": "0bfb7e1dfd4f9fee536176493fda6b71c0a426e6",
+  "base_commit": "0bfb7e1dfd4f9fee536176493fda6b71c0a426e6",
   "recipe": {
     "inputs": [
       {
@@ -1741,8 +1741,8 @@
     {
       "source": "rcmg/ARCHITECTURE.md",
       "path": "ARCHITECTURE.md",
-      "source_sha256": "25eb3f0471515c88aa835e01d43f1443f241dd2af655010d4f27894de370d44c",
-      "sha256": "25eb3f0471515c88aa835e01d43f1443f241dd2af655010d4f27894de370d44c",
+      "source_sha256": "49768c3a8634d268adfd5dbd1dcb0b2729c855a2abf44389949ed144510aa324",
+      "sha256": "49768c3a8634d268adfd5dbd1dcb0b2729c855a2abf44389949ed144510aa324",
       "transformed": false
     },
     {
