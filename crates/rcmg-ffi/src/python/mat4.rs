@@ -1,12 +1,12 @@
 //! Python bindings for Mat4
 
-use crate::quat::PyQuat;
-use crate::vec3::PyVec3;
+use super::quat::PyQuat;
+use super::vec3::PyVec3;
 use pyo3::prelude::*;
-use rcmg_core::{Mat4, Quat, XYZ};
+use rcmg_core::{Mat4, XYZ, XYZW};
 
 /// 4x4 matrix
-#[pyclass(name = "Mat4")]
+#[pyclass(name = "Mat4", skip_from_py_object)]
 #[derive(Clone, Copy)]
 pub struct PyMat4 {
     pub(crate) inner: Mat4<f32>,
@@ -46,7 +46,7 @@ impl PyMat4 {
     #[staticmethod]
     pub fn from_quat(quat: &PyQuat) -> Self {
         Self {
-            inner: Mat4::from_quat(quat.inner),
+            inner: quat.inner.to_mat4(),
         }
     }
 
@@ -68,7 +68,7 @@ impl PyMat4 {
     /// Transform a vector
     pub fn transform_point(&self, point: &PyVec3) -> PyVec3 {
         let p = XYZ::new(point.x(), point.y(), point.z());
-        let result = self.inner.transform_point3(p);
+        let result = (self.inner * XYZW::from_xyz(p, 1.0)).truncate();
         PyVec3::new(result.x, result.y, result.z)
     }
 
@@ -81,6 +81,6 @@ impl PyMat4 {
 
     /// String representation
     pub fn __repr__(&self) -> String {
-        format!("Mat4(...)")
+        "Mat4(...)".to_owned()
     }
 }

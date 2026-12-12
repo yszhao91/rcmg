@@ -4538,7 +4538,7 @@
       "title": "GPU计算及CPU/GPU一致合同",
       "status": "partial",
       "owner": "rcmg-gpu",
-      "priority": "P2",
+      "priority": "P0",
       "sources": [
         {
           "root": "rcmg",
@@ -4549,7 +4549,7 @@
           "path": "crates/rcmg-gpu/src/wgpu_impl.rs"
         }
       ],
-      "findings": "有真实wgpu入口，也有占位后端/旧kernel问题；无实测不能称设备执行和高效",
+      "findings": "真实wgpu计算入口存在；复核确认CUDA/CANN模拟构造、拷贝/提交会未执行设备操作而返回成功，属于既有API假成功，下一原Gate2切片优先修错误语义。不是要求本轮实现CUDA/CANN新算法后端。",
       "implementation_verification": "source_contract_review_only",
       "native": "not_rerun_in_this_audit",
       "wasm": "not_rerun_in_this_audit",
@@ -5119,18 +5119,34 @@
       "sources": [
         {
           "root": "rcmg",
-          "path": "crates/rcmg-tensor/src/lib.rs"
+          "path": "crates/rcmg-tensor/src/types.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-tensor/src/storage.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-tensor/src/arithmetic.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-tensor/src/reduction.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-tensor/src/matrix.rs"
         }
       ],
-      "findings": "张量基础存在；自动微分、PDE和设备执行不能由容器接口推断",
+      "findings": "原CPU f32 Tensor按数据/存储/算术/归约/矩阵分责，新增同形减法供Python原适配；原字段、非法轴/分配合同限制仍保留，不签通用AD/PDE或设备后端。",
       "implementation_verification": "source_contract_review_only",
-      "native": "not_rerun_in_this_audit",
+      "native": "Original Tensor24 plus scoped FFI external Python contract7, within larger4489/8 full-feature local suite; final public snapshot separate",
       "wasm": "not_rerun_in_this_audit",
       "performance": "not_certified_by_presence",
       "demo_ids": [
         "showcase-tensor-matmul"
       ],
-      "binding": "not_implied_by_module_or_demo",
+      "binding": "Python/NumPy source adapters repaired and actual wheel reinstalled locally; optional torch3 not run; no full-library binding claim",
       "depends_on": [],
       "acceptance": [
         "原合同与独立oracle",

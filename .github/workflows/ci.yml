@@ -104,6 +104,22 @@ jobs:
           cargo clippy --locked -p rcmg --no-default-features --features fft --lib -- -D warnings
           cargo test --locked -p rcmg-topo --lib exact_brep::
           cargo clippy --locked -p rcmg-topo --lib -- -D warnings
+          cargo test --locked -p rcmg-tensor --lib --tests
+          cargo clippy --locked -p rcmg-ffi --all-targets --features python -- -D warnings
+          cargo build --locked -p rcmg-ffi --features python
+          python crates/rcmg-ffi/tests/run_python_contract.py --library target/debug/librcmg_ffi.so --report python-contract.json
+          python -m pip install 'numpy==2.5.5'
+          cargo clippy --locked -p rcmg-ffi --all-targets --features numpy -- -D warnings
+          cargo build --locked -p rcmg-ffi --features numpy
+          python crates/rcmg-ffi/tests/run_python_contract.py --library target/debug/librcmg_ffi.so --report numpy-contract.json
+          cargo check --locked --workspace --all-targets --all-features
+          cargo clippy --locked --workspace --all-targets --all-features -- -D warnings
+          cargo test --locked --workspace --exclude rcmg-ffi --all-features --lib --tests
+          cargo test --locked --workspace --exclude rcmg-ffi --all-features --doc
+          curl -fL --retry 3 https://github.com/rustsec/rustsec/releases/download/cargo-audit/v0.23.0/cargo-audit-x86_64-unknown-linux-musl-v0.23.0.tgz -o cargo-audit.tgz
+          echo '4f01c74ed84b2dffd0b1d37012a62cdf2a92c96e25bdf8eec7fcc0d4d3eb7811  cargo-audit.tgz' | sha256sum --check
+          mkdir audit-tool && tar -xzf cargo-audit.tgz -C audit-tool --strip-components=1
+          ./audit-tool/cargo-audit audit --file Cargo.lock --json > dependency-audit.json
       - name: Web compile and explicit runtime
         run: |
           python - <<'PY'
@@ -127,4 +143,53 @@ jobs:
           node examples/oss-rcmg-web/check-node.mjs
           node examples/oss-rcmg-web/check-demo.mjs
           node examples/oss-rcmg-web/check-labs.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dependency-audit-${{ github.sha }}
+          path: dependency-audit.json
+          if-no-files-found: warn
+          retention-days: 7
+  portable:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2025, macos-15]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    env:
+      PYO3_PYTHON: python
+      _LINK_: '/DEBUG:NONE /OPT:REF,NOICF'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Pinned portable Rust
+        run: |
+          rustup toolchain install 1.94.0 --profile minimal --component clippy
+          rustup default 1.94.0
+      - name: Full native feature compilation and strict checks
+        run: |
+          cargo generate-lockfile
+          cargo check --locked --workspace --all-targets --all-features
+          cargo clippy --locked --workspace --all-targets --all-features -- -D warnings
+      - name: Native numeric and curve contracts
+        run: |
+          cargo test --locked -p rcmg-core -p rcmg-geometry -p rcmg-curve -p rcmg-tensor --lib --tests
+      - name: Optional Python extension actually loaded
+        run: |
+          python -m pip install 'numpy==2.5.5'
+          cargo build --locked -p rcmg-ffi --features numpy
+          if [ '${{ runner.os }}' = 'Windows' ]; then lib=target/debug/rcmg_ffi.dll; else lib=target/debug/librcmg_ffi.dylib; fi
+          python crates/rcmg-ffi/tests/run_python_contract.py --library "$lib" --report portable-python.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: portable-${{ matrix.os }}-${{ github.sha }}
+          path: portable-python.json
+          if-no-files-found: warn
+          retention-days: 7
 # 配置不是验收结果；UI/Renderer 的真实浏览器绘制与交互仍需独立执行。

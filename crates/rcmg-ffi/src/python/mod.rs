@@ -16,7 +16,7 @@ pub use vec3::PyVec3;
 
 /// RCMG Python module
 #[pymodule]
-fn rcmg(_py: Python, m: &PyModule) -> PyResult<()> {
+fn rcmg(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<PyVec3>()?;
     m.add_class::<PyMat4>()?;
     m.add_class::<PyQuat>()?;

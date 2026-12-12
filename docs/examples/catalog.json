@@ -2776,7 +2776,7 @@
       "kernel_sources": [
         {
           "root": "rcmg",
-          "path": "crates/rcmg-tensor/src/lib.rs"
+          "path": "crates/rcmg-tensor/src/matrix.rs"
         }
       ],
       "rustdoc_paths": [

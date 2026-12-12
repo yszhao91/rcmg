@@ -26,7 +26,7 @@ fn polygon_binding_preserves_hole_and_original_vertex_indices() {
     assert_eq!(indices.len(), 24);
     let mut area = 0.0;
     let mut seen = [false; 8];
-    for triangle in indices.chunks_exact(3) {
+    for triangle in indices.as_chunks::<3>().0 {
         let points: Vec<_> = triangle
             .iter()
             .map(|&index| {

@@ -1,11 +1,11 @@
 //! Python bindings for Quat
 
-use crate::vec3::PyVec3;
+use super::vec3::PyVec3;
 use pyo3::prelude::*;
 use rcmg_core::{Quat, XYZ};
 
 /// Quaternion for 3D rotations
-#[pyclass(name = "Quat")]
+#[pyclass(name = "Quat", skip_from_py_object)]
 #[derive(Clone, Copy)]
 pub struct PyQuat {
     pub(crate) inner: Quat<f32>,

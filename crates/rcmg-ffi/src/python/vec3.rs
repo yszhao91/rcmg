@@ -4,7 +4,7 @@ use pyo3::prelude::*;
 use rcmg_core::XYZ;
 
 /// 3D vector
-#[pyclass(name = "Vec3")]
+#[pyclass(name = "Vec3", skip_from_py_object)]
 #[derive(Clone, Copy)]
 pub struct PyVec3 {
     inner: XYZ<f32>,

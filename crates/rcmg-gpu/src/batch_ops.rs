@@ -258,8 +258,8 @@ pub async fn batch_matmul_gpu(
         });
 
     // 调度计算
-    let workgroup_x = (m + 15) / 16;
-    let workgroup_y = (n + 15) / 16;
+    let workgroup_x = m.div_ceil(16);
+    let workgroup_y = n.div_ceil(16);
     let workgroup_z = batch_size;
 
     device.dispatch_compute(
@@ -271,8 +271,10 @@ pub async fn batch_matmul_gpu(
     // 读取结果
     let result_bytes = device.read_buffer(&c_buffer).await?;
     let result_data: Vec<f32> = result_bytes
-        .chunks_exact(4)
-        .map(|chunk| f32::from_le_bytes([chunk[0], chunk[1], chunk[2], chunk[3]]))
+        .as_chunks::<4>()
+        .0
+        .iter()
+        .map(|chunk| f32::from_le_bytes(*chunk))
         .collect();
 
     Ok(BatchMatmulResult {

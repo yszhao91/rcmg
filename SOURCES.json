@@ -1,7 +1,7 @@
 {
   "source_state": "committed",
-  "source_commit": "37340dc6b36be9f0006d8684592e5fa01b21d1ee",
-  "base_commit": "37340dc6b36be9f0006d8684592e5fa01b21d1ee",
+  "source_commit": "591f75fe52de9f647a4c4671f51d21ac22d218a8",
+  "base_commit": "591f75fe52de9f647a4c4671f51d21ac22d218a8",
   "recipe": {
     "inputs": [
       {
@@ -37,7 +37,7 @@
       {
         "path": "rcmg/crates/rcmg-cad/Cargo.toml",
         "kind": "manifest",
-        "sha256": "88d623d9e7cf2767e74468bed153161a7907b72446c2a346abba8ab98770c95b"
+        "sha256": "9c79a788eb8bf1f03a86ee2192893988eb814660458ad9eab2d7b18277b2aab3"
       },
       {
         "path": "rcmg/crates/rcmg-calculus/Cargo.toml",
@@ -67,7 +67,7 @@
       {
         "path": "rcmg/crates/rcmg-ffi/Cargo.toml",
         "kind": "manifest",
-        "sha256": "04174e161a058c30df08f4d0f51073e6400088c3e6354c3842ab1f72d43e8f11"
+        "sha256": "b0867d1aa2056b053fa688cd24395af55f0622d57310cbb04a0204f94f8dd6c5"
       },
       {
         "path": "rcmg/crates/rcmg-game/Cargo.toml",
@@ -152,7 +152,7 @@
       {
         "path": "rcmg/examples/showcase/Cargo.toml",
         "kind": "workspace",
-        "sha256": "1ed8b4006c80dcf80aa6ec35f611c843cb312cb0c85485b40473509673b18fb7"
+        "sha256": "72a43baa108084879cd999dc569581df7fb6b2d3d9052e76d2c1358d32a85ca7"
       },
       {
         "path": "rcmg/scripts/check_deps/Cargo.toml",
@@ -177,7 +177,12 @@
       {
         "path": "scripts/oss_release/ci.py",
         "kind": "generator",
-        "sha256": "6e4118d4c54f66be5dfc93d4900893886c8dbf3b2813e6c2883eeb3af8b8d046"
+        "sha256": "f8b555cb06f0d2008c8456d63480d98ca4ff95ffae87e7bff4b74f500317d221"
+      },
+      {
+        "path": "scripts/oss_release/ci_platform.py",
+        "kind": "generator",
+        "sha256": "3346b88b446c202958dd0704acc4b0abd9480d7853b6334dc49297f23885df7d"
       },
       {
         "path": "scripts/oss_release/committed_snapshot.py",
@@ -202,7 +207,7 @@
       {
         "path": "scripts/oss_release/inventory.py",
         "kind": "generator",
-        "sha256": "d7593e1519c94444a13078fef3d7388a27c557c98142cc011ee7f62f4375059d"
+        "sha256": "0c4ae9291cca0ae5d57d904e97a684e5fc8401650a773c60d5304dc87748f258"
       },
       {
         "path": "scripts/oss_release/legal.py",
@@ -297,7 +302,7 @@
       {
         "path": "scripts/oss_release/publishing.py",
         "kind": "generator",
-        "sha256": "51e4e921546ef64a5de30665660528aacbd7ae4218ce1fe874e7198c48f54b6f"
+        "sha256": "c284c4cff72d1f002a7df1468c79a5bdf787f151f7081153d67df13f901f961c"
       },
       {
         "path": "scripts/oss_release/registry.py",
@@ -361,7 +366,7 @@
       "dependency_revisions": {},
       "distribution": "git"
     },
-    "sha256": "98ca659cf741f04e6745525886b8075bcf8a1b12e7537e22aade887cb0951fdd"
+    "sha256": "3033827178f37d4edaa5275654e4c48a33d478f65b5e61edeb549ee7f4747170"
   },
   "repository": "rcmg",
   "mode": "release",
@@ -397,7 +402,7 @@
     "rcmg-topo",
     "rcmg-traits"
   ],
-  "files": 3436,
+  "files": 3447,
   "resources": [
     {
       "source": "rcmg/crates/rcmg-algo/tests/boolean_material_contract.rs",
@@ -2407,8 +2412,8 @@
     {
       "source": "rcmg/crates/rcmg-cad/Cargo.toml",
       "path": "crates/rcmg-cad/Cargo.toml",
-      "source_sha256": "88d623d9e7cf2767e74468bed153161a7907b72446c2a346abba8ab98770c95b",
-      "sha256": "fec96386d5738ad156f0f312dcf34bb758b97f3bb19f09ede65c66bc8a5bd20e",
+      "source_sha256": "9c79a788eb8bf1f03a86ee2192893988eb814660458ad9eab2d7b18277b2aab3",
+      "sha256": "82d0f918350e57df1ae791fdd153c8a6b43e8c3ed2b0872908e652b17cc08934",
       "transformed": true
     },
     {
@@ -3548,8 +3553,8 @@
     {
       "source": "rcmg/crates/rcmg-cad/src/assembly/solver.rs",
       "path": "crates/rcmg-cad/src/assembly/solver.rs",
-      "source_sha256": "3ab292544b76f8ccbe3524e299ce8068088274c0d7aa100ae0ed4362dea3345a",
-      "sha256": "3ab292544b76f8ccbe3524e299ce8068088274c0d7aa100ae0ed4362dea3345a",
+      "source_sha256": "689046d0305060021e4b8839f8a016c8ffe91410da561aea938f8215101345b1",
+      "sha256": "689046d0305060021e4b8839f8a016c8ffe91410da561aea938f8215101345b1",
       "transformed": false
     },
     {
@@ -13964,22 +13969,22 @@
     {
       "source": "rcmg/crates/rcmg-ffi/Cargo.toml",
       "path": "crates/rcmg-ffi/Cargo.toml",
-      "source_sha256": "04174e161a058c30df08f4d0f51073e6400088c3e6354c3842ab1f72d43e8f11",
-      "sha256": "82c76a6c350da2158c881b45e5c3840222d8a7499c4cdaaa4bcda55f347981fc",
+      "source_sha256": "b0867d1aa2056b053fa688cd24395af55f0622d57310cbb04a0204f94f8dd6c5",
+      "sha256": "ae45bf91831853ce05d02a61183dd94cf8d8bc283b6fa582ebc4ec3d550f3dc6",
       "transformed": true
     },
     {
       "source": "rcmg/crates/rcmg-ffi/pyproject.toml",
       "path": "crates/rcmg-ffi/pyproject.toml",
-      "source_sha256": "22aa6ad381d49a142a6b642eeeb98c006da9fd57615b847991737100fc269032",
-      "sha256": "22aa6ad381d49a142a6b642eeeb98c006da9fd57615b847991737100fc269032",
+      "source_sha256": "5d19c9a82efd806df211e69629f238322397384e71e5b9261a3a5a1a1fa97a98",
+      "sha256": "5d19c9a82efd806df211e69629f238322397384e71e5b9261a3a5a1a1fa97a98",
       "transformed": false
     },
     {
       "source": "rcmg/crates/rcmg-ffi/README.md",
       "path": "crates/rcmg-ffi/README.md",
-      "source_sha256": "2c2468e922a2c24f249bcb5b9d54861a6415d535458fa57dba741fec2a3d8eb2",
-      "sha256": "2c2468e922a2c24f249bcb5b9d54861a6415d535458fa57dba741fec2a3d8eb2",
+      "source_sha256": "0f1f0c7ac904b7965f11311daf1d7e1ca6ec57581266d3519e5fae0efc8c650e",
+      "sha256": "0f1f0c7ac904b7965f11311daf1d7e1ca6ec57581266d3519e5fae0efc8c650e",
       "transformed": false
     },
     {
@@ -14013,8 +14018,8 @@
     {
       "source": "rcmg/crates/rcmg-ffi/src/javascript/labs_tests.rs",
       "path": "crates/rcmg-ffi/src/javascript/labs_tests.rs",
-      "source_sha256": "11b9fc5afb1cf0703673fac0ae310446d099804c5614c48421f1b58f750581da",
-      "sha256": "11b9fc5afb1cf0703673fac0ae310446d099804c5614c48421f1b58f750581da",
+      "source_sha256": "d3d1a1ffa12d0e75782147864f675e88176026ca6312be54089154330248c5e2",
+      "sha256": "d3d1a1ffa12d0e75782147864f675e88176026ca6312be54089154330248c5e2",
       "transformed": false
     },
     {
@@ -14041,8 +14046,8 @@
     {
       "source": "rcmg/crates/rcmg-ffi/src/javascript/tests.rs",
       "path": "crates/rcmg-ffi/src/javascript/tests.rs",
-      "source_sha256": "538a2ffa14fc49cf72689fb248dca495ba04350b3a8b48f0047427bec9cd3108",
-      "sha256": "538a2ffa14fc49cf72689fb248dca495ba04350b3a8b48f0047427bec9cd3108",
+      "source_sha256": "8bce6ee99582bfe73c224e3c29ce7aab4213915f266223288ed1324bbd5ecbd4",
+      "sha256": "8bce6ee99582bfe73c224e3c29ce7aab4213915f266223288ed1324bbd5ecbd4",
       "transformed": false
     },
     {
@@ -14062,50 +14067,64 @@
     {
       "source": "rcmg/crates/rcmg-ffi/src/python/mat4.rs",
       "path": "crates/rcmg-ffi/src/python/mat4.rs",
-      "source_sha256": "a0aed8ab28463cdb667c0cb6c80fe978780092954852162c1ae986dcda53dabf",
-      "sha256": "a0aed8ab28463cdb667c0cb6c80fe978780092954852162c1ae986dcda53dabf",
+      "source_sha256": "45b330de37fc07700439eec8a5479f0d9ddcef8f18f611cbb7b29ffb6ee1b883",
+      "sha256": "45b330de37fc07700439eec8a5479f0d9ddcef8f18f611cbb7b29ffb6ee1b883",
       "transformed": false
     },
     {
       "source": "rcmg/crates/rcmg-ffi/src/python/mod.rs",
       "path": "crates/rcmg-ffi/src/python/mod.rs",
-      "source_sha256": "b25bc19a5d468bbab96bd00243e214a7b6c546f1777805268207557bb549034e",
-      "sha256": "b25bc19a5d468bbab96bd00243e214a7b6c546f1777805268207557bb549034e",
+      "source_sha256": "7c74ddfd4e3ba71b27cfd97636dc5505b409d83f77ed1d893a1f58761caebc77",
+      "sha256": "7c74ddfd4e3ba71b27cfd97636dc5505b409d83f77ed1d893a1f58761caebc77",
       "transformed": false
     },
     {
       "source": "rcmg/crates/rcmg-ffi/src/python/pytorch.rs",
       "path": "crates/rcmg-ffi/src/python/pytorch.rs",
-      "source_sha256": "ccd89ff3758023f0d82ba2a3da57edb48676ce69462eac662bf2482a5398ac70",
-      "sha256": "ccd89ff3758023f0d82ba2a3da57edb48676ce69462eac662bf2482a5398ac70",
+      "source_sha256": "a8cc398eba9a5c00b41c7327083cd6c9ff4fdd6cda5fc3ccb93ec0c1ae627d49",
+      "sha256": "a8cc398eba9a5c00b41c7327083cd6c9ff4fdd6cda5fc3ccb93ec0c1ae627d49",
       "transformed": false
     },
     {
       "source": "rcmg/crates/rcmg-ffi/src/python/quat.rs",
       "path": "crates/rcmg-ffi/src/python/quat.rs",
-      "source_sha256": "ac18522744bdee67104588859d239ba6adacbc746b5ccfa8c7f862bf3a234af2",
-      "sha256": "ac18522744bdee67104588859d239ba6adacbc746b5ccfa8c7f862bf3a234af2",
+      "source_sha256": "1b20d7f53ad5a6dd5d6a6a96a90fbd9a5290dc29f1549ee2eaff853a84a877f1",
+      "sha256": "1b20d7f53ad5a6dd5d6a6a96a90fbd9a5290dc29f1549ee2eaff853a84a877f1",
       "transformed": false
     },
     {
       "source": "rcmg/crates/rcmg-ffi/src/python/tensor.rs",
       "path": "crates/rcmg-ffi/src/python/tensor.rs",
-      "source_sha256": "de4ab4776c9b2f684dea3bb3d54dd8b83767c0b78661165d4976a98f60a04f4c",
-      "sha256": "de4ab4776c9b2f684dea3bb3d54dd8b83767c0b78661165d4976a98f60a04f4c",
+      "source_sha256": "d60ffb4c5ca4d15395a511bc944226c6d5cfc6d0427b906c25b7d863ef9c4ee9",
+      "sha256": "d60ffb4c5ca4d15395a511bc944226c6d5cfc6d0427b906c25b7d863ef9c4ee9",
       "transformed": false
     },
     {
       "source": "rcmg/crates/rcmg-ffi/src/python/vec3.rs",
       "path": "crates/rcmg-ffi/src/python/vec3.rs",
-      "source_sha256": "7e775dde1fb70e1b9231868a9be0a7b6fe811a7aaa50d5ee70f256c04de34fe2",
-      "sha256": "7e775dde1fb70e1b9231868a9be0a7b6fe811a7aaa50d5ee70f256c04de34fe2",
+      "source_sha256": "a67ab9ac8c3d41089d99567833d4bbed339cd1bdd361a15849d26352e5a9cabb",
+      "sha256": "a67ab9ac8c3d41089d99567833d4bbed339cd1bdd361a15849d26352e5a9cabb",
+      "transformed": false
+    },
+    {
+      "source": "rcmg/crates/rcmg-ffi/tests/run_python_contract.py",
+      "path": "crates/rcmg-ffi/tests/run_python_contract.py",
+      "source_sha256": "2c0cdadc2e156fa4050acdf4c0a755d25903cb56edccc52adc484d413117066f",
+      "sha256": "2c0cdadc2e156fa4050acdf4c0a755d25903cb56edccc52adc484d413117066f",
+      "transformed": false
+    },
+    {
+      "source": "rcmg/crates/rcmg-ffi/tests/test_python_contract.py",
+      "path": "crates/rcmg-ffi/tests/test_python_contract.py",
+      "source_sha256": "c47c4b2e99f247ebee86b529c993b3d871c3d10eaf3456b1977a3404a1aa4eb4",
+      "sha256": "c47c4b2e99f247ebee86b529c993b3d871c3d10eaf3456b1977a3404a1aa4eb4",
       "transformed": false
     },
     {
       "source": "rcmg/crates/rcmg-ffi/tests/test_pytorch.py",
       "path": "crates/rcmg-ffi/tests/test_pytorch.py",
-      "source_sha256": "b1798d24bf920524d4bdded8ef54e4e3034964ff6c440daadd31335cf02c5a28",
-      "sha256": "b1798d24bf920524d4bdded8ef54e4e3034964ff6c440daadd31335cf02c5a28",
+      "source_sha256": "5053dc4b33aa16c1a114a3c5beaeb7b0c199a0a7511daf1716b664c6f93ade80",
+      "sha256": "5053dc4b33aa16c1a114a3c5beaeb7b0c199a0a7511daf1716b664c6f93ade80",
       "transformed": false
     },
     {
@@ -15665,8 +15684,8 @@
     {
       "source": "rcmg/crates/rcmg-gpu/src/batch_ops.rs",
       "path": "crates/rcmg-gpu/src/batch_ops.rs",
-      "source_sha256": "1db98a64a4ee7f43e6f87b6e54f1ac22d45c4b9d2e8a1b34274109f4038a9455",
-      "sha256": "1db98a64a4ee7f43e6f87b6e54f1ac22d45c4b9d2e8a1b34274109f4038a9455",
+      "source_sha256": "a32f269e9e5a44ff863eb54e51d06d854779ee6139111994b2c2f8c712345328",
+      "sha256": "a32f269e9e5a44ff863eb54e51d06d854779ee6139111994b2c2f8c712345328",
       "transformed": false
     },
     {
@@ -19592,15 +19611,57 @@
     {
       "source": "rcmg/crates/rcmg-tensor/README.md",
       "path": "crates/rcmg-tensor/README.md",
-      "source_sha256": "8e0f4c6f51ea6cb332ed31f38f61b1fa45341a9314083a8b2bdcd50aff2bafcd",
-      "sha256": "8e0f4c6f51ea6cb332ed31f38f61b1fa45341a9314083a8b2bdcd50aff2bafcd",
+      "source_sha256": "1d1e3e091c4e495218395ebaee0c40ef1f586f19a6fdf35e93c01b67862a8ae2",
+      "sha256": "1d1e3e091c4e495218395ebaee0c40ef1f586f19a6fdf35e93c01b67862a8ae2",
+      "transformed": false
+    },
+    {
+      "source": "rcmg/crates/rcmg-tensor/src/arithmetic.rs",
+      "path": "crates/rcmg-tensor/src/arithmetic.rs",
+      "source_sha256": "83800a911d590a4fe1f6fa10c5c22aae8ed68b2811b7ccdd24e5719519541a7c",
+      "sha256": "83800a911d590a4fe1f6fa10c5c22aae8ed68b2811b7ccdd24e5719519541a7c",
       "transformed": false
     },
     {
       "source": "rcmg/crates/rcmg-tensor/src/lib.rs",
       "path": "crates/rcmg-tensor/src/lib.rs",
-      "source_sha256": "e93028a5ea8844aea67e3946b04a46d73a6bc8bab1031532b0397236adc3714a",
-      "sha256": "e93028a5ea8844aea67e3946b04a46d73a6bc8bab1031532b0397236adc3714a",
+      "source_sha256": "e7a9b9eee099bb05323eda656ea0ea154dfd2be2e46091c952f4215682137438",
+      "sha256": "e7a9b9eee099bb05323eda656ea0ea154dfd2be2e46091c952f4215682137438",
+      "transformed": false
+    },
+    {
+      "source": "rcmg/crates/rcmg-tensor/src/matrix.rs",
+      "path": "crates/rcmg-tensor/src/matrix.rs",
+      "source_sha256": "2f7d79565cce01ae6e591bb6dc3ea1168b967537e688c87fb61d89538c2856bb",
+      "sha256": "2f7d79565cce01ae6e591bb6dc3ea1168b967537e688c87fb61d89538c2856bb",
+      "transformed": false
+    },
+    {
+      "source": "rcmg/crates/rcmg-tensor/src/reduction.rs",
+      "path": "crates/rcmg-tensor/src/reduction.rs",
+      "source_sha256": "52b7c464ecdf6c4510d86b7a5e9fbc799d9df100121e78c39a02bb4d3ae5d274",
+      "sha256": "52b7c464ecdf6c4510d86b7a5e9fbc799d9df100121e78c39a02bb4d3ae5d274",
+      "transformed": false
+    },
+    {
+      "source": "rcmg/crates/rcmg-tensor/src/storage.rs",
+      "path": "crates/rcmg-tensor/src/storage.rs",
+      "source_sha256": "8ab0fd79b2fcfd40a0d095e57732cceb1f3dddcd192f913eceda561297153497",
+      "sha256": "8ab0fd79b2fcfd40a0d095e57732cceb1f3dddcd192f913eceda561297153497",
+      "transformed": false
+    },
+    {
+      "source": "rcmg/crates/rcmg-tensor/src/tests.rs",
+      "path": "crates/rcmg-tensor/src/tests.rs",
+      "source_sha256": "934d631312d3d23bb55491eb1a13178bef823b8ab3849cb25fa37969a9e21752",
+      "sha256": "934d631312d3d23bb55491eb1a13178bef823b8ab3849cb25fa37969a9e21752",
+      "transformed": false
+    },
+    {
+      "source": "rcmg/crates/rcmg-tensor/src/types.rs",
+      "path": "crates/rcmg-tensor/src/types.rs",
+      "source_sha256": "d316287555170cde2b94b88d82857309dd43ccc1a2c4e09dc0b8837f1317c98d",
+      "sha256": "d316287555170cde2b94b88d82857309dd43ccc1a2c4e09dc0b8837f1317c98d",
       "transformed": false
     },
     {
@@ -22616,8 +22677,8 @@
     {
       "source": "rcmg/docs/.vitepress/tests/browser.mjs",
       "path": "docs/.vitepress/tests/browser.mjs",
-      "source_sha256": "a70f73b0274029baf21fe4ca047fd4f458dcec664356a2c49cd0477dd6454346",
-      "sha256": "a70f73b0274029baf21fe4ca047fd4f458dcec664356a2c49cd0477dd6454346",
+      "source_sha256": "b7570ca70e1f0baa99c8f9a4a6f5647ec3c6ffa9768f442b81a0761138a977cc",
+      "sha256": "b7570ca70e1f0baa99c8f9a4a6f5647ec3c6ffa9768f442b81a0761138a977cc",
       "transformed": false
     },
     {
@@ -22702,6 +22763,13 @@
       "path": "docs/.vitepress/tests/browser_displacement.mjs",
       "source_sha256": "4069c2f11c7a8d0f62dc934f63f38d7e13e2c18353962aa7324bd874b50dfb4f",
       "sha256": "4069c2f11c7a8d0f62dc934f63f38d7e13e2c18353962aa7324bd874b50dfb4f",
+      "transformed": false
+    },
+    {
+      "source": "rcmg/docs/.vitepress/tests/browser_engine.mjs",
+      "path": "docs/.vitepress/tests/browser_engine.mjs",
+      "source_sha256": "4fb8ef580f483e569f65405b89f660b06bc3ef83fd417d6e1e353b82fa0caa50",
+      "sha256": "4fb8ef580f483e569f65405b89f660b06bc3ef83fd417d6e1e353b82fa0caa50",
       "transformed": false
     },
     {
@@ -23071,15 +23139,15 @@
     {
       "source": "rcmg/docs/architecture/mainstream-audit.json",
       "path": "docs/architecture/mainstream-audit.json",
-      "source_sha256": "f012f79f86a9e2a3f4f2926d750974663c6343e3190ede9908e4a251455a45f4",
-      "sha256": "f012f79f86a9e2a3f4f2926d750974663c6343e3190ede9908e4a251455a45f4",
+      "source_sha256": "578a5f7081375128749a59570df90d651503f7777bcc79632e3ffed50182a78d",
+      "sha256": "578a5f7081375128749a59570df90d651503f7777bcc79632e3ffed50182a78d",
       "transformed": false
     },
     {
       "source": "rcmg/docs/architecture/mainstream-audit.md",
       "path": "docs/architecture/mainstream-audit.md",
-      "source_sha256": "7cabe2ce23601dff1e6543cf3f8f7251e3da00c307bc205112c4763d3f47f103",
-      "sha256": "7cabe2ce23601dff1e6543cf3f8f7251e3da00c307bc205112c4763d3f47f103",
+      "source_sha256": "0764429b240d37bb278266b2b44bb50f648bf6be3dfc74adc5af6323ffe79094",
+      "sha256": "0764429b240d37bb278266b2b44bb50f648bf6be3dfc74adc5af6323ffe79094",
       "transformed": false
     },
     {
@@ -23106,8 +23174,8 @@
     {
       "source": "rcmg/docs/examples/catalog.json",
       "path": "docs/examples/catalog.json",
-      "source_sha256": "986158ae916c7242636d99fe909bb8e9b90014464397185ae4ad776d29575550",
-      "sha256": "986158ae916c7242636d99fe909bb8e9b90014464397185ae4ad776d29575550",
+      "source_sha256": "f5cf74ad9b9962b5490be871fa134ff99cada1b4992b6002d41db4a6cd2dfc00",
+      "sha256": "f5cf74ad9b9962b5490be871fa134ff99cada1b4992b6002d41db4a6cd2dfc00",
       "transformed": false
     },
     {
@@ -23276,6 +23344,13 @@
       "path": "docs/examples/evidence/planar-query-20261212.json",
       "source_sha256": "eebb2d2726007ccc918baf6532ef28ede692edd75def7f4534b6476d3b03f470",
       "sha256": "eebb2d2726007ccc918baf6532ef28ede692edd75def7f4534b6476d3b03f470",
+      "transformed": false
+    },
+    {
+      "source": "rcmg/docs/examples/evidence/platform-bindings-20261212.json",
+      "path": "docs/examples/evidence/platform-bindings-20261212.json",
+      "source_sha256": "0c55d9e4854cbc329f8b461999ad3a63c46854061e618f2a8edc70a544204183",
+      "sha256": "0c55d9e4854cbc329f8b461999ad3a63c46854061e618f2a8edc70a544204183",
       "transformed": false
     },
     {
@@ -23687,8 +23762,8 @@
     {
       "source": "rcmg/examples/showcase/Cargo.toml",
       "path": "examples/showcase/Cargo.toml",
-      "source_sha256": "1ed8b4006c80dcf80aa6ec35f611c843cb312cb0c85485b40473509673b18fb7",
-      "sha256": "c8e5b7d3cb922cc55363b3ec28a0d8754bc396fa510cb0f5f44e07d72b25ca77",
+      "source_sha256": "72a43baa108084879cd999dc569581df7fb6b2d3d9052e76d2c1358d32a85ca7",
+      "sha256": "36a5b723f9416e36a3fee639a51cbadaaaba9fb8302d097f6653b435c27c29b8",
       "transformed": true
     },
     {
@@ -25038,15 +25113,15 @@
     {
       "source": "rcmg/README.en.md",
       "path": "README.en.md",
-      "source_sha256": "fbf9bd0431da01e85d7774e8b5f19ebc5c48eaadde35a7e53cf3ed21e7ebd027",
-      "sha256": "fbf9bd0431da01e85d7774e8b5f19ebc5c48eaadde35a7e53cf3ed21e7ebd027",
+      "source_sha256": "2447d034a6178abcc80d707e1873ee2b9f68876ecf2aa37d08b9fde894ec478e",
+      "sha256": "2447d034a6178abcc80d707e1873ee2b9f68876ecf2aa37d08b9fde894ec478e",
       "transformed": false
     },
     {
       "source": "rcmg/README.md",
       "path": "README.md",
-      "source_sha256": "a160037f888228499a841a7bda9f8ca189abbdbadfb23ba46c0075c02e30d270",
-      "sha256": "a160037f888228499a841a7bda9f8ca189abbdbadfb23ba46c0075c02e30d270",
+      "source_sha256": "eb210c0bcd27b2f097c6778c0661d092de9209923de1844cf70724efd1bf070a",
+      "sha256": "eb210c0bcd27b2f097c6778c0661d092de9209923de1844cf70724efd1bf070a",
       "transformed": false
     },
     {
@@ -25068,6 +25143,13 @@
       "path": "scripts/check_deps/src/main.rs",
       "source_sha256": "dbe0e646362efa30a77ed80c22045f0b4fd53ff9fc5aead8a8847a9e67ab51d4",
       "sha256": "dbe0e646362efa30a77ed80c22045f0b4fd53ff9fc5aead8a8847a9e67ab51d4",
+      "transformed": false
+    },
+    {
+      "source": "rcmg/SECURITY.md",
+      "path": "SECURITY.md",
+      "source_sha256": "5721b80b21b992f186d5c6eb27aa58daf61a8f0775e3e8bc65a3bf0ba373062f",
+      "sha256": "5721b80b21b992f186d5c6eb27aa58daf61a8f0775e3e8bc65a3bf0ba373062f",
       "transformed": false
     },
     {
@@ -25605,7 +25687,7 @@
     {
       "source": null,
       "path": ".github/workflows/ci.yml",
-      "sha256": "f25f275212bd5f99031a991bd413d661eae210933aa878cd07b0cd1f0c7f41e5",
+      "sha256": "0d8c91c17ae9c9f0183bbccbd83958a211889a8160b2896bc18f712f540d6227",
       "transformed": true
     },
     {

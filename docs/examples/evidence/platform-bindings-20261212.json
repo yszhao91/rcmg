@@ -1,0 +1,49 @@
+{
+  "status": "bounded_platform_local_passed",
+  "native": {
+    "programs": 293,
+    "passed": 4489,
+    "ignored": 8
+  },
+  "doctests": {
+    "programs": 28,
+    "passed": 233,
+    "ignored": 0,
+    "phase": "Before data-only layout finishing; original233 bodies unchanged, final full native+strict then real extension revalidated"
+  },
+  "counting": "Final native4489/8 includes original Tensor24, FFI native tests and earlier filtered suites. Do not add reruns or Python configuration duplicates. Six private host query tests separate; old whole host1136/63 belongs earlier slice, not this full test count.",
+  "limits": [
+    "Native/WASM feature compilation is not device execution/performance. CUDA/CANN mock API false-success confirmed, original Gate2 X02 next priority; no CUDA/CANN implementation claimed.",
+    "No whole-library JS bridge: formal JS remains7 explicit APIs; showcase is separate. PyTorch3 not executed.",
+    "Final committed public Linux/Windows/macOS Rust1.94 CI, package installation from registries, real workloads/peak/tails, final docs/version and tag/Release remain open."
+  ],
+  "bindings": {
+    "Python": "3.13.14",
+    "numpy": "2.5.5",
+    "scoped_contracts_passed": 7,
+    "torch_unexecuted": 3,
+    "actual_wheel_reinstalled": true
+  },
+  "audit": {
+    "RCMG_known_vulnerability_matches": 0,
+    "showcase_known_vulnerability_matches": 0,
+    "database": "9af89d8dc6de67777f9d58b78106c8add835ea2b",
+    "unmaintained_notices": [
+      "bincode1.3.3",
+      "paste1.0.15",
+      "unsafe-libyaml0.2.11"
+    ]
+  },
+  "browser": {
+    "engine": "firefox",
+    "version": "159.0",
+    "public_source": "60157f28f7b3dffc984bcbf5a1d428cf51077bcb",
+    "scenarios": 14,
+    "actual_JS_executed": 14,
+    "strict_TS": 14,
+    "errors": 0,
+    "warnings": 0,
+    "scope": "Previous accepted fixed I3 runtime with new engine-capable local QA harness; final candidate public runtime separately verified"
+  },
+  "scope": "Bounded local evidence. Fixed public CI and candidate release artifacts remain separate, no registry or final Release claim."
+}

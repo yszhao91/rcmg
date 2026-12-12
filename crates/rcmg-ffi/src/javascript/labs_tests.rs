@@ -40,7 +40,7 @@ fn bezier_sampling_preserves_endpoints_shape_and_f64_precision() {
         [0., 0., 0., 0.625, 2.25, 1.125, 2., 3., 1.5, 4., 0., 0.]
     );
     let mut translated = CONTROLS;
-    for point in translated.chunks_exact_mut(3) {
+    for point in translated.as_chunks_mut::<3>().0 {
         point[0] += 33_554_433.0;
     }
     let output = curves::sample_bezier3(&translated, &[0.5], 100).unwrap();
@@ -62,7 +62,7 @@ fn bvh_exports_original_bounds_ids_and_inclusive_touch_queries() {
     assert_eq!(&output[4..10], &[-3., 0., 0., 5., 1., 1.]);
     assert_eq!(&output[49..], &[1., 2.]);
     let mut seen = [false; 3];
-    for node in output[4..49].chunks_exact(9) {
+    for node in output[4..49].as_chunks::<9>().0 {
         if node[8] >= 0. {
             let id = node[8] as usize;
             assert!(!seen[id]);
@@ -129,7 +129,7 @@ fn polynomial_plot_and_root_intervals_match_three_known_roots() {
     assert_eq!(roots[0], 0.);
     assert_eq!(roots[1], 3.);
     assert_eq!(roots[3], 3.);
-    for (root, expected) in roots[4..].chunks_exact(5).zip([1., 2., 3.]) {
+    for (root, expected) in roots[4..].as_chunks::<5>().0.iter().zip([1., 2., 3.]) {
         assert!(root[0] <= expected && root[1] >= expected);
         assert!((root[2] - expected).abs() <= 1e-10);
         assert!(root[3] <= 1e-9);

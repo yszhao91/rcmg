@@ -1,4 +1,5 @@
 import {checkLinearQuery} from './browser_linear_query.mjs';
+import {launchEngine} from './browser_engine.mjs';
 import {checkSelfQuery} from './browser_self_query.mjs';
 import {checkPlanarQuery} from './browser_planar_query.mjs';
 import {checkNativeDomain} from './browser_native_domain.mjs';
@@ -50,9 +51,11 @@ for (let i = 2; i < process.argv.length; i += 2) args[process.argv[i].replace(/^
 // 公网传输预算独立于算法/交互预算；不能用慢速下载冒充算法耗时。
 const httpTimeout = Number(args['http-timeout-ms'] || 120000);
 if(!Number.isInteger(httpTimeout)||httpTimeout<1000||httpTimeout>600000)throw new Error('HTTP timeout outside [1000,600000] ms');
-for (const key of ['playwright', 'browser', 'evidence']) if (!args[key]) throw new Error(`必须提供 --${key}`);
+for (const key of ['playwright', 'evidence']) if (!args[key]) throw new Error(`必须提供 --${key}`);
+if(!args.browser&&args.engine!=='firefox')throw new Error('Chromium验收必须显式提供 --browser');
 const output = resolve(args.evidence);
 await mkdir(output, { recursive: true });
+await writeFile(resolve(output,'browser_engine.mjs'),await readFile(new URL('./browser_engine.mjs',import.meta.url)));
 await writeFile(resolve(output,'browser_gjk.mjs'),await readFile(new URL('./browser_gjk.mjs',import.meta.url)));
 await writeFile(resolve(output,'browser_topology_validation.mjs'),await readFile(new URL('./browser_topology_validation.mjs',import.meta.url)));
 await writeFile(resolve(output,'browser_curve_certificates.mjs'),await readFile(new URL('./browser_curve_certificates.mjs',import.meta.url)));
@@ -94,17 +97,17 @@ const server = createServer(async (request, response) => {
 });
 if (!args.url) await new Promise(accept => server.listen(0, '127.0.0.1', accept));
 const url = args.url || `http://127.0.0.1:${server.address().port}/rcmg/`;
-const { chromium, request } = createRequire(import.meta.url)(resolve(args.playwright));
-const browser = await chromium.launch({ executablePath: resolve(args.browser), headless: true,
-  ...(args.proxy ? {proxy:{server:args.proxy}} : {}) });
+const playwright = createRequire(import.meta.url)(resolve(args.playwright));
+const {request} = playwright;
+const {browser,engine} = await launchEngine(playwright,args);
 const page = await browser.newPage({ viewport: { width: 1400, height: 1000 } });
-// 接口取字节与Chrome页面可分别选路；始终访问同一公网URL并逐字节核对，绝不本地替换资源。
+// 接口取字节与浏览器页面可分别选路；始终访问同一公网URL并逐字节核对，绝不本地替换资源。
 const assetClient = args.url && args['asset-transport'] === 'direct' ? await request.newContext() : null;
-await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
+if(engine==='chromium') await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
 const entryIds={segments:'web_segment_pair',polygons:'web_polygon',transform:'web-transform',bezier:'web-bezier',bvh:'web-bvh',roots:'web-roots'};
-const report = { url, framework: 'vitepress@1.6.4', runtime: 'real_browser_wasm', status: 'running', cases: [], errors: [], warnings:[],
+const report = { url, framework: 'vitepress@1.6.4', runtime: 'real_browser_wasm', engine, browser_version:browser.version(), status: 'running', cases: [], errors: [], warnings:[],
   request_failures: requestFailures,
-  limitations: [args.url ? '本机 Chrome 访问指定公开站点；不代表全部浏览器或全部算法覆盖' : '仅本地 Chrome；不代表公网或全部算法覆盖', '输入非法/预算负控使用页面错误状态，不吞正常错误'] };
+  limitations: [args.url ? `本机 ${engine} 访问指定公开站点；不代表全部浏览器或全部算法覆盖` : `仅本地 ${engine}；不代表公网或全部算法覆盖`, '输入非法/预算负控使用页面错误状态，不吞正常错误', ...(engine==='firefox'?['Firefox测试配置只启用真实异步剪贴板的自动化权限；仍实际点击复制、读取Clipboard并执行代码']:[])] };
 report.artifacts = [];
 try {
 for (const path of ['index.html', 'labs.html', 'catalog.html', 'docs/examples/catalog.json',
@@ -119,7 +122,7 @@ for (const path of ['index.html', 'labs.html', 'catalog.html', 'docs/examples/ca
   }
   report.artifacts.push({ path, bytes: bytes.length, sha256, online_matches: Boolean(args.url) });
 }
-report.asset_transport = assetClient ? 'direct API bytes; original Chrome route unchanged' : 'page context';
+report.asset_transport = assetClient ? `direct API bytes; original ${engine} route unchanged` : 'page context';
 } catch(error) {
   report.status='failed'; report.error=String(error.stack||error);
   await writeFile(resolve(output,'browser.json'),JSON.stringify(report,null,2)+'\n','utf8');

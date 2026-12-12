@@ -40,6 +40,7 @@ python tools/mainstream_audit.py --check
 - **B03 旧Euler删除/合并真实修改**：派生BRep的三处假成功已替换为真实有界原子删除/合并，构造和拆边同步关联、外环/孔环；显式错误、完整稠密映射和孔Euler特征。精确作者BRepTopology仍独立，Euler节点未签收测度；测度由本次独立节点验证。 派生Shell/Solid测度现直接使用Mesh唯一面积/完整体积矩：凹形、孔、空腔、非对角惯性、非法输入与预算已本地回归；无自交及合法壳嵌套仍为调用方前置条件，不是空间认证。 原派生验证器的坏引用/夹点/同向共边假成功已由同一原关联实现纠正并本地有限验收；不增加整实体几何合法性认证。
 - **P04 真实Sobol低差异序列**：真实二维32位Sobol与数字XOR移位、f64输出和明确耗尽已公开有限签收；同目录新增Halton/Hammersley与数字反转，Game旧正文移除，新采样候选仍待公开验收。非Owen扰乱，非任意维质量承诺。
 - **S01 GJK/EPA/SAT与支撑映射**：GJK固定32轮假无交已替换为米制容差/显式预算三态；静态四点工作集复用Core范数、Geometry最近点及认证符号。内置f32作者/f64相对工作，EPA种子/终止、原生f64形状/严格距离证书及性能仍另验；整族保持partial。
+- **X02 GPU计算及CPU/GPU一致合同**：真实wgpu计算入口存在；复核确认CUDA/CANN模拟构造、拷贝/提交会未执行设备操作而返回成功，属于既有API假成功，下一原Gate2切片优先修错误语义。不是要求本轮实现CUDA/CANN新算法后端。
 - **S08 局部NDT/ICP与定位姿态应用**：旧返回初值占位已删除；Algo唯一ICP和真实高斯NDT复用Spatial/SVD/Optim，Autonomous只保最小配置适配及完整刚体Pose/里程计。局部解、27邻格分段目标、有限输入；全局SLAM/生产性能/正式绑定未完成。
 
 P0是下阶段算法修复顺序，本轮不靠修掉少量错误冒充全面补齐。
@@ -70,7 +71,7 @@ P0是下阶段算法修复顺序，本轮不靠修掉少量错误冒充全面补
 | N16 · `rcmg-optim` | [通用LP/MILP与全局优化](../../crates/rcmg-optim/src/lib.rs) | 未定位公共实现 | P3 · 未定位独立通用LP/MILP求解器；点在面内部interior_point不能算内点优化法 |
 | N17 · `rcmg-traits` | [标量接口和数学原语的残留重叠](../../crates/rcmg-core/src/scalar.rs) | 部分/有缺口 | P1 · Core与Scalar尚有不同数学trait；共用AD接口归集不能掩盖剩余std/libm与适用域差异，先设计归属再删除 |
 | N18 · `rcmg-simd` | [CPU SIMD与标量一致入口](../../crates/rcmg-simd/src/lib.rs) | 实现存在 | P2 · 现有F32x4/F64x2等向量与回退；不等于全算法SIMD优化或所有CPU后端实测 |
-| N19 · `rcmg-tensor` | [张量索引、广播和矩阵批算](../../crates/rcmg-tensor/src/lib.rs) | 实现存在 | P2 · 张量基础存在；自动微分、PDE和设备执行不能由容器接口推断 |
+| N19 · `rcmg-tensor` | [张量索引、广播和矩阵批算](../../crates/rcmg-tensor/src/types.rs) | 实现存在 | P2 · 原CPU f32 Tensor按数据/存储/算术/归约/矩阵分责，新增同形减法供Python原适配；原字段、非法轴/分配合同限制仍保留，不签通用AD/PDE或设备后端。 |
 
 </div>
 
@@ -255,7 +256,7 @@ P0是下阶段算法修复顺序，本轮不靠修掉少量错误冒充全面补
 | 编号 / Owner | 能力与原入口 | 状态 | 缺口、边界及顺序 |
 | --- | --- | --- | --- |
 | X01 · `rcmg-bim` | [BIM/IFC与数量、空间计算](../../crates/rcmg-bim/src/lib.rs) | 部分/有缺口 | P2 · IFC Parser明确只提墙柱梁板名称/GUID；输出零位置/单位旋转且不解几何/placement引用，数量计算与完整IFC支持分开 |
-| X02 · `rcmg-gpu` | [GPU计算及CPU/GPU一致合同](../../crates/rcmg-gpu/src/lib.rs) | 部分/有缺口 | P2 · 有真实wgpu入口，也有占位后端/旧kernel问题；无实测不能称设备执行和高效 |
+| X02 · `rcmg-gpu` | [GPU计算及CPU/GPU一致合同](../../crates/rcmg-gpu/src/lib.rs) | 部分/有缺口 | P0 · 真实wgpu计算入口存在；复核确认CUDA/CANN模拟构造、拷贝/提交会未执行设备操作而返回成功，属于既有API假成功，下一原Gate2切片优先修错误语义。不是要求本轮实现CUDA/CANN新算法后端。 |
 | X03 · `rcmg-ffi` | [Rust/WASM/Python/TS绑定与示例覆盖](../../crates/rcmg-ffi/src/lib.rs) | 部分/有缺口 | P1 · Rust/实际WASM与TS已有；119Showcase/136目录条目不是几百种算法逐项绑定/验证 |
 | X04 · `rcmg-geometry` | [建模/拾取/框选的真实消费路径](../../crates/rcmg-geometry/src/ray_query) | 部分/有缺口 | P1 · 同一数学Owner需要产品Controller实际调用；资源参考查询不自动关闭普通CPU选择缺口 |
 | X05 · `rcmg-ffi` | [逐算法强类型TS/脚本API](../../crates/rcmg-ffi/src/javascript) | 部分/有缺口 | P2 · 已有部分强类型FFI及runExample JSON入口；后者不是每个算法的TS Input/Result类型覆盖 |

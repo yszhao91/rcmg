@@ -56,10 +56,9 @@ use tangent_geometry::evaluate_tangent;
 use rcmg_constraints::solver::RankAnalysisMethod;
 #[cfg(feature = "pgs-solver")]
 use rcmg_constraints::{
-    constraint::{Constraint, ConstraintType, SolverConfig},
+    constraint::{Constraint, ConstraintType},
     geometric::GeometricConstraint,
-    inertia::{InertiaTensor, RigidBodyState},
-    solver::PGSSolverV2,
+    inertia::RigidBodyState,
 };
 
 use super::{
@@ -157,7 +156,6 @@ impl AssemblySolver {
     #[cfg(feature = "pgs-solver")]
     fn solve_with_pgs(&self, assembly: &mut Assembly) -> AssemblyResult<SolverResult> {
         use rcmg_constraints::constraint::SolverConfig;
-        use rcmg_constraints::geometric::GeometricConstraint;
         use rcmg_constraints::inertia::{InertiaTensor, RigidBodyState};
         use rcmg_constraints::solver::PGSSolverV2;
 

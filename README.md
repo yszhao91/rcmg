@@ -4,7 +4,7 @@
 
 RCMG 是以 Rust 实现的通用数学与几何内核：同时提供**数据结构、数值计算和几何操作**，供建模、CAD、仿真、机器人与游戏等系统复用。算法按职责归属唯一子库，原生程序与 WASM 使用同一 Rust 实现。
 
-[在线文档](https://yszhao91.github.io/rcmg/) · [分类示例](https://yszhao91.github.io/rcmg/examples.html) · [Rust API](https://yszhao91.github.io/rcmg/api/rcmg/index.html) · [模块目录](docs/modules/README.md) · [能力与缺口](docs/architecture/mainstream-audit.md)
+[在线文档](https://yszhao91.github.io/rcmg/) · [分类示例](https://yszhao91.github.io/rcmg/examples.html) · [Rust API](https://yszhao91.github.io/rcmg/api/rcmg/index.html) · [模块目录](docs/modules/README.md) · [能力与缺口](docs/architecture/mainstream-audit.md) · [安全报告](https://github.com/yszhao91/rcmg/security/policy)
 
 **快速接入：** [Rust / Cargo](#rust-快速接入) · [npm / Node / 浏览器 TypeScript](#npm)
 

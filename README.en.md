@@ -4,7 +4,7 @@
 
 RCMG is a reusable Rust mathematics and geometry kernel, combining **data structures, numerical computation and geometric operations** for modeling, CAD, simulation, robotics and games. Each capability has one owning crate; native and WASM consumers share its Rust implementation.
 
-[Documentation](https://yszhao91.github.io/rcmg/) · [Categorized examples](https://yszhao91.github.io/rcmg/examples.html) · [Rust API](https://yszhao91.github.io/rcmg/api/rcmg/index.html) · [Module directory](docs/modules/README.md) · [Capabilities and gaps](docs/architecture/mainstream-audit.md)
+[Documentation](https://yszhao91.github.io/rcmg/) · [Categorized examples](https://yszhao91.github.io/rcmg/examples.html) · [Rust API](https://yszhao91.github.io/rcmg/api/rcmg/index.html) · [Module directory](docs/modules/README.md) · [Capabilities and gaps](docs/architecture/mainstream-audit.md) · [Security](https://github.com/yszhao91/rcmg/security/policy)
 
 **Quick start:** [Rust / Cargo](#rust-quick-start) · [npm / Node / browser TypeScript](#npm)
 
