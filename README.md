@@ -8,7 +8,7 @@ RCMG 是以 Rust 实现的通用数学与几何内核：同时提供**数据结�
 
 **快速接入：** [Rust / Cargo](#rust-快速接入) · [npm / Node / 浏览器 TypeScript](#npm)
 
-> **RCMG 0.1.0 的交付范围。** GitHub源码和交互式Pages已公开；Rust crate与npm为独立渠道，实际可用版本分别查看[crates.io版本记录](https://crates.io/crates/rcmg/versions)和[npm](https://www.npmjs.com/package/@xort/rcmg)。npm 正式版本 `@xort/rcmg@0.1.0` 已发布并完成注册站安装、JS/TS调用和同制品核验，提供七个显式 JS/TS 接口，不能代表最新 Rust 能力已全部进入 npm。
+> **RCMG 0.1.0 的交付范围。** 29个Rust包已发布至[crates.io](https://crates.io/crates/rcmg/0.1.0)，官方实际归档与上传原件、消费者锁校验和一致；纯注册站原生/full+fft/WASM消费者及由注册包构建的七接口WASM运行通过。[npm正式包 `@xort/rcmg@0.1.0`](https://www.npmjs.com/package/@xort/rcmg)已通过实际安装、同制品与JS/TS核验，仅提供七个显式接口，不等同全Rust库绑定。版本Tag和GitHub Release另行核验；首发不代表全部算法族已达生产成熟。
 
 ## 先看效果
 

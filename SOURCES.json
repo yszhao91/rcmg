@@ -1,7 +1,7 @@
 {
   "source_state": "committed",
-  "source_commit": "0bfb7e1dfd4f9fee536176493fda6b71c0a426e6",
-  "base_commit": "0bfb7e1dfd4f9fee536176493fda6b71c0a426e6",
+  "source_commit": "9714116c9101f6e9fd7e68636c7b1bb8e60c16d4",
+  "base_commit": "9714116c9101f6e9fd7e68636c7b1bb8e60c16d4",
   "recipe": {
     "inputs": [
       {
@@ -27,7 +27,7 @@
       {
         "path": "rcmg/crates/rcmg-autonomous/Cargo.toml",
         "kind": "manifest",
-        "sha256": "bf790206ebc51a8d57cc639ffe2cc4900ce5de5d47e7accb6fc01ddea0ef62a7"
+        "sha256": "3b363ee8134871b56ff9f686579e85c3d301ee3ca6e9e5877550d1a0cbc42dec"
       },
       {
         "path": "rcmg/crates/rcmg-bim/Cargo.toml",
@@ -371,7 +371,7 @@
       "dependency_revisions": {},
       "distribution": "crates-io"
     },
-    "sha256": "3af47d1382ebc75dedb4a499b530f633ab5656791270d9eef346310b079547d0"
+    "sha256": "b1b1fdc8fe1a4fe1a13bbe593dd6c0ec0a6a12fdc0c21e3e90c26b308429b997"
   },
   "repository": "rcmg",
   "mode": "release",
@@ -1741,8 +1741,8 @@
     {
       "source": "rcmg/ARCHITECTURE.md",
       "path": "ARCHITECTURE.md",
-      "source_sha256": "49768c3a8634d268adfd5dbd1dcb0b2729c855a2abf44389949ed144510aa324",
-      "sha256": "49768c3a8634d268adfd5dbd1dcb0b2729c855a2abf44389949ed144510aa324",
+      "source_sha256": "26ffe67ec54fc3d4f3c563d798484e098531bea71836412c5be13001ffcbd29a",
+      "sha256": "26ffe67ec54fc3d4f3c563d798484e098531bea71836412c5be13001ffcbd29a",
       "transformed": false
     },
     {
@@ -2287,8 +2287,8 @@
     {
       "source": "rcmg/crates/rcmg-autonomous/Cargo.toml",
       "path": "crates/rcmg-autonomous/Cargo.toml",
-      "source_sha256": "bf790206ebc51a8d57cc639ffe2cc4900ce5de5d47e7accb6fc01ddea0ef62a7",
-      "sha256": "867c5e89c393114928e29168baf5b7e1bb2657b9c37931f1a80960c88d38378a",
+      "source_sha256": "3b363ee8134871b56ff9f686579e85c3d301ee3ca6e9e5877550d1a0cbc42dec",
+      "sha256": "6a6bd8c51b0178cc135467c41a4da281dbfa7979f499971160668bb8d6174833",
       "transformed": true
     },
     {
@@ -23224,8 +23224,8 @@
     {
       "source": "rcmg/docs/CHANGELOG.md",
       "path": "docs/CHANGELOG.md",
-      "source_sha256": "b92fec1d5fdbaa56892c58a3a226818a88292bbc914dab647cd577b912fccf8c",
-      "sha256": "b92fec1d5fdbaa56892c58a3a226818a88292bbc914dab647cd577b912fccf8c",
+      "source_sha256": "3cfd1d05a19a2629af0c8fd71a4c8d831d275f3a643201ef81ac2ed17abc4f73",
+      "sha256": "3cfd1d05a19a2629af0c8fd71a4c8d831d275f3a643201ef81ac2ed17abc4f73",
       "transformed": false
     },
     {
@@ -23756,8 +23756,8 @@
     {
       "source": "rcmg/docs/WEB_AND_RUST_USAGE.md",
       "path": "docs/WEB_AND_RUST_USAGE.md",
-      "source_sha256": "f3cbed9a36e8215d23261ca1cb7e8172c19f2e1e6a95d625969032f42bac59dd",
-      "sha256": "f3cbed9a36e8215d23261ca1cb7e8172c19f2e1e6a95d625969032f42bac59dd",
+      "source_sha256": "8b87a7f8272437693938df30591873ed1041a2e1f40b506633d462f1b847b583",
+      "sha256": "8b87a7f8272437693938df30591873ed1041a2e1f40b506633d462f1b847b583",
       "transformed": false
     },
     {
@@ -25198,15 +25198,15 @@
     {
       "source": "rcmg/README.en.md",
       "path": "README.en.md",
-      "source_sha256": "872be650a45298c6a87501455868d94f8f7cd5779e77b6db47a585eef78adac8",
-      "sha256": "872be650a45298c6a87501455868d94f8f7cd5779e77b6db47a585eef78adac8",
+      "source_sha256": "a3cfa8abc19e5d5ef99514a194dab1302ac7457194b4bfd1b1d6900c33516cce",
+      "sha256": "a3cfa8abc19e5d5ef99514a194dab1302ac7457194b4bfd1b1d6900c33516cce",
       "transformed": false
     },
     {
       "source": "rcmg/README.md",
       "path": "README.md",
-      "source_sha256": "24e83f331d3f1e95160a2dfea87003d925275eb657e9ba1ebe1964c197038889",
-      "sha256": "24e83f331d3f1e95160a2dfea87003d925275eb657e9ba1ebe1964c197038889",
+      "source_sha256": "9b4f50e706ff82d4708b1a6e0a693e4e86c16cf6e889e611ae0ecad8243944fe",
+      "sha256": "9b4f50e706ff82d4708b1a6e0a693e4e86c16cf6e889e611ae0ecad8243944fe",
       "transformed": false
     },
     {

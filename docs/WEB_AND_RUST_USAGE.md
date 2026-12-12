@@ -20,6 +20,15 @@
 
 ## 独立 Rust 消费者
 
+正式注册站依赖：
+
+```toml
+[dependencies]
+rcmg = { version = "=0.1.0", default-features = false, features = ["algorithm"] }
+```
+
+29个包已按依赖顺序发布；独立消费者不含path、git或patch，核对线段距离、带孔三角化、原生运行及适用WASM编译。下文path示例仅用于源码仓库开发。
+
 Xor 源码树中的 `examples/oss-rcmg-rust` 是独立 workspace，不继承 Xor 的依赖。它通过根 facade 调用原 checked 线段最近点和带孔三角化，核对真实平方距离 4、8 个三角形、材料面积 12。
 
 源码树使用本地依赖：

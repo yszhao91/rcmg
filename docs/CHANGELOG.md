@@ -1,6 +1,6 @@
 # RCMG 更新日志
 
-本文档记录当前发行候选的变更与历史开发记录。注册站版本与GitHub Release分别核验，
+本文档记录0.1.0的变更与历史开发记录。注册站版本与GitHub Release分别核验，
 历史规划标题不代表曾经发布过对应版本。
 
 This log distinguishes verified publications from historical development notes.
@@ -11,13 +11,13 @@ An old version heading is not evidence of a published package or release tag.
 
 ---
 
-## [Unreleased]
+## 0.1.0 — 2026-12-13
 
 ### npm 0.1.0 正式包 / npm 0.1.0 publication — 2026-12-12
 
 - `npm install @xort/rcmg@0.1.0`：七个显式JS/TS接口；原生Rust能力不会自动成为JS导出。真实注册站tgz的153文件、SHA-512与发布前制品一致；独立安装、Node ESM/CJS、严格TS及运行通过。
 - Seven explicit APIs, native Rust kernels, browser/Node conditional exports and bundled TypeScript declarations. The actual registry artifact and independent consumers were verified.
-- crates.io依赖包正按注册站配额逐包发布，最终注册消费者及GitHub Release尚未完成；本条不是整个首个Release完成声明。
+- 29个Rust注册包的官方归档、独立原生/full+fft/WASM、七接口运行及锁校验和已核验。最终Tag与GitHub Release以公开记录为准；原限定输入域和后续算法缺口继续保留。
 
 
 ### 有界性能收口 / Bounded performance
@@ -236,9 +236,9 @@ Two focused demos invoke the same native/WASM library, without a frontend kernel
   两个独立可调演示展示逐孔复制、存储量化、薄交体与空结果。
   3D Boolean: preserve periodic UV under translation, correct thin-face normals and planar mesh winding;
   independent copy-array and precision demos expose real topology and f32 storage limits.
-  浏览器停止实际终止计算线程；分类侧栏搜索固定可见。正式Release仍在收口。
+  浏览器停止实际终止计算线程；分类侧栏搜索固定可见。这些演示不证明所有三维布尔输入域已完成。
 
-### 首个Release：正确性收口（执行中）
+### 首个Release：有界正确性修订 / Bounded correctness
 
 - B03有限节点：派生BRep六个Euler入口添加单快照记录预算并返回`Result<BRepEditReport,
   BRepOperationError>`。旧tuple/Option/bool调用须迁移到回执的created字段与map，
@@ -261,7 +261,7 @@ Two focused demos invoke the same native/WASM library, without a frontend kernel
   零总数与有限点集越界明确拒绝，不再非终止、回绕或默认成功；五能力各有独立参数页面。
 - GJK查询区分分离、容差内与未决，预算耗尽不再伪装分离；ICP/NDT改为真实刚体/分布配准，
   点云通用Owner归Algo，Autonomous仅适配Pose/里程计。五类初始P0均有有限公开回执；
-  API、原生f64/AD/Curve、性能、正式绑定、平台及注册发行继续，不宣称整个Release完成。
+  版本发行不使其它算法族缺口自动成熟；原生f64/AD/Curve、性能和平台均按各自限定合同使用。
 - 文档首页及案例页面共用按唯一catalog分类的侧栏，支持搜索、情形直达和当前项定位，
   手机端复用文档菜单抽屉；新案例登记后自动归入原分类，不维护第二份目录。
 
