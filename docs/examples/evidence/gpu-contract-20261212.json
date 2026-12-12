@@ -1,0 +1,39 @@
+{
+  "status": "bounded_GPU_rejection_and_platform_link_local_passed",
+  "negative_before": {
+    "failed": 2,
+    "reason": "CUDA and CANN constructors acknowledged unavailable backends"
+  },
+  "GPU": {
+    "programs": 2,
+    "passed": 30,
+    "ignored": 0
+  },
+  "facade": {
+    "programs": 8,
+    "passed": 15,
+    "ignored": 0
+  },
+  "doctests": {
+    "programs": 1,
+    "passed": 7,
+    "ignored": 0
+  },
+  "compilation": [
+    "strict_all_features_all_targets",
+    "no_default",
+    "WASM_all_features"
+  ],
+  "macOS": {
+    "status": "pending_public_CI",
+    "original_failed_job": 150508372085,
+    "reason": "Manual Cargo cdylib omitted Python dynamic lookup; optional build.rs now uses official PyO3 helper",
+    "reference": "https://pyo3.rs/v0.29.0/building-and-distribution.html"
+  },
+  "limits": [
+    "No CUDA/CANN implementation or hardware detection claim. Existing WGPU tests may skip when no device; no dispatch/performance acceptance in this node.",
+    "No direct Xor rcmg-gpu consumer found; unrelated xor-render/xor-gpu not audited by this repair.",
+    "Windows Python runtime has seven executed contracts and three unavailable Torch tests, not ten executed passes. macOS must be rerun, not inferred from Windows.",
+    "Original seven Release gates still open; registries/tag not published."
+  ]
+}

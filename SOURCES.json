@@ -1,7 +1,7 @@
 {
   "source_state": "committed",
-  "source_commit": "1a374d28cf9170c203ae413f12a5cb486095f15d",
-  "base_commit": "1a374d28cf9170c203ae413f12a5cb486095f15d",
+  "source_commit": "5adeb2ee0cafd7b4b6ae25b5d3d6fdf1bd6764e7",
+  "base_commit": "5adeb2ee0cafd7b4b6ae25b5d3d6fdf1bd6764e7",
   "recipe": {
     "inputs": [
       {
@@ -67,7 +67,7 @@
       {
         "path": "rcmg/crates/rcmg-ffi/Cargo.toml",
         "kind": "manifest",
-        "sha256": "b0867d1aa2056b053fa688cd24395af55f0622d57310cbb04a0204f94f8dd6c5"
+        "sha256": "36ed81946d8156e04598a6b8d630a927a784cb08857ffd0406636035186dfe6a"
       },
       {
         "path": "rcmg/crates/rcmg-game/Cargo.toml",
@@ -366,7 +366,7 @@
       "dependency_revisions": {},
       "distribution": "git"
     },
-    "sha256": "3033827178f37d4edaa5275654e4c48a33d478f65b5e61edeb549ee7f4747170"
+    "sha256": "f0edd3eeb9d9dba7a56df02c48a0de628ee1873cb4400004db3d1e9f412f51d1"
   },
   "repository": "rcmg",
   "mode": "release",
@@ -402,7 +402,7 @@
     "rcmg-topo",
     "rcmg-traits"
   ],
-  "files": 3447,
+  "files": 3451,
   "resources": [
     {
       "source": "rcmg/crates/rcmg-algo/tests/boolean_material_contract.rs",
@@ -13967,10 +13967,17 @@
       "transformed": false
     },
     {
+      "source": "rcmg/crates/rcmg-ffi/build.rs",
+      "path": "crates/rcmg-ffi/build.rs",
+      "source_sha256": "6919bc7330894b333a954d6bd83bf0416cc3eba20076b48450ed9fd81838a02d",
+      "sha256": "6919bc7330894b333a954d6bd83bf0416cc3eba20076b48450ed9fd81838a02d",
+      "transformed": false
+    },
+    {
       "source": "rcmg/crates/rcmg-ffi/Cargo.toml",
       "path": "crates/rcmg-ffi/Cargo.toml",
-      "source_sha256": "b0867d1aa2056b053fa688cd24395af55f0622d57310cbb04a0204f94f8dd6c5",
-      "sha256": "ae45bf91831853ce05d02a61183dd94cf8d8bc283b6fa582ebc4ec3d550f3dc6",
+      "source_sha256": "36ed81946d8156e04598a6b8d630a927a784cb08857ffd0406636035186dfe6a",
+      "sha256": "c07bd757da2ed8910e54c23fa594b3491c2512a589410e44d6bd12e1a8d6f57b",
       "transformed": true
     },
     {
@@ -15677,8 +15684,15 @@
     {
       "source": "rcmg/crates/rcmg-gpu/README.md",
       "path": "crates/rcmg-gpu/README.md",
-      "source_sha256": "2a1f6ca9344235be6978379bd99e796b44940dc114e4c7604ca586ff40f1a5c8",
-      "sha256": "2a1f6ca9344235be6978379bd99e796b44940dc114e4c7604ca586ff40f1a5c8",
+      "source_sha256": "bcb125fb7ce91f4cec9e3f6b2e08aaced22eeec45f224130b2be2b6547169130",
+      "sha256": "bcb125fb7ce91f4cec9e3f6b2e08aaced22eeec45f224130b2be2b6547169130",
+      "transformed": false
+    },
+    {
+      "source": "rcmg/crates/rcmg-gpu/src/backend.rs",
+      "path": "crates/rcmg-gpu/src/backend.rs",
+      "source_sha256": "e965d55beecb22bae8e2a0fadf02201ed16e327e09223c041c7f1d5c1ce32e83",
+      "sha256": "e965d55beecb22bae8e2a0fadf02201ed16e327e09223c041c7f1d5c1ce32e83",
       "transformed": false
     },
     {
@@ -15698,8 +15712,8 @@
     {
       "source": "rcmg/crates/rcmg-gpu/src/cann.rs",
       "path": "crates/rcmg-gpu/src/cann.rs",
-      "source_sha256": "8e6b2b7b091ccf2ee0bf50405b00fc5ead72eb21418a3c71ef9e8c2035b63c8a",
-      "sha256": "8e6b2b7b091ccf2ee0bf50405b00fc5ead72eb21418a3c71ef9e8c2035b63c8a",
+      "source_sha256": "b16e41f669a9f2901d91aff808ec63e84936658b00d388422709c4d0edbbbc3e",
+      "sha256": "b16e41f669a9f2901d91aff808ec63e84936658b00d388422709c4d0edbbbc3e",
       "transformed": false
     },
     {
@@ -15712,8 +15726,8 @@
     {
       "source": "rcmg/crates/rcmg-gpu/src/cuda.rs",
       "path": "crates/rcmg-gpu/src/cuda.rs",
-      "source_sha256": "959e265db0e093031f6bdddfa04b37c8d435116312b1c2c51f5cfdd7e824aa05",
-      "sha256": "959e265db0e093031f6bdddfa04b37c8d435116312b1c2c51f5cfdd7e824aa05",
+      "source_sha256": "ff3bd34c6681d247baf994b2928bf4162215c0c5710dbc9cdf65d808adf96ed0",
+      "sha256": "ff3bd34c6681d247baf994b2928bf4162215c0c5710dbc9cdf65d808adf96ed0",
       "transformed": false
     },
     {
@@ -15726,8 +15740,8 @@
     {
       "source": "rcmg/crates/rcmg-gpu/src/lib.rs",
       "path": "crates/rcmg-gpu/src/lib.rs",
-      "source_sha256": "328e6d99de4dd0ab7f64b0c89d9de12ef36bbd1d6448bc3ea850b4ddbf9fad89",
-      "sha256": "328e6d99de4dd0ab7f64b0c89d9de12ef36bbd1d6448bc3ea850b4ddbf9fad89",
+      "source_sha256": "87e942231982f29fbb18f9d65aae9b72caaa9916b2fbc7c0dc1594e379546f8d",
+      "sha256": "87e942231982f29fbb18f9d65aae9b72caaa9916b2fbc7c0dc1594e379546f8d",
       "transformed": false
     },
     {
@@ -15735,6 +15749,13 @@
       "path": "crates/rcmg-gpu/src/wgpu_impl.rs",
       "source_sha256": "af765f7a63b796666f397c7b35436143687c70abde1d2fc2dc8f0d6ec11a1aab",
       "sha256": "af765f7a63b796666f397c7b35436143687c70abde1d2fc2dc8f0d6ec11a1aab",
+      "transformed": false
+    },
+    {
+      "source": "rcmg/crates/rcmg-gpu/tests/unavailable_backend_contract.rs",
+      "path": "crates/rcmg-gpu/tests/unavailable_backend_contract.rs",
+      "source_sha256": "a452d20e37287ff0313e2ef483dba6b9b65ee94b9a5acad78c2674a209234b23",
+      "sha256": "a452d20e37287ff0313e2ef483dba6b9b65ee94b9a5acad78c2674a209234b23",
       "transformed": false
     },
     {
@@ -23139,15 +23160,15 @@
     {
       "source": "rcmg/docs/architecture/mainstream-audit.json",
       "path": "docs/architecture/mainstream-audit.json",
-      "source_sha256": "578a5f7081375128749a59570df90d651503f7777bcc79632e3ffed50182a78d",
-      "sha256": "578a5f7081375128749a59570df90d651503f7777bcc79632e3ffed50182a78d",
+      "source_sha256": "dd555834339a394c98142a00d6c2064964db320f1f3b08884fb6562f01bfed7e",
+      "sha256": "dd555834339a394c98142a00d6c2064964db320f1f3b08884fb6562f01bfed7e",
       "transformed": false
     },
     {
       "source": "rcmg/docs/architecture/mainstream-audit.md",
       "path": "docs/architecture/mainstream-audit.md",
-      "source_sha256": "0764429b240d37bb278266b2b44bb50f648bf6be3dfc74adc5af6323ffe79094",
-      "sha256": "0764429b240d37bb278266b2b44bb50f648bf6be3dfc74adc5af6323ffe79094",
+      "source_sha256": "09a04306488bbf03d767cd0891ab88870b76c24090674f74a034a8dcc69ef5a6",
+      "sha256": "09a04306488bbf03d767cd0891ab88870b76c24090674f74a034a8dcc69ef5a6",
       "transformed": false
     },
     {
@@ -23267,6 +23288,13 @@
       "path": "docs/examples/evidence/gjk-release-20261210.json",
       "source_sha256": "0afdace3c407049845b907c181c5bbbd53c218c7d4fee36df5ce3dc2ec682642",
       "sha256": "0afdace3c407049845b907c181c5bbbd53c218c7d4fee36df5ce3dc2ec682642",
+      "transformed": false
+    },
+    {
+      "source": "rcmg/docs/examples/evidence/gpu-contract-20261212.json",
+      "path": "docs/examples/evidence/gpu-contract-20261212.json",
+      "source_sha256": "ebab9f45473de7f90dd2537e2e98e8e8079da481f87a70b781aef8bab1db273c",
+      "sha256": "ebab9f45473de7f90dd2537e2e98e8e8079da481f87a70b781aef8bab1db273c",
       "transformed": false
     },
     {

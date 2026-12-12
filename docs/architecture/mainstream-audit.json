@@ -4538,20 +4538,32 @@
       "title": "GPU计算及CPU/GPU一致合同",
       "status": "partial",
       "owner": "rcmg-gpu",
-      "priority": "P0",
+      "priority": "P2",
       "sources": [
         {
           "root": "rcmg",
-          "path": "crates/rcmg-gpu/src/lib.rs"
+          "path": "crates/rcmg-gpu/src/backend.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-gpu/src/cuda.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-gpu/src/cann.rs"
         },
         {
           "root": "rcmg",
           "path": "crates/rcmg-gpu/src/wgpu_impl.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-gpu/src/batch_ops.rs"
         }
       ],
-      "findings": "真实wgpu计算入口存在；复核确认CUDA/CANN模拟构造、拷贝/提交会未执行设备操作而返回成功，属于既有API假成功，下一原Gate2切片优先修错误语义。不是要求本轮实现CUDA/CANN新算法后端。",
+      "findings": "既有CUDA/CANN假成功已修为明确不可用，默认描述不伪造硬件，失败不写主机切片；零block返回错误，无消费者空WGPU facade退役。真实wgpu数值/性能和Web安全异步仍分别验，整族保持partial。",
       "implementation_verification": "source_contract_review_only",
-      "native": "not_rerun_in_this_audit",
+      "native": "GPU27 library+3 independent contracts local passed; strict/no-default/WASM compile passed; no actual device dispatch claim",
       "wasm": "not_rerun_in_this_audit",
       "performance": "not_certified_by_presence",
       "demo_ids": [],
