@@ -32,6 +32,8 @@ rcmg = { path = "../../rcmg", default-features = false, features = ["algorithm"]
 
 ## JavaScript 入口
 
+正式 npm 包已发布：`npm install @xort/rcmg@0.1.0`。注册站制品已独立安装并核对全部153文件，Node ESM/CJS、严格TypeScript和编译后运行通过。浏览器/Vite初始化代码见[中英文README](../README.md#npm)；此包仍仅包含下列七接口，不把演示ABI当通用SDK。
+
 `rcmg-ffi` 使用可选 `wasm-bindgen = 0.2.118`，由 `javascript` feature 选入；具体计算依赖以该 crate 的 manifest 为准，Python 与 NumPy feature 不被连带启用。绑定只把数组变成原公共类型，调用原内核，再把结果或错误交回 JavaScript。当前全部 7 个命名导出如下；参数顺序、输出布局和异常准入的权威入口是 [javascript.rs](../crates/rcmg-ffi/src/javascript.rs)。
 
 - `segmentClosestPair`：12 个 f64 端点分量和 4 个容差分量，返回两个参数、两个原坐标最近点、真实平方距离保守区间及坐标误差界。数值域/精度拒绝会抛异常，不能按未相交处理。
@@ -55,8 +57,8 @@ rcmg = { path = "../../rcmg", default-features = false, features = ["algorithm"]
 | CAD 序列化/网格路径读取 | 路径 IO 属宿主；参数计算、内存格式与路径 API 分开验收 |
 | CAD DXF | Xor 中依赖 `vendor/cadcraft-dxf`；独立导出必须带原许可闭包并调整该唯一依赖路径，不能缺库发布 |
 | Python/NumPy/C ABI | 与 JavaScript 为不同调用面；Python 依赖宿主 Python，不是浏览器能力 |
-| Python 张量适配（已知不可用） | [旧 PyTensor](../crates/rcmg-ffi/src/python/tensor.rs) 仍使用 `Tensor<f32>`、`Tensor::new` 和 Result 式 `zeros`，与[当前非泛型 Tensor](../crates/rcmg-tensor/src/lib.rs) 不一致。这是源码已确认的接线缺口，须先修适配再编译验收；不属于此次已验 Rust/WASM/TS 合同，不能仅标成“尚未复验” |
-| `rcmg-gpu` | `wgpu_impl::WgpuDevice` 是真实可选 wgpu 0.19 入口；CUDA/CANN 是模拟，另有占位 WgpuBackend。同步构造/阻塞读回未形成已验浏览器入口，详见[GPU 说明](../crates/rcmg-gpu/README.md) |
+| Python 张量与NumPy适配 | 已修复为原非泛型f32 Tensor及PyO3/numpy 0.29 API；独立wheel安装、非连续/Fortran布局逻辑复制及所有权合同通过，Linux/Windows/macOS实际加载验收。不是零拷贝或全库Python绑定；PyTorch三项仍未实测，未发布PyPI包 |
+| `rcmg-gpu` | `wgpu_impl::WgpuDevice` 是真实可选 wgpu 0.19 入口；未实现CUDA/CANN后端的构造和操作明确拒绝，已删除重复占位WgpuBackend。同步构造/阻塞读回未形成已验浏览器入口，不签GPU加速性能，详见[GPU 说明](../crates/rcmg-gpu/README.md) |
 | `rcmg-simd` | x86/x86_64 使用原 SSE 路径；其它目标含 WASM 是标量回退，不宣称 NEON 或 wasm simd128 指令加速 |
 | 全库 JS API | 不自动绑定；按 `rcmg-ffi` 实际导出与示例目录检查每项覆盖。新增桥接仍调用原 Owner，未验接口不计入已可运行示例 |
 | `no_std` | 某些子库支持不等于根 facade 全功能支持；本轮目标是 Rust native 与 Rust/WASM，不替代 no_std 专项 |

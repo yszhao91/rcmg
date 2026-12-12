@@ -8,7 +8,7 @@ RCMG 是以 Rust 实现的通用数学与几何内核：同时提供**数据结�
 
 **快速接入：** [Rust / Cargo](#rust-快速接入) · [npm / Node / 浏览器 TypeScript](#npm)
 
-> **当前处于首个正式 Release 收口阶段。** GitHub 源码和交互式 Pages 已公开；crates.io 尚未发布。npm 当前公开版本为 `@xort/rcmg@0.1.0-preview.1`，提供七个显式 JS/TS 接口，不能代表最新 Rust 能力已全部进入 npm。
+> **当前处于首个正式 Release 收口阶段。** GitHub 源码和交互式 Pages 已公开；crates.io 尚未发布。npm 正式版本 `@xort/rcmg@0.1.0` 已发布并完成注册站安装、JS/TS调用和同制品核验，提供七个显式 JS/TS 接口，不能代表最新 Rust 能力已全部进入 npm。
 
 ## 先看效果
 
@@ -22,7 +22,7 @@ RCMG 是以 Rust 实现的通用数学与几何内核：同时提供**数据结�
 | 输出可编辑的 Bezier 偏移段 | [三次偏移拟合](https://yszhao91.github.io/rcmg/examples/showcase-cubic-offset-fit.html) | 原生参数、拟合容差、控制多边形与累计预算 |
 | 曲线偏移和采样误差 | [平面](https://yszhao91.github.io/rcmg/examples/showcase-curve-offset-planar.html) · [空间](https://yszhao91.github.io/rcmg/examples/showcase-curve-offset-spatial.html) · [变距](https://yszhao91.github.io/rcmg/examples/showcase-curve-offset-variable.html) | 控制点、距离、采样策略、容差和预算 |
 | 二维求交、误差与覆盖 | [线段](https://yszhao91.github.io/rcmg/examples/showcase-planar-line-query.html) · [Bezier](https://yszhao91.github.io/rcmg/examples/showcase-planar-bezier-query.html) | 尺度、浅角、重叠、多个交点与未认证域；原生f32的XY查询 |
-| 一条曲线的自交 | [原参数与覆盖](https://yszhao91.github.io/rcmg/examples/showcase-planar-self-query.html) | 回折、单调证明、XY投影与首尾闭合；独立可调参数，当前候选另验 |
+| 一条曲线的自交 | [原参数与覆盖](https://yszhao91.github.io/rcmg/examples/showcase-planar-self-query.html) | 回折、单调证明、XY投影与首尾闭合；有界公开验收，未认证区域明确保留 |
 | 保留原Line／Circle／Arc的解析偏移 | [直线](https://yszhao91.github.io/rcmg/examples/showcase-analytic-line-offset.html) · [圆与圆弧](https://yszhao91.github.io/rcmg/examples/showcase-analytic-circular-offset.html) | 左侧方向、精度、尺度、支持线/圆拾取和半径消失 |
 | 大跨度原生参数与周期终点 | [原生参数保真](https://yszhao91.github.io/rcmg/examples/showcase-native-domain-mapping.html) | f32/f64、参数、控制点与周期回绕 |
 | 曲线穿越、相切与搜索是否完成 | [曲线—平面求交](https://yszhao91.github.io/rcmg/examples/showcase-curve-plane-search.html) | 平面高度、曲线族、容差与区域预算 |
@@ -56,13 +56,13 @@ RCMG 是以 Rust 实现的通用数学与几何内核：同时提供**数据结�
 
 ```toml
 [dependencies]
-rcmg = { git = "https://github.com/yszhao91/rcmg", rev = "8039a08745094ba092e59c4389c3fa418c0fb207", default-features = false, features = ["algorithm"] }
+rcmg = { git = "https://github.com/yszhao91/rcmg", rev = "61d147a5aea04ffb85b80c0ea11a7b7a154cc94a", default-features = false, features = ["algorithm"] }
 ```
 
 也可在自己的 Cargo 项目中直接运行：
 
 ```sh
-cargo add rcmg --git https://github.com/yszhao91/rcmg --rev 8039a08745094ba092e59c4389c3fa418c0fb207 --no-default-features --features algorithm
+cargo add rcmg --git https://github.com/yszhao91/rcmg --rev 61d147a5aea04ffb85b80c0ea11a7b7a154cc94a --no-default-features --features algorithm
 ```
 
 将下面完整程序放入 `src/main.rs`，执行 `cargo run`。它计算两条平行线段的最近点与平方距离区间：
@@ -97,10 +97,10 @@ fn main() -> Result<(), String> {
 ## npm
 
 ```sh
-npm install @xort/rcmg@0.1.0-preview.1
+npm install @xort/rcmg@0.1.0
 ```
 
-已发布预览包包含 `.d.ts`、Node 入口和浏览器入口。Node 从 `@xort/rcmg` 导入，自动同步初始化；浏览器从 `@xort/rcmg/web` 导入，先 `await init()`。它们的初始化方式不同。
+正式 `0.1.0` 包包含 `.d.ts`、Node 入口和浏览器入口。Node 从 `@xort/rcmg` 导入，自动同步初始化；浏览器从 `@xort/rcmg/web` 导入，先 `await init()`。它们的初始化方式不同。
 
 **Node.js：** 保存为 `demo.mjs`，执行 `node demo.mjs`；根入口不调用 `init()`。
 
@@ -137,7 +137,7 @@ Vite 的 TS 项目须包含 `vite/client` 类型。包内已有 `.d.ts`，不需
 | --- | --- |
 | Rust 原生 | 按 crate/feature 使用结构与算法；平台与输入域逐项验收 |
 | Rust 编译到 WASM | 继续使用 Rust API；文件、线程、Python、GPU 等需要宿主适配，不由编译成功自动获得 |
-| 已发布 npm 预览 | 七接口：`segmentClosestPair`、`triangulatePolygon`、`transformPoints4`、`sampleBezier3`、`queryBvh`、`isolatePolynomialRoots`、`samplePolynomial` |
+| 已发布 npm 0.1.0 | 七接口：`segmentClosestPair`、`triangulatePolygon`、`transformPoints4`、`sampleBezier3`、`queryBvh`、`isolatePolynomialRoots`、`samplePolynomial` |
 | 网页演示消费者 | 使用同一内核的独立 `runExample` 演示 ABI；不是新增的稳定 npm 通用 API |
 
 跨 WASM 的数组有复制成本；预算通常为工作项/点数，不是毫秒或进程峰值内存。大计算由宿主放入 Worker。正式绑定、演示 ABI、平台编译与实际运行分开记录。
@@ -146,8 +146,8 @@ Vite 的 TS 项目须包含 `vite/client` 类型。包内已有 `.d.ts`，不需
 
 - 平面材料布尔、轮廓偏移与采样曲线偏移是不同合同；采样弦差不是任意曲线的连续精度证书。
 - 严格 PSLG 输入须预先分割为不交叉原子约束。候选查询不是精确命中；拒绝、未知、未收敛和空结果不能混为成功。
-- 旧 `rcmg-algo::offset_curve` 是点列平移，旧壳位移不等于真实等距实体偏移；仍在迁移。GPU 存在占位后端，不表示已验 GPU 加速。
-- 完整 f64/CAD/AD 链、一般曲面关系、生产规模性能、全部示例和正式注册发布仍有缺口，详见[审计与实施顺序](docs/architecture/mainstream-audit.md)。
+- 旧点列平移接口已退役；材料域偏移、曲线偏移与实体偏移须按各自输入域使用。CUDA/CANN 未实现后端明确拒绝，不返回假成功；GPU 接口存在不代表已验加速。
+- 指定原生 f64/Curve/AD 合同已有界验收；BRep 作者仍为 f32，非线性完备证书、一般曲面关系及全部算法的生产规模仍有缺口。八孔与Curve性能只适用于已记录的机器、优化配置和语料，Cargo注册及最终Release仍待完成，详见[审计与实施顺序](docs/architecture/mainstream-audit.md)。
 
 [变更与 API 迁移](docs/CHANGELOG.md)记录当前变更。GitHub 推送、CI、Pages、Cargo 归档验证和注册发布分别验收；`preview` 不是正式 Release，打包成功也不是 crates.io 安装成功。
 

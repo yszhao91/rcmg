@@ -8,7 +8,7 @@ RCMG is a reusable Rust mathematics and geometry kernel, combining **data struct
 
 **Quick start:** [Rust / Cargo](#rust-quick-start) · [npm / Node / browser TypeScript](#npm)
 
-> **The first non-preview Release is being prepared.** Source and interactive Pages are public; crates.io packages have not been uploaded. The current npm release, `@xort/rcmg@0.1.0-preview.1`, exposes seven explicit JS/TS APIs. It does not include bindings for every capability in the latest Rust source.
+> **The first non-preview Release is being prepared.** Source and interactive Pages are public; crates.io packages have not been uploaded. The non-preview npm package `@xort/rcmg@0.1.0` is published: registry installation, identical-artifact verification and JS/TS execution passed. It exposes seven explicit JS/TS APIs. It does not include bindings for every capability in the latest Rust source.
 
 ## See the algorithms
 
@@ -22,7 +22,7 @@ Use the categorized sidebar on the documentation homepage. Individual algorithms
 | Editable Bezier offset segments | [Cubic offset fitting](https://yszhao91.github.io/rcmg/examples/showcase-cubic-offset-fit.html) | Native intervals, fit tolerance, control polygons and cumulative budgets |
 | Curve offsets and sampling deviation | [Planar](https://yszhao91.github.io/rcmg/examples/showcase-curve-offset-planar.html) · [Spatial](https://yszhao91.github.io/rcmg/examples/showcase-curve-offset-spatial.html) · [Variable distance](https://yszhao91.github.io/rcmg/examples/showcase-curve-offset-variable.html) | Controls, distance, strategy, tolerance and budgets |
 | Planar intersections and coverage | [Segments](https://yszhao91.github.io/rcmg/examples/showcase-planar-line-query.html) · [Bezier](https://yszhao91.github.io/rcmg/examples/showcase-planar-bezier-query.html) | Scale, shallow crossings, overlaps, multiple candidates and unresolved domains; native f32 XY queries |
-| Self-intersection of one curve | [Native parameters and coverage](https://yszhao91.github.io/rcmg/examples/showcase-planar-self-query.html) | Fold, monotone proof, XY projection and closed endpoints; editable candidate, acceptance pending |
+| Self-intersection of one curve | [Native parameters and coverage](https://yszhao91.github.io/rcmg/examples/showcase-planar-self-query.html) | Fold, monotone proof, XY projection and closed endpoints; bounded public acceptance; uncertified regions remain explicit |
 | Offsets preserving Line / Circle / Arc | [Line](https://yszhao91.github.io/rcmg/examples/showcase-analytic-line-offset.html) · [Circle and arc](https://yszhao91.github.io/rcmg/examples/showcase-analytic-circular-offset.html) | Left-side orientation, precision, scale, support-curve picking and radius collapse |
 | Wide native domains and periodic endpoints | [Native parameter preservation](https://yszhao91.github.io/rcmg/examples/showcase-native-domain-mapping.html) | f32/f64, native parameter, control value and periodicity |
 | Curve crossings, tangency and unresolved search | [Curve–plane search](https://yszhao91.github.io/rcmg/examples/showcase-curve-plane-search.html) | Plane height, family, tolerance and region budgets |
@@ -56,13 +56,13 @@ Requires **Rust 1.94+**. Until crates.io publication, use the public Git source.
 
 ```toml
 [dependencies]
-rcmg = { git = "https://github.com/yszhao91/rcmg", rev = "8039a08745094ba092e59c4389c3fa418c0fb207", default-features = false, features = ["algorithm"] }
+rcmg = { git = "https://github.com/yszhao91/rcmg", rev = "61d147a5aea04ffb85b80c0ea11a7b7a154cc94a", default-features = false, features = ["algorithm"] }
 ```
 
 Alternatively, run this inside your Cargo project:
 
 ```sh
-cargo add rcmg --git https://github.com/yszhao91/rcmg --rev 8039a08745094ba092e59c4389c3fa418c0fb207 --no-default-features --features algorithm
+cargo add rcmg --git https://github.com/yszhao91/rcmg --rev 61d147a5aea04ffb85b80c0ea11a7b7a154cc94a --no-default-features --features algorithm
 ```
 
 Save this complete program as `src/main.rs` and run `cargo run`. It finds closest points and a squared-distance interval for two parallel segments:
@@ -97,10 +97,10 @@ Commit your application's `Cargo.lock`. When combining with `xor-render`/`xor-ui
 ## npm
 
 ```sh
-npm install @xort/rcmg@0.1.0-preview.1
+npm install @xort/rcmg@0.1.0
 ```
 
-The published preview includes `.d.ts`, Node and browser entries. Node imports from `@xort/rcmg` and initializes synchronously. Browsers import from `@xort/rcmg/web` and first `await init()`. Their initialization paths differ.
+The published `0.1.0` package includes `.d.ts`, Node and browser entries. Node imports from `@xort/rcmg` and initializes synchronously. Browsers import from `@xort/rcmg/web` and first `await init()`. Their initialization paths differ.
 
 **Node.js:** save as `demo.mjs` and run `node demo.mjs`. The root entry does not call `init()`.
 
@@ -137,7 +137,7 @@ The Vite TS project must include `vite/client` types. The package includes `.d.t
 | --- | --- |
 | Native Rust | Structures and algorithms selected by crate/feature; platform and input domains verified individually |
 | Rust compiled to WASM | The Rust APIs remain available; files, threads, Python and GPU integration require host support, beyond compilation |
-| Published npm preview | Seven APIs: `segmentClosestPair`, `triangulatePolygon`, `transformPoints4`, `sampleBezier3`, `queryBvh`, `isolatePolynomialRoots`, `samplePolynomial` |
+| Published npm 0.1.0 | Seven APIs: `segmentClosestPair`, `triangulatePolygon`, `transformPoints4`, `sampleBezier3`, `queryBvh`, `isolatePolynomialRoots`, `samplePolynomial` |
 | Web example consumers | Independent `runExample` demonstration ABI using the same kernels; not additional stable general-purpose npm APIs |
 
 Arrays incur copies across the WASM boundary. Budgets usually count work items or points, rather than milliseconds or process peak memory. Hosts should put large computations in Workers. Stable bindings, example ABIs, target compilation and runtime acceptance are recorded separately.
@@ -146,8 +146,8 @@ Arrays incur copies across the WASM boundary. Budgets usually count work items o
 
 - Material Boolean, contour offset and sampled curve offset have different contracts. Sampled deviation is not a continuous certificate for arbitrary curves.
 - Strict PSLGs require noncrossing atomic constraints prepared by the caller. Candidates are not exact hits; rejection, unknown, nonconvergence and empty results are distinct states.
-- Legacy `rcmg-algo::offset_curve` translates points. Its old shell displacement is not a true constant-distance solid offset and is being migrated. GPU placeholder backends do not establish validated acceleration.
-- Complete f64/CAD/AD chains, general surface relationships, production-scale performance, complete example coverage and registry publication still have gaps. See the [audit and implementation order](docs/architecture/mainstream-audit.md).
+- The legacy point-translation offset entry is retired. Material, curve and solid offsets have distinct input contracts. Unimplemented CUDA/CANN backends explicitly reject operations rather than acknowledging fake success; GPU interfaces do not certify acceleration.
+- The specified native f64/Curve/AD contracts have bounded acceptance. BRep authors still use f32; complete nonlinear certificates, general surface relationships and production-scale acceptance for every algorithm remain open. Eight-hole and Curve timings apply only to the recorded CPU, optimization settings and corpus. Cargo publication and the final Release are still pending. See the [audit and implementation order](docs/architecture/mainstream-audit.md).
 
 [Changes and API migrations](docs/CHANGELOG.md) track current work. GitHub, CI, Pages, Cargo archive verification and registry publication have separate acceptance checks. A preview is not a non-preview Release; successful packaging is not installation from crates.io.
 
