@@ -40,7 +40,7 @@ let _ = position;
 
 ## 示例与平台
 
-[robot_ik.rs](https://github.com/yszhao91/rcmg/blob/HEAD/examples/robot_ik.rs) 是现有位置 IK 示例；目录记录编译检查，尚未登记独立运行/Web 交互。使用者不能据其名称推断全部姿态/动力学已验收。
+[robot_ik.rs](https://github.com/yszhao91/rcmg/blob/HEAD/examples/robot_ik.rs) 是位置 IK 程序，目录记录该程序的编译检查。另有[正运动学独立 Web 页面](https://yszhao91.github.io/rcmg/examples/showcase-robot-forward.html)，其输入、结果和验收身份与 IK 程序分开；不能因正运动学可视化而推断全部逆解、姿态或动力学已验收，也不能再将本库概括为没有 Web 示例。
 
 当前没有自定义 Cargo feature；复用 Core/Linalg/Optim。机器人运行硬件、驱动与控制周期属于外部宿主。
 

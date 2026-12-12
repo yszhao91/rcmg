@@ -46,7 +46,7 @@ assert!(!mesh.vertices.is_empty());
 
 ## 示例与平台
 
-[cad_features.rs](https://github.com/yszhao91/rcmg/blob/HEAD/examples/cad_features.rs) 是轮廓拉伸/网格输出示例，目录登记了编译检查；它不涵盖所有精确布尔、装配或编辑工作流。本库尚无覆盖这些领域的独立 Web 实验室。
+[cad_features.rs](https://github.com/yszhao91/rcmg/blob/HEAD/examples/cad_features.rs) 是轮廓拉伸/网格输出程序，目录登记了该程序的编译检查。独立 Web 页面已包括[布尔复制阵列](https://yszhao91.github.io/rcmg/examples/showcase-boolean-copy-array.html)、[薄交体与精度](https://yszhao91.github.io/rcmg/examples/showcase-boolean-precision.html)、[约束矩形系统](https://yszhao91.github.io/rcmg/examples/showcase-constraint-system-rectangle.html)和[跨面添加几何](https://yszhao91.github.io/rcmg/examples/showcase-model-cross-faces.html)。各页展示限定输入、参数和原回执，不能据此宣称全部精确布尔、装配和编辑工作流均已生产验收；源码程序与网页的检查状态分别以目录及其证据为准。
 
 默认 `std` 接通 serde_json、serde_yaml、bincode 和 DXF 依赖；现有 `step`、`iges`、`pgs-solver` feature 项本身为空列表，不能将开关名字当作独立后端或完整标准支持证明。
 

@@ -41,7 +41,7 @@ let _ = report;
 
 ## 示例与平台
 
-统一目录尚未登记 Optim 独立 Rust example 或 Web 实验室；现有求解器、工作区和策略已经有源码入口及库内测试。完整回调签名见最小二乘模块，使用示例不得替换成未实现的泛型 `Optimizer` API。
+统一目录已登记[独立优化实验](https://yszhao91.github.io/rcmg/examples/showcase-optimization.html)，可以调整输入并查看原内核结果；这不覆盖本库全部求解器、策略和生产负载。现有工作区与策略仍以源码入口和库内合同为准。完整回调签名见最小二乘模块，使用示例不得替换成未实现的泛型 `Optimizer` API；原生、WASM和网页验收范围分别查目录及其证据。
 
 默认 `std`，并依赖共同 Linalg/Calculus 数值核；没有独立 GPU 优化后端的公开承诺。
 

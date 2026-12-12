@@ -22,7 +22,7 @@
 - JS 输入输出经过数组复制；同步计算预算是原核的工作项，不是毫秒或所有内部分配上限。BVH 构造是有输入上限的原子步骤，大任务宜由宿主放入 Web Worker。
 - NumPy/PyTorch 互操作并非 RCMG 存储端到端零拷贝：`to_numpy` 使用 `PyArray::from_slice`，`from_numpy` 使用 `to_vec`。`supports_zero_copy()` 保留旧名字但如实返回false，不再把numpy feature冒充共享内存。
 - C ABI、Python、NumPy 的编译/运行结果须单列；JavaScript 浏览器通过不能替代这些平台验收。
-- Python旧矩阵/张量签名和模块路径已同步原Owner，张量无第二算法。Windows Python3.13.14实载：不带NumPy六项通过/一项不适用，带NumPy2.5.5七项通过；PyTorch三项因未安装明确跳过，不能宣称运行通过。两配置严格Clippy零警告；Linux固定CI另验。形状/步幅容量在FFI边界校验，非法输入返回Python异常。
+- Python旧矩阵/张量签名和模块路径已同步原Owner，张量无第二算法。固定公开源的Linux、Windows、macOS CI均已实际加载Python+NumPy，各七项执行通过，PyTorch三项因未安装明确跳过；Linux无NumPy配置另为六项通过、四项跳过。这些平台/配置不交叠加总，也不宣称Torch已实测。Windows本地Python3.13.14、NumPy2.5.5的独立wheel和严格Clippy另有验收；公开运行可查[固定平台CI](https://github.com/yszhao91/rcmg/actions/runs/48936503185)。形状/步幅容量在FFI边界校验，非法输入返回Python异常。
 
 ## Rust、FFI 与 Web
 

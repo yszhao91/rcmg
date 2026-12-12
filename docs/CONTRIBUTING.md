@@ -42,7 +42,7 @@ cargo +1.94.0 fmt --all -- --check
 
 - JavaScript：在 `rcmg-ffi` 启用 `javascript`，目标为 `wasm32-unknown-unknown`；`wasm-bindgen` CLI 须匹配锁定版本。构建与实际 Node/浏览器验收是不同步骤。
 - Python：`rcmg-ffi` 的 `python` feature 启用 PyO3 和张量适配，`numpy` 再增加 NumPy 接入。需要与清单中 PyO3 版本兼容的 CPython 开发环境；不承诺任意 Python 版本或所有 Rust API 已有 Python 绑定。
-- GPU：`rcmg-gpu` 包含占位后端。编译和类型接口存在不能替代实际设备计算验收。
+- GPU：未实现的 CUDA/CANN 设备操作明确返回不可用错误，旧无设备/队列的重复 WgpuBackend 已退役；真实可选 WGPU 入口仍须单独验证设备和平台。编译和类型接口存在不能替代实际设备计算验收。
 - `no_std`/WASM：逐包和 feature 核对传递依赖，主机 `no_std` 检查不代表全部嵌入式目标通过；Rust → WASM 不等于全部能力已经导出给 JS。
 
 详细边界见 [Rust/Web 接入](WEB_AND_RUST_USAGE.md)和[原 FFI manifest](../crates/rcmg-ffi/Cargo.toml)。
