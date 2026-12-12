@@ -10,21 +10,64 @@ use super::ParametricCurve;
 use crate::CurveJet;
 
 pub(super) fn bezier_jet<T: DifferentiableScalar>(points: &[XYZ<T>], t: T) -> CurveJet<T> {
+    // 常用线性/二次/三次曲线的导数多边形很小，直接借用栈数组。
+    // 保持原差分及de Casteljau运算顺序；高阶与动态AD仍遵守原标量合同。
+    if (2..=4).contains(&points.len()) {
+        let degree = points.len() - 1;
+        let first: [XYZ<T>; 3] = core::array::from_fn(|i| {
+            if i < degree {
+                (points[i + 1].clone() - points[i].clone()) * T::constant(degree as f64)
+            } else {
+                zero()
+            }
+        });
+        let second: [XYZ<T>; 2] = core::array::from_fn(|i| {
+            if i + 1 < degree {
+                (first[i + 1].clone() - first[i].clone()) * T::constant((degree - 1) as f64)
+            } else {
+                zero()
+            }
+        });
+        return jet_from_polygons(points, &first[..degree], &second[..degree - 1], t);
+    }
     let first = derivative_polygon(points);
     let second = derivative_polygon(&first);
+    jet_from_polygons(points, &first, &second, t)
+}
+
+fn zero<T: DifferentiableScalar>() -> XYZ<T> {
+    XYZ::new(T::constant(0.0), T::constant(0.0), T::constant(0.0))
+}
+
+fn jet_from_polygons<T: DifferentiableScalar>(
+    points: &[XYZ<T>],
+    first: &[XYZ<T>],
+    second: &[XYZ<T>],
+    t: T,
+) -> CurveJet<T> {
     CurveJet {
         point: de_casteljau(points, t.clone()),
-        first: de_casteljau(&first, t.clone()),
+        first: de_casteljau(first, t.clone()),
         second: if second.is_empty() {
-            XYZ::new(T::constant(0.0), T::constant(0.0), T::constant(0.0))
+            zero()
         } else {
-            de_casteljau(&second, t)
+            de_casteljau(second, t)
         },
     }
 }
 
 pub(super) fn de_casteljau<T: DifferentiableScalar>(points: &[XYZ<T>], t: T) -> XYZ<T> {
-    let mut work = points.to_vec();
+    // 同一归约正文：常用阶数避免每个采样点重新分配；高阶仍用原O(n)工作区。
+    match points {
+        [a] => a.clone(),
+        [a, b] => reduce(&mut [a.clone(), b.clone()], t),
+        [a, b, c] => reduce(&mut [a.clone(), b.clone(), c.clone()], t),
+        [a, b, c, d] => reduce(&mut [a.clone(), b.clone(), c.clone(), d.clone()], t),
+        _ => reduce(&mut points.to_vec(), t),
+    }
+}
+
+fn reduce<T: DifferentiableScalar>(work: &mut [XYZ<T>], t: T) -> XYZ<T> {
     for level in 1..work.len() {
         for index in 0..work.len() - level {
             work[index] = work[index].clone() * (T::constant(1.0) - t.clone())

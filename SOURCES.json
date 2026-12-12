@@ -1,7 +1,7 @@
 {
   "source_state": "committed",
-  "source_commit": "5adeb2ee0cafd7b4b6ae25b5d3d6fdf1bd6764e7",
-  "base_commit": "5adeb2ee0cafd7b4b6ae25b5d3d6fdf1bd6764e7",
+  "source_commit": "84d2d6de6ca900f90c0e18873ce6c039959118c7",
+  "base_commit": "84d2d6de6ca900f90c0e18873ce6c039959118c7",
   "recipe": {
     "inputs": [
       {
@@ -37,7 +37,7 @@
       {
         "path": "rcmg/crates/rcmg-cad/Cargo.toml",
         "kind": "manifest",
-        "sha256": "9c79a788eb8bf1f03a86ee2192893988eb814660458ad9eab2d7b18277b2aab3"
+        "sha256": "83c20c7b008048a278f339c79aea32ccea46453e7e2a2d4fa02b128e4d684c7b"
       },
       {
         "path": "rcmg/crates/rcmg-calculus/Cargo.toml",
@@ -366,7 +366,7 @@
       "dependency_revisions": {},
       "distribution": "git"
     },
-    "sha256": "f0edd3eeb9d9dba7a56df02c48a0de628ee1873cb4400004db3d1e9f412f51d1"
+    "sha256": "309ebef470a5dda90c8562fe55e0aeb8139ce5a470cf5c9ba7340b170722d87b"
   },
   "repository": "rcmg",
   "mode": "release",
@@ -402,7 +402,7 @@
     "rcmg-topo",
     "rcmg-traits"
   ],
-  "files": 3451,
+  "files": 3456,
   "resources": [
     {
       "source": "rcmg/crates/rcmg-algo/tests/boolean_material_contract.rs",
@@ -413,6 +413,11 @@
       "source": "rcmg/crates/rcmg-algo/tests/boolean_material_contract.rs",
       "kind": "file",
       "target": "rcmg/crates/rcmg-algo/tests/boolean_material_contract/winding.rs"
+    },
+    {
+      "source": "rcmg/crates/rcmg-cad/benches/eight_hole_sequence.rs",
+      "kind": "file",
+      "target": "rcmg/crates/rcmg-cad/tests/support/eight_hole_sequence.rs"
     },
     {
       "source": "rcmg/crates/rcmg-cad/src/assembly/document.rs",
@@ -968,6 +973,11 @@
       "source": "rcmg/crates/rcmg-cad/tests/exact_profile_hole_boolean_contract.rs",
       "kind": "file",
       "target": "rcmg/crates/rcmg-cad/tests/support/exact_profile_hole.rs"
+    },
+    {
+      "source": "rcmg/crates/rcmg-cad/tests/exact_through_hole_sequence_contract.rs",
+      "kind": "file",
+      "target": "rcmg/crates/rcmg-cad/tests/support/eight_hole_sequence.rs"
     },
     {
       "source": "rcmg/crates/rcmg-cad/tests/face_preparation_cache_contract.rs",
@@ -2410,17 +2420,24 @@
       "transformed": false
     },
     {
+      "source": "rcmg/crates/rcmg-cad/benches/eight_hole_sequence.rs",
+      "path": "crates/rcmg-cad/benches/eight_hole_sequence.rs",
+      "source_sha256": "93bf19799669efb9142a481b720e6433cffde4b032a04567e2cd6bda7da57065",
+      "sha256": "93bf19799669efb9142a481b720e6433cffde4b032a04567e2cd6bda7da57065",
+      "transformed": false
+    },
+    {
       "source": "rcmg/crates/rcmg-cad/Cargo.toml",
       "path": "crates/rcmg-cad/Cargo.toml",
-      "source_sha256": "9c79a788eb8bf1f03a86ee2192893988eb814660458ad9eab2d7b18277b2aab3",
-      "sha256": "82d0f918350e57df1ae791fdd153c8a6b43e8c3ed2b0872908e652b17cc08934",
+      "source_sha256": "83c20c7b008048a278f339c79aea32ccea46453e7e2a2d4fa02b128e4d684c7b",
+      "sha256": "c6ba1027db79de48c72f235a4839f8bf48b9f71e08a90e8625dee123f5471ba6",
       "transformed": true
     },
     {
       "source": "rcmg/crates/rcmg-cad/README.md",
       "path": "crates/rcmg-cad/README.md",
-      "source_sha256": "7a46a8eda5b2d674839011df7b3698c7ffa1b28d4e7af3a8d3fc93419c524308",
-      "sha256": "7a46a8eda5b2d674839011df7b3698c7ffa1b28d4e7af3a8d3fc93419c524308",
+      "source_sha256": "2895c1e7bc900ab065f5e5c3d607650d1f3fa1c1d142be089e246cf72fe5e37c",
+      "sha256": "2895c1e7bc900ab065f5e5c3d607650d1f3fa1c1d142be089e246cf72fe5e37c",
       "transformed": false
     },
     {
@@ -11057,8 +11074,8 @@
     {
       "source": "rcmg/crates/rcmg-cad/tests/exact_through_hole_sequence_contract.rs",
       "path": "crates/rcmg-cad/tests/exact_through_hole_sequence_contract.rs",
-      "source_sha256": "b64e0f4f87faa771b9eeed986a501ddb5be3ad5f271490365ab1ec1a871a488a",
-      "sha256": "b64e0f4f87faa771b9eeed986a501ddb5be3ad5f271490365ab1ec1a871a488a",
+      "source_sha256": "4b9b9659986015e206f39024993eb5f028762ccbee82826c8614e0093df102b1",
+      "sha256": "4b9b9659986015e206f39024993eb5f028762ccbee82826c8614e0093df102b1",
       "transformed": false
     },
     {
@@ -11297,6 +11314,13 @@
       "path": "crates/rcmg-cad/tests/solver_boundary_cases.rs",
       "source_sha256": "3d30ab978d2cafc3c31cc06a5ba45e8cbbf9159b1cd189731e0fa98865dffa09",
       "sha256": "3d30ab978d2cafc3c31cc06a5ba45e8cbbf9159b1cd189731e0fa98865dffa09",
+      "transformed": false
+    },
+    {
+      "source": "rcmg/crates/rcmg-cad/tests/support/eight_hole_sequence.rs",
+      "path": "crates/rcmg-cad/tests/support/eight_hole_sequence.rs",
+      "source_sha256": "e56d85fefd788a70a8d6d70307270ceaa5dc00f9097a3326908f4f8189a50aa8",
+      "sha256": "e56d85fefd788a70a8d6d70307270ceaa5dc00f9097a3326908f4f8189a50aa8",
       "transformed": false
     },
     {
@@ -13626,8 +13650,8 @@
     {
       "source": "rcmg/crates/rcmg-curve/src/parametric/spline.rs",
       "path": "crates/rcmg-curve/src/parametric/spline.rs",
-      "source_sha256": "0707014cd8e796ebffc9b54f1d2ed9a6510069dd25ce25a03be590e37a4bba70",
-      "sha256": "0707014cd8e796ebffc9b54f1d2ed9a6510069dd25ce25a03be590e37a4bba70",
+      "source_sha256": "e5e86971463f065cfdc5f2fe95aa2067350ca13d2ffae34986ee408b24931501",
+      "sha256": "e5e86971463f065cfdc5f2fe95aa2067350ca13d2ffae34986ee408b24931501",
       "transformed": false
     },
     {
@@ -13733,6 +13757,20 @@
       "path": "crates/rcmg-curve/tests/arc_interval_contract.rs",
       "source_sha256": "a0bc18d7fc9ce5063957003732f16d96e0548cca89f1d686a89c20f4a841b4d6",
       "sha256": "a0bc18d7fc9ce5063957003732f16d96e0548cca89f1d686a89c20f4a841b4d6",
+      "transformed": false
+    },
+    {
+      "source": "rcmg/crates/rcmg-curve/tests/bezier_allocation_contract.rs",
+      "path": "crates/rcmg-curve/tests/bezier_allocation_contract.rs",
+      "source_sha256": "67d5df658f7525fd5f586969d74f3c6804b199eddab4e1a12edb9e9f6725721b",
+      "sha256": "67d5df658f7525fd5f586969d74f3c6804b199eddab4e1a12edb9e9f6725721b",
+      "transformed": false
+    },
+    {
+      "source": "rcmg/crates/rcmg-curve/tests/bezier_scratch_parity.rs",
+      "path": "crates/rcmg-curve/tests/bezier_scratch_parity.rs",
+      "source_sha256": "8498712a23e3b616a9f23feaa8bd636532874001a04ec41e1b413495ee0e67fa",
+      "sha256": "8498712a23e3b616a9f23feaa8bd636532874001a04ec41e1b413495ee0e67fa",
       "transformed": false
     },
     {
@@ -23414,6 +23452,13 @@
       "path": "docs/examples/evidence/release-baseline-20261211.json",
       "source_sha256": "cd456f486a22453b80db54af027b5f9ff5707b17f09e45f014bdb16a716ed3f0",
       "sha256": "cd456f486a22453b80db54af027b5f9ff5707b17f09e45f014bdb16a716ed3f0",
+      "transformed": false
+    },
+    {
+      "source": "rcmg/docs/examples/evidence/release-performance-20261212.json",
+      "path": "docs/examples/evidence/release-performance-20261212.json",
+      "source_sha256": "a0471810ab433979b4b9e149af562750c7037c6bab4af7ec3b92ee474f78955f",
+      "sha256": "a0471810ab433979b4b9e149af562750c7037c6bab4af7ec3b92ee474f78955f",
       "transformed": false
     },
     {

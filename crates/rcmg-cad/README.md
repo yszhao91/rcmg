@@ -55,3 +55,15 @@ assert!(!mesh.vertices.is_empty());
 ## 许可
 
 [MIT](https://github.com/yszhao91/rcmg/blob/HEAD/LICENSE-MIT) 或 [Apache-2.0](https://github.com/yszhao91/rcmg/blob/HEAD/LICENSE-APACHE)；第三方资料保留各自声明。
+
+
+## 八孔性能复现 / Eight-hole workload
+
+`cargo bench -p rcmg-cad --bench eight_hole_sequence -- --iterations 20`
+
+输入0.130m×0.110m×0.006m，单样本包含八次连续通孔布尔及完整来源、拓扑、质量/重心断言；
+编译和进程启动不计入操作时间。原130m压力回归另保留，不能混为同一尺度或单次布尔。
+峰值、设备、profile及逐轮记录见[性能回执](../../docs/examples/evidence/release-performance-20261212.json)。
+
+*Versioned fixture shared by tests and bench. This measures a complete eight-cut transaction
+sequence with assertions, not a universal latency guarantee, standalone Boolean, or App frame.*

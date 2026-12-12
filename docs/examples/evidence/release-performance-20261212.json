@@ -1,0 +1,118 @@
+{
+  "status": "bounded_first_release_performance_local_passed",
+  "Curve_summary": {
+    "before": {
+      "median_ms": 5.117,
+      "p95_ms": 5.7924,
+      "rounds": 81,
+      "p99_ms": 5.8305,
+      "maximum_ms": 6.319
+    },
+    "current": {
+      "median_ms": 1.9295,
+      "p95_ms": 2.1184,
+      "rounds": 81,
+      "p99_ms": 2.1405,
+      "maximum_ms": 2.2873
+    }
+  },
+  "temporary_allocations": {
+    "before_linear_257_samples_f32_and_f64": 2056,
+    "after_degrees1_to3": 0
+  },
+  "production_profile": {
+    "cpu": {
+      "Name": "11th Gen Intel(R) Core(TM) i7-11800H @ 2.30GHz",
+      "NumberOfCores": 8,
+      "NumberOfLogicalProcessors": 16
+    },
+    "workload": {
+      "length_unit": "m",
+      "dimensions_m": [
+        0.13,
+        0.11,
+        0.006
+      ],
+      "booleans_per_sample": 8,
+      "iterations": 20,
+      "cases": [
+        {
+          "direction": -1,
+          "rounds_ms": [
+            32.4824,
+            33.9822,
+            31.3214,
+            30.542099999999998,
+            29.7809,
+            31.253700000000002,
+            29.3728,
+            29.5003,
+            29.099,
+            29.358999999999998,
+            29.1128,
+            29.320800000000002,
+            33.3279,
+            35.668600000000005,
+            30.1322,
+            30.307000000000002,
+            31.2207,
+            31.848000000000003,
+            32.267900000000004,
+            32.2519
+          ],
+          "median_ms": 31.2207,
+          "p95_ms": 33.9822,
+          "maximum_ms": 35.668600000000005
+        },
+        {
+          "direction": 1,
+          "rounds_ms": [
+            32.683299999999996,
+            32.2065,
+            34.7623,
+            30.5959,
+            29.508,
+            29.0879,
+            29.6571,
+            28.820700000000002,
+            28.494,
+            28.189700000000002,
+            27.7197,
+            28.0159,
+            28.340400000000002,
+            28.6033,
+            32.373,
+            30.1494,
+            29.8122,
+            30.7237,
+            30.774,
+            31.2177
+          ],
+          "median_ms": 29.8122,
+          "p95_ms": 32.683299999999996,
+          "maximum_ms": 34.7623
+        }
+      ]
+    },
+    "OS_observed_peak": {
+      "peak_working_set_bytes": 8359936,
+      "peak_pagefile_bytes": 3420160,
+      "observed_private_bytes": 3420160
+    }
+  },
+  "native_wasm": {
+    "cases": 169,
+    "presets": 492,
+    "generated": 2595
+  },
+  "limits": [
+    "Own process counters sampled each1ms; OS peak counters may miss the final exit interval. No GPU/App memory measurement.",
+    "130mm×110mm×6mm, default geometric tolerance parameter1µm and unchanged separate mesh mass-error policy. All original topology/source/analytic mass/centroid assertions retained.",
+    "Only this CPU, production opt3/thinLTO warm workload. Compilation4m25s and process startup are excluded from operation durations.",
+    "Older130m fixtures and opt0/App-opt2 results retained separately; no claim that changing scale/profile is an algorithm speedup.",
+    "Hierarchy hint candidate showed no consistent whole-workload improvement and was reverted.",
+    "Only a later bench CLI --bench argument handler differs from the guarded WASM snapshot; no compiled showcase source changed. Native Cargo bench and final targeted strict check actually validate the final handler.",
+    "Old and real-scale fixture share one versioned support module; original scale1 two directions and assertions remain. No scaling/profile change is presented as algorithm improvement.",
+    "Spade hierarchy candidate was measured, showed no consistent whole-corpus gain, and source fully reverted; raw candidate patch/profiles remain private evidence."
+  ]
+}
