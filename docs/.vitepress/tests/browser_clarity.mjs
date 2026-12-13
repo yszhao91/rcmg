@@ -6,7 +6,7 @@ export async function checkDirectory({page,url,run,returned,catalog,output}) {
     await page.goto(url+'labs.html?debug=1');
     const lab=page.locator('[data-lab=showcase-constraint-system-rectangle]');await returned(lab);
     assert.equal(await page.locator('[data-select-example]').count(),catalog.examples.length);
-    assert.equal(await page.locator('.rcmg-example-list details').count(),10);
+    assert.equal(await page.locator('.rcmg-example-list details').count(),new Set(catalog.examples.map(e=>e.navigation_group)).size);
     assert.equal(await lab.locator('.rcmg-seed-replay').getAttribute('open'),null);
     assert.equal(await lab.locator('.rcmg-input').getAttribute('open'),null);
     const initialView=await lab.locator('canvas').boundingBox();
@@ -36,14 +36,17 @@ export async function checkDirectory({page,url,run,returned,catalog,output}) {
     await page.getByRole('heading',{name:/文档与示例导航/}).waitFor();
     await page.goto(url+'examples.html');
     await page.getByLabel('示例类型',{exact:true}).selectOption('all');
-    assert.equal(await page.locator('.rcmg-directory-group').count(),10);
+    assert.equal(await page.locator('.rcmg-directory-group').count(),new Set(catalog.examples.map(e=>e.navigation_group)).size);
     const links=page.locator('.rcmg-directory-group li>a');
     assert.equal(await links.count(),catalog.examples.length);
     const urls=await links.evaluateAll(nodes=>nodes.map(node=>node.href));
     assert.equal(new Set(urls).size,catalog.examples.length);
     await page.locator('.rcmg-directory input').fill('完整矩形草图');
     assert.equal(await links.count(),1);await links.first().click();
-    const lab=page.locator('[data-lab=showcase-constraint-system-rectangle]');await returned(lab);
+    const entry=catalog.examples.find(e=>e.id==='showcase-constraint-system-rectangle');
+    const scenario=entry.input_scenarios[0];
+    await page.locator('.scenario-links a').first().click();
+    const lab=page.locator(`[data-lab="${entry.visual_url.split('#')[1]}--${scenario.id}"]`);await returned(lab);
     assert.equal(await page.locator('[data-example-page=showcase-constraint-system-rectangle]').count(),1);
     assert.equal(await lab.getByRole('tab',{name:'预览 / Preview',exact:true}).getAttribute('aria-selected'),'true');
     assert.equal(await lab.locator('.rcmg-metrics').getAttribute('open'),null);

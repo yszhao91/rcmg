@@ -3,14 +3,14 @@
 核对日期：2026-12-07。本轮 109 个检查项，覆盖27个Owner、10类问题。
 
 **本页是审计与设计快照，不是新算法交付。** 实现、测试、性能、绑定、演示和产品集成分开认定。
-0.1.0已发行；0.2正在实施。材料域/正式布尔已有限交付；普通DT在Algo已本地原生/WASM/Worker/浏览器验证，公开CI待验；Voronoi等仍开放。
+0.1.0已发行；R2-01/02/03已有限签收。R2-04同源Voronoi/凹孔域裁剪已本地原生/WASM/Worker/浏览器验证，公开CI/Pages待验；R2-05/06与0.2注册发行仍开放。
 本清单不是全行业所有算法的穷尽证明，也不是函数数、强制新增算法数或完成率。原31项及cga.js逐方法对照与此交叠，不能相加。
 
 | 源码状态 | 检查项 | 含义 |
 | --- | ---: | --- |
-| 实现存在 / implemented | 38 | 实现正文及入口存在，仅限本行合同，不等于生产/性能已达标 |
+| 实现存在 / implemented | 39 | 实现正文及入口存在，仅限本行合同，不等于生产/性能已达标 |
 | 部分/有缺口 / partial | 40 | 有实现，但合同/完整度/效率/唯一Owner或验证有明确缺口 |
-| 未定位公共实现 / not_located | 31 | 在所审Owner导出/源码及多名称检索中未定位公共实现；不把依赖能力/注释当实现 |
+| 未定位公共实现 / not_located | 30 | 在所审Owner导出/源码及多名称检索中未定位公共实现；不把依赖能力/注释当实现 |
 
 审计基线不重跑全库。后续实现仅按各条目的实际证据更新，相关示例关系不是逐算法覆盖。
 
@@ -128,7 +128,7 @@ P0是下阶段算法修复顺序，本轮不靠修掉少量错误冒充全面补
 | --- | --- | --- | --- |
 | T01 · `rcmg-mesh` | [带孔平面三角化和PSLG CDT](../../crates/rcmg-mesh/src/triangulation) | 实现存在 | P1 · 已有唯一Spade CDT及原子PSLG/来源/预算合同，不重写 |
 | T02 · `rcmg-algo` | [普通点集二维Delaunay](../../crates/rcmg-algo/src/delaunay2/mod.rs) | 实现存在 | P1 · 已实现普通f64二维点集DT及来源/维数/邻接/查询/编辑；独立Experimental叶，原认证/Voronoi/中轴条目仍Planned。不是CDT或三维四面体化。 |
-| T03 · `rcmg-algo` | [二维Voronoi/无界单元与裁剪](../../crates/rcmg-algo/src/structure_catalog.rs) | 未定位公共实现 | P1 · 缺同一站点/三角/对偶边公共查询；宿主破碎体Voronoi命名另核，不能计本Owner完成 |
+| T03 · `rcmg-algo` | [二维Voronoi/无界单元与裁剪](../../crates/rcmg-algo/src/delaunay2/voronoi/mod.rs) | 实现存在 | P1 · 同一DT只读对偶，保原来源/修订、有限段/无界射线/整线及精确共圆零长边；有限凹/孔/多片裁剪唯一复用Topo。Geometry判号与带区间舍入构造分开，构造包围超出显式材料容差拒绝。实现存在和有限验证不等于工业CAD/全输入性能成熟。 |
 | T04 · `rcmg-algo` | [加权/正则剖分与Power Diagram](../../crates/rcmg-algo/src/structure_catalog.rs) | 未定位公共实现 | P3 · 未定位；属具体消费者驱动的扩展，不与普通DT重复加为首批必做 |
 | T05 · `rcmg-algo` | [三维Delaunay/Voronoi](../../crates/rcmg-algo/src/structure_catalog.rs) | 未定位公共实现 | P2 · 无公开体剖分；二维CDT和四面体谓词均不能代替 |
 | T06 · `rcmg-mesh` | [四面体网格、尺寸场与质量细化](../../crates/rcmg-mesh/src/structure.rs) | 未定位公共实现 | P2 · 未定位体网格生成/材料分区/质量细化；需共享体单元及面邻接 |

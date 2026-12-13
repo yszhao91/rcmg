@@ -3,6 +3,8 @@ mod arc;
 mod atoms;
 mod boundary;
 mod classify;
+mod clip;
+mod clip_types;
 #[cfg(all(test, feature = "std"))]
 mod diagnostics;
 mod index;
@@ -18,3 +20,5 @@ pub use offset_types::{PolygonOffsetResult, PolygonStrokePiece};
 pub use overlay::{normalize_polygons, polygon_boolean, polygon_boolean_with};
 pub use projection::{project_polygon_contours, restore_polygon_boundaries};
 pub use types::*;
+pub use clip::clip_halfplanes_to_box;
+pub use clip_types::{HalfPlaneClip, HalfPlaneClipError, HalfPlaneClipOptions, ClipConstraint};

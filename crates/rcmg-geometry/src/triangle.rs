@@ -130,26 +130,27 @@ impl<T: FloatScalar> Triangle2<T> {
     /// 计算外接圆圆心
     #[inline]
     pub fn circumcenter(&self) -> Point2<T> {
-        let ax = self.a.x();
-        let ay = self.a.y();
-        let bx = self.b.x();
-        let by = self.b.y();
-        let cx = self.c.x();
-        let cy = self.c.y();
-
-        let d = T::from_f32(2.0) * (ax * (by - cy) + bx * (cy - ay) + cx * (ay - by));
-
-        let ux = ((ax * ax + ay * ay) * (by - cy)
-            + (bx * bx + by * by) * (cy - ay)
-            + (cx * cx + cy * cy) * (ay - by))
-            / d;
-
-        let uy = ((ax * ax + ay * ay) * (cx - bx)
-            + (bx * bx + by * by) * (ax - cx)
-            + (cx * cx + cy * cy) * (bx - ax))
-            / d;
-
-        Point2::new(ux, uy)
+        // 先平移再按局部幅度缩放，避免大世界坐标平方后相消。
+        // 原近似入口不承诺共线/全指数域；需资格及包围时用f64的circumcenter_checked。
+        let ux = self.b.x() - self.a.x();
+        let uy = self.b.y() - self.a.y();
+        let vx = self.c.x() - self.a.x();
+        let vy = self.c.y() - self.a.y();
+        let scale = [ux, uy, vx, vy]
+            .into_iter()
+            .map(|v| v.abs())
+            .fold(T::ZERO, |a, b| if a > b { a } else { b });
+        let ux = ux / scale;
+        let uy = uy / scale;
+        let vx = vx / scale;
+        let vy = vy / scale;
+        let ul = ux * ux + uy * uy;
+        let vl = vx * vx + vy * vy;
+        let den = T::from_f32(2.) * (ux * vy - uy * vx);
+        Point2::new(
+            self.a.x() + ((ul * vy - vl * uy) / den) * scale,
+            self.a.y() + ((ux * vl - vx * ul) / den) * scale,
+        )
     }
 
     /// 计算外接圆半径

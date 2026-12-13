@@ -192,3 +192,59 @@ try {
 独立点集编辑演示在Worker持有正式`DelaunayGraph`。主线程只映射显示坐标/10 CSS像素命中检查，最近站点查询仍走Owner；加点/移动/删除不是JS三角化。取消终止该Worker，保持最后接纳的作者/操作与图；下一操作在新epoch重放后继续，旧请求不能覆盖新结果。页面预设生成最多512点，演示限制不等于库容量或大场景性能证明。图的原生同步调用内部不能被Worker消息中断。
 
 **English.** The generated TypeScript surface uses `Float64Array`, `BigUint64Array`, `bigint` and owning WASM classes. Invalid IDs never wrap. Snapshot getters copy, and copies outlive `free()`. Array indices and revision numbers are not cross-graph editing handles. Packed output bytes, returned source counts and kernel work are separate budgets. The focused Worker demo replays accepted author operations after cancellation under a new epoch; stale replies are rejected. Its512-point UI cap is not a general library limit. Source-only0.2 development APIs remain separate from published0.1.0 registry packages.
+
+## 同源Voronoi与有限域 / Voronoi dual and clipped domains
+
+以下为0.2开发接口，必须使用本节点生成的同源包，注册版0.1.0尚不含这些入口。
+Rust直接使用`Delaunay2::voronoi()`借用同一Owner；`cell(id)`复用原来源与邻域。
+`snapshot(max_records)`返回唯一primal和对应外心/对偶/单元关联；不能把临时索号当跨修订ID。
+`cell.clip_to_domain(&domain, PolygonOptions, control)`支持凹域、孔和多片，
+其中domain沿`subject_fill`，内部凸裁剪环固定NonZero。域外站点仍参与最近区域竞争。
+Geometry只负责原支持约束、精确判侧及带区间的舍入构造，Topo独占凸裁剪及材料布尔。
+
+```ts
+import init, * as rcmg from './pkg/rcmg_ffi.js';
+await init();
+const graphOptions = new rcmg.DelaunayOptions();
+const graph = new rcmg.DelaunayGraph(new Float64Array([0,0, 2,0, 0,2]),
+  new BigUint64Array([10n,20n,30n]), graphOptions);
+graphOptions.free();
+const dual = graph.voronoi(4 * 1024 * 1024);
+const primal = dual.takePrimal(); // 仅转移一次
+console.log(primal.coordinates, dual.vertices, dual.edgeKinds, dual.zeroLengths);
+primal.free(); dual.free();
+
+const clipOptions = new rcmg.VoronoiClipOptions();
+clipOptions.tolerance_m = 1e-9;
+const cell = graph.clipVoronoiCell(10n,
+  new Float64Array([-5,-5, 5,-5, 5,5, -5,5, -1,-1, 1,-1, 1,1, -1,1]),
+  new Uint32Array([4,8]), clipOptions); // 奇偶规则：第二环为孔
+const material = cell.takeMaterial(); // 同一PlanarRegionResult，不再造材料域格式
+console.log(material.coordinates, material.ringEnds, material.regionEnds,
+  cell.constructionError, cell.neighborSources);
+material.free(); cell.free(); clipOptions.free(); graph.free();
+```
+
+| 合同 | 行为 |
+|---|---|
+| 对偶几何 | `edgeKinds`为0有限段、1射线、2整线；顺序一一对应primal.edges。有限段端点在`edgeVertices`，射线只用首索号，整线两索号为u32::MAX |
+| 无界/退化 | 射线用外心与`edgeDirections`、t≥0；整线用`lineOrigins/edgeDirections`、t为实数。共圆真实零长边显式标记，不用jitter或舍入外心是否相等猜测 |
+| 顶点精度 | `vertices`是f64估计，`vertexBounds`每点xmin/xmax/ymin/ymax包围，`exactPaths`只说明是否精化；精确判号不等于精确代数坐标 |
+| 单元关联 | `cellEnds`分段索引`incidences`，每项两个u32为边号/反向标记；`cellKinds`0全平面、1无界、2有限。空图、单点和共线集合不伪造闭环 |
+| 裁剪精度 | `constructionError`为凸构造最大坐标包围半径，超过显式`tolerance_m`拒绝；它不是最终布尔总误差证书。Topo仍保原材料容差合同 |
+| 裁剪来源 | 材料边来源operand0指domain，operand1指`enclosureCoordinates`。`incomingConstraints`把每凸入边映回框边或`neighborSources`原身份；附`enclosureBounds` |
+| 预算 | `VoronoiClipOptions`分别限制域输入、邻域/中间表、累计工作和全部返回数组字节；各种JS数量先验证原Number再转u32。原图/构造/最终域不各自重置同一工作预算 |
+| 所有权 | `takePrimal/takeMaterial`各只转移一次，重复调用拒绝。其它数组getter为副本，free/编辑后副本有效；原图没有对偶的第二份作者 |
+
+八个独立页面分别展示对偶、共圆、共线、框域、孔域、断开片、域外站点和大平移。
+主线程只绘图和映射鼠标；正式计算在同一Worker图。裁剪演示限制128站点、总计200万高层工作与4MiB返回数组，
+每区域显示三角化另调用原Mesh，另计其预算；这些是演示限制，不是库的全域规模证明。
+彩色区是实得材料，灰框是显示窗口，无界方向绘制长度不充当真实有限端点。
+
+**English.** The Voronoi view borrows the same Delaunay owner, identities and revision. Bounded segments,
+outward rays, infinite lines and exact cocircular zero-length dual edges remain distinct. Coordinate
+estimates carry outward interval bounds; certified signs are not exact coordinate constructions.
+Finite concave/holed domains reuse the Topo material kernel and may yield disconnected pieces.
+Source provenance and cumulative work survive the convex/material stages. `takePrimal()` and
+`takeMaterial()` transfer ownership once, while getters copy. The eight focused Worker demos expose
+editable points, seeds, domain sizes and tolerances; they do not certify every input or hardware.

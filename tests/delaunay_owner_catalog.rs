@@ -30,3 +30,28 @@ fn ordinary_delaunay_is_one_bounded_experimental_owner() {
     assert!(broad.implementation_type.is_none());
     rcmg::architecture::validate_rcmg_structure_catalogs().unwrap();
 }
+
+#[test]
+fn root_voronoi_is_the_same_owner_and_material_kernel() {
+    use rcmg_core::XY;
+    let graph = rcmg::algorithmic::generic::delaunay2::Delaunay2::from_points(
+        &[(7, XY::new(0., 0.))],
+        Default::default(),
+    )
+    .unwrap();
+    let view = graph.voronoi();
+    let dual: rcmg_algo::delaunay2::voronoi::VoronoiSnapshot = view.snapshot(100).unwrap();
+    assert_eq!(dual.primal.source_ids, vec![7]);
+    let domain = rcmg_geometry::Polygon2::new(vec![
+        XY::new(-1., -1.),
+        XY::new(1., -1.),
+        XY::new(1., 1.),
+        XY::new(-1., 1.),
+    ]);
+    let cell = view
+        .cell(7)
+        .unwrap()
+        .clip_to_domain(&[domain], Default::default(), |_| true)
+        .unwrap();
+    assert!((cell.material.area_m2().unwrap() - 4.).abs() < 1e-10);
+}

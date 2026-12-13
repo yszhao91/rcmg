@@ -11,6 +11,7 @@ mod prepare;
 mod queries;
 mod snapshot;
 mod types;
+pub mod voronoi;
 pub use edit_types::{DelaunayEditMode, DelaunayEditReport};
 pub use model::Delaunay2;
 use model::{Backend, Site};

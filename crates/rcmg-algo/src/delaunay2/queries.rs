@@ -9,7 +9,7 @@ use spade::{PositionInTriangulation as Location, Triangulation};
 /// 当前站点的借用视图；修改Owner前须结束借用。
 #[derive(Clone, Copy)]
 pub struct DelaunaySiteView<'a> {
-    vertex: spade::handles::VertexHandle<'a, Site>,
+    pub(super) vertex: spade::handles::VertexHandle<'a, Site>,
 }
 impl DelaunaySiteView<'_> {
     /// 几何位置m，不覆盖作者原始±0位模式。

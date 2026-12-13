@@ -1,6 +1,6 @@
 //! 平面材料域正式出站接口；只解释数组/容量，计算唯一消费Topo。
 mod options;
-mod result;
+pub(in crate::javascript) mod result;
 #[cfg(test)]
 mod tests;
 
@@ -52,7 +52,7 @@ fn run(
     result::pack(output, output_limit)
 }
 
-fn contours(xy: &[f64], ends: &[u32]) -> Result<Vec<Polygon2<f64>>, String> {
+pub(in crate::javascript) fn contours(xy: &[f64], ends: &[u32]) -> Result<Vec<Polygon2<f64>>, String> {
     let count = xy.len() / 2;
     if ends.len() > count / 3 {
         return Err("layout: too many rings for supplied vertices".into());

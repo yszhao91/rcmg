@@ -5,4 +5,4 @@ import AlgorithmLab from './AlgorithmLab.vue';
 const DelaunayLab=defineAsyncComponent(()=>import('./DelaunayLab.vue'));
 defineProps({experiment:Object,standalone:Boolean});
 </script>
-<template><DelaunayLab v-if="experiment.editorKind==='delaunay'" :experiment="experiment" :standalone="standalone" /><AlgorithmLab v-else :experiment="experiment" :standalone="standalone" /></template>
+<template><DelaunayLab v-if="['delaunay','voronoi'].includes(experiment.editorKind)" :key="experiment.id" :experiment="experiment" :standalone="standalone" /><AlgorithmLab v-else :experiment="experiment" :standalone="standalone" /></template>

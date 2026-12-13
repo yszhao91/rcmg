@@ -95,7 +95,8 @@
         "web-bvh",
         "web-roots",
         "web_planar_boolean",
-        "web_delaunay_edit"
+        "web_delaunay_edit",
+        "web_voronoi_cells"
       ],
       "gap": "仅所列入口的有限合同；源码/原生/WASM/网页验收分别记录，不表示该库全部算法已展示。",
       "scope": "代表性公开入口导航，不是逐函数能力认证或完整性声明"
@@ -384,7 +385,8 @@
         "showcase-topo-join-edges",
         "showcase-topo-split-edge",
         "euler_edit_scaling",
-        "web_planar_boolean"
+        "web_planar_boolean",
+        "web_voronoi_cells"
       ],
       "gap": "示例覆盖直边f64平面材料布尔、恒定偏移/描边、孔/自交与原身份归属；变宽/曲面/3D偏移、全部曲面/实体审计和生产性能未完成。",
       "scope": "代表性公开入口导航，不是逐函数能力认证或完整性声明"
@@ -407,7 +409,8 @@
         "showcase-registration-icp",
         "showcase-registration-ndt",
         "delaunay_backend_probe",
-        "web_delaunay_edit"
+        "web_delaunay_edit",
+        "web_voronoi_cells"
       ],
       "gap": "旧offset原用途按Core代数、Curve转角加权与Mesh顶点变形归集，本地合同和同源示例通过；真正等距曲面/实体壳B05仍partial，不能靠删除旧入口关闭该能力。",
       "scope": "代表性公开入口导航，不是逐函数能力认证或完整性声明",
@@ -36434,6 +36437,289 @@
       ],
       "capability_ids": [
         "ProximitySubdivision"
+      ]
+    },
+    {
+      "id": "web_voronoi_cells",
+      "title": "Voronoi：对偶、孔域与分片 / Voronoi dual and clipped cells",
+      "category": "algorithms",
+      "kind": "web_lab",
+      "source": {
+        "root": "rcmg",
+        "path": "docs/.vitepress/components/voronoi_demo.mjs"
+      },
+      "source_present": true,
+      "modules": [
+        "rcmg-algo",
+        "rcmg-topo",
+        "rcmg-ffi"
+      ],
+      "support_modules": [
+        "rcmg-core",
+        "rcmg-geometry",
+        "rcmg-mesh",
+        "rcmg-scalar"
+      ],
+      "visual_url": "labs.html#voronoi-cells",
+      "checks": {
+        "rust_compile": {
+          "status": "not_applicable",
+          "scope": "R2-04候选；原生和真实WASM有限验收另记，网页/复制代码尚待验证。",
+          "evidence": []
+        },
+        "rust_native": {
+          "status": "not_applicable",
+          "scope": "R2-04候选；原生和真实WASM有限验收另记，网页/复制代码尚待验证。",
+          "evidence": []
+        },
+        "wasm_compile": {
+          "status": "passed",
+          "scope": "本地实际同源WASM40组（含5新Voronoi），Chrome八独立情形/真实鼠标/可调参数/11复制JS与严格TS；public CI/Pages待验，非全面成熟认证。",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/release2-voronoi-owner-20261213.json"
+            }
+          ]
+        },
+        "wasm_run": {
+          "status": "passed",
+          "scope": "本地实际同源WASM40组（含5新Voronoi），Chrome八独立情形/真实鼠标/可调参数/11复制JS与严格TS；public CI/Pages待验，非全面成熟认证。",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/release2-voronoi-owner-20261213.json"
+            }
+          ]
+        },
+        "visual_interaction": {
+          "status": "passed",
+          "scope": "本地实际同源WASM40组（含5新Voronoi），Chrome八独立情形/真实鼠标/可调参数/11复制JS与严格TS；public CI/Pages待验，非全面成熟认证。",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/release2-voronoi-owner-20261213.json"
+            }
+          ]
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "scope": "R2-04候选；原生和真实WASM有限验收另记，网页/复制代码尚待验证。",
+          "evidence": []
+        }
+      },
+      "description": "同一DT的只读对偶；绿线有限边、橙线无界方向。独立裁剪页显示彩色单元、真实孔与多片；种子/点数/尺度/域参数可修改，鼠标编辑原站点。",
+      "units": "长度m；ID为u64/BigInt；显示采用CSS像素的10DIP命中容差。",
+      "web_adaptation": "本地真实WASM/Worker、八独立页面及鼠标/种子/参数/11复制JS和严格TS通过；公开CI/Pages待验。注册0.1.0不含该0.2 API。",
+      "entry_selector": "voronoi-cells",
+      "presets": [
+        "dual",
+        "cocircular",
+        "collinear",
+        "box",
+        "hole",
+        "disconnected",
+        "outside-sites",
+        "precision"
+      ],
+      "binding_source": {
+        "root": "rcmg",
+        "path": "crates/rcmg-ffi/src/javascript/delaunay.rs"
+      },
+      "binding_implementation": {
+        "root": "rcmg",
+        "path": "crates/rcmg-ffi/src/javascript/delaunay/voronoi.rs"
+      },
+      "javascript_exports": [
+        "DelaunayGraph",
+        "VoronoiClipOptions",
+        "triangulatePolygon"
+      ],
+      "kernel_sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-algo/src/delaunay2/voronoi/snapshot.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-algo/src/delaunay2/voronoi/clip.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-topo/src/polygon/clip.rs"
+        }
+      ],
+      "host_source": {
+        "root": "rcmg",
+        "path": "docs/.vitepress/components/DelaunayLab.vue"
+      },
+      "navigation_group": "planar",
+      "runtime": {
+        "kind": "ffi",
+        "case_id": "voronoi-cells",
+        "api": "DelaunayGraph",
+        "execution": "worker",
+        "presets": {
+          "dual": {
+            "count": 24,
+            "family": 0,
+            "seed": 17,
+            "strategy": 0,
+            "star_limit": 2048,
+            "size_m": 1,
+            "origin_m": 0,
+            "mode": 0,
+            "domain": 0,
+            "domain_size_m": 10,
+            "tolerance_m": 1e-09
+          },
+          "cocircular": {
+            "count": 12,
+            "family": 2,
+            "seed": 17,
+            "strategy": 0,
+            "star_limit": 2048,
+            "size_m": 1,
+            "origin_m": 0,
+            "mode": 0,
+            "domain": 0,
+            "domain_size_m": 10,
+            "tolerance_m": 1e-09
+          },
+          "collinear": {
+            "count": 4,
+            "family": 1,
+            "seed": 17,
+            "strategy": 0,
+            "star_limit": 2048,
+            "size_m": 1,
+            "origin_m": 0,
+            "mode": 0,
+            "domain": 0,
+            "domain_size_m": 10,
+            "tolerance_m": 1e-09
+          },
+          "box": {
+            "count": 24,
+            "family": 0,
+            "seed": 17,
+            "strategy": 0,
+            "star_limit": 2048,
+            "size_m": 1,
+            "origin_m": 0,
+            "mode": 1,
+            "domain": 0,
+            "domain_size_m": 10,
+            "tolerance_m": 1e-09
+          },
+          "hole": {
+            "count": 32,
+            "family": 0,
+            "seed": 17,
+            "strategy": 0,
+            "star_limit": 2048,
+            "size_m": 1,
+            "origin_m": 0,
+            "mode": 1,
+            "domain": 1,
+            "domain_size_m": 10,
+            "tolerance_m": 1e-09
+          },
+          "disconnected": {
+            "count": 2,
+            "family": 5,
+            "seed": 17,
+            "strategy": 0,
+            "star_limit": 2048,
+            "size_m": 1,
+            "origin_m": 0,
+            "mode": 1,
+            "domain": 2,
+            "domain_size_m": 4,
+            "tolerance_m": 1e-09
+          },
+          "outside-sites": {
+            "count": 2,
+            "family": 6,
+            "seed": 17,
+            "strategy": 0,
+            "star_limit": 2048,
+            "size_m": 1,
+            "origin_m": 0,
+            "mode": 1,
+            "domain": 0,
+            "domain_size_m": 10,
+            "tolerance_m": 1e-09
+          },
+          "precision": {
+            "count": 24,
+            "family": 0,
+            "seed": 17,
+            "strategy": 0,
+            "star_limit": 2048,
+            "size_m": 1,
+            "origin_m": 100000000,
+            "mode": 1,
+            "domain": 0,
+            "domain_size_m": 10,
+            "tolerance_m": 1e-05
+          }
+        }
+      },
+      "input_scenarios": [
+        {
+          "id": "dual",
+          "preset": "dual",
+          "goal": "有限段与无界方向及原DT对偶"
+        },
+        {
+          "id": "cocircular",
+          "preset": "cocircular",
+          "goal": "共圆零长边保原关系"
+        },
+        {
+          "id": "collinear",
+          "preset": "collinear",
+          "goal": "整线/条带不伪造顶点"
+        },
+        {
+          "id": "box",
+          "preset": "box",
+          "goal": "矩形域面积覆盖与邻站竞争"
+        },
+        {
+          "id": "hole",
+          "preset": "hole",
+          "goal": "真实孔域分区，不填孔"
+        },
+        {
+          "id": "disconnected",
+          "preset": "disconnected",
+          "goal": "凹U域中的一个单元分为两片"
+        },
+        {
+          "id": "outside-sites",
+          "preset": "outside-sites",
+          "goal": "域外站点仍改变区域，允许合法空材料"
+        },
+        {
+          "id": "precision",
+          "preset": "precision",
+          "goal": "大平移、小特征与显式构造包围和容差"
+        }
+      ],
+      "capability_ids": [
+        "ProximitySubdivision"
+      ],
+      "binding_sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-ffi/src/javascript/delaunay/voronoi_clip.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-ffi/src/javascript.rs"
+        }
       ]
     }
   ],

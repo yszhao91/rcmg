@@ -119,3 +119,35 @@ assert_eq!(graph.nearest(XY::new(0.5,0.5))?.unwrap().representative(), 40);
 - 构建默认Hierarchy增量，轴排序和批构建显式可选；数据整理恢复原首出现顺序，不以偷偷重排输入获得性能。`snapshot`容量是各返回数组的记录总数，不含后端/临时索引和Vec头。
 
 **English.** `Delaunay2` owns ordinary Euclidean 2D f64 triangulation, author-supplied u64 IDs and duplicate-position cohorts. It preserves authored bits, low-dimensional sets and source identity through edits. Snapshots have CCW triangles, reciprocal triangle-side adjacency and a hull; their indices are snapshot-local. Borrowed queries use the same backend. Rejected edits preserve the previous state; high-degree removal explicitly rebuilds rather than pretending to be local. Counts are staged work/record budgets, not real-time or process-memory guarantees. Fixed Spade numeric limits apply. This is not CDT, 3D tetrahedralization or certified Voronoi construction. See the [canonical JS/TS/Worker contract](https://yszhao91.github.io/rcmg/docs/WEB_AND_RUST_USAGE.html); published0.1.0 packages do not contain this0.2 API.
+
+## 同源Voronoi、有限域裁剪（0.2开发） / Voronoi and finite domains
+
+`graph.voronoi()`是原DT只读视图，`cell(id)`借用同一来源/邻接；不存在另一张可变站点图。
+`snapshot`将原三角外心、无向原边与对偶边、站点单元和有向关联保持在同一修订。
+有限段、朝外射线、共线整条平分线分别表达；精确共圆零长边保留并标记，不jitter输入。
+原Geometry检查外心与半平面交点：精确判号不等于精确代数坐标，结果是带真实坐标区间的f64估计。
+
+`cell.clip_to_domain(&[Polygon2<f64>], PolygonOptions, control)`先由原邻域限制凸单元，
+再复用Topo原布尔与凹/孔域相交，可输出多个区域。域外站点不忽略；单站点覆盖整域，
+共线内站点为条带；无正面积交集合法为空。输入域、邻域中间表和全阶段工作分别计费。
+构造坐标包围大于显式材料容差时明确失败，不能用误差不明的坐标伪造精度成功。
+最终材料继续原`PolygonSet`，边来源连接输入domain/凸包围环，保邻站来源及框边映射。
+
+```rust
+use rcmg_algo::delaunay2::Delaunay2;
+use rcmg_core::XY;
+use rcmg_geometry::Polygon2;
+let graph=Delaunay2::from_points(&[(7,XY::new(-1.,0.)),(9,XY::new(1.,0.))],Default::default())?;
+let domain=Polygon2::new(vec![XY::new(-2.,-2.),XY::new(2.,-2.),XY::new(2.,2.),XY::new(-2.,2.)]);
+let result=graph.voronoi().cell(7)?.clip_to_domain(&[domain],Default::default(),|_|true)?;
+assert!((result.material.area_m2()?-8.).abs()<1e-9);
+# Ok::<(),Box<dyn std::error::Error>>(())
+```
+
+**English.** The dual borrows the original graph. It preserves segments, rays, full bisector lines,
+cocircular zero-length edges, source cohorts and revision-local incidence. Checked constructions
+carry intervals instead of claiming exact algebraic coordinates. Finite concave/holed domains are
+clipped through the unique Topo kernel and may yield multiple pieces. Bounds, provenance and
+cumulative work are explicit; output precision must fit the caller's material tolerance.
+Eight independent editable Worker pages and formal TypedArray bindings share these owners.
+Local finite acceptance does not certify production maturity, all numeric ranges or tail latency.

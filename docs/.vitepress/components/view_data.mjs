@@ -27,7 +27,9 @@ export function spatialData(id, input, output, viewFrame) {
       throw new Error('Invalid Rust example scene');
     }
     if(labels.some(label=>typeof label.text!=='string' || label.text.length>80))throw new Error('Invalid display label');
-    return { lines, triangles, labels, boxes: [], points, dimension: output.scene.dimension,frameKey:fixed.length?JSON.stringify(fixed):output.frames };
+    const framingPoints=output.scene.display_bounds;
+    if(framingPoints&&(framingPoints.length!==2||framingPoints.some(p=>p.length!==3||p.some(x=>!Number.isFinite(x)))))throw new Error('Invalid display window');
+    return { lines, triangles, framingPoints, triangleColors:output.scene.triangle_colors, labels, boxes: [], points, dimension: output.scene.dimension,frameKey:fixed.length?JSON.stringify(fixed):output.frames };
   }
   const lines = [], boxes = [];
   if (id === 'segments') {

@@ -28,6 +28,7 @@ import {checkRobotIK} from './browser_robot_ik.mjs';
 import {checkNormal} from './browser_normal.mjs';
 import {checkPlanarAPI} from './browser_planar_api.mjs';
 import {checkDelaunay} from './browser_delaunay.mjs';
+import {checkVoronoi} from './browser_voronoi.mjs';
 import {checkPolylineFillet} from './browser_fillet.mjs';
 import {checkInterface} from './browser_interface.mjs';
 import {checkIndependent} from './browser_independent.mjs';
@@ -159,6 +160,8 @@ async function returned(lab) { await page.waitForFunction(id =>
   assert.equal(await lab.locator('.rcmg-visual').getAttribute('data-preview-state'),'ready',(await lab.getByRole('alert').allTextContents()).join('; ')); }
 try {
   if(args.checks==='delaunay'){await checkDelaunay({page,url,run,output,directory});}
+  else if(args.checks==='voronoi'){await checkVoronoi({page,url,run,output,directory});}
+  else if(args.checks==='directory'){await checkDirectory({page,url,run,returned,catalog,output});}
   else if(args.checks==='planar-api'){await checkPlanarAPI({page,url,run,returned,pixels,output,directory});}
   else if(args.checks==='random-inputs'){await checkRandomInputs({page,url,run,returned,pixels,output,catalog,directory});}
   else if(args.checks==='measurements'){await checkMeasurements({page,url,run,returned,pixels,output,catalog,requestClient:assetClient});}

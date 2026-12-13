@@ -3,8 +3,14 @@
 use alloc::{vec, vec::Vec};
 use rcmg_scalar::{Expansion64 as Expansion, expansion_determinant as determinant};
 
+mod circumcenter;
 mod collinearity;
+mod constructed;
+mod halfplane;
+pub use circumcenter::CircumcenterError;
 pub use collinearity::collinear3d_checked;
+pub use constructed::ConstructedPoint2;
+pub use halfplane::{HalfPlane2, HalfPlaneError, HalfPlaneIntersection};
 
 /// 几何谓词的精确符号。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -188,6 +194,13 @@ fn normalize<const P: usize, const D: usize>(
     points: [[f64; D]; P],
     degree: i32,
 ) -> Result<[[f64; D]; P], PredicateError> {
+    normalize_with_scale(points, degree).map(|(points, _)| points)
+}
+// 保留同一2幂缩放资格与原比例，供舍入构造回到作者坐标，不重写另一份指数门禁。
+fn normalize_with_scale<const P: usize, const D: usize>(
+    points: [[f64; D]; P],
+    degree: i32,
+) -> Result<([[f64; D]; P], f64), PredicateError> {
     let mut maximum_bits = 0_u64;
     let mut minimum_base = i32::MAX;
     for value in points.iter().flatten() {
@@ -207,7 +220,7 @@ fn normalize<const P: usize, const D: usize>(
         }
     }
     if maximum_bits == 0 {
-        return Ok(points);
+        return Ok((points, 1.));
     }
     let maximum_exponent = (maximum_bits >> 52) as i32;
     let scale_exponent = if maximum_exponent == 0 {
@@ -229,7 +242,7 @@ fn normalize<const P: usize, const D: usize>(
     }
     // 次数门禁已保证最低位>=-480，原2幂缩放无上溢且精确，无需重复扫描结果。
     let scale = power_of_two(scale_exponent);
-    Ok(points.map(|point| point.map(|value| value * scale)))
+    Ok((points.map(|point| point.map(|value| value * scale)), scale))
 }
 
 /// 返回有限非零 binary64 最低有效二进制位的指数，包含 subnormal。

@@ -5,3 +5,7 @@ mod build;
 mod edit;
 #[path = "delaunay2/oracle.rs"]
 mod oracle;
+#[path = "delaunay2/voronoi.rs"]
+mod voronoi;
+#[path = "delaunay2/voronoi_clip.rs"]
+mod voronoi_clip;

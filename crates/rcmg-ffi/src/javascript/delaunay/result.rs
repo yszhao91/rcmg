@@ -84,6 +84,9 @@ pub(super) fn snapshot(owner: &Delaunay2, limit: f64) -> Result<DelaunayResult, 
     let inner = owner
         .snapshot(limit as usize / 4)
         .map_err(|e| format!("{e}"))?;
+    from_snapshot(inner, limit)
+}
+pub(super) fn from_snapshot(inner: DelaunaySnapshot, limit: u32) -> Result<DelaunayResult, String> {
     let sizes = [
         (inner.points_m.len(), 20usize),
         (inner.source_ids.len(), 8),

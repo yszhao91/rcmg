@@ -1,11 +1,15 @@
 //! 正式JS对象持有同一Algo Owner；无另一套点集、邻接或修改内核。
 mod options;
 mod result;
+mod voronoi;
+mod voronoi_clip;
 pub use options::{DelaunayOptions, DelaunayStrategy};
 use rcmg_algo::delaunay2::Delaunay2;
 use rcmg_core::XY;
 pub use result::{DelaunayResult, DelaunayUpdate};
 use std::{format, string::String, vec::Vec};
+pub use voronoi::VoronoiResult;
+pub use voronoi_clip::{VoronoiCellResult, VoronoiClipOptions};
 use wasm_bindgen::prelude::*;
 
 /// 当前WASM实例拥有的图。source IDs使用BigUint64Array/BigInt，不经JS Number。
@@ -47,6 +51,11 @@ impl DelaunayGraph {
     /// 导出完整快照；max_output_bytes只计返回数组，不含Owner/中间副本/getter副本。
     pub fn snapshot(&self, max_output_bytes: f64) -> Result<DelaunayResult, JsValue> {
         result::snapshot(&self.owner, max_output_bytes).map_err(js_error)
+    }
+    /// 同一修订的DT+Voronoi。无界线/射线与共圆零长边显式保留；数组getter复制。
+    /// 返回预算含primal与dual；takePrimal只转移一次，不重复复制原图。
+    pub fn voronoi(&self, max_output_bytes: f64) -> Result<VoronoiResult, JsValue> {
+        voronoi::snapshot(&self.owner, max_output_bytes).map_err(js_error)
     }
     /// 插入原ID（BigInt）和米制点；返回实际Local/SourcesOnly/重建等路径。
     pub fn insert(

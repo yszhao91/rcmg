@@ -104,10 +104,13 @@ def validate(data: dict) -> None:
         for key in ("binding_source", "binding_implementation", "host_source"):
             if key in e:
                 existing(e[key])
+        for ref in e.get("binding_sources", []):
+            existing(ref)
         for ref in e.get("kernel_sources", []):
             existing(ref)
         if e.get("javascript_exports"):
-            binding = resolve(e["binding_source"]).read_text(encoding="utf-8")
+            binding = "\n".join(resolve(ref).read_text(encoding="utf-8")
+                                for ref in [e["binding_source"], *e.get("binding_sources", [])])
             for name in e["javascript_exports"]:
                 if f"#[wasm_bindgen(js_name = {name})]" not in binding:
                     raise ValueError(f"{e['id']} 公开 JS 绑定不存在：{name}")

@@ -58,7 +58,7 @@ export function createThreeView(canvas,host,upAxis='y',viewFrame,onFrame,initial
   lastArgs=[id,input,output,frameRevision];
   const data=spatialData(id,input,output,viewFrame),nextDimension=data.dimension||3;
   const fresh=force||id!==identity||frameRevision!==revision||dimension!==nextDimension;
-  if(fresh)anchor=data.points.map(p=>[...p]);
+  if(fresh)anchor=(data.framingPoints??data.points).map(p=>[...p]);
   const position=displayCoordinates(data.points,anchor);
   displayPosition=position;
   clear();dimension=nextDimension;camera=dimension===2?orthographic:perspective;if(controls.object!==camera){controls.removeEventListener('change',draw);controls.dispose();controls=new OrbitControls(camera,canvas);controls.addEventListener('change',draw);}
@@ -83,7 +83,13 @@ export function createThreeView(canvas,host,upAxis='y',viewFrame,onFrame,initial
   for(const box of data.boxes)scene.add(new Box3Helper(new Box3(new Vector3(...position(box.points[0])),new Vector3(...position(box.points[1]))),box.color));
   if(data.triangles?.length){
    const geometry=new BufferGeometry();geometry.setAttribute('position',new Float32BufferAttribute(data.triangles.flatMap(t=>t.flatMap(position)),3));geometry.computeVertexNormals();
-   const mesh=resultMesh(geometry,dimension);mesh.visible=surfaceMode==='solid';surfaces.push(mesh);scene.add(mesh);
+   const mesh=resultMesh(geometry,dimension);
+   if(data.triangleColors){
+    if(dimension!==2||data.triangleColors.length!==data.triangles.length||data.triangleColors.some(c=>!/^#[0-9a-f]{6}$/i.test(c)))throw new Error('Invalid per-cell display colors');
+    geometry.setAttribute('color',new Float32BufferAttribute(data.triangleColors.flatMap(c=>{const v=new Color(c).toArray();return [...v,...v,...v];}),3));
+    mesh.material.vertexColors=true;mesh.material.color.set('#ffffff');mesh.material.opacity=.5;
+   }
+   mesh.visible=surfaceMode==='solid';surfaces.push(mesh);scene.add(mesh);
   }
   if(dimension===3){
    if(data.triangles?.length&&!environmentTarget)environmentTarget=environment(renderer);

@@ -100,6 +100,6 @@ pub const ALGORITHM_STRUCTURE_CATALOG: &[AlgorithmStructureDescriptor] = &[
             StructureCapability::TopologyIncidence,
             StructureCapability::StableIdentity,
         ],
-        workload_tags: "普通欧氏2D点集；原u64身份/来源cohort、低维、CCW快照邻接、增删移动/重建回退。固定Spade安全数值域；不是CDT、3D或认证外心。",
+        workload_tags: "普通欧氏2D点集；原u64身份/cohort、低维、邻接、编辑/重建及同源Voronoi。对偶保射线/整线/共圆零长；有限凹/孔域裁剪复用Topo，坐标估计附包围并核显式容差。不是CDT、3D或精确代数坐标。",
     },
 ];

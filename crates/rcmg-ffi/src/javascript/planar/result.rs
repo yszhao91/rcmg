@@ -65,7 +65,7 @@ impl PlanarRegionResult {
     }
 }
 
-pub(super) fn pack(set: PolygonSet, limit: u32) -> Result<PlanarRegionResult, String> {
+pub(in crate::javascript) fn pack(set: PolygonSet, limit: u32) -> Result<PlanarRegionResult, String> {
     let (mut vertices, mut rings, mut sources) = (0usize, 0usize, 0usize);
     for boundary in set.boundaries() {
         if boundary.sources.len() != boundary.polygon.vertices.len() {

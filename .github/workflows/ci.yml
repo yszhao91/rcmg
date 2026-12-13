@@ -71,6 +71,7 @@ jobs:
           cargo test --locked -p rcmg-curve --doc
           cargo test --locked -p rcmg-cad -p rcmg-mesh -p rcmg-surface -p rcmg-topo --lib
           cargo test --locked -p rcmg-topo --test euler_edit_contract
+          cargo test --locked -p rcmg-topo --test halfplane_clip
           cargo test --locked -p rcmg-topo --test offset_material_migration
           cargo test --locked -p rcmg-topo --test algo_planar_offset_migration
           cargo test --locked -p rcmg-surface --tests

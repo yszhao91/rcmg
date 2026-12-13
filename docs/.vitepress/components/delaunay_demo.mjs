@@ -23,8 +23,9 @@ export function buildDelaunay(api,model){
 }
 export function delaunaySnapshot(graph){
  const s=graph.snapshot(1048576);
- try{return {coordinates:[...s.coordinates],sourceIds:[...s.sourceIds].map(String),sourceEnds:[...s.sourceEnds],edges:[...s.edges],triangles:[...s.triangles],oppositeHalfedges:[...s.oppositeHalfedges],hull:[...s.hull],revision:String(s.revision),dimension:s.dimension,outputBytes:s.outputBytes};}finally{s.free();}
+ try{return packDelaunayResult(s);}finally{s.free();}
 }
+export const packDelaunayResult=s=>({coordinates:[...s.coordinates],sourceIds:[...s.sourceIds].map(String),sourceEnds:[...s.sourceEnds],edges:[...s.edges],triangles:[...s.triangles],oppositeHalfedges:[...s.oppositeHalfedges],hull:[...s.hull],revision:String(s.revision),dimension:s.dimension,outputBytes:s.outputBytes});
 export function applyDelaunayEdit(graph,operation){
  const update=operation.kind==='insert'?graph.insert(BigInt(operation.id),...operation.xy):operation.kind==='move'?graph.movePoint(BigInt(operation.id),...operation.xy):operation.kind==='remove'?graph.remove(BigInt(operation.id)):null;
  if(!update)throw new Error('Unknown edit');

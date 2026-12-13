@@ -4,11 +4,11 @@
   "scope": "主流能力合同反向审查，不是每一公开函数等价性或全行业穷尽证明",
   "implementation_phase": "审计/11组合同基线保留；G09/G10按本文件后续有限实现和验收更新，不把实现存在当生产/性能成熟。",
   "execution_policy": {
-    "current": "0.1.0已发行；0.2正在实施。R2-01/02/03已有限签收，正式布尔和普通DT/Worker已公开CI/Pages验证；Voronoi/裁剪、剩余绑定、产品/尾部与发行仍开放。",
+    "current": "0.1.0已发行；R2-01/02/03已有限签收。R2-04同源Voronoi/凹孔域裁剪已本地原生/WASM/Worker/浏览器验证，公开CI/Pages待验；R2-05/06与0.2注册发行仍开放。",
     "delivery": "每节点分别记录Owner、规范数据、真实消费者、独立oracle、native/WASM、复杂输入/预设/随机种子、复制代码及性能；Git/CI/Pages/注册包分开签收",
     "p0": "产品非预期错误优先；相关P0优先修复，不把无关P0全量清理作为高收益功能的前置",
     "reuse": "优先直接吸收成熟开源实现：固定源码/版本，保规范原类型与唯一Owner，来源许可、退化域、性能差分和同源demo同节点验证。",
-    "next_node": "Same-DT Voronoi/clipping R2-04 with formal bindings and independent editable demos. Uncommitted geometry/dual candidates are not delivered. No registry0.2 until all six packages close.",
+    "next_node": "Seal committed Voronoi/clipping source, verify clean public CI and exact Pages; continue remaining formal offset bindings and real Xor/tail/release work. No unapproved scope changes.",
     "release_0_2": {
       "version": "0.2.0",
       "status": "in_progress",
@@ -76,7 +76,7 @@
             "R2-03"
           ],
           "status": "in_progress",
-          "completion_scope": "Local uncommitted geometry and dual candidates only. Clipping, formal bindings, native/WASM demos and public delivery not accepted."
+          "completion_scope": "Local single-owner dual/interval constructions/finite concave-holed clipping, formal WASM/Worker and eight independent interactive pages verified; exact committed public CI/Pages pending. No full release/tail/product claim."
         },
         {
           "id": "R2-05",
@@ -2232,22 +2232,40 @@
       "id": "T03",
       "category": "剖分与对偶",
       "title": "二维Voronoi/无界单元与裁剪",
-      "status": "not_located",
+      "status": "implemented",
       "owner": "rcmg-algo",
       "priority": "P1",
       "sources": [
         {
           "root": "rcmg",
-          "path": "crates/rcmg-algo/src/structure_catalog.rs"
+          "path": "crates/rcmg-algo/src/delaunay2/voronoi/mod.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-algo/src/delaunay2/voronoi/snapshot.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-algo/src/delaunay2/voronoi/clip.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-geometry/src/certified_predicates/halfplane.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-topo/src/polygon/clip.rs"
         }
       ],
-      "findings": "缺同一站点/三角/对偶边公共查询；宿主破碎体Voronoi命名另核，不能计本Owner完成",
-      "implementation_verification": "source_contract_review_only",
-      "native": "not_rerun_in_this_audit",
-      "wasm": "not_rerun_in_this_audit",
-      "performance": "not_certified_by_presence",
-      "demo_ids": [],
-      "binding": "not_implied_by_module_or_demo",
+      "findings": "同一DT只读对偶，保原来源/修订、有限段/无界射线/整线及精确共圆零长边；有限凹/孔/多片裁剪唯一复用Topo。Geometry判号与带区间舍入构造分开，构造包围超出显式材料容差拒绝。实现存在和有限验证不等于工业CAD/全输入性能成熟。",
+      "implementation_verification": "local_native_real_WASM_Worker_browser_bounded_verified_public_CI_pending",
+      "native": "19 DT/dual/clipping integration, 5 Topo clip, 579 Geometry and 367 Topo lib regression (1 existing ignored), root Owner contract; see receipt for exact counts",
+      "wasm": "40 formal new/legacy Node groups; 8 scenarios/11 actual copied JS and strict TS plus DT regression; no precision narrowing",
+      "performance": "Grid1k/10k/100k one sample each; selected32 cells; process cumulative peak; not P95/P99 or all-distribution guarantee",
+      "demo_ids": [
+        "web_voronoi_cells"
+      ],
+      "binding": "DelaunayGraph.voronoi/clipVoronoiCell, owning once-transfer snapshots, copied typed arrays, explicit bytes and cumulative work; npm0.1 does not include API",
       "owner_status": "existing_or_proposed_with_existing_capability_family",
       "required_backends": "semantic_capability; alternative paper backends are not all mandatory",
       "acceptance": [
@@ -2269,7 +2287,8 @@
         "G09"
       ],
       "consumer_boundary": "Xor只作作者/ECS/资源/设备/交互适配，不复制公共内核",
-      "contract_group": "proximity"
+      "contract_group": "proximity",
+      "evidence": "../examples/evidence/release2-voronoi-owner-20261213.json"
     },
     {
       "id": "T04",
