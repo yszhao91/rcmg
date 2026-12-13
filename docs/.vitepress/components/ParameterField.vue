@@ -8,6 +8,12 @@ const options={offset:'材料内外偏移', 'open-stroke':'开放线加宽','clo
  u:'凹形U / U-shape',hole:'带孔 / Holed',triangle:'三角形 / Triangle',cube:'长方体 / Box',tetrahedron:'四面体 / Tetrahedron',cavity:'偏心空腔 / Cavity',reversed:'反向边界 / Reversed',open:'开放边界 / Open'};
 function change(event){
  const type=props.control.type;
+ if(type==='select'){
+  // DOM的value都是字符串；按选项原值回传，不能把数值枚举改成字符串。
+  const value=props.control.options.find(option=>String(option)===event.target.value);
+  if(value===undefined){emit('invalid',props.path);return;}
+  emit('edit',props.path,value);return;
+ }
  const value=type==='checkbox'?event.target.checked:['number','range'].includes(type)?event.target.valueAsNumber:event.target.value;
  if(['number','range'].includes(type)&&!Number.isFinite(value)){emit('invalid',props.path);return;}
  emit('edit',props.path,value);

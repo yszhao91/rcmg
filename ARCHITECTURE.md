@@ -1,6 +1,6 @@
 # RCMG 模块化与能力所有权规范
 
-当前版本规划：[0.2.0二维区域、剖分与对偶](docs/releases/0.2.0.md)，仅规划；机器队列位于原审计JSON的`execution_policy.release_0_2`。0.1.0发行事实和算法逐项状态分别维护。
+当前版本规划：[0.2.0二维区域、剖分与对偶](docs/releases/0.2.0.md)，开发中且未发行；机器队列位于原审计JSON的`execution_policy.release_0_2`。0.1.0发行事实和算法逐项状态分别维护。
 
 ## 首个可靠Release执行范围（2026-12-10）
 
@@ -72,11 +72,11 @@ RCMG 采用“实现唯一归属、稳定门面访问、领域只做适配、边
 
 ### FFI 是出站绑定，GPU 保持原依赖限制
 
-`rcmg-ffi` 仍登记为 Integration，其 [Cargo 清单](crates/rcmg-ffi/Cargo.toml) 的 `javascript` feature 实际启用 `rcmg-geometry`、`rcmg-mesh`、`rcmg-curve`、`rcmg-spatial`，转换外部数组后调用原 Geometry 内核。为表达这一职责，`dependency_allowed` 仅对来源为 `rcmg-ffi` 的 Geometry 消费开放，并为0.2的普通DT/Voronoi准许点名的 `rcmg-algo` Owner；仍禁止其它 Algorithm、Domain 或未登记的 App/编辑器包。这是依赖准入，不是已实现正式绑定的声明；此节点尚未新增 Algo 可选依赖或导出。
+`rcmg-ffi` 仍登记为 Integration，其 [Cargo 清单](crates/rcmg-ffi/Cargo.toml) 的 `javascript` feature 实际启用 `rcmg-geometry`、`rcmg-mesh`、`rcmg-curve`、`rcmg-spatial`、`rcmg-topo`，转换外部数组后调用原 Geometry 内核。为表达这一职责，`dependency_allowed` 仅对来源为 `rcmg-ffi` 的 Geometry 消费开放，并为0.2的普通DT/Voronoi准许点名的 `rcmg-algo` Owner；仍禁止其它 Algorithm、Domain 或未登记的 App/编辑器包。这是依赖准入，不是已实现正式绑定的声明；此节点尚未新增 Algo 可选依赖或导出。
 
 `rcmg-gpu` 和其他 Integration 包没有该例外，仍不能依赖 Geometry/Algorithm/Domain。所有已登记 crate 都禁止反向依赖 `rcmg-ffi`；根 facade 的可选装配不属于这里的子 crate 层级。规则防止算法内核反过来依赖绑定，不要求删掉真实绑定、复制算法或新增无意义适配层。
 
-[依赖集成测试](tests/architecture_boundaries.rs)既扫描 manifest 声明，也核对 FFI→四个实际 Geometry 依赖、GPU→相同依赖的拒绝、FFI→Algo 的点名许可及其它 Algorithm/Domain 的拒绝及所有登记层→FFI 的拒绝。manifest 扫描包含可选依赖，不因 feature 未启用而忽略。[check_deps 工具](scripts/check_deps/src/main.rs)复用同一规则。该有限修复的测试已纳入发布前工作流，实际执行结果须查对应日志；写入规则和加入测试不代表全库门禁、算法迁移或产品消费者已经全部通过。
+[依赖集成测试](tests/architecture_boundaries.rs)既扫描 manifest 声明，也核对 FFI→五个实际 Geometry 依赖、GPU→相同依赖的拒绝、FFI→Algo 的点名许可及其它 Algorithm/Domain 的拒绝及所有登记层→FFI 的拒绝。manifest 扫描包含可选依赖，不因 feature 未启用而忽略。[check_deps 工具](scripts/check_deps/src/main.rs)复用同一规则。该有限修复的测试已纳入发布前工作流，实际执行结果须查对应日志；写入规则和加入测试不代表全库门禁、算法迁移或产品消费者已经全部通过。
 
 ## 唯一能力归属
 

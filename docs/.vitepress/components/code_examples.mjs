@@ -17,6 +17,7 @@ export function exampleCode(experiment, input, language = 'ts') {
     throw new Error('示例输入只允许有限数值、数组和对象 / Finite numeric input required');
   }
   const typed = language === 'ts';
+  if(experiment.code)return experiment.code(input,language);
   const header = [
     '// 浏览器 ES module / Browser ES module. Keep pkg/*.wasm beside the generated JS.',
     'import init, * as rcmg from "./pkg/rcmg_ffi.js";',

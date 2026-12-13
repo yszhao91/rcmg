@@ -3,6 +3,7 @@ mod batch;
 mod curves;
 mod geometry;
 mod matrix;
+pub mod planar;
 mod polynomial;
 mod spatial;
 

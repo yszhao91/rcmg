@@ -1,0 +1,116 @@
+{
+  "status": "local_native_wasm_browser_verified_public_CI_and_deployment_pending",
+  "date": "2026-12-13",
+  "release": "0.2 development; no crates/npm/tag release",
+  "implementation": "Topo polygon_boolean reused without a second kernel; formal wasm-bindgen polygonBoolean and PlanarRegionResult arrays; no showcase ABI required",
+  "source_hashes": {
+    "rcmg/crates/rcmg-ffi/Cargo.toml": "6e38dde91748fa44d313ba792bcef696c8dd6d3db8174cb102486a782fe2680d",
+    "rcmg/crates/rcmg-ffi/src/javascript.rs": "920be5afb5fa4b200a85dc342bc3029f2a18289285af1cbf2388c3906f94627c",
+    "rcmg/crates/rcmg-ffi/src/javascript/planar.rs": "a7121e8eb969ce8b31b8fdcf976ce2db6fcc98b639a9d28249657145c677f088",
+    "rcmg/crates/rcmg-ffi/src/javascript/planar/options.rs": "7e74ccc0417826d7183773f1b9f1e9be895da92d45c61b40dd2b48796ecc58c9",
+    "rcmg/crates/rcmg-ffi/src/javascript/planar/result.rs": "a3cc2af4da76852df81cc9240a452c7ff18c874d4f505f16f12b48278a6dcffe",
+    "rcmg/crates/rcmg-ffi/src/javascript/planar/tests.rs": "0d3129254dedeefb14216724f68785dd1474ec375ed39c6f8e2878fda03388c2",
+    "rcmg/docs/.vitepress/components/planar_boolean.mjs": "78298eab39aa36ee3feb169a7a88004ffedf1a2d2c7dc7f3716400eb80d721b5",
+    "rcmg/tools/examples_runtime.py": "fde9f147b3b4024ef8c20babd0fd4fabe5dbea72cf5288cc2902402f4b7ac748",
+    "scripts/oss_release/pages_workflow.py": "aa70d19360e01492a6f3ff626327ab212c9b1010cdd10e0413b6e0bdcc6a5b16",
+    "scripts/oss_release/ci.py": "21d4054e4d78ebe32cd0e4cc91dd16505a7aa50f43007e7e9e38f9c063535a7b",
+    "scripts/test_oss_pages_workflow.py": "7d82607ece7a5d07b6b6130261305b0ff1c663a18d50e29e756b9da393e72fd5"
+  },
+  "runtime_hashes": {
+    "planar-ffi/pkg-web/rcmg_ffi.d.ts": "6e0201c82094ca5a25209700b3c5f4296f7a750841130e9c142ca776402f5666",
+    "planar-ffi/pkg-web/rcmg_ffi.js": "8c34e8b1f2e84aa630e57889b09b6cde6b4072e8d1ed65fa5b42ad294ef625fb",
+    "planar-ffi/pkg-web/rcmg_ffi_bg.wasm": "a1b6ed3da2335e5e012681fc067387b382f98d6efdbbf38aeb6f397d78c7b861",
+    "planar-ffi/pkg-web/rcmg_ffi_bg.wasm.d.ts": "1ae53df1c2b7f3bb4ac4ff9dcb16fd3b6712a98a808d43171b94749db27b967d",
+    "planar-ffi/pkg-node/rcmg_ffi.d.ts": "9b2609119607b6034df1695dad7da2baa12970668930bb7f01f12f9219067715",
+    "planar-ffi/pkg-node/rcmg_ffi.js": "08c9cf118482113df7b18906659ddd7b4b99fc8ff78565b0d16bb24b77a0086c",
+    "planar-ffi/pkg-node/rcmg_ffi_bg.wasm": "a1b6ed3da2335e5e012681fc067387b382f98d6efdbbf38aeb6f397d78c7b861",
+    "planar-ffi/pkg-node/rcmg_ffi_bg.wasm.d.ts": "1ae53df1c2b7f3bb4ac4ff9dcb16fd3b6712a98a808d43171b94749db27b967d"
+  },
+  "native": {
+    "ffi_tests": 21,
+    "strict_clippy": "passed -D warnings",
+    "architecture_tests": 5,
+    "polygon_integration_targets": 9,
+    "polygon_integration_tests": 32,
+    "mesh_CDT_tests": 8,
+    "curve_offset_filtered_tests": 9,
+    "extra_topo_tessellation_tests": 9,
+    "extra_topo_existing_ignored": 1,
+    "scope": "Finite named regressions; not every geometry algorithm or all mathematical inputs"
+  },
+  "node_wasm": {
+    "old_and_new_tests": 28,
+    "new_formal_tests_included": 6,
+    "scope": "New six tests overlap the28 total, do not add them again"
+  },
+  "frontend": {
+    "unit_tests": 71,
+    "runtime_gate_tests": 2,
+    "pages_workflow_tests": 12,
+    "formal_presets": 4,
+    "formal_generated_inputs": 64,
+    "catalog_entries": 193,
+    "web_entries": 178,
+    "routes": 654
+  },
+  "browser": {
+    "engine": "Chrome159.0.8154.58",
+    "groups": 6,
+    "new_formal_groups": 2,
+    "menu_groups": 1,
+    "existing_polygon_groups": 3,
+    "new_copied_js": 6,
+    "existing_copied_js": 18,
+    "strict_ts": 24,
+    "node_additional_copied_js_and_ts": 8,
+    "scope": "The32 TS samples overlap by cases; not32 algorithms. Browser formal6 was reexecuted after result type consolidation."
+  },
+  "contract": [
+    "f64 metres and explicit absolute tolerance",
+    "all shared-edge sources; source indices belong to one input snapshot",
+    "readonly TypedArray getters copy, snapshots survive object free",
+    "invalid JS counts reject without u32 wrap/truncation",
+    "layout/options/work/output/numeric failures are not empty success",
+    "zero-byte genuine empty output accepted",
+    "display triangulation is a separate original Mesh call/budget, not Boolean workUnits",
+    "single canonical catalog owns presets and independent routes"
+  ],
+  "limitations": [
+    "0.2 is not published; npm0.1.0 still exposes seven functions",
+    "DT/Voronoi not implemented; formal offset and async Worker contracts remain open",
+    "not a P95/P99, whole-process memory or universal precision certificate",
+    "local API cache contains two unlinked obsolete prototype type pages; proxy review blocked their deletion before process start; public delivery must use clean CI docs and explicitly check retired names are absent",
+    "Vite preexisting >500kB chunk advisory remains; not silenced"
+  ],
+  "R2_01_public": {
+    "private": "1942d8c7c4a92605d6ec88b5ae3e7aae033416c1",
+    "public": "1cbd48d3849d2dfc220ed95c39299f17d9121d81",
+    "files_verified": 3579,
+    "CI": [
+      {
+        "conclusion": "success",
+        "databaseId": 49086463275,
+        "name": "rcmg documentation and browser demos",
+        "status": "completed"
+      },
+      {
+        "conclusion": "success",
+        "databaseId": 49086463268,
+        "name": "Independent Rust and Web",
+        "status": "completed"
+      },
+      {
+        "conclusion": "success",
+        "databaseId": 49086463265,
+        "name": "Prepare verified RCMG npm inputs",
+        "status": "completed"
+      }
+    ]
+  },
+  "count_correction": "R2-01 added a native example page:192 entries/649 routes, not648. With this formal API entry and4 scenarios the current total is193/654.",
+  "private_original": {
+    "root": "xor",
+    "path": "process/reviews/evidence/rcmg-release2-planar-api-20261213/original.zip"
+  },
+  "gates_in_CI": "Catalog positive and FFI/native dispatch negative tests are both required in RCMG source and Pages workflows; renderer/UI workflows unchanged."
+}

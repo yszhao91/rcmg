@@ -18,7 +18,7 @@
 
 ## 适用边界
 
-- JavaScript 当前共 7 个显式导出，覆盖 6 类演示；不包含通用 NURBS 编辑、曲面/CAD/装配/约束全量 JS API。精确数组布局、数量上限和错误入口见 `src/javascript.rs`。
+- 已发行0.1.0的JavaScript有7个显式函数；当前0.2开发源码另增`polygonBoolean`及选项/结果类型，[数组、来源、所有权与预算合同](../../docs/WEB_AND_RUST_USAGE.md)。新接口尚未注册发行；原六类演示仍保留。不包含通用 NURBS 编辑、曲面/CAD/装配/约束全量 JS API。精确数组布局、数量上限和错误入口见 `src/javascript.rs`。
 - JS 输入输出经过数组复制；同步计算预算是原核的工作项，不是毫秒或所有内部分配上限。BVH 构造是有输入上限的原子步骤，大任务宜由宿主放入 Web Worker。
 - NumPy/PyTorch 互操作并非 RCMG 存储端到端零拷贝：`to_numpy` 使用 `PyArray::from_slice`，`from_numpy` 使用 `to_vec`。`supports_zero_copy()` 保留旧名字但如实返回false，不再把numpy feature冒充共享内存。
 - C ABI、Python、NumPy 的编译/运行结果须单列；JavaScript 浏览器通过不能替代这些平台验收。

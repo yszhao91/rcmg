@@ -31,6 +31,13 @@ export function conditionalParameter(experiment,key){
  return /^(constraint-|model-|boolean-exact-)/.test(id)&&controls.some(control=>control.key===key);
 }
 export function inputControls(experiment, input) {
+  if((experiment.entry?.runtime?.case_id||experiment.id)==='planar-boolean-api')return [
+    {...select('operation','布尔操作 / Operation',[0,1,2,3]),optionLabels:{0:'并 Union',1:'交 Intersection',2:'差 A−B',3:'异或 Xor'}},
+    number('columns','每行孔数',1,6,1),number('rows','孔行数',1,4,1),number('hole_width_m','孔宽 m',.1,2.8,.1),
+    number('cutter_width_m','刀具宽 m',.1,4,.1),number('cutter_shift_m','刀具平移 m',-10,10,.1),
+    {...number('tolerance_m','绝对容差 m',1e-12,1e-3,1e-9),advanced:true},
+    {...number('max_work','布尔工作预算',0,10000000,10000),advanced:true},
+    {...number('max_output_bytes','结果数组字节预算',0,16777216,1024),advanced:true}];
   const lengthId=experiment.entry?.runtime?.case_id||experiment.id;
   if(lengthId==='pointcloud-normal')return [number('slope_x','X坡度 m/m / Slope X',-4,4,.1),number('slope_y','Y坡度 m/m / Slope Y',-4,4,.1)];
   if(lengthId==='robot-position-ik')return robotControls();

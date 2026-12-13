@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { createRequire } from 'node:module';
+import './check-planar.mjs';
 
 const api = createRequire(import.meta.url)('./pkg-node/rcmg_ffi.js');
 const array = values => new Float64Array(values);

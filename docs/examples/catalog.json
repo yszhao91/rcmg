@@ -93,7 +93,8 @@
         "web-transform",
         "web-bezier",
         "web-bvh",
-        "web-roots"
+        "web-roots",
+        "web_planar_boolean"
       ],
       "gap": "仅所列入口的有限合同；源码/原生/WASM/网页验收分别记录，不表示该库全部算法已展示。",
       "scope": "代表性公开入口导航，不是逐函数能力认证或完整性声明"
@@ -381,7 +382,8 @@
         "showcase-topo-join-faces",
         "showcase-topo-join-edges",
         "showcase-topo-split-edge",
-        "euler_edit_scaling"
+        "euler_edit_scaling",
+        "web_planar_boolean"
       ],
       "gap": "示例覆盖直边f64平面材料布尔、恒定偏移/描边、孔/自交与原身份归属；变宽/曲面/3D偏移、全部曲面/实体审计和生产性能未完成。",
       "scope": "代表性公开入口导航，不是逐函数能力认证或完整性声明"
@@ -36055,6 +36057,180 @@
       },
       "rust_command": "cargo run --manifest-path Cargo.toml --release -p rcmg-algo --example delaunay_backend_probe -- rotated-line-shuffled 10000 3",
       "navigation_group": "planar"
+    },
+    {
+      "id": "web_planar_boolean",
+      "title": "多孔板布尔：正式f64接口 / Polygon Boolean API",
+      "category": "geometry",
+      "kind": "web_lab",
+      "source": {
+        "root": "rcmg",
+        "path": "docs/.vitepress/components/planar_boolean.mjs"
+      },
+      "source_present": true,
+      "modules": [
+        "rcmg-topo",
+        "rcmg-ffi"
+      ],
+      "support_modules": [
+        "rcmg-geometry",
+        "rcmg-core",
+        "rcmg-mesh"
+      ],
+      "visual_url": "labs.html#planar-boolean-api",
+      "checks": {
+        "rust_compile": {
+          "status": "not_applicable",
+          "scope": "JS宿主，绑定原生检查在回执单列。",
+          "evidence": []
+        },
+        "rust_native": {
+          "status": "not_applicable",
+          "scope": "JS宿主，绑定原生检查在回执单列。",
+          "evidence": []
+        },
+        "wasm_compile": {
+          "status": "passed",
+          "scope": "新的正式API实际Node WASM6组、4预设64生成输入及21项原生绑定测试；浏览器/公网仍未验。",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/release2-planar-ffi-20261213.json"
+            }
+          ]
+        },
+        "wasm_run": {
+          "status": "passed",
+          "scope": "新的正式API实际Node WASM6组、4预设64生成输入及21项原生绑定测试；浏览器/公网仍未验。",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/release2-planar-ffi-20261213.json"
+            }
+          ]
+        },
+        "visual_interaction": {
+          "status": "passed",
+          "scope": "真实Chrome四独立页，数值枚举/孔数、种子重放、视图、复制JS6份、严格TS6份、窄屏；仅本地。",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/release2-planar-ffi-20261213.json"
+            }
+          ]
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "scope": "本节点浏览器与线上验收尚未执行。",
+          "evidence": []
+        }
+      },
+      "description": "24孔板与跨边界刀具，四种布尔各自预设；可调孔数/宽、刀具宽/位移，保完整边来源，正式WASM调用不经showcase ABI。",
+      "units": "m；面积m²；工作项与输出字节分开。",
+      "web_adaptation": "本地真实Node/Chrome通过；公共CI和Pages尚待本节点推送后验证。",
+      "entry_selector": "planar-boolean-api",
+      "presets": [
+        "difference",
+        "union",
+        "intersection",
+        "xor"
+      ],
+      "binding_source": {
+        "root": "rcmg",
+        "path": "crates/rcmg-ffi/src/javascript/planar.rs"
+      },
+      "binding_implementation": {
+        "root": "rcmg",
+        "path": "crates/rcmg-ffi/src/javascript/planar/result.rs"
+      },
+      "javascript_exports": [
+        "polygonBoolean"
+      ],
+      "kernel_sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-topo/src/polygon/overlay.rs"
+        }
+      ],
+      "host_source": {
+        "root": "rcmg",
+        "path": "docs/.vitepress/components/AlgorithmLab.vue"
+      },
+      "navigation_group": "planar",
+      "runtime": {
+        "kind": "ffi",
+        "case_id": "planar-boolean-api",
+        "api": "polygonBoolean",
+        "execution": "sync",
+        "presets": {
+          "difference": {
+            "operation": 2,
+            "columns": 6,
+            "rows": 4,
+            "hole_width_m": 1,
+            "cutter_width_m": 1.4,
+            "cutter_shift_m": 0,
+            "tolerance_m": 1e-09,
+            "max_work": 2000000,
+            "max_output_bytes": 16777216
+          },
+          "union": {
+            "operation": 0,
+            "columns": 6,
+            "rows": 4,
+            "hole_width_m": 1,
+            "cutter_width_m": 1.4,
+            "cutter_shift_m": 0,
+            "tolerance_m": 1e-09,
+            "max_work": 2000000,
+            "max_output_bytes": 16777216
+          },
+          "intersection": {
+            "operation": 1,
+            "columns": 6,
+            "rows": 4,
+            "hole_width_m": 1,
+            "cutter_width_m": 1.4,
+            "cutter_shift_m": 0,
+            "tolerance_m": 1e-09,
+            "max_work": 2000000,
+            "max_output_bytes": 16777216
+          },
+          "xor": {
+            "operation": 3,
+            "columns": 6,
+            "rows": 4,
+            "hole_width_m": 1,
+            "cutter_width_m": 1.4,
+            "cutter_shift_m": 0,
+            "tolerance_m": 1e-09,
+            "max_work": 2000000,
+            "max_output_bytes": 16777216
+          }
+        }
+      },
+      "input_scenarios": [
+        {
+          "id": "difference",
+          "preset": "difference",
+          "goal": "板减刀具，观察孔转开口、区域分裂及原边来源"
+        },
+        {
+          "id": "union",
+          "preset": "union",
+          "goal": "合并板和跨边界刀具，观察被覆盖的孔"
+        },
+        {
+          "id": "intersection",
+          "preset": "intersection",
+          "goal": "保留板与刀具的共同材料"
+        },
+        {
+          "id": "xor",
+          "preset": "xor",
+          "goal": "保留只属于一方的材料及多区域结果"
+        }
+      ]
     }
   ],
   "library_checks": [

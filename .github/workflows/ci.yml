@@ -23,6 +23,7 @@ jobs:
       - name: Validate standalone example catalog
         run: |
           python tools/examples_catalog.py check --layout standalone
+          python tools/test_examples_runtime.py
       - name: Resolve each independent workspace once
         run: |
           cargo generate-lockfile

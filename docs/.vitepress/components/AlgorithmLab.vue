@@ -77,7 +77,8 @@ async function run() {
     if(!active||epoch!==runEpoch)return;
     if(snapshot!==input.value){queued=automatic.value;state.value='pending';status.value='输入已修改，请更新结果 / Input changed';return;}
     if(!visual.value||JSON.stringify(visual.value.input)!==snapshot)previous.value=visual.value;
-    visual.value = { input: value, output: result,frameRevision:framing.value };
+    const presented=props.experiment.present?props.experiment.present(api,value,result):result;
+    visual.value = { input: value, output: presented,frameRevision:framing.value };
     output.value = JSON.stringify({ input: value, output: result, elapsedMs }, null, 2);
     status.value = `原核返回 / Returned · ${elapsedMs.toFixed(3)} ms · 单次调用，不是性能认证 / not a benchmark`;
     submitted.value = snapshot;

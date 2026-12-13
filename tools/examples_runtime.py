@@ -7,12 +7,27 @@ def validate_runtime(data, root):
     source = (root / 'examples/showcase/src/cases/routing.rs').read_text(encoding='utf-8')
     dispatched = set(re.findall(r'^\s*"([a-z0-9-]+)"\s*=>', source, re.M))
     configured = set()
+    ffi_configured = set()
     for entry in data['examples']:
         ids = entry.get('capability_ids', [])
         if len(ids) != len(set(ids)) or not all(isinstance(id, str) and id for id in ids):
             raise ValueError(f"Invalid capability links: {entry['id']}")
         runtime = entry.get('runtime')
         if not runtime:
+            continue
+        if runtime.get('kind') == 'ffi':
+            # 正式出站API与showcase JSON分派分开，不能为增加独立预设页伪装Native case。
+            case = runtime.get('case_id')
+            presets = runtime.get('presets')
+            if (entry['kind'] != 'web_lab' or not isinstance(case, str)
+                    or not re.fullmatch(r'[a-z0-9-]+', case) or case in ffi_configured
+                    or entry.get('entry_selector') != case
+                    or runtime.get('api') not in entry.get('javascript_exports', [])
+                    or runtime.get('execution') != 'sync'
+                    or not isinstance(presets, dict) or not presets
+                    or not all(isinstance(p, dict) for p in presets.values())):
+                raise ValueError(f"Invalid formal FFI runtime: {entry['id']}")
+            ffi_configured.add(case)
             continue
         if runtime.get('kind') != 'showcase' or entry['kind'] != 'web_lab':
             raise ValueError(f"Unknown example runtime: {entry['id']}")

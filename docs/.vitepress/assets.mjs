@@ -32,8 +32,10 @@ export async function resourceFiles(root, packageRoot = null, apiRoot = null) {
     ['demos/pkg/rcmg_ffi_bg.wasm', createHash('sha256').update(wasm).digest('hex')],
     ['demos/pkg/rcmg_ffi.js', createHash('sha256').update(binding).digest('hex')],
   ]);
-  for (const name of ['segmentClosestPair', 'triangulatePolygon', 'transformPoints4', 'sampleBezier3',
-    'queryBvh', 'isolatePolynomialRoots', 'samplePolynomial']) {
+  // 同一目录定义实际页面消费的正式导出，避免新增绑定后仍允许复用旧七接口包。
+  const catalog=JSON.parse(await readFile(new URL('../examples/catalog.json',import.meta.url),'utf8'));
+  const requiredAPIs=new Set(catalog.examples.flatMap(entry=>entry.javascript_exports||[]));
+  for (const name of requiredAPIs) {
     if (!binding.includes(`function ${name}(`) || !wasmExports.has(name)) {
       throw new Error(`资源阶段的 JS/WASM 缺少 ${name}；不可使用旧包`);
     }

@@ -55,7 +55,13 @@ fn internal_dependencies_follow_registered_layer_direction() {
 
 #[test]
 fn ffi_geometry_consumption_does_not_open_gpu_dependencies() {
-    for dependency in ["rcmg-geometry", "rcmg-mesh", "rcmg-curve", "rcmg-spatial"] {
+    for dependency in [
+        "rcmg-geometry",
+        "rcmg-mesh",
+        "rcmg-curve",
+        "rcmg-spatial",
+        "rcmg-topo",
+    ] {
         assert!(dependency_allowed("rcmg-ffi", dependency), "{dependency}");
         assert!(!dependency_allowed("rcmg-gpu", dependency), "{dependency}");
     }

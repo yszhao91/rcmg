@@ -18,6 +18,12 @@ export async function randomInput(id, seed, template, preserveScenario=false) {
   const integer = (low, high) => Math.floor(real(low, high + 1));
   const vector = (count, low, high) => Array.from({ length: count }, () => Math.round(real(low, high) * 1000) / 1000);
   const value = structuredClone(template), xyz = () => vector(3, -5, 5);
+  if(id==='planar-boolean-api'){
+    value.columns=integer(1,6);value.rows=integer(1,4);value.hole_width_m=real(.25,2.5);
+    value.cutter_width_m=real(.3,3.5);value.cutter_shift_m=real(-5,5);
+    if(!preserveScenario)value.operation=integer(0,3);
+    return value;
+  }
   const curve=randomCurveInput(id,value,{real,integer,preserveScenario});if(curve)return curve;
   if(id==='robot-position-ik'){
     // 作者输入只整体缩放；保留所选奇异初值/外部超界关系，不在JS复制IK。

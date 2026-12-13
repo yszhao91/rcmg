@@ -5,6 +5,9 @@ import {normalGuide} from './normal_guide.mjs';
 import {constraintObservations} from './constraint_guides.mjs';
 const guide = (question, observe, experiment) => ({ question, observe, experiment });
 const specific = {
+  'planar-boolean-api':guide('刀具跨越孔和外边界，材料怎样分裂？ / Holes and crossing cutters',
+    '绿色是正式WASM返回的材料；孔可能变成开口，差集可分成5块。切换输入步骤查看蓝色24孔板与橙色刀具。 / Green is the actual material result.',
+    '改孔数、孔宽、刀具宽和位移；分别看并、交、差、异或。来源索引只属于本次输入；JS/TS调用需本次生成的0.2开发包，已发布npm0.1.0没有polygonBoolean。'),
   'robot-position-ik':robotGuide,
   'pointcloud-normal':normalGuide,
   ...curveGuides,

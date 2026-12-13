@@ -26,6 +26,7 @@ import {checkBoolean} from './browser_boolean.mjs';
 import {checkHousing} from './browser_housing.mjs';
 import {checkRobotIK} from './browser_robot_ik.mjs';
 import {checkNormal} from './browser_normal.mjs';
+import {checkPlanarAPI} from './browser_planar_api.mjs';
 import {checkPolylineFillet} from './browser_fillet.mjs';
 import {checkInterface} from './browser_interface.mjs';
 import {checkIndependent} from './browser_independent.mjs';
@@ -156,7 +157,8 @@ async function returned(lab) { await page.waitForFunction(id =>
   await page.waitForFunction(id=>['ready','error'].includes(document.querySelector(`[data-lab="${id}"] .rcmg-visual`)?.dataset.previewState),await lab.getAttribute('data-lab'));
   assert.equal(await lab.locator('.rcmg-visual').getAttribute('data-preview-state'),'ready',(await lab.getByRole('alert').allTextContents()).join('; ')); }
 try {
-  if(args.checks==='random-inputs'){await checkRandomInputs({page,url,run,returned,pixels,output,catalog,directory});}
+  if(args.checks==='planar-api'){await checkPlanarAPI({page,url,run,returned,pixels,output,directory});}
+  else if(args.checks==='random-inputs'){await checkRandomInputs({page,url,run,returned,pixels,output,catalog,directory});}
   else if(args.checks==='measurements'){await checkMeasurements({page,url,run,returned,pixels,output,catalog,requestClient:assetClient});}
   else if(args.checks==='native-domain'){await checkNativeDomain({page,url,run,returned,pixels,output,catalog,requestClient:assetClient});}
   else if(args.checks==='self-query'){await checkSelfQuery({page,url,run,returned,pixels,output,catalog,requestClient:assetClient});}

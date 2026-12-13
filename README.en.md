@@ -10,6 +10,9 @@ RCMG is a reusable Rust mathematics and geometry kernel, combining **data struct
 
 > **RCMG 0.1.0 delivery scope.** All 29 Rust packages are published on [crates.io](https://crates.io/crates/rcmg/0.1.0); actual registry archives match their uploaded originals and selected consumer lock checksums. Registry-only native/full+fft/WASM consumers and the registry-built seven-API WASM runtime passed. The non-preview [npm package `@xort/rcmg@0.1.0`](https://www.npmjs.com/package/@xort/rcmg) passed installation, identical-artifact and JS/TS checks. Its seven explicit APIs do not cover the entire Rust library. Version tags and GitHub Releases are verified separately; this initial version does not certify every algorithm family as production-ready.
 
+> **0.2 in development:** source adds the formal f64 `polygonBoolean` binding, preserving holes, components and all edge sources, with four focused editable demos. It is not in published npm/crates.io0.1.0. See [binding, ownership and budget contracts](docs/WEB_AND_RUST_USAGE.md). DT/Voronoi and the remaining0.2 release gates are still open.
+
+
 ## See the algorithms
 
 Use the categorized sidebar on the documentation homepage. Individual algorithms and input scenarios have direct links, rather than being hidden inside one large scene.

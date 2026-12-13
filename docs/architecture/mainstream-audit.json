@@ -16,7 +16,7 @@
       "base_release": "0.1.0",
       "base_public_commit": "2b3b8d5ba939803cd3ae93b0b63a6a4ab182ff6b",
       "counting": "Six work packages, not six algorithms or a maturity percentage",
-      "execution": "Single primary agent. R2-01 contract/baseline accepted on2026-12-13; no new DT/Voronoi production implementation claimed. Continue R2-02 then R2-03 and focused demos/bindings.",
+      "execution": "Single primary agent. R2-01 design/baseline and bounded R2-02 existing-material consolidation accepted; R2-03 ordinary DT is next. Formal Boolean API delivered locally with matching demo, source/public deployment pending; no DT/Voronoi implementation claimed.",
       "packages": [
         {
           "id": "R2-01",
@@ -47,7 +47,9 @@
           "completion_depends_on": [
             "R2-01"
           ],
-          "status": "in_progress"
+          "status": "completed",
+          "evidence": "../examples/evidence/release2-planar-ffi-20261213.json",
+          "completion_scope": "Existing G09/G10/T01 preservation and bounded consolidation:32 polygon integration,8 CDT,9 curve-offset, complex controls/provenance and native/WASM regression. Not arbitrary-precision CAD, all offset variants or full release acceptance."
         },
         {
           "id": "R2-03",
@@ -59,7 +61,7 @@
             "R2-01",
             "R2-02"
           ],
-          "status": "planned"
+          "status": "in_progress"
         },
         {
           "id": "R2-04",
@@ -87,7 +89,7 @@
             "R2-03",
             "R2-04"
           ],
-          "status": "planned"
+          "status": "in_progress"
         },
         {
           "id": "R2-06",
@@ -111,9 +113,9 @@
         "complex_2d": "finite_online_verified_f4d43ce2",
         "complex_3d": "finite_online_verified_f4d43ce2",
         "new_DT_Voronoi": "not_implemented",
-        "current_catalog_entries": 192,
-        "current_web_entries": 177,
-        "current_routes": 648,
+        "current_catalog_entries": 193,
+        "current_web_entries": 178,
+        "current_routes": 654,
         "current_receipt": "../examples/evidence/release2-housing-20261213.json",
         "initial_source_entries_not_reexecuted": 14,
         "current_non_web_executed": 15,
@@ -121,7 +123,8 @@
         "native_audit_receipt": "../examples/evidence/release2-demo-audit-20261213.json",
         "current_online_receipt": "../examples/evidence/release2-housing-20261213.json"
       },
-      "backend_baseline_receipt": "../examples/evidence/release2-delaunay-pilot-20261213.json"
+      "backend_baseline_receipt": "../examples/evidence/release2-delaunay-pilot-20261213.json",
+      "formal_planar_boolean_receipt": "../examples/evidence/release2-planar-ffi-20261213.json"
     }
   },
   "source_snapshot": "原108项审计基线为Xor97a8506；G09/G10按后续真实源码/节点原件更新，不反写历史基线计数。",

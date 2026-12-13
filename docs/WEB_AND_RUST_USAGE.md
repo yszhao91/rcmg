@@ -101,3 +101,53 @@ cargo build --manifest-path rcmg/Cargo.toml -p rcmg-ffi --features javascript --
 再以匹配依赖的 `wasm-bindgen 0.2.118` 生成 `--target web` 与 `--target nodejs` 包，执行 Web 示例 README 的 Node/浏览器核对。Native 单测、WASM 编译、Node 执行、浏览器执行、导出仓库 Git 消费必须分项记录。上述是验证命令，不是已通过的声明。
 
 参考：Rust 官方 [wasm32-unknown-unknown 平台说明](https://doc.rust-lang.org/rustc/platform-support/wasm32-unknown-unknown.html) 明确 std 文件/线程限制；wasm-bindgen 官方 [无打包器的 Web 模块加载](https://wasm-bindgen.github.io/wasm-bindgen/examples/without-a-bundler.html) 定义 `--target web` 的异步初始化方式。本轮依赖版本以锁定的 0.2.118 为准。
+
+
+## 0.2开发接口：平面材料布尔 / Development API
+
+**0.2尚未发行。npm0.1.0提供原七个显式JS函数；Rust/crates.io发布版仍为0.1.0。** 当前源码新增`polygonBoolean`，
+使用与本次源码匹配的生成包；不能给已安装的npm0.1.0直接调用。Rust使用原Topo规范类型/API，
+此绑定只转换数据，不增加另一套布尔核。演示在分类侧栏的“平面区域与网格生成”中，四操作各有独立页。
+
+```ts
+import init, * as rcmg from './pkg/rcmg_ffi.js';
+await init();
+const options = new rcmg.PlanarBooleanOptions(1e-9); // m
+options.operation = rcmg.PlanarBooleanOperation.Difference; // A−B
+try {
+  const result = rcmg.polygonBoolean(
+    new Float64Array([0,0, 2,0, 2,2, 0,2]), new Uint32Array([4]),
+    new Float64Array([1,1, 3,1, 3,3, 1,3]), new Uint32Array([4]), options);
+  try {
+    const xy = result.coordinates; // getter copies; remains valid after result.free()
+    console.log(xy, result.regionEnds, result.ringEnds, result.sourceEdges);
+  } finally { result.free(); }
+} finally { options.free(); }
+```
+
+输入为原生f64米制平铺XY，每环用累计顶点数分界，不重复首点；空输入合法，非空环至少三点。
+`subject_fill/clip_fill`使用`PlanarFillRule`四种规则；不会自动翻转或重写作者输入。
+计数选项要求`0..=u32::MAX`有限整数，负数、小数、非有限和超界直接拒绝，不经u32 ABI回绕。
+`max_work`是Topo工作项，`max_intermediate_records`是每中间表记录上限；它们不是毫秒或内存上界。
+`max_output_bytes`单独约束六个输出TypedArray总字节，不包括输入传输、内核暂存及getter副本。
+
+| 结果 | 布局与单位 |
+|---|---|
+| `coordinates` / `ringEnds` | f64 XY(m)；每环累计顶点数 |
+| `regionEnds` | 每区域累计环数；外环CCW，随后孔环CW |
+| `edgeSourceEnds` | 每条输出有向边的累计来源数；边顺序与平铺顶点一致 |
+| `sourceEdges` | 每来源`[operand0=A/1=B, contour, edge]`；保留共边全部来源，不只取首项 |
+| `sourceParameters` | 每来源`[start,end]`原边参数；反向来源可递减 |
+| `estimatedAreaM2` / `workUnits` / `outputBytes` | 原核面积估计m²、布尔工作项、输出数组字节；显示三角化另计 |
+
+这些序号只属于本次输入快照，不是跨编辑永久ID。getter均返回独立副本；结果对象释放后副本有效，
+对象自身再访问会拒绝。布局/选项/预算/数值失败抛出异常，不返回半份或空成功；合法空结果仍正常返回。
+同步调用适合有界输入；大计算放Worker。此节点不宣称已具备正式异步/可取消Worker接口。
+
+**English.** The source-only0.2 development binding calls the existing Topo owner. Published npm0.1.0
+still has seven functions. Use matching generated JS/WASM/types. Coordinates are f64 metres;
+rings and regions use cumulative ends. Every directed output edge preserves all operand/contour/edge
+sources and native parameters. TypedArray getters copy: snapshots survive `free()`, the freed object
+does not. Counts must be finite unsigned32-bit integers; invalid counts never wrap/truncate.
+Kernel work, intermediate records and packed output bytes are separate budgets, not realtime or
+whole-process memory guarantees. Empty material is a valid success; rejected inputs throw.
