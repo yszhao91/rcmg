@@ -4,11 +4,106 @@
   "scope": "主流能力合同反向审查，不是每一公开函数等价性或全行业穷尽证明",
   "implementation_phase": "审计/11组合同基线保留；G09/G10按本文件后续有限实现和验收更新，不把实现存在当生产/性能成熟。",
   "execution_policy": {
-    "current": "首个Release收口：初始五类P0、分类侧栏、采样、复杂布尔、圆角与采样曲线offset有限公开签收；中英文接入更新，正式Release未完成",
+    "current": "0.1.0原限定八门已发行结项；0.2.0处于二维区域/普通DT/Voronoi/正式绑定与示例规划阶段，尚未实施。能力状态仍逐条保留，不因发布或规划升级。",
     "delivery": "每节点分别记录Owner、规范数据、真实消费者、独立oracle、native/WASM、复杂输入/预设/随机种子、复制代码及性能；Git/CI/Pages/注册包分开签收",
     "p0": "产品非预期错误优先；相关P0优先修复，不把无关P0全量清理作为高收益功能的前置",
     "reuse": "优先直接吸收成熟开源实现：固定源码/版本，保规范原类型与唯一Owner，来源许可、退化域、性能差分和同源demo同节点验证。",
-    "next_node": "Seal original planar pair checked API/Topo/CAD consumers and two focused demos, then original self/implicit-line API residue and original performance/SDK/registry gates. No new algorithm families or early Release."
+    "next_node": "Plan only: R2-01 defines baseline, ownership/binding boundaries, canonical contracts, candidate disposition and benchmark thresholds. No missing algorithms implemented by this planning node.",
+    "release_0_2": {
+      "version": "0.2.0",
+      "status": "planned_not_implemented",
+      "scope_document": "../releases/0.2.0.md",
+      "base_release": "0.1.0",
+      "base_public_commit": "2b3b8d5ba939803cd3ae93b0b63a6a4ab182ff6b",
+      "counting": "Six work packages, not six algorithms or a maturity percentage",
+      "execution": "Single primary agent; algorithm and focused demo delivered together; no new implementation authorized by planning alone",
+      "packages": [
+        {
+          "id": "R2-01",
+          "audit_ids": [
+            "N02",
+            "D05",
+            "G13",
+            "G09",
+            "G10",
+            "T01",
+            "T02",
+            "T03"
+          ],
+          "goal": "Baseline, contracts, candidate inventory, binding boundary and measured budgets",
+          "completion_depends_on": [],
+          "status": "planned"
+        },
+        {
+          "id": "R2-02",
+          "audit_ids": [
+            "G09",
+            "G10",
+            "T01"
+          ],
+          "goal": "Existing planar material kernel correctness/performance consolidation",
+          "completion_depends_on": [
+            "R2-01"
+          ],
+          "status": "planned"
+        },
+        {
+          "id": "R2-03",
+          "audit_ids": [
+            "T02"
+          ],
+          "goal": "Ordinary2D DT, identity, degeneracy, adjacency and edits",
+          "completion_depends_on": [
+            "R2-01",
+            "R2-02"
+          ],
+          "status": "planned"
+        },
+        {
+          "id": "R2-04",
+          "audit_ids": [
+            "T03"
+          ],
+          "goal": "Same-revision Voronoi dual and finite-domain clipping",
+          "completion_depends_on": [
+            "R2-02",
+            "R2-03"
+          ],
+          "status": "planned"
+        },
+        {
+          "id": "R2-05",
+          "audit_ids": [
+            "G09",
+            "G10",
+            "T02",
+            "T03"
+          ],
+          "goal": "Formal Rust/JS/TS consumers; integration starts with each algorithm, not after package4",
+          "completion_depends_on": [
+            "R2-02",
+            "R2-03",
+            "R2-04"
+          ],
+          "status": "planned"
+        },
+        {
+          "id": "R2-06",
+          "audit_ids": [
+            "G09",
+            "G10",
+            "T01",
+            "T02",
+            "T03"
+          ],
+          "goal": "Joint demos, host consumers, tail performance and actual release acceptance",
+          "completion_depends_on": [
+            "R2-05"
+          ],
+          "status": "planned"
+        }
+      ]
+    }
   },
   "source_snapshot": "原108项审计基线为Xor97a8506；G09/G10按后续真实源码/节点原件更新，不反写历史基线计数。",
   "source_file_search_count": 11697,

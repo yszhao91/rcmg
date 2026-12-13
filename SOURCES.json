@@ -1,7 +1,7 @@
 {
   "source_state": "committed",
-  "source_commit": "9714116c9101f6e9fd7e68636c7b1bb8e60c16d4",
-  "base_commit": "9714116c9101f6e9fd7e68636c7b1bb8e60c16d4",
+  "source_commit": "ecfa2cc1568f888629528a41a778bfd591980ae8",
+  "base_commit": "ecfa2cc1568f888629528a41a778bfd591980ae8",
   "recipe": {
     "inputs": [
       {
@@ -407,7 +407,7 @@
     "rcmg-topo",
     "rcmg-traits"
   ],
-  "files": 3457,
+  "files": 3458,
   "resources": [
     {
       "source": "rcmg/crates/rcmg-algo/tests/boolean_material_contract.rs",
@@ -1741,8 +1741,8 @@
     {
       "source": "rcmg/ARCHITECTURE.md",
       "path": "ARCHITECTURE.md",
-      "source_sha256": "26ffe67ec54fc3d4f3c563d798484e098531bea71836412c5be13001ffcbd29a",
-      "sha256": "26ffe67ec54fc3d4f3c563d798484e098531bea71836412c5be13001ffcbd29a",
+      "source_sha256": "3f9733368b567812b7b40d8f56b2944f441cd7532ba9bcf8efa42fc9dfd3d8ce",
+      "sha256": "3f9733368b567812b7b40d8f56b2944f441cd7532ba9bcf8efa42fc9dfd3d8ce",
       "transformed": false
     },
     {
@@ -23203,15 +23203,15 @@
     {
       "source": "rcmg/docs/architecture/mainstream-audit.json",
       "path": "docs/architecture/mainstream-audit.json",
-      "source_sha256": "dd555834339a394c98142a00d6c2064964db320f1f3b08884fb6562f01bfed7e",
-      "sha256": "dd555834339a394c98142a00d6c2064964db320f1f3b08884fb6562f01bfed7e",
+      "source_sha256": "ae12d24a04228ba84769ffcc3fd6f2ac139c572c4cdb2426f910424a5fcd3269",
+      "sha256": "ae12d24a04228ba84769ffcc3fd6f2ac139c572c4cdb2426f910424a5fcd3269",
       "transformed": false
     },
     {
       "source": "rcmg/docs/architecture/mainstream-audit.md",
       "path": "docs/architecture/mainstream-audit.md",
-      "source_sha256": "09a04306488bbf03d767cd0891ab88870b76c24090674f74a034a8dcc69ef5a6",
-      "sha256": "09a04306488bbf03d767cd0891ab88870b76c24090674f74a034a8dcc69ef5a6",
+      "source_sha256": "b1c3f241bf6995ab84ec64a4eed00472b765cf88e1c294ee05bd84bf9bb8c219",
+      "sha256": "b1c3f241bf6995ab84ec64a4eed00472b765cf88e1c294ee05bd84bf9bb8c219",
       "transformed": false
     },
     {
@@ -23742,8 +23742,15 @@
     {
       "source": "rcmg/docs/README.md",
       "path": "docs/README.md",
-      "source_sha256": "4a26a489829631bfd22095dbd967063dcefa041f7d5026f08beb2f320906592a",
-      "sha256": "4a26a489829631bfd22095dbd967063dcefa041f7d5026f08beb2f320906592a",
+      "source_sha256": "a639d9913c7d75cb4237a87c8a27c2bf2a3d8216cf24c12f7347e86f1bc38358",
+      "sha256": "a639d9913c7d75cb4237a87c8a27c2bf2a3d8216cf24c12f7347e86f1bc38358",
+      "transformed": false
+    },
+    {
+      "source": "rcmg/docs/releases/0.2.0.md",
+      "path": "docs/releases/0.2.0.md",
+      "source_sha256": "ec8f40c27e9387bdba6f385bbcb7c390742d52a5fcbe1f437585baaf97c3e771",
+      "sha256": "ec8f40c27e9387bdba6f385bbcb7c390742d52a5fcbe1f437585baaf97c3e771",
       "transformed": false
     },
     {

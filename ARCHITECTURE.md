@@ -1,5 +1,7 @@
 # RCMG 模块化与能力所有权规范
 
+当前版本规划：[0.2.0二维区域、剖分与对偶](docs/releases/0.2.0.md)，仅规划；机器队列位于原审计JSON的`execution_policy.release_0_2`。0.1.0发行事实和算法逐项状态分别维护。
+
 ## 首个可靠Release执行范围（2026-12-10）
 
 用户授权按成熟度建议顺序完成首个Release。沿本规范、主流审计JSON和示例catalog执行，
