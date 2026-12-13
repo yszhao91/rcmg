@@ -1,7 +1,7 @@
 {
   "source_state": "committed",
-  "source_commit": "d568cb3bc470ac4aa0755ef7e6748bd6dfb1d436",
-  "base_commit": "d568cb3bc470ac4aa0755ef7e6748bd6dfb1d436",
+  "source_commit": "9352033d0fe35917fe9849d8d34c69e089be5c74",
+  "base_commit": "9352033d0fe35917fe9849d8d34c69e089be5c74",
   "recipe": {
     "inputs": [
       {
@@ -23560,8 +23560,8 @@
     {
       "source": "rcmg/docs/examples/evidence/release2-housing-20261213.json",
       "path": "docs/examples/evidence/release2-housing-20261213.json",
-      "source_sha256": "8955085e62d7964ae5f8269394e269e53933b1746f3142fa41baf2b77b45cf6b",
-      "sha256": "8955085e62d7964ae5f8269394e269e53933b1746f3142fa41baf2b77b45cf6b",
+      "source_sha256": "ee3e38a67f9500ddfce25dcc7f041fbcde0166cb7a5a0d0b2b43cfba35946ed3",
+      "sha256": "ee3e38a67f9500ddfce25dcc7f041fbcde0166cb7a5a0d0b2b43cfba35946ed3",
       "transformed": false
     },
     {
@@ -23847,8 +23847,8 @@
     {
       "source": "rcmg/docs/releases/0.2.0.md",
       "path": "docs/releases/0.2.0.md",
-      "source_sha256": "733814aab70e19c53463d74c3c338ac586765cdf15cdacffa69e5c7c162ac6fa",
-      "sha256": "733814aab70e19c53463d74c3c338ac586765cdf15cdacffa69e5c7c162ac6fa",
+      "source_sha256": "6034015b79b60bedd08feb4104001bc332f3e5ba0710dd0c54f17479cfde3516",
+      "sha256": "6034015b79b60bedd08feb4104001bc332f3e5ba0710dd0c54f17479cfde3516",
       "transformed": false
     },
     {
@@ -23966,8 +23966,8 @@
     {
       "source": "rcmg/examples/showcase/check-random.mjs",
       "path": "examples/showcase/check-random.mjs",
-      "source_sha256": "9bd71dacce9df8019c3651c96a5751459208d1369889fe397520806d3395efb4",
-      "sha256": "9bd71dacce9df8019c3651c96a5751459208d1369889fe397520806d3395efb4",
+      "source_sha256": "3c33f60666ca8df6ebf3264fc6e7ee24f659bfb209372a317808816cfd5d19ae",
+      "sha256": "3c33f60666ca8df6ebf3264fc6e7ee24f659bfb209372a317808816cfd5d19ae",
       "transformed": false
     },
     {

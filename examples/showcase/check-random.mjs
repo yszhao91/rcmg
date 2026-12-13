@@ -46,6 +46,8 @@ await api.default({ module_or_path: await readFile(resolve(pkg, 'rcmg_showcase_b
 const catalog = JSON.parse(await readFile(resolve(here, '../../docs/examples/catalog.json'), 'utf8'));
 const records = [], seeds = [0,1,2,7,42,137,65535,4294967295];
 const report = { status: 'running', selection:args.case||'all', seeds, records, limitations: ['Bounded debug input domain, not fuzzing or full numerical certification'] };
+// 正常回执只留有限摘要；首错保留两端原输出，不能仅凭三角索引差异猜测结果。
+let current;
 try {
   for (const entry of selectCases(catalog.examples.filter(entry => entry.kind === 'web_lab'),args.case)) {
     const booleanCase=['boolean-copy-array','boolean-precision'].includes(entry.runtime?.case_id);
@@ -58,11 +60,13 @@ try {
     for(const [preset,template] of (allVariants?templates:templates.slice(0,1)))
     for (const seed of (booleanCase?[...seeds,3]:seeds)) {
       const id = entry.runtime.case_id, input = await randomInput(id, seed, template);
+      current={id,preset,seed,input};
       assert.deepEqual(input, await randomInput(id, seed, template), `${id}: seed replay`);
       const record = { id: entry.id, preset, seed, input }; records.push(record);
       const native = spawnSync(resolve(args.native), [id, JSON.stringify(input)], { encoding: 'utf8',maxBuffer:16*1024*1024,timeout:60000 });
       assert.equal(native.status, 0, `${id}/${seed}: ${native.stderr||String(native.error||'')}`);
       const actual = JSON.parse(api.runExample(id, JSON.stringify(input))), expected = JSON.parse(native.stdout);
+      current={id,preset,seed,input,native_output:expected,wasm_output:actual};
       if(['linear-domains','curve-linear-query'].includes(id))assertLinearQuery(actual,input);
       if(id==='planar-self-query')assertPlanarSelfQuery(actual,input);
       if(['planar-line-query','planar-bezier-query'].includes(id))assertPlanarQuery(actual,input);
@@ -107,6 +111,6 @@ try {
     assert.ok(outputs.size > 1, `${entry.id}: random input must vary`);
   }
   report.status = 'passed';
-} catch (error) { report.status = 'failed'; report.error = String(error.stack || error); process.exitCode = 1; }
+} catch (error) { report.status = 'failed'; report.error = String(error.stack || error); report.current=current; process.exitCode = 1; }
 await writeFile(resolve(args.report), JSON.stringify(report,null,2)+'\n','utf8');
 console.log(JSON.stringify({status:report.status,cases:new Set(records.map(record=>record.id)).size,inputs:records.length,error:report.error}));

@@ -1,5 +1,5 @@
 {
-  "status": "local_periodic_repair_verified_ci_and_online_pending",
+  "status": "periodic_presets_fixed_random_display_difference_under_investigation",
   "scope": "Actual CAD/Topo Boolean owner plus native and WASM consumer; f32 BRep, f64 approximate mass. No second JS Boolean kernel; no0.2 registry publishing.",
   "new_demo": {
     "entry": "showcase-boolean-housing",
@@ -137,5 +137,25 @@
       "demos/showcase/rcmg_showcase.js": "22e66436c69b26e1d5bd5b5c21586733adeeb84f624cd28236a947798540b129",
       "demos/showcase/rcmg_showcase_bg.wasm": "252ba05168814a2503c52c5e2c3f883a8d2a11c3b30eb51c7f83db041775bcdf"
     }
+  },
+  "periodic_repair_ci": {
+    "status": "periodic_presets_fixed_random_display_difference_under_investigation",
+    "source_public": "056d8f716d0d13f11b60b3eb1f81f7868484a782",
+    "pages_ci": 49077495142,
+    "artifact": 16661330830,
+    "native_wasm_presets": {
+      "cases": 170,
+      "presets": 502,
+      "status": "passed"
+    },
+    "random_failure": {
+      "case": "boolean-housing",
+      "seed": 2,
+      "path": "frames/3/scene/triangles/3/0/0",
+      "native": 1.8386152982711792,
+      "wasm": 3.03182053565979,
+      "status": "unclassified: original mesh outputs required"
+    },
+    "policy": "No approximate integer comparison, no skipped triangle checks, no changed algorithm or tolerance. First failing comparison now retains both original outputs. Robot candidate excluded."
   }
 }
