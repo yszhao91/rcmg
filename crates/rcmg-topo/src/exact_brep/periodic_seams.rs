@@ -3,6 +3,8 @@ use super::edge_uses::edge_uses;
 use super::{BRepPCurve, BRepTopology, CurveGeometry, ParametricCurve2D, SurfaceGeometry};
 use alloc::{collections::BTreeMap, vec, vec::Vec};
 use rcmg_scalar::Expansion64;
+#[cfg(feature = "std")]
+mod diagnostics;
 mod phased_ring;
 
 impl BRepTopology {
@@ -76,6 +78,10 @@ impl BRepTopology {
             result[index] = translated_lines(first, second, period, || {
                 phased_ring::certifies(self, &curves, first, second, period)
             });
+            #[cfg(feature = "std")]
+            if !result[index] {
+                diagnostics::rejected(self, first, second, period);
+            }
         }
         result
     }

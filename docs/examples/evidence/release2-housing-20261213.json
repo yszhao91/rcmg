@@ -1,5 +1,5 @@
 {
-  "status": "local_verified_ci_and_online_pending_release2_open",
+  "status": "local_verified_ci_periodic_classification_failed",
   "scope": "Actual CAD/Topo Boolean owner plus native and WASM consumer; f32 BRep, f64 approximate mass. No second JS Boolean kernel; no0.2 registry publishing.",
   "new_demo": {
     "entry": "showcase-boolean-housing",
@@ -95,5 +95,23 @@
     "demos/pkg/rcmg_ffi_bg.wasm": "216212fc2119d8a992f6c0ab5372c1ac67d44ef50c12c0fffd632f7d253ba950",
     "demos/showcase/rcmg_showcase.js": "22e66436c69b26e1d5bd5b5c21586733adeeb84f624cd28236a947798540b129",
     "demos/showcase/rcmg_showcase_bg.wasm": "99caf91740ef3699068a6f7bd9e6dc198472fc507f56146b7422c3936ee2b995"
+  },
+  "ci_failure": {
+    "public_source": "c7cdcb371d6e2e78b719fcd98fa3a7b8e1083419",
+    "failed_run": 49073049180,
+    "input": {
+      "scale": 0.5,
+      "wall_m": 0.15,
+      "radius_m": 0.08,
+      "rows": 3,
+      "columns": 3,
+      "side_ports": true,
+      "finish": "none",
+      "geometric_tolerance_m": 1e-06
+    },
+    "native_seams": 10,
+    "wasm_seams": 11,
+    "same_reported_seam_endpoints": true,
+    "algorithm_fixed": false
   }
 }

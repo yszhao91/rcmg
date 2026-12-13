@@ -31,6 +31,7 @@ import {assertAdaptive} from './adaptive-oracle.mjs';
 // 原生与 WASM 执行同一目录中的每份预设；独立数值 oracle 在 Rust contracts 中。
 import { readFile, writeFile } from 'node:fs/promises';
 import { spawnSync } from 'node:child_process';
+import {isDeepStrictEqual} from 'node:util';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import assert from 'node:assert/strict';
@@ -115,6 +116,15 @@ for (const entry of selectCases(catalog.examples.filter(entry => entry.runtime?.
   }
 }
 }catch(error){
+ // 原回执保持不动；同一原始输入额外请求Owner的受限诊断，便于核查仅在CI平台出现的差异。
+ if(currentCase?.native_output&&currentCase?.wasm_output){
+  const entry=catalog.examples.find(e=>e.id===currentCase.id);
+  const replay=spawnSync(resolve(args.native),[entry.runtime.case_id,JSON.stringify(currentCase.input)],{
+   encoding:'utf8',maxBuffer:16*1024*1024,timeout:60000,env:{...process.env,RCMG_TRACE_PERIODIC_SEAM:'1'}});
+  currentCase.diagnostic_replay={status:replay.status,error:String(replay.error||''),stderr:replay.stderr};
+  try {currentCase.diagnostic_replay.result_matches_original=replay.status===0&&isDeepStrictEqual(JSON.parse(replay.stdout),currentCase.native_output);}
+  catch(diagnosticError){currentCase.diagnostic_replay.result_matches_original=false;currentCase.diagnostic_replay.parse_error=String(diagnosticError);}
+ }
  await writeFile(resolve(args.report),JSON.stringify({status:'failed',current:currentCase,completed:records.length,error:String(error.stack||error)},null,2)+'\n','utf8');
  throw error;
 }

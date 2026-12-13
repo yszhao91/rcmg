@@ -28538,9 +28538,14 @@
           "scope": "本轮真实复合壳体及独立体积/拓扑oracle；原生/WASM、Chrome参数/种子/停止/JS/严格浏览器TS。不是任意工业模型、正式npm API或生产性能认证。"
         },
         "pages_online": {
-          "status": "not_verified",
-          "evidence": [],
-          "scope": "新复合壳体消费者，各阶段独立验收；不继承旧案例或原生测试来代替网页。"
+          "status": "blocked",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/release2-housing-20261213.json"
+            }
+          ],
+          "scope": "本机通过；Linux原生/WASM薄壁九孔的参数接缝分类10/11不一致，CI部署被阻止，未放宽比较。"
         }
       },
       "description": "先切内腔、底孔和贯穿侧壁，再对真实复合实体求交/差/并。每步读取上一结果，不用网格假切割。",

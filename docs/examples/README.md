@@ -27,7 +27,7 @@
 | WASM 编译 | 176 | 11 | 0 | 0 | 3 |
 | WASM 实际运行 | 176 | 11 | 0 | 0 | 3 |
 | 可视化交互 | 175 | 12 | 0 | 0 | 3 |
-| 线上 | 145 | 44 | 0 | 0 | 1 |
+| 线上 | 145 | 43 | 0 | 1 | 1 |
 
 ## 共享构建与验收边界
 
@@ -247,7 +247,7 @@
 | `showcase-hammersley-2d` · Hammersley：总点数改变分布 | `web_lab` | rcmg-stats | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
 | `showcase-hammersley-hemisphere` · Hammersley：立体角均匀半球 | `web_lab` | rcmg-stats | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
 | `showcase-boolean-copy-array` · 复制阵列：逐孔布尔与闭合曲面 | `web_lab` | rcmg-cad | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
-| `showcase-boolean-housing` · 三维布尔：多孔壳体再求交、差、并 | `web_lab` | rcmg-cad | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
+| `showcase-boolean-housing` · 三维布尔：多孔壳体再求交、差、并 | `web_lab` | rcmg-cad | 通过 / 通过 / 通过 / 通过 / 通过 / 阻碍 |
 | `showcase-boolean-precision` · 三维布尔：薄交体与存储精度 | `web_lab` | rcmg-cad | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
 | `showcase-polyline-fillet` · 开放折线圆角：真实圆弧与点预算 | `web_lab` | rcmg-curve | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
 | `showcase-curve-offset-planar` · 平面曲线偏移：采样与终止 | `web_lab` | rcmg-curve | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
