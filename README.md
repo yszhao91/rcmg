@@ -8,10 +8,8 @@ RCMG 是以 Rust 实现的通用数学与几何内核：同时提供**数据结�
 
 **快速接入：** [Rust / Cargo](#rust-快速接入) · [npm / Node / 浏览器 TypeScript](#npm)
 
-> **RCMG 0.1.0 的交付范围。** 29个Rust包已发布至[crates.io](https://crates.io/crates/rcmg/0.1.0)，官方实际归档与上传原件、消费者锁校验和一致；纯注册站原生/full+fft/WASM消费者及由注册包构建的七接口WASM运行通过。[npm正式包 `@xort/rcmg@0.1.0`](https://www.npmjs.com/package/@xort/rcmg)已通过实际安装、同制品与JS/TS核验，仅提供七个显式接口，不等同全Rust库绑定。版本Tag和GitHub Release另行核验；首发不代表全部算法族已达生产成熟。
-
-> **0.2开发中：** 正式f64材料布尔、偏移/笔划、普通二维DT和同源Voronoi凹/孔域裁剪已接入源码与独立参数化演示；DT/对偶图保原u64身份、重复点来源、邻接和原子编辑，已通过公开CI与线上交互验证。完整npm候选另经真实tgz安装、JS/严格TS、Vite及Worker消费验证。[接口、所有权与预算合同](docs/WEB_AND_RUST_USAGE.md)。npm/crates.io正式版仍为0.1.0；产品适配、尾部性能与最终发行门未关闭，0.2未发行。
-
+> **RCMG 0.2.0 发行候选。** 本版提供正式f64材料布尔、偏移/笔划、普通二维Delaunay及同源Voronoi凹/孔域裁剪。Rust与npm/TypeScript调用同一Owner，保原u64身份、重复点来源、邻接和原子编辑。npm公开10函数、11类、5枚举，不是26种算法。
+> 源码/CI/Pages、注册安装与GitHub Release分别验收；当前渠道和限制见[版本台账](docs/releases/0.2.0.md)，0.2注册发布待完成。[接口与接入合同](docs/WEB_AND_RUST_USAGE.md)。
 
 ## 先看效果
 
@@ -55,20 +53,20 @@ RCMG 是以 Rust 实现的通用数学与几何内核：同时提供**数据结�
 
 ## Rust 快速接入
 
-需要 **Rust 1.94+**。以下为本版本的crates.io依赖声明。首次注册按依赖分批进行，安装前需确认注册站已存在该版本；固定源码接入方式另列于下方：
+需要 **Rust 1.94+**。以下为0.2.0的crates.io接入方式；渠道状态以版本台账为准。固定源码接入方式另列于下方：
 
 ```toml
 [dependencies]
-rcmg = { version = "=0.1.0", default-features = false, features = ["algorithm"] }
+rcmg = { version = "=0.2.0", default-features = false, features = ["algorithm"] }
 ```
 
 也可在自己的 Cargo 项目中直接运行：
 
 ```sh
-cargo add rcmg@0.1.0 --no-default-features --features algorithm
+cargo add rcmg@0.2.0 --no-default-features --features algorithm
 ```
 
-需要固定Git源码时，可将依赖替换为 `rcmg = { git = "https://github.com/yszhao91/rcmg", rev = "61d147a5aea04ffb85b80c0ea11a7b7a154cc94a", default-features = false, features = ["algorithm"] }`。共享RCMG类型应统一来源/提交；注册包和Git包具有不同类型身份。
+需要固定Git源码时，可将依赖替换为 `rcmg = { git = "https://github.com/yszhao91/rcmg", tag = "v0.2.0", default-features = false, features = ["algorithm"] }`。共享RCMG类型应统一来源/提交；注册包和Git包具有不同类型身份。
 
 将下面完整程序放入 `src/main.rs`，执行 `cargo run`。它计算两条平行线段的最近点与平方距离区间：
 
@@ -102,10 +100,10 @@ fn main() -> Result<(), String> {
 ## npm
 
 ```sh
-npm install @xort/rcmg@0.1.0
+npm install @xort/rcmg@0.2.0
 ```
 
-正式 `0.1.0` 包包含 `.d.ts`、Node 入口和浏览器入口。Node 从 `@xort/rcmg` 导入，自动同步初始化；浏览器从 `@xort/rcmg/web` 导入，先 `await init()`。它们的初始化方式不同。
+`0.2.0` 包包含 `.d.ts`、Node 入口和浏览器入口。Node 从 `@xort/rcmg` 导入，自动同步初始化；浏览器从 `@xort/rcmg/web` 导入，先 `await init()`。它们的初始化方式不同。
 
 **Node.js：** 保存为 `demo.mjs`，执行 `node demo.mjs`；根入口不调用 `init()`。
 
@@ -142,7 +140,7 @@ Vite 的 TS 项目须包含 `vite/client` 类型。包内已有 `.d.ts`，不需
 | --- | --- |
 | Rust 原生 | 按 crate/feature 使用结构与算法；平台与输入域逐项验收 |
 | Rust 编译到 WASM | 继续使用 Rust API；文件、线程、Python、GPU 等需要宿主适配，不由编译成功自动获得 |
-| 已发布 npm 0.1.0 | 七接口：`segmentClosestPair`、`triangulatePolygon`、`transformPoints4`、`sampleBezier3`、`queryBvh`、`isolatePolynomialRoots`、`samplePolynomial` |
+| npm 0.2.0 | 十函数及拥有型结果/选项/图类、枚举；保留七个原函数：`segmentClosestPair`、`triangulatePolygon`、`transformPoints4`、`sampleBezier3`、`queryBvh`、`isolatePolynomialRoots`、`samplePolynomial` |
 | 网页演示消费者 | 使用同一内核的独立 `runExample` 演示 ABI；不是新增的稳定 npm 通用 API |
 
 跨 WASM 的数组有复制成本；预算通常为工作项/点数，不是毫秒或进程峰值内存。大计算由宿主放入 Worker。正式绑定、演示 ABI、平台编译与实际运行分开记录。

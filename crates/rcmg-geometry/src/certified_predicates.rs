@@ -7,6 +7,7 @@ mod circumcenter;
 mod collinearity;
 mod constructed;
 mod halfplane;
+mod incircle;
 pub use circumcenter::CircumcenterError;
 pub use collinearity::collinear3d_checked;
 pub use constructed::ConstructedPoint2;
@@ -128,8 +129,7 @@ pub fn incircle_sign(
     d: [f64; 2],
 ) -> Result<CertifiedPredicate, PredicateError> {
     let [a, b, c, d] = normalize([a, b, c, d], 4)?;
-    let rows = [a, b, c].map(|p| lift2(p, d));
-    Ok(exact(determinant(&rows.into_iter().collect::<Vec<_>>())))
+    incircle::evaluate(a, b, c, d)
 }
 
 /// 认证球内谓词。正负含义以 `a,b,c,d` 的方向为准。
@@ -148,11 +148,6 @@ pub fn insphere_sign(
     Ok(exact(determinant(&rows.into_iter().collect::<Vec<_>>())))
 }
 
-fn lift2(point: [f64; 2], origin: [f64; 2]) -> Vec<Expansion> {
-    let x = Expansion::difference(point[0], origin[0]);
-    let y = Expansion::difference(point[1], origin[1]);
-    vec![x.clone(), y.clone(), x.square().add(&y.square())]
-}
 fn lift3(point: [f64; 3], origin: [f64; 3]) -> Vec<Expansion> {
     let x = Expansion::difference(point[0], origin[0]);
     let y = Expansion::difference(point[1], origin[1]);

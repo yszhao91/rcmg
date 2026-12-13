@@ -8,10 +8,8 @@ RCMG is a reusable Rust mathematics and geometry kernel, combining **data struct
 
 **Quick start:** [Rust / Cargo](#rust-quick-start) · [npm / Node / browser TypeScript](#npm)
 
-> **RCMG 0.1.0 delivery scope.** All 29 Rust packages are published on [crates.io](https://crates.io/crates/rcmg/0.1.0); actual registry archives match their uploaded originals and selected consumer lock checksums. Registry-only native/full+fft/WASM consumers and the registry-built seven-API WASM runtime passed. The non-preview [npm package `@xort/rcmg@0.1.0`](https://www.npmjs.com/package/@xort/rcmg) passed installation, identical-artifact and JS/TS checks. Its seven explicit APIs do not cover the entire Rust library. Version tags and GitHub Releases are verified separately; this initial version does not certify every algorithm family as production-ready.
-
-> **0.2 in development:** formal f64 material Booleans, offsets/strokes, ordinary2D Delaunay and its same-graph Voronoi dual with concave/holed clipping have source APIs and focused editable demos. Original u64 identities, duplicate cohorts, adjacency and atomic edits are preserved; DT/duality passed public CI and online interaction checks. The expanded npm candidate passed actual tgz installation, JS/strict TS, Vite and Worker consumption. See [binding, ownership and budget contracts](docs/WEB_AND_RUST_USAGE.md). Registry versions remain0.1.0; product integration, tail performance and final publication gates are still open. Version0.2 is not released.
-
+> **RCMG 0.2.0 release candidate.** This version adds formal f64 material Booleans, offsets/strokes, ordinary 2D Delaunay and its same-graph Voronoi dual with concave/holed clipping. Rust and npm/TypeScript call the same Owners; original u64 identities, duplicate cohorts, adjacency and atomic edits are preserved. The npm surface has 10 functions, 11 classes and 5 enums, not 26 algorithms.
+> Source/CI/Pages, registry installation and GitHub Release are separate gates. Current channel status and limitations are recorded in [the release ledger](docs/releases/0.2.0.md); version0.2 registry publication is pending. [Contracts and integration](docs/WEB_AND_RUST_USAGE.md).
 
 ## See the algorithms
 
@@ -59,16 +57,16 @@ Requires **Rust 1.94+**. This is the crates.io declaration for this version. Fir
 
 ```toml
 [dependencies]
-rcmg = { version = "=0.1.0", default-features = false, features = ["algorithm"] }
+rcmg = { version = "=0.2.0", default-features = false, features = ["algorithm"] }
 ```
 
 Alternatively, run this inside your Cargo project:
 
 ```sh
-cargo add rcmg@0.1.0 --no-default-features --features algorithm
+cargo add rcmg@0.2.0 --no-default-features --features algorithm
 ```
 
-For a fixed Git source, replace the dependency with `rcmg = { git = "https://github.com/yszhao91/rcmg", rev = "61d147a5aea04ffb85b80c0ea11a7b7a154cc94a", default-features = false, features = ["algorithm"] }`. Use one consistent source/revision for shared RCMG types; a registry package and a Git package have distinct identities.
+For a fixed Git source, replace the dependency with `rcmg = { git = "https://github.com/yszhao91/rcmg", tag = "v0.2.0", default-features = false, features = ["algorithm"] }`. Use one consistent source/revision for shared RCMG types; a registry package and a Git package have distinct identities.
 
 Save this complete program as `src/main.rs` and run `cargo run`. It finds closest points and a squared-distance interval for two parallel segments:
 
@@ -102,10 +100,10 @@ Commit your application's `Cargo.lock`. When combining with `xor-render`/`xor-ui
 ## npm
 
 ```sh
-npm install @xort/rcmg@0.1.0
+npm install @xort/rcmg@0.2.0
 ```
 
-The published `0.1.0` package includes `.d.ts`, Node and browser entries. Node imports from `@xort/rcmg` and initializes synchronously. Browsers import from `@xort/rcmg/web` and first `await init()`. Their initialization paths differ.
+The `0.2.0` package includes `.d.ts`, Node and browser entries. Node imports from `@xort/rcmg` and initializes synchronously. Browsers import from `@xort/rcmg/web` and first `await init()`. Their initialization paths differ.
 
 **Node.js:** save as `demo.mjs` and run `node demo.mjs`. The root entry does not call `init()`.
 
@@ -142,7 +140,7 @@ The Vite TS project must include `vite/client` types. The package includes `.d.t
 | --- | --- |
 | Native Rust | Structures and algorithms selected by crate/feature; platform and input domains verified individually |
 | Rust compiled to WASM | The Rust APIs remain available; files, threads, Python and GPU integration require host support, beyond compilation |
-| Published npm 0.1.0 | Seven APIs: `segmentClosestPair`, `triangulatePolygon`, `transformPoints4`, `sampleBezier3`, `queryBvh`, `isolatePolynomialRoots`, `samplePolynomial` |
+| npm 0.2.0 | Ten functions plus owned result/options/graph classes and enums; the seven existing functions remain: `segmentClosestPair`, `triangulatePolygon`, `transformPoints4`, `sampleBezier3`, `queryBvh`, `isolatePolynomialRoots`, `samplePolynomial` |
 | Web example consumers | Independent `runExample` demonstration ABI using the same kernels; not additional stable general-purpose npm APIs |
 
 Arrays incur copies across the WASM boundary. Budgets usually count work items or points, rather than milliseconds or process peak memory. Hosts should put large computations in Workers. Stable bindings, example ABIs, target compilation and runtime acceptance are recorded separately.

@@ -24,10 +24,10 @@
 
 ```toml
 [dependencies]
-rcmg = { version = "=0.1.0", default-features = false, features = ["algorithm"] }
+rcmg = { version = "=0.2.0", default-features = false, features = ["algorithm"] }
 ```
 
-29个包已按依赖顺序发布；独立消费者不含path、git或patch，核对线段距离、带孔三角化、原生运行及适用WASM编译。下文path示例仅用于源码仓库开发。
+0.2.0对应28个RCMG自身包，复用已发布且源码未变的`rcmg-dxf@0.1.0`。渠道与实际安装状态见[版本台账](releases/0.2.0.md)。独立注册消费者不含path、git或patch；下文path示例仅用于源码仓库开发。
 
 Xor 源码树中的 `examples/oss-rcmg-rust` 是独立 workspace，不继承 Xor 的依赖。它通过根 facade 调用原 checked 线段最近点和带孔三角化，核对真实平方距离 4、8 个三角形、材料面积 12。
 
@@ -41,7 +41,7 @@ rcmg = { path = "../../rcmg", default-features = false, features = ["algorithm"]
 
 ## JavaScript 入口
 
-### 0.2开发候选与正式0.1的区别
+### 0.2正式绑定合同与0.1的区别
 
 0.2候选包含10函数、11个拥有型结果/选项/图类和5枚举；这些是出站符号分类，不是26种算法。
 唯一清单为[FFI出站合同](../crates/rcmg-ffi/wasm-api.json)。npm装配器同时检查Web/Node生成声明，
@@ -49,7 +49,7 @@ rcmg = { path = "../../rcmg", default-features = false, features = ["algorithm"]
 候选真实tgz已离线安装，Node三入口、严格ES2022 TypeScript及编译后运行、Vite根/子路径与
 390px浏览器主线程/独立Worker通过。拥有型对象用`free`释放，`take*`只转移一次，getter复制。
 生成声明原字节保留；包类型入口引入标准Disposable库，实测TypeScript5.9.3，不自造类声明。
-正式安装版仍为0.1.0；0.2最终版本、注册发布和产品/尾部性能验收继续按[版本计划](releases/0.2.0.md)推进。
+0.2候选已通过真实宿主CLI/MCP/历史验收和性能长尾测量；实际注册安装与最终发行状态以[版本台账](releases/0.2.0.md)为准。
 
 ### 已发行0.1的接入方式
 

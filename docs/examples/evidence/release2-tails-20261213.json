@@ -1,0 +1,636 @@
+{
+  "status": "passed_bounded_tail_measurement",
+  "executable_sha256": "2834ce2579781d6dd614e7c00804e5851fafa4fa6e6cb48f2cf5986c6f0bd69e",
+  "private_base": "ac37a2dc0f6ee05f54a686984db57b1a9ea2cce1",
+  "measurement_finished_utc": "2026-12-13T13:14:29.106524+00:00",
+  "version_note": "Measured optimized kernel before metadata-only0.2 version freeze; final0.2 kernel regression and WASM separately checked. Not an installed registry0.2 benchmark.",
+  "groups": [
+    {
+      "family": "grid-shuffled",
+      "points": 1000,
+      "build_ms": {
+        "samples": 101,
+        "min": 1.0385,
+        "P50": 1.1766,
+        "P95": 1.2798,
+        "P99": 1.3190000000000002,
+        "max": 1.6009
+      },
+      "dual_ms": {
+        "samples": 101,
+        "min": 1.1735,
+        "P50": 1.239,
+        "P95": 1.3163,
+        "P99": 1.3736,
+        "max": 1.3787999999999998
+      },
+      "owner_to_raw_build_overhead": {
+        "samples": 101,
+        "min": 0.09090909090909105,
+        "P50": 0.22579991899554508,
+        "P95": 0.2977359246643956,
+        "P99": 0.3525430680885975,
+        "max": 0.6448166033083325
+      },
+      "Windows_process_peak_working_set_bytes": 7200768,
+      "first_measured_build_ms": 1.203,
+      "first_measured_dual_ms": 1.3083,
+      "dual_allocations_P50": 373,
+      "observed_move_modes": [
+        "Local"
+      ],
+      "observed_restore_modes": [
+        "Local"
+      ]
+    },
+    {
+      "family": "clustered-shuffled",
+      "points": 1000,
+      "build_ms": {
+        "samples": 101,
+        "min": 1.3399,
+        "P50": 1.4578,
+        "P95": 1.5759,
+        "P99": 1.6113,
+        "max": 1.6203
+      },
+      "dual_ms": {
+        "samples": 101,
+        "min": 1.562,
+        "P50": 1.6558,
+        "P95": 1.7309999999999999,
+        "P99": 1.8007,
+        "max": 1.8941999999999999
+      },
+      "owner_to_raw_build_overhead": {
+        "samples": 101,
+        "min": 0.06707594361073199,
+        "P50": 0.1679568913175471,
+        "P95": 0.24159073490590144,
+        "P99": 0.27631997455470736,
+        "max": 0.28214285714285703
+      },
+      "Windows_process_peak_working_set_bytes": 7168000,
+      "first_measured_build_ms": 1.4482,
+      "first_measured_dual_ms": 1.6419,
+      "dual_allocations_P50": 2717,
+      "observed_move_modes": [
+        "Local"
+      ],
+      "observed_restore_modes": [
+        "Local"
+      ]
+    },
+    {
+      "family": "near-line-shuffled",
+      "points": 1000,
+      "build_ms": {
+        "samples": 101,
+        "min": 1.4657,
+        "P50": 1.545,
+        "P95": 1.6253000000000002,
+        "P99": 1.6882,
+        "max": 1.7043
+      },
+      "dual_ms": {
+        "samples": 101,
+        "min": 6.3645000000000005,
+        "P50": 6.4232,
+        "P95": 6.5649999999999995,
+        "P99": 6.6577,
+        "max": 6.8469999999999995
+      },
+      "owner_to_raw_build_overhead": {
+        "samples": 101,
+        "min": -0.006858801028820305,
+        "P50": 0.13433061347839215,
+        "P95": 0.18574451010432647,
+        "P99": 0.24410540915395273,
+        "max": 0.24544448542973063
+      },
+      "Windows_process_peak_working_set_bytes": 7139328,
+      "first_measured_build_ms": 1.5742,
+      "first_measured_dual_ms": 6.517,
+      "dual_allocations_P50": 109279,
+      "observed_move_modes": [
+        "Local"
+      ],
+      "observed_restore_modes": [
+        "Local"
+      ]
+    },
+    {
+      "family": "rotated-line-shuffled",
+      "points": 1000,
+      "build_ms": {
+        "samples": 101,
+        "min": 1.9654,
+        "P50": 2.129,
+        "P95": 2.2932,
+        "P99": 2.4004,
+        "max": 2.4394
+      },
+      "dual_ms": {
+        "samples": 101,
+        "min": 7.4613,
+        "P50": 7.9498,
+        "P95": 8.0622,
+        "P99": 8.127,
+        "max": 8.1505
+      },
+      "owner_to_raw_build_overhead": {
+        "samples": 101,
+        "min": -0.2662120940247621,
+        "P50": 0.09486383660392472,
+        "P95": 0.15870850386539348,
+        "P99": 0.2710616891712998,
+        "max": 0.282477261973608
+      },
+      "Windows_process_peak_working_set_bytes": 7335936,
+      "first_measured_build_ms": 2.0639,
+      "first_measured_dual_ms": 7.4671,
+      "dual_allocations_P50": 125412,
+      "observed_move_modes": [
+        "Local"
+      ],
+      "observed_restore_modes": [
+        "Local"
+      ]
+    },
+    {
+      "family": "circle-shuffled",
+      "points": 1000,
+      "build_ms": {
+        "samples": 101,
+        "min": 2.2552000000000003,
+        "P50": 2.4229,
+        "P95": 2.5891,
+        "P99": 2.6611,
+        "max": 3.0265
+      },
+      "dual_ms": {
+        "samples": 101,
+        "min": 3.6902,
+        "P50": 3.8422,
+        "P95": 3.9411000000000005,
+        "P99": 4.6588,
+        "max": 5.1296
+      },
+      "owner_to_raw_build_overhead": {
+        "samples": 101,
+        "min": 0.0028589447130544787,
+        "P50": 0.08555489505692981,
+        "P95": 0.13219345810739913,
+        "P99": 0.15555944514943332,
+        "max": 0.34159315572498783
+      },
+      "Windows_process_peak_working_set_bytes": 6930432,
+      "first_measured_build_ms": 2.3154999999999997,
+      "first_measured_dual_ms": 3.5739,
+      "dual_allocations_P50": 54417,
+      "observed_move_modes": [
+        "Local"
+      ],
+      "observed_restore_modes": [
+        "Local"
+      ]
+    },
+    {
+      "family": "grid-shuffled",
+      "points": 10000,
+      "build_ms": {
+        "samples": 101,
+        "min": 11.913699999999999,
+        "P50": 12.344600000000002,
+        "P95": 12.769300000000001,
+        "P99": 12.945,
+        "max": 13.0908
+      },
+      "dual_ms": {
+        "samples": 101,
+        "min": 12.216700000000001,
+        "P50": 12.4333,
+        "P95": 12.6841,
+        "P99": 12.7065,
+        "max": 12.7074
+      },
+      "owner_to_raw_build_overhead": {
+        "samples": 101,
+        "min": 0.1407083573323764,
+        "P50": 0.18465618488350066,
+        "P95": 0.21780405823597193,
+        "P99": 0.22548091487428046,
+        "max": 0.23171592288367626
+      },
+      "Windows_process_peak_working_set_bytes": 15241216,
+      "first_measured_build_ms": 12.722199999999999,
+      "first_measured_dual_ms": 12.562,
+      "dual_allocations_P50": 13,
+      "observed_move_modes": [
+        "Local"
+      ],
+      "observed_restore_modes": [
+        "Local"
+      ]
+    },
+    {
+      "family": "clustered-shuffled",
+      "points": 10000,
+      "build_ms": {
+        "samples": 101,
+        "min": 14.4365,
+        "P50": 14.818,
+        "P95": 15.577499999999999,
+        "P99": 18.6354,
+        "max": 18.8434
+      },
+      "dual_ms": {
+        "samples": 101,
+        "min": 14.3904,
+        "P50": 14.806899999999999,
+        "P95": 15.4234,
+        "P99": 16.167,
+        "max": 16.3893
+      },
+      "owner_to_raw_build_overhead": {
+        "samples": 101,
+        "min": -0.06894412458761645,
+        "P50": 0.1611039897452331,
+        "P95": 0.19916629165581123,
+        "P99": 0.3847491380335277,
+        "max": 0.4910466303203904
+      },
+      "Windows_process_peak_working_set_bytes": 15466496,
+      "first_measured_build_ms": 15.764,
+      "first_measured_dual_ms": 15.2742,
+      "dual_allocations_P50": 8412,
+      "observed_move_modes": [
+        "Local"
+      ],
+      "observed_restore_modes": [
+        "Local"
+      ]
+    },
+    {
+      "family": "near-line-shuffled",
+      "points": 10000,
+      "build_ms": {
+        "samples": 101,
+        "min": 17.4377,
+        "P50": 18.3923,
+        "P95": 18.918,
+        "P99": 22.5704,
+        "max": 23.1083
+      },
+      "dual_ms": {
+        "samples": 101,
+        "min": 85.3954,
+        "P50": 92.461,
+        "P95": 97.2676,
+        "P99": 102.8318,
+        "max": 111.2148
+      },
+      "owner_to_raw_build_overhead": {
+        "samples": 101,
+        "min": -0.030327074435793966,
+        "P50": 0.1176080060980107,
+        "P95": 0.14615921999817738,
+        "P99": 0.2694049031793613,
+        "max": 0.35053329826714585
+      },
+      "Windows_process_peak_working_set_bytes": 19468288,
+      "first_measured_build_ms": 17.941200000000002,
+      "first_measured_dual_ms": 86.41329999999999,
+      "dual_allocations_P50": 1401351,
+      "observed_move_modes": [
+        "Local"
+      ],
+      "observed_restore_modes": [
+        "Rebuilt"
+      ]
+    },
+    {
+      "family": "rotated-line-shuffled",
+      "points": 10000,
+      "build_ms": {
+        "samples": 101,
+        "min": 16.0293,
+        "P50": 17.053800000000003,
+        "P95": 17.622100000000003,
+        "P99": 18.3832,
+        "max": 18.789199999999997
+      },
+      "dual_ms": {
+        "samples": 101,
+        "min": 71.8026,
+        "P50": 78.7984,
+        "P95": 82.3168,
+        "P99": 86.9057,
+        "max": 89.612
+      },
+      "owner_to_raw_build_overhead": {
+        "samples": 101,
+        "min": -0.07528822855925665,
+        "P50": 0.13603313944180595,
+        "P95": 0.17864262047787083,
+        "P99": 0.19674500358049607,
+        "max": 0.22031633034638465
+      },
+      "Windows_process_peak_working_set_bytes": 19460096,
+      "first_measured_build_ms": 16.3598,
+      "first_measured_dual_ms": 72.44009999999999,
+      "dual_allocations_P50": 1219044,
+      "observed_move_modes": [
+        "Local"
+      ],
+      "observed_restore_modes": [
+        "Rebuilt"
+      ]
+    },
+    {
+      "family": "circle-shuffled",
+      "points": 10000,
+      "build_ms": {
+        "samples": 101,
+        "min": 14.4816,
+        "P50": 15.0533,
+        "P95": 16.3079,
+        "P99": 16.7923,
+        "max": 17.0344
+      },
+      "dual_ms": {
+        "samples": 101,
+        "min": 37.9337,
+        "P50": 38.6918,
+        "P95": 43.3287,
+        "P99": 44.9499,
+        "max": 45.0245
+      },
+      "owner_to_raw_build_overhead": {
+        "samples": 101,
+        "min": -0.04916408906158132,
+        "P50": 0.1303798800378828,
+        "P95": 0.17014519056261346,
+        "P99": 0.1941781551477526,
+        "max": 0.23064433755878921
+      },
+      "Windows_process_peak_working_set_bytes": 14123008,
+      "first_measured_build_ms": 16.0294,
+      "first_measured_dual_ms": 43.6699,
+      "dual_allocations_P50": 631141,
+      "observed_move_modes": [
+        "Local"
+      ],
+      "observed_restore_modes": [
+        "Local"
+      ]
+    },
+    {
+      "family": "grid-shuffled",
+      "points": 100000,
+      "build_ms": {
+        "samples": 101,
+        "min": 193.5719,
+        "P50": 201.9315,
+        "P95": 217.335,
+        "P99": 228.00590000000003,
+        "max": 235.4133
+      },
+      "dual_ms": {
+        "samples": 101,
+        "min": 169.8149,
+        "P50": 177.01729999999998,
+        "P95": 201.7154,
+        "P99": 207.54919999999998,
+        "max": 241.0674
+      },
+      "owner_to_raw_build_overhead": {
+        "samples": 101,
+        "min": -0.05835050005478992,
+        "P50": 0.1403227042926367,
+        "P95": 0.19451970752178482,
+        "P99": 0.22105505914172774,
+        "max": 0.2668650628149831
+      },
+      "Windows_process_peak_working_set_bytes": 91361280,
+      "first_measured_build_ms": 202.4361,
+      "first_measured_dual_ms": 180.1386,
+      "dual_allocations_P50": 2345,
+      "observed_move_modes": [
+        "Local"
+      ],
+      "observed_restore_modes": [
+        "Local"
+      ]
+    },
+    {
+      "family": "clustered-shuffled",
+      "points": 100000,
+      "build_ms": {
+        "samples": 101,
+        "min": 187.0455,
+        "P50": 195.81560000000002,
+        "P95": 212.61430000000001,
+        "P99": 218.0623,
+        "max": 231.4274
+      },
+      "dual_ms": {
+        "samples": 101,
+        "min": 168.97580000000002,
+        "P50": 178.4589,
+        "P95": 204.8999,
+        "P99": 219.7858,
+        "max": 222.16350000000003
+      },
+      "owner_to_raw_build_overhead": {
+        "samples": 101,
+        "min": 0.07374854746290205,
+        "P50": 0.14655930658816363,
+        "P95": 0.1794985612038258,
+        "P99": 0.2401808589928729,
+        "max": 0.35052943939822767
+      },
+      "Windows_process_peak_working_set_bytes": 91754496,
+      "first_measured_build_ms": 196.5137,
+      "first_measured_dual_ms": 177.3399,
+      "dual_allocations_P50": 34619,
+      "observed_move_modes": [
+        "Local"
+      ],
+      "observed_restore_modes": [
+        "Local"
+      ]
+    },
+    {
+      "family": "near-line-shuffled",
+      "points": 100000,
+      "build_ms": {
+        "samples": 101,
+        "min": 193.6292,
+        "P50": 202.0562,
+        "P95": 224.7833,
+        "P99": 258.8168,
+        "max": 265.1461
+      },
+      "dual_ms": {
+        "samples": 101,
+        "min": 868.8142,
+        "P50": 938.667,
+        "P95": 971.483,
+        "P99": 1002.8403,
+        "max": 1003.5693000000001
+      },
+      "owner_to_raw_build_overhead": {
+        "samples": 101,
+        "min": -0.04392271373668699,
+        "P50": 0.1356451810034902,
+        "P95": 0.2074892513447768,
+        "P99": 0.30435280962662437,
+        "max": 0.49002482632587796
+      },
+      "Windows_process_peak_working_set_bytes": 123392000,
+      "first_measured_build_ms": 198.3193,
+      "first_measured_dual_ms": 936.3348,
+      "dual_allocations_P50": 13160994,
+      "observed_move_modes": [
+        "Local"
+      ],
+      "observed_restore_modes": [
+        "Rebuilt"
+      ]
+    },
+    {
+      "family": "rotated-line-shuffled",
+      "points": 100000,
+      "build_ms": {
+        "samples": 101,
+        "min": 179.22820000000002,
+        "P50": 185.8342,
+        "P95": 195.4195,
+        "P99": 201.84730000000002,
+        "max": 203.4696
+      },
+      "dual_ms": {
+        "samples": 101,
+        "min": 774.5841999999999,
+        "P50": 838.003,
+        "P95": 865.924,
+        "P99": 895.7527,
+        "max": 907.4388
+      },
+      "owner_to_raw_build_overhead": {
+        "samples": 101,
+        "min": 0.037036259161725704,
+        "P50": 0.14597171630597838,
+        "P95": 0.19523636024087332,
+        "P99": 0.21901395577124871,
+        "max": 0.23069742468883536
+      },
+      "Windows_process_peak_working_set_bytes": 123281408,
+      "first_measured_build_ms": 181.7818,
+      "first_measured_dual_ms": 783.0898,
+      "dual_allocations_P50": 11978879,
+      "observed_move_modes": [
+        "Local"
+      ],
+      "observed_restore_modes": [
+        "Rebuilt"
+      ]
+    },
+    {
+      "family": "circle-shuffled",
+      "points": 100000,
+      "build_ms": {
+        "samples": 101,
+        "min": 136.2596,
+        "P50": 141.264,
+        "P95": 146.6973,
+        "P99": 151.4992,
+        "max": 156.212
+      },
+      "dual_ms": {
+        "samples": 101,
+        "min": 404.6464,
+        "P50": 442.9536,
+        "P95": 453.4568,
+        "P99": 470.765,
+        "max": 474.67470000000003
+      },
+      "owner_to_raw_build_overhead": {
+        "samples": 101,
+        "min": 0.10264884786639916,
+        "P50": 0.19535584704607167,
+        "P95": 0.2390820509814604,
+        "P99": 0.2782106948161023,
+        "max": 0.2914883224117457
+      },
+      "Windows_process_peak_working_set_bytes": 89366528,
+      "first_measured_build_ms": 144.1032,
+      "first_measured_dual_ms": 440.2239,
+      "dual_allocations_P50": 6459455,
+      "observed_move_modes": [
+        "Local"
+      ],
+      "observed_restore_modes": [
+        "Rebuilt"
+      ]
+    }
+  ],
+  "hot_samples_per_group": 101,
+  "first_measured_task_per_group": 1,
+  "max_build_P50_overhead_fraction": 0.22579991899554508,
+  "reference_semantics": "Same mature Spade incremental backend/input order; raw lacks RCMG original-author storage/cohorts/atomic-edit API, so it is a lower-semantic lower-bound reference, not an equivalent feature-complete product.",
+  "sampling": "One first measured task after contract validation/input generation, then101 hot paired tasks, alternating raw/owner order. Empirical nearest-rank percentiles, not population confidence/OS cold start.",
+  "memory": "Per-stage allocation calls and requested allocator bytes; Windows peak working set covers entire group process including input/independent oracle and cannot be attributed to one algorithm stage.",
+  "limitations": [
+    "Only this CPU/OS/compiler/profile and declared corpora; no universal/all-hardware latency guarantee.",
+    "Public operations and numerical bounds unchanged; exact fallback/high-star rebuild remains explicit.",
+    "No other task-owned Cargo/browser workload runs concurrently with these measurements."
+  ],
+  "baseline_diagnostic": {
+    "grid_100k_dual_one_sample_ms": 2603.1035,
+    "allocation_calls": 50490227,
+    "not_matched_101_sample_tail_comparison": true
+  },
+  "root_cause_and_change": "Geometry degree4-guarded incircle replaced per-query recursive Laplace matrices by pinned robust1.2 adaptive predicate; Scalar original Vec expansion reuses capacity in place with identical TwoSum/component order. No precision narrowing, exponent-domain widening, jitter or public backend types.",
+  "precision_oracle": "Python Fraction independent seed/bit fixtures:175 cases x24 permutations x3 safe power scales =12600 sign evaluations in one test. Existing certified range/centers retained.",
+  "not_all_operations_under_50ms": true,
+  "device": {
+    "CPU": "Intel Core i7-11800H @2.30GHz",
+    "physical_cores": 8,
+    "logical_processors": 16,
+    "compiler": "rustc1.98.0 (88d9e12ae 2026-08-18)",
+    "profile": "release, opt-level3, thin LTO, codegen-units1, incremental0",
+    "OS": "Windows11 build26300"
+  },
+  "version_0_2_candidate_regression": {
+    "unique_affected_lib_tests": 967,
+    "existing_Topo_ignore": 1,
+    "Scalar_integration_tests_excluding_repeated_lib": 29,
+    "precision_integrations": 13,
+    "delaunay_integrations": 19,
+    "ffi_native": 26,
+    "actual_WASM_JS_tests": 34,
+    "strict_Clippy_all_targets": "passed",
+    "no_default_features": "passed",
+    "npm_recipe_tests": 103,
+    "WASM_large_one_sample": {
+      "status": "passed",
+      "runtime": "actual Node WASM",
+      "points": 100000,
+      "build_ms": 775.6929,
+      "snapshot_and_selected_getters_ms": 8.505399999999895,
+      "query128_ms": 1.2608999999999924,
+      "output_bytes": 9969408,
+      "process_peak_rss_bytes": 107212800,
+      "scope": "One grid input and one sample; includes JS/WASM boundary and selected getter copies. Independent CCW/area/Euler/twin and source nearest checks; no P95/P99/universal frame-rate claim."
+    },
+    "Node": "26.5.0",
+    "registries": "0.2 not yet published"
+  },
+  "discarded_trials": [
+    "SmallVec candidates rejected for public proof layout/Option niche growth; no SmallVec/boxing kept.",
+    "Early incircle-only after measurement started before linker exit and caused locked executable LNK1104. Discarded, sequential rebuilt qualification used.",
+    "Misspelled integration target certified_predicates_range rejected by Cargo; rerun actual certified_predicate_range/circumcenter_contract passed."
+  ]
+}

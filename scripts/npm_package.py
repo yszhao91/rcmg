@@ -13,7 +13,7 @@ else:
     from npm_api import surface, validate_declaration
 
 TEMPLATES = Path(__file__).with_name("npm_templates")
-DEFAULT_VERSION = "0.1.0"
+DEFAULT_VERSION = "0.2.0"
 
 
 def sha(data):

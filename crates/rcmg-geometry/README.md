@@ -12,7 +12,7 @@
 | 能力 | 公开类型、行为与数据合同 | 唯一实现入口 |
 | --- | --- | --- |
 | 图元与坐标架 | `Point2/3`、`Segment2/3`、`Triangle2/3`、圆/弧/椭圆/多边形、AABB/OBB、球/圆柱/圆锥/胶囊/环面、平面与坐标系。 | [源码](src/lib.rs) |
-| 精确谓词 | `orient2d_sign`、`orient3d_sign`、`incircle_sign`、`insphere_sign` 返回 `CertifiedPredicate` / `PredicateError`，使用原展开式核。 | [源码](src/certified_predicates.rs) |
+| 精确谓词 | `orient2d_sign`、`orient3d_sign`、`incircle_sign`、`insphere_sign` 返回 `CertifiedPredicate` / `PredicateError`；一般展开式归Scalar，圆内使用固定robust1.2.0自适应后端，保原指数门禁。 | [源码](src/certified_predicates.rs) · [后端与许可](THIRD_PARTY_NOTICES.md) |
 | 线段最近点 | `segment_pair::closest_segment_pair` 与 `closest_segment_pair_checked`；后者给平方距离保守区间/坐标误差，保留退化和近乎平行数值合同。 | [源码](src/segment_pair.rs) |
 | f64 射线 | `ray_query::Ray3`、`RayTarget3`、`RayTargetHit`、`RayQueryLimits`、单目标 `ray_aabb`/`ray_sphere`/`ray_plane`/`ray_triangle` 及 `ray_triangle_mesh`。混合批查原子失败，按距离/输入索引排序，并在错误中保留输入索引。 | [源码](src/ray_query/mod.rs) |
 | 选择和裁剪 | `ConvexVolume`、`HalfSpace3`、`ConvexClipRegion` 及凸交顶点；不依赖 UI/App 状态。 | [源码](src/convex_volume.rs) |

@@ -4,11 +4,11 @@
   "scope": "主流能力合同反向审查，不是每一公开函数等价性或全行业穷尽证明",
   "implementation_phase": "审计/11组合同基线保留；G09/G10按本文件后续有限实现和验收更新，不把实现存在当生产/性能成熟。",
   "execution_policy": {
-    "current": "0.1.0已发行；R2-01/02/03/04/05已有限签收。完整SDK公开309a2265三CI/Pages、真实当前CI tgz与JS/TS/Vite/Worker通过；R2-06真实Xor 46组协议和23次历史/保存重开通过，性能长尾/最终注册发行仍开放。",
+    "current": "R2-01/02/03/04/05有限关闭；R2-06宿主和15组101热样本尾部通过。自身包冻结0.2候选，注册安装/正式发行仍开放。",
     "delivery": "每节点分别记录Owner、规范数据、真实消费者、独立oracle、native/WASM、复杂输入/预设/随机种子、复制代码及性能；Git/CI/Pages/注册包分开签收",
     "p0": "产品非预期错误优先；相关P0优先修复，不把无关P0全量清理作为高收益功能的前置",
     "reuse": "优先直接吸收成熟开源实现：固定源码/版本，保规范原类型与唯一Owner，来源许可、退化域、性能差分和同源demo同节点验证。",
-    "next_node": "Finish R2-06 measured performance/tail gates and final Cargo/npm registry installation, tag and release. Do not expand fixed scope.",
+    "next_node": "Publish accepted0.2 source, verify clean CI/Pages and actual Cargo/npm registry consumers, then tag/Release. Fixed six-package scope unchanged.",
     "release_0_2": {
       "version": "0.2.0",
       "status": "in_progress",
@@ -113,7 +113,8 @@
           ],
           "status": "in_progress",
           "host_evidence": "../examples/evidence/release2-host-20261213.json",
-          "remaining": "Performance tail/overhead evidence and actual final registry/tag release."
+          "remaining": "Final independent CI/Pages, Cargo/npm registry artifacts and installed consumers, Tag/Release.",
+          "performance_evidence": "../examples/evidence/release2-tails-20261213.json"
         }
       ],
       "demo_baseline": {

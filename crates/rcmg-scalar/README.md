@@ -12,7 +12,7 @@
 | 通用复数 | `Complex<T>`统一采用num-complex的通用数值类型；实部/虚部同量纲，支持f32/f64等标量；单独使用无需FFT，不新造相同字段的包装。 | [规范导出](src/lib.rs) |
 | 统一容差 | `Tolerance`、`ToleranceError`、`Comparison` 明确长度、相对、角度和参数比较合同。 | [源码](src/tolerance.rs) |
 | 区间 | `Interval64`、`IntervalError` 提供区间运算；非有限、无界和 NaN 行为按原入口处理，不能当成普通 f64 点值。 | [源码](src/interval.rs) |
-| 展开式与符号 | `Expansion64`、`expansion_determinant` 为需要精确浮点符号的算法提供公共核。 | [源码](src/expansion.rs) |
+| 展开式与符号 | `Expansion64`、`expansion_determinant` 为需要精确浮点符号的算法提供公共核；原Vec在增长/缩放中复用容量，保原分量次序、切片API及可增长精度，不引入另一公共数据模型。 | [源码](src/expansion.rs) |
 | 实根隔离 | `Polynomial64`、`isolate_real_roots`、`isolate_expansion_roots`、`RootIsolationReport` 与 `RootIsolationTermination` 保留有界区间、预算和终止身份。 | [源码](src/polynomial/mod.rs) |
 | 受认证舍入 | `round_interval_f32_with_cmp` 与 `F32RoundError` 处理区间和比较器共同约束下的 f32 舍入。 | [源码](src/round_certified.rs) |
 

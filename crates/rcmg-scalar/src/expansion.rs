@@ -30,7 +30,7 @@ impl Expansion64 {
     pub fn add(&self, other: &Self) -> Self {
         let mut result = self.clone();
         for value in &other.components {
-            result = result.grow(*value);
+            result.grow_in_place(*value);
         }
         result
     }
@@ -38,7 +38,7 @@ impl Expansion64 {
     pub fn sub(&self, other: &Self) -> Self {
         let mut result = self.clone();
         for value in &other.components {
-            result = result.grow(-*value);
+            result.grow_in_place(-*value);
         }
         result
     }
@@ -46,7 +46,10 @@ impl Expansion64 {
     pub fn mul(&self, other: &Self) -> Self {
         let mut result = Self::scalar(0.0);
         for value in &other.components {
-            result = result.add(&self.scale(*value));
+            let scaled = self.scale(*value);
+            for &component in &scaled.components {
+                result.grow_in_place(component);
+            }
         }
         result
     }
@@ -80,26 +83,32 @@ impl Expansion64 {
         }
         Self { components }
     }
-    fn grow(&self, value: f64) -> Self {
-        let mut output = Vec::with_capacity(self.components.len() + 1);
+    fn grow_in_place(&mut self, value: f64) {
+        // 每个输入至多产生一个已消去零的输出，write<=read，不覆盖尚未读取分量。
+        // 只复用同一Vec容量；TwoSum顺序、零表示及无限分量长度合同保持原样。
+        let mut write = 0;
         let mut accumulator = value;
-        for component in &self.components {
-            let (sum, error) = two_sum(accumulator, *component);
+        for read in 0..self.components.len() {
+            let (sum, error) = two_sum(accumulator, self.components[read]);
             if error != 0.0 {
-                output.push(error);
+                self.components[write] = error;
+                write += 1;
             }
             accumulator = sum;
         }
-        if accumulator != 0.0 || output.is_empty() {
-            output.push(accumulator);
+        self.components.truncate(write);
+        if accumulator != 0.0 || self.components.is_empty() {
+            self.components.push(accumulator);
         }
-        Self { components: output }
     }
     fn scale(&self, value: f64) -> Self {
-        let mut result = Self::scalar(0.0);
+        let mut result = Self {
+            components: Vec::with_capacity(self.components.len()),
+        };
         for component in &self.components {
             let (product, error) = two_product(*component, value);
-            result = result.grow(error).grow(product);
+            result.grow_in_place(error);
+            result.grow_in_place(product);
         }
         result
     }

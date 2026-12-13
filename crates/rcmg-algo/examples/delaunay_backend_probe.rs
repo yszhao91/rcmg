@@ -1,5 +1,6 @@
-//! R2-01候选实测，不是RCMG公共DT实现。长度m，时间ms；原始样本不推断生产P99。
+//! 成熟后端/正式Owner对照及R2-06规模实测，不是第二套公共DT。长度m，时间ms。
 //! 用法：cargo run --release -p rcmg-algo --example delaunay_backend_probe -- grid 1000 5
+//! --tails支持1..201次交替顺序样本；分配计数为System请求，不是进程RSS。
 use rcmg_core::XY;
 use spade::{
     DelaunayTriangulation, HasPosition, HierarchyHintGenerator, HintGenerator,
@@ -15,10 +16,16 @@ mod measure;
 use contracts::{contracts, dual_contract};
 use input::input;
 use measure::measure;
+#[path = "delaunay_backend/allocation.rs"]
+mod allocation;
 #[path = "delaunay_backend/owner.rs"]
 mod owner;
+#[path = "delaunay_backend/tails.rs"]
+mod tails;
 #[path = "delaunay_backend/updates.rs"]
 mod updates;
+#[global_allocator]
+static ALLOCATOR: allocation::CountingAllocator = allocation::CountingAllocator;
 
 #[derive(Clone)]
 struct Sample {
@@ -50,17 +57,25 @@ fn main() -> Result<(), Box<dyn Error>> {
     if !["grid", "clustered", "near-line", "rotated-line", "circle"]
         .contains(&family.strip_suffix("-shuffled").unwrap_or(&family))
         || !(3..=100000).contains(&n)
-        || !(1..=9).contains(&repeats)
+        || !(1..=if diagnostic.as_deref() == Some("--tails") {
+            201
+        } else {
+            9
+        })
+            .contains(&repeats)
         || diagnostic
             .as_deref()
-            .is_some_and(|s| !["--diagnose-updates", "--owner"].contains(&s))
+            .is_some_and(|s| !["--diagnose-updates", "--owner", "--tails"].contains(&s))
         || args.next().is_some()
     {
-        return Err("Use grid|clustered|near-line|rotated-line|circle[-shuffled] <3..100000 points> <1..9 repeats> [--diagnose-updates|--owner]".into());
+        return Err("Use grid|clustered|near-line|rotated-line|circle[-shuffled] <3..100000 points> <1..9 repeats; tails1..201> [--diagnose-updates|--owner|--tails]".into());
     }
     contracts()?;
     dual_contract()?;
     let nodes = input(&family, n);
+    if diagnostic.as_deref() == Some("--tails") {
+        return tails::measure(&nodes, &family, repeats);
+    }
     if diagnostic.as_deref() == Some("--owner") {
         return owner::measure(&nodes, &family, repeats);
     }
