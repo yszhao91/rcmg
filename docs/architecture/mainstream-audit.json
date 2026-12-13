@@ -106,8 +106,8 @@
       "demo_baseline": {
         "receipt": "../examples/evidence/release2-planar-20261213.json",
         "web_entries": 175,
-        "complex_2d": "local_verified_online_pending",
-        "complex_3d": "local_oriented_triangle_multiset_boundary_and_two_original_regressions_verified_public_ci_pending",
+        "complex_2d": "finite_online_verified_f4d43ce2",
+        "complex_3d": "finite_online_verified_f4d43ce2",
         "new_DT_Voronoi": "not_implemented",
         "current_catalog_entries": 191,
         "current_web_entries": 177,
@@ -116,7 +116,8 @@
         "initial_source_entries_not_reexecuted": 14,
         "current_non_web_executed": 14,
         "current_source_entries_not_reexecuted": 0,
-        "native_audit_receipt": "../examples/evidence/release2-demo-audit-20261213.json"
+        "native_audit_receipt": "../examples/evidence/release2-demo-audit-20261213.json",
+        "current_online_receipt": "../examples/evidence/release2-housing-20261213.json"
       }
     }
   },

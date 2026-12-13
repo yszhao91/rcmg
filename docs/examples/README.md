@@ -27,7 +27,7 @@
 | WASM 编译 | 177 | 11 | 0 | 0 | 3 |
 | WASM 实际运行 | 177 | 11 | 0 | 0 | 3 |
 | 可视化交互 | 177 | 11 | 0 | 0 | 3 |
-| 线上 | 145 | 44 | 0 | 1 | 1 |
+| 线上 | 149 | 41 | 0 | 0 | 1 |
 
 ## 共享构建与验收边界
 
@@ -118,9 +118,9 @@
 | `showcase-loop-subdivision` · 网格Loop细分 | `web_lab` | rcmg-mesh | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
 | `showcase-nurbs-surface` · 参数曲面与控制网 | `web_lab` | rcmg-surface | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
 | `showcase-simd-lanes` · SIMD数据与逐Lane计算 | `web_lab` | rcmg-simd | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
-| `showcase-pointcloud-normal` · 点云PCA法线 | `web_lab` | rcmg-algo | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
+| `showcase-pointcloud-normal` · 点云PCA法线 | `web_lab` | rcmg-algo | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
 | `showcase-robot-forward` · 机器人DH运动学 | `web_lab` | rcmg-robot | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
-| `showcase-robot-position-ik` · 机器人位置逆运动学 | `web_lab` | rcmg-robot | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
+| `showcase-robot-position-ik` · 机器人位置逆运动学 | `web_lab` | rcmg-robot | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
 | `showcase-physics-body-data` · 物理规范数据、姿态与米制范围 | `web_lab` | rcmg-physics | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
 | `showcase-gravity-integration` · 物理积分与阻尼 | `web_lab` | rcmg-physics | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
 | `showcase-pid-control` · 反馈控制与原刚体响应 | `web_lab` | rcmg-autonomous, rcmg-physics | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
@@ -224,7 +224,7 @@
 | `showcase-analytic-precision` · 原生精度与解析几何 | `web_lab` | rcmg-geometry, rcmg-curve | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
 | `showcase-parametric-native` · 十种曲线：原生 f64 与精度损失 | `web_lab` | rcmg-curve | 未验 / 未验 / 未验 / 通过 / 通过 / 未验 |
 | `showcase-curve-differentiation` · 曲线的一阶与二阶微分 | `web_lab` | rcmg-curve, rcmg-calculus | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
-| `showcase-polygon-material` · 多边形材料域：布尔、孔与自交 | `web_lab` | rcmg-topo | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
+| `showcase-polygon-material` · 多边形材料域：布尔、孔与自交 | `web_lab` | rcmg-topo | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
 | `showcase-polygon-offset` · 轮廓偏移与笔划：孔、分裂和端帽 | `web_lab` | rcmg-topo | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
 | `polygon_scaling` · 材料域布尔规模测量 | `performance_probe` | rcmg-topo | 通过 / 通过 / 不适用 / 不适用 / 不适用 / 未验 |
 | `polygon_offset_scaling` · 直边材料偏移规模探针 | `performance_probe` | rcmg-topo | 通过 / 通过 / 不适用 / 不适用 / 不适用 / 不适用 |
@@ -248,7 +248,7 @@
 | `showcase-hammersley-2d` · Hammersley：总点数改变分布 | `web_lab` | rcmg-stats | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
 | `showcase-hammersley-hemisphere` · Hammersley：立体角均匀半球 | `web_lab` | rcmg-stats | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
 | `showcase-boolean-copy-array` · 复制阵列：逐孔布尔与闭合曲面 | `web_lab` | rcmg-cad | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
-| `showcase-boolean-housing` · 三维布尔：多孔壳体再求交、差、并 | `web_lab` | rcmg-cad | 通过 / 通过 / 通过 / 通过 / 通过 / 阻碍 |
+| `showcase-boolean-housing` · 三维布尔：多孔壳体再求交、差、并 | `web_lab` | rcmg-cad | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
 | `showcase-boolean-precision` · 三维布尔：薄交体与存储精度 | `web_lab` | rcmg-cad | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
 | `showcase-polyline-fillet` · 开放折线圆角：真实圆弧与点预算 | `web_lab` | rcmg-curve | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
 | `showcase-curve-offset-planar` · 平面曲线偏移：采样与终止 | `web_lab` | rcmg-curve | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |

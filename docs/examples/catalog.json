@@ -4615,9 +4615,14 @@
           "scope": "原PCA五共面样本，两独立预设、真实坡度/原法线摘要、固定种子重放、实际复制JS2/严格TS2与人工图像审查通过。非全点云/噪声/朝向传播完备。"
         },
         "pages_online": {
-          "status": "not_verified",
-          "evidence": [],
-          "scope": "本轮局部视觉/控件通过，待固定公开源CI及真实线上同字节验收，不继承旧迁移标签。"
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/release2-housing-20261213.json"
+            }
+          ],
+          "scope": "公开f4d43ce2/三CI成功，真实Chrome指定案例/参数/种子/复制代码通过，2426非API文件同CI。仅签本快照有限输入，不推断任意几何或全库完备。"
         }
       },
       "description": "修改平面坡度，蓝线显示原点集边界，绿线为checked PCA返回的法线；法线正负方向未定。 / Checked PCA normal from actual planar points; the normal sign is undetermined.",
@@ -4888,9 +4893,14 @@
           "scope": "有限位置IK：31Owner测试、5文档、2真实消费者合同；171/508原生WASM、6独立网页实际复制JS/严格TS与目标/种子交互。非姿态/碰撞/全局可达性。"
         },
         "pages_online": {
-          "status": "not_verified",
-          "evidence": [],
-          "scope": "新IK真实消费者；完成本轮独立原生/WASM和浏览器验收后分别更新，不复用FK旧验收。"
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/release2-housing-20261213.json"
+            }
+          ],
+          "scope": "公开f4d43ce2/三CI成功，真实Chrome指定案例/参数/种子/复制代码通过，2426非API文件同CI。仅签本快照有限输入，不推断任意几何或全库完备。"
         }
       },
       "description": "修改目标、关节初值与迭代预算。灰色初始姿态、绿色已验证解和红色目标分别显示；奇异停滞与外部可达界分开。位置IK不是姿态或碰撞规划。 / Editable target and seed; verified position IK, singular stagnation and outer reach are distinct.",
@@ -19268,11 +19278,11 @@
           "status": "passed",
           "evidence": [
             {
-              "root": "xor",
-              "path": "process/reviews/evidence/rcmg-comprehensive-audit-2026-12-03/plate-edges-r1/manifest.json"
+              "root": "rcmg",
+              "path": "docs/examples/evidence/release2-housing-20261213.json"
             }
           ],
-          "scope": "公开8e6b9e9/Pages47262072560：Topo17及消费者54、两处strict通过；109例210预设/872随机原生-WASM一致；10组定向公网与10文件同CI。贯穿孔无盖底/四壁、真实孔口边、原96边及网格不变、32分片边的显示开关均验；未执行共面合面，不认证全库/全部App/性能。"
+          "scope": "公开f4d43ce2/三CI成功，真实Chrome指定案例/参数/种子/复制代码通过，2426非API文件同CI。仅签本快照有限输入，不推断任意几何或全库完备。"
         }
       },
       "description": "逐步显示原内核的几何、拓扑数量及真实操作回执；派生三角仅显示。 / Step through original kernel geometry, topology and receipts; derived triangles are display only.",
@@ -21017,9 +21027,14 @@
           "scope": "当前有限切片：原生/WASM、真实交互及配对性能实测；产品整体性能与公开发行另验。 / Bounded current slice; product performance and publication separate."
         },
         "pages_online": {
-          "status": "not_verified",
-          "evidence": [],
-          "scope": "新材料域入口，各阶段独立验收，不继承其它例子结果。 / New consumer, independently verified."
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/release2-housing-20261213.json"
+            }
+          ],
+          "scope": "公开f4d43ce2/三CI成功，真实Chrome指定案例/参数/种子/复制代码通过，2426非API文件同CI。仅签本快照有限输入，不推断任意几何或全库完备。"
         }
       },
       "description": "蓝A、橙B是输入轮廓；绿外环、红孔与填充面是Rust材料域结果。切换并/交/差/XOR，查看共享边、点接触、自交、嵌套和合法空集。 / Native regularized material sets, not display-only clipping. 新增24孔构件与交错刀具的四种布尔操作，观察多连通结果；本轮18预设已完成本地浏览器和原生/WASM对照，线上部署另验。",
@@ -28836,14 +28851,14 @@
           "scope": "本轮真实复合壳体及独立体积/拓扑oracle；原生/WASM、Chrome参数/种子/停止/JS/严格浏览器TS。不是任意工业模型、正式npm API或生产性能认证。"
         },
         "pages_online": {
-          "status": "blocked",
+          "status": "passed",
           "evidence": [
             {
               "root": "rcmg",
               "path": "docs/examples/evidence/release2-housing-20261213.json"
             }
           ],
-          "scope": "反向原生角度框的本机修复、367Topo/170例502预设及六页已过；Linux CI和实际线上待验，不能视为已上线。"
+          "scope": "公开f4d43ce2/三CI成功，真实Chrome指定案例/参数/种子/复制代码通过，2426非API文件同CI。仅签本快照有限输入，不推断任意几何或全库完备。"
         }
       },
       "description": "先切内腔、底孔和贯穿侧壁，再对真实复合实体求交/差/并。每步读取上一结果，不用网格假切割。",

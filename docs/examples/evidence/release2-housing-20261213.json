@@ -1,5 +1,5 @@
 {
-  "status": "local_oriented_mesh_repair_verified_ci_online_pending",
+  "status": "verified_public_ci_and_finite_online_acceptance",
   "scope": "Actual CAD/Topo Boolean owner plus native and WASM consumer; f32 BRep, f64 approximate mass. No second JS Boolean kernel; no0.2 registry publishing.",
   "new_demo": {
     "entry": "showcase-boolean-housing",
@@ -211,5 +211,52 @@
       "scope": "Previous comparator snapshot. Current retest covers all changed housing paths; unchanged algorithms not rerun locally. Clean public CI must rerun full matrix."
     },
     "scope": "Test-only equivalence for bounded housing meshes, not a general triangulation algorithm or production exact certificate. Main discrete identities and geometry remain checked. CI/Pages still pending; no release0.2."
+  },
+  "publication": {
+    "status": "verified_public_ci_and_finite_online_acceptance",
+    "source_private": "2877abc2cf34bf73b81f654139ae1777d0985f60",
+    "public_commit": "f4d43ce2027c0d0c3317325e1fdbafec6303c3c2",
+    "public_whitelist_files": 3573,
+    "ci": [
+      {
+        "run": 49081619341,
+        "status": "success"
+      },
+      {
+        "run": 49081619357,
+        "status": "success"
+      },
+      {
+        "run": 49081619413,
+        "status": "success"
+      }
+    ],
+    "pages_artifact": 16662593629,
+    "pages_artifact_sha256": "35ae9e594fbbfe951253cce4bdef943bbc975e11e625c2c21a0dbbed9e62a96e",
+    "public_ci_tests": {
+      "showcase_cases": 171,
+      "presets": 508,
+      "generated_inputs": 2691,
+      "frozen_original_inputs": 2
+    },
+    "online": {
+      "browser_groups": 11,
+      "actual_copied_js": 33,
+      "strict_typescript": 32,
+      "catalog_entries": 191,
+      "routes": 648,
+      "non_api_files_same_ci_bytes": 2426,
+      "api_members_preserved_in_original_zip_not_online_rechecked": 9848,
+      "transport": "First proxy audit1991 files passed/435TLS resets; direct retry435passed; original failure report retained, no HTTP/hash failures swallowed"
+    },
+    "verified_cases": [
+      "polygon-material",
+      "boolean-housing",
+      "boolean-exact-cylinder",
+      "robot-position-ik",
+      "pointcloud-normal",
+      "categorized sidebar"
+    ],
+    "limits": "Finite input and actual interaction acceptance only; not all109families, industrial arbitrary Boolean or production performance certification. All six0.2 work packages remain open. OrdinaryDT/Voronoi and formalbindings still pending; registry0.1.0 unchanged. Backend pilot is not a production DT implementation."
   }
 }

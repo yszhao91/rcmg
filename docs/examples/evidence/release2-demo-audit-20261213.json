@@ -63,5 +63,10 @@
       "demos/showcase/rcmg_showcase_bg.wasm": "4165de3104c3eefacd2633a137a9c041796c08be17cc666845b2562f5ae6e816"
     },
     "registration": "Current source only; v0.1.0 registered packages unchanged. CI/Pages from exact public source still pending."
+  },
+  "public_acceptance": {
+    "source_public": "f4d43ce2027c0d0c3317325e1fdbafec6303c3c2",
+    "receipt": "release2-housing-20261213.json",
+    "scope": "Position IK and PCA finite online cases accepted; no release0.2 completion"
   }
 }
