@@ -1,7 +1,7 @@
 {
   "source_state": "committed",
-  "source_commit": "ebd80b6ce019a98aea5e7d38fbc3c0365a1eb2e5",
-  "base_commit": "ebd80b6ce019a98aea5e7d38fbc3c0365a1eb2e5",
+  "source_commit": "d65a74fd055b8266689a400b9612f1a84641d858",
+  "base_commit": "d65a74fd055b8266689a400b9612f1a84641d858",
   "recipe": {
     "inputs": [
       {
@@ -432,7 +432,7 @@
     "rcmg-topo",
     "rcmg-traits"
   ],
-  "files": 3603,
+  "files": 3604,
   "resources": [
     {
       "source": "rcmg/crates/rcmg-algo/examples/delaunay_backend/tails.rs",
@@ -24078,8 +24078,8 @@
     {
       "source": "rcmg/docs/architecture/mainstream-audit.json",
       "path": "docs/architecture/mainstream-audit.json",
-      "source_sha256": "9917b35f424c03746d23021a9ff2ae25822b6dc2daa8f22ca8eb6aa6dc9db178",
-      "sha256": "9917b35f424c03746d23021a9ff2ae25822b6dc2daa8f22ca8eb6aa6dc9db178",
+      "source_sha256": "7776fcfb10ad6f3d069b3348759d3f35cf681521dda4032946b518a82dfd3714",
+      "sha256": "7776fcfb10ad6f3d069b3348759d3f35cf681521dda4032946b518a82dfd3714",
       "transformed": false
     },
     {
@@ -24391,6 +24391,13 @@
       "transformed": false
     },
     {
+      "source": "rcmg/docs/examples/evidence/release2-final-validation-20261213.json",
+      "path": "docs/examples/evidence/release2-final-validation-20261213.json",
+      "source_sha256": "bf00cac89de3632520c0bf53ead7272989a08cfb94b4dee21542edf92cd63d94",
+      "sha256": "bf00cac89de3632520c0bf53ead7272989a08cfb94b4dee21542edf92cd63d94",
+      "transformed": false
+    },
+    {
       "source": "rcmg/docs/examples/evidence/release2-host-20261213.json",
       "path": "docs/examples/evidence/release2-host-20261213.json",
       "source_sha256": "2e0ef9f030b0998974676239c282a21a2d46222b86fdf6c31d06a6a6e9b6479c",
@@ -24456,8 +24463,8 @@
     {
       "source": "rcmg/docs/examples/evidence/release2-tails-20261213.json",
       "path": "docs/examples/evidence/release2-tails-20261213.json",
-      "source_sha256": "b848a75ac36594418f8e370046c2268ebbf26010bae130bbe9371a6ac04f334f",
-      "sha256": "b848a75ac36594418f8e370046c2268ebbf26010bae130bbe9371a6ac04f334f",
+      "source_sha256": "27c7b37a2241711d3848bca1fa71e5189d182f1372b28b15c391ab27aa1ab08b",
+      "sha256": "27c7b37a2241711d3848bca1fa71e5189d182f1372b28b15c391ab27aa1ab08b",
       "transformed": false
     },
     {
@@ -24750,15 +24757,15 @@
     {
       "source": "rcmg/docs/releases/0.2.0-performance.md",
       "path": "docs/releases/0.2.0-performance.md",
-      "source_sha256": "e1d862ea1f65e90cd3cf3cc17100064d2bad7b3e19d9d4db6c82482df3c934fb",
-      "sha256": "e1d862ea1f65e90cd3cf3cc17100064d2bad7b3e19d9d4db6c82482df3c934fb",
+      "source_sha256": "7281a845a0fefa178026c7b783df7266aa2b6019b5a2854cde935c11d75ed06d",
+      "sha256": "7281a845a0fefa178026c7b783df7266aa2b6019b5a2854cde935c11d75ed06d",
       "transformed": false
     },
     {
       "source": "rcmg/docs/releases/0.2.0.md",
       "path": "docs/releases/0.2.0.md",
-      "source_sha256": "a46e279cd39704eef43fd363959e0a5c295bf46e82fc8f38599f45699b24345b",
-      "sha256": "a46e279cd39704eef43fd363959e0a5c295bf46e82fc8f38599f45699b24345b",
+      "source_sha256": "9e659e1ed4a431238772bfb98bb7d13c1930d1bbfd9ce0fefbfc11f4074a48e8",
+      "sha256": "9e659e1ed4a431238772bfb98bb7d13c1930d1bbfd9ce0fefbfc11f4074a48e8",
       "transformed": false
     },
     {
@@ -26304,15 +26311,15 @@
     {
       "source": "rcmg/README.en.md",
       "path": "README.en.md",
-      "source_sha256": "a3ed83e5bc416587408e28d742e7b1a487442efd1cc5e5000198b56e54404898",
-      "sha256": "a3ed83e5bc416587408e28d742e7b1a487442efd1cc5e5000198b56e54404898",
+      "source_sha256": "acdb6934b69c45061fdfe44f614f012936c78ddfce148c9a32fc17faddbb8a33",
+      "sha256": "acdb6934b69c45061fdfe44f614f012936c78ddfce148c9a32fc17faddbb8a33",
       "transformed": false
     },
     {
       "source": "rcmg/README.md",
       "path": "README.md",
-      "source_sha256": "d4225f517735418292d92e193ddd7e9a02f65df1de6b5817052e6c68609c2351",
-      "sha256": "d4225f517735418292d92e193ddd7e9a02f65df1de6b5817052e6c68609c2351",
+      "source_sha256": "8d5d3fb885ce8beffb02610a480ccc10e3d075220afb12db432767ac85927e95",
+      "sha256": "8d5d3fb885ce8beffb02610a480ccc10e3d075220afb12db432767ac85927e95",
       "transformed": false
     },
     {

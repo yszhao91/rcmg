@@ -1,0 +1,107 @@
+{
+  "status": "accepted_source_CI_Pages_installed_candidate_and_final_Xor; registries_incomplete",
+  "private_source": "ebd80b6ce019a98aea5e7d38fbc3c0365a1eb2e5",
+  "public_source": "e36987834647b4d1457b696f101a3e28c9ab32aa",
+  "public_files_verified": 3685,
+  "CI": [
+    {
+      "id": 49115267048,
+      "name": "Prepare verified RCMG npm inputs",
+      "conclusion": "success"
+    },
+    {
+      "id": 49115266970,
+      "name": "Independent Rust and Web",
+      "conclusion": "success"
+    },
+    {
+      "id": 49115266886,
+      "name": "rcmg documentation and browser demos",
+      "conclusion": "success"
+    }
+  ],
+  "Pages": {
+    "artifact": 16676109495,
+    "zip_sha256": "2b555b9e810c65d09ee23748285a1fdda3af0ae0a60b420e3ca78fdfe5c18419",
+    "critical_records": 248,
+    "actual_browser_groups": [
+      {
+        "check": "planar-api",
+        "status": "passed",
+        "browser_cases": 2,
+        "copied_TS": 6,
+        "raw": "release2-online-planar-api"
+      },
+      {
+        "check": "housing",
+        "status": "passed",
+        "browser_cases": 3,
+        "copied_TS": 6,
+        "raw": "release2-online-qualified-housing-1"
+      },
+      {
+        "check": "planar-offset",
+        "status": "passed",
+        "browser_cases": 2,
+        "copied_TS": 13,
+        "raw": "release2-online-hook-uri-planar-offset-1"
+      },
+      {
+        "check": "delaunay",
+        "status": "passed",
+        "browser_cases": 3,
+        "copied_TS": 10,
+        "raw": "release2-online-hook-uri-delaunay-1"
+      },
+      {
+        "check": "voronoi",
+        "status": "passed",
+        "browser_cases": 2,
+        "copied_TS": 11,
+        "raw": "release2-online-hook-uri-voronoi-1"
+      },
+      {
+        "check": "menu",
+        "status": "passed",
+        "browser_cases": 1,
+        "copied_TS": 0,
+        "raw": "release2-online-hook-uri-menu-1"
+      }
+    ],
+    "copied_TS": 46,
+    "all_same_CI_online_bytes": true,
+    "no_local_resource_substitution": true,
+    "bootstrap_transport_hook": "Only Playwright official GET maxRetries2; same original module URLs, all bytes/geometry/UI/code assertions. Original failures and exact one-line hook retained."
+  },
+  "npm_candidate": {
+    "source_CI": 49115267048,
+    "original_artifact": 16676039284,
+    "Rust": "1.94",
+    "all_raw_manifest_hashes_checked": true,
+    "installed_tgz_JS_strict_TS": true,
+    "real_Vite_Chrome_main_Worker": "3 cases passed",
+    "npm_registry": "0.2 not uploaded; web authorization expired without completion"
+  },
+  "Xor_final_0_2": {
+    "build": "passed",
+    "CLI_MCP_groups": 46,
+    "MCP_history_calls": 23,
+    "actual_executable_sha256": "72282b73a8e735e7f8ddf6c5bdd9a529f02d94f1b2496694c5a04890f9eeef6e",
+    "author_and_recipe_bytes_unchanged": true,
+    "scope": "Pure RCMG tools plus generic scene history, not CAD BRep full author history; unrelated retained App/UI/Renderer candidates not accepted by this receipt."
+  },
+  "performance": {
+    "P50_target": "15/15 groups",
+    "P95_target": "14/15 groups",
+    "P99_target": "8/15 groups",
+    "all_targets_met": false,
+    "known_tail_limit": "7 groups P99 >25%, worst38.5%; exact full records retained, not hidden by P50 or described as all-performance passed."
+  },
+  "registries": {
+    "Cargo_new_versions_published": 11,
+    "Cargo_required_new_versions": 28,
+    "DXF_reused_version": "0.1.0",
+    "npm": "human authentication pending",
+    "Tag_Release": "not_created"
+  }
+}

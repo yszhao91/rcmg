@@ -632,5 +632,71 @@
     "SmallVec candidates rejected for public proof layout/Option niche growth; no SmallVec/boxing kept.",
     "Early incircle-only after measurement started before linker exit and caused locked executable LNK1104. Discarded, sequential rebuilt qualification used.",
     "Misspelled integration target certified_predicates_range rejected by Cargo; rerun actual certified_predicate_range/circumcenter_contract passed."
-  ]
+  ],
+  "performance_target_evaluation": {
+    "goal_fraction": 0.25,
+    "goal_is_not_universal_mathematical_guarantee": true,
+    "all_percentiles_met": false,
+    "by_percentile": {
+      "P50": {
+        "within_target_groups": 15,
+        "total_groups": 15,
+        "outside_target": []
+      },
+      "P95": {
+        "within_target_groups": 14,
+        "total_groups": 15,
+        "outside_target": [
+          {
+            "family": "grid-shuffled",
+            "points": 1000,
+            "overhead_fraction": 0.2977359246643956
+          }
+        ]
+      },
+      "P99": {
+        "within_target_groups": 8,
+        "total_groups": 15,
+        "outside_target": [
+          {
+            "family": "grid-shuffled",
+            "points": 1000,
+            "overhead_fraction": 0.3525430680885975
+          },
+          {
+            "family": "clustered-shuffled",
+            "points": 1000,
+            "overhead_fraction": 0.27631997455470736
+          },
+          {
+            "family": "rotated-line-shuffled",
+            "points": 1000,
+            "overhead_fraction": 0.2710616891712998
+          },
+          {
+            "family": "clustered-shuffled",
+            "points": 10000,
+            "overhead_fraction": 0.3847491380335277
+          },
+          {
+            "family": "near-line-shuffled",
+            "points": 10000,
+            "overhead_fraction": 0.2694049031793613
+          },
+          {
+            "family": "near-line-shuffled",
+            "points": 100000,
+            "overhead_fraction": 0.30435280962662437
+          },
+          {
+            "family": "circle-shuffled",
+            "points": 100000,
+            "overhead_fraction": 0.2782106948161023
+          }
+        ]
+      }
+    },
+    "status": "P50_target_met_for15_groups; P95/P99_not_all_met; retained_explicit_known_limit",
+    "measurement_and_correctness_pass_do_not_imply_all_performance_targets_pass": true
+  }
 }

@@ -134,7 +134,14 @@
         "current_online_receipt": "../examples/evidence/release2-housing-20261213.json"
       },
       "backend_baseline_receipt": "../examples/evidence/release2-delaunay-pilot-20261213.json",
-      "formal_planar_boolean_receipt": "../examples/evidence/release2-planar-ffi-20261213.json"
+      "formal_planar_boolean_receipt": "../examples/evidence/release2-planar-ffi-20261213.json",
+      "known_performance_limits": {
+        "P50_target": "15/15 groups",
+        "P95_target": "14/15 groups",
+        "P99_target": "8/15 groups",
+        "all_targets_met": false,
+        "known_tail_limit": "7 groups P99 >25%, worst38.5%; exact full records retained, not hidden by P50 or described as all-performance passed."
+      }
     }
   },
   "source_snapshot": "原108项审计基线为Xor97a8506；G09/G10按后续真实源码/节点原件更新，不反写历史基线计数。",
