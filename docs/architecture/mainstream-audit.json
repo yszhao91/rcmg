@@ -4,11 +4,11 @@
   "scope": "主流能力合同反向审查，不是每一公开函数等价性或全行业穷尽证明",
   "implementation_phase": "审计/11组合同基线保留；G09/G10按本文件后续有限实现和验收更新，不把实现存在当生产/性能成熟。",
   "execution_policy": {
-    "current": "0.1.0已发行；R2-01/02/03/04已有限签收。正式偏移/笔划公开三CI/Pages与真实线上验证通过；完整0.2 npm候选真实安装/JS/TS/Vite/Worker通过，配方公开验收待完成。R2-05/06两包仍开放。",
+    "current": "0.1.0已发行；R2-01/02/03/04/05已有限签收。完整SDK公开309a2265三CI/Pages、真实当前CI tgz与JS/TS/Vite/Worker通过；R2-06真实Xor 46组协议和23次历史/保存重开通过，性能长尾/最终注册发行仍开放。",
     "delivery": "每节点分别记录Owner、规范数据、真实消费者、独立oracle、native/WASM、复杂输入/预设/随机种子、复制代码及性能；Git/CI/Pages/注册包分开签收",
     "p0": "产品非预期错误优先；相关P0优先修复，不把无关P0全量清理作为高收益功能的前置",
     "reuse": "优先直接吸收成熟开源实现：固定源码/版本，保规范原类型与唯一Owner，来源许可、退化域、性能差分和同源demo同节点验证。",
-    "next_node": "Verify committed expanded npm recipe public closure, then R2-06 real Xor adaptation, performance tails and final registry release. Preserve fixed six-package scope.",
+    "next_node": "Finish R2-06 measured performance/tail gates and final Cargo/npm registry installation, tag and release. Do not expand fixed scope.",
     "release_0_2": {
       "version": "0.2.0",
       "status": "in_progress",
@@ -16,7 +16,7 @@
       "base_release": "0.1.0",
       "base_public_commit": "2b3b8d5ba939803cd3ae93b0b63a6a4ab182ff6b",
       "counting": "Six work packages, not six algorithms or a maturity percentage",
-      "execution": "Single primary agent. R2-01/02/03/04 bounded accepted. Two packages R2-05/06 remain open. Source/demo presence is not production maturity;0.2 not registered.",
+      "execution": "Single primary agent. Five bounded packages R2-01/02/03/04/05 accepted; only R2-06 remains open. Registry0.2 not published. Counts are work packages, not all-library maturity.",
       "packages": [
         {
           "id": "R2-01",
@@ -93,9 +93,10 @@
             "R2-03",
             "R2-04"
           ],
-          "status": "in_progress",
+          "status": "bounded_complete",
           "local_consumer_evidence": "../examples/evidence/release2-sdk-consumer-20261213.json",
-          "remaining": "Public source/CI acceptance of expanded SDK recipe; registry delivery remains R2-06."
+          "remaining": "Final registry delivery belongs to R2-06, not a claim that npm0.2 already exists.",
+          "evidence": "../examples/evidence/release2-sdk-publication-20261213.json"
         },
         {
           "id": "R2-06",
@@ -110,7 +111,9 @@
           "completion_depends_on": [
             "R2-05"
           ],
-          "status": "in_progress"
+          "status": "in_progress",
+          "host_evidence": "../examples/evidence/release2-host-20261213.json",
+          "remaining": "Performance tail/overhead evidence and actual final registry/tag release."
         }
       ],
       "demo_baseline": {
@@ -1959,7 +1962,7 @@
         }
       ],
       "findings": "直边f64多轮廓并/交/差/XOR与正规化已实现，含孔/自交/共边/点接触及原边参数；数值未决显式失败，不等于连续曲线BRep或性能达标；后续连续链/共享索引切片在限定两圆4096点负载中配对中位约25ms，整体性能仍开放，见polygon-arc-20261207示例原件",
-      "implementation_verification": "bounded_native_wasm_host_browser_oracles_verified",
+      "implementation_verification": "bounded_public_native_WASM_SDK_and_real_Xor_verified_per_receipts",
       "native": "verified_bounded_cases",
       "wasm": "same_kernel_showcase_verified",
       "performance": "历史节点性能单独保留；本轮同机4096点配对旧31.97–34.15ms、新36.51–39.89ms，面积不变；一致性修复有回归，未宣称生产性能达标。",
@@ -1967,7 +1970,7 @@
         "showcase-polygon-material",
         "polygon_scaling"
       ],
-      "binding": "public_Rust; showcase_browser_WASM; Xor_CLI_MCP; formal_npm_FFI_not_added",
+      "binding": "正式Rust及0.2开发SDK的JS/TS、拥有型结果、复制数组/一次转移、真实Vite/Worker已验；npm/crates注册版仍0.1.0。见release2-sdk-publication-20261213。",
       "owner_status": "existing_or_proposed_with_existing_capability_family",
       "required_backends": "semantic_capability; alternative paper backends are not all mandatory",
       "acceptance": [
@@ -1990,8 +1993,9 @@
         "N02",
         "D05"
       ],
-      "consumer_boundary": "Xor只作作者/ECS/资源/设备/交互适配，不复制公共内核",
-      "contract_group": "regions"
+      "consumer_boundary": "Xor直接消费Owner；实际CLI/MCP及通用场景历史交错见release2-host-20261213，不代表CAD BRep或持久DT文档已全量验收。",
+      "contract_group": "regions",
+      "host_evidence": "../examples/evidence/release2-host-20261213.json"
     },
     {
       "id": "G10",
@@ -2011,7 +2015,7 @@
         }
       ],
       "findings": "常距直边材料外扩/内缩、开放/闭线笔划、四连接/三端帽及来源链已有限验收；孔消失/分裂/合并、自交、默认容量4096点正负偏移通过。不是一般曲线/变宽或3D实体偏移。；2026-12-11移除Algo非等距平面启发式，原两测试沿Topo材料合同迁移并加强支撑线/面积、零维与三维投影检查",
-      "implementation_verification": "bounded_planar_offset_owner_migration_local_verified_20261211",
+      "implementation_verification": "bounded_public_native_WASM_SDK_and_real_Xor_verified_per_receipts",
       "native": "Topo迁移/材料18、Algo111和strict通过；其余原节点见各自原件",
       "wasm": "本片19预设152生成native-WASM同源，19实际JS/严格TS及调参/预算恢复通过；公开CI另验",
       "performance": "64–4096点、正负偏移/两连接，固定release三进程各7采样；完整数据见节点证据，非p95或生产认证",
@@ -2019,7 +2023,7 @@
         "showcase-polygon-offset",
         "polygon_offset_scaling"
       ],
-      "binding": "Rust原API及同源showcase JSON/WASM；正式通用npm/FFI未在本节点新增",
+      "binding": "正式Rust及0.2开发SDK的JS/TS、拥有型结果、复制数组/一次转移、真实Vite/Worker已验；npm/crates注册版仍0.1.0。见release2-sdk-publication-20261213。",
       "owner_status": "existing_or_proposed_with_existing_capability_family",
       "required_backends": "semantic_capability; alternative paper backends are not all mandatory",
       "acceptance": [
@@ -2043,8 +2047,9 @@
         "G09",
         "G04"
       ],
-      "consumer_boundary": "Xor只作作者/ECS/资源/设备/交互适配，不复制公共内核",
-      "contract_group": "regions"
+      "consumer_boundary": "Xor直接消费Owner；实际CLI/MCP及通用场景历史交错见release2-host-20261213，不代表CAD BRep或持久DT文档已全量验收。",
+      "contract_group": "regions",
+      "host_evidence": "../examples/evidence/release2-host-20261213.json"
     },
     {
       "id": "G11",
@@ -2199,15 +2204,15 @@
           "path": "crates/rcmg-algo/src/structure_catalog.rs"
         }
       ],
-      "findings": "已实现普通f64二维点集DT及来源/维数/邻接/查询/编辑；独立Experimental叶，原认证/Voronoi/中轴条目仍Planned。不是CDT或三维四面体化。",
-      "implementation_verification": "local_native_WASM_Worker_browser_verified_public_CI_pending",
+      "findings": "普通f64二维点集DT及原身份/重复cohort、维数、邻接、定位/最近点和原子编辑已有限验收；同源Voronoi按T03独立核验，不以旧复合Planned条目否定新公共实现。不是CDT、三维四面体化或全输入性能保证。",
+      "implementation_verification": "bounded_public_native_WASM_SDK_and_real_Xor_verified_per_receipts",
       "native": "9 integration+3 extreme unit+1 catalog+5 architecture+1 doctest; selected strictClippy",
       "wasm": "7 formal DT tests included in35 total, actual100k Node grid; same directOwner",
       "performance": "10 datasets x3 repeats; scalar budgets and process peaks recorded; individual25% overhead goal NOT fully met, noP95/P99",
       "demo_ids": [
         "web_delaunay_edit"
       ],
-      "binding": "Formal owning DelaunayGraph/BigUint64Array and bigint IDs, independent-copy snapshots; source0.2 development, npm0.1 not changed",
+      "binding": "正式Rust及0.2开发SDK的JS/TS、拥有型结果、复制数组/一次转移、真实Vite/Worker已验；npm/crates注册版仍0.1.0。见release2-sdk-publication-20261213。",
       "owner_status": "existing_or_proposed_with_existing_capability_family",
       "required_backends": "semantic_capability; alternative paper backends are not all mandatory",
       "acceptance": [
@@ -2228,8 +2233,9 @@
         "N02",
         "G13"
       ],
-      "consumer_boundary": "Xor只作作者/ECS/资源/设备/交互适配，不复制公共内核",
-      "contract_group": "proximity"
+      "consumer_boundary": "Xor直接消费Owner；实际CLI/MCP及通用场景历史交错见release2-host-20261213，不代表CAD BRep或持久DT文档已全量验收。",
+      "contract_group": "proximity",
+      "host_evidence": "../examples/evidence/release2-host-20261213.json"
     },
     {
       "id": "T03",
@@ -2261,14 +2267,14 @@
         }
       ],
       "findings": "同一DT只读对偶，保原来源/修订、有限段/无界射线/整线及精确共圆零长边；有限凹/孔/多片裁剪唯一复用Topo。Geometry判号与带区间舍入构造分开，构造包围超出显式材料容差拒绝。实现存在和有限验证不等于工业CAD/全输入性能成熟。",
-      "implementation_verification": "public_committed_CI_real_online_native_WASM_Worker_bounded_verified",
+      "implementation_verification": "bounded_public_native_WASM_SDK_and_real_Xor_verified_per_receipts",
       "native": "19 DT/dual/clipping integration, 5 Topo clip, 579 Geometry and 367 Topo lib regression (1 existing ignored), root Owner contract; see receipt for exact counts",
       "wasm": "40 formal new/legacy Node groups; 8 scenarios/11 actual copied JS and strict TS plus DT regression; no precision narrowing",
       "performance": "Grid1k/10k/100k one sample each; selected32 cells; process cumulative peak; not P95/P99 or all-distribution guarantee",
       "demo_ids": [
         "web_voronoi_cells"
       ],
-      "binding": "DelaunayGraph.voronoi/clipVoronoiCell, owning once-transfer snapshots, copied typed arrays, explicit bytes and cumulative work; npm0.1 does not include API",
+      "binding": "正式Rust及0.2开发SDK的JS/TS、拥有型结果、复制数组/一次转移、真实Vite/Worker已验；npm/crates注册版仍0.1.0。见release2-sdk-publication-20261213。",
       "owner_status": "existing_or_proposed_with_existing_capability_family",
       "required_backends": "semantic_capability; alternative paper backends are not all mandatory",
       "acceptance": [
@@ -2289,9 +2295,10 @@
         "T02",
         "G09"
       ],
-      "consumer_boundary": "Xor只作作者/ECS/资源/设备/交互适配，不复制公共内核",
+      "consumer_boundary": "Xor直接消费Owner；实际CLI/MCP及通用场景历史交错见release2-host-20261213，不代表CAD BRep或持久DT文档已全量验收。",
       "contract_group": "proximity",
-      "evidence": "../examples/evidence/release2-voronoi-publication-20261213.json"
+      "evidence": "../examples/evidence/release2-voronoi-publication-20261213.json",
+      "host_evidence": "../examples/evidence/release2-host-20261213.json"
     },
     {
       "id": "T04",

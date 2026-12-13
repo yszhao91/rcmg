@@ -3,7 +3,7 @@
 核对日期：2026-12-07。本轮 109 个检查项，覆盖27个Owner、10类问题。
 
 **本页是审计与设计快照，不是新算法交付。** 实现、测试、性能、绑定、演示和产品集成分开认定。
-0.1.0已发行；R2-01/02/03/04已有限签收。正式偏移/笔划公开三CI/Pages与真实线上验证通过；完整0.2 npm候选真实安装/JS/TS/Vite/Worker通过，配方公开验收待完成。R2-05/06两包仍开放。
+0.1.0已发行；R2-01/02/03/04/05已有限签收。完整SDK公开309a2265三CI/Pages、真实当前CI tgz与JS/TS/Vite/Worker通过；R2-06真实Xor 46组协议和23次历史/保存重开通过，性能长尾/最终注册发行仍开放。
 本清单不是全行业所有算法的穷尽证明，也不是函数数、强制新增算法数或完成率。原31项及cga.js逐方法对照与此交叠，不能相加。
 
 | 源码状态 | 检查项 | 含义 |
@@ -127,7 +127,7 @@ P0是下阶段算法修复顺序，本轮不靠修掉少量错误冒充全面补
 | 编号 / Owner | 能力与原入口 | 状态 | 缺口、边界及顺序 |
 | --- | --- | --- | --- |
 | T01 · `rcmg-mesh` | [带孔平面三角化和PSLG CDT](../../crates/rcmg-mesh/src/triangulation) | 实现存在 | P1 · 已有唯一Spade CDT及原子PSLG/来源/预算合同，不重写 |
-| T02 · `rcmg-algo` | [普通点集二维Delaunay](../../crates/rcmg-algo/src/delaunay2/mod.rs) | 实现存在 | P1 · 已实现普通f64二维点集DT及来源/维数/邻接/查询/编辑；独立Experimental叶，原认证/Voronoi/中轴条目仍Planned。不是CDT或三维四面体化。 |
+| T02 · `rcmg-algo` | [普通点集二维Delaunay](../../crates/rcmg-algo/src/delaunay2/mod.rs) | 实现存在 | P1 · 普通f64二维点集DT及原身份/重复cohort、维数、邻接、定位/最近点和原子编辑已有限验收；同源Voronoi按T03独立核验，不以旧复合Planned条目否定新公共实现。不是CDT、三维四面体化或全输入性能保证。 |
 | T03 · `rcmg-algo` | [二维Voronoi/无界单元与裁剪](../../crates/rcmg-algo/src/delaunay2/voronoi/mod.rs) | 实现存在 | P1 · 同一DT只读对偶，保原来源/修订、有限段/无界射线/整线及精确共圆零长边；有限凹/孔/多片裁剪唯一复用Topo。Geometry判号与带区间舍入构造分开，构造包围超出显式材料容差拒绝。实现存在和有限验证不等于工业CAD/全输入性能成熟。 |
 | T04 · `rcmg-algo` | [加权/正则剖分与Power Diagram](../../crates/rcmg-algo/src/structure_catalog.rs) | 未定位公共实现 | P3 · 未定位；属具体消费者驱动的扩展，不与普通DT重复加为首批必做 |
 | T05 · `rcmg-algo` | [三维Delaunay/Voronoi](../../crates/rcmg-algo/src/structure_catalog.rs) | 未定位公共实现 | P2 · 无公开体剖分；二维CDT和四面体谓词均不能代替 |
