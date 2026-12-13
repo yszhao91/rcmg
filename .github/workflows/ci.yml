@@ -24,6 +24,7 @@ jobs:
         run: |
           python tools/examples_catalog.py check --layout standalone
           python tools/test_examples_runtime.py
+          node --test examples/showcase/case-selection.test.mjs
       - name: Resolve each independent workspace once
         run: |
           cargo generate-lockfile

@@ -16,7 +16,7 @@ import {assertFixedQuadrature} from './fixed-quadrature-oracle.mjs';
 import {assertDisplacement} from './displacement-oracle.mjs';
 import {assertSampleDisplacement} from './sample-displacement-oracle.mjs';
 import {assertCurveOffset} from './curve-offset-oracle.mjs';
-import {selectCases} from './case-selection.mjs';
+import {selectShowcaseCases} from './case-selection.mjs';
 import {assertRegistration} from './registration-oracle.mjs';
 import {assertSampling,samplingCases} from './sampling-oracle.mjs';
 import {assertBoolean} from './boolean-oracle.mjs';
@@ -52,7 +52,7 @@ const catalog = JSON.parse(await readFile(resolve(here, '../../docs/examples/cat
 const records = [];
 let currentCase;
 try {
-for (const entry of selectCases(catalog.examples.filter(entry => entry.runtime?.kind === 'showcase'),args.case)) {
+for (const entry of selectShowcaseCases(catalog.examples,args.case)) {
   for (const [preset, input] of Object.entries(entry.runtime.presets)) {
     currentCase={id:entry.id,preset,input};
     // 完整逐步模型可超过Node默认1MiB输出；16MiB是宿主传输预算，不是内核内存上限。

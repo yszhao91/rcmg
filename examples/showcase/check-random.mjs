@@ -16,7 +16,7 @@ import {assertFixedQuadrature} from './fixed-quadrature-oracle.mjs';
 import {assertDisplacement} from './displacement-oracle.mjs';
 import {assertSampleDisplacement} from './sample-displacement-oracle.mjs';
 import {assertCurveOffset} from './curve-offset-oracle.mjs';
-import {selectCases} from './case-selection.mjs';
+import {selectShowcaseCases} from './case-selection.mjs';
 import {assertRegistration} from './registration-oracle.mjs';
 import {assertSampling,samplingCases} from './sampling-oracle.mjs';
 import {assertBoolean} from './boolean-oracle.mjs';
@@ -52,7 +52,7 @@ const report = { status: 'running', selection:args.case||'all', seeds, records, 
 // 正常回执只留有限摘要；首错保留两端原输出，不能仅凭三角索引差异猜测结果。
 let current;
 try {
-  for (const entry of selectCases(catalog.examples.filter(entry => entry.kind === 'web_lab'),args.case)) {
+  for (const entry of selectShowcaseCases(catalog.examples,args.case)) {
     const booleanCase=['boolean-copy-array','boolean-precision'].includes(entry.runtime?.case_id);
     const preserveScenario=['boolean-housing','robot-position-ik'].includes(entry.runtime?.case_id);
     const allVariants=topologyValidationCases.includes(entry.runtime?.case_id)||measurementCases.includes(entry.runtime?.case_id)||['linear-domains','curve-linear-query','planar-self-query','planar-line-query','planar-bezier-query','analytic-line-offset','analytic-circular-offset','native-domain-mapping','curve-plane-search','curve-coincidence-proof','curve-planar-degeneracy','atan2-differentiation','cubic-offset-fit','curve-split','curve-trim','curve-differentiation','constraint-curve-length','sampled-integral','pi-estimate','integration','polyline-turns','mesh-displacement','sample-displacement'].includes(entry.runtime?.case_id)||booleanCase||entry.runtime?.case_id==='polygon-offset'||entry.runtime?.case_id?.startsWith('curve-offset-');

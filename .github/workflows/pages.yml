@@ -64,7 +64,7 @@
         },
         {
           "name": "Validate standalone example catalog",
-          "run": "set -euo pipefail\nmkdir -p pages-logs\n{\npython tools/examples_catalog.py check --layout standalone\npython tools/test_examples_runtime.py\n} 2>&1 | tee pages-logs/example-catalog.log"
+          "run": "set -euo pipefail\nmkdir -p pages-logs\n{\npython tools/examples_catalog.py check --layout standalone\npython tools/test_examples_runtime.py\nnode --test examples/showcase/case-selection.test.mjs\n} 2>&1 | tee pages-logs/example-catalog.log"
         },
         {
           "name": "Install locked VitePress documentation dependencies",

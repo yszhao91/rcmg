@@ -7,3 +7,7 @@ export function selectCases(entries,caseId){
  if(selected.length!==1)throw new Error(`Expected one known --case, got ${selected.length}: ${caseId}`);
  return selected;
 }
+// 正式FFI与showcase都可有runtime/presets；只有此分派能进入Rust showcase CLI。
+export function selectShowcaseCases(entries,caseId){
+ return selectCases(entries.filter(entry=>entry.runtime?.kind==='showcase'),caseId);
+}

@@ -1,0 +1,45 @@
+{
+  "status": "local_verified_public_CI_pending",
+  "source_parent": "1922731eb28315210f418fdfb97df31781d676b5",
+  "failed_public_source": "499e1d92edd75b5b680e52172bc303a2b40086e3",
+  "failed_pages_run": 49091012240,
+  "already_passed": [
+    "Independent 49091012290",
+    "npm 49091012269"
+  ],
+  "cause": "Random runner routed formal FFI runtime presets into showcase CLI. Existing 171 cases/508 presets/2691 generated inputs passed before unknown formal case.",
+  "fix": "Use shared runtime.kind=showcase selection in both runners; exact catalog-to-Rust dispatcher completeness and rejected empty/unknown/FFI selection are tested. Formal FFI tests remain separate.",
+  "local": {
+    "selector_tests": 2,
+    "workflow_tests": 12,
+    "actual_polygon_native_wasm_generated": 8
+  },
+  "first_smoke_attempt": "Preserved ENOENT from incorrect release executable path; rerun accepted existing debug executable, no Rust build or geometry changes.",
+  "files": [
+    {
+      "path": "planar-public-pages-failure.log",
+      "sha256": "1f860aa0bec6eb81fa9d97a96d7d96c033c0f9d9aac99563faaa33dfb9f0ef3c"
+    },
+    {
+      "path": "planar-native-dispatch-tests.log",
+      "sha256": "79f9fabd6a43057bad15a32a8048fca58c8fe2c92672458d0b3a13cd61fdf6a1"
+    },
+    {
+      "path": "planar-native-dispatch-workflow.log",
+      "sha256": "72f50609d88f87cff38cb0b543e5947495211d59abd58310e5b4d7a16496468b"
+    },
+    {
+      "path": "planar-native-dispatch-random.log",
+      "sha256": "b6e3ed2b0a2d01b4b3973745cfb0e2555d0133fcdfbb8f4d7797ab74bf1e6d31"
+    },
+    {
+      "path": "planar-native-dispatch-random-fixed.log",
+      "sha256": "68f49139385dc613e0e546ce0d5b333b3e01aea39dd88224eea9c205f0b12705"
+    },
+    {
+      "path": "planar-native-dispatch-random-fixed.json",
+      "sha256": "a53adbbe293abf09546fdf5018985261123ab4cdcf8e15544046994da1000b7e"
+    }
+  ],
+  "release": "0.2 not published; four R2 packages remain open"
+}

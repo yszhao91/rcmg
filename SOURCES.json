@@ -1,7 +1,7 @@
 {
   "source_state": "committed",
-  "source_commit": "1922731eb28315210f418fdfb97df31781d676b5",
-  "base_commit": "1922731eb28315210f418fdfb97df31781d676b5",
+  "source_commit": "6534526824d6d755c103421ffb1e94a01f24e004",
+  "base_commit": "6534526824d6d755c103421ffb1e94a01f24e004",
   "recipe": {
     "inputs": [
       {
@@ -182,7 +182,7 @@
       {
         "path": "scripts/oss_release/ci.py",
         "kind": "generator",
-        "sha256": "1fc85691ae928ff89b18bac82e4fb92bbba948780b7b363da85cf222d17fbb00"
+        "sha256": "c482888bc734d21f1ee3d74ef91da7ed98e41265334e7e56885ea773bc6d2d7e"
       },
       {
         "path": "scripts/oss_release/ci_platform.py",
@@ -297,7 +297,7 @@
       {
         "path": "scripts/oss_release/pages_workflow.py",
         "kind": "generator",
-        "sha256": "aa70d19360e01492a6f3ff626327ab212c9b1010cdd10e0413b6e0bdcc6a5b16"
+        "sha256": "e45f209340dc9b2be8879073a6871bb595a03a866be504f5f0feed58217bd03d"
       },
       {
         "path": "scripts/oss_release/provenance.py",
@@ -371,7 +371,7 @@
       "dependency_revisions": {},
       "distribution": "crates-io"
     },
-    "sha256": "d09e4c44891f6f7a7d8bbf1a75c80fa60bfc7cd74a8caaf51b5e2571a859a9b9"
+    "sha256": "2036961d4bb2aab137f15470a401a7b683f103588360ac1fb5e87513d8fd0529"
   },
   "repository": "rcmg",
   "mode": "release",
@@ -407,7 +407,7 @@
     "rcmg-topo",
     "rcmg-traits"
   ],
-  "files": 3511,
+  "files": 3513,
   "resources": [
     {
       "source": "rcmg/crates/rcmg-algo/examples/delaunay_backend_probe.rs",
@@ -23774,6 +23774,13 @@
       "transformed": false
     },
     {
+      "source": "rcmg/docs/examples/evidence/release2-runtime-dispatch-20261213.json",
+      "path": "docs/examples/evidence/release2-runtime-dispatch-20261213.json",
+      "source_sha256": "5c8c0709e38ae1c1097230a6dccca2548a4aa4cd15e9fe9f0e5dfa1e62d3a761",
+      "sha256": "5c8c0709e38ae1c1097230a6dccca2548a4aa4cd15e9fe9f0e5dfa1e62d3a761",
+      "transformed": false
+    },
+    {
       "source": "rcmg/docs/examples/evidence/sample-displacement-20261211.json",
       "path": "docs/examples/evidence/sample-displacement-20261211.json",
       "source_sha256": "fd6aed1cadcc5a0583dfa014308b08275675a4c99a61fc60d2bc67d21eb0a824",
@@ -24049,8 +24056,8 @@
     {
       "source": "rcmg/docs/releases/0.2.0.md",
       "path": "docs/releases/0.2.0.md",
-      "source_sha256": "7fb1629f2951d48308a9f718d8e57523c8a35ae224215d7f2fc0661803eade9c",
-      "sha256": "7fb1629f2951d48308a9f718d8e57523c8a35ae224215d7f2fc0661803eade9c",
+      "source_sha256": "a55dd368cec6ff5483cc542637594e000b595fe2f4f1353b88023980ae790785",
+      "sha256": "a55dd368cec6ff5483cc542637594e000b595fe2f4f1353b88023980ae790785",
       "transformed": false
     },
     {
@@ -24161,22 +24168,29 @@
     {
       "source": "rcmg/examples/showcase/case-selection.mjs",
       "path": "examples/showcase/case-selection.mjs",
-      "source_sha256": "e5ec10274d192469f4e21b5f1c0e3ea29dc406e7ee34ebbf8876ca67b442963e",
-      "sha256": "e5ec10274d192469f4e21b5f1c0e3ea29dc406e7ee34ebbf8876ca67b442963e",
+      "source_sha256": "f264afec3ec6391689f98292ae2a7321ab529694245beb1ac3e427ef39a9da65",
+      "sha256": "f264afec3ec6391689f98292ae2a7321ab529694245beb1ac3e427ef39a9da65",
+      "transformed": false
+    },
+    {
+      "source": "rcmg/examples/showcase/case-selection.test.mjs",
+      "path": "examples/showcase/case-selection.test.mjs",
+      "source_sha256": "f4bd0b4e189a0f27d186ab20c40b1d0d6ee8efffeb9456543e0c736fbafb542b",
+      "sha256": "f4bd0b4e189a0f27d186ab20c40b1d0d6ee8efffeb9456543e0c736fbafb542b",
       "transformed": false
     },
     {
       "source": "rcmg/examples/showcase/check-random.mjs",
       "path": "examples/showcase/check-random.mjs",
-      "source_sha256": "fc619d81dfe3009d79c9b91043d8070283764ea8aa0f3e72c08cb4eaf5b5a45a",
-      "sha256": "fc619d81dfe3009d79c9b91043d8070283764ea8aa0f3e72c08cb4eaf5b5a45a",
+      "source_sha256": "6d557e9eeca7766abef920fb36ce73b98fb4849e64a60457777f815f85f7af8b",
+      "sha256": "6d557e9eeca7766abef920fb36ce73b98fb4849e64a60457777f815f85f7af8b",
       "transformed": false
     },
     {
       "source": "rcmg/examples/showcase/check-wasm.mjs",
       "path": "examples/showcase/check-wasm.mjs",
-      "source_sha256": "b7952bb1575583320e46a27f59d8dda6090416d072c3e31c74dee6043959535a",
-      "sha256": "b7952bb1575583320e46a27f59d8dda6090416d072c3e31c74dee6043959535a",
+      "source_sha256": "7e1dc024cc6478f12585767d53fdf2e22d6bbe11169deb53af009c0ede67525d",
+      "sha256": "7e1dc024cc6478f12585767d53fdf2e22d6bbe11169deb53af009c0ede67525d",
       "transformed": false
     },
     {
@@ -26170,13 +26184,13 @@
     {
       "source": null,
       "path": ".github/workflows/ci.yml",
-      "sha256": "34023b9d82299420b60bdeccd715355a2696775e14e2c6e123652f45f6577242",
+      "sha256": "285bdbd72052d01d00c134b1006950e4a794c6f91827cfdc39cd6140c8dd4b6b",
       "transformed": true
     },
     {
       "source": null,
       "path": ".github/workflows/pages.yml",
-      "sha256": "5462fb7a757612603f094d1c067ee53fd35648e0bf8a5ad7bfddc8c6cfc67336",
+      "sha256": "3eb75ca330b48073f12770ce15dc93c6411164bb663a0ad7b16ecf84707eb6ff",
       "transformed": true
     },
     {
