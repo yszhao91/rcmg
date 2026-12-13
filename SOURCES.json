@@ -1,7 +1,7 @@
 {
   "source_state": "committed",
-  "source_commit": "fba66f0115b107a3bab707d77294494d97c086f7",
-  "base_commit": "fba66f0115b107a3bab707d77294494d97c086f7",
+  "source_commit": "d568cb3bc470ac4aa0755ef7e6748bd6dfb1d436",
+  "base_commit": "d568cb3bc470ac4aa0755ef7e6748bd6dfb1d436",
   "recipe": {
     "inputs": [
       {
@@ -407,7 +407,7 @@
     "rcmg-topo",
     "rcmg-traits"
   ],
-  "files": 3475,
+  "files": 3476,
   "resources": [
     {
       "source": "rcmg/crates/rcmg-algo/tests/boolean_material_contract.rs",
@@ -20242,15 +20242,22 @@
     {
       "source": "rcmg/crates/rcmg-topo/src/exact_brep/periodic_seams/phased_ring.rs",
       "path": "crates/rcmg-topo/src/exact_brep/periodic_seams/phased_ring.rs",
-      "source_sha256": "3f19a4736e2bd3abe515bcd46d6c98ae323423a11945872f0980bf97857dcc43",
-      "sha256": "3f19a4736e2bd3abe515bcd46d6c98ae323423a11945872f0980bf97857dcc43",
+      "source_sha256": "1e5ba09977f2d71e9d6a7de83d4332a39eb1625632152332e42bef5fe4be6347",
+      "sha256": "1e5ba09977f2d71e9d6a7de83d4332a39eb1625632152332e42bef5fe4be6347",
+      "transformed": false
+    },
+    {
+      "source": "rcmg/crates/rcmg-topo/src/exact_brep/periodic_seams/tests/reversed.rs",
+      "path": "crates/rcmg-topo/src/exact_brep/periodic_seams/tests/reversed.rs",
+      "source_sha256": "f932565a511f8b6a90ae154c4b857e295b71b75f70eebb0c2b7017942a1495e9",
+      "sha256": "f932565a511f8b6a90ae154c4b857e295b71b75f70eebb0c2b7017942a1495e9",
       "transformed": false
     },
     {
       "source": "rcmg/crates/rcmg-topo/src/exact_brep/periodic_seams/tests.rs",
       "path": "crates/rcmg-topo/src/exact_brep/periodic_seams/tests.rs",
-      "source_sha256": "aa888d8f842280a01d596a3434b7fa0bbfaa71a6c684abf966800d1aaa6692a5",
-      "sha256": "aa888d8f842280a01d596a3434b7fa0bbfaa71a6c684abf966800d1aaa6692a5",
+      "source_sha256": "01e46d3e3d1acc2716d8ce98dc554bdf3aabfb13ebf53c93f2ea97d7d5a6b22d",
+      "sha256": "01e46d3e3d1acc2716d8ce98dc554bdf3aabfb13ebf53c93f2ea97d7d5a6b22d",
       "transformed": false
     },
     {
@@ -23280,8 +23287,8 @@
     {
       "source": "rcmg/docs/architecture/mainstream-audit.json",
       "path": "docs/architecture/mainstream-audit.json",
-      "source_sha256": "9bf4bba044a3f8a6f39eb3e513f5bf0c644d5cee4898698e94efba4f58e87c85",
-      "sha256": "9bf4bba044a3f8a6f39eb3e513f5bf0c644d5cee4898698e94efba4f58e87c85",
+      "source_sha256": "94161d5eea179578ca21eda159d39a2c1a63f0677ad6228ab4369ad28068b038",
+      "sha256": "94161d5eea179578ca21eda159d39a2c1a63f0677ad6228ab4369ad28068b038",
       "transformed": false
     },
     {
@@ -23322,8 +23329,8 @@
     {
       "source": "rcmg/docs/examples/catalog.json",
       "path": "docs/examples/catalog.json",
-      "source_sha256": "60b3a4f77e6a68551a09510e9c41d3163f7b71d7424af479b66493b0b6f6d602",
-      "sha256": "60b3a4f77e6a68551a09510e9c41d3163f7b71d7424af479b66493b0b6f6d602",
+      "source_sha256": "c0c9b0682be3f83cc374eadc83bca2cb9668e9576232c17288910a2429aeed0c",
+      "sha256": "c0c9b0682be3f83cc374eadc83bca2cb9668e9576232c17288910a2429aeed0c",
       "transformed": false
     },
     {
@@ -23553,8 +23560,8 @@
     {
       "source": "rcmg/docs/examples/evidence/release2-housing-20261213.json",
       "path": "docs/examples/evidence/release2-housing-20261213.json",
-      "source_sha256": "c9109931b377a6e1ce9d9840c2e041c9e8d923f5ff39b7352b4472dfbbb4493a",
-      "sha256": "c9109931b377a6e1ce9d9840c2e041c9e8d923f5ff39b7352b4472dfbbb4493a",
+      "source_sha256": "8955085e62d7964ae5f8269394e269e53933b1746f3142fa41baf2b77b45cf6b",
+      "sha256": "8955085e62d7964ae5f8269394e269e53933b1746f3142fa41baf2b77b45cf6b",
       "transformed": false
     },
     {
@@ -23840,8 +23847,8 @@
     {
       "source": "rcmg/docs/releases/0.2.0.md",
       "path": "docs/releases/0.2.0.md",
-      "source_sha256": "a0a36ae8616d388bc582b7d03cfcd81c38e6cec101b46bf0455e3c31f3d354ad",
-      "sha256": "a0a36ae8616d388bc582b7d03cfcd81c38e6cec101b46bf0455e3c31f3d354ad",
+      "source_sha256": "733814aab70e19c53463d74c3c338ac586765cdf15cdacffa69e5c7c162ac6fa",
+      "sha256": "733814aab70e19c53463d74c3c338ac586765cdf15cdacffa69e5c7c162ac6fa",
       "transformed": false
     },
     {

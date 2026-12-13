@@ -1,5 +1,5 @@
 {
-  "status": "local_verified_ci_periodic_classification_failed",
+  "status": "local_periodic_repair_verified_ci_and_online_pending",
   "scope": "Actual CAD/Topo Boolean owner plus native and WASM consumer; f32 BRep, f64 approximate mass. No second JS Boolean kernel; no0.2 registry publishing.",
   "new_demo": {
     "entry": "showcase-boolean-housing",
@@ -113,5 +113,29 @@
     "wasm_seams": 11,
     "same_reported_seam_endpoints": true,
     "algorithm_fixed": false
+  },
+  "local_periodic_repair": {
+    "root_cause": "Native full circles may use a reversed, phase-shifted angular frame. Comparing a rounded anchor minus period loses a rounding step; the old witness required the same positive angular frame.",
+    "repair": "Original closed-curve identity and one-native-cycle construction, exact signed affine angular expression, existing Scalar Expansion64/Interval64/certified f32 round. No epsilon widening, pcurve mutation or comparison relaxation.",
+    "qualifications": "Same original face/loop/opposite double-use, valid native ranges and primitive U period; geometry/native validation remains prerequisite. Not arbitrary curve seam certification.",
+    "tests": {
+      "topo": 367,
+      "existing_ignored": 1,
+      "native_wasm_cases": 170,
+      "native_wasm_presets": 502,
+      "housing_independent_scenarios": 6,
+      "browser_groups": 4,
+      "copied_js": 7,
+      "strict_browser_ts": 6,
+      "clippy": "passed -D warnings",
+      "reversed_phase_regression": "pass including0.3,1e-8,f32minsub",
+      "forged_phase_negative": "rejected"
+    },
+    "local_runtime_hashes": {
+      "demos/pkg/rcmg_ffi.js": "aa54ce3e85a02d171447272db95a7e436e1a47e5b8484c038f4e78d8e6acd21c",
+      "demos/pkg/rcmg_ffi_bg.wasm": "216212fc2119d8a992f6c0ab5372c1ac67d44ef50c12c0fffd632f7d253ba950",
+      "demos/showcase/rcmg_showcase.js": "22e66436c69b26e1d5bd5b5c21586733adeeb84f624cd28236a947798540b129",
+      "demos/showcase/rcmg_showcase_bg.wasm": "252ba05168814a2503c52c5e2c3f883a8d2a11c3b30eb51c7f83db041775bcdf"
+    }
   }
 }

@@ -28545,7 +28545,7 @@
               "path": "docs/examples/evidence/release2-housing-20261213.json"
             }
           ],
-          "scope": "本机通过；Linux原生/WASM薄壁九孔的参数接缝分类10/11不一致，CI部署被阻止，未放宽比较。"
+          "scope": "反向原生角度框的本机修复、367Topo/170例502预设及六页已过；Linux CI和实际线上待验，不能视为已上线。"
         }
       },
       "description": "先切内腔、底孔和贯穿侧壁，再对真实复合实体求交/差/并。每步读取上一结果，不用网格假切割。",

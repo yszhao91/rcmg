@@ -88,6 +88,9 @@ fn walls_at(count: usize, phase: f32) -> (BRepTopology, Vec<EdgeId>) {
     t.validate().unwrap();
     (t, seams)
 }
+
+mod reversed;
+
 #[test]
 fn phased_full_circle_requires_matching_native_ring_not_a_near_period() {
     for phase in [core::f32::consts::FRAC_PI_2, -0.75, 0.3, 2.7] {
