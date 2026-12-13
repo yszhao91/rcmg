@@ -14,7 +14,7 @@
 | `algorithm` | 原几何依赖、通用算法、空间查询、碰撞和约束；独立 Rust 示例选择此项 |
 | `cad` / 其他领域 | 领域适配层仍公开；Rust WASM 编译与每项 API 的浏览器可运行性分别检查 |
 | `platform-*` | GPU、SIMD、外部语言扩展，按 feature 选入；不由 Web 示例自动启用 |
-| `rcmg-ffi/javascript` | 已发行0.1为7函数；0.2候选另含正式区域布尔/偏移/笔划、点集及同源对偶图。完整出站面归FFI的`wasm-api.json`，不是全库自动绑定 |
+| `rcmg-ffi/javascript` | 0.2.0已发行，保留原7函数，另含正式区域布尔/偏移/笔划、点集及同源对偶图。完整出站面归FFI的`wasm-api.json`，不是全库自动绑定 |
 
 原数学公开类型、边界检查、来源身份、数值错误、取消与预算合同不因平台变化而放宽。宿主负责把业务单位统一后传入，算法和 JS 桥不偷偷把米、厘米互换。
 
@@ -43,17 +43,17 @@ rcmg = { path = "../../rcmg", default-features = false, features = ["algorithm"]
 
 ### 0.2正式绑定合同与0.1的区别
 
-0.2候选包含10函数、11个拥有型结果/选项/图类和5枚举；这些是出站符号分类，不是26种算法。
+0.2.0包含10函数、11个拥有型结果/选项/图类和5枚举；这些是出站符号分类，不是26种算法。
 唯一清单为[FFI出站合同](../crates/rcmg-ffi/wasm-api.json)。npm装配器同时检查Web/Node生成声明，
 拒绝遗漏类、枚举或暗增未审核导出。ESM/CJS转发同一Node实例；Web仍须异步初始化。
 候选真实tgz已离线安装，Node三入口、严格ES2022 TypeScript及编译后运行、Vite根/子路径与
 390px浏览器主线程/独立Worker通过。拥有型对象用`free`释放，`take*`只转移一次，getter复制。
 生成声明原字节保留；包类型入口引入标准Disposable库，实测TypeScript5.9.3，不自造类声明。
-0.2候选已通过真实宿主CLI/MCP/历史验收和性能长尾测量；实际注册安装与最终发行状态以[版本台账](releases/0.2.0.md)为准。
+0.2.0已通过真实注册安装、宿主CLI/MCP/历史验收及性能测量；P95/P99额外成本未全部达到25%目标，具体分布见性能报告。渠道记录以[版本台账](releases/0.2.0.md)为准。
 
-### 已发行0.1的接入方式
+### 保留的七个基础函数
 
-正式 npm 包已发布：`npm install @xort/rcmg@0.1.0`。注册站制品已独立安装并核对全部153文件，Node ESM/CJS、严格TypeScript和编译后运行通过。浏览器/Vite初始化代码见[中英文README](../README.md#npm)；此包仍仅包含下列七接口，不把演示ABI当通用SDK。
+正式 npm 包：`npm install @xort/rcmg@0.2.0`。实际注册站制品的159文件与上传原件一致，独立安装、Node ESM/CJS、严格TypeScript及运行、Vite根/子路径/390px和独立Worker通过。浏览器初始化见[中英文README](../README.md#npm)；下列是保留的七个基础函数，新增材料域与对偶接口见后文，不把演示ABI当通用SDK。
 
 `rcmg-ffi` 使用可选 `wasm-bindgen = 0.2.118`，由 `javascript` feature 选入；具体计算依赖以该 crate 的 manifest 为准，Python 与 NumPy feature 不被连带启用。绑定只把数组变成原公共类型，调用原内核，再把结果或错误交回 JavaScript。已发行0.1的7个命名导出如下；当前源码新增合同另见上节，参数顺序、输出布局和异常准入的权威入口是 [javascript.rs](../crates/rcmg-ffi/src/javascript.rs)。
 
@@ -115,9 +115,9 @@ cargo build --manifest-path rcmg/Cargo.toml -p rcmg-ffi --features javascript --
 参考：Rust 官方 [wasm32-unknown-unknown 平台说明](https://doc.rust-lang.org/rustc/platform-support/wasm32-unknown-unknown.html) 明确 std 文件/线程限制；wasm-bindgen 官方 [无打包器的 Web 模块加载](https://wasm-bindgen.github.io/wasm-bindgen/examples/without-a-bundler.html) 定义 `--target web` 的异步初始化方式。本轮依赖版本以锁定的 0.2.118 为准。
 
 
-## 0.2开发接口：平面材料布尔 / Development API
+## 0.2平面材料布尔 / Formal material API
 
-**0.2尚未发行。npm0.1.0提供原七个显式JS函数；Rust/crates.io发布版仍为0.1.0。** 当前源码新增`polygonBoolean`，
+**Rust与npm均已交付0.2.0。** 正式接口`polygonBoolean`，
 使用与本次源码匹配的生成包；不能给已安装的npm0.1.0直接调用。Rust使用原Topo规范类型/API，
 此绑定只转换数据，不增加另一套布尔核。演示在分类侧栏的“平面区域与网格生成”中，四操作各有独立页。
 
@@ -165,7 +165,7 @@ Kernel work, intermediate records and packed output bytes are separate budgets, 
 whole-process memory guarantees. Empty material is a valid success; rejected inputs throw.
 
 
-## 普通二维Delaunay对象（0.2开发） / Delaunay objects (0.2 development)
+## 普通二维Delaunay对象 / Formal Delaunay objects
 
 此处使用本次源码生成的JS/WASM/d.ts，不是npm0.1.0新增了接口。Rust语义与数值域统一见[Algo规范说明](../crates/rcmg-algo/README.md)，不在绑定层另起一套算法。
 
@@ -207,7 +207,7 @@ try {
 
 ## 同源Voronoi与有限域 / Voronoi dual and clipped domains
 
-以下为0.2开发接口，必须使用本节点生成的同源包，注册版0.1.0尚不含这些入口。
+以下为0.2正式接口，使用`@xort/rcmg@0.2.0`；0.1.0不含这些入口。
 Rust直接使用`Delaunay2::voronoi()`借用同一Owner；`cell(id)`复用原来源与邻域。
 `snapshot(max_records)`返回唯一primal和对应外心/对偶/单元关联；不能把临时索号当跨修订ID。
 `cell.clip_to_domain(&domain, PolygonOptions, control)`支持凹域、孔和多片，
@@ -263,7 +263,7 @@ editable points, seeds, domain sizes and tolerances; they do not certify every i
 
 ## 正式闭材料偏移和线笔划 / Material offset and polyline stroke
 
-以下仍是0.2开发包，注册版0.1.0不含这些入口。Rust继续直接使用
+以下为0.2正式接口；0.1.0不含这些入口。Rust继续直接使用
 `rcmg_topo::polygon::offset_polygons/stroke_polylines`和原`StrokeOptions/PolygonOptions`，
 不另建内核。正偏移外扩材料/缩小孔，负偏移内缩材料/扩大孔，零偏移只正规化；
 开放/闭线笔划按正半宽生成带，闭线为环带，重叠/自交区域合并而非重复算面积。

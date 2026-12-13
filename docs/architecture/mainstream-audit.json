@@ -4,11 +4,11 @@
   "scope": "主流能力合同反向审查，不是每一公开函数等价性或全行业穷尽证明",
   "implementation_phase": "审计/11组合同基线保留；G09/G10按本文件后续有限实现和验收更新，不把实现存在当生产/性能成熟。",
   "execution_policy": {
-    "current": "R2-01/02/03/04/05有限关闭；R2-06宿主和15组101热样本尾部通过。自身包冻结0.2候选，注册安装/正式发行仍开放。",
+    "current": "RCMG0.2算法/独立示例/宿主与双注册安装已有限验收。Cargo28新包+DXF0.1、npm0.2 latest及真实注册JS/TS/Vite/Worker通过；GitHub版本封存另核，P95/P99目标未全达。",
     "delivery": "每节点分别记录Owner、规范数据、真实消费者、独立oracle、native/WASM、复杂输入/预设/随机种子、复制代码及性能；Git/CI/Pages/注册包分开签收",
     "p0": "产品非预期错误优先；相关P0优先修复，不把无关P0全量清理作为高收益功能的前置",
     "reuse": "优先直接吸收成熟开源实现：固定源码/版本，保规范原类型与唯一Owner，来源许可、退化域、性能差分和同源demo同节点验证。",
-    "next_node": "Publish accepted0.2 source, verify clean CI/Pages and actual Cargo/npm registry consumers, then tag/Release. Fixed six-package scope unchanged.",
+    "next_node": "Seal GitHub v0.2.0 tag/Release from accepted code plus documentation-only closure. No new algorithm scope.",
     "release_0_2": {
       "version": "0.2.0",
       "status": "in_progress",
@@ -16,7 +16,7 @@
       "base_release": "0.1.0",
       "base_public_commit": "2b3b8d5ba939803cd3ae93b0b63a6a4ab182ff6b",
       "counting": "Six work packages, not six algorithms or a maturity percentage",
-      "execution": "Single primary agent. Five bounded packages R2-01/02/03/04/05 accepted; only R2-06 remains open. Registry0.2 not published. Counts are work packages, not all-library maturity.",
+      "execution": "Single primary agent. Five bounded packages accepted; R2-06 code/demos/hosts/performance measurement and actual Cargo/npm registries verified, awaiting GitHub tag/Release sealing. Remaining P95/P99 targets explicit; not all-library maturity.",
       "packages": [
         {
           "id": "R2-01",
@@ -95,7 +95,7 @@
           ],
           "status": "bounded_complete",
           "local_consumer_evidence": "../examples/evidence/release2-sdk-consumer-20261213.json",
-          "remaining": "Final registry delivery belongs to R2-06, not a claim that npm0.2 already exists.",
+          "remaining": "None within R2-05; actual registry delivery verified by R2-06 registration receipt.",
           "evidence": "../examples/evidence/release2-sdk-publication-20261213.json"
         },
         {
@@ -111,10 +111,11 @@
           "completion_depends_on": [
             "R2-05"
           ],
-          "status": "in_progress",
+          "status": "ready_for_tag",
           "host_evidence": "../examples/evidence/release2-host-20261213.json",
-          "remaining": "Final independent CI/Pages, Cargo/npm registry artifacts and installed consumers, Tag/Release.",
-          "performance_evidence": "../examples/evidence/release2-tails-20261213.json"
+          "remaining": "GitHub tag/Release and final delivery metadata only; registries and actual consumers passed.",
+          "performance_evidence": "../examples/evidence/release2-tails-20261213.json",
+          "registry_evidence": "../examples/evidence/release2-registration-20261213.json"
         }
       ],
       "demo_baseline": {
@@ -141,6 +142,11 @@
         "P99_target": "8/15 groups",
         "all_targets_met": false,
         "known_tail_limit": "7 groups P99 >25%, worst38.5%; exact full records retained, not hidden by P50 or described as all-performance passed."
+      },
+      "channels": {
+        "Cargo": "28new0.2 versions + audited DXF0.1 verified",
+        "npm": "@xort/rcmg0.2.0 latest, actual159files/JS/TS/Vite/Worker passed",
+        "GitHub": "Tag/Release pending separate verification"
       }
     }
   },
@@ -1978,7 +1984,7 @@
         "showcase-polygon-material",
         "polygon_scaling"
       ],
-      "binding": "正式Rust及0.2开发SDK的JS/TS、拥有型结果、复制数组/一次转移、真实Vite/Worker已验；npm/crates注册版仍0.1.0。见release2-sdk-publication-20261213。",
+      "binding": "Rust/crates.io0.2与npm0.2正式接口已实际注册消费；所有权/复制/一次转移及JS/TS/Vite/Worker通过。非全部Rust自动绑定，见唯一FFI出站清单。",
       "owner_status": "existing_or_proposed_with_existing_capability_family",
       "required_backends": "semantic_capability; alternative paper backends are not all mandatory",
       "acceptance": [
@@ -2003,7 +2009,8 @@
       ],
       "consumer_boundary": "Xor直接消费Owner；实际CLI/MCP及通用场景历史交错见release2-host-20261213，不代表CAD BRep或持久DT文档已全量验收。",
       "contract_group": "regions",
-      "host_evidence": "../examples/evidence/release2-host-20261213.json"
+      "host_evidence": "../examples/evidence/release2-host-20261213.json",
+      "binding_evidence": "../examples/evidence/release2-registration-20261213.json"
     },
     {
       "id": "G10",
@@ -2031,7 +2038,7 @@
         "showcase-polygon-offset",
         "polygon_offset_scaling"
       ],
-      "binding": "正式Rust及0.2开发SDK的JS/TS、拥有型结果、复制数组/一次转移、真实Vite/Worker已验；npm/crates注册版仍0.1.0。见release2-sdk-publication-20261213。",
+      "binding": "Rust/crates.io0.2与npm0.2正式接口已实际注册消费；所有权/复制/一次转移及JS/TS/Vite/Worker通过。非全部Rust自动绑定，见唯一FFI出站清单。",
       "owner_status": "existing_or_proposed_with_existing_capability_family",
       "required_backends": "semantic_capability; alternative paper backends are not all mandatory",
       "acceptance": [
@@ -2057,7 +2064,8 @@
       ],
       "consumer_boundary": "Xor直接消费Owner；实际CLI/MCP及通用场景历史交错见release2-host-20261213，不代表CAD BRep或持久DT文档已全量验收。",
       "contract_group": "regions",
-      "host_evidence": "../examples/evidence/release2-host-20261213.json"
+      "host_evidence": "../examples/evidence/release2-host-20261213.json",
+      "binding_evidence": "../examples/evidence/release2-registration-20261213.json"
     },
     {
       "id": "G11",
@@ -2220,7 +2228,7 @@
       "demo_ids": [
         "web_delaunay_edit"
       ],
-      "binding": "正式Rust及0.2开发SDK的JS/TS、拥有型结果、复制数组/一次转移、真实Vite/Worker已验；npm/crates注册版仍0.1.0。见release2-sdk-publication-20261213。",
+      "binding": "Rust/crates.io0.2与npm0.2正式接口已实际注册消费；所有权/复制/一次转移及JS/TS/Vite/Worker通过。非全部Rust自动绑定，见唯一FFI出站清单。",
       "owner_status": "existing_or_proposed_with_existing_capability_family",
       "required_backends": "semantic_capability; alternative paper backends are not all mandatory",
       "acceptance": [
@@ -2243,7 +2251,8 @@
       ],
       "consumer_boundary": "Xor直接消费Owner；实际CLI/MCP及通用场景历史交错见release2-host-20261213，不代表CAD BRep或持久DT文档已全量验收。",
       "contract_group": "proximity",
-      "host_evidence": "../examples/evidence/release2-host-20261213.json"
+      "host_evidence": "../examples/evidence/release2-host-20261213.json",
+      "binding_evidence": "../examples/evidence/release2-registration-20261213.json"
     },
     {
       "id": "T03",
@@ -2282,7 +2291,7 @@
       "demo_ids": [
         "web_voronoi_cells"
       ],
-      "binding": "正式Rust及0.2开发SDK的JS/TS、拥有型结果、复制数组/一次转移、真实Vite/Worker已验；npm/crates注册版仍0.1.0。见release2-sdk-publication-20261213。",
+      "binding": "Rust/crates.io0.2与npm0.2正式接口已实际注册消费；所有权/复制/一次转移及JS/TS/Vite/Worker通过。非全部Rust自动绑定，见唯一FFI出站清单。",
       "owner_status": "existing_or_proposed_with_existing_capability_family",
       "required_backends": "semantic_capability; alternative paper backends are not all mandatory",
       "acceptance": [
@@ -2306,7 +2315,8 @@
       "consumer_boundary": "Xor直接消费Owner；实际CLI/MCP及通用场景历史交错见release2-host-20261213，不代表CAD BRep或持久DT文档已全量验收。",
       "contract_group": "proximity",
       "evidence": "../examples/evidence/release2-voronoi-publication-20261213.json",
-      "host_evidence": "../examples/evidence/release2-host-20261213.json"
+      "host_evidence": "../examples/evidence/release2-host-20261213.json",
+      "binding_evidence": "../examples/evidence/release2-registration-20261213.json"
     },
     {
       "id": "T04",

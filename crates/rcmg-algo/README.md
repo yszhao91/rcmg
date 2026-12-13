@@ -25,7 +25,7 @@ assert!(report.result.error < 1e-8);
 
 | 用途 | 数据结构 / API | 实现范围 | Owner |
 |---|---|---|---|
-| 普通二维点集DT（0.2开发） | `delaunay2::Delaunay2`、`DelaunaySnapshot`、借用站点/邻域 | 原生f64，来源cohort、低维、CCW三角/对边/凸包，点定位/最近邻及原子编辑；不是CDT/3D/Voronoi | [源码](src/delaunay2/mod.rs) |
+| 普通二维点集DT（0.2） | `delaunay2::Delaunay2`、`DelaunaySnapshot`、借用站点/邻域 | 原生f64，来源cohort、低维、CCW三角/对边/凸包，点定位/最近邻及原子编辑；不是CDT/三维剖分；Voronoi为同源借用视图 | [源码](src/delaunay2/mod.rs) |
 | 三角实体布尔 | `BooleanEngine`、`BooleanResult`；集合操作直接用 `rcmg_topo::BooleanOp` | 双向 BSP 分类、共面处理、边界清理、可选拓扑重建 | [源码](src/boolean/engine.rs) |
 | 曲线/曲面关系 | 布尔子模块的求交与曲面求交接口 | 组合现有曲线、曲面和空间核；支持范围随几何族及终止报告区分 | [源码](src/boolean/mod.rs) |
 | 圆角点列 | `FilletParams`、`fillet_edge`、`variable_radius_fillet` | 恒半径拐角圆弧采样与有限的变半径采样 | [源码](src/fillet.rs) |
@@ -94,7 +94,7 @@ BSD-3-Clause；仅参考统计目标和稳定策略，没有PCL运行时依赖�
 采样行位移直接使用 `rcmg_surface::displace_sample_rows`；旧 `OffsetSurface/offset_surface` 及其静默zip截断已移除，无兼容转发。它不等于连续曲面等距偏移。
 
 
-## 普通点集Delaunay（0.2开发） / Point-set Delaunay (0.2 development)
+## 普通点集Delaunay（0.2） / Point-set Delaunay (0.2)
 
 ```rust
 use rcmg_algo::delaunay2::{Delaunay2, DelaunayOptions};
@@ -120,7 +120,7 @@ assert_eq!(graph.nearest(XY::new(0.5,0.5))?.unwrap().representative(), 40);
 
 **English.** `Delaunay2` owns ordinary Euclidean 2D f64 triangulation, author-supplied u64 IDs and duplicate-position cohorts. It preserves authored bits, low-dimensional sets and source identity through edits. Snapshots have CCW triangles, reciprocal triangle-side adjacency and a hull; their indices are snapshot-local. Borrowed queries use the same backend. Rejected edits preserve the previous state; high-degree removal explicitly rebuilds rather than pretending to be local. Counts are staged work/record budgets, not real-time or process-memory guarantees. Fixed Spade numeric limits apply. This is not CDT, 3D tetrahedralization or certified Voronoi construction. See the [canonical JS/TS/Worker contract](https://yszhao91.github.io/rcmg/docs/WEB_AND_RUST_USAGE.html); published0.1.0 packages do not contain this0.2 API.
 
-## 同源Voronoi、有限域裁剪（0.2开发） / Voronoi and finite domains
+## 同源Voronoi、有限域裁剪（0.2） / Voronoi and finite domains
 
 `graph.voronoi()`是原DT只读视图，`cell(id)`借用同一来源/邻接；不存在另一张可变站点图。
 `snapshot`将原三角外心、无向原边与对偶边、站点单元和有向关联保持在同一修订。

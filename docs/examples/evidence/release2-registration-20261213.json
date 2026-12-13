@@ -1,0 +1,404 @@
+{
+  "status": "both_registries_and_installed_consumers_verified; GitHub_tag_release_checked_separately",
+  "version": "0.2.0",
+  "accepted_code_public": "c22ece1f5b387bb48a7771c271e7be4dfecdcd3a",
+  "accepted_private": "d65a74fd055b8266689a400b9612f1a84641d858",
+  "CI": [
+    {
+      "id": 49118269115,
+      "name": "Prepare verified RCMG npm inputs",
+      "conclusion": "success"
+    },
+    {
+      "id": 49118269037,
+      "name": "Independent Rust and Web",
+      "conclusion": "success"
+    },
+    {
+      "id": 49118269012,
+      "name": "rcmg documentation and browser demos",
+      "conclusion": "success"
+    }
+  ],
+  "Rust": {
+    "new_versions": 28,
+    "total_selected_registry_packages": 29,
+    "reused_DXF": "0.1.0",
+    "official_archives_index_upload_and_consumer_lock_all_equal": true,
+    "records": [
+      {
+        "name": "rcmg-dxf",
+        "version": "0.1.0",
+        "bytes": 21040,
+        "sha256": "6f3558c54cfcc448cf2100c6dedb5ca8f74bb8c34af0dfbdd8c3306bfc701107",
+        "files": 11,
+        "actual_download": "https://static.crates.io/crates/rcmg-dxf/rcmg-dxf-0.1.0.crate",
+        "matches_original_Cargo_upload": true,
+        "unchanged_reused_DXF": true
+      },
+      {
+        "name": "rcmg",
+        "version": "0.2.0",
+        "bytes": 899516,
+        "sha256": "0b21a757a9ab92df97f49dfd8ddc09a2595b2a6aff9ee07b23e020b87145cfe1",
+        "files": 237,
+        "actual_download": "https://static.crates.io/crates/rcmg/rcmg-0.2.0.crate",
+        "matches_original_Cargo_upload": true,
+        "unchanged_reused_DXF": false
+      },
+      {
+        "name": "rcmg-ai",
+        "version": "0.2.0",
+        "bytes": 17576,
+        "sha256": "a2b2ad561d6249fb076ad5bb2b46e4de533895325f514d54d881d6a05ee1d307",
+        "files": 16,
+        "actual_download": "https://static.crates.io/crates/rcmg-ai/rcmg-ai-0.2.0.crate",
+        "matches_original_Cargo_upload": true,
+        "unchanged_reused_DXF": false
+      },
+      {
+        "name": "rcmg-algo",
+        "version": "0.2.0",
+        "bytes": 103924,
+        "sha256": "fa2bd00090dbc50e8facccaedde814575777427517cc10639c7d5189897bc9b3",
+        "files": 95,
+        "actual_download": "https://static.crates.io/crates/rcmg-algo/rcmg-algo-0.2.0.crate",
+        "matches_original_Cargo_upload": true,
+        "unchanged_reused_DXF": false
+      },
+      {
+        "name": "rcmg-autonomous",
+        "version": "0.2.0",
+        "bytes": 23479,
+        "sha256": "fc7f6ef86ca168a752f45ba1ff14da97a1c36adb0b17a47033870900803f467d",
+        "files": 16,
+        "actual_download": "https://static.crates.io/crates/rcmg-autonomous/rcmg-autonomous-0.2.0.crate",
+        "matches_original_Cargo_upload": true,
+        "unchanged_reused_DXF": false
+      },
+      {
+        "name": "rcmg-bim",
+        "version": "0.2.0",
+        "bytes": 16370,
+        "sha256": "bfb8870e279ddb6fd523895a9851386ccc1ff4c5368adbfabc8bcd0479e39c88",
+        "files": 11,
+        "actual_download": "https://static.crates.io/crates/rcmg-bim/rcmg-bim-0.2.0.crate",
+        "matches_original_Cargo_upload": true,
+        "unchanged_reused_DXF": false
+      },
+      {
+        "name": "rcmg-cad",
+        "version": "0.2.0",
+        "bytes": 1582990,
+        "sha256": "94812735bd105813a9b8198291261cac91c15fb8767c48b88a09f61ea96a56a0",
+        "files": 1283,
+        "actual_download": "https://static.crates.io/crates/rcmg-cad/rcmg-cad-0.2.0.crate",
+        "matches_original_Cargo_upload": true,
+        "unchanged_reused_DXF": false
+      },
+      {
+        "name": "rcmg-calculus",
+        "version": "0.2.0",
+        "bytes": 52550,
+        "sha256": "d21bd06351dcb6288e7928d3f8648eb01832dbb07b1df75736ff9c2cbc92b1c9",
+        "files": 49,
+        "actual_download": "https://static.crates.io/crates/rcmg-calculus/rcmg-calculus-0.2.0.crate",
+        "matches_original_Cargo_upload": true,
+        "unchanged_reused_DXF": false
+      },
+      {
+        "name": "rcmg-collision",
+        "version": "0.2.0",
+        "bytes": 37427,
+        "sha256": "ee5e6bc593c8e3f6a1715096c13b128b397364819b00ec901eb517219f05c2e8",
+        "files": 30,
+        "actual_download": "https://static.crates.io/crates/rcmg-collision/rcmg-collision-0.2.0.crate",
+        "matches_original_Cargo_upload": true,
+        "unchanged_reused_DXF": false
+      },
+      {
+        "name": "rcmg-constraints",
+        "version": "0.2.0",
+        "bytes": 64592,
+        "sha256": "fac24d93c81bb0acde053fa86777387b946a2175859da50892693e8862b917b7",
+        "files": 44,
+        "actual_download": "https://static.crates.io/crates/rcmg-constraints/rcmg-constraints-0.2.0.crate",
+        "matches_original_Cargo_upload": true,
+        "unchanged_reused_DXF": false
+      },
+      {
+        "name": "rcmg-core",
+        "version": "0.2.0",
+        "bytes": 115708,
+        "sha256": "f7a33f4df166bdd2a9c3347600e337367c9698fd41c72155689426a1d737d3d1",
+        "files": 111,
+        "actual_download": "https://static.crates.io/crates/rcmg-core/rcmg-core-0.2.0.crate",
+        "matches_original_Cargo_upload": true,
+        "unchanged_reused_DXF": false
+      },
+      {
+        "name": "rcmg-curve",
+        "version": "0.2.0",
+        "bytes": 181916,
+        "sha256": "80339518d5212e23c2fc8c2f72f2985ea8d995077c6b4c71fd8bfe100bb43941",
+        "files": 166,
+        "actual_download": "https://static.crates.io/crates/rcmg-curve/rcmg-curve-0.2.0.crate",
+        "matches_original_Cargo_upload": true,
+        "unchanged_reused_DXF": false
+      },
+      {
+        "name": "rcmg-ffi",
+        "version": "0.2.0",
+        "bytes": 46294,
+        "sha256": "99ff05e01dc0ffc0ec450216c7ec56e3ec87bc57b51e7535d84ea50f1ba638a9",
+        "files": 43,
+        "actual_download": "https://static.crates.io/crates/rcmg-ffi/rcmg-ffi-0.2.0.crate",
+        "matches_original_Cargo_upload": true,
+        "unchanged_reused_DXF": false
+      },
+      {
+        "name": "rcmg-game",
+        "version": "0.2.0",
+        "bytes": 84974,
+        "sha256": "3e2bd049fb700fe0faac6abfa920e49c670a2093aab36d28d0685fc7ef4a8da9",
+        "files": 62,
+        "actual_download": "https://static.crates.io/crates/rcmg-game/rcmg-game-0.2.0.crate",
+        "matches_original_Cargo_upload": true,
+        "unchanged_reused_DXF": false
+      },
+      {
+        "name": "rcmg-geometry",
+        "version": "0.2.0",
+        "bytes": 196682,
+        "sha256": "32d4fcab1bac23648bcff199b4568bf12341a26b527c60e05881366b1fc2a09c",
+        "files": 177,
+        "actual_download": "https://static.crates.io/crates/rcmg-geometry/rcmg-geometry-0.2.0.crate",
+        "matches_original_Cargo_upload": true,
+        "unchanged_reused_DXF": false
+      },
+      {
+        "name": "rcmg-gpu",
+        "version": "0.2.0",
+        "bytes": 29457,
+        "sha256": "c0cb04397aef9e705b6eebe86104adab783776e89c73aa7bc7c2d224122ea2a7",
+        "files": 16,
+        "actual_download": "https://static.crates.io/crates/rcmg-gpu/rcmg-gpu-0.2.0.crate",
+        "matches_original_Cargo_upload": true,
+        "unchanged_reused_DXF": false
+      },
+      {
+        "name": "rcmg-linalg",
+        "version": "0.2.0",
+        "bytes": 84118,
+        "sha256": "d65c5d634a54297faa4b91cfeae524559e38b1024c7e45993c2718cee97714ae",
+        "files": 80,
+        "actual_download": "https://static.crates.io/crates/rcmg-linalg/rcmg-linalg-0.2.0.crate",
+        "matches_original_Cargo_upload": true,
+        "unchanged_reused_DXF": false
+      },
+      {
+        "name": "rcmg-mesh",
+        "version": "0.2.0",
+        "bytes": 151065,
+        "sha256": "c4a86bfad109aca1449efe8f8c6e7f22bc2c3752ba80e6d8aec6e5b72ea95053",
+        "files": 148,
+        "actual_download": "https://static.crates.io/crates/rcmg-mesh/rcmg-mesh-0.2.0.crate",
+        "matches_original_Cargo_upload": true,
+        "unchanged_reused_DXF": false
+      },
+      {
+        "name": "rcmg-optim",
+        "version": "0.2.0",
+        "bytes": 51321,
+        "sha256": "c78ba7d2f5dc3a8c1725521a2bf9a5d8fe3cf11d58e91c7248032e6528c8c52d",
+        "files": 34,
+        "actual_download": "https://static.crates.io/crates/rcmg-optim/rcmg-optim-0.2.0.crate",
+        "matches_original_Cargo_upload": true,
+        "unchanged_reused_DXF": false
+      },
+      {
+        "name": "rcmg-physics",
+        "version": "0.2.0",
+        "bytes": 36420,
+        "sha256": "e0811c3b34fcdcc323046c9242ff5e30ab121b5ffabd6ea6575513a90685bcdc",
+        "files": 22,
+        "actual_download": "https://static.crates.io/crates/rcmg-physics/rcmg-physics-0.2.0.crate",
+        "matches_original_Cargo_upload": true,
+        "unchanged_reused_DXF": false
+      },
+      {
+        "name": "rcmg-robot",
+        "version": "0.2.0",
+        "bytes": 20387,
+        "sha256": "52cc0e73b3ce9044a591d14b07928a9f3c97f680a01440a1f6f61b2eebcd7be8",
+        "files": 15,
+        "actual_download": "https://static.crates.io/crates/rcmg-robot/rcmg-robot-0.2.0.crate",
+        "matches_original_Cargo_upload": true,
+        "unchanged_reused_DXF": false
+      },
+      {
+        "name": "rcmg-scalar",
+        "version": "0.2.0",
+        "bytes": 35077,
+        "sha256": "590ffe882dca73135b8a45fc536fe7c16f0de512000f628149bfd77041c549e7",
+        "files": 36,
+        "actual_download": "https://static.crates.io/crates/rcmg-scalar/rcmg-scalar-0.2.0.crate",
+        "matches_original_Cargo_upload": true,
+        "unchanged_reused_DXF": false
+      },
+      {
+        "name": "rcmg-simd",
+        "version": "0.2.0",
+        "bytes": 12525,
+        "sha256": "bf48ed2253c6d04a5a15d1dd5799f62f385a0602b66a397db326699aff952813",
+        "files": 19,
+        "actual_download": "https://static.crates.io/crates/rcmg-simd/rcmg-simd-0.2.0.crate",
+        "matches_original_Cargo_upload": true,
+        "unchanged_reused_DXF": false
+      },
+      {
+        "name": "rcmg-spatial",
+        "version": "0.2.0",
+        "bytes": 134381,
+        "sha256": "34adb78f05dd5027140e6b8f2e420dffc3487241a6bd2bc7564d6df30fd58a17",
+        "files": 145,
+        "actual_download": "https://static.crates.io/crates/rcmg-spatial/rcmg-spatial-0.2.0.crate",
+        "matches_original_Cargo_upload": true,
+        "unchanged_reused_DXF": false
+      },
+      {
+        "name": "rcmg-stats",
+        "version": "0.2.0",
+        "bytes": 17865,
+        "sha256": "c72651379d3db54fc7b63de8572fc2ef3a8e6c93a2857ecd909d73107371e3cc",
+        "files": 18,
+        "actual_download": "https://static.crates.io/crates/rcmg-stats/rcmg-stats-0.2.0.crate",
+        "matches_original_Cargo_upload": true,
+        "unchanged_reused_DXF": false
+      },
+      {
+        "name": "rcmg-surface",
+        "version": "0.2.0",
+        "bytes": 85546,
+        "sha256": "ae9e13b63eeb2c780a9440ddb7312393dfa98a7ba447eef53eaff90354235989",
+        "files": 80,
+        "actual_download": "https://static.crates.io/crates/rcmg-surface/rcmg-surface-0.2.0.crate",
+        "matches_original_Cargo_upload": true,
+        "unchanged_reused_DXF": false
+      },
+      {
+        "name": "rcmg-tensor",
+        "version": "0.2.0",
+        "bytes": 11606,
+        "sha256": "a0097951c5c95e67cded1d495149381ac96341e7c5ab83443d6e543cc49be474",
+        "files": 13,
+        "actual_download": "https://static.crates.io/crates/rcmg-tensor/rcmg-tensor-0.2.0.crate",
+        "matches_original_Cargo_upload": true,
+        "unchanged_reused_DXF": false
+      },
+      {
+        "name": "rcmg-topo",
+        "version": "0.2.0",
+        "bytes": 398513,
+        "sha256": "94ef41e5cfcf9a7e03ad76c02f0e2eefb3f7d76eafbf1a4637cd7b4b841fe603",
+        "files": 362,
+        "actual_download": "https://static.crates.io/crates/rcmg-topo/rcmg-topo-0.2.0.crate",
+        "matches_original_Cargo_upload": true,
+        "unchanged_reused_DXF": false
+      },
+      {
+        "name": "rcmg-traits",
+        "version": "0.2.0",
+        "bytes": 22048,
+        "sha256": "2500505bf02cb227f773e41272c48a7b44618bceb136705ca101307e24b6db8c",
+        "files": 18,
+        "actual_download": "https://static.crates.io/crates/rcmg-traits/rcmg-traits-0.2.0.crate",
+        "matches_original_Cargo_upload": true,
+        "unchanged_reused_DXF": false
+      }
+    ],
+    "sources_by_package": {
+      "rcmg-core": "ebd80b6ce019a98aea5e7d38fbc3c0365a1eb2e5",
+      "rcmg-gpu": "ebd80b6ce019a98aea5e7d38fbc3c0365a1eb2e5",
+      "rcmg-scalar": "ebd80b6ce019a98aea5e7d38fbc3c0365a1eb2e5",
+      "rcmg-linalg": "ebd80b6ce019a98aea5e7d38fbc3c0365a1eb2e5",
+      "rcmg-calculus": "ebd80b6ce019a98aea5e7d38fbc3c0365a1eb2e5",
+      "rcmg-mesh": "ebd80b6ce019a98aea5e7d38fbc3c0365a1eb2e5",
+      "rcmg-simd": "ebd80b6ce019a98aea5e7d38fbc3c0365a1eb2e5",
+      "rcmg-tensor": "ebd80b6ce019a98aea5e7d38fbc3c0365a1eb2e5",
+      "rcmg-stats": "ebd80b6ce019a98aea5e7d38fbc3c0365a1eb2e5",
+      "rcmg-geometry": "ebd80b6ce019a98aea5e7d38fbc3c0365a1eb2e5",
+      "rcmg-traits": "ebd80b6ce019a98aea5e7d38fbc3c0365a1eb2e5",
+      "rcmg-spatial": "d65a74fd055b8266689a400b9612f1a84641d858",
+      "rcmg-ai": "d65a74fd055b8266689a400b9612f1a84641d858",
+      "rcmg-bim": "d65a74fd055b8266689a400b9612f1a84641d858",
+      "rcmg-collision": "d65a74fd055b8266689a400b9612f1a84641d858",
+      "rcmg-optim": "d65a74fd055b8266689a400b9612f1a84641d858",
+      "rcmg-constraints": "d65a74fd055b8266689a400b9612f1a84641d858",
+      "rcmg-curve": "d65a74fd055b8266689a400b9612f1a84641d858",
+      "rcmg-robot": "d65a74fd055b8266689a400b9612f1a84641d858",
+      "rcmg-game": "d65a74fd055b8266689a400b9612f1a84641d858",
+      "rcmg-physics": "d65a74fd055b8266689a400b9612f1a84641d858",
+      "rcmg-surface": "d65a74fd055b8266689a400b9612f1a84641d858",
+      "rcmg-topo": "d65a74fd055b8266689a400b9612f1a84641d858",
+      "rcmg-algo": "d65a74fd055b8266689a400b9612f1a84641d858",
+      "rcmg-cad": "d65a74fd055b8266689a400b9612f1a84641d858",
+      "rcmg-autonomous": "d65a74fd055b8266689a400b9612f1a84641d858",
+      "rcmg-ffi": "d65a74fd055b8266689a400b9612f1a84641d858",
+      "rcmg": "d65a74fd055b8266689a400b9612f1a84641d858"
+    },
+    "actual_registry_tests": 47,
+    "native_algorithm_WASM_full_plus_fft": "passed",
+    "actual_registry_FFI_rebuild_and_12_plus34_JS_tests": "passed",
+    "local_compiler": "Rust1.98",
+    "source_CI_minimum": "Rust1.94",
+    "no_local_path_git_patch_dependency": true
+  },
+  "npm": {
+    "version": "0.2.0",
+    "registry_integrity": "sha512-pgNr8DJbjD5rgmY7bS85ag8JkA6fAXK5ujQiuxQw2fSK1zRU2tFF9XRUXzTKvwUWbROBDcl9TVQ9VMGPt/vLMg==",
+    "sha256": "7fa586f65319b13540a74b5149032a0eb9006f68667e6cafcc5feb374c5f4afe",
+    "bytes": 904866,
+    "files_matched": 159,
+    "dist_tags": {
+      "next": "0.1.0-preview.1",
+      "latest": "0.2.0"
+    },
+    "actual_registry_install": {
+      "version": "0.2.0",
+      "resolved": "https://registry.npmjs.org/@xort/rcmg/-/rcmg-0.2.0.tgz",
+      "integrity": "sha512-pgNr8DJbjD5rgmY7bS85ag8JkA6fAXK5ujQiuxQw2fSK1zRU2tFF9XRUXzTKvwUWbROBDcl9TVQ9VMGPt/vLMg==",
+      "license": "MIT OR Apache-2.0"
+    },
+    "API": {
+      "functions": 10,
+      "classes": 11,
+      "enums": 5
+    }
+  },
+  "npm_runtime": {
+    "actual_registry_JS_Node_ESM_CJS_Web": true,
+    "strict_ES2022_TS_NodeNext_Bundler_and_emitted_runtime": true,
+    "actual_registry_tgz_Vite_Chrome_cases": [
+      "vite-root-desktop",
+      "vite-nested-desktop",
+      "vite-nested-mobile-390"
+    ],
+    "real_main_and_independent_Worker": true,
+    "raw_and_generated_inputs_CI": 49118269115,
+    "input_artifact": 16678246532,
+    "compiler": "Rust1.94",
+    "all12_runtime_type_files_equal_prior_public_verified": true
+  },
+  "known_limits": {
+    "performance_target": "P50 15/15; P95 14/15; P99 8/15 within25%, maxP99 overhead38.5%; not all targets met",
+    "BRep": "3D author stillf32; not full industrial arbitrary-surface certification",
+    "binding": "10functions11classes5enums, not all Rust APIs",
+    "documentation_snapshots": "Registry archives keep frozen source/readme bytes. Current GitHub/Pages correct prepublication wording in FFI/Algo README and current release navigation; no original archive silently changed."
+  },
+  "first_failures_preserved": [
+    "Proxy TLS failures; direct route used without weakening TLS verification and ambiguous uploads reconciled against official checksums.",
+    "Registry check-demo initially omitted demo_inputs.mjs. No test executed then; original inputs copied and only JS stages rerun, no kernel or oracle change.",
+    "First npm view immediately after upload returned404 during propagation; actual official metadata/archive/install later passed."
+  ]
+}
