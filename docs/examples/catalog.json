@@ -671,7 +671,8 @@
       "algorithm_entrypoints": "运动学、动力学、RRTPlanner / RRTStarPlanner",
       "example_ids": [
         "robot_ik",
-        "showcase-robot-forward"
+        "showcase-robot-forward",
+        "showcase-robot-position-ik"
       ],
       "gap": "仅所列入口的有限合同；源码/原生/WASM/网页验收分别记录，不表示该库全部算法已展示。",
       "scope": "代表性公开入口导航，不是逐函数能力认证或完整性声明"
@@ -734,9 +735,14 @@
       "visual_url": null,
       "checks": {
         "rust_native": {
-          "status": "not_verified",
-          "evidence": [],
-          "scope": "本目录尚未登记该示例在此阶段的真实验收"
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-release2-demo-audit-20261213/local.json"
+            }
+          ],
+          "scope": "本轮14个原生说明/探针/外部消费者实际执行；原输出和有限原断言已核。退出0不冒充全输入数学正确性或性能达标；机器人正常目标与预期未收敛分开。"
         },
         "wasm_compile": {
           "status": "not_verified",
@@ -810,11 +816,11 @@
           "status": "passed",
           "evidence": [
             {
-              "root": "rcmg",
-              "path": "docs/examples/evidence/gjk-release-20261210.json"
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-release2-demo-audit-20261213/local.json"
             }
           ],
-          "scope": "S01按实际新GJK三态与SAT有限输入运行Root原生示例；不是完整碰撞生产签收。"
+          "scope": "本轮14个原生说明/探针/外部消费者实际执行；原输出和有限原断言已核。退出0不冒充全输入数学正确性或性能达标；机器人正常目标与预期未收敛分开。"
         },
         "wasm_compile": {
           "status": "not_verified",
@@ -884,9 +890,14 @@
       "visual_url": null,
       "checks": {
         "rust_native": {
-          "status": "not_verified",
-          "evidence": [],
-          "scope": "本目录尚未登记该示例在此阶段的真实验收"
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-release2-demo-audit-20261213/local.json"
+            }
+          ],
+          "scope": "本轮14个原生说明/探针/外部消费者实际执行；原输出和有限原断言已核。退出0不冒充全输入数学正确性或性能达标；机器人正常目标与预期未收敛分开。"
         },
         "wasm_compile": {
           "status": "not_verified",
@@ -959,9 +970,14 @@
       "visual_url": null,
       "checks": {
         "rust_native": {
-          "status": "not_verified",
-          "evidence": [],
-          "scope": "本目录尚未登记该示例在此阶段的真实验收"
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-release2-demo-audit-20261213/local.json"
+            }
+          ],
+          "scope": "本轮14个原生说明/探针/外部消费者实际执行；原输出和有限原断言已核。退出0不冒充全输入数学正确性或性能达标；机器人正常目标与预期未收敛分开。"
         },
         "wasm_compile": {
           "status": "not_verified",
@@ -1031,9 +1047,14 @@
       "visual_url": null,
       "checks": {
         "rust_native": {
-          "status": "not_verified",
-          "evidence": [],
-          "scope": "本目录尚未登记该示例在此阶段的真实验收"
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-release2-demo-audit-20261213/local.json"
+            }
+          ],
+          "scope": "本轮14个原生说明/探针/外部消费者实际执行；原输出和有限原断言已核。退出0不冒充全输入数学正确性或性能达标；机器人正常目标与预期未收敛分开。"
         },
         "wasm_compile": {
           "status": "not_verified",
@@ -1103,9 +1124,14 @@
       "visual_url": null,
       "checks": {
         "rust_native": {
-          "status": "not_verified",
-          "evidence": [],
-          "scope": "本目录尚未登记该示例在此阶段的真实验收"
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-release2-demo-audit-20261213/local.json"
+            }
+          ],
+          "scope": "本轮14个原生说明/探针/外部消费者实际执行；原输出和有限原断言已核。退出0不冒充全输入数学正确性或性能达标；机器人正常目标与预期未收敛分开。"
         },
         "wasm_compile": {
           "status": "not_verified",
@@ -1176,9 +1202,14 @@
       "visual_url": null,
       "checks": {
         "rust_native": {
-          "status": "not_verified",
-          "evidence": [],
-          "scope": "本目录尚未登记该示例在此阶段的真实验收"
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-release2-demo-audit-20261213/local.json"
+            }
+          ],
+          "scope": "本轮14个原生说明/探针/外部消费者实际执行；原输出和有限原断言已核。退出0不冒充全输入数学正确性或性能达标；机器人正常目标与预期未收敛分开。"
         },
         "wasm_compile": {
           "status": "not_verified",
@@ -1241,9 +1272,14 @@
       "visual_url": null,
       "checks": {
         "rust_native": {
-          "status": "not_verified",
-          "evidence": [],
-          "scope": "本目录尚未登记该示例在此阶段的真实验收"
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-release2-demo-audit-20261213/local.json"
+            }
+          ],
+          "scope": "本轮14个原生说明/探针/外部消费者实际执行；原输出和有限原断言已核。退出0不冒充全输入数学正确性或性能达标；机器人正常目标与预期未收敛分开。"
         },
         "wasm_compile": {
           "status": "not_verified",
@@ -1306,9 +1342,14 @@
       "visual_url": null,
       "checks": {
         "rust_native": {
-          "status": "not_verified",
-          "evidence": [],
-          "scope": "本目录尚未登记该示例在此阶段的真实验收"
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-release2-demo-audit-20261213/local.json"
+            }
+          ],
+          "scope": "本轮14个原生说明/探针/外部消费者实际执行；原输出和有限原断言已核。退出0不冒充全输入数学正确性或性能达标；机器人正常目标与预期未收敛分开。"
         },
         "wasm_compile": {
           "status": "not_verified",
@@ -1371,9 +1412,14 @@
       "visual_url": null,
       "checks": {
         "rust_native": {
-          "status": "not_verified",
-          "evidence": [],
-          "scope": "本目录尚未登记该示例在此阶段的真实验收"
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-release2-demo-audit-20261213/local.json"
+            }
+          ],
+          "scope": "本轮14个原生说明/探针/外部消费者实际执行；原输出和有限原断言已核。退出0不冒充全输入数学正确性或性能达标；机器人正常目标与预期未收敛分开。"
         },
         "wasm_compile": {
           "status": "not_verified",
@@ -1442,11 +1488,10 @@
           "evidence": [
             {
               "root": "xor",
-              "path": "process/reviews/evidence/open-source-2026-12-02/rcmg-rust-consumer-native.log"
+              "path": "process/reviews/evidence/rcmg-release2-demo-audit-20261213/local.json"
             }
           ],
-          "scope": "Xor 源树中的独立 manifest 实际运行：距离平方包围 4，8 三角形，材料域面积 12。",
-          "identity": "记录日志所测快照；不自动认证后续源码变更或独立 Git 分发"
+          "scope": "本轮14个原生说明/探针/外部消费者实际执行；原输出和有限原断言已核。退出0不冒充全输入数学正确性或性能达标；机器人正常目标与预期未收敛分开。"
         },
         "wasm_compile": {
           "status": "passed",
@@ -4758,6 +4803,249 @@
         {
           "id": "bent",
           "preset": "Bent"
+        }
+      ]
+    },
+    {
+      "id": "showcase-robot-position-ik",
+      "title": "机器人位置逆运动学",
+      "category": "domains",
+      "kind": "web_lab",
+      "source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/cases/robot_ik.rs"
+      },
+      "source_present": true,
+      "entry_selector": "robot-position-ik",
+      "modules": [
+        "rcmg-robot"
+      ],
+      "support_modules": [
+        "rcmg-core",
+        "rcmg-calculus",
+        "rcmg-optim"
+      ],
+      "visual_url": "labs.html#showcase-robot-position-ik",
+      "checks": {
+        "rust_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-release2-demo-audit-20261213/local.json"
+            }
+          ],
+          "scope": "有限位置IK：31Owner测试、5文档、2真实消费者合同；171/508原生WASM、6独立网页实际复制JS/严格TS与目标/种子交互。非姿态/碰撞/全局可达性。"
+        },
+        "rust_native": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-release2-demo-audit-20261213/local.json"
+            }
+          ],
+          "scope": "有限位置IK：31Owner测试、5文档、2真实消费者合同；171/508原生WASM、6独立网页实际复制JS/严格TS与目标/种子交互。非姿态/碰撞/全局可达性。"
+        },
+        "wasm_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-release2-demo-audit-20261213/local.json"
+            }
+          ],
+          "scope": "有限位置IK：31Owner测试、5文档、2真实消费者合同；171/508原生WASM、6独立网页实际复制JS/严格TS与目标/种子交互。非姿态/碰撞/全局可达性。"
+        },
+        "wasm_run": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-release2-demo-audit-20261213/local.json"
+            }
+          ],
+          "scope": "有限位置IK：31Owner测试、5文档、2真实消费者合同；171/508原生WASM、6独立网页实际复制JS/严格TS与目标/种子交互。非姿态/碰撞/全局可达性。"
+        },
+        "visual_interaction": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-release2-demo-audit-20261213/local.json"
+            }
+          ],
+          "scope": "有限位置IK：31Owner测试、5文档、2真实消费者合同；171/508原生WASM、6独立网页实际复制JS/严格TS与目标/种子交互。非姿态/碰撞/全局可达性。"
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "新IK真实消费者；完成本轮独立原生/WASM和浏览器验收后分别更新，不复用FK旧验收。"
+        }
+      },
+      "description": "修改目标、关节初值与迭代预算。灰色初始姿态、绿色已验证解和红色目标分别显示；奇异停滞与外部可达界分开。位置IK不是姿态或碰撞规划。 / Editable target and seed; verified position IK, singular stagnation and outer reach are distinct.",
+      "units": "长度m，角度rad / metres and radians",
+      "web_adaptation": "原算法在WASM计算；Three.js只消费显示回执。",
+      "capability_ids": [
+        "RobotDomain"
+      ],
+      "runtime": {
+        "kind": "showcase",
+        "case_id": "robot-position-ik",
+        "presets": {
+          "Reach diagonal": {
+            "lengths_m": [
+              1,
+              1,
+              0.5
+            ],
+            "initial_angles_rad": [
+              0.2,
+              0.4,
+              -0.1
+            ],
+            "target_x_m": 1.5,
+            "target_y_m": 1.5,
+            "max_iterations": 200,
+            "tolerance_m": 1e-06,
+            "initial_damping": 0.01
+          },
+          "Reach right": {
+            "lengths_m": [
+              1,
+              1,
+              0.5
+            ],
+            "initial_angles_rad": [
+              0.2,
+              0.4,
+              -0.1
+            ],
+            "target_x_m": 2,
+            "target_y_m": 0,
+            "max_iterations": 200,
+            "tolerance_m": 1e-06,
+            "initial_damping": 0.01
+          },
+          "Reach above": {
+            "lengths_m": [
+              1,
+              1,
+              0.5
+            ],
+            "initial_angles_rad": [
+              0.2,
+              0.4,
+              -0.1
+            ],
+            "target_x_m": 0,
+            "target_y_m": 2,
+            "max_iterations": 200,
+            "tolerance_m": 1e-06,
+            "initial_damping": 0.01
+          },
+          "Reach inner": {
+            "lengths_m": [
+              1,
+              1,
+              0.5
+            ],
+            "initial_angles_rad": [
+              0.2,
+              0.4,
+              -0.1
+            ],
+            "target_x_m": 1,
+            "target_y_m": 1,
+            "max_iterations": 200,
+            "tolerance_m": 1e-06,
+            "initial_damping": 0.01
+          },
+          "Singular seed": {
+            "lengths_m": [
+              1,
+              1,
+              0.5
+            ],
+            "initial_angles_rad": [
+              0,
+              0,
+              0
+            ],
+            "target_x_m": 2,
+            "target_y_m": 0,
+            "max_iterations": 200,
+            "tolerance_m": 1e-06,
+            "initial_damping": 0.01
+          },
+          "Outside outer reach": {
+            "lengths_m": [
+              1,
+              1,
+              0.5
+            ],
+            "initial_angles_rad": [
+              0.2,
+              0.4,
+              -0.1
+            ],
+            "target_x_m": 3,
+            "target_y_m": 0,
+            "max_iterations": 200,
+            "tolerance_m": 1e-06,
+            "initial_damping": 0.01
+          }
+        }
+      },
+      "rust_command": "cargo run --manifest-path examples/showcase/Cargo.toml --bin rcmg-showcase-cli -- robot-position-ik '<JSON>'",
+      "title_en": "Robot position inverse kinematics",
+      "binding_source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/runtime.rs"
+      },
+      "kernel_sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-robot/src/kinematics/position_ik.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-optim/src/least_squares/engine.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-calculus/src/finite_difference.rs"
+        }
+      ],
+      "rustdoc_paths": [
+        "domain/robot/struct.KinematicChain.html",
+        "domain/robot/kinematics/struct.KinematicChain.html"
+      ],
+      "navigation_group": "domains",
+      "input_scenarios": [
+        {
+          "id": "reach-diagonal",
+          "preset": "Reach diagonal"
+        },
+        {
+          "id": "reach-right",
+          "preset": "Reach right"
+        },
+        {
+          "id": "reach-above",
+          "preset": "Reach above"
+        },
+        {
+          "id": "reach-inner",
+          "preset": "Reach inner"
+        },
+        {
+          "id": "singular-seed",
+          "preset": "Singular seed"
+        },
+        {
+          "id": "outside-outer-reach",
+          "preset": "Outside outer reach"
         }
       ]
     },
@@ -25356,11 +25644,11 @@
           "status": "passed",
           "evidence": [
             {
-              "root": "rcmg",
-              "path": "docs/examples/evidence/polygon-arc-20261207.json"
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-release2-demo-audit-20261213/local.json"
             }
           ],
-          "scope": "当前有限切片：原生/WASM、真实交互及配对性能实测；产品整体性能与公开发行另验。 / Bounded current slice; product performance and publication separate."
+          "scope": "本轮14个原生说明/探针/外部消费者实际执行；原输出和有限原断言已核。退出0不冒充全输入数学正确性或性能达标；机器人正常目标与预期未收敛分开。"
         },
         "wasm_compile": {
           "status": "not_applicable",
@@ -25431,11 +25719,11 @@
           "status": "passed",
           "evidence": [
             {
-              "root": "rcmg",
-              "path": "docs/examples/evidence/polygon-offset-20261207.json"
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-release2-demo-audit-20261213/local.json"
             }
           ],
-          "scope": "原生规模/性能探针；交互及WASM由同核showcase-polygon-offset另验。 / Native timing probe, not browser timing."
+          "scope": "本轮14个原生说明/探针/外部消费者实际执行；原输出和有限原断言已核。退出0不冒充全输入数学正确性或性能达标；机器人正常目标与预期未收敛分开。"
         },
         "wasm_compile": {
           "status": "not_applicable",
@@ -26649,11 +26937,11 @@
           "status": "passed",
           "evidence": [
             {
-              "root": "rcmg",
-              "path": "docs/examples/evidence/euler-release-20261210.json"
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-release2-demo-audit-20261213/local.json"
             }
           ],
-          "scope": "B03有限本地Owner/消费者/native-WASM/真实交互通过；不是全Topo成熟或正式注册发行"
+          "scope": "本轮14个原生说明/探针/外部消费者实际执行；原输出和有限原断言已核。退出0不冒充全输入数学正确性或性能达标；机器人正常目标与预期未收敛分开。"
         },
         "wasm_compile": {
           "status": "not_applicable",

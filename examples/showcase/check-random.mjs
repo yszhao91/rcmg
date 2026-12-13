@@ -20,6 +20,9 @@ import {selectCases} from './case-selection.mjs';
 import {assertRegistration} from './registration-oracle.mjs';
 import {assertSampling,samplingCases} from './sampling-oracle.mjs';
 import {assertBoolean} from './boolean-oracle.mjs';
+import {assertRobotIK} from './robot-ik-oracle.mjs';
+import {assertHousing} from './housing-oracle.mjs';
+import {compareHousingOutputs} from './housing-mesh-oracle.mjs';
 import {assertPolylineFillet} from './fillet-oracle.mjs';
 import {assertGjk} from './gjk-oracle.mjs';
 import {assertEuler} from './euler-oracle.mjs';
@@ -51,17 +54,18 @@ let current;
 try {
   for (const entry of selectCases(catalog.examples.filter(entry => entry.kind === 'web_lab'),args.case)) {
     const booleanCase=['boolean-copy-array','boolean-precision'].includes(entry.runtime?.case_id);
+    const preserveScenario=['boolean-housing','robot-position-ik'].includes(entry.runtime?.case_id);
     const allVariants=topologyValidationCases.includes(entry.runtime?.case_id)||measurementCases.includes(entry.runtime?.case_id)||['linear-domains','curve-linear-query','planar-self-query','planar-line-query','planar-bezier-query','analytic-line-offset','analytic-circular-offset','native-domain-mapping','curve-plane-search','curve-coincidence-proof','curve-planar-degeneracy','atan2-differentiation','cubic-offset-fit','curve-split','curve-trim','curve-differentiation','constraint-curve-length','sampled-integral','pi-estimate','integration','polyline-turns','mesh-displacement','sample-displacement'].includes(entry.runtime?.case_id)||booleanCase||entry.runtime?.case_id==='polygon-offset'||entry.runtime?.case_id?.startsWith('curve-offset-');
     const templates = Object.entries(entry.runtime?.presets || {});
     // 正式六类由真实浏览器使用原 preset/适配核验，这里只执行原生共用消费者。
     if (!templates.length) continue;
     const outputs = new Set();
     // 布尔必须覆盖全部拓扑/精度情形；首个模板的随机值不足以验证大原点和薄交体。
-    for(const [preset,template] of (allVariants?templates:templates.slice(0,1)))
+    for(const [preset,template] of (allVariants||preserveScenario?templates:templates.slice(0,1)))
     for (const seed of (booleanCase?[...seeds,3]:seeds)) {
-      const id = entry.runtime.case_id, input = await randomInput(id, seed, template);
+      const id = entry.runtime.case_id, input = await randomInput(id, seed, template,preserveScenario);
       current={id,preset,seed,input};
-      assert.deepEqual(input, await randomInput(id, seed, template), `${id}: seed replay`);
+      assert.deepEqual(input, await randomInput(id, seed, template,preserveScenario), `${id}: seed replay`);
       const record = { id: entry.id, preset, seed, input }; records.push(record);
       const native = spawnSync(resolve(args.native), [id, JSON.stringify(input)], { encoding: 'utf8',maxBuffer:16*1024*1024,timeout:60000 });
       assert.equal(native.status, 0, `${id}/${seed}: ${native.stderr||String(native.error||'')}`);
@@ -87,6 +91,7 @@ try {
       if(id.startsWith('curve-offset-'))assertCurveOffset(actual,input,id);
       if(id==='polyline-fillet')assertPolylineFillet(actual,input);
       if(id==='polygon-offset')record.comparison=comparePolygonOffset(actual,expected,input);
+      else if(id==='boolean-housing')record.comparison=compareHousingOutputs(actual,expected,input);
       else compareResults(actual,expected,`${id}/${seed}`);
       if(id==='analytic-precision')assertAnalyticPrecision(actual,input);
       if(id==='parametric-native')assertParametricNative(actual,input);
@@ -97,6 +102,8 @@ try {
     if(id.startsWith('registration-')||id==='odometry-rigid')assertRegistration(actual,input,id);
       if(samplingCases.includes(id))assertSampling(actual,input,id);
       if(['boolean-copy-array','boolean-precision'].includes(id))assertBoolean(actual,input,id);
+      if(id==='robot-position-ik')assertRobotIK(actual,input);
+      if(id==='boolean-housing'){assertHousing(actual,input);assertHousing(expected,input);}
       if(id==='sobol-2d')assertSobol(actual,input);
       record.summary = actual.summary; record.status = 'passed';
       if(id==='inner-boundary-assignment') {

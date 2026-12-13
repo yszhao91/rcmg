@@ -1,5 +1,5 @@
 {
-  "status": "periodic_presets_fixed_random_display_difference_under_investigation",
+  "status": "local_housing_mesh_equivalence_verified_public_ci_online_pending",
   "scope": "Actual CAD/Topo Boolean owner plus native and WASM consumer; f32 BRep, f64 approximate mass. No second JS Boolean kernel; no0.2 registry publishing.",
   "new_demo": {
     "entry": "showcase-boolean-housing",
@@ -157,5 +157,37 @@
       "status": "unclassified: original mesh outputs required"
     },
     "policy": "No approximate integer comparison, no skipped triangle checks, no changed algorithm or tolerance. First failing comparison now retains both original outputs. Robot candidate excluded."
+  },
+  "local_mesh_repair": {
+    "status": "local_housing_mesh_equivalence_verified_public_ci_online_pending",
+    "original_public": "14ef29f7f5de6417eff4c2f92b4cc7f6faaba717",
+    "original_run": 49078511128,
+    "first_input": {
+      "scale": 1.2260849984828384,
+      "wall_m": 0.2588309063063935,
+      "radius_m": 0.16964906718581912,
+      "rows": 1,
+      "columns": 2,
+      "side_ports": false,
+      "finish": "union",
+      "geometric_tolerance_m": 1e-06
+    },
+    "diagnosis": "Horizontal floor chooses alternative interior diagonals. Original native/WASM plane soup is 134 triangles,132 directed material-boundary edges; same holes and coverage within original f32 requested tolerance. This is not a changed Boolean body.",
+    "repair": "Only bounded test comparison: same-winding horizontal planar triangle chain must retain identical oriented boundary at complete-diameter vertex clusters <= original tolerance and derived raw area bound. Nonhorizontal/curved triangle data and all topology/line/source snapshots remain compared; discrete identities exact. No geometry mutated, no looser tolerance, no volume-only acceptance.",
+    "tests": {
+      "all_native_wasm_cases": 171,
+      "all_native_wasm_presets": 508,
+      "random_inputs": 2691,
+      "random_cases": 171,
+      "all_variants_generated_inputs": {
+        "showcase-boolean-housing": 48,
+        "showcase-robot-position-ik": 48
+      },
+      "frozen_original_input_regressions": 1,
+      "frontend_tests": 67,
+      "mesh_regressions": 6,
+      "robot_iteration_budget_browser": "1 iteration unresolved, restored200 converges; six JS/TS copies unchanged"
+    },
+    "limits": "Only bounded horizontal retessellation; not arbitrary rotated-surface equivalence or a general geometry engine. Ambiguous vertex/plane clusters and short/degenerate triangles reject; no hidden fallback. CI/online pending; no0.2 package or tag."
   }
 }

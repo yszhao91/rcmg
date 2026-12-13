@@ -1,4 +1,5 @@
 // 控件只修改真实输入字段；不在浏览器实现求解或几何运算。
+import {robotControls} from './robot_guide.mjs';
 const number = (key,label,min,max,step) => ({key,label,min,max,step,type:'number'});
 const select = (key,label,options) => ({key,label,options,type:'select'});
 const controls = [
@@ -31,6 +32,7 @@ export function conditionalParameter(experiment,key){
 }
 export function inputControls(experiment, input) {
   const lengthId=experiment.entry?.runtime?.case_id||experiment.id;
+  if(lengthId==='robot-position-ik')return robotControls();
   if(lengthId==='constraint-curve-length')return [number('initial_length_m','初始长度 m / Initial',.01,16,.01),number('target_length_m','目标长度 m / Target',.01,16,.01),{key:'fixed_source',label:'固定原曲线 / Fixed source',type:'checkbox'},select('method','求解方法 / Solver',['auto','lm','dogleg','gauss-newton','newton','gradient']),number('iterations','迭代预算 / Iterations',1,400,1)];
   const id = experiment.entry?.runtime?.case_id || experiment.id;
   if(id==='linear-domains')return [

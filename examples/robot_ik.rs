@@ -1,124 +1,60 @@
-//! 机器人逆向运动学（IK）求解示例
-//!
-//! 演示如何使用 rcmg-robot 库求解 3 自由度机械臂的逆向运动学问题。
-
+//! 原DH三连杆的位置IK：真实成功、奇异初值与解析不可达边界分别展示。
 use rcmg_core::XYZ;
 use rcmg_robot::kinematics::{Joint, JointType, KinematicChain};
-
-fn main() {
-    println!("=== 机器人逆向运动学示例 ===\n");
-
-    // 创建 3 自由度机械臂（3R 配置）
+use std::error::Error;
+const LENGTHS: [f64; 3] = [1., 1., 0.5];
+const TOLERANCE_M: f64 = 1e-6;
+fn main() -> Result<(), Box<dyn Error>> {
     let mut chain = KinematicChain::new();
-
-    // 关节 1：绕 Z 轴旋转，连杆长度 1.0
-    // 原 FK 走 DH 变换；必须将连杆长度写入 DH 的 a，而非仅写说明字段 length。
-    chain.add_joint(Joint::from_dh(JointType::Revolute, 1.0, 0.0, 0.0, 0.0));
-
-    // 关节 2：绕 Z 轴旋转，连杆长度 1.0
-    chain.add_joint(Joint::from_dh(JointType::Revolute, 1.0, 0.0, 0.0, 0.0));
-
-    // 关节 3：绕 Z 轴旋转，连杆长度 0.5
-    chain.add_joint(Joint::from_dh(JointType::Revolute, 0.5, 0.0, 0.0, 0.0));
-
-    println!("机械臂配置：");
-    println!("  - 3 个旋转关节（3R）");
-    println!("  - 连杆长度：1.0, 1.0, 0.5");
-    println!("  - 总长度：2.5\n");
-
-    // 目标位置
-    let target = XYZ::new(1.5, 1.5, 0.0);
-    println!(
-        "目标位置：({:.2}, {:.2}, {:.2})",
-        target.x, target.y, target.z
-    );
-
-    // 初始关节角度（全为 0）
-    let q_init = vec![0.0, 0.0, 0.0];
-
-    // 求解 IK
-    println!("\n求解逆向运动学...");
-    let max_iter = 200;
-    let tolerance = 0.01;
-    let damping = 0.01;
-
-    match chain.inverse_kinematics(&target, &q_init, max_iter, tolerance, damping) {
-        Some(q_solution) => {
-            println!("✓ 找到解：");
-            println!(
-                "  关节角度：[{:.3}, {:.3}, {:.3}] rad",
-                q_solution[0], q_solution[1], q_solution[2]
-            );
-            println!(
-                "  关节角度：[{:.1}°, {:.1}°, {:.1}°]",
-                q_solution[0].to_degrees(),
-                q_solution[1].to_degrees(),
-                q_solution[2].to_degrees()
-            );
-
-            // 验证解
-            let actual_pos = chain.end_effector_position(&q_solution);
-            let error = ((target.x - actual_pos.x).powi(2)
-                + (target.y - actual_pos.y).powi(2)
-                + (target.z - actual_pos.z).powi(2))
-            .sqrt();
-
-            println!("\n验证：");
-            println!(
-                "  实际位置：({:.3}, {:.3}, {:.3})",
-                actual_pos.x, actual_pos.y, actual_pos.z
-            );
-            println!("  误差：{:.6} m", error);
-
-            if error < tolerance {
-                println!("  ✓ 解有效（误差 < {:.3}）", tolerance);
-            } else {
-                println!("  ✗ 解无效（误差 > {:.3}）", tolerance);
-            }
-        }
-        None => {
-            println!("✗ 当前初值与迭代预算未收敛；不能据此认定目标无解");
-            let dist = (target.x.powi(2) + target.y.powi(2) + target.z.powi(2)).sqrt();
-            println!("  提示：目标距离原点 {:.2} m，最大可达距离 2.5 m", dist);
-        }
+    for length in LENGTHS {
+        chain.add_joint(Joint::from_dh(JointType::Revolute, length, 0., 0., 0.));
     }
-
-    // 测试多个目标位置
-    println!("\n=== 测试多个目标位置 ===\n");
-    let test_targets = [
-        XYZ::new(2.0, 0.0, 0.0), // 正前方
-        XYZ::new(0.0, 2.0, 0.0), // 正左方
-        XYZ::new(1.0, 1.0, 0.0), // 对角线
-        XYZ::new(3.0, 0.0, 0.0), // 超出范围
-    ];
-
-    for (i, target) in test_targets.iter().enumerate() {
-        print!(
-            "目标 {}: ({:.1}, {:.1}, {:.1}) -> ",
-            i + 1,
-            target.x,
-            target.y,
-            target.z
+    println!("RCMG 三连杆位置IK：DH长度m，旋转rad，位置容差{TOLERANCE_M}m");
+    println!("复用Optim自适应LM和Calculus中心差分；不约束姿态、不自动扰动初值。");
+    let zero = [0.; 3];
+    let bent = [0.3, -0.4, 0.2];
+    for (label, target, initial) in [
+        ("对角目标", XYZ::new(1.5, 1.5, 0.), zero),
+        ("左侧目标", XYZ::new(0., 2., 0.), zero),
+        ("X轴目标，显式弯曲初值", XYZ::new(2., 0., 0.), bent),
+        ("内侧目标", XYZ::new(1., 1., 0.), zero),
+    ] {
+        let q = chain
+            .inverse_kinematics(&target, &initial, 200, TOLERANCE_M, 0.01)
+            .ok_or_else(|| std::io::Error::other(format!("正常示例未达位置容差：{label}")))?;
+        // 独立平面解析式，不重复调用待测FK作为唯一正确性判断。
+        let theta = [q[0], q[0] + q[1], q[0] + q[1] + q[2]];
+        let point = XYZ::new(
+            (0..3).map(|i| LENGTHS[i] * theta[i].cos()).sum(),
+            (0..3).map(|i| LENGTHS[i] * theta[i].sin()).sum(),
+            0.,
         );
-
-        match chain.inverse_kinematics(target, &q_init, max_iter, tolerance, damping) {
-            Some(q) => {
-                let pos = chain.end_effector_position(&q);
-                let err = ((target.x - pos.x).powi(2)
-                    + (target.y - pos.y).powi(2)
-                    + (target.z - pos.z).powi(2))
-                .sqrt();
-                println!(
-                    "✓ 解：[{:.1}°, {:.1}°, {:.1}°], 误差 {:.4} m",
-                    q[0].to_degrees(),
-                    q[1].to_degrees(),
-                    q[2].to_degrees(),
-                    err
-                );
-            }
-            None => {
-                println!("✗ 当前初值与预算未收敛（不等于无解）");
-            }
+        let error = (point - target).length();
+        if !error.is_finite() || error >= TOLERANCE_M {
+            return Err(std::io::Error::other("独立位置验证失败").into());
         }
+        println!(
+            "[成功] {label}：target={target:?}; initial={initial:?}; q={q:?}; residual_m={error:.9}"
+        );
     }
+    let target = XYZ::new(2., 0., 0.);
+    if chain
+        .inverse_kinematics(&target, &zero, 200, TOLERANCE_M, 0.01)
+        .is_some()
+    {
+        return Err(std::io::Error::other("奇异初值驻点不得伪装位置成功").into());
+    }
+    println!(
+        "[预期未收敛] 同一X轴目标，完全伸直初值的梯度为零；上方显式弯曲初值已成功，因此None不证明目标不可达。"
+    );
+    let outside = XYZ::new(3., 0., 0.);
+    assert!(outside.length() > LENGTHS.iter().sum::<f64>());
+    if chain
+        .inverse_kinematics(&outside, &bent, 200, TOLERANCE_M, 0.01)
+        .is_some()
+    {
+        return Err(std::io::Error::other("超出本3R解析半径的目标不能成功").into());
+    }
+    println!("[预期拒绝] 3m目标超过本平面3R的2.5m解析半径；这份独立边界证据与数值None分开。");
+    Ok(())
 }

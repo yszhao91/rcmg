@@ -83,6 +83,7 @@ pub fn run(id: &str, input: &Value) -> Result<Output, String> {
         "simd-lanes" => geometry::simd(input),
         "pointcloud-normal" => domains::normal(input),
         "robot-forward" => domains::robot(input),
+        "robot-position-ik" => super::robot_ik::run(input),
         "gravity-integration" => domains::gravity(input),
         "pid-control" => domains::pid(input),
         "cad-extrusion" => domains::extrusion(input),

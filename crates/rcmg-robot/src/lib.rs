@@ -13,16 +13,16 @@
 //!
 //! ```
 //! use rcmg_robot::kinematics::{Joint, JointType, KinematicChain};
-//! use rcmg_core::XYZ;
 //!
 //! // 创建 2 自由度机械臂
 //! let mut chain = KinematicChain::new();
-//! chain.add_joint(Joint::new(JointType::Revolute, XYZ::new(0.0, 0.0, 1.0), 1.0));
-//! chain.add_joint(Joint::new(JointType::Revolute, XYZ::new(0.0, 0.0, 1.0), 1.0));
+//! // 显式DH的a字段定义连杆长度m；Joint::new的长度元数据不会自动设置DH。
+//! chain.add_joint(Joint::from_dh(JointType::Revolute, 1.0, 0.0, 0.0, 0.0));
+//! chain.add_joint(Joint::from_dh(JointType::Revolute, 1.0, 0.0, 0.0, 0.0));
 //!
 //! // 正向运动学
-//! let angles = vec![0.5, 0.3];
-//! let end_effector = chain.forward_kinematics(&angles);
+//! let position = chain.end_effector_position(&[0.0, 0.0]);
+//! assert_eq!(position.x, 2.0);
 //! ```
 
 #![cfg_attr(not(test), no_std)]

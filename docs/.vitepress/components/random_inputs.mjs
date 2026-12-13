@@ -19,6 +19,14 @@ export async function randomInput(id, seed, template, preserveScenario=false) {
   const vector = (count, low, high) => Array.from({ length: count }, () => Math.round(real(low, high) * 1000) / 1000);
   const value = structuredClone(template), xyz = () => vector(3, -5, 5);
   const curve=randomCurveInput(id,value,{real,integer,preserveScenario});if(curve)return curve;
+  if(id==='robot-position-ik'){
+    // 作者输入只整体缩放；保留所选奇异初值/外部超界关系，不在JS复制IK。
+    const factor=real(.8,1.2);
+    value.lengths_m=value.lengths_m.map(x=>x*factor);
+    value.target_x_m*=factor;value.target_y_m*=factor;
+    if(!preserveScenario)value.initial_angles_rad=vector(3,.1,.6);
+    return value;
+  }
   if(['topo-manifold-check','topo-winding-check'].includes(id)){
     value.scale_m=real(.5,4);value.height_m=real(.2,4);value.normal_length_m=.35*value.scale_m;
     if(!preserveScenario){if(value.shape==='pinched')value.split_vertex=Boolean(integer(0,1));else value.reverse_second=Boolean(integer(0,1));}

@@ -21,6 +21,9 @@ import {assertRegistration} from './registration-oracle.mjs';
 import {assertSampling,samplingCases} from './sampling-oracle.mjs';
 import {assertBoolean} from './boolean-oracle.mjs';
 import {assertHousing} from './housing-oracle.mjs';
+import {compareHousingOutputs} from './housing-mesh-oracle.mjs';
+import {housingRegression} from './housing-regression.mjs';
+import {assertRobotIK} from './robot-ik-oracle.mjs';
 import {assertPolylineFillet} from './fillet-oracle.mjs';
 import {assertGjk} from './gjk-oracle.mjs';
 import {assertEuler} from './euler-oracle.mjs';
@@ -78,6 +81,7 @@ for (const entry of selectCases(catalog.examples.filter(entry => entry.runtime?.
     if(entry.runtime.case_id.startsWith('curve-offset-'))assertCurveOffset(actual,input,entry.runtime.case_id);
     if(entry.runtime.case_id==='polyline-fillet')assertPolylineFillet(actual,input);
     if(entry.runtime.case_id==='polygon-offset')comparePolygonOffset(actual,expected,input);
+    else if(entry.runtime.case_id==='boolean-housing')compareHousingOutputs(actual,expected,input);
     else compareResults(actual, expected, `${entry.id}/${preset}`);
     if(entry.runtime.case_id==='analytic-precision')assertAnalyticPrecision(actual,input);
     if(entry.runtime.case_id==='parametric-native')assertParametricNative(actual,input);
@@ -89,7 +93,8 @@ for (const entry of selectCases(catalog.examples.filter(entry => entry.runtime?.
     if(entry.runtime.case_id.startsWith('registration-')||entry.runtime.case_id==='odometry-rigid')assertRegistration(actual,input,entry.runtime.case_id);
     if(samplingCases.includes(entry.runtime.case_id))assertSampling(actual,input,entry.runtime.case_id);
     if(['boolean-copy-array','boolean-precision'].includes(entry.runtime.case_id))assertBoolean(actual,input,entry.runtime.case_id);
-    if(entry.runtime.case_id==='boolean-housing')assertHousing(actual,input);
+    if(entry.runtime.case_id==='boolean-housing'){assertHousing(actual,input);assertHousing(expected,input);}
+    if(entry.runtime.case_id==='robot-position-ik')assertRobotIK(actual,input);
     if (entry.runtime.case_id === 'inner-boundary-assignment') {
       const summary = actual.summary;
       assert.deepEqual(summary.captured_loop_ids, input.separator_uv[0] < input.point_uv[0] ? [1,2] : [1]);
@@ -178,8 +183,13 @@ if(!args.case||args.case==='integration')for(const input of [{a:0,b:1,intervals:
  defaultConsumerChecks.push({input,summary:actual.summary});
 }
 const registry = JSON.parse(api.capabilityCatalog());
+const housingRegressionChecks=[];
+if(!args.case||args.case==='boolean-housing'){
+ try{housingRegressionChecks.push(await housingRegression(api,args.native));}
+ catch(error){await writeFile(resolve(args.report),JSON.stringify({status:'failed',scope:'Frozen original housing input',error:String(error.stack||error),current:error.receipt},null,2)+'\n','utf8');throw error;}
+}
 for (const entry of catalog.examples) for (const id of entry.capability_ids || []) assert.ok(registry.some(row => row.id === id), `${entry.id}: ${id}`);
 await writeFile(resolve(args.report), JSON.stringify({ status: 'passed',
   selection:args.case||'all', scope: args.case?'Selected case presets plus original global negative controls':'All catalog presets, native vs WASM; independent numerical tests remain separate',
-  cases: new Set(records.map(record => record.id)).size, presets: records.length, registered_families: registry.length, defaultConsumerChecks, records }, null, 2) + '\n', 'utf8');
-console.log(JSON.stringify({ cases: new Set(records.map(record => record.id)).size, presets: records.length, status: 'passed' }));
+  cases: new Set(records.map(record => record.id)).size, presets: records.length, registered_families: registry.length, defaultConsumerChecks, housingRegressionChecks, records }, null, 2) + '\n', 'utf8');
+console.log(JSON.stringify({ cases: new Set(records.map(record => record.id)).size, presets: records.length, regressions:housingRegressionChecks.length, status: 'passed' }));

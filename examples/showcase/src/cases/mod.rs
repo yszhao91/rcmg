@@ -40,6 +40,7 @@ mod project_plate;
 mod ray_batch;
 mod registration;
 mod routing;
+mod robot_ik;
 mod segment_distance;
 mod sobol;
 mod solids;

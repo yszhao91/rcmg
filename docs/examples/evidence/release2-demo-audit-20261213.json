@@ -1,0 +1,36 @@
+{
+  "status": "local_ik_repair_and_native_demo_execution_verified_public_ci_pending",
+  "source_public_baseline": "056d8f716d0d13f11b60b3eb1f81f7868484a782",
+  "repair": {
+    "owner": "rcmg-robot",
+    "numerical_jacobian": "rcmg-calculus",
+    "iteration": "rcmg-optim adaptive LM",
+    "success": "Independent final DH FK residual < tolerance_m; stationary is not success; no hidden restarts",
+    "first_failure": "Old ordinary reachable goals failed; old tests admitted None success branches; first outputs retained",
+    "limits": "Position-only, no pose/joint-limit/collision/global feasibility or high-DOF performance certificate; Option None is not infeasibility proof; original Joint::new metadata preserved"
+  },
+  "tests": {
+    "library": 26,
+    "public_contracts": 5,
+    "doctests": 5,
+    "showcase_contracts": 2,
+    "native_wasm_cases": 171,
+    "native_wasm_presets": 508,
+    "browser_scenarios": 6,
+    "copied_js": 6,
+    "strict_browser_ts": 6,
+    "generated_inputs": 8,
+    "frontend_tests": 61,
+    "strict_clippy": "passed -D warnings"
+  },
+  "native_demo_audit": {
+    "entries": 14,
+    "root_examples": 6,
+    "probes": 7,
+    "external_consumer": 1,
+    "consumer_tests": 1,
+    "scope": "Actual processes and existing assertions; not all algorithms independently certified, no wasm claim for std CLI probes. Probes separate fixed release-profile workloads, medians/max not full App FPS or production P99."
+  },
+  "unresolved": "Linux random complex housing mesh difference still blocks Pages; pointcloud-normal visual expression still unverified; ordinary DT/Voronoi and formal bindings remain open. No v0.2.0 tag/npm/crates upload.",
+  "toolchain_warning": "Existing rustc1.98/MSVC Chinese import-library message warning during root full-feature build; not suppressed. Owner/showcase strict Clippy passed."
+}

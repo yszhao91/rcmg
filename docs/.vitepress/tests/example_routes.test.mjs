@@ -4,9 +4,11 @@ import {readFile} from 'node:fs/promises';
 import {examplePath,legacyExample,scenarios,validateRoutes} from '../example_routes.mjs';
 import {randomInput} from '../components/random_inputs.mjs';
 const catalog=JSON.parse(await readFile(new URL('../../examples/catalog.json',import.meta.url),'utf8'));
-test('190原入口和451输入情形各有唯一页面，情形引用原预设，不另存输入或冒充新算法',()=>{
- const paths=validateRoutes(catalog);assert.equal(catalog.examples.length,190);assert.equal(paths.size,641);
- assert.equal(catalog.examples.flatMap(scenarios).length,451);
+test('全部原入口和输入情形各有唯一页面，情形引用原预设，不另存输入或冒充新算法',()=>{
+ const paths=validateRoutes(catalog),variants=catalog.examples.flatMap(scenarios);
+ // 保住已验基线，新增入口不必修改写死的总数；每项身份与真实路由仍逐一核对。
+ assert.ok(catalog.examples.length>=190);assert.ok(variants.length>=451);
+ assert.equal(paths.size,catalog.examples.length+variants.length);
  for(const entry of catalog.examples){
   assert.ok(paths.has(examplePath(entry)));
   for(const scenario of scenarios(entry)){assert.ok(!Object.hasOwn(scenario,'input'));assert.ok(Object.hasOwn(entry.runtime.presets,scenario.preset));}

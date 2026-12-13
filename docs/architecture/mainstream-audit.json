@@ -106,14 +106,17 @@
       "demo_baseline": {
         "receipt": "../examples/evidence/release2-planar-20261213.json",
         "web_entries": 175,
-        "source_entries_not_reexecuted": 14,
         "complex_2d": "local_verified_online_pending",
-        "complex_3d": "local_periodic_fix_verified_ci_and_online_pending",
+        "complex_3d": "local_mesh_equivalence_and_frozen_original_input_verified_public_ci_pending",
         "new_DT_Voronoi": "not_implemented",
-        "current_catalog_entries": 190,
-        "current_web_entries": 176,
-        "current_routes": 641,
-        "current_receipt": "../examples/evidence/release2-housing-20261213.json"
+        "current_catalog_entries": 191,
+        "current_web_entries": 177,
+        "current_routes": 648,
+        "current_receipt": "../examples/evidence/release2-housing-20261213.json",
+        "initial_source_entries_not_reexecuted": 14,
+        "current_non_web_executed": 14,
+        "current_source_entries_not_reexecuted": 0,
+        "native_audit_receipt": "../examples/evidence/release2-demo-audit-20261213.json"
       }
     }
   },
@@ -4523,13 +4526,14 @@
           "path": "crates/rcmg-robot/src/planning.rs"
         }
       ],
-      "findings": "有原接口，复杂关节/约束/碰撞耦合与性能继续核验",
-      "implementation_verification": "source_contract_review_only",
-      "native": "not_rerun_in_this_audit",
-      "wasm": "not_rerun_in_this_audit",
+      "findings": "原Robot FK/位置IK/RRT接口。清查发现旧IK实际为固定Jᵀe；候选改为消费Optim自适应LM与Calculus数值Jacobian，真实FK位置残差签成功。姿态/限位/碰撞耦合与规模性能仍未签收。",
+      "implementation_verification": "local_position_ik_repair_verified_public_ci_pending",
+      "native": "26 library + 5 public contracts + 5 doctests; position-only repair",
+      "wasm": "171 showcase / 508 presets; IK6presets and browser6JS/strictTS verified locally",
       "performance": "not_certified_by_presence",
       "demo_ids": [
-        "showcase-robot-forward"
+        "showcase-robot-forward",
+        "showcase-robot-position-ik"
       ],
       "binding": "not_implied_by_module_or_demo",
       "owner_status": "existing_or_proposed_with_existing_capability_family",
