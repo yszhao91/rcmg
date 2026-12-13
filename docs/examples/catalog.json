@@ -20671,6 +20671,10 @@
             {
               "root": "rcmg",
               "path": "docs/examples/evidence/polygon-arc-20261207.json"
+            },
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/release2-planar-20261213.json"
             }
           ],
           "scope": "当前有限切片：原生/WASM、真实交互及配对性能实测；产品整体性能与公开发行另验。 / Bounded current slice; product performance and publication separate."
@@ -20691,6 +20695,10 @@
             {
               "root": "rcmg",
               "path": "docs/examples/evidence/polygon-arc-20261207.json"
+            },
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/release2-planar-20261213.json"
             }
           ],
           "scope": "当前有限切片：原生/WASM、真实交互及配对性能实测；产品整体性能与公开发行另验。 / Bounded current slice; product performance and publication separate."
@@ -20701,6 +20709,10 @@
             {
               "root": "rcmg",
               "path": "docs/examples/evidence/polygon-arc-20261207.json"
+            },
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/release2-planar-20261213.json"
             }
           ],
           "scope": "当前有限切片：原生/WASM、真实交互及配对性能实测；产品整体性能与公开发行另验。 / Bounded current slice; product performance and publication separate."
@@ -20711,7 +20723,7 @@
           "scope": "新材料域入口，各阶段独立验收，不继承其它例子结果。 / New consumer, independently verified."
         }
       },
-      "description": "蓝A、橙B是输入轮廓；绿外环、红孔与填充面是Rust材料域结果。切换并/交/差/XOR，查看共享边、点接触、自交、嵌套和合法空集。 / Native regularized material sets, not display-only clipping. 新增24孔构件与交错刀具的四种布尔操作，观察多连通结果；新预设的浏览器/原生验收仍待完成，不能继承旧记录。",
+      "description": "蓝A、橙B是输入轮廓；绿外环、红孔与填充面是Rust材料域结果。切换并/交/差/XOR，查看共享边、点接触、自交、嵌套和合法空集。 / Native regularized material sets, not display-only clipping. 新增24孔构件与交错刀具的四种布尔操作，观察多连通结果；本轮18预设已完成本地浏览器和原生/WASM对照，线上部署另验。",
       "units": "位置/距离 m，面积 m²；原生 f64与显式焊接容差，无整数网格量化。 / m, m², native f64 and explicit weld tolerance.",
       "web_adaptation": "布尔/正规化只调用Topo原API，含孔显示三角化复用Mesh的f64输入；Three.js只呈现回执。 / One Rust kernel; display triangulation by Mesh.",
       "capability_ids": [

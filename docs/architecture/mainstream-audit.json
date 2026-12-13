@@ -102,7 +102,15 @@
           ],
           "status": "planned"
         }
-      ]
+      ],
+      "demo_baseline": {
+        "receipt": "../examples/evidence/release2-planar-20261213.json",
+        "web_entries": 175,
+        "source_entries_not_reexecuted": 14,
+        "complex_2d": "local_verified_online_pending",
+        "complex_3d": "not_implemented",
+        "new_DT_Voronoi": "not_implemented"
+      }
     }
   },
   "source_snapshot": "原108项审计基线为Xor97a8506；G09/G10按后续真实源码/节点原件更新，不反写历史基线计数。",

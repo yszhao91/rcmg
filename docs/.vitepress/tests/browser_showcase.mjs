@@ -157,6 +157,18 @@ export async function checkShowcase({ page, url, catalog, run, returned, pixels,
     const full=page.locator('.rcmg-full-map');
     if(await full.count())await full.locator(':scope > summary').click();
   });
+  await checkRandomInputs({page,url,catalog,run,returned,pixels,output,directory});
+  await checkRecovery({page,run,returned,pixels,output});
+}
+
+// 可独立续验随机输入；静态API链接的夹具问题不再迫使重复执行全部预设。
+export async function checkRandomInputs({page,url,catalog,run,returned,pixels,output,directory}) {
+  const folder=resolve(output,'copied-typescript');await mkdir(folder,{recursive:true});
+  for(const [sub,name] of [['pkg','rcmg_ffi'],['showcase','rcmg_showcase']]){
+    await mkdir(resolve(folder,sub),{recursive:true});
+    await copyFile(resolve(directory,'demos',sub,name+'.d.ts'),resolve(folder,sub,name+'.d.ts'));
+  }
+  await page.goto(url+'labs.html?debug=1');
   await run('全部交互案例的随机参数、种子复现和变化', async item => {
     const records = [], randomSamples = [];
     for (const entry of catalog.examples.filter(entry => entry.kind === 'web_lab')) {
@@ -204,7 +216,6 @@ export async function checkShowcase({ page, url, catalog, run, returned, pixels,
     await writeFile(resolve(output,'random-inputs.json'),JSON.stringify(records,null,2)+'\n','utf8');
     await writeFile(resolve(output,'random-typescript.json'),JSON.stringify(randomSamples,null,2)+'\n','utf8');
   });
-  await checkRecovery({page,run,returned,pixels,output});
 }
 export async function checkRecovery({page,run,returned,pixels,output}) {
   await run('新增消费者二维拖动、错误恢复与三维绘制', async item => {

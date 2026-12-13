@@ -41,7 +41,7 @@ import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
 import { here } from '../paths.mjs';
-import { checkShowcase,checkRecovery } from './browser_showcase.mjs';
+import { checkShowcase,checkRecovery,checkRandomInputs } from './browser_showcase.mjs';
 import { checkGeometry } from './browser_geometry.mjs';
 import { checkPolygonMaterial } from './browser_polygon.mjs';
 import { checkPolygonOffset } from './browser_offset.mjs';
@@ -150,7 +150,8 @@ async function returned(lab) { await page.waitForFunction(id =>
   await page.waitForFunction(id=>['ready','error'].includes(document.querySelector(`[data-lab="${id}"] .rcmg-visual`)?.dataset.previewState),await lab.getAttribute('data-lab'));
   assert.equal(await lab.locator('.rcmg-visual').getAttribute('data-preview-state'),'ready',(await lab.getByRole('alert').allTextContents()).join('; ')); }
 try {
-  if(args.checks==='measurements'){await checkMeasurements({page,url,run,returned,pixels,output,catalog,requestClient:assetClient});}
+  if(args.checks==='random-inputs'){await checkRandomInputs({page,url,run,returned,pixels,output,catalog,directory});}
+  else if(args.checks==='measurements'){await checkMeasurements({page,url,run,returned,pixels,output,catalog,requestClient:assetClient});}
   else if(args.checks==='native-domain'){await checkNativeDomain({page,url,run,returned,pixels,output,catalog,requestClient:assetClient});}
   else if(args.checks==='self-query'){await checkSelfQuery({page,url,run,returned,pixels,output,catalog,requestClient:assetClient});}
   else if(args.checks==='linear-query'){await checkLinearQuery({page,url,run,returned,pixels,output,catalog,requestClient:assetClient});}

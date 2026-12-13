@@ -16,8 +16,22 @@
     "showcase_native_wasm_presets": 496,
     "complex_polygon_presets": 18,
     "unit_tests": 58,
-    "strict_typescript_samples": 516
+    "strict_typescript_samples": 1199,
+    "browser_preset_executions": 508,
+    "random_cases": 175,
+    "random_generated_inputs": 875
   },
-  "runtime_random_browser": "in_progress_not_accepted",
+  "runtime_random_browser": "passed_all175_local_chrome",
+  "api_reference_link": {
+    "status": 200,
+    "bytes": 5054,
+    "url": "https://yszhao91.github.io/rcmg/api/rcmg/numerics/calculus/integrate/fn.trapezoidal.html"
+  },
+  "remaining": [
+    "14 non-web source entries not reexecuted; no fullRustdoc audit",
+    "Complex3D models pending",
+    "R2-01 API/binding permissions and measured DT budgets pending",
+    "New source CI/Pages pending; local browser acceptance is not online acceptance"
+  ],
   "scope": "Local Chrome on original release runtime; new frontend/presets do not change Rust kernel. Browser preset parity does not prove every algorithm correct. No Cargo rebuild, 3D complex models not implemented, R2-01 contracts/performance still open, no0.2 package publishing. Independent rectangle-cell oracle verifies four complex Boolean areas909/179/685/730 m²;29 XOR regions. Raw evidence remains in private Xor; this receipt is not online acceptance."
 }
