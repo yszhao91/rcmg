@@ -1,7 +1,7 @@
 {
   "source_state": "committed",
-  "source_commit": "5845c3ff885829d620fa9d3f21d3cc59626bdf69",
-  "base_commit": "5845c3ff885829d620fa9d3f21d3cc59626bdf69",
+  "source_commit": "9b62210915d0e6ffb08154a150487e4bbc994253",
+  "base_commit": "9b62210915d0e6ffb08154a150487e4bbc994253",
   "recipe": {
     "inputs": [
       {
@@ -407,7 +407,7 @@
     "rcmg-topo",
     "rcmg-traits"
   ],
-  "files": 3548,
+  "files": 3549,
   "resources": [
     {
       "source": "rcmg/crates/rcmg-algo/examples/delaunay_backend_probe.rs",
@@ -23710,8 +23710,8 @@
     {
       "source": "rcmg/docs/architecture/mainstream-audit.json",
       "path": "docs/architecture/mainstream-audit.json",
-      "source_sha256": "3972a5e6fbaa1e561751aaa45366820d386f56c7b42d269cd13526ecd5ce525a",
-      "sha256": "3972a5e6fbaa1e561751aaa45366820d386f56c7b42d269cd13526ecd5ce525a",
+      "source_sha256": "48157fc33154fc543c9403391e933b7bb71fd3aca9be1431859bad6db41f87c1",
+      "sha256": "48157fc33154fc543c9403391e933b7bb71fd3aca9be1431859bad6db41f87c1",
       "transformed": false
     },
     {
@@ -23999,6 +23999,13 @@
       "path": "docs/examples/evidence/release2-delaunay-pilot-20261213.json",
       "source_sha256": "850bf2920c6bc0d170a60355227066b2e4c0059bd16dfd94d14f3b6b28cfbd75",
       "sha256": "850bf2920c6bc0d170a60355227066b2e4c0059bd16dfd94d14f3b6b28cfbd75",
+      "transformed": false
+    },
+    {
+      "source": "rcmg/docs/examples/evidence/release2-delaunay-publication-20261213.json",
+      "path": "docs/examples/evidence/release2-delaunay-publication-20261213.json",
+      "source_sha256": "168ce3344e2ff5be68a59eb9f38743c582439ef644d74375350974732b90c954",
+      "sha256": "168ce3344e2ff5be68a59eb9f38743c582439ef644d74375350974732b90c954",
       "transformed": false
     },
     {
@@ -24319,8 +24326,8 @@
     {
       "source": "rcmg/docs/releases/0.2.0.md",
       "path": "docs/releases/0.2.0.md",
-      "source_sha256": "1c15cf176b92f3a962abb2ae7016d5f9d2d3c0f778622a7e464e1251c329d17c",
-      "sha256": "1c15cf176b92f3a962abb2ae7016d5f9d2d3c0f778622a7e464e1251c329d17c",
+      "source_sha256": "2c4f3c84c15ee192ae8447c7a45966c4d137e72ef82ae4085153da0c06c1c6c9",
+      "sha256": "2c4f3c84c15ee192ae8447c7a45966c4d137e72ef82ae4085153da0c06c1c6c9",
       "transformed": false
     },
     {

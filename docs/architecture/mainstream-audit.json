@@ -4,11 +4,11 @@
   "scope": "主流能力合同反向审查，不是每一公开函数等价性或全行业穷尽证明",
   "implementation_phase": "审计/11组合同基线保留；G09/G10按本文件后续有限实现和验收更新，不把实现存在当生产/性能成熟。",
   "execution_policy": {
-    "current": "0.1.0已发行；0.2正在实施。材料域/正式布尔已有限交付；普通DT在Algo已本地原生/WASM/Worker/浏览器验证，公开CI待验；Voronoi等仍开放。",
+    "current": "0.1.0已发行；0.2正在实施。R2-01/02/03已有限签收，正式布尔和普通DT/Worker已公开CI/Pages验证；Voronoi/裁剪、剩余绑定、产品/尾部与发行仍开放。",
     "delivery": "每节点分别记录Owner、规范数据、真实消费者、独立oracle、native/WASM、复杂输入/预设/随机种子、复制代码及性能；Git/CI/Pages/注册包分开签收",
     "p0": "产品非预期错误优先；相关P0优先修复，不把无关P0全量清理作为高收益功能的前置",
     "reuse": "优先直接吸收成熟开源实现：固定源码/版本，保规范原类型与唯一Owner，来源许可、退化域、性能差分和同源demo同节点验证。",
-    "next_node": "Finish exact committed DT public CI/Pages acceptance, then same-DT Voronoi/clipping R2-04; no registry0.2 until all six packages close.",
+    "next_node": "Same-DT Voronoi/clipping R2-04 with formal bindings and independent editable demos. Uncommitted geometry/dual candidates are not delivered. No registry0.2 until all six packages close.",
     "release_0_2": {
       "version": "0.2.0",
       "status": "in_progress",
@@ -16,7 +16,7 @@
       "base_release": "0.1.0",
       "base_public_commit": "2b3b8d5ba939803cd3ae93b0b63a6a4ab182ff6b",
       "counting": "Six work packages, not six algorithms or a maturity percentage",
-      "execution": "Single primary agent. R2-01/02 accepted. R2-03 implemented and locally verified with formalJS/TS/Worker and6 independent scenarios, public CI/Pages pending. Four packages remain open; no full0.2 release claim.",
+      "execution": "Single primary agent. R2-01/02/03 bounded accepted. Three packages R2-04/05/06 remain open; no full0.2 release claim.",
       "packages": [
         {
           "id": "R2-01",
@@ -61,9 +61,9 @@
             "R2-01",
             "R2-02"
           ],
-          "status": "in_progress",
-          "evidence": "../examples/evidence/release2-delaunay-owner-20261213.json",
-          "completion_scope": "Owner, identity/cohorts, degeneracy, adjacency, borrowed queries, atomic edits/rebuild, formalWASM/Worker and local browser verified. Public committed-source CI and online acceptance pending; tail/real product inR2-06."
+          "status": "completed",
+          "evidence": "../examples/evidence/release2-delaunay-publication-20261213.json",
+          "completion_scope": "Single Algo Owner, original IDs/cohorts, dimension/adjacency/queries/atomic edits, observable high-star rebuild, formal WASM/Worker, six independent scenarios and exact public CI/Pages verified. Tail overhead and real Xor consumer remain R2-06, no global performance/maturity claim."
         },
         {
           "id": "R2-04",
@@ -75,7 +75,8 @@
             "R2-02",
             "R2-03"
           ],
-          "status": "planned"
+          "status": "in_progress",
+          "completion_scope": "Local uncommitted geometry and dual candidates only. Clipping, formal bindings, native/WASM demos and public delivery not accepted."
         },
         {
           "id": "R2-05",
