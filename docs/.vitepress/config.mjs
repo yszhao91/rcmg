@@ -32,6 +32,8 @@ export default defineConfig({
         { text: '阅读路线', link: '/start' }, { text: '概览与接入', link: '/' }, { text: 'Rust / Web 边界', link: '/guide' },
         { text: '模块与算法分类', link: '/modules' }, { text: 'WASM 调用合同', link: '/web-guide' },
         { text: '能力、缺口与接口设计', link: '/capabilities' },
+        { text: '0.2.0 交付范围', link: '/releases/0.2.0' },
+        { text: '性能与未达目标', link: '/releases/0.2.0-performance' },
       ] },
       { text: '验证与实践', items: [
         { text: '按能力查找示例', link: '/examples' }, { text: '验证记录', link: '/catalog' }, { text: '交互式算法实验', link: '/labs' },
@@ -54,6 +56,8 @@ export default defineConfig({
           { text: 'Documentation map · 双语', link: '/start' }, { text: 'Example directory · 双语', link: '/examples' }, { text: 'Overview and integration', link: '/en/' }, { text: 'Example explorer · bilingual', link: '/labs' },
           { text: 'Modules · original Chinese reference', link: '/modules' },
           { text: 'WASM contract · original Chinese reference', link: '/web-guide' },
+          { text: '0.2.0 scope · Chinese reference', link: '/releases/0.2.0' },
+          { text: 'Performance and limits · 原始记录', link: '/releases/0.2.0-performance' },
         ] }],
         outline: { label: 'On this page', level: [2, 3] }, langMenuLabel: 'Language',
         docFooter: { prev: 'Previous', next: 'Next' },

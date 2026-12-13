@@ -1,7 +1,7 @@
 {
   "source_state": "committed",
-  "source_commit": "ac6d38aad83dc3852aa70ad3d3c2b8f167fe4a71",
-  "base_commit": "ac6d38aad83dc3852aa70ad3d3c2b8f167fe4a71",
+  "source_commit": "6a43b00695f2cfd78a71d3365f8150bfb5ca3f5f",
+  "base_commit": "6a43b00695f2cfd78a71d3365f8150bfb5ca3f5f",
   "recipe": {
     "inputs": [
       {
@@ -432,7 +432,7 @@
     "rcmg-topo",
     "rcmg-traits"
   ],
-  "files": 3605,
+  "files": 3606,
   "resources": [
     {
       "source": "rcmg/crates/rcmg-algo/examples/delaunay_backend/tails.rs",
@@ -23455,15 +23455,15 @@
     {
       "source": "rcmg/docs/.vitepress/config.mjs",
       "path": "docs/.vitepress/config.mjs",
-      "source_sha256": "129c31e1ef9ef07d1fe784974723da7c53dd5d956f675cc1e21c01cd992e762d",
-      "sha256": "129c31e1ef9ef07d1fe784974723da7c53dd5d956f675cc1e21c01cd992e762d",
+      "source_sha256": "42379a6ad3f1e5cae24a0514fb66340d339b0e13c9c412dc57175da73304debf",
+      "sha256": "42379a6ad3f1e5cae24a0514fb66340d339b0e13c9c412dc57175da73304debf",
       "transformed": false
     },
     {
       "source": "rcmg/docs/.vitepress/content.mjs",
       "path": "docs/.vitepress/content.mjs",
-      "source_sha256": "6ac95e5c5593cc86816fc36ee253fd73e3ab5fdab8c102552823e1b715a98cdf",
-      "sha256": "6ac95e5c5593cc86816fc36ee253fd73e3ab5fdab8c102552823e1b715a98cdf",
+      "source_sha256": "58c8af1b6df6059bf6f63d0dc13b8d9b8c84f179afa7f029a77529cb511cfc06",
+      "sha256": "58c8af1b6df6059bf6f63d0dc13b8d9b8c84f179afa7f029a77529cb511cfc06",
       "transformed": false
     },
     {
@@ -24388,6 +24388,13 @@
       "path": "docs/examples/evidence/release2-dispatch-publication-20261213.json",
       "source_sha256": "d43240073c7d453860d4ce0c7e279c0267a4450ce9256e1ac2836c9808c06648",
       "sha256": "d43240073c7d453860d4ce0c7e279c0267a4450ce9256e1ac2836c9808c06648",
+      "transformed": false
+    },
+    {
+      "source": "rcmg/docs/examples/evidence/release2-doc-pages-20261213.json",
+      "path": "docs/examples/evidence/release2-doc-pages-20261213.json",
+      "source_sha256": "c13857f0efef19fbb50b9dadb6483917a952ff3f188c1851a8a414931d4a30bf",
+      "sha256": "c13857f0efef19fbb50b9dadb6483917a952ff3f188c1851a8a414931d4a30bf",
       "transformed": false
     },
     {

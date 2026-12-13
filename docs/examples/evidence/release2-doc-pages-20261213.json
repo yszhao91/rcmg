@@ -1,0 +1,36 @@
+{
+  "status": "local_VitePress_build_and_actual_Chrome_route_verification_passed",
+  "new_routes": [
+    "releases/0.2.0.html",
+    "releases/0.2.0-performance.html"
+  ],
+  "existing_usage_route": "guide.html",
+  "existing_example_directory_route": "examples.html",
+  "source": "Original Markdown projected by existing content.mjs and normal link mapping, no second copy of authoritative documents.",
+  "browser": {
+    "status": "passed",
+    "records": [
+      {
+        "path": "guide.html",
+        "status": "passed",
+        "heading": "RCMG 独立 Rust / Web 使用边界\n​"
+      },
+      {
+        "path": "releases/0.2.0.html",
+        "status": "passed",
+        "heading": "RCMG 0.2.0：二维材料域、Delaunay 与 Voronoi\n​"
+      },
+      {
+        "path": "releases/0.2.0-performance.html",
+        "status": "passed",
+        "heading": "RCMG 0.2 有限性能与尾部测量\n​"
+      }
+    ],
+    "errors": []
+  },
+  "mobile_390_no_document_overflow": true,
+  "English_navigation": "Explicit Chinese-reference label; not a false full-translation claim.",
+  "build": "18.63s, existing >500KiB chunk warning retained; not hidden by changing threshold.",
+  "scope": "Local guide routes only. Complete independent Pages CI/deployment and online final bytes checked separately. Algorithms, generated Rust/WASM runtime and package manifests unchanged.",
+  "initial_diagnosis_correction": "Usage already generated as guide.html. Source filename WEB_AND_RUST_USAGE.html was wrong; only the two release pages were missing from projection."
+}
