@@ -248,3 +248,50 @@ Finite concave/holed domains reuse the Topo material kernel and may yield discon
 Source provenance and cumulative work survive the convex/material stages. `takePrimal()` and
 `takeMaterial()` transfer ownership once, while getters copy. The eight focused Worker demos expose
 editable points, seeds, domain sizes and tolerances; they do not certify every input or hardware.
+
+## 正式闭材料偏移和线笔划 / Material offset and polyline stroke
+
+以下仍是0.2开发包，注册版0.1.0不含这些入口。Rust继续直接使用
+`rcmg_topo::polygon::offset_polygons/stroke_polylines`和原`StrokeOptions/PolygonOptions`，
+不另建内核。正偏移外扩材料/缩小孔，负偏移内缩材料/扩大孔，零偏移只正规化；
+开放/闭线笔划按正半宽生成带，闭线为环带，重叠/自交区域合并而非重复算面积。
+
+```ts
+import init, * as rcmg from './pkg/rcmg_ffi.js';
+await init();
+const options = new rcmg.PlanarOffsetOptions(1e-9);
+options.join = rcmg.PlanarJoin.Miter;
+options.miter_limit = 2; // 无量纲尖长/半宽比；超限沿原Owner用Square截角
+options.arc_tolerance_m = 0.001; // 圆连接/端帽的最大弦高，m
+const packed = rcmg.polygonOffset(
+  new Float64Array([0,0, 10,0, 10,6, 0,6]), new Uint32Array([4]), -1, options);
+const material = packed.takeMaterial();
+const normalized = packed.takeNormalizedInput();
+console.log(material.estimatedAreaM2, packed.generatedPaths, packed.generatedSourceKinds);
+// 开放笔划另用polylineStroke(xy,pathEnds,false,half_width_m,options)
+material.free(); normalized.free(); packed.free(); options.free();
+```
+
+| 合同 | 行为 |
+|---|---|
+| 输入 | f64平铺XY m与累计环/路径结束索号。闭材料每非空环至少3点；笔划保原Owner空/单点/连续重复点中性语义，路径结束可相等但不可倒退 |
+| 材料/生成片 | `takeMaterial/takeNormalizedInput`各转移一次原`PlanarRegionResult`，不造第二区域格式。最终材料与有向生成轮廓分开，生成轮廓可能自交/含负补片 |
+| 来源链 | 非零偏移/笔划材料operand1指生成片，operand0指规范材料；零偏移直接指原输入。规范材料保原作者边来源。`generatedPaths`映回规范输入边界（offset）或原路径（stroke） |
+| 逐生成边 | `generatedEnds/generatedCoordinates`给各生成环，`generatedSourceKinds`0原边/1拐角/2端帽；对应`generatedSourceIndices`是原非零边起点、拐点或首末有效端点索号，保原重复点索引 |
+| 连接/端帽 | Miter/Bevel/Square/Round与Butt/Square/Round分别配置；闭线/闭材料不使用开放端帽。圆弧按显式弦高离散，不是解析曲线等距证明 |
+| 预算 | `max_input_vertices/max_generated_vertices/max_intermediate_records/max_work/max_output_bytes`分别计作者、生成、工作表、全阶段累计工作及所有材料/来源数组字节；JS计数拒绝负数/小数/越域回绕 |
+| 失败/释放 | 不返回半份成功；getter复制，副本在free后有效。`take*`重复调用明确拒绝；编辑/错误不修改调用方输入 |
+
+五个偏移页与四个笔划页分别展示孔消失、窄颈分裂、岛合并、内缩消失、连接、端帽、
+交叉带及闭线环带。灰线保原作者，绿色为真实材料；参数/种子/原始回执和复制代码均可重放。
+计算在正式FFI Worker；实际停止终止线程，再算可恢复。显示三角化仍调用原Mesh，单独计其预算。
+正式 npm 包的新增函数/类/枚举转发及离线安装消费者仍须验收，不能把生成绑定存在当成注册包已交付。
+
+**English.** Closed material offsets and open/closed polyline strokes call the existing Topo/Curve
+owners. The result transfers final and normalized material once through the same region class,
+and preserves generated contours plus path/edge/join/cap provenance. Signed offsets, disappearing
+holes, split necks, merged islands and empty erosions are real material results. Counts, complete
+array bytes, chord tolerance and welding tolerance remain distinct. Nine focused editable Worker
+pages execute copied JS/TS and support cancellation/recovery. Published0.1.0 does not contain this
+development API; forwarding the expanded surface through an installable npm artifact remains a
+separate acceptance step.

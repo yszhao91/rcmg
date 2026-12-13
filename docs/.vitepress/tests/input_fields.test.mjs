@@ -2,6 +2,19 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {parameterControls,replaceField,inputChanges,sliderBounds,advancedControl} from '../components/input_fields.mjs';
+import {exampleCode} from '../components/code_examples.mjs';
+
+test('正式笔划闭线隐藏端帽、非尖角隐藏尖长比，不由通用字段扫描重新加回',()=>{
+ const controls=parameterControls({id:'planar-stroke-api',presets:{}},{shape:'rectangle',width_m:8,height_m:5,closed:true,cap:2,join:1,miter_limit:2,half_width_m:.5,tolerance_m:1e-9});
+ assert.ok(!controls.some(c=>['cap','miter_limit','shape'].includes(c.key)));
+ assert.ok(controls.some(c=>c.key==='closed'&&c.type==='checkbox'));
+ assert.ok(controls.some(c=>c.key==='join'&&c.optionLabels[1]==='斜角 Bevel'));
+});
+test('正式自定义复制接口保JSON枚举/布尔，但非有限数不能静默序列化为null',()=>{
+ const experiment={code:JSON.stringify},input={shape:'rectangle',closed:true,half_width_m:.5};
+ assert.equal(exampleCode(experiment,input),JSON.stringify(input));
+ assert.throws(()=>exampleCode(experiment,{...input,half_width_m:Infinity}),/Finite JSON/);
+});
 test('点、矩阵嵌套编辑只改选定值，不改预设或邻居数据、不窄化f64',()=>{
  const input={points:[[1e9+.125,0,0],[2,3,4]],matrix:[1,0,0,1]};const before=structuredClone(input);
  const next=replaceField(input,['points','0','1'],.1234567890123456);

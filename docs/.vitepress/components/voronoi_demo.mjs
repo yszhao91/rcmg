@@ -1,6 +1,7 @@
 // 作者生成/出站打包/显示与复制代码，几何只调用同一正式WASM图与Topo。
 import catalog from '../../examples/catalog.json' with {type:'json'};
 import {delaunayModel,packDelaunayResult,delaunayScene,delaunayCode} from './delaunay_demo.mjs';
+import {regionTriangles} from './planar_presentation.mjs';
 export const voronoiPresets=()=>catalog.examples.find(e=>e.id==='web_voronoi_cells').runtime.presets;
 export async function voronoiModel(params){
  const model=await delaunayModel({...params,family:params.family>4?0:params.family});
@@ -32,14 +33,7 @@ export function voronoiSnapshot(api,graph,presentation){
    try{
     work+=result.workUnits;bytes+=result.outputBytes;if(bytes>4194304)throw new Error('Voronoi demo output Capacity');
     const cell={site:i,sourceId:String(result.sourceId),coordinates:[...m.coordinates],ringEnds:[...m.ringEnds],regionEnds:[...m.regionEnds],area_m2:m.estimatedAreaM2,error_m:result.constructionError,neighbors:[...result.neighborSources].map(String),work_units:result.workUnits,output_bytes:result.outputBytes,triangles:[]};
-    let firstRing=0;
-    for(const regionEnd of cell.regionEnds){
-     const start=firstRing===0?0:cell.ringEnds[firstRing-1],end=cell.ringEnds[regionEnd-1];
-     const xy=cell.coordinates.slice(start*2,end*2),ends=cell.ringEnds.slice(firstRing,regionEnd).map(n=>n-start);
-     const indices=api.triangulatePolygon(new Float64Array(xy),new Uint32Array(ends),presentation.tolerance_m,2000000);
-     for(let j=0;j<indices.length;j+=3)cell.triangles.push([...indices.slice(j,j+3)].map(k=>[xy[2*k],xy[2*k+1],0]));
-     firstRing=regionEnd;
-    }
+    cell.triangles=regionTriangles(api,cell,presentation.tolerance_m);
     snapshot.cells.push(cell);
    }finally{m.free();result.free();}
   }}finally{o.free();}

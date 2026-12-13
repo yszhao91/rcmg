@@ -14,6 +14,13 @@ export async function randomInput(id, seed, template, preserveScenario=false) {
   const integer = (low, high) => Math.floor(real(low, high + 1));
   const vector = (count, low, high) => Array.from({ length: count }, () => Math.round(real(low, high) * 1000) / 1000);
   const value = structuredClone(template), xyz = () => vector(3, -5, 5);
+  if(['planar-offset-api','planar-stroke-api'].includes(id)){
+    const factor=real(.8,1.25);
+    for(const key of ['width_m','height_m','neck_width_m','hole_width_m','gap_m','half_width_m'])if(key in value)value[key]*=factor;
+    if('distance_m' in value)value.distance_m*=factor;
+    if(!preserveScenario){value.join=integer(0,3);if('cap' in value)value.cap=integer(0,2);}
+    return value;
+  }
   if(id==='planar-boolean-api'){
     value.columns=integer(1,6);value.rows=integer(1,4);value.hole_width_m=real(.25,2.5);
     value.cutter_width_m=real(.3,3.5);value.cutter_shift_m=real(-5,5);

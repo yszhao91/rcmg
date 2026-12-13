@@ -4,11 +4,11 @@
   "scope": "主流能力合同反向审查，不是每一公开函数等价性或全行业穷尽证明",
   "implementation_phase": "审计/11组合同基线保留；G09/G10按本文件后续有限实现和验收更新，不把实现存在当生产/性能成熟。",
   "execution_policy": {
-    "current": "0.1.0已发行；R2-01/02/03已有限签收。R2-04同源Voronoi/凹孔域裁剪已本地原生/WASM/Worker/浏览器验证，公开CI/Pages待验；R2-05/06与0.2注册发行仍开放。",
+    "current": "0.1.0已发行；R2-01/02/03/04已有限签收。普通DT、同源Voronoi/凹孔域裁剪通过公开三CI/Pages与真实线上交互；R2-05剩余偏移绑定/外部消费、R2-06产品/尾部/注册发行仍开放。",
     "delivery": "每节点分别记录Owner、规范数据、真实消费者、独立oracle、native/WASM、复杂输入/预设/随机种子、复制代码及性能；Git/CI/Pages/注册包分开签收",
     "p0": "产品非预期错误优先；相关P0优先修复，不把无关P0全量清理作为高收益功能的前置",
     "reuse": "优先直接吸收成熟开源实现：固定源码/版本，保规范原类型与唯一Owner，来源许可、退化域、性能差分和同源demo同节点验证。",
-    "next_node": "Seal committed Voronoi/clipping source, verify clean public CI and exact Pages; continue remaining formal offset bindings and real Xor/tail/release work. No unapproved scope changes.",
+    "next_node": "Complete R2-05 formal offset/stroke bindings and external package consumers, then R2-06 real Xor adaptation, tails and registry release. Preserve fixed six-package scope.",
     "release_0_2": {
       "version": "0.2.0",
       "status": "in_progress",
@@ -16,7 +16,7 @@
       "base_release": "0.1.0",
       "base_public_commit": "2b3b8d5ba939803cd3ae93b0b63a6a4ab182ff6b",
       "counting": "Six work packages, not six algorithms or a maturity percentage",
-      "execution": "Single primary agent. R2-01/02/03 bounded accepted. Three packages R2-04/05/06 remain open; no full0.2 release claim.",
+      "execution": "Single primary agent. R2-01/02/03/04 bounded accepted. Two packages R2-05/06 remain open. Source/demo presence is not production maturity;0.2 not registered.",
       "packages": [
         {
           "id": "R2-01",
@@ -75,8 +75,9 @@
             "R2-02",
             "R2-03"
           ],
-          "status": "in_progress",
-          "completion_scope": "Local single-owner dual/interval constructions/finite concave-holed clipping, formal WASM/Worker and eight independent interactive pages verified; exact committed public CI/Pages pending. No full release/tail/product claim."
+          "status": "completed",
+          "completion_scope": "R2-04 bounded closed: same-DT dual, bounded interval constructions, original-source halfplane/concave-holed clipping, native/WASM/Worker and public focused interactive pages. Not weighted/3D diagrams, exact algebraic coordinates, all input/hardware performance or full release.",
+          "evidence": "../examples/evidence/release2-voronoi-publication-20261213.json"
         },
         {
           "id": "R2-05",
@@ -2258,7 +2259,7 @@
         }
       ],
       "findings": "同一DT只读对偶，保原来源/修订、有限段/无界射线/整线及精确共圆零长边；有限凹/孔/多片裁剪唯一复用Topo。Geometry判号与带区间舍入构造分开，构造包围超出显式材料容差拒绝。实现存在和有限验证不等于工业CAD/全输入性能成熟。",
-      "implementation_verification": "local_native_real_WASM_Worker_browser_bounded_verified_public_CI_pending",
+      "implementation_verification": "public_committed_CI_real_online_native_WASM_Worker_bounded_verified",
       "native": "19 DT/dual/clipping integration, 5 Topo clip, 579 Geometry and 367 Topo lib regression (1 existing ignored), root Owner contract; see receipt for exact counts",
       "wasm": "40 formal new/legacy Node groups; 8 scenarios/11 actual copied JS and strict TS plus DT regression; no precision narrowing",
       "performance": "Grid1k/10k/100k one sample each; selected32 cells; process cumulative peak; not P95/P99 or all-distribution guarantee",
@@ -2288,7 +2289,7 @@
       ],
       "consumer_boundary": "Xor只作作者/ECS/资源/设备/交互适配，不复制公共内核",
       "contract_group": "proximity",
-      "evidence": "../examples/evidence/release2-voronoi-owner-20261213.json"
+      "evidence": "../examples/evidence/release2-voronoi-publication-20261213.json"
     },
     {
       "id": "T04",

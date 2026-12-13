@@ -7,7 +7,7 @@ const frames = computed(() => props.value?.output?.frames || []);
 const selected = ref(0);
 // 约束与偏移先展示原始/结果差异；灰色参考只用于呈现，原始回执不修改。
 const overlay = ref(props.experiment.entry?.navigation_group === 'constraints'
-  || props.experiment.entry?.runtime?.case_id === 'polygon-offset');
+  || ['polygon-offset','planar-offset-api','planar-stroke-api'].includes(props.experiment.entry?.runtime?.case_id));
 const showPartitions = ref(false);
 const showSeams = ref(false);
 watch(() => props.value, () => { selected.value = Math.max(0, frames.value.length - 1); }, { immediate: true });

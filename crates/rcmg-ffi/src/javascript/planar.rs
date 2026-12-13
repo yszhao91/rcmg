@@ -1,9 +1,17 @@
 //! 平面材料域正式出站接口；只解释数组/容量，计算唯一消费Topo。
+mod offset;
+mod offset_options;
+mod offset_result;
+#[cfg(test)]
+mod offset_tests;
 mod options;
 pub(in crate::javascript) mod result;
 #[cfg(test)]
 mod tests;
 
+pub use offset::{polygon_offset, polyline_stroke};
+pub use offset_options::{PlanarCap, PlanarJoin, PlanarOffsetOptions};
+pub use offset_result::PlanarOffsetResult;
 pub use options::{PlanarBooleanOperation, PlanarBooleanOptions, PlanarFillRule};
 pub use result::PlanarRegionResult;
 
@@ -52,7 +60,10 @@ fn run(
     result::pack(output, output_limit)
 }
 
-pub(in crate::javascript) fn contours(xy: &[f64], ends: &[u32]) -> Result<Vec<Polygon2<f64>>, String> {
+pub(in crate::javascript) fn contours(
+    xy: &[f64],
+    ends: &[u32],
+) -> Result<Vec<Polygon2<f64>>, String> {
     let count = xy.len() / 2;
     if ends.len() > count / 3 {
         return Err("layout: too many rings for supplied vertices".into());

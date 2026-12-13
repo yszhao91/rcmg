@@ -1,5 +1,6 @@
 // 输入构造/结果呈现；全部布尔与显示三角化调用正式WASM Owner，不实现JS几何核。
 import catalog from '../../examples/catalog.json' with {type:'json'};
+import {copyPlanarRegion,regionRings,regionTriangles,contourScene} from './planar_presentation.mjs';
 const presets=catalog.examples.find(e=>e.id==='web_planar_boolean').runtime.presets;
 const rectangle=(x,y,w,h)=>[[x,y],[x+w,y],[x+w,y+h],[x,y+h]];
 const flatten=rings=>{let end=0;return {xy:rings.flat(2),ends:rings.map(r=>end+=r.length)};};
@@ -15,35 +16,19 @@ export function planarBooleanInput(input){
   for(let i=0;i<4;i++)b.push(rectangle(7+8*i+input.cutter_shift_m,-2,input.cutter_width_m,24));
   return {a:flatten(a),b:flatten(b),aRings:a,bRings:b};
 }
-function snapshot(packed){
-  return {coordinates:[...packed.coordinates],ringEnds:[...packed.ringEnds],regionEnds:[...packed.regionEnds],
-    edgeSourceEnds:[...packed.edgeSourceEnds],sourceEdges:[...packed.sourceEdges],sourceParameters:[...packed.sourceParameters],
-    estimatedAreaM2:packed.estimatedAreaM2,workUnits:packed.workUnits,outputBytes:packed.outputBytes};
-}
 function run(api,input){
   const p=planarBooleanInput(input),options=new api.PlanarBooleanOptions(input.tolerance_m);
   options.operation=input.operation;options.max_work=input.max_work;options.max_output_bytes=input.max_output_bytes;
   try{
     const packed=api.polygonBoolean(new Float64Array(p.a.xy),new Uint32Array(p.a.ends),new Float64Array(p.b.xy),new Uint32Array(p.b.ends),options);
-    try{return snapshot(packed);}finally{packed.free();}
+    try{return copyPlanarRegion(packed);}finally{packed.free();}
   }finally{options.free();}
 }
-function scene(rings,color,triangles=[]){
-  return {dimension:2,lines:rings.map(r=>({points:[...r,r[0]].map(([x,y])=>[x,y,0]),color})),triangles,labels:[]};
-}
 function present(api,input,result){
-  const p=planarBooleanInput(input),rings=[];
-  let start=0;
-  for(const end of result.ringEnds){const ring=[];for(let i=start;i<end;i++)ring.push(result.coordinates.slice(2*i,2*i+2));rings.push(ring);start=end;}
-  const triangles=[];let firstRing=0;
-  for(const endRing of result.regionEnds){
-    const local=flatten(rings.slice(firstRing,endRing));
-    const indices=api.triangulatePolygon(new Float64Array(local.xy),new Uint32Array(local.ends),input.tolerance_m,2000000);
-    for(let i=0;i<indices.length;i+=3)triangles.push([indices[i],indices[i+1],indices[i+2]].map(id=>[local.xy[2*id],local.xy[2*id+1],0]));
-    firstRing=endRing;
-  }
-  const initial=scene(p.aRings,'#366bb2');initial.lines.push(...scene(p.bRings,'#c57927').lines);
-  const final=scene(rings,'#148563',triangles);
+  const p=planarBooleanInput(input),rings=regionRings(result);
+  const triangles=regionTriangles(api,result,input.tolerance_m);
+  const initial=contourScene(p.aRings,'#366bb2');initial.lines.push(...contourScene(p.bRings,'#c57927').lines);
+  const final=contourScene(rings,'#148563',true,triangles);
   return {...result,scene:final,frames:[{title:'输入：蓝色多孔板、橙色刀具',scene:initial},{title:'正式WASM布尔结果',scene:final}],
     summary:{demo:'planar-boolean-api',operation:['Union','Intersection','Difference','Xor'][input.operation],
       input_vertices:p.a.xy.length/2+p.b.xy.length/2,regions:result.regionEnds.length,holes:result.ringEnds.length-result.regionEnds.length,

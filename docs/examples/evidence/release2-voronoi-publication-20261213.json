@@ -1,0 +1,508 @@
+{
+  "status": "public_CI_Pages_and_bounded_online_verified",
+  "private_source": "3aa377a40ee49a47c2154e3a393e831f185cacdc",
+  "public_source": "2be1cf38fe660b57d5e637e948db82ad8a064b7c",
+  "public_tree_files_verified": 3648,
+  "CI": [
+    {
+      "id": 49103681957,
+      "name": "Prepare verified RCMG npm inputs",
+      "conclusion": "success"
+    },
+    {
+      "id": 49103681969,
+      "name": "rcmg documentation and browser demos",
+      "conclusion": "success"
+    },
+    {
+      "id": 49103681923,
+      "name": "Independent Rust and Web",
+      "conclusion": "success"
+    }
+  ],
+  "CI_native_WASM": {
+    "cases": 171,
+    "presets": 508,
+    "frozen_first_errors": 2,
+    "generated_inputs": 2691
+  },
+  "online": {
+    "browser_groups": 3,
+    "independent_Voronoi_scenarios": 8,
+    "actual_copied_JS": 11,
+    "strict_TS": 11,
+    "menu_entries": 195,
+    "menu_routes": 670,
+    "critical_and_FFI_API_files_same_CI": 126,
+    "retired_prototype_404": 2
+  },
+  "official_pages": {
+    "source_public": "2be1cf38fe660b57d5e637e948db82ad8a064b7c",
+    "ci_run": 49103681969,
+    "artifact": 16672411346,
+    "official_zip_sha256": "e92e7382444c1c5ef147ac8f31ada6780f19c4b993a409aef96be32ed2a9fc3e",
+    "clean_api_members": 10035,
+    "old_planar_prototype_absent": true
+  },
+  "completion": "R2-04 bounded closed: same-DT dual, bounded interval constructions, original-source halfplane/concave-holed clipping, native/WASM/Worker and public focused interactive pages. Not weighted/3D diagrams, exact algebraic coordinates, all input/hardware performance or full release.",
+  "remaining_packages": [
+    "R2-05 remaining formal offset/stroke bindings and external consumption",
+    "R2-06 real Xor consumers, performance tails, all release gates and actual registry publication"
+  ],
+  "registry_version": "0.1.0",
+  "scope": "This receipt accepts only source3aa377a/public2be1cf3. Uncommitted R2-05 bindings/demos and unrelated product/numeric candidates are excluded. Online tests and CI record counts are separate.",
+  "raw_files": [
+    {
+      "path": "online-voronoi-2be1/browser.json",
+      "sha256": "7a474efd4dfe38a73878e16a554ee3d2491efc31668181f36744f0706e9d95bc"
+    },
+    {
+      "path": "online-voronoi-2be1/browser_adaptive.mjs",
+      "sha256": "1968343a1f6ca6bfacb7777b75b9bfe4e94342d2d2521c07518365e98ab55b73"
+    },
+    {
+      "path": "online-voronoi-2be1/browser_atan2.mjs",
+      "sha256": "ea7b1534a44ffc14217f03b68746ff9954821f8a05175fdc86dffc1c1029eea5"
+    },
+    {
+      "path": "online-voronoi-2be1/browser_boolean.mjs",
+      "sha256": "f6d3835ffb0196752bcd73d62f281316f0376fb45198754e73132d6c01a62c54"
+    },
+    {
+      "path": "online-voronoi-2be1/browser_clarity.mjs",
+      "sha256": "2939a494b45af6157174dbe387fe584eac93c77a013820e1c7cca3175a439d46"
+    },
+    {
+      "path": "online-voronoi-2be1/browser_cubic_offset.mjs",
+      "sha256": "6c9f48fc8ffe33f3973a8eb903976104e08de7990a980bc5aec5e0ef7d43886a"
+    },
+    {
+      "path": "online-voronoi-2be1/browser_curve_ad.mjs",
+      "sha256": "71490de4b5a11ba1382ae22f78cf3bad616684f0a932ab4298cd500e87b560dd"
+    },
+    {
+      "path": "online-voronoi-2be1/browser_curve_certificates.mjs",
+      "sha256": "5f618c689c1f14c0f2b957ea84a072dc3ef3f9c65f262bd56d579f6bc8c6eca2"
+    },
+    {
+      "path": "online-voronoi-2be1/browser_curve_edit.mjs",
+      "sha256": "b9b480c71d144a6fc394a090ccb98c57971233b5871ebf5883e45763e0561216"
+    },
+    {
+      "path": "online-voronoi-2be1/browser_curve_offset.mjs",
+      "sha256": "584b5aa7a0106c4084ae60fbdc1cdbf01df4310678ed07ae087b108e48cb2f54"
+    },
+    {
+      "path": "online-voronoi-2be1/browser_curve_plane.mjs",
+      "sha256": "a8865a20d03cd46d958dfe1ca77731b47d272ff567df4bf2844612d4c9798430"
+    },
+    {
+      "path": "online-voronoi-2be1/browser_displacement.mjs",
+      "sha256": "4069c2f11c7a8d0f62dc934f63f38d7e13e2c18353962aa7324bd874b50dfb4f"
+    },
+    {
+      "path": "online-voronoi-2be1/browser_engine.mjs",
+      "sha256": "4fb8ef580f483e569f65405b89f660b06bc3ef83fd417d6e1e353b82fa0caa50"
+    },
+    {
+      "path": "online-voronoi-2be1/browser_euler.mjs",
+      "sha256": "8e641599e664d3c49358ea7782e2ead7ddf01e4b3b19875b07bb7088ff15c9bf"
+    },
+    {
+      "path": "online-voronoi-2be1/browser_fillet.mjs",
+      "sha256": "530ae2a423e2554321ae0eeec613e54b39afe702bbd2a8e05c1b11b77cac8850"
+    },
+    {
+      "path": "online-voronoi-2be1/browser_fixed_quadrature.mjs",
+      "sha256": "2577ce5652bc039873a719dc45209a16ca42d8ea48bd93da23a238d52ade0af0"
+    },
+    {
+      "path": "online-voronoi-2be1/browser_geometry.mjs",
+      "sha256": "d2acee50c68d70e1652a42996be72ea2bad17a5f741bf9340a5957be9579b090"
+    },
+    {
+      "path": "online-voronoi-2be1/browser_gjk.mjs",
+      "sha256": "b238941cb9ab75183ed627a9cbbce7cb4389df65192493ea8ea2f568395dc779"
+    },
+    {
+      "path": "online-voronoi-2be1/browser_housing.mjs",
+      "sha256": "53cdded47ab9b1ea85afd4812f358fe1417c6ff1b2c84c5fa42e3248c8a13d49"
+    },
+    {
+      "path": "online-voronoi-2be1/browser_hydration.mjs",
+      "sha256": "ab9652b3f03891ee2b9b3b190bc424f50bada980fa03321b4a6223321aa0e391"
+    },
+    {
+      "path": "online-voronoi-2be1/browser_independent.mjs",
+      "sha256": "df3e9f71dc4c3fbcf0e6cbc7de040f667c9c0357822d71aff94832c1b24b9466"
+    },
+    {
+      "path": "online-voronoi-2be1/browser_interface.mjs",
+      "sha256": "36af07f00a573dcdc71de5dac6eba78db47d2e416803f84957ca7841fe319825"
+    },
+    {
+      "path": "online-voronoi-2be1/browser_measurement.mjs",
+      "sha256": "d9d9e78bcb29844c2aa722c829edb3b405e2419f89d72b947e0c8b42151b8c8e"
+    },
+    {
+      "path": "online-voronoi-2be1/browser_menu.mjs",
+      "sha256": "f630b67be3856a28b916e60a10b522681611870b9aad728ea522970b2a4e8a49"
+    },
+    {
+      "path": "online-voronoi-2be1/browser_native_domain.mjs",
+      "sha256": "fc8be4c32914e7bc73cec66f833f70bf8ef123c392224afa2b311f5936dd7e4b"
+    },
+    {
+      "path": "online-voronoi-2be1/browser_normal.mjs",
+      "sha256": "9f986b43b225e487ac45f98f147557d2812e4ee1ce3b927515b0ef3835e8c8fc"
+    },
+    {
+      "path": "online-voronoi-2be1/browser_offset.mjs",
+      "sha256": "451d6331849f3be7fdfd26d072c093e5423ae17200368400cd8e0748b5c85275"
+    },
+    {
+      "path": "online-voronoi-2be1/browser_polygon.mjs",
+      "sha256": "e9b791848a411536e9a119eefb01298ea1b569c5badf9704ea1c959813866e5c"
+    },
+    {
+      "path": "online-voronoi-2be1/browser_registration.mjs",
+      "sha256": "ef62a3dc00c3d456b9369a352a67c91aec729d60e9fed4e9d096531dec9814ff"
+    },
+    {
+      "path": "online-voronoi-2be1/browser_robot_ik.mjs",
+      "sha256": "43ae609943dd0f70d00b5aa0651eba0604e8b7bb2c5489e098ec2abcef812eb5"
+    },
+    {
+      "path": "online-voronoi-2be1/browser_sample_estimates.mjs",
+      "sha256": "8f61681713b7dcd17c97f83043325de07f6c86594cee43ac82774cf460d1206f"
+    },
+    {
+      "path": "online-voronoi-2be1/browser_sampling.mjs",
+      "sha256": "beedb1f516db375dee811f45275ae7fea463882f8157ee94f38c7c8bdc20420d"
+    },
+    {
+      "path": "online-voronoi-2be1/browser_seam.mjs",
+      "sha256": "86962640aa7d74ac2f2ed606f3bf05d94f89fce82a91941c1d0dc33d032dab3a"
+    },
+    {
+      "path": "online-voronoi-2be1/browser_select.mjs",
+      "sha256": "dd0c9fe35d27592c8a8a54966f4ec051387792f87b36ae57d74a0789b0dfa6c0"
+    },
+    {
+      "path": "online-voronoi-2be1/browser_showcase.mjs",
+      "sha256": "919eab8b734fe6f6fb8040843a847028f719709b3070cc5827050c6c400fe3ff"
+    },
+    {
+      "path": "online-voronoi-2be1/browser_sobol.mjs",
+      "sha256": "89083ce6ca3e6a507c5032ddc3645322818bcdb9d1e7b28495cf467dd2c4bfd6"
+    },
+    {
+      "path": "online-voronoi-2be1/browser_topology_validation.mjs",
+      "sha256": "f2e67244c5fa27208f1e682f285d1e2a268db63ec7161e5e1c3d6392676263aa"
+    },
+    {
+      "path": "online-voronoi-2be1/runner.mjs",
+      "sha256": "52011c185f03698194d1a1fa5d1b4cd4b6489cf6ee39df270a6a1e005f1e1fac"
+    },
+    {
+      "path": "online-voronoi-2be1/tsconfig.json",
+      "sha256": "b2e62fe261326914746ad6808e1745738691b56692f6e656bc54f3116a47e65a"
+    },
+    {
+      "path": "online-voronoi-2be1/voronoi-copied-code.json",
+      "sha256": "296a876a92b0b4cf9162b144efefba685a5a048507699bd376997248f9421c0b"
+    },
+    {
+      "path": "online-voronoi-2be1/voronoi-disconnected.png",
+      "sha256": "a9f3829f6224661de453ceb7eca9fcbd0e4c083c735be5808ea31081cb392f17"
+    },
+    {
+      "path": "online-voronoi-2be1/voronoi-dual.png",
+      "sha256": "33bf9902387586cb38696d59852150b7cda7f49f4958f6e7869933e75b3debdb"
+    },
+    {
+      "path": "online-voronoi-2be1/voronoi-edited.png",
+      "sha256": "ea05b0e52f049c176b913be938cdadf678e15eb21b7a2f3c79c7c804f9b319c2"
+    },
+    {
+      "path": "online-voronoi-2be1/voronoi-hole.png",
+      "sha256": "293f310283e1f15158b337e62ead66304e94b178959ecae206376829726156d1"
+    },
+    {
+      "path": "online-voronoi-2be1/voronoi-mobile.png",
+      "sha256": "efa786141c467864b44472de738ddc46ace9e15af260d7906f654c563fef1c35"
+    },
+    {
+      "path": "online-voronoi-2be1/voronoi-copies/copy-0.mts",
+      "sha256": "abca83fd33ab65440c4cfbc645d07834a39a868f7ca11f359e6e6f7b8cc6f53c"
+    },
+    {
+      "path": "online-voronoi-2be1/voronoi-copies/copy-1.mts",
+      "sha256": "70a56e4b52bdf2798054d2ff1f624b132af30c2aad52fc817e030b649e116f03"
+    },
+    {
+      "path": "online-voronoi-2be1/voronoi-copies/copy-10.mts",
+      "sha256": "6c162d029fc53ed8e1f8cfa8095d2825d2c635d6bd1f8dcd4dba8b9793ca9f2b"
+    },
+    {
+      "path": "online-voronoi-2be1/voronoi-copies/copy-2.mts",
+      "sha256": "98b3a5d0ea5cf4f7b0f882bcb062d1784fc41c5db207eed6038c71cfb1d16e15"
+    },
+    {
+      "path": "online-voronoi-2be1/voronoi-copies/copy-3.mts",
+      "sha256": "8c8b94be27d2d28c7f2d4a97aafb5fb1245860826d616c60fa03bce1d56168c6"
+    },
+    {
+      "path": "online-voronoi-2be1/voronoi-copies/copy-4.mts",
+      "sha256": "30bd98d4489c99312cb5ded43819c69c37b6574c8e8e6c2b7d627cb0e7841f91"
+    },
+    {
+      "path": "online-voronoi-2be1/voronoi-copies/copy-5.mts",
+      "sha256": "3e3e12966eb3c88618af7ef990600974681e052efec738576cb00471353876a5"
+    },
+    {
+      "path": "online-voronoi-2be1/voronoi-copies/copy-6.mts",
+      "sha256": "eaccdf1e669194f98ac8ff6187167553a180b295d7f362b962df417a68b22e90"
+    },
+    {
+      "path": "online-voronoi-2be1/voronoi-copies/copy-7.mts",
+      "sha256": "715e70ee290caa61990227b871600de96528f2d5f0f14190353c2342762ff7d2"
+    },
+    {
+      "path": "online-voronoi-2be1/voronoi-copies/copy-8.mts",
+      "sha256": "be3451d551e2191e2e327638ceb763323d39eeaaf059a4e37c2fcbf03ad5a542"
+    },
+    {
+      "path": "online-voronoi-2be1/voronoi-copies/copy-9.mts",
+      "sha256": "8172a25aba4876048e716c45a24549541379953fb193f42b166dbca876c8ae15"
+    },
+    {
+      "path": "online-voronoi-2be1/voronoi-copies/pkg/rcmg_ffi.d.ts",
+      "sha256": "03e75a12ecc9e8615cab5d7b1068e67c70715e8e629ddb1a72f0c35fce4f9346"
+    },
+    {
+      "path": "online-voronoi-2be1/voronoi-copies/pkg/rcmg_ffi_bg.wasm.d.ts",
+      "sha256": "e848ae40023a6d5d2ef9683a58dba7e03f9a867384f06aab0366dafe48d31115"
+    },
+    {
+      "path": "online-voronoi-menu-2be1/browser.json",
+      "sha256": "5b2611cbc7aee33382993ee03ed2674780c6efa0a1cc91451574d3706dda5ffe"
+    },
+    {
+      "path": "online-voronoi-menu-2be1/browser_adaptive.mjs",
+      "sha256": "1968343a1f6ca6bfacb7777b75b9bfe4e94342d2d2521c07518365e98ab55b73"
+    },
+    {
+      "path": "online-voronoi-menu-2be1/browser_atan2.mjs",
+      "sha256": "ea7b1534a44ffc14217f03b68746ff9954821f8a05175fdc86dffc1c1029eea5"
+    },
+    {
+      "path": "online-voronoi-menu-2be1/browser_boolean.mjs",
+      "sha256": "f6d3835ffb0196752bcd73d62f281316f0376fb45198754e73132d6c01a62c54"
+    },
+    {
+      "path": "online-voronoi-menu-2be1/browser_clarity.mjs",
+      "sha256": "2939a494b45af6157174dbe387fe584eac93c77a013820e1c7cca3175a439d46"
+    },
+    {
+      "path": "online-voronoi-menu-2be1/browser_cubic_offset.mjs",
+      "sha256": "6c9f48fc8ffe33f3973a8eb903976104e08de7990a980bc5aec5e0ef7d43886a"
+    },
+    {
+      "path": "online-voronoi-menu-2be1/browser_curve_ad.mjs",
+      "sha256": "71490de4b5a11ba1382ae22f78cf3bad616684f0a932ab4298cd500e87b560dd"
+    },
+    {
+      "path": "online-voronoi-menu-2be1/browser_curve_certificates.mjs",
+      "sha256": "5f618c689c1f14c0f2b957ea84a072dc3ef3f9c65f262bd56d579f6bc8c6eca2"
+    },
+    {
+      "path": "online-voronoi-menu-2be1/browser_curve_edit.mjs",
+      "sha256": "b9b480c71d144a6fc394a090ccb98c57971233b5871ebf5883e45763e0561216"
+    },
+    {
+      "path": "online-voronoi-menu-2be1/browser_curve_offset.mjs",
+      "sha256": "584b5aa7a0106c4084ae60fbdc1cdbf01df4310678ed07ae087b108e48cb2f54"
+    },
+    {
+      "path": "online-voronoi-menu-2be1/browser_curve_plane.mjs",
+      "sha256": "a8865a20d03cd46d958dfe1ca77731b47d272ff567df4bf2844612d4c9798430"
+    },
+    {
+      "path": "online-voronoi-menu-2be1/browser_displacement.mjs",
+      "sha256": "4069c2f11c7a8d0f62dc934f63f38d7e13e2c18353962aa7324bd874b50dfb4f"
+    },
+    {
+      "path": "online-voronoi-menu-2be1/browser_engine.mjs",
+      "sha256": "4fb8ef580f483e569f65405b89f660b06bc3ef83fd417d6e1e353b82fa0caa50"
+    },
+    {
+      "path": "online-voronoi-menu-2be1/browser_euler.mjs",
+      "sha256": "8e641599e664d3c49358ea7782e2ead7ddf01e4b3b19875b07bb7088ff15c9bf"
+    },
+    {
+      "path": "online-voronoi-menu-2be1/browser_fillet.mjs",
+      "sha256": "530ae2a423e2554321ae0eeec613e54b39afe702bbd2a8e05c1b11b77cac8850"
+    },
+    {
+      "path": "online-voronoi-menu-2be1/browser_fixed_quadrature.mjs",
+      "sha256": "2577ce5652bc039873a719dc45209a16ca42d8ea48bd93da23a238d52ade0af0"
+    },
+    {
+      "path": "online-voronoi-menu-2be1/browser_geometry.mjs",
+      "sha256": "d2acee50c68d70e1652a42996be72ea2bad17a5f741bf9340a5957be9579b090"
+    },
+    {
+      "path": "online-voronoi-menu-2be1/browser_gjk.mjs",
+      "sha256": "b238941cb9ab75183ed627a9cbbce7cb4389df65192493ea8ea2f568395dc779"
+    },
+    {
+      "path": "online-voronoi-menu-2be1/browser_housing.mjs",
+      "sha256": "53cdded47ab9b1ea85afd4812f358fe1417c6ff1b2c84c5fa42e3248c8a13d49"
+    },
+    {
+      "path": "online-voronoi-menu-2be1/browser_hydration.mjs",
+      "sha256": "ab9652b3f03891ee2b9b3b190bc424f50bada980fa03321b4a6223321aa0e391"
+    },
+    {
+      "path": "online-voronoi-menu-2be1/browser_independent.mjs",
+      "sha256": "df3e9f71dc4c3fbcf0e6cbc7de040f667c9c0357822d71aff94832c1b24b9466"
+    },
+    {
+      "path": "online-voronoi-menu-2be1/browser_interface.mjs",
+      "sha256": "36af07f00a573dcdc71de5dac6eba78db47d2e416803f84957ca7841fe319825"
+    },
+    {
+      "path": "online-voronoi-menu-2be1/browser_measurement.mjs",
+      "sha256": "d9d9e78bcb29844c2aa722c829edb3b405e2419f89d72b947e0c8b42151b8c8e"
+    },
+    {
+      "path": "online-voronoi-menu-2be1/browser_menu.mjs",
+      "sha256": "f630b67be3856a28b916e60a10b522681611870b9aad728ea522970b2a4e8a49"
+    },
+    {
+      "path": "online-voronoi-menu-2be1/browser_native_domain.mjs",
+      "sha256": "fc8be4c32914e7bc73cec66f833f70bf8ef123c392224afa2b311f5936dd7e4b"
+    },
+    {
+      "path": "online-voronoi-menu-2be1/browser_normal.mjs",
+      "sha256": "9f986b43b225e487ac45f98f147557d2812e4ee1ce3b927515b0ef3835e8c8fc"
+    },
+    {
+      "path": "online-voronoi-menu-2be1/browser_offset.mjs",
+      "sha256": "451d6331849f3be7fdfd26d072c093e5423ae17200368400cd8e0748b5c85275"
+    },
+    {
+      "path": "online-voronoi-menu-2be1/browser_polygon.mjs",
+      "sha256": "e9b791848a411536e9a119eefb01298ea1b569c5badf9704ea1c959813866e5c"
+    },
+    {
+      "path": "online-voronoi-menu-2be1/browser_registration.mjs",
+      "sha256": "ef62a3dc00c3d456b9369a352a67c91aec729d60e9fed4e9d096531dec9814ff"
+    },
+    {
+      "path": "online-voronoi-menu-2be1/browser_robot_ik.mjs",
+      "sha256": "43ae609943dd0f70d00b5aa0651eba0604e8b7bb2c5489e098ec2abcef812eb5"
+    },
+    {
+      "path": "online-voronoi-menu-2be1/browser_sample_estimates.mjs",
+      "sha256": "8f61681713b7dcd17c97f83043325de07f6c86594cee43ac82774cf460d1206f"
+    },
+    {
+      "path": "online-voronoi-menu-2be1/browser_sampling.mjs",
+      "sha256": "beedb1f516db375dee811f45275ae7fea463882f8157ee94f38c7c8bdc20420d"
+    },
+    {
+      "path": "online-voronoi-menu-2be1/browser_seam.mjs",
+      "sha256": "86962640aa7d74ac2f2ed606f3bf05d94f89fce82a91941c1d0dc33d032dab3a"
+    },
+    {
+      "path": "online-voronoi-menu-2be1/browser_select.mjs",
+      "sha256": "dd0c9fe35d27592c8a8a54966f4ec051387792f87b36ae57d74a0789b0dfa6c0"
+    },
+    {
+      "path": "online-voronoi-menu-2be1/browser_showcase.mjs",
+      "sha256": "919eab8b734fe6f6fb8040843a847028f719709b3070cc5827050c6c400fe3ff"
+    },
+    {
+      "path": "online-voronoi-menu-2be1/browser_sobol.mjs",
+      "sha256": "89083ce6ca3e6a507c5032ddc3645322818bcdb9d1e7b28495cf467dd2c4bfd6"
+    },
+    {
+      "path": "online-voronoi-menu-2be1/browser_topology_validation.mjs",
+      "sha256": "f2e67244c5fa27208f1e682f285d1e2a268db63ec7161e5e1c3d6392676263aa"
+    },
+    {
+      "path": "online-voronoi-menu-2be1/dark-example-menu.png",
+      "sha256": "c469263a2326e21b007ffc1cc7c196812f20c2536ecf836359217e6fd8051b3d"
+    },
+    {
+      "path": "online-voronoi-menu-2be1/example-menu-current.png",
+      "sha256": "b5653e90add77168657b1474940d8cfe430d46fa7534c67512b50ce90b1875ae"
+    },
+    {
+      "path": "online-voronoi-menu-2be1/homepage-categories.png",
+      "sha256": "29cae6bdd6cf5c82c3ca4ad85fe08d4a9ad0f5e1cfd72ac2efb0ddbb28c41016"
+    },
+    {
+      "path": "online-voronoi-menu-2be1/homepage-english-menu.png",
+      "sha256": "6f03c98b2960775ef0f4f04711efbc00ce401aedf6a61c26779d3ce3baadf5a7"
+    },
+    {
+      "path": "online-voronoi-menu-2be1/mobile-example-menu.png",
+      "sha256": "d23b669d4af318e2432e44d6d73bcd23a7b736b74c31af20c14645e0a24b34f4"
+    },
+    {
+      "path": "online-voronoi-menu-2be1/runner.mjs",
+      "sha256": "52011c185f03698194d1a1fa5d1b4cd4b6489cf6ee39df270a6a1e005f1e1fac"
+    },
+    {
+      "path": "voronoi-public-ci/workflow-runs.json",
+      "sha256": "7424336b78f4e04f2a8ced31909924f433f6a999e26b14d5fe09040888c929fb"
+    },
+    {
+      "path": "voronoi-public-ci/original-pages-evidence.zip",
+      "sha256": "16d5e8523785f6e686868fc2fe775a9715accff1192c029a8a7cba72dfd826df"
+    },
+    {
+      "path": "voronoi-public-ci/extraction.json",
+      "sha256": "ca8b4b45eebb2ddd73b05d2a019224588a8ea58ce4409efaf99490539c15c311"
+    },
+    {
+      "path": "voronoi-public-ci/online-critical.json",
+      "sha256": "820fc9a9fc13012f7cfcbfe6d1a5d527566f9cb551491345cdfcb19eb1a5b805"
+    },
+    {
+      "path": "online-voronoi-types.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "online-voronoi-2be1.log",
+      "sha256": "76ef33535889f976ef01d08434fb3028732212b9ea3aeb767d6dc5c0523d5442"
+    },
+    {
+      "path": "online-voronoi-menu-2be1.log",
+      "sha256": "2b681bbecfaa623b1bffe33760749311a5277cb6ee94efa5de5d77dda2252dd5"
+    },
+    {
+      "path": "voronoi-public-critical.log",
+      "sha256": "3c0c12e686c5880351523fb1b02464a256bdd44459b11215aeb473c523e70640"
+    },
+    {
+      "path": "voronoi-public-native-ci.log",
+      "sha256": "dd445bfe0b8ce03eecccd81aac5fa20cbb4088c20701be495bd9db0e64a7271b"
+    },
+    {
+      "path": "export-voronoi-owner.log",
+      "sha256": "31421773ef4432e1a134bd5715a160cbf47509d06500fba21d3603159dbdc570"
+    },
+    {
+      "path": "export-voronoi-owner-exact.log",
+      "sha256": "5c1770ebb37e95c1c7b8e96954500aed95fec13e08a7e27587b5f36c45500f1c"
+    },
+    {
+      "path": "publish-voronoi-owner.log",
+      "sha256": "978ee471d99599f524a13ae660014ec3fd5d1767fcff660555a33bbcfa13ca5e"
+    }
+  ]
+}

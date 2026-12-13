@@ -24,6 +24,7 @@ const controls = [
 // 旧统一输入包含其它案例的字段；条件过滤后的无关字段不能被通用表单重新加入。
 export function conditionalParameter(experiment,key){
  const id=experiment.entry?.runtime?.case_id||experiment.id;
+ if(['planar-offset-api','planar-stroke-api'].includes(id)&&['shape','cap','miter_limit'].includes(key))return true;
  if(id==='analytic-circular-offset'&&['clockwise','end_angle_degrees'].includes(key))return true;
  if(['topo-manifold-check','topo-winding-check'].includes(id)&&['shape','scale_m','height_m','split_vertex','reverse_second','normal_length_m'].includes(key))return true;
  if(['mesh-surface-properties','mesh-mass-properties'].includes(id)&&['width_m','height_m','depth_m','shift_m','tilt_degrees','cut_ratio','cavity_offset','shape','max_vertices','max_work','cancel_after'].includes(key))return true;
@@ -31,6 +32,21 @@ export function conditionalParameter(experiment,key){
  return /^(constraint-|model-|boolean-exact-)/.test(id)&&controls.some(control=>control.key===key);
 }
 export function inputControls(experiment, input) {
+  const formalId=experiment.entry?.runtime?.case_id||experiment.id;
+  if(['planar-offset-api','planar-stroke-api'].includes(formalId))return [
+    number('distance_m','材料偏移 m',-2,2,.05),number('half_width_m','笔划半宽 m',.05,2,.05),
+    {...select('join','拐角连接',[0,1,2,3]),optionLabels:{0:'尖角 Miter',1:'斜角 Bevel',2:'方角 Square',3:'圆角 Round'}},
+    {...select('cap','开放端帽',[0,1,2]),optionLabels:{0:'平端 Butt',1:'方端 Square',2:'圆端 Round'}},
+    {key:'closed',label:'闭线笔划（环带）',type:'checkbox'},
+    number('width_m','作者宽 m',.5,40,.1),number('height_m','作者高 m',.5,20,.1),
+    number('neck_width_m','窄颈宽 m',.1,3,.05),number('gap_m','岛间隙 m',.1,2,.05),
+    number('hole_width_m','原孔宽 m',.1,3,.05),number('columns','每行孔数',1,8,1),number('rows','孔行数',1,8,1),
+    number('miter_limit','尖长比上限',1,10,.1),
+    {...number('arc_tolerance_m','圆弧弦高 m',1e-5,.05,.0001),advanced:true},
+    {...number('tolerance_m','材料容差 m',1e-12,1e-3,1e-9),advanced:true},
+    {...number('max_work','全阶段工作预算',0,10000000,10000),advanced:true},
+    {...number('max_output_bytes','全部返回数组字节',0,16777216,1024),advanced:true},
+  ].filter(c=>Object.hasOwn(input,c.key)&&(c.key!=='cap'||!input.closed)&&(c.key!=='miter_limit'||input.join===0));
   if((experiment.entry?.runtime?.case_id||experiment.id)==='planar-boolean-api')return [
     {...select('operation','布尔操作 / Operation',[0,1,2,3]),optionLabels:{0:'并 Union',1:'交 Intersection',2:'差 A−B',3:'异或 Xor'}},
     number('columns','每行孔数',1,6,1),number('rows','孔行数',1,4,1),number('hole_width_m','孔宽 m',.1,2.8,.1),

@@ -27,6 +27,7 @@ import {checkHousing} from './browser_housing.mjs';
 import {checkRobotIK} from './browser_robot_ik.mjs';
 import {checkNormal} from './browser_normal.mjs';
 import {checkPlanarAPI} from './browser_planar_api.mjs';
+import {checkPlanarOffset} from './browser_planar_offset.mjs';
 import {checkDelaunay} from './browser_delaunay.mjs';
 import {checkVoronoi} from './browser_voronoi.mjs';
 import {checkPolylineFillet} from './browser_fillet.mjs';
@@ -163,6 +164,7 @@ try {
   else if(args.checks==='voronoi'){await checkVoronoi({page,url,run,output,directory});}
   else if(args.checks==='directory'){await checkDirectory({page,url,run,returned,catalog,output});}
   else if(args.checks==='planar-api'){await checkPlanarAPI({page,url,run,returned,pixels,output,directory});}
+  else if(args.checks==='planar-offset'){await checkPlanarOffset({page,url,run,returned,pixels,output,directory});}
   else if(args.checks==='random-inputs'){await checkRandomInputs({page,url,run,returned,pixels,output,catalog,directory});}
   else if(args.checks==='measurements'){await checkMeasurements({page,url,run,returned,pixels,output,catalog,requestClient:assetClient});}
   else if(args.checks==='native-domain'){await checkNativeDomain({page,url,run,returned,pixels,output,catalog,requestClient:assetClient});}

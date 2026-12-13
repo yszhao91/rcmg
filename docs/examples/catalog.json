@@ -96,7 +96,9 @@
         "web-roots",
         "web_planar_boolean",
         "web_delaunay_edit",
-        "web_voronoi_cells"
+        "web_voronoi_cells",
+        "web_planar_offset",
+        "web_planar_stroke"
       ],
       "gap": "仅所列入口的有限合同；源码/原生/WASM/网页验收分别记录，不表示该库全部算法已展示。",
       "scope": "代表性公开入口导航，不是逐函数能力认证或完整性声明"
@@ -311,7 +313,9 @@
         "showcase-planar-line-query",
         "showcase-planar-bezier-query",
         "showcase-planar-self-query",
-        "showcase-curve-linear-query"
+        "showcase-curve-linear-query",
+        "web_planar_offset",
+        "web_planar_stroke"
       ],
       "gap": "仅所列入口的有限合同；源码/原生/WASM/网页验收分别记录，不表示该库全部算法已展示。",
       "scope": "代表性公开入口导航，不是逐函数能力认证或完整性声明"
@@ -386,7 +390,9 @@
         "showcase-topo-split-edge",
         "euler_edit_scaling",
         "web_planar_boolean",
-        "web_voronoi_cells"
+        "web_voronoi_cells",
+        "web_planar_offset",
+        "web_planar_stroke"
       ],
       "gap": "示例覆盖直边f64平面材料布尔、恒定偏移/描边、孔/自交与原身份归属；变宽/曲面/3D偏移、全部曲面/实体审计和生产性能未完成。",
       "scope": "代表性公开入口导航，不是逐函数能力认证或完整性声明"
@@ -36719,6 +36725,420 @@
         {
           "root": "rcmg",
           "path": "crates/rcmg-ffi/src/javascript.rs"
+        }
+      ]
+    },
+    {
+      "id": "web_planar_offset",
+      "title": "闭材料偏移：孔、分裂与合并 / Material offsets",
+      "category": "geometry",
+      "kind": "web_lab",
+      "source": {
+        "root": "rcmg",
+        "path": "docs/.vitepress/components/planar_offset_demo.mjs"
+      },
+      "source_present": true,
+      "modules": [
+        "rcmg-topo",
+        "rcmg-curve",
+        "rcmg-ffi"
+      ],
+      "support_modules": [
+        "rcmg-core",
+        "rcmg-geometry",
+        "rcmg-scalar",
+        "rcmg-mesh"
+      ],
+      "visual_url": "labs.html#planar-offset-api",
+      "checks": {
+        "rust_compile": {
+          "status": "not_applicable",
+          "scope": "正式偏移/笔划候选，尚未完成本节点WASM/网页签收。",
+          "evidence": []
+        },
+        "rust_native": {
+          "status": "not_applicable",
+          "scope": "正式偏移/笔划候选，尚未完成本节点WASM/网页签收。",
+          "evidence": []
+        },
+        "wasm_compile": {
+          "status": "passed",
+          "scope": "本地实际Node46组（含6新增偏移/笔划），九独立页面/参数/种子/Worker取消恢复，13实际复制JS/严格TS；公开CI/Pages和完整npm外部消费尚待验。",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/release2-offset-ffi-20261213.json"
+            }
+          ]
+        },
+        "wasm_run": {
+          "status": "passed",
+          "scope": "本地实际Node46组（含6新增偏移/笔划），九独立页面/参数/种子/Worker取消恢复，13实际复制JS/严格TS；公开CI/Pages和完整npm外部消费尚待验。",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/release2-offset-ffi-20261213.json"
+            }
+          ]
+        },
+        "visual_interaction": {
+          "status": "passed",
+          "scope": "本地实际Node46组（含6新增偏移/笔划），九独立页面/参数/种子/Worker取消恢复，13实际复制JS/严格TS；公开CI/Pages和完整npm外部消费尚待验。",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/release2-offset-ffi-20261213.json"
+            }
+          ]
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "scope": "正式偏移/笔划候选，尚未完成本节点WASM/网页签收。",
+          "evidence": []
+        }
+      },
+      "description": "正负偏移可调；孔消失、窄颈分裂、岛合并、内缩消失与拐角连接各自独立展示。",
+      "units": "m；面积m²；工作项与输出字节分开。",
+      "web_adaptation": "本地真实正式FFI/Worker与九独立页面、可变参数/种子/复制/取消恢复通过；公开交付与完整npm转发仍待验。注册0.1.0不含此API。",
+      "entry_selector": "planar-offset-api",
+      "presets": [
+        "holes",
+        "neck-split",
+        "island-merge",
+        "collapse",
+        "corner-joins"
+      ],
+      "binding_source": {
+        "root": "rcmg",
+        "path": "crates/rcmg-ffi/src/javascript/planar/offset.rs"
+      },
+      "binding_implementation": {
+        "root": "rcmg",
+        "path": "crates/rcmg-ffi/src/javascript/planar/offset_result.rs"
+      },
+      "javascript_exports": [
+        "polygonOffset",
+        "polylineStroke",
+        "PlanarOffsetOptions"
+      ],
+      "kernel_sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-topo/src/polygon/offset.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-curve/src/offset/stroke/build.rs"
+        }
+      ],
+      "host_source": {
+        "root": "rcmg",
+        "path": "docs/.vitepress/components/AlgorithmLab.vue"
+      },
+      "navigation_group": "planar",
+      "runtime": {
+        "kind": "ffi",
+        "case_id": "planar-offset-api",
+        "api": "polygonOffset",
+        "execution": "worker",
+        "presets": {
+          "holes": {
+            "join": 0,
+            "miter_limit": 2,
+            "arc_tolerance_m": 0.001,
+            "tolerance_m": 1e-09,
+            "max_work": 2000000,
+            "max_output_bytes": 16777216,
+            "shape": "holes",
+            "width_m": 40,
+            "height_m": 20,
+            "columns": 6,
+            "rows": 4,
+            "hole_width_m": 1,
+            "distance_m": 0.25
+          },
+          "neck-split": {
+            "join": 0,
+            "miter_limit": 2,
+            "arc_tolerance_m": 0.001,
+            "tolerance_m": 1e-09,
+            "max_work": 2000000,
+            "max_output_bytes": 16777216,
+            "shape": "neck",
+            "width_m": 10,
+            "height_m": 4,
+            "neck_width_m": 1,
+            "distance_m": -0.6
+          },
+          "island-merge": {
+            "join": 0,
+            "miter_limit": 2,
+            "arc_tolerance_m": 0.001,
+            "tolerance_m": 1e-09,
+            "max_work": 2000000,
+            "max_output_bytes": 16777216,
+            "shape": "islands",
+            "width_m": 2,
+            "height_m": 2,
+            "gap_m": 0.5,
+            "distance_m": 0.4
+          },
+          "collapse": {
+            "join": 0,
+            "miter_limit": 2,
+            "arc_tolerance_m": 0.001,
+            "tolerance_m": 1e-09,
+            "max_work": 2000000,
+            "max_output_bytes": 16777216,
+            "shape": "rectangle",
+            "width_m": 2,
+            "height_m": 1,
+            "distance_m": -1
+          },
+          "corner-joins": {
+            "join": 0,
+            "miter_limit": 2,
+            "arc_tolerance_m": 0.001,
+            "tolerance_m": 1e-09,
+            "max_work": 2000000,
+            "max_output_bytes": 16777216,
+            "shape": "corner",
+            "width_m": 6,
+            "height_m": 5,
+            "distance_m": 0.5
+          }
+        }
+      },
+      "input_scenarios": [
+        {
+          "id": "holes",
+          "preset": "holes",
+          "goal": "闭材料真实偏移与来源/净材料对照"
+        },
+        {
+          "id": "neck-split",
+          "preset": "neck-split",
+          "goal": "闭材料真实偏移与来源/净材料对照"
+        },
+        {
+          "id": "island-merge",
+          "preset": "island-merge",
+          "goal": "闭材料真实偏移与来源/净材料对照"
+        },
+        {
+          "id": "collapse",
+          "preset": "collapse",
+          "goal": "闭材料真实偏移与来源/净材料对照"
+        },
+        {
+          "id": "corner-joins",
+          "preset": "corner-joins",
+          "goal": "闭材料真实偏移与来源/净材料对照"
+        }
+      ],
+      "binding_sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-ffi/src/javascript/planar/offset_options.rs"
+        }
+      ]
+    },
+    {
+      "id": "web_planar_stroke",
+      "title": "线笔划：端帽、连接与重叠 / Polyline strokes",
+      "category": "geometry",
+      "kind": "web_lab",
+      "source": {
+        "root": "rcmg",
+        "path": "docs/.vitepress/components/planar_offset_demo.mjs"
+      },
+      "source_present": true,
+      "modules": [
+        "rcmg-topo",
+        "rcmg-curve",
+        "rcmg-ffi"
+      ],
+      "support_modules": [
+        "rcmg-core",
+        "rcmg-geometry",
+        "rcmg-scalar",
+        "rcmg-mesh"
+      ],
+      "visual_url": "labs.html#planar-stroke-api",
+      "checks": {
+        "rust_compile": {
+          "status": "not_applicable",
+          "scope": "正式偏移/笔划候选，尚未完成本节点WASM/网页签收。",
+          "evidence": []
+        },
+        "rust_native": {
+          "status": "not_applicable",
+          "scope": "正式偏移/笔划候选，尚未完成本节点WASM/网页签收。",
+          "evidence": []
+        },
+        "wasm_compile": {
+          "status": "passed",
+          "scope": "本地实际Node46组（含6新增偏移/笔划），九独立页面/参数/种子/Worker取消恢复，13实际复制JS/严格TS；公开CI/Pages和完整npm外部消费尚待验。",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/release2-offset-ffi-20261213.json"
+            }
+          ]
+        },
+        "wasm_run": {
+          "status": "passed",
+          "scope": "本地实际Node46组（含6新增偏移/笔划），九独立页面/参数/种子/Worker取消恢复，13实际复制JS/严格TS；公开CI/Pages和完整npm外部消费尚待验。",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/release2-offset-ffi-20261213.json"
+            }
+          ]
+        },
+        "visual_interaction": {
+          "status": "passed",
+          "scope": "本地实际Node46组（含6新增偏移/笔划），九独立页面/参数/种子/Worker取消恢复，13实际复制JS/严格TS；公开CI/Pages和完整npm外部消费尚待验。",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/release2-offset-ffi-20261213.json"
+            }
+          ]
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "scope": "正式偏移/笔划候选，尚未完成本节点WASM/网页签收。",
+          "evidence": []
+        }
+      },
+      "description": "改变半宽、端帽与连接；交叉重叠按真实并集显示，闭线是环带。",
+      "units": "m；面积m²；工作项与输出字节分开。",
+      "web_adaptation": "本地真实正式FFI/Worker与九独立页面、可变参数/种子/复制/取消恢复通过；公开交付与完整npm转发仍待验。注册0.1.0不含此API。",
+      "entry_selector": "planar-stroke-api",
+      "presets": [
+        "end-caps",
+        "corner-joins",
+        "crossing",
+        "closed-band"
+      ],
+      "binding_source": {
+        "root": "rcmg",
+        "path": "crates/rcmg-ffi/src/javascript/planar/offset.rs"
+      },
+      "binding_implementation": {
+        "root": "rcmg",
+        "path": "crates/rcmg-ffi/src/javascript/planar/offset_result.rs"
+      },
+      "javascript_exports": [
+        "polygonOffset",
+        "polylineStroke",
+        "PlanarOffsetOptions"
+      ],
+      "kernel_sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-topo/src/polygon/offset.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-curve/src/offset/stroke/build.rs"
+        }
+      ],
+      "host_source": {
+        "root": "rcmg",
+        "path": "docs/.vitepress/components/AlgorithmLab.vue"
+      },
+      "navigation_group": "planar",
+      "runtime": {
+        "kind": "ffi",
+        "case_id": "planar-stroke-api",
+        "api": "polylineStroke",
+        "execution": "worker",
+        "presets": {
+          "end-caps": {
+            "join": 0,
+            "miter_limit": 2,
+            "arc_tolerance_m": 0.001,
+            "tolerance_m": 1e-09,
+            "max_work": 2000000,
+            "max_output_bytes": 16777216,
+            "shape": "line",
+            "width_m": 8,
+            "half_width_m": 0.5,
+            "cap": 2,
+            "closed": false
+          },
+          "corner-joins": {
+            "join": 0,
+            "miter_limit": 2,
+            "arc_tolerance_m": 0.001,
+            "tolerance_m": 1e-09,
+            "max_work": 2000000,
+            "max_output_bytes": 16777216,
+            "shape": "corner",
+            "width_m": 8,
+            "height_m": 5,
+            "half_width_m": 0.5,
+            "cap": 0,
+            "closed": false
+          },
+          "crossing": {
+            "join": 0,
+            "miter_limit": 2,
+            "arc_tolerance_m": 0.001,
+            "tolerance_m": 1e-09,
+            "max_work": 2000000,
+            "max_output_bytes": 16777216,
+            "shape": "crossing",
+            "width_m": 8,
+            "height_m": 6,
+            "half_width_m": 0.5,
+            "cap": 1,
+            "closed": false
+          },
+          "closed-band": {
+            "join": 0,
+            "miter_limit": 2,
+            "arc_tolerance_m": 0.001,
+            "tolerance_m": 1e-09,
+            "max_work": 2000000,
+            "max_output_bytes": 16777216,
+            "shape": "rectangle",
+            "width_m": 8,
+            "height_m": 5,
+            "half_width_m": 0.5,
+            "cap": 0,
+            "closed": true
+          }
+        }
+      },
+      "input_scenarios": [
+        {
+          "id": "end-caps",
+          "preset": "end-caps",
+          "goal": "原路径、生成来源与真实净笔划对照"
+        },
+        {
+          "id": "corner-joins",
+          "preset": "corner-joins",
+          "goal": "原路径、生成来源与真实净笔划对照"
+        },
+        {
+          "id": "crossing",
+          "preset": "crossing",
+          "goal": "原路径、生成来源与真实净笔划对照"
+        },
+        {
+          "id": "closed-band",
+          "preset": "closed-band",
+          "goal": "原路径、生成来源与真实净笔划对照"
+        }
+      ],
+      "binding_sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-ffi/src/javascript/planar/offset_options.rs"
         }
       ]
     }

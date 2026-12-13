@@ -5,6 +5,12 @@ import {normalGuide} from './normal_guide.mjs';
 import {constraintObservations} from './constraint_guides.mjs';
 const guide = (question, observe, experiment) => ({ question, observe, experiment });
 const specific = {
+  'planar-offset-api':guide('材料外扩/内缩后，孔、窄颈与分离岛怎样改变？ / Material offset',
+    '绿色为真实净材料，灰线为原作者；孔可以消失，窄颈可以分裂，岛可以合并，过大内缩合法为空。生成片及逐边来源在结果回执中，不当作净边界。',
+    '拖动偏移距离并切换连接，调整原尺寸/孔宽/间隙。圆连接弦高与材料焊接容差分别控制；正式0.2开发包，同一Topo/Curve Owner在Worker计算。'),
+  'planar-stroke-api':guide('线加宽后，端帽、拐角与相交区域怎样合并？ / Polyline stroke',
+    '绿色是全部生成带的并集，灰线是原路径；自交重叠不重复累加面积，闭线生成环带而非填满闭圈。',
+    '改变半宽、连接与开放端帽；勾选闭线观察语义区别。输入路径及Edge/Join/Cap来源可在回执核对，显示三角化另调用原Mesh。'),
   'planar-boolean-api':guide('刀具跨越孔和外边界，材料怎样分裂？ / Holes and crossing cutters',
     '绿色是正式WASM返回的材料；孔可能变成开口，差集可分成5块。切换输入步骤查看蓝色24孔板与橙色刀具。 / Green is the actual material result.',
     '改孔数、孔宽、刀具宽和位移；分别看并、交、差、异或。来源索引只属于本次输入；JS/TS调用需本次生成的0.2开发包，已发布npm0.1.0没有polygonBoolean。'),

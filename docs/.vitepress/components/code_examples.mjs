@@ -13,8 +13,9 @@ export function exampleCode(experiment, input, language = 'ts') {
   while (pending.length) {
     const value = pending.pop();
     if (typeof value === 'number' && Number.isFinite(value)) continue;
+    if (typeof value === 'boolean' || typeof value === 'string') continue;
     if (value && typeof value === 'object') { pending.push(...Object.values(value)); continue; }
-    throw new Error('示例输入只允许有限数值、数组和对象 / Finite numeric input required');
+    throw new Error('示例输入只允许有限JSON数据 / Finite JSON data required');
   }
   const typed = language === 'ts';
   if(experiment.code)return experiment.code(input,language);

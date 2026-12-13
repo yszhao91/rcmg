@@ -5,9 +5,11 @@ import { createRequire } from 'node:module';
 import './check-planar.mjs';
 import './check-delaunay.mjs';
 import {checkVoronoi} from './check-voronoi.mjs';
+import {checkOffset} from './check-offset.mjs';
 
 const api = createRequire(import.meta.url)('./pkg-node/rcmg_ffi.js');
 checkVoronoi(api,test);
+checkOffset(api,test);
 const array = values => new Float64Array(values);
 const identity = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1];
 const controls = [0, 0, 0, 0, 4, 2, 4, 4, 2, 4, 0, 0];
