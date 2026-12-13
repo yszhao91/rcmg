@@ -66,9 +66,14 @@ fn ffi_geometry_consumption_does_not_open_gpu_dependencies() {
 }
 
 #[test]
-fn ffi_cannot_consume_domain_or_algorithm_implementations() {
+fn ffi_algorithm_exception_is_one_named_owner_not_a_layer_permission() {
+    // R2 的点集 DT/Voronoi 由 Algo 维护；这里只准许出站依赖，不声明绑定已实现。
+    assert!(dependency_allowed("rcmg-ffi", "rcmg-algo"));
+    assert!(!dependency_allowed("rcmg-gpu", "rcmg-algo"));
     for dependency in CRATE_BOUNDARIES {
-        if matches!(dependency.layer, Layer::Domain | Layer::Algorithm) {
+        if matches!(dependency.layer, Layer::Domain | Layer::Algorithm)
+            && dependency.package != "rcmg-algo"
+        {
             assert!(
                 !dependency_allowed("rcmg-ffi", dependency.package),
                 "{}",

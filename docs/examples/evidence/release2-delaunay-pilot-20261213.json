@@ -1,0 +1,1018 @@
+{
+  "schema_version": 1,
+  "status": "backend_baseline_and_contract_accepted_not_DT_implementation",
+  "date": "2026-12-13",
+  "owner": "rcmg-algo",
+  "release": "0.2.0 in progress, no registry/tag publication",
+  "backend": {
+    "name": "Spade",
+    "version": "2.15.1",
+    "license": "MIT OR Apache-2.0",
+    "use": "existing workspace dependency; dev-only pilot, not new production API"
+  },
+  "machine": {
+    "cpu": "Intel Core i7-11800H",
+    "physical_cores": 8,
+    "logical_processors": 16,
+    "visible_memory_kib": 33248392,
+    "os": "Windows11 10.0.26300",
+    "rustc": "1.98.0",
+    "profile": "release, thin LTO, codegen-units1, no incremental, same .tmp/xsl-target"
+  },
+  "measured_source_version": "backend-measured-v1/manifest.json in private original archive; diagnostic extension changes timing output only, not build modes/input geometry",
+  "current_probe_source": [
+    {
+      "path": "crates/rcmg-algo/examples/delaunay_backend_probe.rs",
+      "sha256": "16a85a1f000aeca490ebf653cb974ab1da4f4e69694eb1b8643961df5e7e1357"
+    },
+    {
+      "path": "crates/rcmg-algo/examples/delaunay_backend/contracts.rs",
+      "sha256": "74044b1ef4200d213a683dc55dd5e72caca1144803b274904b39605932543430"
+    },
+    {
+      "path": "crates/rcmg-algo/examples/delaunay_backend/input.rs",
+      "sha256": "86ec17c4f5cb00c8a3266a95f76c62d01fd197bbb9c6e92cd1c9f1ecb8930f44"
+    },
+    {
+      "path": "crates/rcmg-algo/examples/delaunay_backend/measure.rs",
+      "sha256": "e2b82cf19374ddc41f0da69692659d5684f7d56b39ab498633f37285108c7e9d"
+    },
+    {
+      "path": "crates/rcmg-algo/examples/delaunay_backend/updates.rs",
+      "sha256": "b0479773d22fb5d289479a63f4de76429cf4c824bc061c2f2d09faeed40031cc"
+    }
+  ],
+  "current_probe_binary_sha256": "5c0218423b731df50b7305195c41dbed32df58e75eb5bd705a91ba1a03407097",
+  "full_corpus": {
+    "scope": "Backend-only fixed release workloads; 3 samples at10k, 1 at100k; not P99; peak covers eight modes",
+    "binary_sha256": "a0edc36232f15faea857e03ec06ca54d3354b9b31fc986583fe5c793dddfe04e",
+    "rows": [
+      {
+        "family": "grid-shuffled",
+        "points": 10000,
+        "repeats": 3,
+        "exit_code": 0,
+        "timed_out": false,
+        "elapsed_ms": 495.77010000211885,
+        "peak_process_working_set_bytes": 8638464,
+        "samples": [
+          {
+            "mode": "bulk-stable",
+            "hint": "last-used",
+            "build_ms": 6.8513,
+            "export_ms": 0.2567,
+            "nearest128_ms": 0.2521,
+            "move_restore8_ms": 0.0842
+          },
+          {
+            "mode": "bulk-fast",
+            "hint": "last-used",
+            "build_ms": 6.2851,
+            "export_ms": 0.29710000000000003,
+            "nearest128_ms": 0.2869,
+            "move_restore8_ms": 0.08610000000000001
+          },
+          {
+            "mode": "incremental",
+            "hint": "last-used",
+            "build_ms": 28.0382,
+            "export_ms": 0.393,
+            "nearest128_ms": 0.3689,
+            "move_restore8_ms": 0.11699999999999999
+          },
+          {
+            "mode": "incremental-axis",
+            "hint": "last-used",
+            "build_ms": 22.5791,
+            "export_ms": 0.26239999999999997,
+            "nearest128_ms": 0.2812,
+            "move_restore8_ms": 0.0701
+          },
+          {
+            "mode": "bulk-stable",
+            "hint": "hierarchy",
+            "build_ms": 7.190099999999999,
+            "export_ms": 0.2515,
+            "nearest128_ms": 0.0547,
+            "move_restore8_ms": 0.0533
+          },
+          {
+            "mode": "bulk-fast",
+            "hint": "hierarchy",
+            "build_ms": 6.612299999999999,
+            "export_ms": 0.2963,
+            "nearest128_ms": 0.12689999999999999,
+            "move_restore8_ms": 0.0535
+          },
+          {
+            "mode": "incremental",
+            "hint": "hierarchy",
+            "build_ms": 11.7528,
+            "export_ms": 0.3234,
+            "nearest128_ms": 0.0523,
+            "move_restore8_ms": 0.0493
+          },
+          {
+            "mode": "incremental-axis",
+            "hint": "hierarchy",
+            "build_ms": 45.1066,
+            "export_ms": 0.46759999999999996,
+            "nearest128_ms": 0.1001,
+            "move_restore8_ms": 0.073
+          }
+        ]
+      },
+      {
+        "family": "near-line-shuffled",
+        "points": 10000,
+        "repeats": 3,
+        "exit_code": 0,
+        "timed_out": false,
+        "elapsed_ms": 2987.811700004386,
+        "peak_process_working_set_bytes": 8613888,
+        "samples": [
+          {
+            "mode": "bulk-stable",
+            "hint": "last-used",
+            "build_ms": 129.7653,
+            "export_ms": 0.6409,
+            "nearest128_ms": 0.2667,
+            "move_restore8_ms": 89.39020000000001
+          },
+          {
+            "mode": "bulk-fast",
+            "hint": "last-used",
+            "build_ms": 122.9548,
+            "export_ms": 0.2929,
+            "nearest128_ms": 0.1691,
+            "move_restore8_ms": 50.0624
+          },
+          {
+            "mode": "incremental",
+            "hint": "last-used",
+            "build_ms": 24.782700000000002,
+            "export_ms": 0.3726,
+            "nearest128_ms": 0.1964,
+            "move_restore8_ms": 48.8188
+          },
+          {
+            "mode": "incremental-axis",
+            "hint": "last-used",
+            "build_ms": 4.7785,
+            "export_ms": 0.2908,
+            "nearest128_ms": 0.14770000000000003,
+            "move_restore8_ms": 44.175
+          },
+          {
+            "mode": "bulk-stable",
+            "hint": "hierarchy",
+            "build_ms": 101.47970000000001,
+            "export_ms": 0.304,
+            "nearest128_ms": 0.0673,
+            "move_restore8_ms": 56.345800000000004
+          },
+          {
+            "mode": "bulk-fast",
+            "hint": "hierarchy",
+            "build_ms": 113.4956,
+            "export_ms": 0.2854,
+            "nearest128_ms": 0.07490000000000001,
+            "move_restore8_ms": 49.1051
+          },
+          {
+            "mode": "incremental",
+            "hint": "hierarchy",
+            "build_ms": 16.672,
+            "export_ms": 0.3798,
+            "nearest128_ms": 0.0852,
+            "move_restore8_ms": 42.6119
+          },
+          {
+            "mode": "incremental-axis",
+            "hint": "hierarchy",
+            "build_ms": 7.2878,
+            "export_ms": 0.2775,
+            "nearest128_ms": 0.057800000000000004,
+            "move_restore8_ms": 47.0759
+          }
+        ]
+      },
+      {
+        "family": "rotated-line-shuffled",
+        "points": 10000,
+        "repeats": 3,
+        "exit_code": 0,
+        "timed_out": false,
+        "elapsed_ms": 4313.50470000325,
+        "peak_process_working_set_bytes": 8527872,
+        "samples": [
+          {
+            "mode": "bulk-stable",
+            "hint": "last-used",
+            "build_ms": 95.86600000000001,
+            "export_ms": 0.2497,
+            "nearest128_ms": 0.13520000000000001,
+            "move_restore8_ms": 92.8375
+          },
+          {
+            "mode": "bulk-fast",
+            "hint": "last-used",
+            "build_ms": 84.3013,
+            "export_ms": 0.2778,
+            "nearest128_ms": 0.1099,
+            "move_restore8_ms": 92.3489
+          },
+          {
+            "mode": "incremental",
+            "hint": "last-used",
+            "build_ms": 42.9523,
+            "export_ms": 0.7946,
+            "nearest128_ms": 0.3155,
+            "move_restore8_ms": 189.8252
+          },
+          {
+            "mode": "incremental-axis",
+            "hint": "last-used",
+            "build_ms": 5.8687000000000005,
+            "export_ms": 0.4777,
+            "nearest128_ms": 0.1486,
+            "move_restore8_ms": 103.8642
+          },
+          {
+            "mode": "bulk-stable",
+            "hint": "hierarchy",
+            "build_ms": 108.04039999999999,
+            "export_ms": 0.3119,
+            "nearest128_ms": 0.0637,
+            "move_restore8_ms": 128.80249999999998
+          },
+          {
+            "mode": "bulk-fast",
+            "hint": "hierarchy",
+            "build_ms": 110.3224,
+            "export_ms": 0.3817,
+            "nearest128_ms": 0.0792,
+            "move_restore8_ms": 109.03309999999999
+          },
+          {
+            "mode": "incremental",
+            "hint": "hierarchy",
+            "build_ms": 20.1017,
+            "export_ms": 0.4577,
+            "nearest128_ms": 0.07629999999999999,
+            "move_restore8_ms": 98.9873
+          },
+          {
+            "mode": "incremental-axis",
+            "hint": "hierarchy",
+            "build_ms": 8.4368,
+            "export_ms": 0.318,
+            "nearest128_ms": 0.068,
+            "move_restore8_ms": 102.688
+          }
+        ]
+      },
+      {
+        "family": "circle-shuffled",
+        "points": 10000,
+        "repeats": 3,
+        "exit_code": 0,
+        "timed_out": false,
+        "elapsed_ms": 30765.156400004344,
+        "peak_process_working_set_bytes": 8896512,
+        "samples": [
+          {
+            "mode": "bulk-stable",
+            "hint": "last-used",
+            "build_ms": 11.0825,
+            "export_ms": 0.3662,
+            "nearest128_ms": 1.194,
+            "move_restore8_ms": 1233.5894
+          },
+          {
+            "mode": "bulk-fast",
+            "hint": "last-used",
+            "build_ms": 6.7328,
+            "export_ms": 0.1931,
+            "nearest128_ms": 0.8214,
+            "move_restore8_ms": 1314.5207
+          },
+          {
+            "mode": "incremental",
+            "hint": "last-used",
+            "build_ms": 45.259,
+            "export_ms": 0.2387,
+            "nearest128_ms": 0.9214,
+            "move_restore8_ms": 1367.2956000000001
+          },
+          {
+            "mode": "incremental-axis",
+            "hint": "last-used",
+            "build_ms": 24.0038,
+            "export_ms": 0.2622,
+            "nearest128_ms": 0.30610000000000004,
+            "move_restore8_ms": 1349.3664999999999
+          },
+          {
+            "mode": "bulk-stable",
+            "hint": "hierarchy",
+            "build_ms": 10.3564,
+            "export_ms": 0.2023,
+            "nearest128_ms": 0.0617,
+            "move_restore8_ms": 1232.5585999999998
+          },
+          {
+            "mode": "bulk-fast",
+            "hint": "hierarchy",
+            "build_ms": 8.127600000000001,
+            "export_ms": 0.17789999999999997,
+            "nearest128_ms": 0.0501,
+            "move_restore8_ms": 1147.4509
+          },
+          {
+            "mode": "incremental",
+            "hint": "hierarchy",
+            "build_ms": 15.8153,
+            "export_ms": 0.2545,
+            "nearest128_ms": 0.0596,
+            "move_restore8_ms": 1186.0571
+          },
+          {
+            "mode": "incremental-axis",
+            "hint": "hierarchy",
+            "build_ms": 23.4312,
+            "export_ms": 0.2376,
+            "nearest128_ms": 0.06499999999999999,
+            "move_restore8_ms": 1229.7867
+          }
+        ]
+      },
+      {
+        "family": "grid-shuffled",
+        "points": 100000,
+        "repeats": 1,
+        "exit_code": 0,
+        "timed_out": false,
+        "elapsed_ms": 3317.522800003644,
+        "peak_process_working_set_bytes": 33308672,
+        "samples": [
+          {
+            "mode": "bulk-stable",
+            "hint": "last-used",
+            "build_ms": 116.503,
+            "export_ms": 6.3213,
+            "nearest128_ms": 2.0698000000000003,
+            "move_restore8_ms": 0.3659
+          },
+          {
+            "mode": "bulk-fast",
+            "hint": "last-used",
+            "build_ms": 101.7353,
+            "export_ms": 6.5846,
+            "nearest128_ms": 3.4844,
+            "move_restore8_ms": 0.5707000000000001
+          },
+          {
+            "mode": "incremental",
+            "hint": "last-used",
+            "build_ms": 957.279,
+            "export_ms": 5.0533,
+            "nearest128_ms": 1.7052,
+            "move_restore8_ms": 0.38029999999999997
+          },
+          {
+            "mode": "incremental-axis",
+            "hint": "last-used",
+            "build_ms": 764.6573,
+            "export_ms": 3.6691,
+            "nearest128_ms": 3.8783,
+            "move_restore8_ms": 0.4347
+          },
+          {
+            "mode": "bulk-stable",
+            "hint": "hierarchy",
+            "build_ms": 120.8017,
+            "export_ms": 7.902899999999999,
+            "nearest128_ms": 0.6675,
+            "move_restore8_ms": 0.3018
+          },
+          {
+            "mode": "bulk-fast",
+            "hint": "hierarchy",
+            "build_ms": 104.5596,
+            "export_ms": 6.236700000000001,
+            "nearest128_ms": 0.3257,
+            "move_restore8_ms": 0.0858
+          },
+          {
+            "mode": "incremental",
+            "hint": "hierarchy",
+            "build_ms": 236.22969999999998,
+            "export_ms": 7.5059000000000005,
+            "nearest128_ms": 0.2044,
+            "move_restore8_ms": 0.09280000000000001
+          },
+          {
+            "mode": "incremental-axis",
+            "hint": "hierarchy",
+            "build_ms": 810.059,
+            "export_ms": 3.6525,
+            "nearest128_ms": 0.26449999999999996,
+            "move_restore8_ms": 0.1071
+          }
+        ]
+      },
+      {
+        "family": "near-line-shuffled",
+        "points": 100000,
+        "repeats": 1,
+        "exit_code": 0,
+        "timed_out": false,
+        "elapsed_ms": 52335.01879999676,
+        "peak_process_working_set_bytes": 33542144,
+        "samples": [
+          {
+            "mode": "bulk-stable",
+            "hint": "last-used",
+            "build_ms": 6037.6769,
+            "export_ms": 4.5336,
+            "nearest128_ms": 0.7333,
+            "move_restore8_ms": 3619.8231
+          },
+          {
+            "mode": "bulk-fast",
+            "hint": "last-used",
+            "build_ms": 5074.3759,
+            "export_ms": 4.073099999999999,
+            "nearest128_ms": 1.0256,
+            "move_restore8_ms": 3569.2213
+          },
+          {
+            "mode": "incremental",
+            "hint": "last-used",
+            "build_ms": 466.86990000000003,
+            "export_ms": 9.8191,
+            "nearest128_ms": 0.6269,
+            "move_restore8_ms": 3767.1276000000003
+          },
+          {
+            "mode": "incremental-axis",
+            "hint": "last-used",
+            "build_ms": 44.7806,
+            "export_ms": 3.5612,
+            "nearest128_ms": 0.32,
+            "move_restore8_ms": 3651.8076
+          },
+          {
+            "mode": "bulk-stable",
+            "hint": "hierarchy",
+            "build_ms": 5279.7224,
+            "export_ms": 5.171399999999999,
+            "nearest128_ms": 0.20359999999999998,
+            "move_restore8_ms": 3623.5499
+          },
+          {
+            "mode": "bulk-fast",
+            "hint": "hierarchy",
+            "build_ms": 5880.112999999999,
+            "export_ms": 7.7687,
+            "nearest128_ms": 0.2967,
+            "move_restore8_ms": 3667.5391
+          },
+          {
+            "mode": "incremental",
+            "hint": "hierarchy",
+            "build_ms": 198.5146,
+            "export_ms": 7.9454,
+            "nearest128_ms": 0.22469999999999998,
+            "move_restore8_ms": 3726.4637000000002
+          },
+          {
+            "mode": "incremental-axis",
+            "hint": "hierarchy",
+            "build_ms": 69.3816,
+            "export_ms": 3.7111,
+            "nearest128_ms": 0.1504,
+            "move_restore8_ms": 3555.8152
+          }
+        ]
+      },
+      {
+        "family": "rotated-line-shuffled",
+        "points": 100000,
+        "repeats": 1,
+        "exit_code": 0,
+        "timed_out": false,
+        "elapsed_ms": 52749.54810000054,
+        "peak_process_working_set_bytes": 33771520,
+        "samples": [
+          {
+            "mode": "bulk-stable",
+            "hint": "last-used",
+            "build_ms": 4633.3446,
+            "export_ms": 5.6868,
+            "nearest128_ms": 0.5442,
+            "move_restore8_ms": 4028.3490000000006
+          },
+          {
+            "mode": "bulk-fast",
+            "hint": "last-used",
+            "build_ms": 4845.2858,
+            "export_ms": 4.0466,
+            "nearest128_ms": 0.9852000000000001,
+            "move_restore8_ms": 3830.8988
+          },
+          {
+            "mode": "incremental",
+            "hint": "last-used",
+            "build_ms": 604.1592999999999,
+            "export_ms": 18.659399999999998,
+            "nearest128_ms": 1.0994,
+            "move_restore8_ms": 4115.4635
+          },
+          {
+            "mode": "incremental-axis",
+            "hint": "last-used",
+            "build_ms": 35.5236,
+            "export_ms": 3.6743,
+            "nearest128_ms": 0.39,
+            "move_restore8_ms": 3963.759
+          },
+          {
+            "mode": "bulk-stable",
+            "hint": "hierarchy",
+            "build_ms": 4751.2631,
+            "export_ms": 5.4851,
+            "nearest128_ms": 0.21800000000000003,
+            "move_restore8_ms": 4042.8936999999996
+          },
+          {
+            "mode": "bulk-fast",
+            "hint": "hierarchy",
+            "build_ms": 4770.0751,
+            "export_ms": 5.4196,
+            "nearest128_ms": 0.2882,
+            "move_restore8_ms": 4124.4479
+          },
+          {
+            "mode": "incremental",
+            "hint": "hierarchy",
+            "build_ms": 220.23329999999999,
+            "export_ms": 8.1042,
+            "nearest128_ms": 0.2508,
+            "move_restore8_ms": 4448.902099999999
+          },
+          {
+            "mode": "incremental-axis",
+            "hint": "hierarchy",
+            "build_ms": 71.5836,
+            "export_ms": 4.5813,
+            "nearest128_ms": 0.1988,
+            "move_restore8_ms": 4149.5065
+          }
+        ]
+      },
+      {
+        "family": "circle-shuffled",
+        "points": 100000,
+        "repeats": 1,
+        "exit_code": 0,
+        "timed_out": false,
+        "elapsed_ms": 66279.20589999849,
+        "peak_process_working_set_bytes": 28778496,
+        "samples": [
+          {
+            "mode": "bulk-stable",
+            "hint": "last-used",
+            "build_ms": 64.1329,
+            "export_ms": 3.4924,
+            "nearest128_ms": 10.909699999999999,
+            "move_restore8_ms": 6777.092
+          },
+          {
+            "mode": "bulk-fast",
+            "hint": "last-used",
+            "build_ms": 47.2476,
+            "export_ms": 3.0197000000000003,
+            "nearest128_ms": 5.5142999999999995,
+            "move_restore8_ms": 6783.116599999999
+          },
+          {
+            "mode": "incremental",
+            "hint": "last-used",
+            "build_ms": 6001.4942,
+            "export_ms": 3.8828,
+            "nearest128_ms": 12.5793,
+            "move_restore8_ms": 6784.817300000001
+          },
+          {
+            "mode": "incremental-axis",
+            "hint": "last-used",
+            "build_ms": 190.98989999999998,
+            "export_ms": 3.1304000000000003,
+            "nearest128_ms": 1.7444,
+            "move_restore8_ms": 6948.129
+          },
+          {
+            "mode": "bulk-stable",
+            "hint": "hierarchy",
+            "build_ms": 111.8242,
+            "export_ms": 6.4381,
+            "nearest128_ms": 0.3857,
+            "move_restore8_ms": 7913.6988
+          },
+          {
+            "mode": "bulk-fast",
+            "hint": "hierarchy",
+            "build_ms": 94.9975,
+            "export_ms": 3.2653,
+            "nearest128_ms": 0.1572,
+            "move_restore8_ms": 9291.425000000001
+          },
+          {
+            "mode": "incremental",
+            "hint": "hierarchy",
+            "build_ms": 276.2323,
+            "export_ms": 7.9904,
+            "nearest128_ms": 0.2965,
+            "move_restore8_ms": 7589.7077
+          },
+          {
+            "mode": "incremental-axis",
+            "hint": "hierarchy",
+            "build_ms": 270.5117,
+            "export_ms": 3.7351,
+            "nearest128_ms": 0.206,
+            "move_restore8_ms": 7012.281
+          }
+        ]
+      },
+      {
+        "family": "clustered",
+        "points": 100000,
+        "repeats": 1,
+        "exit_code": 0,
+        "timed_out": false,
+        "elapsed_ms": 6094.527200002631,
+        "peak_process_working_set_bytes": 33439744,
+        "samples": [
+          {
+            "mode": "bulk-stable",
+            "hint": "last-used",
+            "build_ms": 185.99089999999998,
+            "export_ms": 7.1548,
+            "nearest128_ms": 4.2144,
+            "move_restore8_ms": 0.5805
+          },
+          {
+            "mode": "bulk-fast",
+            "hint": "last-used",
+            "build_ms": 197.0366,
+            "export_ms": 5.5147,
+            "nearest128_ms": 5.5198,
+            "move_restore8_ms": 0.7406
+          },
+          {
+            "mode": "incremental",
+            "hint": "last-used",
+            "build_ms": 2507.3769,
+            "export_ms": 3.4617,
+            "nearest128_ms": 4.8372,
+            "move_restore8_ms": 0.5486
+          },
+          {
+            "mode": "incremental-axis",
+            "hint": "last-used",
+            "build_ms": 790.9805,
+            "export_ms": 4.8933,
+            "nearest128_ms": 6.3609,
+            "move_restore8_ms": 0.2758
+          },
+          {
+            "mode": "bulk-stable",
+            "hint": "hierarchy",
+            "build_ms": 201.3734,
+            "export_ms": 4.9222,
+            "nearest128_ms": 0.9359999999999999,
+            "move_restore8_ms": 0.2662
+          },
+          {
+            "mode": "bulk-fast",
+            "hint": "hierarchy",
+            "build_ms": 174.5327,
+            "export_ms": 5.921799999999999,
+            "nearest128_ms": 0.5065999999999999,
+            "move_restore8_ms": 0.1104
+          },
+          {
+            "mode": "incremental",
+            "hint": "hierarchy",
+            "build_ms": 1205.5720000000001,
+            "export_ms": 3.25,
+            "nearest128_ms": 1.7928,
+            "move_restore8_ms": 0.2232
+          },
+          {
+            "mode": "incremental-axis",
+            "hint": "hierarchy",
+            "build_ms": 720.5401999999999,
+            "export_ms": 3.4602999999999997,
+            "nearest128_ms": 0.2675,
+            "move_restore8_ms": 0.1077
+          }
+        ]
+      },
+      {
+        "family": "clustered-shuffled",
+        "points": 100000,
+        "repeats": 1,
+        "exit_code": 0,
+        "timed_out": false,
+        "elapsed_ms": 3685.82890000107,
+        "peak_process_working_set_bytes": 33570816,
+        "samples": [
+          {
+            "mode": "bulk-stable",
+            "hint": "last-used",
+            "build_ms": 164.8889,
+            "export_ms": 4.7006,
+            "nearest128_ms": 2.2520000000000002,
+            "move_restore8_ms": 0.4269
+          },
+          {
+            "mode": "bulk-fast",
+            "hint": "last-used",
+            "build_ms": 148.57829999999998,
+            "export_ms": 4.2449,
+            "nearest128_ms": 3.2467,
+            "move_restore8_ms": 0.5289
+          },
+          {
+            "mode": "incremental",
+            "hint": "last-used",
+            "build_ms": 1195.0819999999999,
+            "export_ms": 9.0693,
+            "nearest128_ms": 2.0888,
+            "move_restore8_ms": 0.45849999999999996
+          },
+          {
+            "mode": "incremental-axis",
+            "hint": "last-used",
+            "build_ms": 762.2571,
+            "export_ms": 4.8302,
+            "nearest128_ms": 4.2835,
+            "move_restore8_ms": 0.4259
+          },
+          {
+            "mode": "bulk-stable",
+            "hint": "hierarchy",
+            "build_ms": 213.8892,
+            "export_ms": 6.6486,
+            "nearest128_ms": 0.29550000000000004,
+            "move_restore8_ms": 0.1735
+          },
+          {
+            "mode": "bulk-fast",
+            "hint": "hierarchy",
+            "build_ms": 187.41060000000002,
+            "export_ms": 5.6001,
+            "nearest128_ms": 0.4516,
+            "move_restore8_ms": 0.1499
+          },
+          {
+            "mode": "incremental",
+            "hint": "hierarchy",
+            "build_ms": 203.50779999999997,
+            "export_ms": 7.7993999999999994,
+            "nearest128_ms": 0.2087,
+            "move_restore8_ms": 0.11309999999999999
+          },
+          {
+            "mode": "incremental-axis",
+            "hint": "hierarchy",
+            "build_ms": 703.9547,
+            "export_ms": 3.6763999999999997,
+            "nearest128_ms": 0.27149999999999996,
+            "move_restore8_ms": 0.0777
+          }
+        ]
+      }
+    ]
+  },
+  "diagnostics": [
+    {
+      "family": "nearline",
+      "events": [
+        {
+          "kind": "move_diagnostic",
+          "points": 100000,
+          "source": 4153,
+          "before_degree": 5,
+          "moved_degree": 50100,
+          "move_ms": 14.4231,
+          "restore_ms": 477.7985,
+          "rebuild_restore_ms": 206.4754,
+          "scope": "Hierarchy incremental; star scan and stdout excluded; rebuild includes old graph release; source restored each step"
+        },
+        {
+          "kind": "move_diagnostic",
+          "points": 100000,
+          "source": 25311,
+          "before_degree": 6,
+          "moved_degree": 50099,
+          "move_ms": 10.9476,
+          "restore_ms": 441.68829999999997,
+          "rebuild_restore_ms": 206.2392,
+          "scope": "Hierarchy incremental; star scan and stdout excluded; rebuild includes old graph release; source restored each step"
+        },
+        {
+          "kind": "move_diagnostic",
+          "points": 100000,
+          "source": 7020,
+          "before_degree": 7,
+          "moved_degree": 50099,
+          "move_ms": 14.9765,
+          "restore_ms": 441.1307,
+          "rebuild_restore_ms": 248.4463,
+          "scope": "Hierarchy incremental; star scan and stdout excluded; rebuild includes old graph release; source restored each step"
+        },
+        {
+          "kind": "move_diagnostic",
+          "points": 100000,
+          "source": 3014,
+          "before_degree": 5,
+          "moved_degree": 50099,
+          "move_ms": 17.9012,
+          "restore_ms": 470.76,
+          "rebuild_restore_ms": 239.4646,
+          "scope": "Hierarchy incremental; star scan and stdout excluded; rebuild includes old graph release; source restored each step"
+        },
+        {
+          "kind": "move_diagnostic",
+          "points": 100000,
+          "source": 23326,
+          "before_degree": 9,
+          "moved_degree": 50098,
+          "move_ms": 11.434,
+          "restore_ms": 471.8216,
+          "rebuild_restore_ms": 251.23800000000003,
+          "scope": "Hierarchy incremental; star scan and stdout excluded; rebuild includes old graph release; source restored each step"
+        },
+        {
+          "kind": "move_diagnostic",
+          "points": 100000,
+          "source": 51180,
+          "before_degree": 6,
+          "moved_degree": 50098,
+          "move_ms": 10.3391,
+          "restore_ms": 478.3263,
+          "rebuild_restore_ms": 226.085,
+          "scope": "Hierarchy incremental; star scan and stdout excluded; rebuild includes old graph release; source restored each step"
+        },
+        {
+          "kind": "move_diagnostic",
+          "points": 100000,
+          "source": 60387,
+          "before_degree": 5,
+          "moved_degree": 50099,
+          "move_ms": 9.691999999999998,
+          "restore_ms": 472.3891,
+          "rebuild_restore_ms": 249.0154,
+          "scope": "Hierarchy incremental; star scan and stdout excluded; rebuild includes old graph release; source restored each step"
+        },
+        {
+          "kind": "move_diagnostic",
+          "points": 100000,
+          "source": 25246,
+          "before_degree": 8,
+          "moved_degree": 50098,
+          "move_ms": 12.232700000000001,
+          "restore_ms": 443.2519,
+          "rebuild_restore_ms": 209.6587,
+          "scope": "Hierarchy incremental; star scan and stdout excluded; rebuild includes old graph release; source restored each step"
+        }
+      ]
+    },
+    {
+      "family": "circle",
+      "events": [
+        {
+          "kind": "move_diagnostic",
+          "points": 100000,
+          "source": 4153,
+          "before_degree": 2,
+          "moved_degree": 2,
+          "move_ms": 0.0401,
+          "restore_ms": 0.0012,
+          "rebuild_restore_ms": 159.4474,
+          "scope": "Hierarchy incremental; star scan and stdout excluded; rebuild includes old graph release; source restored each step"
+        },
+        {
+          "kind": "move_diagnostic",
+          "points": 100000,
+          "source": 25311,
+          "before_degree": 2,
+          "moved_degree": 4,
+          "move_ms": 0.0048,
+          "restore_ms": 0.0017000000000000001,
+          "rebuild_restore_ms": 157.0272,
+          "scope": "Hierarchy incremental; star scan and stdout excluded; rebuild includes old graph release; source restored each step"
+        },
+        {
+          "kind": "move_diagnostic",
+          "points": 100000,
+          "source": 7020,
+          "before_degree": 3,
+          "moved_degree": 4,
+          "move_ms": 0.0039,
+          "restore_ms": 0.0014,
+          "rebuild_restore_ms": 162.5564,
+          "scope": "Hierarchy incremental; star scan and stdout excluded; rebuild includes old graph release; source restored each step"
+        },
+        {
+          "kind": "move_diagnostic",
+          "points": 100000,
+          "source": 3014,
+          "before_degree": 2,
+          "moved_degree": 2,
+          "move_ms": 0.0046,
+          "restore_ms": 0.0011,
+          "rebuild_restore_ms": 159.196,
+          "scope": "Hierarchy incremental; star scan and stdout excluded; rebuild includes old graph release; source restored each step"
+        },
+        {
+          "kind": "move_diagnostic",
+          "points": 100000,
+          "source": 23326,
+          "before_degree": 2,
+          "moved_degree": 4,
+          "move_ms": 0.0043,
+          "restore_ms": 0.0014,
+          "rebuild_restore_ms": 160.01080000000002,
+          "scope": "Hierarchy incremental; star scan and stdout excluded; rebuild includes old graph release; source restored each step"
+        },
+        {
+          "kind": "move_diagnostic",
+          "points": 100000,
+          "source": 51180,
+          "before_degree": 2,
+          "moved_degree": 30222,
+          "move_ms": 49.4727,
+          "restore_ms": 2155.0593,
+          "rebuild_restore_ms": 150.09140000000002,
+          "scope": "Hierarchy incremental; star scan and stdout excluded; rebuild includes old graph release; source restored each step"
+        },
+        {
+          "kind": "move_diagnostic",
+          "points": 100000,
+          "source": 60387,
+          "before_degree": 4,
+          "moved_degree": 57951,
+          "move_ms": 80.8681,
+          "restore_ms": 4471.6022,
+          "rebuild_restore_ms": 223.112,
+          "scope": "Hierarchy incremental; star scan and stdout excluded; rebuild includes old graph release; source restored each step"
+        },
+        {
+          "kind": "move_diagnostic",
+          "points": 100000,
+          "source": 25246,
+          "before_degree": 9,
+          "moved_degree": 4,
+          "move_ms": 0.0172,
+          "restore_ms": 0.0027,
+          "rebuild_restore_ms": 200.7653,
+          "scope": "Hierarchy incremental; star scan and stdout excluded; rebuild includes old graph release; source restored each step"
+        }
+      ]
+    }
+  ],
+  "contracts_verified": [
+    "0..3 collinear sets including empty/point/line",
+    "exact duplicate +/-0 bulk keeps first; insert overwrites",
+    "NaN/1e-100/1e100 rejected by fixed backend",
+    "cocircular square:2 triangles,1 zero-length finite dual,4 rays",
+    "remove/reinsert fresh location preserves source; old backend handles not reused",
+    "all tested vertices/source maps and Euler relation checked",
+    "8 independently brute-forced nearest-query results per build sample"
+  ],
+  "scope_limits": [
+    "Backend pilot only; no public DT/Voronoi API or clipping",
+    "10k3 samples,100k1 sample; not P95/P99 or all inputs",
+    "process peak covers all eight modes, not per-mode allocation",
+    "no cancellation/rollback/cohort/Worker correctness certification",
+    "diagnostic compares complete rebuild with local restoration, does not pretend rebuild is a local edit",
+    "current public/source counts include an experimental native probe, not an additional algorithm"
+  ],
+  "gates": {
+    "architecture_tests": 5,
+    "clippy_probe": "passed -D warnings",
+    "clippy_boundaries": "passed -D warnings",
+    "public_CI": "pending for this node"
+  },
+  "next": "R2-02 existing material kernel consolidation, then R2-03 actual DT Owner with focused WASM demo and R2-05 bindings",
+  "private_original": {
+    "root": "xor",
+    "path": "process/reviews/evidence/rcmg-release2-delaunay-20261213/original.zip"
+  }
+}

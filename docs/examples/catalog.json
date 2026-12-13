@@ -402,7 +402,8 @@
         "showcase-solid-boolean",
         "showcase-pointcloud-normal",
         "showcase-registration-icp",
-        "showcase-registration-ndt"
+        "showcase-registration-ndt",
+        "delaunay_backend_probe"
       ],
       "gap": "旧offset原用途按Core代数、Curve转角加权与Mesh顶点变形归集，本地合同和同源示例通过；真正等距曲面/实体壳B05仍partial，不能靠删除旧入口关闭该能力。",
       "scope": "代表性公开入口导航，不是逐函数能力认证或完整性声明",
@@ -35979,6 +35980,81 @@
           "preset": "微小来源 / Tiny sources"
         }
       ]
+    },
+    {
+      "id": "delaunay_backend_probe",
+      "title": "Delaunay后端选型与高重连更新诊断（原生实验）",
+      "category": "algorithms",
+      "kind": "performance_probe",
+      "source": {
+        "root": "rcmg",
+        "path": "crates/rcmg-algo/examples/delaunay_backend_probe.rs"
+      },
+      "source_present": true,
+      "modules": [
+        "rcmg-algo"
+      ],
+      "support_modules": [
+        "rcmg-core"
+      ],
+      "visual_url": null,
+      "checks": {
+        "wasm_compile": {
+          "status": "not_applicable",
+          "scope": "原生后端性能探针，不是Web算法demo；T02/T03正式WASM示例仍待实现。",
+          "evidence": []
+        },
+        "wasm_run": {
+          "status": "not_applicable",
+          "scope": "原生后端性能探针，不是Web算法demo；T02/T03正式WASM示例仍待实现。",
+          "evidence": []
+        },
+        "visual_interaction": {
+          "status": "not_applicable",
+          "scope": "原生后端性能探针，不是Web算法demo；T02/T03正式WASM示例仍待实现。",
+          "evidence": []
+        },
+        "pages_online": {
+          "status": "not_applicable",
+          "scope": "原生后端性能探针，不是Web算法demo；T02/T03正式WASM示例仍待实现。",
+          "evidence": []
+        },
+        "rust_compile": {
+          "status": "passed",
+          "scope": "固定Spade后端的10个数据/规模任务；10k3样本、100k1样本、独立NN/Euler/身份检查；另16次星形度和重建对照诊断，不证明生产DT或全部数学输入。",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/release2-delaunay-pilot-20261213.json"
+            }
+          ]
+        },
+        "rust_native": {
+          "status": "passed",
+          "scope": "固定Spade后端的10个数据/规模任务；10k3样本、100k1样本、独立NN/Euler/身份检查；另16次星形度和重建对照诊断，不证明生产DT或全部数学输入。",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/release2-delaunay-pilot-20261213.json"
+            }
+          ]
+        }
+      },
+      "description": "Spade2.15.1的四构建策略、两hint、固定打乱/旋转语料；分开计时构建/导出/最近查询/移动，星形度与完整重建对照。不是RCMG普通DT接口。",
+      "units": "m；时间ms；进程峰值bytes；身份为测试源序号。",
+      "web_adaptation": "原生std CLI测量，不能映射成WASM性能。真实Owner/WASM交互demo随R2-03实现。",
+      "cargo": {
+        "manifest": {
+          "root": "rcmg",
+          "path": "crates/rcmg-algo/Cargo.toml"
+        },
+        "package": "rcmg-algo",
+        "target": "delaunay_backend_probe",
+        "features": [],
+        "default_features": true
+      },
+      "rust_command": "cargo run --manifest-path Cargo.toml --release -p rcmg-algo --example delaunay_backend_probe -- rotated-line-shuffled 10000 3",
+      "navigation_group": "planar"
     }
   ],
   "library_checks": [

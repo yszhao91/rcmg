@@ -240,7 +240,7 @@ P0是下阶段算法修复顺序，本轮不靠修掉少量错误冒充全面补
 | S03 · `rcmg-physics` | [RCMG自有物理世界](../../crates/rcmg-physics/src/world.rs) | 部分/有缺口 | P1 · 规范数据和部分积分/约束存在，自动碰撞仍单位球/简化地面；Xor生产仍Rapier |
 | S04 · `rcmg-physics` | [SPH、软体、车辆与破坏](../../crates/rcmg-physics/src/lib.rs) | 部分/有缺口 | P2 · Xor有SPH核、质点软体/布料绳索、车辆与破坏实现，尚未作为RCMG规范后端归集并等价验收 |
 | S05 · `rcmg-physics` | [FEM/PDE与体积材料求解](../../crates/rcmg-physics/src/lib.rs) | 未定位公共实现 | P3 · 未定位通用有限元装配/边界条件/材料本构/体网格闭环；Tensor和ODE不等于FEM |
-| S06 · `rcmg-robot` | [机器人运动学/IK与RRT规划](../../crates/rcmg-robot/src/kinematics.rs) | 部分/有缺口 | P2 · 有原接口，复杂关节/约束/碰撞耦合与性能继续核验 |
+| S06 · `rcmg-robot` | [机器人运动学/IK与RRT规划](../../crates/rcmg-robot/src/kinematics.rs) | 部分/有缺口 | P2 · 原Robot FK/位置IK/RRT接口。清查发现旧IK实际为固定Jᵀe；候选改为消费Optim自适应LM与Calculus数值Jacobian，真实FK位置残差签成功。姿态/限位/碰撞耦合与规模性能仍未签收。 |
 | S07 · `rcmg-autonomous` | [SLAM、定位控制与规划完整度](../../crates/rcmg-autonomous/src/lib.rs) | 部分/有缺口 | P3 · OccupancyGrid/控制等存在；Pose/里程计已真实复合刚体旋转，ICP/NDT归集Algo；完整SLAM、地面RANSAC和部分控制仍未完成。 |
 | S08 · `rcmg-algo` | [局部NDT/ICP与定位姿态应用](../../crates/rcmg-algo/src/pointcloud/icp) | 部分/有缺口 | P0 · 旧返回初值占位已删除；Algo唯一ICP和真实高斯NDT复用Spatial/SVD/Optim，Autonomous只保最小配置适配及完整刚体Pose/里程计。局部解、27邻格分段目标、有限输入；全局SLAM/生产性能/正式绑定未完成。 |
 

@@ -16,7 +16,7 @@
       "base_release": "0.1.0",
       "base_public_commit": "2b3b8d5ba939803cd3ae93b0b63a6a4ab182ff6b",
       "counting": "Six work packages, not six algorithms or a maturity percentage",
-      "execution": "User authorized implementation on 2026-12-13. Single primary agent; R2-01 baseline and all-demo audit in progress; algorithms and focused demos delivered together. Complex 2D/3D Boolean models required by scope document.",
+      "execution": "Single primary agent. R2-01 contract/baseline accepted on2026-12-13; no new DT/Voronoi production implementation claimed. Continue R2-02 then R2-03 and focused demos/bindings.",
       "packages": [
         {
           "id": "R2-01",
@@ -32,7 +32,9 @@
           ],
           "goal": "Baseline, contracts, candidate inventory, binding boundary and measured budgets",
           "completion_depends_on": [],
-          "status": "in_progress"
+          "status": "completed",
+          "evidence": "../examples/evidence/release2-delaunay-pilot-20261213.json",
+          "completion_scope": "Design/data/FFI permission and finite backend baseline only, not algorithm implementation or release completion"
         },
         {
           "id": "R2-02",
@@ -45,7 +47,7 @@
           "completion_depends_on": [
             "R2-01"
           ],
-          "status": "planned"
+          "status": "in_progress"
         },
         {
           "id": "R2-03",
@@ -109,16 +111,17 @@
         "complex_2d": "finite_online_verified_f4d43ce2",
         "complex_3d": "finite_online_verified_f4d43ce2",
         "new_DT_Voronoi": "not_implemented",
-        "current_catalog_entries": 191,
+        "current_catalog_entries": 192,
         "current_web_entries": 177,
         "current_routes": 648,
         "current_receipt": "../examples/evidence/release2-housing-20261213.json",
         "initial_source_entries_not_reexecuted": 14,
-        "current_non_web_executed": 14,
+        "current_non_web_executed": 15,
         "current_source_entries_not_reexecuted": 0,
         "native_audit_receipt": "../examples/evidence/release2-demo-audit-20261213.json",
         "current_online_receipt": "../examples/evidence/release2-housing-20261213.json"
-      }
+      },
+      "backend_baseline_receipt": "../examples/evidence/release2-delaunay-pilot-20261213.json"
     }
   },
   "source_snapshot": "原108项审计基线为Xor97a8506；G09/G10按后续真实源码/节点原件更新，不反写历史基线计数。",
