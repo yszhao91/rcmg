@@ -2,6 +2,8 @@
 mod batch;
 mod curves;
 mod geometry;
+mod limits;
+pub mod delaunay;
 mod matrix;
 pub mod planar;
 mod polynomial;

@@ -94,7 +94,8 @@
         "web-bezier",
         "web-bvh",
         "web-roots",
-        "web_planar_boolean"
+        "web_planar_boolean",
+        "web_delaunay_edit"
       ],
       "gap": "仅所列入口的有限合同；源码/原生/WASM/网页验收分别记录，不表示该库全部算法已展示。",
       "scope": "代表性公开入口导航，不是逐函数能力认证或完整性声明"
@@ -405,7 +406,8 @@
         "showcase-pointcloud-normal",
         "showcase-registration-icp",
         "showcase-registration-ndt",
-        "delaunay_backend_probe"
+        "delaunay_backend_probe",
+        "web_delaunay_edit"
       ],
       "gap": "旧offset原用途按Core代数、Curve转角加权与Mesh顶点变形归集，本地合同和同源示例通过；真正等距曲面/实体壳B05仍partial，不能靠删除旧入口关闭该能力。",
       "scope": "代表性公开入口导航，不是逐函数能力认证或完整性声明",
@@ -36042,7 +36044,7 @@
           ]
         }
       },
-      "description": "Spade2.15.1的四构建策略、两hint、固定打乱/旋转语料；分开计时构建/导出/最近查询/移动，星形度与完整重建对照。不是RCMG普通DT接口。",
+      "description": "默认仍为成熟后端选型探针；--owner以同一输入比较正式Delaunay2、导出/查询和更新回退。模式及验收分别记录，不把探针当库API。",
       "units": "m；时间ms；进程峰值bytes；身份为测试源序号。",
       "web_adaptation": "原生std CLI测量，不能映射成WASM性能。真实Owner/WASM交互demo随R2-03实现。",
       "cargo": {
@@ -36230,6 +36232,208 @@
           "preset": "xor",
           "goal": "保留只属于一方的材料及多区域结果"
         }
+      ]
+    },
+    {
+      "id": "web_delaunay_edit",
+      "title": "点集Delaunay：编辑、身份与退化 / Delaunay point editing",
+      "category": "algorithms",
+      "kind": "web_lab",
+      "source": {
+        "root": "rcmg",
+        "path": "docs/.vitepress/components/delaunay_demo.mjs"
+      },
+      "source_present": true,
+      "modules": [
+        "rcmg-algo",
+        "rcmg-ffi"
+      ],
+      "support_modules": [
+        "rcmg-core",
+        "rcmg-geometry"
+      ],
+      "visual_url": "labs.html#delaunay-edit",
+      "checks": {
+        "rust_compile": {
+          "status": "not_applicable",
+          "scope": "独立Owner/Node验证另验；本网页候选尚未完整验收。",
+          "evidence": []
+        },
+        "rust_native": {
+          "status": "not_applicable",
+          "scope": "独立Owner/Node验证另验；本网页候选尚未完整验收。",
+          "evidence": []
+        },
+        "wasm_compile": {
+          "status": "passed",
+          "scope": "当前源对应实际Node WASM7组、十万点有限样本；Chrome3组/6独立情形/10复制JS/10严格TS，鼠标/缩放/取消重放。仅本地，原生与浏览器计数不混加。",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/release2-delaunay-owner-20261213.json"
+            }
+          ]
+        },
+        "wasm_run": {
+          "status": "passed",
+          "scope": "当前源对应实际Node WASM7组、十万点有限样本；Chrome3组/6独立情形/10复制JS/10严格TS，鼠标/缩放/取消重放。仅本地，原生与浏览器计数不混加。",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/release2-delaunay-owner-20261213.json"
+            }
+          ]
+        },
+        "visual_interaction": {
+          "status": "passed",
+          "scope": "当前源对应实际Node WASM7组、十万点有限样本；Chrome3组/6独立情形/10复制JS/10严格TS，鼠标/缩放/取消重放。仅本地，原生与浏览器计数不混加。",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/release2-delaunay-owner-20261213.json"
+            }
+          ]
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "scope": "独立Owner/Node验证另验；本网页候选尚未完整验收。",
+          "evidence": []
+        }
+      },
+      "description": "正式WASM点集图：单击加点、拖动移动、删除，保重复位置来源和原身份；独立退化/大平移情形，可调规模/种子/尺度与重建阈值。",
+      "units": "长度m；ID为u64/BigInt；显示采用CSS像素的10DIP命中容差。",
+      "web_adaptation": "本地正式WASM与实际Worker/鼠标/种子/复制已验；公共CI/Pages待验。npm0.1.0不含此接口。",
+      "entry_selector": "delaunay-edit",
+      "presets": [
+        "点集编辑 / Point editing",
+        "共线集合 / Collinear",
+        "共圆与重复点 / Cocircular",
+        "近共线细长集 / Near line",
+        "重复位置来源 / Duplicate sources",
+        "大平移小特征 / Large translation"
+      ],
+      "binding_source": {
+        "root": "rcmg",
+        "path": "crates/rcmg-ffi/src/javascript/delaunay.rs"
+      },
+      "binding_implementation": {
+        "root": "rcmg",
+        "path": "crates/rcmg-ffi/src/javascript/delaunay/result.rs"
+      },
+      "javascript_exports": [
+        "DelaunayGraph"
+      ],
+      "kernel_sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-algo/src/delaunay2/build.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-algo/src/delaunay2/edit.rs"
+        }
+      ],
+      "host_source": {
+        "root": "rcmg",
+        "path": "docs/.vitepress/components/DelaunayLab.vue"
+      },
+      "navigation_group": "planar",
+      "runtime": {
+        "kind": "ffi",
+        "case_id": "delaunay-edit",
+        "api": "DelaunayGraph",
+        "execution": "worker",
+        "presets": {
+          "点集编辑 / Point editing": {
+            "family": 0,
+            "count": 32,
+            "seed": 42,
+            "size_m": 1,
+            "origin_m": 0,
+            "strategy": 0,
+            "star_limit": 2048
+          },
+          "共线集合 / Collinear": {
+            "family": 1,
+            "count": 24,
+            "seed": 42,
+            "size_m": 1,
+            "origin_m": 0,
+            "strategy": 0,
+            "star_limit": 2048
+          },
+          "共圆与重复点 / Cocircular": {
+            "family": 2,
+            "count": 24,
+            "seed": 42,
+            "size_m": 1,
+            "origin_m": 0,
+            "strategy": 0,
+            "star_limit": 2048
+          },
+          "近共线细长集 / Near line": {
+            "family": 3,
+            "count": 64,
+            "seed": 42,
+            "size_m": 1,
+            "origin_m": 0,
+            "strategy": 0,
+            "star_limit": 2048
+          },
+          "重复位置来源 / Duplicate sources": {
+            "family": 4,
+            "count": 32,
+            "seed": 42,
+            "size_m": 1,
+            "origin_m": 0,
+            "strategy": 0,
+            "star_limit": 2048
+          },
+          "大平移小特征 / Large translation": {
+            "family": 0,
+            "count": 32,
+            "seed": 42,
+            "size_m": 1,
+            "origin_m": 1000000000000.0,
+            "strategy": 0,
+            "star_limit": 2048
+          }
+        }
+      },
+      "input_scenarios": [
+        {
+          "id": "editing",
+          "preset": "点集编辑 / Point editing",
+          "goal": "鼠标加点、拖点和删除，观察真实局部/重建更新回执"
+        },
+        {
+          "id": "collinear",
+          "preset": "共线集合 / Collinear",
+          "goal": "共线点保线链和维数，不伪造三角"
+        },
+        {
+          "id": "cocircular",
+          "preset": "共圆与重复点 / Cocircular",
+          "goal": "共圆允许合法对角线，重复位置保全部作者来源"
+        },
+        {
+          "id": "near-line",
+          "preset": "近共线细长集 / Near line",
+          "goal": "细长点集及选型策略，性能不得以单次页面耗时认证"
+        },
+        {
+          "id": "duplicate",
+          "preset": "重复位置来源 / Duplicate sources",
+          "goal": "来源删除与几何站点删除分开"
+        },
+        {
+          "id": "large-translation",
+          "preset": "大平移小特征 / Large translation",
+          "goal": "1e12m平移下仍编辑米级特征，不宣称任意f64指数域"
+        }
+      ],
+      "capability_ids": [
+        "proximity.delaunay2_f64"
       ]
     }
   ],

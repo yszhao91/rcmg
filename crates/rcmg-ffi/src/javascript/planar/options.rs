@@ -108,9 +108,4 @@ impl PlanarBooleanOptions {
         ))
     }
 }
-fn count(value: f64) -> Result<u32, String> {
-    if !value.is_finite() || value.fract() != 0. || !(0. ..=u32::MAX as f64).contains(&value) {
-        return Err("options: counts must be finite integers in 0..=u32::MAX".into());
-    }
-    Ok(value as u32)
-}
+use super::super::limits::count;

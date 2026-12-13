@@ -3,7 +3,7 @@ import { computed, onMounted, onUnmounted, ref } from 'vue';
 import { useRouter } from 'vitepress';
 import catalog from '../../examples/catalog.json';
 import { experiments, categories } from './experiments.mjs';
-import AlgorithmLab from './AlgorithmLab.vue';
+import AlgorithmLab from './ExperimentLab.vue';
 import RustExample from './RustExample.vue';
 import AlgorithmCoverage from './AlgorithmCoverage.vue';
 import StructureCoverage from './StructureCoverage.vue';

@@ -4,7 +4,7 @@ import {withBase} from 'vitepress';
 import catalog from '../../examples/catalog.json';
 import {experiments} from './experiments.mjs';
 import {examplePath,scenarios,scenarioTitle} from '../example_routes.mjs';
-import AlgorithmLab from './AlgorithmLab.vue';
+import AlgorithmLab from './ExperimentLab.vue';
 import RustExample from './RustExample.vue';
 const props=defineProps({entryId:String,scenarioId:String});
 const entry=computed(()=>catalog.examples.find(e=>e.id===props.entryId));

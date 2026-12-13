@@ -2,14 +2,10 @@ import {randomCurveInput} from './random_curve.mjs';
 // 仅生成调试输入；不求解、不计算几何结果。种子展开使用平台 WebCrypto，避免自建随机算法内核。
 import { constraintInput } from './random_constraints.mjs';
 import { modelingInput } from './random_modeling.mjs';
+import {seedWords} from './seed_words.mjs';
 export async function randomInput(id, seed, template, preserveScenario=false) {
   if (!Number.isInteger(seed) || seed < 0 || seed > 0xffffffff) throw new Error('种子须为0–4294967295整数 / Seed must be a u32');
-  const pool = [];
-  for (let block = 0; block < 8; block++) {
-    const digest = await globalThis.crypto.subtle.digest('SHA-256', new TextEncoder().encode(`rcmg-example-input-v1:${id}:${seed}:${block}`));
-    const words = new DataView(digest);
-    for (let offset = 0; offset < 32; offset += 4) pool.push(words.getUint32(offset, true) / 4294967296);
-  }
+  const pool = await seedWords(id,seed);
   let cursor = 0;
   const real = (low, high) => {
     if (cursor === pool.length) throw new Error('Input generation budget exceeded');

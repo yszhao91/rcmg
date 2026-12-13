@@ -27,6 +27,8 @@ pub struct AlgorithmStructureDescriptor {
     pub implementation_type: Option<&'static str>,
     /// 主要更新模型。
     pub update_model: StructureUpdateModel,
+    /// 真实几何维数范围，不从结构族名称推断。
+    pub dimensionality: StructureDimensionality,
     /// 通用能力端口。
     pub capabilities: &'static [StructureCapability],
     /// 典型工作负载和限制。
@@ -53,7 +55,7 @@ impl LeafStructureBackend for AlgorithmStructureDescriptor {
         self.update_model
     }
     fn dimensionality(&self) -> StructureDimensionality {
-        StructureDimensionality::Arbitrary
+        self.dimensionality
     }
     fn capability_count(&self) -> usize {
         self.capabilities.len()
@@ -66,15 +68,16 @@ impl LeafStructureBackend for AlgorithmStructureDescriptor {
     }
 }
 
-/// 邻近剖分结构尚未被现有网格三角化或 BSP 实现替代。
-pub const ALGORITHM_STRUCTURE_CATALOG: &[AlgorithmStructureDescriptor] =
-    &[AlgorithmStructureDescriptor {
+/// 点集DT以有限独立条目登记；规划中的认证/3D/中轴不被它或CDT冒充。
+pub const ALGORITHM_STRUCTURE_CATALOG: &[AlgorithmStructureDescriptor] = &[
+    AlgorithmStructureDescriptor {
         id: "proximity.certified_delaunay",
         family_id: "geometry.proximity_subdivision",
         display_name: "认证 Delaunay/Voronoi 剖分",
         maturity: LeafBackendMaturity::Planned,
         implementation_type: None,
         update_model: StructureUpdateModel::Transactional,
+        dimensionality: StructureDimensionality::Arbitrary,
         capabilities: &[
             StructureCapability::Nearest,
             StructureCapability::PointLocation,
@@ -82,4 +85,21 @@ pub const ALGORITHM_STRUCTURE_CATALOG: &[AlgorithmStructureDescriptor] =
             StructureCapability::StableIdentity,
         ],
         workload_tags: "Delaunay、受限 Delaunay、Voronoi、中轴和最近特征图",
-    }];
+    },
+    AlgorithmStructureDescriptor {
+        id: "proximity.delaunay2_f64",
+        family_id: "geometry.proximity_subdivision",
+        display_name: "原生f64二维点集Delaunay",
+        maturity: LeafBackendMaturity::Experimental,
+        implementation_type: Some("rcmg_algo::delaunay2::Delaunay2"),
+        update_model: StructureUpdateModel::Transactional,
+        dimensionality: StructureDimensionality::Two,
+        capabilities: &[
+            StructureCapability::Nearest,
+            StructureCapability::PointLocation,
+            StructureCapability::TopologyIncidence,
+            StructureCapability::StableIdentity,
+        ],
+        workload_tags: "普通欧氏2D点集；原u64身份/来源cohort、低维、CCW快照邻接、增删移动/重建回退。固定Spade安全数值域；不是CDT、3D或认证外心。",
+    },
+];

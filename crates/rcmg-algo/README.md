@@ -1,6 +1,6 @@
 # rcmg-algo
 
-组合通用几何、空间分割和拓扑能力，提供三角实体布尔、点列圆角、网格处理和通用点云计算。精确 B-Rep 领域操作在 rcmg-cad，二维布尔等基础判定在相应几何 Owner。
+组合通用几何、空间分割和拓扑能力，提供三角实体布尔、点列圆角、网格处理、点云和普通二维Delaunay。CAD领域作者/命令在rcmg-cad；BRep拓扑及二维材料布尔/偏移归rcmg-topo，判号原语归rcmg-geometry。
 
 [设计职责导航](https://github.com/yszhao91/rcmg/blob/HEAD/docs/modules/L4-algorithms/rcmg-algo.md) · [源码入口](src/lib.rs) · [RCMG 安装与平台说明](https://yszhao91.github.io/rcmg/guide.html)
 
@@ -25,6 +25,7 @@ assert!(report.result.error < 1e-8);
 
 | 用途 | 数据结构 / API | 实现范围 | Owner |
 |---|---|---|---|
+| 普通二维点集DT（0.2开发） | `delaunay2::Delaunay2`、`DelaunaySnapshot`、借用站点/邻域 | 原生f64，来源cohort、低维、CCW三角/对边/凸包，点定位/最近邻及原子编辑；不是CDT/3D/Voronoi | [源码](src/delaunay2/mod.rs) |
 | 三角实体布尔 | `BooleanEngine`、`BooleanResult`；集合操作直接用 `rcmg_topo::BooleanOp` | 双向 BSP 分类、共面处理、边界清理、可选拓扑重建 | [源码](src/boolean/engine.rs) |
 | 曲线/曲面关系 | 布尔子模块的求交与曲面求交接口 | 组合现有曲线、曲面和空间核；支持范围随几何族及终止报告区分 | [源码](src/boolean/mod.rs) |
 | 圆角点列 | `FilletParams`、`fillet_edge`、`variable_radius_fillet` | 恒半径拐角圆弧采样与有限的变半径采样 | [源码](src/fillet.rs) |
@@ -91,3 +92,30 @@ BSD-3-Clause；仅参考统计目标和稳定策略，没有PCL运行时依赖�
 
 
 采样行位移直接使用 `rcmg_surface::displace_sample_rows`；旧 `OffsetSurface/offset_surface` 及其静默zip截断已移除，无兼容转发。它不等于连续曲面等距偏移。
+
+
+## 普通点集Delaunay（0.2开发） / Point-set Delaunay (0.2 development)
+
+```rust
+use rcmg_algo::delaunay2::{Delaunay2, DelaunayOptions};
+use rcmg_core::XY;
+let input = [(10, XY::new(0.,0.)), (20, XY::new(2.,0.)),
+             (30, XY::new(0.,2.)), (40, XY::new(0.,0.))];
+let mut graph = Delaunay2::from_points(&input, DelaunayOptions::default())?;
+assert_eq!(graph.site_count(), 3); // 同点来源不丢失 / preserve duplicate sources
+let edit = graph.move_point(40, XY::new(0.5,0.5))?;
+let snapshot = graph.snapshot(1000)?; // 公开数组记录数，不是字节/毫秒
+assert_eq!(snapshot.revision, edit.after);
+assert_eq!(graph.nearest(XY::new(0.5,0.5))?.unwrap().representative(), 40);
+# Ok::<(), rcmg_algo::delaunay2::DelaunayError>(())
+```
+
+- 坐标为`Core::XY<f64>`、长度m；原u64身份由调用方管理，不自动复用。不同身份的完全相同位置合组；±0几何合一，但`original_points()`保留作者位模式。重复ID、非有限/越域坐标明确拒绝，不clamp、jitter或容差合点。
+- 固定Spade2.15.1安全坐标域：每分量可为0，否则绝对值约`1.793662034335766e-43..=3.2138760885179806e60`m。判号与构造精度分开，不宣称所有f64值或认证Voronoi外心。后端MIT/Apache-2.0；沿既有依赖，不另造CDT。
+- 空集/单点/共线是合法维数；线维保真实链边，没有伪造三角。快照三角CCW、对边侧号互反，凸包CCW；数组序号只属于该快照，不能作为长期编辑句柄。修改只接受所属图的原身份。修订不单独充当跨图身份；删除后显式重用同ID是调用方作者/历史策略。
+- `site/nearest/neighbors`借用同一后端。邻域按逆时针循环顺序，不保证起点；最近距离并列可取任意最近站点，同位置cohort代表取最小原ID。静态借用不与可变编辑共存，不公开Spade句柄。
+- `insert/remove/move_point`失败保持作者、图和修订。相同位模式为`Unchanged`；只改来源为`SourcesOnly`；真实插删为`Local`；删除连接度超阈值为明确的`Rebuilt`。移动先插新站点，内部可能暂多一站点；最终容量仍严格验证。重建使用临时候选，成功后替换。
+- 公开工作预算按验证/来源整理/归组/后端调用等记录计，不是指令、比较次数或毫秒。`*_with`在公开阶段/记录之间可取消，标准排序和后端原子调用内部不可抢占；提交后不会再返回取消冒充回滚。分配失败按Rust全局策略处理，未承诺OOM回滚或全进程内存上界。
+- 构建默认Hierarchy增量，轴排序和批构建显式可选；数据整理恢复原首出现顺序，不以偷偷重排输入获得性能。`snapshot`容量是各返回数组的记录总数，不含后端/临时索引和Vec头。
+
+**English.** `Delaunay2` owns ordinary Euclidean 2D f64 triangulation, author-supplied u64 IDs and duplicate-position cohorts. It preserves authored bits, low-dimensional sets and source identity through edits. Snapshots have CCW triangles, reciprocal triangle-side adjacency and a hull; their indices are snapshot-local. Borrowed queries use the same backend. Rejected edits preserve the previous state; high-degree removal explicitly rebuilds rather than pretending to be local. Counts are staged work/record budgets, not real-time or process-memory guarantees. Fixed Spade numeric limits apply. This is not CDT, 3D tetrahedralization or certified Voronoi construction. See the [canonical JS/TS/Worker contract](https://yszhao91.github.io/rcmg/docs/WEB_AND_RUST_USAGE.html); published0.1.0 packages do not contain this0.2 API.

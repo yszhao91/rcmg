@@ -4,11 +4,11 @@
   "scope": "主流能力合同反向审查，不是每一公开函数等价性或全行业穷尽证明",
   "implementation_phase": "审计/11组合同基线保留；G09/G10按本文件后续有限实现和验收更新，不把实现存在当生产/性能成熟。",
   "execution_policy": {
-    "current": "0.1.0原限定八门已发行结项；0.2.0处于二维区域/普通DT/Voronoi/正式绑定与示例规划阶段，尚未实施。能力状态仍逐条保留，不因发布或规划升级。",
+    "current": "0.1.0已发行；0.2正在实施。材料域/正式布尔已有限交付；普通DT在Algo已本地原生/WASM/Worker/浏览器验证，公开CI待验；Voronoi等仍开放。",
     "delivery": "每节点分别记录Owner、规范数据、真实消费者、独立oracle、native/WASM、复杂输入/预设/随机种子、复制代码及性能；Git/CI/Pages/注册包分开签收",
     "p0": "产品非预期错误优先；相关P0优先修复，不把无关P0全量清理作为高收益功能的前置",
     "reuse": "优先直接吸收成熟开源实现：固定源码/版本，保规范原类型与唯一Owner，来源许可、退化域、性能差分和同源demo同节点验证。",
-    "next_node": "Plan only: R2-01 defines baseline, ownership/binding boundaries, canonical contracts, candidate disposition and benchmark thresholds. No missing algorithms implemented by this planning node.",
+    "next_node": "Finish exact committed DT public CI/Pages acceptance, then same-DT Voronoi/clipping R2-04; no registry0.2 until all six packages close.",
     "release_0_2": {
       "version": "0.2.0",
       "status": "in_progress",
@@ -16,7 +16,7 @@
       "base_release": "0.1.0",
       "base_public_commit": "2b3b8d5ba939803cd3ae93b0b63a6a4ab182ff6b",
       "counting": "Six work packages, not six algorithms or a maturity percentage",
-      "execution": "Single primary agent. R2-01 design/baseline and bounded R2-02 existing-material consolidation accepted; R2-03 ordinary DT is next. Formal Boolean API delivered locally with matching demo, source/public deployment pending; no DT/Voronoi implementation claimed.",
+      "execution": "Single primary agent. R2-01/02 accepted. R2-03 implemented and locally verified with formalJS/TS/Worker and6 independent scenarios, public CI/Pages pending. Four packages remain open; no full0.2 release claim.",
       "packages": [
         {
           "id": "R2-01",
@@ -61,7 +61,9 @@
             "R2-01",
             "R2-02"
           ],
-          "status": "in_progress"
+          "status": "in_progress",
+          "evidence": "../examples/evidence/release2-delaunay-owner-20261213.json",
+          "completion_scope": "Owner, identity/cohorts, degeneracy, adjacency, borrowed queries, atomic edits/rebuild, formalWASM/Worker and local browser verified. Public committed-source CI and online acceptance pending; tail/real product inR2-06."
         },
         {
           "id": "R2-04",
@@ -2172,26 +2174,36 @@
       "id": "T02",
       "category": "剖分与对偶",
       "title": "普通点集二维Delaunay",
-      "status": "not_located",
+      "status": "implemented",
       "owner": "rcmg-algo",
       "priority": "P1",
       "sources": [
         {
           "root": "rcmg",
-          "path": "crates/rcmg-algo/src/structure_catalog.rs"
+          "path": "crates/rcmg-algo/src/delaunay2/mod.rs"
         },
         {
           "root": "rcmg",
-          "path": "crates/rcmg-mesh/src/constrained/backend.rs"
+          "path": "crates/rcmg-algo/src/delaunay2/prepare.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-algo/src/delaunay2/edit.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-algo/src/structure_catalog.rs"
         }
       ],
-      "findings": "未定位RCMG点集API；Spade后端可复用，CDT已有不代表点集合同已交付",
-      "implementation_verification": "source_contract_review_only",
-      "native": "not_rerun_in_this_audit",
-      "wasm": "not_rerun_in_this_audit",
-      "performance": "not_certified_by_presence",
-      "demo_ids": [],
-      "binding": "not_implied_by_module_or_demo",
+      "findings": "已实现普通f64二维点集DT及来源/维数/邻接/查询/编辑；独立Experimental叶，原认证/Voronoi/中轴条目仍Planned。不是CDT或三维四面体化。",
+      "implementation_verification": "local_native_WASM_Worker_browser_verified_public_CI_pending",
+      "native": "9 integration+3 extreme unit+1 catalog+5 architecture+1 doctest; selected strictClippy",
+      "wasm": "7 formal DT tests included in35 total, actual100k Node grid; same directOwner",
+      "performance": "10 datasets x3 repeats; scalar budgets and process peaks recorded; individual25% overhead goal NOT fully met, noP95/P99",
+      "demo_ids": [
+        "web_delaunay_edit"
+      ],
+      "binding": "Formal owning DelaunayGraph/BigUint64Array and bigint IDs, independent-copy snapshots; source0.2 development, npm0.1 not changed",
       "owner_status": "existing_or_proposed_with_existing_capability_family",
       "required_backends": "semantic_capability; alternative paper backends are not all mandatory",
       "acceptance": [
@@ -2201,7 +2213,7 @@
         "相关demo修改/种子/原始回执/复制代码",
         "真实消费者及规模分布/峰值内存/长尾"
       ],
-      "data_contract": "见原权威规划的本轮接口设计；不得为本项另造同义数据",
+      "data_contract": "Core XY<f64>m, caller u64 authorIDs, one cohort, borrowed queries; snapshot-local incidence, atomic returnedErr edits, explicit rebuild, sameOwner Worker replay epochs",
       "reuse": "先复用所列原Owner及已存在后端；新后端须审查数值域、输出语义和效率，不能原样堆入第二套引擎",
       "benchmark_refs": [
         "cgal",

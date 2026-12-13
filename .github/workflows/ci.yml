@@ -74,9 +74,9 @@ jobs:
           cargo test --locked -p rcmg-topo --test offset_material_migration
           cargo test --locked -p rcmg-topo --test algo_planar_offset_migration
           cargo test --locked -p rcmg-surface --tests
-          cargo test --locked -p rcmg-algo --lib
+          cargo test --locked -p rcmg-algo --lib --test delaunay2
           cargo clippy --locked -p rcmg-algo -p rcmg-surface --all-targets -- -D warnings
-          cargo test --locked -p rcmg --no-default-features --features algorithm --test derived_topology_catalog
+          cargo test --locked -p rcmg --no-default-features --features algorithm --test derived_topology_catalog --test delaunay_owner_catalog
           cargo test --locked -p rcmg-collision --lib --test gjk_contract
           cargo clippy --locked -p rcmg-collision --all-targets -- -D warnings
           cargo run --locked -p rcmg --example collision_detection --no-default-features --features algorithm

@@ -91,6 +91,8 @@ export function displayCoordinates(points,reference=points) {
   }
   const span=maximumMagnitude(relative)||1;
   const position=point=>point.map((x,i)=>(magnitude===1?x-origin[i]:x/magnitude-origin[i]/magnitude)/span);
+  // 只反向映射显示坐标，将鼠标取点交给原WASM Owner；不构造算法结果。
+  position.inverse=point=>point.map((x,i)=>magnitude===1?x*span+origin[i]:(x*span+origin[i]/magnitude)*magnitude);
   if(points.some(p=>position(p).some(x=>!Number.isFinite(x))))throw new Error('显示范围超出当前视角，请重置视角 / Reset the view');
   return position;
 }

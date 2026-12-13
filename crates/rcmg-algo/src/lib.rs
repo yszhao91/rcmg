@@ -1,7 +1,7 @@
 //! 高级算法
 //!
-//! 按各自输入域提供网格布尔、恒半径圆角/倒角和基本网格清理。
-//! 一般等距轮廓/实体偏移、变半径实体过渡和重网格化尚未完整实现；
+//! 提供网格布尔、点集DT、恒半径点列圆角、点云和基本网格清理。
+//! 闭合平面材料偏移由Topo提供；一般等距实体壳、变半径实体过渡和重网格化尚未完整实现；
 //! 约束、装配与碰撞由对应Owner负责，不能以本模块标题认定已交付。
 
 #![cfg_attr(not(feature = "std"), no_std)]
@@ -10,6 +10,7 @@
 extern crate alloc;
 
 pub mod boolean;
+pub mod delaunay2;
 pub mod fillet;
 pub mod mesh_processing;
 pub mod pointcloud;

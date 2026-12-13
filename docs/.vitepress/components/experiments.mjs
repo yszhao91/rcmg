@@ -6,6 +6,7 @@ import { drawSegments, drawPolygon } from '@rcmg-demo/demo_draw.mjs';
 import catalog from '../../examples/catalog.json';
 import { showcaseExperiments } from './showcase.mjs';
 import {planarBooleanExperiment} from './planar_boolean.mjs';
+import {delaunayExperiment} from './delaunay_demo.mjs';
 
 const geometry = [
   {
@@ -37,7 +38,7 @@ const geometry = [
     },
   },
 ];
-const definitions = [...geometry, planarBooleanExperiment, ...showcaseExperiments, ...original.map(experiment => ({ ...experiment,
+const definitions = [...geometry, planarBooleanExperiment, delaunayExperiment, ...showcaseExperiments, ...original.map(experiment => ({ ...experiment,
   description: experiment.id === 'bvh' ? '原 Bounds3 / BVH 的三维查询与层次回执。蓝框=输入，红框=命中，绿框=查询，灰框=内部节点；坐标须精确往返 f32。' : experiment.description,
   draw: (canvas, input, output) => drawExperiment(canvas, experiment.id, input, output),
 }))];

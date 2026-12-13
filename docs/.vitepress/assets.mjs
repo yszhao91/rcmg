@@ -3,6 +3,7 @@ import { readdir, stat, readFile, mkdir, writeFile } from 'node:fs/promises';
 import { resolve, dirname } from 'node:path';
 import { createHash } from 'node:crypto';
 import { regularFile } from './paths.mjs';
+import {requireFFIExports} from './ffi_exports.mjs';
 
 export const maxBytes = 512 * 1024 * 1024;
 // 完整API/541条示例路由实测521MiB；整站另含SSR页面和清单，不能与原始资源混算。
@@ -35,11 +36,7 @@ export async function resourceFiles(root, packageRoot = null, apiRoot = null) {
   // 同一目录定义实际页面消费的正式导出，避免新增绑定后仍允许复用旧七接口包。
   const catalog=JSON.parse(await readFile(new URL('../examples/catalog.json',import.meta.url),'utf8'));
   const requiredAPIs=new Set(catalog.examples.flatMap(entry=>entry.javascript_exports||[]));
-  for (const name of requiredAPIs) {
-    if (!binding.includes(`function ${name}(`) || !wasmExports.has(name)) {
-      throw new Error(`资源阶段的 JS/WASM 缺少 ${name}；不可使用旧包`);
-    }
-  }
+  requireFFIExports(binding,wasmExports,requiredAPIs);
   const build = JSON.parse(await readFile(resolve(root, 'build.json'), 'utf8'));
   if (build.repository !== 'rcmg') throw new Error('资源阶段不是 RCMG');
   const files = [];

@@ -15,6 +15,8 @@ mod measure;
 use contracts::{contracts, dual_contract};
 use input::input;
 use measure::measure;
+#[path = "delaunay_backend/owner.rs"]
+mod owner;
 #[path = "delaunay_backend/updates.rs"]
 mod updates;
 
@@ -51,14 +53,17 @@ fn main() -> Result<(), Box<dyn Error>> {
         || !(1..=9).contains(&repeats)
         || diagnostic
             .as_deref()
-            .is_some_and(|s| s != "--diagnose-updates")
+            .is_some_and(|s| !["--diagnose-updates", "--owner"].contains(&s))
         || args.next().is_some()
     {
-        return Err("Use grid|clustered|near-line|rotated-line|circle[-shuffled] <3..100000 points> <1..9 repeats> [--diagnose-updates]".into());
+        return Err("Use grid|clustered|near-line|rotated-line|circle[-shuffled] <3..100000 points> <1..9 repeats> [--diagnose-updates|--owner]".into());
     }
     contracts()?;
     dual_contract()?;
     let nodes = input(&family, n);
+    if diagnostic.as_deref() == Some("--owner") {
+        return owner::measure(&nodes, &family, repeats);
+    }
     if diagnostic.is_some() {
         return updates::diagnose(&nodes);
     }

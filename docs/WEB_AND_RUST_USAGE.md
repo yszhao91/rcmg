@@ -151,3 +151,44 @@ sources and native parameters. TypedArray getters copy: snapshots survive `free(
 does not. Counts must be finite unsigned32-bit integers; invalid counts never wrap/truncate.
 Kernel work, intermediate records and packed output bytes are separate budgets, not realtime or
 whole-process memory guarantees. Empty material is a valid success; rejected inputs throw.
+
+
+## 普通二维Delaunay对象（0.2开发） / Delaunay objects (0.2 development)
+
+此处使用本次源码生成的JS/WASM/d.ts，不是npm0.1.0新增了接口。Rust语义与数值域统一见[Algo规范说明](../crates/rcmg-algo/README.md)，不在绑定层另起一套算法。
+
+```ts
+import init, * as rcmg from './pkg/rcmg_ffi.js';
+await init();
+const options = new rcmg.DelaunayOptions();
+const graph = new rcmg.DelaunayGraph(
+  new Float64Array([0,0, 2,0, 0,2]), new BigUint64Array([10n,20n,30n]), options);
+options.free();
+try {
+  const update = graph.insert(18446744073709551615n, 0.5, 0.5);
+  console.log(update.mode, update.before, update.after); // BigInt revisions
+  update.free();
+  console.log(graph.nearestSources(0.5, 0.5, 16)); // output ID count budget
+  const snapshot = graph.snapshot(1024 * 1024); // packed array bytes only
+  try { console.log(snapshot.coordinates, snapshot.sourceIds, snapshot.oppositeHalfedges); }
+  finally { snapshot.free(); }
+} finally { graph.free(); }
+```
+
+| 合同 | 行为 |
+|---|---|
+| 身份输入 | 构建用`BigUint64Array`；编辑用`bigint`，原值须`0..=2^64-1`。负数/溢出BigInt、Number/字符串拒绝，不能ABI截低64位 |
+| 计数选项 | `max_sources/max_sites/max_work/max_local_star_degree`有限u32整数原样校验；策略`Incremental/AxisSorted/Bulk` |
+| 构建/编辑 | `new DelaunayGraph/insert/movePoint/remove`直接调用Algo；编辑回执mode为0无变化/1来源/2局部/3重建，before/after是BigInt |
+| 最近邻 | `nearestSources(x_m,y_m,max_source_ids)`先检查返回来源数量再复制；空图返回空数组，非法输入/容量不足抛异常 |
+| `coordinates` | Float64Array平铺XY(m)，每站点两值；派生几何±0规范化，作者原值仍归Rust Owner |
+| `sourceEnds/sourceIds` | Uint32Array累计来源数；BigUint64Array组内原身份递增，不能塞入JS Number |
+| `edges/triangles` | Uint32Array平铺点号，每边2值、每个CCW三角3值 |
+| `oppositeHalfedges` | 每三角侧`3*face+side`的相反侧号，边界`4294967295`，不是点号 |
+| `hull/dimension` | 平面CCW点号；线维仅两端点、单点仅一点；维数0空/1点/2线/3面 |
+| 输出容量 | `snapshot(max_output_bytes)`限制一份完整返回数组字节，不含Owner/中间索引/重复getter副本；`outputBytes`给实际值 |
+| 生命周期 | 所有快照getter返回独立副本。编辑/释放图或结果对象不改写既有TypedArray；free后对象本身不可再访问。没有可跨图/跨修订编辑的关系索引 |
+
+独立点集编辑演示在Worker持有正式`DelaunayGraph`。主线程只映射显示坐标/10 CSS像素命中检查，最近站点查询仍走Owner；加点/移动/删除不是JS三角化。取消终止该Worker，保持最后接纳的作者/操作与图；下一操作在新epoch重放后继续，旧请求不能覆盖新结果。页面预设生成最多512点，演示限制不等于库容量或大场景性能证明。图的原生同步调用内部不能被Worker消息中断。
+
+**English.** The generated TypeScript surface uses `Float64Array`, `BigUint64Array`, `bigint` and owning WASM classes. Invalid IDs never wrap. Snapshot getters copy, and copies outlive `free()`. Array indices and revision numbers are not cross-graph editing handles. Packed output bytes, returned source counts and kernel work are separate budgets. The focused Worker demo replays accepted author operations after cancellation under a new epoch; stale replies are rejected. Its512-point UI cap is not a general library limit. Source-only0.2 development APIs remain separate from published0.1.0 registry packages.

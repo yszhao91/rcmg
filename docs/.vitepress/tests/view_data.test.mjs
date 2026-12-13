@@ -99,3 +99,10 @@ test('大点集及跨指数参考框不超过JS实参数量上限',()=>{
  const wide=Array.from({length:160000},(_,i)=>[i%2?1e308:-1e308,0,0]);
  const scaled=displayCoordinates(wide);assert.deepEqual(scaled(wide[0]),[0,0,0]);assert.deepEqual(scaled(wide[1]),[1,0,0]);
 });
+test('编辑取点反向映射保持同一参考原点/尺度和作者数据',()=>{
+ for(const points of [[[1e12,1e12,0],[1e12+0.25,1e12+1,0]],[[-1e308,0,0],[1e308,0,0]],[[0,0,0],[2,3,0]]]){
+  const original=structuredClone(points),project=displayCoordinates(points);
+  for(const point of points)assert.deepEqual(project.inverse(project(point)),point);
+  assert.deepEqual(points,original);
+ }
+});

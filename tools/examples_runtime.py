@@ -23,7 +23,7 @@ def validate_runtime(data, root):
                     or not re.fullmatch(r'[a-z0-9-]+', case) or case in ffi_configured
                     or entry.get('entry_selector') != case
                     or runtime.get('api') not in entry.get('javascript_exports', [])
-                    or runtime.get('execution') != 'sync'
+                    or runtime.get('execution') not in ('sync', 'worker')
                     or not isinstance(presets, dict) or not presets
                     or not all(isinstance(p, dict) for p in presets.values())):
                 raise ValueError(f"Invalid formal FFI runtime: {entry['id']}")

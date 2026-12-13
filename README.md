@@ -10,7 +10,7 @@ RCMG 是以 Rust 实现的通用数学与几何内核：同时提供**数据结�
 
 > **RCMG 0.1.0 的交付范围。** 29个Rust包已发布至[crates.io](https://crates.io/crates/rcmg/0.1.0)，官方实际归档与上传原件、消费者锁校验和一致；纯注册站原生/full+fft/WASM消费者及由注册包构建的七接口WASM运行通过。[npm正式包 `@xort/rcmg@0.1.0`](https://www.npmjs.com/package/@xort/rcmg)已通过实际安装、同制品与JS/TS核验，仅提供七个显式接口，不等同全Rust库绑定。版本Tag和GitHub Release另行核验；首发不代表全部算法族已达生产成熟。
 
-> **0.2开发中：** 当前源码增加正式f64平面布尔`polygonBoolean`，带孔/多区域和完整逐边来源；已有四操作独立可调演示。它尚未进入npm/crates.io0.1.0；[接口与内存/预算合同](docs/WEB_AND_RUST_USAGE.md)。DT/Voronoi等版本范围仍开放，不能把新增绑定当成0.2已发行。
+> **0.2开发中：** 正式f64平面布尔`polygonBoolean`保孔/多区域及逐边来源，四操作独立演示已上线。普通二维`Delaunay2/DelaunayGraph`新增原u64身份、重复点来源、邻接和原子编辑；六情形Worker鼠标演示已本地验收、公开验证待完成。[接口与内存/预算合同](docs/WEB_AND_RUST_USAGE.md)。这些接口尚未进入npm/crates.io0.1.0；Voronoi与其余发行门仍开放，0.2未发行。
 
 
 ## 先看效果

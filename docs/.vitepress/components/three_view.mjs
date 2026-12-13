@@ -18,7 +18,7 @@ export function createThreeView(canvas,host,upAxis='y',viewFrame,onFrame,initial
  renderer.toneMapping=ACESFilmicToneMapping;renderer.toneMappingExposure=1;renderer.shadowMap.type=PCFShadowMap;
  let controls=new OrbitControls(camera,canvas);controls.enableDamping=false;
  let disposed=false,dimension=3,center=new Vector3(),radius=1,extent=new Box3();
- let anchor,identity,revision,lastArgs,environmentTarget;
+ let anchor,identity,revision,lastArgs,environmentTarget,displayPosition;
  let labels=[],lineMaterials=[],visibleCorners=[],surfaces=[],surfaceMode='solid';
  const helper=new ViewHelper(camera,canvas);
  const overlay=document.createElement('div');overlay.className='rcmg-point-labels';host.append(overlay);
@@ -60,6 +60,7 @@ export function createThreeView(canvas,host,upAxis='y',viewFrame,onFrame,initial
   const fresh=force||id!==identity||frameRevision!==revision||dimension!==nextDimension;
   if(fresh)anchor=data.points.map(p=>[...p]);
   const position=displayCoordinates(data.points,anchor);
+  displayPosition=position;
   clear();dimension=nextDimension;camera=dimension===2?orthographic:perspective;if(controls.object!==camera){controls.removeEventListener('change',draw);controls.dispose();controls=new OrbitControls(camera,canvas);controls.addEventListener('change',draw);}
   scene.background=new Color(dimension===2?'#fbfcfe':'#edf1f6');renderer.shadowMap.enabled=dimension===3;
   controls.enableRotate=dimension===3;controls.mouseButtons.LEFT=dimension===2?MOUSE.PAN:MOUSE.ROTATE;
@@ -104,5 +105,7 @@ export function createThreeView(canvas,host,upAxis='y',viewFrame,onFrame,initial
  canvas.addEventListener('pointerdown',axisDown,true);canvas.addEventListener('pointerup',axisUp);canvas.addEventListener('pointercancel',axisCancel);
  controls.addEventListener('change',draw);const observer=new ResizeObserver(resize);observer.observe(host);
  canvas.dataset.renderer='three@0.187.0';canvas.dataset.upAxis=upAxis;canvas.dataset.frames='0';
- return {update,orient(kind){if(dimension!==3)return;const distance=camera.position.distanceTo(controls.target);const direction=viewDirection(kind,upAxis);camera.position.copy(controls.target).addScaledVector(direction,distance);controls.update();draw();},surface(mode){if(mode===surfaceMode)return;surfaceMode=mode;for(const mesh of surfaces)mesh.visible=mode==='solid';canvas.dataset.surfaceMode=mode;draw();},reset(){if(lastArgs)update(...lastArgs,true);},dispose(){disposed=true;observer.disconnect();controls.removeEventListener('change',draw);controls.dispose();canvas.removeEventListener('pointerdown',axisDown,true);canvas.removeEventListener('pointerup',axisUp);canvas.removeEventListener('pointercancel',axisCancel);helper.dispose();clear();environmentTarget?.dispose();renderer.dispose();renderer.forceContextLoss();overlay.remove();}};
+ function projectPoint(point){const p=new Vector3(...displayPosition(point)).project(camera),r=canvas.getBoundingClientRect();return [r.left+(p.x+1)*r.width/2,r.top+(1-p.y)*r.height/2];}
+ function planePoint(x,y){if(dimension!==2)throw new Error('Editing requires the XY display plane');const r=canvas.getBoundingClientRect(),p=new Vector3(2*(x-r.left)/r.width-1,1-2*(y-r.top)/r.height,0).unproject(camera);return displayPosition.inverse([p.x,p.y,0]).slice(0,2);}
+ return {update,projectPoint,planePoint,orient(kind){if(dimension!==3)return;const distance=camera.position.distanceTo(controls.target);const direction=viewDirection(kind,upAxis);camera.position.copy(controls.target).addScaledVector(direction,distance);controls.update();draw();},surface(mode){if(mode===surfaceMode)return;surfaceMode=mode;for(const mesh of surfaces)mesh.visible=mode==='solid';canvas.dataset.surfaceMode=mode;draw();},reset(){if(lastArgs)update(...lastArgs,true);},dispose(){disposed=true;observer.disconnect();controls.removeEventListener('change',draw);controls.dispose();canvas.removeEventListener('pointerdown',axisDown,true);canvas.removeEventListener('pointerup',axisUp);canvas.removeEventListener('pointercancel',axisCancel);helper.dispose();clear();environmentTarget?.dispose();renderer.dispose();renderer.forceContextLoss();overlay.remove();}};
 }
