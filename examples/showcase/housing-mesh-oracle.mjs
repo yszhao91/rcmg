@@ -1,7 +1,8 @@
-// 仅用于有界壳体跨目标测试：水平材料面允许不同对角线，曲面/侧面仍逐项比较。
+// 仅用于有界壳体跨目标测试：水平面允许不同对角线，曲面/侧面必须保留同向三角集合。
 // 验证同向三角2-chain的有向边界与原面积；不生成或修复任何几何，不进入网页运行时。
 import assert from 'node:assert/strict';
 import {compareResults} from './compare-results.mjs';
+import {pointIdentity,compareOrientedTriangles} from './housing-mesh-identity.mjs';
 const distance=(a,b)=>Math.hypot(...a.map((x,i)=>x-b[i]));
 const cross=t=>(t[1][0]-t[0][0])*(t[2][1]-t[0][1])-(t[1][1]-t[0][1])*(t[2][0]-t[0][0]);
 
@@ -20,20 +21,13 @@ export function compareHousingMesh(actual,expected,tolerance,path='housing mesh'
   if(!candidates.length)groups.push(group);
   group.lo=Math.min(group.lo,lo);group.hi=Math.max(group.hi,hi);group.rows[side].push(t);
  }
- // 不把非水平/曲面三角排除；保留原坐标/顺序检查。这里只认证本例出现的平面剖分变体。
- compareResults(other[1],other[0],path+'/nonhorizontal');
+ // 三角行及三个顶点的循环起点不是几何身份；反向/缺失/新增或非平面对角替换仍拒绝。
+ compareOrientedTriangles(other[1],other[0],tolerance,path+'/nonhorizontal');
  const receipts=[];
  for(const group of groups){
   const [native,wasm]=group.rows;assert.ok(native.length&&wasm.length,`${path}: missing plane or winding`);
   assert.equal(native.length,wasm.length,`${path}: changed triangle count`);
-  const clusters=[];
-  function vertex(p){
-   const candidates=clusters.filter(c=>Math.hypot(...p.map((x,i)=>Math.max(c.hi[i],x)-Math.min(c.lo[i],x)))<=tolerance);
-   assert.ok(candidates.length<=1,`${path}: ambiguous vertex identity`);
-   if(!candidates.length){clusters.push({lo:[...p],hi:[...p]});return clusters.length-1;}
-   const c=candidates[0];c.lo=c.lo.map((x,i)=>Math.min(x,p[i]));c.hi=c.hi.map((x,i)=>Math.max(x,p[i]));
-   return clusters.indexOf(c);
-  }
+  const vertex=pointIdentity(tolerance,path);
   function boundary(triangles){
    const edges=new Map();let area=0,perimeter=0;
    for(const t of triangles){

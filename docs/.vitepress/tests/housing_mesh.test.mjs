@@ -16,6 +16,16 @@ test('同一平面材料边界允许不同内对角线，并保留原回执',()=
  assert.equal(r.horizontal_patches[0].boundary_edges,4);assert.equal(r.horizontal_patches[0].area_native_m2,4);
  assert.deepEqual([first,second],before);
 });
+test('原Linux/WASM曲面三角排列原件必须同向等价',async()=>{
+ const f=JSON.parse(await readFile(new URL('../../../examples/showcase/tests/fixtures/housing_surface_order_linux_wasm.json',import.meta.url),'utf8'));
+ assert.notDeepEqual(f.wasm,f.native);const r=compareHousingMesh(f.wasm,f.native,f.tolerance_m);assert.equal(r.nonhorizontal_triangles,688);
+});
+test('非共面三角可循环/重排，但不能翻面或用另一对角线改面',()=>{
+ const q=[2,2,1],surface=[[a,b,q],[a,q,d]];
+ assert.doesNotThrow(()=>compareHousingMesh([[q,d,a],[b,q,a]],surface,1e-6));
+ assert.throws(()=>compareHousingMesh([[q,b,a],[a,q,d]],surface,1e-6),/multiset/);
+ assert.throws(()=>compareHousingMesh([[b,q,d],[b,d,a]],surface,1e-6));
+});
 test('缺面、翻面、重复覆盖、超容差移动与非水平变化必须失败',()=>{
  for(const broken of [first.slice(1),[[a,c,b],[a,c,d]],[[a,b,c],[a,b,c]],second.map(t=>t.map(p=>[p[0]+.01,p[1],p[2]])),[[a,b,[2,2,.01]],[a,c,d]]]){
   assert.throws(()=>compareHousingMesh(broken,first,1e-6));

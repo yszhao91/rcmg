@@ -22,7 +22,7 @@ import {assertSampling,samplingCases} from './sampling-oracle.mjs';
 import {assertBoolean} from './boolean-oracle.mjs';
 import {assertHousing} from './housing-oracle.mjs';
 import {compareHousingOutputs} from './housing-mesh-oracle.mjs';
-import {housingRegression} from './housing-regression.mjs';
+import {housingRegressions} from './housing-regression.mjs';
 import {assertRobotIK} from './robot-ik-oracle.mjs';
 import {assertPolylineFillet} from './fillet-oracle.mjs';
 import {assertGjk} from './gjk-oracle.mjs';
@@ -185,7 +185,7 @@ if(!args.case||args.case==='integration')for(const input of [{a:0,b:1,intervals:
 const registry = JSON.parse(api.capabilityCatalog());
 const housingRegressionChecks=[];
 if(!args.case||args.case==='boolean-housing'){
- try{housingRegressionChecks.push(await housingRegression(api,args.native));}
+ try{housingRegressionChecks.push(...await housingRegressions(api,args.native));}
  catch(error){await writeFile(resolve(args.report),JSON.stringify({status:'failed',scope:'Frozen original housing input',error:String(error.stack||error),current:error.receipt},null,2)+'\n','utf8');throw error;}
 }
 for (const entry of catalog.examples) for (const id of entry.capability_ids || []) assert.ok(registry.some(row => row.id === id), `${entry.id}: ${id}`);

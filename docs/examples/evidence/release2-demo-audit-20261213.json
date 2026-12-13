@@ -32,5 +32,36 @@
     "scope": "Actual processes and existing assertions; not all algorithms independently certified, no wasm claim for std CLI probes. Probes separate fixed release-profile workloads, medians/max not full App FPS or production P99."
   },
   "unresolved": "Linux random complex housing mesh difference still blocks Pages; pointcloud-normal visual expression still unverified; ordinary DT/Voronoi and formal bindings remain open. No v0.2.0 tag/npm/crates upload.",
-  "toolchain_warning": "Existing rustc1.98/MSVC Chinese import-library message warning during root full-feature build; not suppressed. Owner/showcase strict Clippy passed."
+  "toolchain_warning": "Existing rustc1.98/MSVC Chinese import-library message warning during root full-feature build; not suppressed. Owner/showcase strict Clippy passed.",
+  "pca_visual_followup": {
+    "status": "local_pca_visual_controls_camera_verified_public_ci_online_pending",
+    "entry": "showcase-pointcloud-normal",
+    "algorithm": "Existing checked PCA, five coplanar samples; no algorithm implementation changed",
+    "changes": [
+      "Two slope controls use original[-4,4] range and dimensionless m/m labels",
+      "Actual unit normal XYZ and explicit sign-undetermined contract",
+      "Authored initial direction avoids edge-on tilted preset; camera/metadata only, no model scaling",
+      "Split304-line guide module into guides and receipt formatters; original import remains"
+    ],
+    "validation": {
+      "independent_analytic_normal_and_unit_length": "passed, sign symmetric",
+      "presets": 2,
+      "parameter_changes_and_replay_seeds": [
+        42,
+        42,
+        7
+      ],
+      "actual_copied_js": 2,
+      "strict_browser_ts": 2,
+      "frontend_tests": 71,
+      "visual_review": "Original camera made tilted plane nearly edge-on; revised raw screenshots show plane and normal. This is not photorealistic surface rendering."
+    },
+    "source_limits": "PCA full cloud/noise/neighbourhood/orientation propagation not certified. Website and Rust capability not equivalent to formal npm bindings; no package release0.2.",
+    "runtime_hashes": {
+      "demos/pkg/rcmg_ffi_bg.wasm": "216212fc2119d8a992f6c0ab5372c1ac67d44ef50c12c0fffd632f7d253ba950",
+      "demos/showcase/rcmg_showcase.js": "22e66436c69b26e1d5bd5b5c21586733adeeb84f624cd28236a947798540b129",
+      "demos/showcase/rcmg_showcase_bg.wasm": "4165de3104c3eefacd2633a137a9c041796c08be17cc666845b2562f5ae6e816"
+    },
+    "registration": "Current source only; v0.1.0 registered packages unchanged. CI/Pages from exact public source still pending."
+  }
 }

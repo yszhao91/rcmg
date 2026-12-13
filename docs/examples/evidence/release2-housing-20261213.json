@@ -1,5 +1,5 @@
 {
-  "status": "local_housing_mesh_equivalence_verified_public_ci_online_pending",
+  "status": "local_oriented_mesh_repair_verified_ci_online_pending",
   "scope": "Actual CAD/Topo Boolean owner plus native and WASM consumer; f32 BRep, f64 approximate mass. No second JS Boolean kernel; no0.2 registry publishing.",
   "new_demo": {
     "entry": "showcase-boolean-housing",
@@ -189,5 +189,27 @@
       "robot_iteration_budget_browser": "1 iteration unresolved, restored200 converges; six JS/TS copies unchanged"
     },
     "limits": "Only bounded horizontal retessellation; not arbitrary rotated-surface equivalence or a general geometry engine. Ambiguous vertex/plane clusters and short/degenerate triangles reject; no hidden fallback. CI/online pending; no0.2 package or tag."
+  },
+  "local_oriented_mesh_repair": {
+    "status": "local_oriented_mesh_repair_verified_ci_online_pending",
+    "original_source": "b693fd5661b4d5812d338d6d7a81d823964d4d02",
+    "original_ci": 49080182772,
+    "failure": "Expanded six housing variants exposed nonhorizontal triangle row/cyclic-start permutations. Original complete Linux/WASM pair has same oriented triangle multiset.",
+    "repair": "Nonhorizontal surfaces compare oriented triangle multisets after complete-diameter vertex matching <= original requested f32 tolerance. Reversal, multiplicity changes or nonplanar diagonal replacement reject. Horizontal faces retain oriented boundary-chain and area validation. Point lookup uses bounded grid candidates, not all-pairs scan; ambiguity rejects. No BRep or geometry tolerance changed.",
+    "current_tests": {
+      "affected_catalog_presets": 6,
+      "affected_generated_inputs": 48,
+      "frozen_original_inputs_native_wasm": 2,
+      "complete_original_linux_wasm_pairs_replayed": 2,
+      "mesh_oracle_tests": 8
+    },
+    "unchanged_baseline": {
+      "source_private": "d34987531123e1b58c629571ba1423c3a7878b32",
+      "native_wasm_cases": 171,
+      "presets": 508,
+      "generated_inputs": 2691,
+      "scope": "Previous comparator snapshot. Current retest covers all changed housing paths; unchanged algorithms not rerun locally. Clean public CI must rerun full matrix."
+    },
+    "scope": "Test-only equivalence for bounded housing meshes, not a general triangulation algorithm or production exact certificate. Main discrete identities and geometry remain checked. CI/Pages still pending; no release0.2."
   }
 }

@@ -26,7 +26,7 @@
 | Rust 运行 | 184 | 1 | 0 | 0 | 6 |
 | WASM 编译 | 177 | 11 | 0 | 0 | 3 |
 | WASM 实际运行 | 177 | 11 | 0 | 0 | 3 |
-| 可视化交互 | 176 | 12 | 0 | 0 | 3 |
+| 可视化交互 | 177 | 11 | 0 | 0 | 3 |
 | 线上 | 145 | 44 | 0 | 1 | 1 |
 
 ## 共享构建与验收边界
@@ -118,7 +118,7 @@
 | `showcase-loop-subdivision` · 网格Loop细分 | `web_lab` | rcmg-mesh | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
 | `showcase-nurbs-surface` · 参数曲面与控制网 | `web_lab` | rcmg-surface | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
 | `showcase-simd-lanes` · SIMD数据与逐Lane计算 | `web_lab` | rcmg-simd | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
-| `showcase-pointcloud-normal` · 点云PCA法线 | `web_lab` | rcmg-algo | 通过 / 通过 / 通过 / 通过 / 未验 / 未验 |
+| `showcase-pointcloud-normal` · 点云PCA法线 | `web_lab` | rcmg-algo | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
 | `showcase-robot-forward` · 机器人DH运动学 | `web_lab` | rcmg-robot | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
 | `showcase-robot-position-ik` · 机器人位置逆运动学 | `web_lab` | rcmg-robot | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
 | `showcase-physics-body-data` · 物理规范数据、姿态与米制范围 | `web_lab` | rcmg-physics | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |

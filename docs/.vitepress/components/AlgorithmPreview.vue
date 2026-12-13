@@ -23,7 +23,7 @@ async function render() {
       canvas = document.createElement('canvas'); canvas.width = 720; canvas.height = 400;
       canvas.setAttribute('role', 'img'); canvas.setAttribute('aria-label', props.experiment.title);
       canvas.tabIndex = 0; host.value.append(canvas);
-      if (backend) view = backend.createThreeView(canvas, host.value, props.experiment.upAxis,props.experiment.entry?.view_frame,status=>{clipped.value=status.clipped;});
+      if (backend) view = backend.createThreeView(canvas, host.value, props.experiment.upAxis,props.experiment.entry?.view_frame,status=>{clipped.value=status.clipped;},props.experiment.entry?.view_direction);
     }
     if (spatial){view.update(props.experiment.id, props.value.input, props.value.output,props.value.frameRevision);view.surface(surfaceMode.value);}
     else props.experiment.draw(canvas, props.value.input, props.value.output,props.value.frameRevision);

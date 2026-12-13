@@ -4605,14 +4605,19 @@
           "scope": "S08有限原生/同源WASM；正式JS绑定、公开Pages和生产性能另验"
         },
         "visual_interaction": {
-          "status": "not_verified",
-          "evidence": [],
-          "scope": "S08 Owner迁移后待同源WASM/交互复验；不继承旧AI来源的完成标签。"
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-release2-demo-audit-20261213/normal-local.json"
+            }
+          ],
+          "scope": "原PCA五共面样本，两独立预设、真实坡度/原法线摘要、固定种子重放、实际复制JS2/严格TS2与人工图像审查通过。非全点云/噪声/朝向传播完备。"
         },
         "pages_online": {
           "status": "not_verified",
           "evidence": [],
-          "scope": "S08 Owner迁移后待同源WASM/交互复验；不继承旧AI来源的完成标签。"
+          "scope": "本轮局部视觉/控件通过，待固定公开源CI及真实线上同字节验收，不继承旧迁移标签。"
         }
       },
       "description": "修改平面坡度，蓝线显示原点集边界，绿线为checked PCA返回的法线；法线正负方向未定。 / Checked PCA normal from actual planar points; the normal sign is undetermined.",
@@ -4660,6 +4665,11 @@
           "id": "tilted",
           "preset": "Tilted"
         }
+      ],
+      "view_direction": [
+        -1,
+        1,
+        2
       ]
     },
     {

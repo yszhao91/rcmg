@@ -9,7 +9,7 @@ import {ViewHelper} from 'three/addons/helpers/ViewHelper.js';
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 import {spatialData,displayCoordinates} from './view_data.mjs';
 import {environment,resultMesh,studio} from './three_studio.mjs';
-export function createThreeView(canvas,host,upAxis='y',viewFrame,onFrame){
+export function createThreeView(canvas,host,upAxis='y',viewFrame,onFrame,initialDirection){
  const scene=new Scene(),perspective=new PerspectiveCamera(38,1,.01,1000),orthographic=new OrthographicCamera(-1,1,1,-1,.001,1000);
  if(upAxis==='z')perspective.up.set(0,0,1);
  let camera=perspective;
@@ -48,7 +48,7 @@ export function createThreeView(canvas,host,upAxis='y',viewFrame,onFrame){
    const h=Math.max(size.y/2,size.x/(2*aspect),.1)*1.4;
    Object.assign(camera,{left:-h*aspect,right:h*aspect,top:h,bottom:-h,zoom:1});camera.position.copy(center).add(new Vector3(0,0,radius*5));
   }else{
-   const direction=viewDirection(viewFrame?.orientation,upAxis);
+   const direction=viewDirection(initialDirection??viewFrame?.orientation,upAxis);
    camera.position.copy(center).addScaledVector(direction,perspectiveDistance(extent,direction,camera.up,camera.fov,aspect));
   }
   camera.near=Math.max(radius*.001,1e-5);camera.far=Math.max(radius*1000,100);camera.updateProjectionMatrix();

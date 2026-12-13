@@ -107,7 +107,7 @@
         "receipt": "../examples/evidence/release2-planar-20261213.json",
         "web_entries": 175,
         "complex_2d": "local_verified_online_pending",
-        "complex_3d": "local_mesh_equivalence_and_frozen_original_input_verified_public_ci_pending",
+        "complex_3d": "local_oriented_triangle_multiset_boundary_and_two_original_regressions_verified_public_ci_pending",
         "new_DT_Voronoi": "not_implemented",
         "current_catalog_entries": 191,
         "current_web_entries": 177,

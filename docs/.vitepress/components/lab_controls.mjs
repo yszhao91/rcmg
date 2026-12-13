@@ -32,6 +32,7 @@ export function conditionalParameter(experiment,key){
 }
 export function inputControls(experiment, input) {
   const lengthId=experiment.entry?.runtime?.case_id||experiment.id;
+  if(lengthId==='pointcloud-normal')return [number('slope_x','X坡度 m/m / Slope X',-4,4,.1),number('slope_y','Y坡度 m/m / Slope Y',-4,4,.1)];
   if(lengthId==='robot-position-ik')return robotControls();
   if(lengthId==='constraint-curve-length')return [number('initial_length_m','初始长度 m / Initial',.01,16,.01),number('target_length_m','目标长度 m / Target',.01,16,.01),{key:'fixed_source',label:'固定原曲线 / Fixed source',type:'checkbox'},select('method','求解方法 / Solver',['auto','lm','dogleg','gauss-newton','newton','gradient']),number('iterations','迭代预算 / Iterations',1,400,1)];
   const id = experiment.entry?.runtime?.case_id || experiment.id;

@@ -1,6 +1,12 @@
 // 仅Three.js预览取景：对归一化显示包围盒求透视距离，不改作者几何或尺寸。
 import {Vector3} from 'three';
 export function viewDirection(kind,upAxis){
+ if(Array.isArray(kind)){
+  if(kind.length!==3||kind.some(x=>!Number.isFinite(x)||Math.abs(x)>1e6)||!kind.some(x=>Math.abs(x)>=1e-6))throw new Error('Invalid authored view direction');
+  const direction=new Vector3(...kind).normalize(),up=upAxis==='z'?new Vector3(0,0,1):new Vector3(0,1,0);
+  if(direction.clone().cross(up).lengthSq()<=1e-12)throw new Error('Authored view direction is parallel to up');
+  return direction;
+ }
  return (kind==='top'?(upAxis==='z'?new Vector3(.001,0,1):new Vector3(0,1,.001)):
   kind==='front'?(upAxis==='z'?new Vector3(0,-1,0):new Vector3(0,0,1)):new Vector3(1,.8,1.4)).normalize();
 }
