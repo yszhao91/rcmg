@@ -55,7 +55,7 @@ pub const CAPABILITY_BOUNDARIES: &[CapabilityBoundary] = &[
     owns(Capability::SpatiotemporalAcceleration, "rcmg-spatial", "algorithmic::spatial::temporal"),
     owns(Capability::OutOfCoreHierarchy, "rcmg-spatial", "algorithmic::spatial::out_of_core"),
     owns(Capability::GeometryAlgorithms, "rcmg-algo", "algorithmic::generic"),
-    owns(Capability::ProximitySubdivision, "rcmg-algo", "algorithmic::proximity"),
+    owns(Capability::ProximitySubdivision, "rcmg-algo", "algorithmic::generic::delaunay2"),
     owns(Capability::NonlinearOptimization, "rcmg-optim", "numerics::optimization"),
     owns(Capability::LeastSquaresOptimization, "rcmg-optim", "numerics::optimization"),
     owns(Capability::ConstrainedOptimization, "rcmg-optim", "numerics::optimization"),

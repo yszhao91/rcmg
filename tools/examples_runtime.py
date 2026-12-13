@@ -6,11 +6,17 @@ def validate_runtime(data, root):
     """只检查已声明入口与原分派的一致性，不从文件数量推断算法完成度。"""
     source = (root / 'examples/showcase/src/cases/routing.rs').read_text(encoding='utf-8')
     dispatched = set(re.findall(r'^\s*"([a-z0-9-]+)"\s*=>', source, re.M))
+    # 读取同一SDK登记，不复制第二份ID表；结构后端ID不能冒充能力ID。
+    registry=(root/'src/architecture/capability/registry.rs').read_text(encoding='utf-8')
+    registered=set(re.findall(r'owns\(Capability::([A-Za-z0-9_]+)\s*,',registry))
+    if not registered:
+        raise ValueError('No SDK capability ownership registrations found')
     configured = set()
     ffi_configured = set()
     for entry in data['examples']:
         ids = entry.get('capability_ids', [])
-        if len(ids) != len(set(ids)) or not all(isinstance(id, str) and id for id in ids):
+        if (len(ids) != len(set(ids)) or not all(isinstance(id, str) and id for id in ids)
+                or not set(ids)<=registered):
             raise ValueError(f"Invalid capability links: {entry['id']}")
         runtime = entry.get('runtime')
         if not runtime:

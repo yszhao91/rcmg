@@ -1,0 +1,41 @@
+{
+  "status": "local_SDK_capability_repair_verified_public_CI_pending",
+  "source_base": "7c8c20bf4ed89b84ff4561977f4a4ac01c344140",
+  "failed_public_source": "989b1006034fe79c9481bc6df81b2bb1501da6b9",
+  "failed_pages_run": 49097098203,
+  "cause": "The demo capability_ids field used a structure backend ID instead of SDK Capability enum identity. First public Pages native preset check correctly rejected unknown capability.",
+  "repair": "Use registered ProximitySubdivision, preserve backend identity in its original structure catalog; repair SDK canonical_path to existing algorithmic::generic::delaunay2 facade. No duplicate facade or deleted checks.",
+  "local": {
+    "whole_catalog_native_presets_and_namespace_negative_tests": 2,
+    "SDK_owner_and_real_public_path_test": 1,
+    "early_Python_gate_tests": 3,
+    "strict_showcase_test_clippy": "passed"
+  },
+  "scope": "Same Delaunay kernel and formal WASM; this repair changes registration/metadata and tests. Four R2 packages remain open until exact committed public acceptance.0.2 is not released.",
+  "raw_files": [
+    {
+      "path": "delaunay-public-pages-failure.log",
+      "sha256": "f451f70c8d0255717bbad864fd4c46675dbb111779ee6f5c6e50d57ae8daaf28"
+    },
+    {
+      "path": "delaunay-capability-storage.json",
+      "sha256": "f71ecb8ec7f33274df0741f7acefd4d12d7d9756050eb6d77f2072d63e93b008"
+    },
+    {
+      "path": "delaunay-capability-presets.log",
+      "sha256": "fba5fa9813575151baf40a77db6b31457f30ea6d72fc829a07db7dc3b4bbb874"
+    },
+    {
+      "path": "delaunay-capability-python.log",
+      "sha256": "7d97f63ddbb68f41ffad95fdf812f504883f9ab9acf7640cee09302513b3fb3c"
+    },
+    {
+      "path": "delaunay-capability-owner.log",
+      "sha256": "21e5a9665710e4091fe2a913f90fa2df85393e5a459918a59d7c3dedd7ce343d"
+    },
+    {
+      "path": "delaunay-capability-clippy.log",
+      "sha256": "f2418b5d0ceb69b76823762f32d32bdc2c821f163240eb2fa3420cc1e1983236"
+    }
+  ]
+}

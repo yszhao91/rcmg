@@ -4,6 +4,15 @@ use rcmg_algo::structure_catalog::ALGORITHM_STRUCTURE_CATALOG;
 use rcmg_core::{LeafBackendMaturity, LeafStructureBackend, StructureDimensionality};
 #[test]
 fn ordinary_delaunay_is_one_bounded_experimental_owner() {
+    let boundary = rcmg::architecture::capability_boundary(
+        rcmg::architecture::Capability::ProximitySubdivision,
+    )
+    .unwrap();
+    assert_eq!(boundary.canonical_path, "algorithmic::generic::delaunay2");
+    let graph =
+        rcmg::algorithmic::generic::delaunay2::Delaunay2::from_points(&[], Default::default())
+            .unwrap();
+    let _: rcmg_algo::delaunay2::Delaunay2 = graph;
     let rows: Vec<_> = ALGORITHM_STRUCTURE_CATALOG
         .iter()
         .filter(|r| r.implementation_type == Some("rcmg_algo::delaunay2::Delaunay2"))

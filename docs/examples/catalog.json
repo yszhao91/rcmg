@@ -36433,7 +36433,7 @@
         }
       ],
       "capability_ids": [
-        "proximity.delaunay2_f64"
+        "ProximitySubdivision"
       ]
     }
   ],

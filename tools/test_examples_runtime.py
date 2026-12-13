@@ -25,6 +25,14 @@ class RuntimeBoundaryTest(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     validate_runtime(data, ROOT)
 
+    def test_structure_backend_id_is_not_an_sdk_capability_id(self):
+        data=copy.deepcopy(self.data)
+        entry=next(e for e in data['examples'] if e['id']=='web_delaunay_edit')
+        self.assertEqual(entry['capability_ids'],['ProximitySubdivision'])
+        entry['capability_ids']=['proximity.delaunay2_f64']
+        with self.assertRaisesRegex(ValueError,'Invalid capability links'):
+            validate_runtime(data,ROOT)
+
 
 if __name__ == '__main__':
     unittest.main()

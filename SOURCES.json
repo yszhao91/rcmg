@@ -1,7 +1,7 @@
 {
   "source_state": "committed",
-  "source_commit": "7c8c20bf4ed89b84ff4561977f4a4ac01c344140",
-  "base_commit": "7c8c20bf4ed89b84ff4561977f4a4ac01c344140",
+  "source_commit": "5845c3ff885829d620fa9d3f21d3cc59626bdf69",
+  "base_commit": "5845c3ff885829d620fa9d3f21d3cc59626bdf69",
   "recipe": {
     "inputs": [
       {
@@ -407,7 +407,7 @@
     "rcmg-topo",
     "rcmg-traits"
   ],
-  "files": 3547,
+  "files": 3548,
   "resources": [
     {
       "source": "rcmg/crates/rcmg-algo/examples/delaunay_backend_probe.rs",
@@ -1478,6 +1478,11 @@
       "source": "rcmg/examples/showcase/tests/geometric.rs",
       "kind": "file",
       "target": "rcmg/crates/rcmg-cad/src/constraints/types/constraint.rs"
+    },
+    {
+      "source": "rcmg/examples/showcase/tests/presets.rs",
+      "kind": "file",
+      "target": "rcmg/docs/examples/catalog.json"
     },
     {
       "source": "rcmg/examples/showcase/tests/presets.rs",
@@ -23747,8 +23752,8 @@
     {
       "source": "rcmg/docs/examples/catalog.json",
       "path": "docs/examples/catalog.json",
-      "source_sha256": "203378f61f7febfcb31603db25fad2cca00d6cd9641fdcf6999e7e13f00d87a9",
-      "sha256": "203378f61f7febfcb31603db25fad2cca00d6cd9641fdcf6999e7e13f00d87a9",
+      "source_sha256": "2bbc632a3075e6501c05c0b97d2add4e548461e5e0553e20d91555199626b9c5",
+      "sha256": "2bbc632a3075e6501c05c0b97d2add4e548461e5e0553e20d91555199626b9c5",
       "transformed": false
     },
     {
@@ -23973,6 +23978,13 @@
       "path": "docs/examples/evidence/release-performance-20261212.json",
       "source_sha256": "a0471810ab433979b4b9e149af562750c7037c6bab4af7ec3b92ee474f78955f",
       "sha256": "a0471810ab433979b4b9e149af562750c7037c6bab4af7ec3b92ee474f78955f",
+      "transformed": false
+    },
+    {
+      "source": "rcmg/docs/examples/evidence/release2-delaunay-capability-20261213.json",
+      "path": "docs/examples/evidence/release2-delaunay-capability-20261213.json",
+      "source_sha256": "bb010d7c6011badc85b9e039f3377e989ff0e349244878a2fd4a0a1cac74d5da",
+      "sha256": "bb010d7c6011badc85b9e039f3377e989ff0e349244878a2fd4a0a1cac74d5da",
       "transformed": false
     },
     {
@@ -24307,8 +24319,8 @@
     {
       "source": "rcmg/docs/releases/0.2.0.md",
       "path": "docs/releases/0.2.0.md",
-      "source_sha256": "bc894102ab0ae47814eadc743d25673826fab8d0d33ea26589a5f186244f08c8",
-      "sha256": "bc894102ab0ae47814eadc743d25673826fab8d0d33ea26589a5f186244f08c8",
+      "source_sha256": "1c15cf176b92f3a962abb2ae7016d5f9d2d3c0f778622a7e464e1251c329d17c",
+      "sha256": "1c15cf176b92f3a962abb2ae7016d5f9d2d3c0f778622a7e464e1251c329d17c",
       "transformed": false
     },
     {
@@ -25735,8 +25747,8 @@
     {
       "source": "rcmg/examples/showcase/tests/presets.rs",
       "path": "examples/showcase/tests/presets.rs",
-      "source_sha256": "2438ee4116e1a85bb800bc88c138cb04d9bc9761a68120670801a48ab1d6e6eb",
-      "sha256": "2438ee4116e1a85bb800bc88c138cb04d9bc9761a68120670801a48ab1d6e6eb",
+      "source_sha256": "f4550961774aa70c476dc5aac451376c2769e118e7034bb47f1035681767ac57",
+      "sha256": "f4550961774aa70c476dc5aac451376c2769e118e7034bb47f1035681767ac57",
       "transformed": false
     },
     {
@@ -25910,8 +25922,8 @@
     {
       "source": "rcmg/src/architecture/capability/registry.rs",
       "path": "src/architecture/capability/registry.rs",
-      "source_sha256": "6359d736c669453e2a3ac0a9478cfdf3fc65b69f26782a442906ac85c44c6a2b",
-      "sha256": "6359d736c669453e2a3ac0a9478cfdf3fc65b69f26782a442906ac85c44c6a2b",
+      "source_sha256": "bdf2b90e1f5bec7ad24946e2f5583dafba725da93212c11a99dd22898bcb27b3",
+      "sha256": "bdf2b90e1f5bec7ad24946e2f5583dafba725da93212c11a99dd22898bcb27b3",
       "transformed": false
     },
     {
@@ -26295,8 +26307,8 @@
     {
       "source": "rcmg/tests/delaunay_owner_catalog.rs",
       "path": "tests/delaunay_owner_catalog.rs",
-      "source_sha256": "d81522f2f0d046f6bf52545e3b3b89d5a407bd3116978ff2636d1367393a1e5b",
-      "sha256": "d81522f2f0d046f6bf52545e3b3b89d5a407bd3116978ff2636d1367393a1e5b",
+      "source_sha256": "1cfc04be358b0d51da9bd4e5a5134b366dbebd7a1ea0c1ca7c53ecfa63f4940f",
+      "sha256": "1cfc04be358b0d51da9bd4e5a5134b366dbebd7a1ea0c1ca7c53ecfa63f4940f",
       "transformed": false
     },
     {
@@ -26351,8 +26363,8 @@
     {
       "source": "rcmg/tools/examples_runtime.py",
       "path": "tools/examples_runtime.py",
-      "source_sha256": "886123ae447b99561ae2c9ddf9ae27379d197a3a689da4d323dec25f55153a9c",
-      "sha256": "886123ae447b99561ae2c9ddf9ae27379d197a3a689da4d323dec25f55153a9c",
+      "source_sha256": "55ed9a0d63d94b2a3aa224de65915d846b8361839e752f6601579c9de323158c",
+      "sha256": "55ed9a0d63d94b2a3aa224de65915d846b8361839e752f6601579c9de323158c",
       "transformed": false
     },
     {
@@ -26372,8 +26384,8 @@
     {
       "source": "rcmg/tools/test_examples_runtime.py",
       "path": "tools/test_examples_runtime.py",
-      "source_sha256": "53fd21f18a2cfdb1bf69cf0668a72ac9c4fc2612fb0a8e2039352e8f41a546b7",
-      "sha256": "53fd21f18a2cfdb1bf69cf0668a72ac9c4fc2612fb0a8e2039352e8f41a546b7",
+      "source_sha256": "b86d0e1f2fc04855d3e14d33945773ab03955159d15b77144a9105897b2aa684",
+      "sha256": "b86d0e1f2fc04855d3e14d33945773ab03955159d15b77144a9105897b2aa684",
       "transformed": false
     },
     {
