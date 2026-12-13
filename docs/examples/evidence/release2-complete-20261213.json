@@ -1,0 +1,184 @@
+{
+  "status": "release_0_2_complete_with_explicit_known_limits",
+  "version": "0.2.0",
+  "fixed_work_packages": {
+    "total": 6,
+    "bounded_complete": 6,
+    "remaining_in_release_scope": 0
+  },
+  "GitHub": {
+    "status": "published_verified",
+    "tag": "v0.2.0",
+    "tag_object": "1e2534091b238bd21a16dbeeffb5d607245dd2f8",
+    "public_source": "8efece52510914ffcb06f6dd0bec1a244aa28325",
+    "private_source": "6a43b00695f2cfd78a71d3365f8150bfb5ca3f5f",
+    "release_id": 480517980,
+    "url": "https://github.com/yszhao91/rcmg/releases/tag/v0.2.0",
+    "latest_verified": true,
+    "draft": false,
+    "prerelease": false,
+    "assets": [
+      {
+        "name": "rcmg-0.2.0-release-manifest.json",
+        "id": 875052518,
+        "bytes": 12455,
+        "digest": "sha256:5fa58740d4d6e4e9170aa85a7ce5cd5dd8206c1de2ea32a6ffbcda9529b514f2"
+      },
+      {
+        "name": "rcmg-0.2.0.crate",
+        "id": 875052523,
+        "bytes": 899516,
+        "digest": "sha256:0b21a757a9ab92df97f49dfd8ddc09a2595b2a6aff9ee07b23e020b87145cfe1"
+      },
+      {
+        "name": "SHA256SUMS",
+        "id": 875052522,
+        "bytes": 271,
+        "digest": "sha256:9ead24f70a84aaa2199b479c0613e964d495da27d4febbf8403c2dbb6b21c308"
+      },
+      {
+        "name": "xort-rcmg-0.2.0.tgz",
+        "id": 875052515,
+        "bytes": 904866,
+        "digest": "sha256:7fa586f65319b13540a74b5149032a0eb9006f68667e6cafcc5feb374c5f4afe"
+      }
+    ],
+    "CI": [
+      {
+        "id": 49122495093,
+        "conclusion": "success"
+      },
+      {
+        "id": 49122495058,
+        "conclusion": "success"
+      },
+      {
+        "id": 49122495064,
+        "conclusion": "success"
+      }
+    ]
+  },
+  "registry_evidence": "release2-registration-20261213.json",
+  "source_and_host_evidence": "release2-final-validation-20261213.json",
+  "performance_evidence": "release2-tails-20261213.json",
+  "final_CI_runtime": {
+    "run": 49122495093,
+    "artifact": 16679896746,
+    "all_inputs_hash_checked": true,
+    "all8_generated_JS_WASM_type_files_equal_actual_registered_SDK": true
+  },
+  "final_Pages": {
+    "status": "passed",
+    "public_source": "8efece52510914ffcb06f6dd0bec1a244aa28325",
+    "CI": 49122495064,
+    "artifact": 16680315988,
+    "archive_digest": "sha256:d6db838738cf4853bbd67f893434c4fd91fae736f7fdb9c8f37669d5c1533464",
+    "records": [
+      {
+        "path": "demos/pkg/rcmg_ffi.d.ts",
+        "bytes": 36598,
+        "sha256": "bbef1f26f0bd76713f0400b2a3ff487cb9aa08c8f477b4e603d55ec36e212eaa",
+        "online_matches": true
+      },
+      {
+        "path": "demos/pkg/rcmg_ffi.js",
+        "bytes": 70179,
+        "sha256": "56ae144ed8f3b524b4d8fe594073efdf4e24e7a83b39912004b7260fc2d1e3ec",
+        "online_matches": true
+      },
+      {
+        "path": "demos/pkg/rcmg_ffi_bg.wasm",
+        "bytes": 1024735,
+        "sha256": "6a5a2a0ad59b2bbf81363cc45253f35026aec6b873a780d0b2cb814aca2f4ae7",
+        "online_matches": true
+      },
+      {
+        "path": "demos/showcase/rcmg_showcase_bg.wasm",
+        "bytes": 10348865,
+        "sha256": "2d4463b330742f6377fb7a0934aa2be30e7ebf4f1e6a42f7c9f9c1dbdbfc53c8",
+        "online_matches": true
+      },
+      {
+        "path": "demos/showcase/rcmg_showcase.js",
+        "bytes": 8231,
+        "sha256": "22e66436c69b26e1d5bd5b5c21586733adeeb84f624cd28236a947798540b129",
+        "online_matches": true
+      },
+      {
+        "path": "releases/0.2.0.html",
+        "bytes": 89796,
+        "sha256": "886875e976f72fd772250ece73d9c466080a106ea17d3b94358ba89b9c8b14db",
+        "online_matches": true
+      },
+      {
+        "path": "releases/0.2.0-performance.html",
+        "bytes": 87628,
+        "sha256": "2ebd326312a9c079ef732079a97e62d19d82c11ee480dd3b18a3857d45f4035b",
+        "online_matches": true
+      },
+      {
+        "path": "index.html",
+        "bytes": 119777,
+        "sha256": "6c9712b79e2476376ecb69d88a16d745271a5d5bbcd334c814613b4c5f04a057",
+        "online_matches": true
+      },
+      {
+        "path": "examples.html",
+        "bytes": 194922,
+        "sha256": "4e02091e376282e23a282bd1112edee170289f72a3d24ecfc9cd5882170e2881",
+        "online_matches": true
+      },
+      {
+        "path": "guide.html",
+        "bytes": 160453,
+        "sha256": "9f1a2c85572aaeb55b44b9c35719548628112e03a9df9f14fbafab3a9b5bac2d",
+        "online_matches": true
+      },
+      {
+        "path": "build.json",
+        "bytes": 1978365,
+        "sha256": "63f7ae59d66e46aad53d0e5897aca53e42b4f3792298bfd5635b098e0a123aa5",
+        "online_matches": true
+      },
+      {
+        "path": "docs/examples/catalog.json",
+        "bytes": 1358564,
+        "sha256": "b22ead64cc90aa84a4f68fdef2cbd3af197610ea30e31d0f4a86f12c50e251dc",
+        "online_matches": true
+      }
+    ],
+    "old_prototype_absent": true,
+    "actual_guide_and_release_and_performance_pages_present": true,
+    "transport_retries": [],
+    "scope": "Same final CI bytes served online. Real Chrome route/mobile behavior additionally verified by final-doc-browser.mjs."
+  },
+  "final_actual_Chrome": {
+    "status": "passed",
+    "public_source": "8efece52510914ffcb06f6dd0bec1a244aa28325",
+    "records": [
+      {
+        "path": "guide.html",
+        "status": "passed"
+      },
+      {
+        "path": "releases/0.2.0.html",
+        "status": "passed"
+      },
+      {
+        "path": "releases/0.2.0-performance.html",
+        "status": "passed"
+      }
+    ],
+    "errors": [],
+    "mobile390_no_document_overflow": true
+  },
+  "scope_limits": {
+    "not_all_library_completed": true,
+    "audit_109": "39 implementation-present,40partial,30notlocated; not coverage percentages or globally mature algorithms",
+    "performance": "7groupsP99 above25% target, worst38.5%; not all performance targets met",
+    "BRep": "3D authorf32; finite supported BRep operations, not arbitrary-surface industrial certification",
+    "JS": "10functions11classes5enums, not universal Rust bindings"
+  },
+  "source_boundary": "Immutable public v0.2.0 targets8efece5/private6a43b006. Post-release state/evidence updates do not retag, rebuild or republish that version.",
+  "next": "Stop Release2 feature work. Remaining general algorithm/performance gaps stay in the unique audit queue; no unsolicited Release3 expansion."
+}

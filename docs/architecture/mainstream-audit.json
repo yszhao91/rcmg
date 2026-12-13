@@ -4,19 +4,19 @@
   "scope": "主流能力合同反向审查，不是每一公开函数等价性或全行业穷尽证明",
   "implementation_phase": "审计/11组合同基线保留；G09/G10按本文件后续有限实现和验收更新，不把实现存在当生产/性能成熟。",
   "execution_policy": {
-    "current": "RCMG0.2算法/独立示例/宿主与双注册安装已有限验收。Cargo28新包+DXF0.1、npm0.2 latest及真实注册JS/TS/Vite/Worker通过；GitHub版本封存另核，P95/P99目标未全达。",
+    "current": "RCMG0.2.0已正式有限交付：六项固定工作包关闭，GitHub标签/正式Release/latest/四附件核验，Cargo28新包+DXF0.1与npm0.2latest实际注册安装/JS/TS/Vite/Worker通过，最终三CI与线上页面验收。全库及性能未达项不随版本关闭。",
     "delivery": "每节点分别记录Owner、规范数据、真实消费者、独立oracle、native/WASM、复杂输入/预设/随机种子、复制代码及性能；Git/CI/Pages/注册包分开签收",
     "p0": "产品非预期错误优先；相关P0优先修复，不把无关P0全量清理作为高收益功能的前置",
     "reuse": "优先直接吸收成熟开源实现：固定源码/版本，保规范原类型与唯一Owner，来源许可、退化域、性能差分和同源demo同节点验证。",
-    "next_node": "Seal GitHub v0.2.0 tag/Release from accepted code plus documentation-only closure. No new algorithm scope.",
+    "next_node": "Release2 closed. Preserve explicit performance/general algorithm gaps in this same queue; do not automatically expand Release3.",
     "release_0_2": {
       "version": "0.2.0",
-      "status": "in_progress",
+      "status": "bounded_complete_with_known_limits",
       "scope_document": "../releases/0.2.0.md",
       "base_release": "0.1.0",
       "base_public_commit": "2b3b8d5ba939803cd3ae93b0b63a6a4ab182ff6b",
       "counting": "Six work packages, not six algorithms or a maturity percentage",
-      "execution": "Single primary agent. Five bounded packages accepted; R2-06 code/demos/hosts/performance measurement and actual Cargo/npm registries verified, awaiting GitHub tag/Release sealing. Remaining P95/P99 targets explicit; not all-library maturity.",
+      "execution": "Single primary agent. All six fixed Release2 packages bounded-complete; zero remaining release-scope packages. This is not whole-library production completion or all performance targets met.",
       "packages": [
         {
           "id": "R2-01",
@@ -32,7 +32,7 @@
           ],
           "goal": "Baseline, contracts, candidate inventory, binding boundary and measured budgets",
           "completion_depends_on": [],
-          "status": "completed",
+          "status": "bounded_complete",
           "evidence": "../examples/evidence/release2-delaunay-pilot-20261213.json",
           "completion_scope": "Design/data/FFI permission and finite backend baseline only, not algorithm implementation or release completion"
         },
@@ -47,7 +47,7 @@
           "completion_depends_on": [
             "R2-01"
           ],
-          "status": "completed",
+          "status": "bounded_complete",
           "evidence": "../examples/evidence/release2-planar-ffi-20261213.json",
           "completion_scope": "Existing G09/G10/T01 preservation and bounded consolidation:32 polygon integration,8 CDT,9 curve-offset, complex controls/provenance and native/WASM regression. Not arbitrary-precision CAD, all offset variants or full release acceptance."
         },
@@ -61,7 +61,7 @@
             "R2-01",
             "R2-02"
           ],
-          "status": "completed",
+          "status": "bounded_complete",
           "evidence": "../examples/evidence/release2-delaunay-publication-20261213.json",
           "completion_scope": "Single Algo Owner, original IDs/cohorts, dimension/adjacency/queries/atomic edits, observable high-star rebuild, formal WASM/Worker, six independent scenarios and exact public CI/Pages verified. Tail overhead and real Xor consumer remain R2-06, no global performance/maturity claim."
         },
@@ -75,7 +75,7 @@
             "R2-02",
             "R2-03"
           ],
-          "status": "completed",
+          "status": "bounded_complete",
           "completion_scope": "R2-04 bounded closed: same-DT dual, bounded interval constructions, original-source halfplane/concave-holed clipping, native/WASM/Worker and public focused interactive pages. Not weighted/3D diagrams, exact algebraic coordinates, all input/hardware performance or full release.",
           "evidence": "../examples/evidence/release2-voronoi-publication-20261213.json"
         },
@@ -111,11 +111,12 @@
           "completion_depends_on": [
             "R2-05"
           ],
-          "status": "ready_for_tag",
+          "status": "bounded_complete",
           "host_evidence": "../examples/evidence/release2-host-20261213.json",
-          "remaining": "GitHub tag/Release and final delivery metadata only; registries and actual consumers passed.",
+          "remaining": "None within fixed Release2 delivery scope; known P95/P99 and broad algorithm limits remain explicit.",
           "performance_evidence": "../examples/evidence/release2-tails-20261213.json",
-          "registry_evidence": "../examples/evidence/release2-registration-20261213.json"
+          "registry_evidence": "../examples/evidence/release2-registration-20261213.json",
+          "evidence": "../examples/evidence/release2-complete-20261213.json"
         }
       ],
       "demo_baseline": {
@@ -144,10 +145,12 @@
         "known_tail_limit": "7 groups P99 >25%, worst38.5%; exact full records retained, not hidden by P50 or described as all-performance passed."
       },
       "channels": {
-        "Cargo": "28new0.2 versions + audited DXF0.1 verified",
-        "npm": "@xort/rcmg0.2.0 latest, actual159files/JS/TS/Vite/Worker passed",
-        "GitHub": "Tag/Release pending separate verification"
-      }
+        "Cargo": "28new0.2 + audited DXF0.1;29actualarchives/native47tests/full+fft/WASM verified",
+        "npm": "@xort/rcmg0.2.0 latest;159files/actualregistryJS/strictTS/Vite/Worker verified",
+        "GitHub": "v0.2.0, Release480517980, latest/non-draft/non-prerelease/fourassets verified",
+        "Pages": "Final8efece5 CI artifact12key files identical online; guide/release/performance Chrome+390px passed"
+      },
+      "release_evidence": "../examples/evidence/release2-complete-20261213.json"
     }
   },
   "source_snapshot": "原108项审计基线为Xor97a8506；G09/G10按后续真实源码/节点原件更新，不反写历史基线计数。",

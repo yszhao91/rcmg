@@ -1,7 +1,7 @@
 {
   "source_state": "committed",
-  "source_commit": "6a43b00695f2cfd78a71d3365f8150bfb5ca3f5f",
-  "base_commit": "6a43b00695f2cfd78a71d3365f8150bfb5ca3f5f",
+  "source_commit": "64e923599c9c74c1b107519773efff51077790fe",
+  "base_commit": "64e923599c9c74c1b107519773efff51077790fe",
   "recipe": {
     "inputs": [
       {
@@ -432,7 +432,7 @@
     "rcmg-topo",
     "rcmg-traits"
   ],
-  "files": 3606,
+  "files": 3607,
   "resources": [
     {
       "source": "rcmg/crates/rcmg-algo/examples/delaunay_backend/tails.rs",
@@ -24078,15 +24078,15 @@
     {
       "source": "rcmg/docs/architecture/mainstream-audit.json",
       "path": "docs/architecture/mainstream-audit.json",
-      "source_sha256": "ee41e3a5d1ff34a9d00e0cc11576286f9edba687e3ba3a0e554ca94491eb176d",
-      "sha256": "ee41e3a5d1ff34a9d00e0cc11576286f9edba687e3ba3a0e554ca94491eb176d",
+      "source_sha256": "916a6961d84e50d2c9eb19b7f5a3bd9d2a351f5caf84a5ea6017bf0bd520eec2",
+      "sha256": "916a6961d84e50d2c9eb19b7f5a3bd9d2a351f5caf84a5ea6017bf0bd520eec2",
       "transformed": false
     },
     {
       "source": "rcmg/docs/architecture/mainstream-audit.md",
       "path": "docs/architecture/mainstream-audit.md",
-      "source_sha256": "68e7fe3fbfb643db8755fd0d98c809a5975efa3a6a36a2b377e8b9922efc9533",
-      "sha256": "68e7fe3fbfb643db8755fd0d98c809a5975efa3a6a36a2b377e8b9922efc9533",
+      "source_sha256": "d38e461f21c2e3d125449640df09c852748da15896976bae69f39171e37bfc52",
+      "sha256": "d38e461f21c2e3d125449640df09c852748da15896976bae69f39171e37bfc52",
       "transformed": false
     },
     {
@@ -24346,6 +24346,13 @@
       "path": "docs/examples/evidence/release-performance-20261212.json",
       "source_sha256": "a0471810ab433979b4b9e149af562750c7037c6bab4af7ec3b92ee474f78955f",
       "sha256": "a0471810ab433979b4b9e149af562750c7037c6bab4af7ec3b92ee474f78955f",
+      "transformed": false
+    },
+    {
+      "source": "rcmg/docs/examples/evidence/release2-complete-20261213.json",
+      "path": "docs/examples/evidence/release2-complete-20261213.json",
+      "source_sha256": "be64c1a4d08a88010e73e8ab37802a9c4d9f702733ad6499596cd5bc888cda2b",
+      "sha256": "be64c1a4d08a88010e73e8ab37802a9c4d9f702733ad6499596cd5bc888cda2b",
       "transformed": false
     },
     {
