@@ -1,0 +1,990 @@
+{
+  "status": "local_installed_expanded_SDK_verified_public_recipe_pending",
+  "runtime_private_source": "614496f7dd2ff5369ba32519f5288dc7eb86408e",
+  "runtime_public_source": "d82473b47a53c3009a25bbb66658146f24c60553",
+  "CI_raw_inputs": {
+    "run": 49106319322,
+    "artifact": 16672872271,
+    "compiler": "Rust1.94.0",
+    "all_manifest_artifact_hashes_checked": true
+  },
+  "npm_candidate": {
+    "name": "@xort/rcmg",
+    "version": "0.2.0",
+    "tarball_sha256": "e96d0ff6672c70923a38ca9d782d0159345ed189dc9c96bb1211fbe16e309abe",
+    "tarball_bytes": 903799,
+    "files": 156,
+    "private": true,
+    "publication_ready": false
+  },
+  "surface": {
+    "owner": "rcmg-ffi/wasm-api.json",
+    "functions": 10,
+    "classes": 11,
+    "enums": 5,
+    "runtime_exports": 26,
+    "note": "export categories, not algorithm counts"
+  },
+  "consumers": {
+    "Node_ESM_CJS_Web_installed": true,
+    "ESM_CJS_share_same_WASM_and_class_identities": true,
+    "strict_ES2022_NodeNext_Bundler_and_emitted_runtime": true,
+    "TypeScript": "5.9.3",
+    "Node": "v26.5.0",
+    "Vite": "5.4.21",
+    "Chrome": "159.0.8154.58",
+    "browser_cases": [
+      "vite-root-desktop",
+      "vite-nested-desktop",
+      "vite-nested-mobile-390"
+    ],
+    "main_thread_and_independent_Worker": true,
+    "root_nested_base_and_mobile390": true,
+    "README_new_TS_fence_compiled_and_executed": true,
+    "generated_JS_WASM_declarations_preserved": true,
+    "type_entry_adds_standard_Disposable_lib": true
+  },
+  "recipe_checks": {
+    "all_recipe_unit_tests": 103,
+    "final_export_and_profile_tests": 33,
+    "note": "33 overlaps 25 export and 8 API/package tests already in the103; do not sum all groups"
+  },
+  "scope": "New candidate recipe/FFI surface and finite real installed consumers only. Public source/CI for this recipe, Xor integration, tails, registry and tag still pending. R2-05 remains open until public recipe acceptance.",
+  "first_failure": "Initial full Python discover invocation omitted existing scripts import path; module import failed before fixture. Qualified invocation preserved and passed; no product kernel failure.",
+  "candidate_recipe_files": [
+    {
+      "path": "scripts/oss_release/npm_api.py",
+      "sha256": "f4f24c14a26c1409882e7e0661b1a12001f7147304223b836ccf8509634f52b3"
+    },
+    {
+      "path": "scripts/oss_release/npm_package.py",
+      "sha256": "c2dc2111749fe39fa7a5f9c711d34996ebb67e227f4710f2f0d507ac2ff69bc6"
+    },
+    {
+      "path": "scripts/oss_release/npm_templates/browser.mts",
+      "sha256": "7f68fef688191701ea4ce3171cb91189018ca6c6d8b16cea4f7eec9c0dcb6873"
+    },
+    {
+      "path": "scripts/oss_release/npm_templates/browser_consumer.check.mjs",
+      "sha256": "b1f1efc6c37770cadc7a46d9f7e2be0cb9fdfa2e6ebc9c670b13a0ab4d443c14"
+    },
+    {
+      "path": "scripts/oss_release/npm_templates/browser_consumer.html",
+      "sha256": "ad4344af29f053c3bb72bb0a2aa2b87240c401f814ced71cf224e8fb3075e9a5"
+    },
+    {
+      "path": "scripts/oss_release/npm_templates/browser_consumer.mjs",
+      "sha256": "e2104464da7cd27f92998ea481e28a87b2f63a4fe694614250dc118d5f001f6c"
+    },
+    {
+      "path": "scripts/oss_release/npm_templates/browser_worker.mjs",
+      "sha256": "e937a6bd13bce967a68a8a8b3999b0cd024b045d44085b1205165f66e9daab01"
+    },
+    {
+      "path": "scripts/oss_release/npm_templates/consumer.cts",
+      "sha256": "0045a22f388dbf0b2ee03a3f5809b142a8de0c929afc55a6f80e11a5c18db558"
+    },
+    {
+      "path": "scripts/oss_release/npm_templates/consumer.mjs",
+      "sha256": "8dfad1dca25c8973777075aafe6f2580d1ea750b6ef4423f4cc568799b9410ac"
+    },
+    {
+      "path": "scripts/oss_release/npm_templates/consumer.mts",
+      "sha256": "87ddf1baa82302c3493b6b8a67f51d654b6552f237e75b2b7952160b65c52b19"
+    },
+    {
+      "path": "scripts/oss_release/npm_templates/README.md",
+      "sha256": "174405b3e7dfcf6a8b586bd37b14085a4ec3ea20d1739b97c56723729ee2fe91"
+    },
+    {
+      "path": "scripts/oss_release/npm_templates/README.release2.md",
+      "sha256": "db3bb0b3f45044f7f299188f23b0a85ed3b1b75250e6bebfb306e007289f03f3"
+    },
+    {
+      "path": "scripts/oss_release/npm_templates/release2_checks.mjs",
+      "sha256": "c5c7212e974cd6ec21ca35786094d21c17f936889d4b3f3237365c2ea5c4f9d6"
+    },
+    {
+      "path": "scripts/oss_release/npm_templates/release2_types.txt",
+      "sha256": "eda5203645b73a1dbac2c3572fdae35172f7ee00e9f1862e74d7efd0070ee921"
+    },
+    {
+      "path": "scripts/oss_release/npm_templates/verify_package.py",
+      "sha256": "4496279155d6663be6d3dbafdd3d2117bf428699c881c2899146fe5cbd87981e"
+    },
+    {
+      "path": "scripts/oss_release/npm_workflow.py",
+      "sha256": "a96982b5c489e569d453395a461875933869e39eb2f4399b8dad9b5a3cbd1bb1"
+    }
+  ],
+  "raw_files": [
+    {
+      "path": "npm-expanded-consumer-first/javascript-consumer.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "npm-expanded-consumer-first/javascript-consumer.stdout.log",
+      "sha256": "0c74875038d27575b6d29b6777da9029d6d22a922498497a99da97a6dbf01aef"
+    },
+    {
+      "path": "npm-expanded-consumer-first/node-version.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "npm-expanded-consumer-first/node-version.stdout.log",
+      "sha256": "70d4ab241afc5dfdc2bdbd7969d78a32b02eefb736735861133c71c313cdb189"
+    },
+    {
+      "path": "npm-expanded-consumer-first/npm-consumer-report.json",
+      "sha256": "e545cbbf6edd24ef39ede72829d08925e98a599a1b829a32b232ee9743a9f2c5"
+    },
+    {
+      "path": "npm-expanded-consumer-first/npm-install-offline.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "npm-expanded-consumer-first/npm-install-offline.stdout.log",
+      "sha256": "f2a59920b7bb73f83ad4f8b1d8a245309cae6f3b4fcf1650759b421d16c7b6f6"
+    },
+    {
+      "path": "npm-expanded-consumer-first/npm-pack.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "npm-expanded-consumer-first/npm-pack.stdout.log",
+      "sha256": "6f0dcdb7266053e5c1866507b42bc9d75c84f2711ad45bc76dc1530f542a7998"
+    },
+    {
+      "path": "npm-expanded-consumer-first/npm-version.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "npm-expanded-consumer-first/npm-version.stdout.log",
+      "sha256": "bb4f1b238b67d8e7ccebe7bf50ff6793e73a86e9455cfd1026a9182f119bae48"
+    },
+    {
+      "path": "npm-expanded-consumer-first/typescript-browser.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "npm-expanded-consumer-first/typescript-browser.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "npm-expanded-consumer-first/typescript-cjs-runtime.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "npm-expanded-consumer-first/typescript-cjs-runtime.stdout.log",
+      "sha256": "fc6392668e0793459404ac226816c56d31505955105a413c0c442cd057f76b6d"
+    },
+    {
+      "path": "npm-expanded-consumer-first/typescript-esm-runtime.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "npm-expanded-consumer-first/typescript-esm-runtime.stdout.log",
+      "sha256": "3b2d8ec1025ae4339557496462e1c457b0a0c315bca4a1c6213e3c5c62a55af6"
+    },
+    {
+      "path": "npm-expanded-consumer-first/typescript-node.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "npm-expanded-consumer-first/typescript-node.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "npm-expanded-consumer-first/typescript-version.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "npm-expanded-consumer-first/typescript-version.stdout.log",
+      "sha256": "150530a709f8e85071ae8b5e388c2c167381270598bb295467c83598d3fe6a3c"
+    },
+    {
+      "path": "npm-expanded-consumer-first/xort-rcmg-0.2.0.tgz",
+      "sha256": "e96d0ff6672c70923a38ca9d782d0159345ed189dc9c96bb1211fbe16e309abe"
+    },
+    {
+      "path": "npm-expanded-vite-worker/npm-browser-report.json",
+      "sha256": "8039efa1e7903e5fdde0576491ce07a1cacf58940981d6fb433800afc5d95991"
+    },
+    {
+      "path": "npm-expanded-vite-worker/npm-install-offline.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "npm-expanded-vite-worker/npm-install-offline.stdout.log",
+      "sha256": "a941066d38162d18c88ea4b096d8cf11d19b0d46b973f6d916e2f9b8794e1f36"
+    },
+    {
+      "path": "npm-expanded-vite-worker/vite-nested-desktop-edited.png",
+      "sha256": "1054a08c8407bbfb4002dd2253574db1f8f8cc2dcecf4f2cf2c820411f78d781"
+    },
+    {
+      "path": "npm-expanded-vite-worker/vite-nested-desktop-initial.png",
+      "sha256": "b33e6a628d59f8fc675b20ae549deda3aaf717ec586bbcd938167c0d45382d86"
+    },
+    {
+      "path": "npm-expanded-vite-worker/vite-nested-desktop-page.png",
+      "sha256": "f04696e84d09fbe1a504fd17221a6c74d3fcfaa119e92fe36e6c87318222ad2a"
+    },
+    {
+      "path": "npm-expanded-vite-worker/vite-nested-desktop-rejected.png",
+      "sha256": "c14600b34b81314c697c3afed49de86f0a9fb2dec40774441860f79fa9276c8e"
+    },
+    {
+      "path": "npm-expanded-vite-worker/vite-nested-mobile-390-edited.png",
+      "sha256": "41aec6465736b9dccba1bb74a810de51eb902344496ea50996f0f185101b7d99"
+    },
+    {
+      "path": "npm-expanded-vite-worker/vite-nested-mobile-390-initial.png",
+      "sha256": "d603f805f4221f1cda37c2365202c298a039fdfab6110ffb349457e8e5da6bc3"
+    },
+    {
+      "path": "npm-expanded-vite-worker/vite-nested-mobile-390-page.png",
+      "sha256": "b275f528f96449feefd00d56766531351203fe31c76f848062807c2563cc5561"
+    },
+    {
+      "path": "npm-expanded-vite-worker/vite-nested-mobile-390-rejected.png",
+      "sha256": "cca4ae51b0c1aa1c77fa7972e8ac175de47d3fed415ffded7f3019db2e7e58f4"
+    },
+    {
+      "path": "npm-expanded-vite-worker/vite-root-desktop-edited.png",
+      "sha256": "1054a08c8407bbfb4002dd2253574db1f8f8cc2dcecf4f2cf2c820411f78d781"
+    },
+    {
+      "path": "npm-expanded-vite-worker/vite-root-desktop-initial.png",
+      "sha256": "b33e6a628d59f8fc675b20ae549deda3aaf717ec586bbcd938167c0d45382d86"
+    },
+    {
+      "path": "npm-expanded-vite-worker/vite-root-desktop-page.png",
+      "sha256": "f04696e84d09fbe1a504fd17221a6c74d3fcfaa119e92fe36e6c87318222ad2a"
+    },
+    {
+      "path": "npm-expanded-vite-worker/vite-root-desktop-rejected.png",
+      "sha256": "c14600b34b81314c697c3afed49de86f0a9fb2dec40774441860f79fa9276c8e"
+    },
+    {
+      "path": "offset-ci-npm-inputs/Cargo.lock",
+      "sha256": "ecdc56f0c92ef9a6f24ae65765bf1626a12869bc55413b269223af80c2f9d74c"
+    },
+    {
+      "path": "offset-ci-npm-inputs/LICENSE-APACHE",
+      "sha256": "a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9"
+    },
+    {
+      "path": "offset-ci-npm-inputs/LICENSE-MIT",
+      "sha256": "e415c0a66f62d6940fbfe8b539bcb9504fae8955fe6861c963bf2577a80e72b3"
+    },
+    {
+      "path": "offset-ci-npm-inputs/npm-preparation.json",
+      "sha256": "da86d70c592ab6c24951e44ec840f7c9e7868598e2c3c8af39b5abe46655dba0"
+    },
+    {
+      "path": "offset-ci-npm-inputs/site.json",
+      "sha256": "9573e8954a4725986ec004c62153071b6e3b61f0f4e35b7c4e5e3f4c60bb8ebd"
+    },
+    {
+      "path": "offset-ci-npm-inputs/SOURCES.json",
+      "sha256": "e1796a25753a3a21bcf8c8fd21479f8d45768786d9fcb5fc278540f46a6929c7"
+    },
+    {
+      "path": "offset-ci-npm-inputs/npm-prepare-logs/bindings.log",
+      "sha256": "dbf95508e5401bfebe38a078cf0733626a98508220fe9ac04c4dc2341994f5ea"
+    },
+    {
+      "path": "offset-ci-npm-inputs/npm-prepare-logs/check-demo.log",
+      "sha256": "041b6066e4b5e95535579ae0e955154392d092c0f92baac16a8883ee9e8ffe9b"
+    },
+    {
+      "path": "offset-ci-npm-inputs/npm-prepare-logs/check-labs.log",
+      "sha256": "68aa2f345c9dbfd4c4b7cdd92afdc3f8986458be1b66760ecd231d1cec796eb9"
+    },
+    {
+      "path": "offset-ci-npm-inputs/npm-prepare-logs/check-node.log",
+      "sha256": "718fa55662c4557167a01ad8ac84dff3848d938290f710d1dd54bd2f44c428fa"
+    },
+    {
+      "path": "offset-ci-npm-inputs/npm-prepare-logs/ffi-clippy.log",
+      "sha256": "f25e445181603f3e75afc333b6a349474bd09a842c403fc549538d635fed5514"
+    },
+    {
+      "path": "offset-ci-npm-inputs/npm-prepare-logs/licenses.log",
+      "sha256": "1064c384618fd55309af28ec1bde0b67cf8f34b980b7c7ddae72d170ade3307e"
+    },
+    {
+      "path": "offset-ci-npm-inputs/npm-prepare-logs/lock-before-metadata.sha256",
+      "sha256": "e50da8f453a30a1e026d41a97c9b923c119672f965077c3e8eba9675705883bf"
+    },
+    {
+      "path": "offset-ci-npm-inputs/npm-prepare-logs/manifest.log",
+      "sha256": "12b41761e6984d6e519e278a14cf5821e6f38bce68a024314351648d74c574e2"
+    },
+    {
+      "path": "offset-ci-npm-inputs/npm-prepare-logs/metadata.json",
+      "sha256": "2ddfbe293739f67729cf0ebfc7c624db6f1ed447637ae66b0b90faabad0c329d"
+    },
+    {
+      "path": "offset-ci-npm-inputs/npm-prepare-logs/source-lock.log",
+      "sha256": "d4af4896f874d459d184baac63d76df2f6a12321dfa449094f29ec6ef4ba389e"
+    },
+    {
+      "path": "offset-ci-npm-inputs/npm-prepare-logs/tool-versions.json",
+      "sha256": "34d8c15c5685597a27b0767a799f1772a6e6253864f04ce4e8ea86ee0b8fa31c"
+    },
+    {
+      "path": "offset-ci-npm-inputs/npm-prepare-logs/toolchain.log",
+      "sha256": "7a3395ac6e987569533f801b252f5280d362dffc564d22d69c9a2afb16f19b23"
+    },
+    {
+      "path": "offset-ci-npm-inputs/npm-prepare-logs/wasm-build.log",
+      "sha256": "81eb1865e24d173f0b0181a9c64128e3f23c878ea10da99829943cc02a8bf802"
+    },
+    {
+      "path": "offset-ci-npm-inputs/registry-licenses/registry-licenses.json",
+      "sha256": "3654fb749e88f58e92e276c17320db0c14ed612fd3b137bad0fdda10a3da18ed"
+    },
+    {
+      "path": "offset-ci-npm-inputs/vendor/cadcraft-dxf/LICENSE-APACHE",
+      "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
+    },
+    {
+      "path": "offset-ci-npm-inputs/vendor/cadcraft-dxf/LICENSE-MIT",
+      "sha256": "54b0fc87ed7b61b59c20340070dd2b8c7f9d0b53795347819c3bd7c67ea2508a"
+    },
+    {
+      "path": "offset-ci-npm-inputs/target/wasm32-unknown-unknown/release/rcmg_ffi.wasm",
+      "sha256": "e4a9922b72f78002d49eee67db58f83442076f69e1f91e94fc5752a93ed48482"
+    },
+    {
+      "path": "offset-ci-npm-inputs/registry-licenses/registry/allocator-api2-0.2.22-c19b7c6f923b/LICENSE-APACHE",
+      "sha256": "20fe7b00e904ed690e3b9fd6073784d3fc428141dbd10b81c01fd143d0797f58"
+    },
+    {
+      "path": "offset-ci-npm-inputs/registry-licenses/registry/allocator-api2-0.2.22-c19b7c6f923b/LICENSE-MIT",
+      "sha256": "36516aefdc84c5d5a1e7485425913a22dbda69eb1930c5e84d6ae4972b5194b9"
+    },
+    {
+      "path": "offset-ci-npm-inputs/registry-licenses/registry/autocfg-1.5.1-c19b7c6f923b/LICENSE-APACHE",
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    {
+      "path": "offset-ci-npm-inputs/registry-licenses/registry/autocfg-1.5.1-c19b7c6f923b/LICENSE-MIT",
+      "sha256": "27995d58ad5c1145c1a8cd86244ce844886958a35eb2b78c6b772748669999ac"
+    },
+    {
+      "path": "offset-ci-npm-inputs/registry-licenses/registry/bumpalo-3.20.4-c19b7c6f923b/LICENSE-APACHE",
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    {
+      "path": "offset-ci-npm-inputs/registry-licenses/registry/bumpalo-3.20.4-c19b7c6f923b/LICENSE-MIT",
+      "sha256": "65f94e99ddaf4f5d1782a6dae23f35d4293a9a01444a13135a6887017d353cee"
+    },
+    {
+      "path": "offset-ci-npm-inputs/registry-licenses/registry/cfg-if-1.0.5-c19b7c6f923b/LICENSE-APACHE",
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    {
+      "path": "offset-ci-npm-inputs/registry-licenses/registry/cfg-if-1.0.5-c19b7c6f923b/LICENSE-MIT",
+      "sha256": "378f5840b258e2779c39418f3f2d7b2ba96f1c7917dd6be0713f88305dbda397"
+    },
+    {
+      "path": "offset-ci-npm-inputs/registry-licenses/registry/equivalent-1.0.3-c19b7c6f923b/LICENSE-APACHE",
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    {
+      "path": "offset-ci-npm-inputs/registry-licenses/registry/equivalent-1.0.3-c19b7c6f923b/LICENSE-MIT",
+      "sha256": "7365cc8878a1d7ce155a58c4ca09c3d7a6be413efa5334a80ea842912b669349"
+    },
+    {
+      "path": "offset-ci-npm-inputs/registry-licenses/registry/foldhash-0.2.0-c19b7c6f923b/LICENSE",
+      "sha256": "b1181a40b2a7b25cf66fd01481713bc1005df082c53ef73e851e55071b102744"
+    },
+    {
+      "path": "offset-ci-npm-inputs/registry-licenses/registry/hashbrown-0.16.1-c19b7c6f923b/LICENSE-APACHE",
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    {
+      "path": "offset-ci-npm-inputs/registry-licenses/registry/hashbrown-0.16.1-c19b7c6f923b/LICENSE-MIT",
+      "sha256": "ff8f68cb076caf8cefe7a6430d4ac086ce6af2ca8ce2c4e5a2004d4552ef52a2"
+    },
+    {
+      "path": "offset-ci-npm-inputs/registry-licenses/registry/libm-0.2.16-c19b7c6f923b/LICENSE.txt",
+      "sha256": "3823dda7cf046602f4b4e77ec8e227863dc4736037cc85bb33d9f19febe16bb7"
+    },
+    {
+      "path": "offset-ci-npm-inputs/registry-licenses/registry/num-complex-0.4.6-c19b7c6f923b/LICENSE-APACHE",
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    {
+      "path": "offset-ci-npm-inputs/registry-licenses/registry/num-complex-0.4.6-c19b7c6f923b/LICENSE-MIT",
+      "sha256": "6485b8ed310d3f0340bf1ad1f47645069ce4069dcc6bb46c7d5c6faf41de1fdb"
+    },
+    {
+      "path": "offset-ci-npm-inputs/registry-licenses/registry/num-traits-0.2.19-c19b7c6f923b/LICENSE-APACHE",
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    {
+      "path": "offset-ci-npm-inputs/registry-licenses/registry/num-traits-0.2.19-c19b7c6f923b/LICENSE-MIT",
+      "sha256": "6485b8ed310d3f0340bf1ad1f47645069ce4069dcc6bb46c7d5c6faf41de1fdb"
+    },
+    {
+      "path": "offset-ci-npm-inputs/registry-licenses/registry/once_cell-1.21.4-c19b7c6f923b/LICENSE-APACHE",
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    {
+      "path": "offset-ci-npm-inputs/registry-licenses/registry/once_cell-1.21.4-c19b7c6f923b/LICENSE-MIT",
+      "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+    },
+    {
+      "path": "offset-ci-npm-inputs/registry-licenses/registry/proc-macro2-1.0.107-c19b7c6f923b/LICENSE-APACHE",
+      "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+    },
+    {
+      "path": "offset-ci-npm-inputs/registry-licenses/registry/proc-macro2-1.0.107-c19b7c6f923b/LICENSE-MIT",
+      "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+    },
+    {
+      "path": "offset-ci-npm-inputs/registry-licenses/registry/quote-1.0.47-c19b7c6f923b/LICENSE-APACHE",
+      "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+    },
+    {
+      "path": "offset-ci-npm-inputs/registry-licenses/registry/quote-1.0.47-c19b7c6f923b/LICENSE-MIT",
+      "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+    },
+    {
+      "path": "offset-ci-npm-inputs/registry-licenses/registry/robust-1.2.0-c19b7c6f923b/LICENSE-APACHE",
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    {
+      "path": "offset-ci-npm-inputs/registry-licenses/registry/robust-1.2.0-c19b7c6f923b/LICENSE-MIT",
+      "sha256": "ddb606a4226673241b8dedb155a25b271178d028a2bf74c90ee47fe495f4d9bc"
+    },
+    {
+      "path": "offset-ci-npm-inputs/registry-licenses/registry/rustversion-1.0.23-c19b7c6f923b/LICENSE-APACHE",
+      "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+    },
+    {
+      "path": "offset-ci-npm-inputs/registry-licenses/registry/rustversion-1.0.23-c19b7c6f923b/LICENSE-MIT",
+      "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+    },
+    {
+      "path": "offset-ci-npm-inputs/registry-licenses/registry/smallvec-1.16.6-c19b7c6f923b/LICENSE-APACHE",
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    {
+      "path": "offset-ci-npm-inputs/registry-licenses/registry/smallvec-1.16.6-c19b7c6f923b/LICENSE-MIT",
+      "sha256": "0b28172679e0009b655da42797c03fd163a3379d5cfa67ba1f1655e974a2a1a9"
+    },
+    {
+      "path": "offset-ci-npm-inputs/registry-licenses/registry/spade-2.15.1-c19b7c6f923b/LICENSE-APACHE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "offset-ci-npm-inputs/registry-licenses/registry/spade-2.15.1-c19b7c6f923b/LICENSE-MIT",
+      "sha256": "fc1a4c9482e823f450af4c85471ca6e58d1fd0b3bd0998be4547b1be4a5bc4af"
+    },
+    {
+      "path": "offset-ci-npm-inputs/registry-licenses/registry/syn-2.0.119-c19b7c6f923b/LICENSE-APACHE",
+      "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+    },
+    {
+      "path": "offset-ci-npm-inputs/registry-licenses/registry/syn-2.0.119-c19b7c6f923b/LICENSE-MIT",
+      "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+    },
+    {
+      "path": "offset-ci-npm-inputs/registry-licenses/registry/unicode-ident-1.0.27-c19b7c6f923b/LICENSE-APACHE",
+      "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+    },
+    {
+      "path": "offset-ci-npm-inputs/registry-licenses/registry/unicode-ident-1.0.27-c19b7c6f923b/LICENSE-MIT",
+      "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+    },
+    {
+      "path": "offset-ci-npm-inputs/registry-licenses/registry/unicode-ident-1.0.27-c19b7c6f923b/LICENSE-UNICODE",
+      "sha256": "f7db81051789b729fea528a63ec4c938fdcb93d9d61d97dc8cc2e9df6d47f2a1"
+    },
+    {
+      "path": "offset-ci-npm-inputs/registry-licenses/registry/wasm-bindgen-0.2.118-c19b7c6f923b/LICENSE-APACHE",
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    {
+      "path": "offset-ci-npm-inputs/registry-licenses/registry/wasm-bindgen-0.2.118-c19b7c6f923b/LICENSE-MIT",
+      "sha256": "378f5840b258e2779c39418f3f2d7b2ba96f1c7917dd6be0713f88305dbda397"
+    },
+    {
+      "path": "offset-ci-npm-inputs/registry-licenses/registry/wasm-bindgen-macro-0.2.118-c19b7c6f923b/LICENSE-APACHE",
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    {
+      "path": "offset-ci-npm-inputs/registry-licenses/registry/wasm-bindgen-macro-0.2.118-c19b7c6f923b/LICENSE-MIT",
+      "sha256": "378f5840b258e2779c39418f3f2d7b2ba96f1c7917dd6be0713f88305dbda397"
+    },
+    {
+      "path": "offset-ci-npm-inputs/registry-licenses/registry/wasm-bindgen-macro-support-0.2.118-c19b7c6f923b/LICENSE-APACHE",
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    {
+      "path": "offset-ci-npm-inputs/registry-licenses/registry/wasm-bindgen-macro-support-0.2.118-c19b7c6f923b/LICENSE-MIT",
+      "sha256": "378f5840b258e2779c39418f3f2d7b2ba96f1c7917dd6be0713f88305dbda397"
+    },
+    {
+      "path": "offset-ci-npm-inputs/registry-licenses/registry/wasm-bindgen-shared-0.2.118-c19b7c6f923b/LICENSE-APACHE",
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    {
+      "path": "offset-ci-npm-inputs/registry-licenses/registry/wasm-bindgen-shared-0.2.118-c19b7c6f923b/LICENSE-MIT",
+      "sha256": "378f5840b258e2779c39418f3f2d7b2ba96f1c7917dd6be0713f88305dbda397"
+    },
+    {
+      "path": "offset-ci-npm-inputs/registry-licenses/registry/robust-1.2.0-c19b7c6f923b/src/lib.rs",
+      "sha256": "4fdf1a8db16a99cb8d366631996ac8de6b955f74edb30f163905f5f37a1da929"
+    },
+    {
+      "path": "offset-ci-npm-inputs/registry-licenses/registry/num-traits-0.2.19-c19b7c6f923b/src/lib.rs",
+      "sha256": "00973c9c52fd607d6e4b1da4ce4d5caa7d1bc39c8cd6f5d64878075766c8ad33"
+    },
+    {
+      "path": "offset-ci-npm-inputs/registry-licenses/registry/num-complex-0.4.6-c19b7c6f923b/src/lib.rs",
+      "sha256": "fa858da4b11ca29723f55579a52918e1851c725e05e8c031321456a5e86697a6"
+    },
+    {
+      "path": "offset-ci-npm-inputs/registry-licenses/registry/libm-0.2.16-c19b7c6f923b/src/math/acos.rs",
+      "sha256": "efd83a6138061209867f06421c6a756b8ca3aab5c6c0a85c4aba31bedb299da5"
+    },
+    {
+      "path": "offset-ci-npm-inputs/registry-licenses/registry/libm-0.2.16-c19b7c6f923b/src/math/acosf.rs",
+      "sha256": "c5c9c74d267725bbe5f9319e6f4a396af6ce46c890b601d3f963a5d74d12e4c3"
+    },
+    {
+      "path": "offset-ci-npm-inputs/registry-licenses/registry/libm-0.2.16-c19b7c6f923b/src/math/asin.rs",
+      "sha256": "9693a7cb61674ec6fe22be9db8fe20276729c48b1562fd86d5421e372a0a12e4"
+    },
+    {
+      "path": "offset-ci-npm-inputs/registry-licenses/registry/libm-0.2.16-c19b7c6f923b/src/math/asinf.rs",
+      "sha256": "25f6b7bbf46fc5aac4ebdd9e00118239747dcd28a79b90b858ddc4633d773d65"
+    },
+    {
+      "path": "offset-ci-npm-inputs/registry-licenses/registry/libm-0.2.16-c19b7c6f923b/src/math/atan.rs",
+      "sha256": "54181dbddf4f77b90b32b9f6819ac989da570dc02b791f3685d20a23d51324be"
+    },
+    {
+      "path": "offset-ci-npm-inputs/registry-licenses/registry/libm-0.2.16-c19b7c6f923b/src/math/atan2.rs",
+      "sha256": "7d028d4d397f7484b8feed7b228eda65b84acac94d27729d236d5df95e38d8f0"
+    },
+    {
+      "path": "offset-ci-npm-inputs/registry-licenses/registry/libm-0.2.16-c19b7c6f923b/src/math/atan2f.rs",
+      "sha256": "b9497b5adb75e2788c404fd121aa64dcfa0e9357b67af3b3e7e6d4624dae1ca1"
+    },
+    {
+      "path": "offset-ci-npm-inputs/registry-licenses/registry/libm-0.2.16-c19b7c6f923b/src/math/atanf.rs",
+      "sha256": "197762f16ed5951236e17d0869c529e857acc329cc287df019ff69e5401f3b4d"
+    },
+    {
+      "path": "offset-ci-npm-inputs/registry-licenses/registry/libm-0.2.16-c19b7c6f923b/src/math/cbrt.rs",
+      "sha256": "1ed98a0943c46ca48e32af54b6baeb80b6e8da5dda550005711fcb26bfcf12c2"
+    },
+    {
+      "path": "offset-ci-npm-inputs/registry-licenses/registry/libm-0.2.16-c19b7c6f923b/src/math/cbrtf.rs",
+      "sha256": "7a2b4f190e8618c52cb23b47c040a4b4eacca739c68393cf14fb3f5d73988127"
+    },
+    {
+      "path": "offset-ci-npm-inputs/registry-licenses/registry/libm-0.2.16-c19b7c6f923b/src/math/cos.rs",
+      "sha256": "6e81752899c471bd42d04bdf08e0b22bc10a29f92fa2a343281b995fd342f035"
+    },
+    {
+      "path": "offset-ci-npm-inputs/registry-licenses/registry/libm-0.2.16-c19b7c6f923b/src/math/cosf.rs",
+      "sha256": "f48aa954f199fe4f54fd73b4e7886a75f2c08afba7fc31c6a36db5b5f90ced69"
+    },
+    {
+      "path": "offset-ci-npm-inputs/registry-licenses/registry/libm-0.2.16-c19b7c6f923b/src/math/erf.rs",
+      "sha256": "5a69f440d5ca88a5c4a45119837c45b14238836a036675230e10fec41d293a3b"
+    },
+    {
+      "path": "offset-ci-npm-inputs/registry-licenses/registry/libm-0.2.16-c19b7c6f923b/src/math/erff.rs",
+      "sha256": "62c30876390e532d7dc9ac1f1f1c1f654065fba2b2e534e531964d79e1766196"
+    },
+    {
+      "path": "offset-ci-npm-inputs/registry-licenses/registry/libm-0.2.16-c19b7c6f923b/src/math/exp.rs",
+      "sha256": "1d486e847e1752fb9ce74a714096a11adcac935dacd4f17625ff63819103a80d"
+    },
+    {
+      "path": "offset-ci-npm-inputs/registry-licenses/registry/libm-0.2.16-c19b7c6f923b/src/math/exp2.rs",
+      "sha256": "e7270f15a682b69a49e042c80503c206d37c6c895f2c63da59a5e2431fa5fedc"
+    },
+    {
+      "path": "offset-ci-npm-inputs/registry-licenses/registry/libm-0.2.16-c19b7c6f923b/src/math/exp2f.rs",
+      "sha256": "3b4b5cb2e5674e1ce66a6051710738c1a6edc1d1638686fe9c78f0af4792a634"
+    },
+    {
+      "path": "offset-ci-npm-inputs/registry-licenses/registry/libm-0.2.16-c19b7c6f923b/src/math/expf.rs",
+      "sha256": "33b01180ebd01bb2911379476c5411fd05b066f2e17ef66e48c4dde83a7f01c0"
+    },
+    {
+      "path": "offset-ci-npm-inputs/registry-licenses/registry/libm-0.2.16-c19b7c6f923b/src/math/expm1.rs",
+      "sha256": "6cc612ca7cf1384dc15f541b301a1f176efbc79536aff1293408b3121cc30ad3"
+    },
+    {
+      "path": "offset-ci-npm-inputs/registry-licenses/registry/libm-0.2.16-c19b7c6f923b/src/math/expm1f.rs",
+      "sha256": "2b517f1bcb6279c906aad737f08c83ac30d7871e3beff266ea50a01fa18ccc81"
+    },
+    {
+      "path": "offset-ci-npm-inputs/registry-licenses/registry/libm-0.2.16-c19b7c6f923b/src/math/fma.rs",
+      "sha256": "16e72470f5c4407c44183cf06f5868f216c92e0532f3fb387b57dbccf815e2a7"
+    },
+    {
+      "path": "offset-ci-npm-inputs/registry-licenses/registry/libm-0.2.16-c19b7c6f923b/src/math/j0.rs",
+      "sha256": "1cb991f0151a626744ad1832d4aedfaca681bcfcecc797de5ac5e9baf2342006"
+    },
+    {
+      "path": "offset-ci-npm-inputs/registry-licenses/registry/libm-0.2.16-c19b7c6f923b/src/math/j0f.rs",
+      "sha256": "de97374b6a0019fd8b3d1f553be1708018546491d3b4a5fc650ee2dcdfc9620e"
+    },
+    {
+      "path": "offset-ci-npm-inputs/registry-licenses/registry/libm-0.2.16-c19b7c6f923b/src/math/j1.rs",
+      "sha256": "e0a10746fd11a458d55ee61e758d9f016ff0f2203a07eb9907b5aca709a40469"
+    },
+    {
+      "path": "offset-ci-npm-inputs/registry-licenses/registry/libm-0.2.16-c19b7c6f923b/src/math/j1f.rs",
+      "sha256": "27b586c94d510aa653923b6b83cfec174e1f5da326d9120b0a0135b1190e32dc"
+    },
+    {
+      "path": "offset-ci-npm-inputs/registry-licenses/registry/libm-0.2.16-c19b7c6f923b/src/math/jn.rs",
+      "sha256": "ba36d25d4bbada83aadb3b2986879b7d88b91adb7b502061d21bf96ff3942194"
+    },
+    {
+      "path": "offset-ci-npm-inputs/registry-licenses/registry/libm-0.2.16-c19b7c6f923b/src/math/jnf.rs",
+      "sha256": "b3861e19644ae669fe17db81d91aeaee9c9f9051b59957ab674017684c98fe32"
+    },
+    {
+      "path": "offset-ci-npm-inputs/registry-licenses/registry/libm-0.2.16-c19b7c6f923b/src/math/k_cos.rs",
+      "sha256": "d4867527877c846aa8e2a0b43cf06f03e2d94c321a548acaf8d5171c09ff4057"
+    },
+    {
+      "path": "offset-ci-npm-inputs/registry-licenses/registry/libm-0.2.16-c19b7c6f923b/src/math/k_cosf.rs",
+      "sha256": "8f76089d014e217b96c9eca520271e64d467dc0d6542bf313dd70eb96c040f7f"
+    },
+    {
+      "path": "offset-ci-npm-inputs/registry-licenses/registry/libm-0.2.16-c19b7c6f923b/src/math/k_sin.rs",
+      "sha256": "dfe6524cb2d530ec51eb1a2ab233aeb65b3f12177c1fb2f50f044ea41170f5d8"
+    },
+    {
+      "path": "offset-ci-npm-inputs/registry-licenses/registry/libm-0.2.16-c19b7c6f923b/src/math/k_sinf.rs",
+      "sha256": "cf0e8bbe8d73a6704b7f1f710f5b9d31f190f1c633e894d4f69c4e3bc359eba3"
+    },
+    {
+      "path": "offset-ci-npm-inputs/registry-licenses/registry/libm-0.2.16-c19b7c6f923b/src/math/k_tan.rs",
+      "sha256": "dc3f8ece9187bbd65792a7d1068e676092e9c2a0886f28c80579f9bd94d744b7"
+    },
+    {
+      "path": "offset-ci-npm-inputs/registry-licenses/registry/libm-0.2.16-c19b7c6f923b/src/math/k_tanf.rs",
+      "sha256": "3381d2d4865bfc98e87aadb96bd8986f7691a389569a58fb1cb8db74fb5d9c20"
+    },
+    {
+      "path": "offset-ci-npm-inputs/registry-licenses/registry/libm-0.2.16-c19b7c6f923b/src/math/lgammaf_r.rs",
+      "sha256": "0bc2b5e0eec7666973adaca536f4d5fe978c8793bb340484fff9e5e7abb425f0"
+    },
+    {
+      "path": "offset-ci-npm-inputs/registry-licenses/registry/libm-0.2.16-c19b7c6f923b/src/math/lgamma_r.rs",
+      "sha256": "5d56169c077b5b9f88902e2d243a7a4b4d06b89295aa84283d6fa15d9c244032"
+    },
+    {
+      "path": "offset-ci-npm-inputs/registry-licenses/registry/libm-0.2.16-c19b7c6f923b/src/math/log.rs",
+      "sha256": "df5f4d1325e89621bfcd9cf7788d0d7e20a6ef7f429110fe35b370b3c9362615"
+    },
+    {
+      "path": "offset-ci-npm-inputs/registry-licenses/registry/libm-0.2.16-c19b7c6f923b/src/math/log10.rs",
+      "sha256": "4a96dd2b6a2a505497f2bb7ea956a50491d068dab1b6055a573aec1724a52e40"
+    },
+    {
+      "path": "offset-ci-npm-inputs/registry-licenses/registry/libm-0.2.16-c19b7c6f923b/src/math/log10f.rs",
+      "sha256": "784a576dd4a4071f4f67c670eb9b221cb03014818c4b2d71afbcbd2211431caf"
+    },
+    {
+      "path": "offset-ci-npm-inputs/registry-licenses/registry/libm-0.2.16-c19b7c6f923b/src/math/log1p.rs",
+      "sha256": "bb8ce741e54d8f001d9c12450a14a663bd413014da2ade9ba1f5fbc9ff0c9a88"
+    },
+    {
+      "path": "offset-ci-npm-inputs/registry-licenses/registry/libm-0.2.16-c19b7c6f923b/src/math/log1pf.rs",
+      "sha256": "8736222a9b9004b061f1339bb819c63c6b54414d4a01ef79d5f5a5f0a70677b5"
+    },
+    {
+      "path": "offset-ci-npm-inputs/registry-licenses/registry/libm-0.2.16-c19b7c6f923b/src/math/log2.rs",
+      "sha256": "1ec0cdd94bf4435ff0402d209089b1bdbcb1ba9a4cd5f77807f9c84cf534f980"
+    },
+    {
+      "path": "offset-ci-npm-inputs/registry-licenses/registry/libm-0.2.16-c19b7c6f923b/src/math/log2f.rs",
+      "sha256": "7b3b17ba08df6b5a57dacf6f945bfe1a3c088bee0eb11e201ac5affc7f65925a"
+    },
+    {
+      "path": "offset-ci-npm-inputs/registry-licenses/registry/libm-0.2.16-c19b7c6f923b/src/math/logf.rs",
+      "sha256": "c7dfa5e89fcca0411624fdc594f64c62d5dfa3b91f061fcb7ac3aea18414f238"
+    },
+    {
+      "path": "offset-ci-npm-inputs/registry-licenses/registry/libm-0.2.16-c19b7c6f923b/src/math/pow.rs",
+      "sha256": "c5566d0f48682d107e8803b0ed204ff3521503348f18a4f26cbe3f47fef15192"
+    },
+    {
+      "path": "offset-ci-npm-inputs/registry-licenses/registry/libm-0.2.16-c19b7c6f923b/src/math/powf.rs",
+      "sha256": "819971cb8e927d80113aded3cfe90dcd501c031e0eb1c562b58842fddd1751be"
+    },
+    {
+      "path": "offset-ci-npm-inputs/registry-licenses/registry/libm-0.2.16-c19b7c6f923b/src/math/rem_pio2.rs",
+      "sha256": "5a040ab09dc356bca6d57712327151ed43003e2bac156553e3eb87d1cdefd2d1"
+    },
+    {
+      "path": "offset-ci-npm-inputs/registry-licenses/registry/libm-0.2.16-c19b7c6f923b/src/math/rem_pio2f.rs",
+      "sha256": "fb34bab63f8d143dfefa4ef2e31e8166bf21f3c67f1519bfc3ca4fb8eb28cafe"
+    },
+    {
+      "path": "offset-ci-npm-inputs/registry-licenses/registry/libm-0.2.16-c19b7c6f923b/src/math/rem_pio2_large.rs",
+      "sha256": "986b5b9ad2c8fba828aee47bf198eab97fab243359ab03eb09783d98ca5847b5"
+    },
+    {
+      "path": "offset-ci-npm-inputs/registry-licenses/registry/libm-0.2.16-c19b7c6f923b/src/math/sin.rs",
+      "sha256": "b48cebd120fc2ac93a6563059cabda28a72c8680304eb8335b92b412235cc232"
+    },
+    {
+      "path": "offset-ci-npm-inputs/registry-licenses/registry/libm-0.2.16-c19b7c6f923b/src/math/sincos.rs",
+      "sha256": "a9c414e828c2e78b6bce4d5e4237b1baa93e81d78421aed5cedeab43df64067f"
+    },
+    {
+      "path": "offset-ci-npm-inputs/registry-licenses/registry/libm-0.2.16-c19b7c6f923b/src/math/sincosf.rs",
+      "sha256": "c39b6e3b52be83ccf4015ff105dab55e693577ebfc43745881750e73eebc6fa6"
+    },
+    {
+      "path": "offset-ci-npm-inputs/registry-licenses/registry/libm-0.2.16-c19b7c6f923b/src/math/sinf.rs",
+      "sha256": "b17db34d5da39a0f336d831abcb700fab69402c915321823870f1845e66c03d2"
+    },
+    {
+      "path": "offset-ci-npm-inputs/registry-licenses/registry/libm-0.2.16-c19b7c6f923b/src/math/tan.rs",
+      "sha256": "2ea87ca18526753db6d149635ed6c895c8fbafd1e0fa7a9c04f7dc44b4eae986"
+    },
+    {
+      "path": "offset-ci-npm-inputs/registry-licenses/registry/libm-0.2.16-c19b7c6f923b/src/math/tanf.rs",
+      "sha256": "f7140c4193a57709acde5d290c8f83435562da42924c54cab0aa3a4f26095190"
+    },
+    {
+      "path": "offset-ci-npm-inputs/registry-licenses/registry/libm-0.2.16-c19b7c6f923b/src/math/generic/ceil.rs",
+      "sha256": "66b3def2b00ed9dd6a4f59c73765a050853dfe06c828fdf731987ac99e7c2a88"
+    },
+    {
+      "path": "offset-ci-npm-inputs/registry-licenses/registry/libm-0.2.16-c19b7c6f923b/src/math/generic/floor.rs",
+      "sha256": "7d4f15369abefa27645d6deda51d30febbe60ee9dca76e72a9364d574d0711c0"
+    },
+    {
+      "path": "offset-ci-npm-inputs/registry-licenses/registry/libm-0.2.16-c19b7c6f923b/src/math/generic/fma.rs",
+      "sha256": "ba44930a56d7c1953ab0c96c7c767911c9dc6967083700c8ef02f43672c8482f"
+    },
+    {
+      "path": "offset-ci-npm-inputs/registry-licenses/registry/libm-0.2.16-c19b7c6f923b/src/math/generic/fmax.rs",
+      "sha256": "68d923950c3f1eab68baeab24679ab50918b663904839bc349ef666d9467518f"
+    },
+    {
+      "path": "offset-ci-npm-inputs/registry-licenses/registry/libm-0.2.16-c19b7c6f923b/src/math/generic/fmaximum.rs",
+      "sha256": "c4b8b7080821a2dc65d0a50baf717ccd9ee20b813ce6d6d3f9f01b5700b674fa"
+    },
+    {
+      "path": "offset-ci-npm-inputs/registry-licenses/registry/libm-0.2.16-c19b7c6f923b/src/math/generic/fmaximum_num.rs",
+      "sha256": "2f2d41e1f0160eb73469fa63db27d881b5b8eabc6d62fae7ca1b4b03eb35c5d5"
+    },
+    {
+      "path": "offset-ci-npm-inputs/registry-licenses/registry/libm-0.2.16-c19b7c6f923b/src/math/generic/fmin.rs",
+      "sha256": "9bbdece9606e5eac57f3a91a5db7aab814c8e2b28b6df1813723c6b5715efc55"
+    },
+    {
+      "path": "offset-ci-npm-inputs/registry-licenses/registry/libm-0.2.16-c19b7c6f923b/src/math/generic/fminimum.rs",
+      "sha256": "a6a33085356610eced23957ca86456b7dbe95e0f9d916298d59ce8bd90076b02"
+    },
+    {
+      "path": "offset-ci-npm-inputs/registry-licenses/registry/libm-0.2.16-c19b7c6f923b/src/math/generic/fminimum_num.rs",
+      "sha256": "f5db65654e690adea16da83839d62a707cc814c998fd4a77e63caaaea1472256"
+    },
+    {
+      "path": "offset-ci-npm-inputs/registry-licenses/registry/libm-0.2.16-c19b7c6f923b/src/math/generic/fmod.rs",
+      "sha256": "11aae62d08d656d815184eafd78a3b2d5764b6ce308b89e3819cd049bc491fe7"
+    },
+    {
+      "path": "offset-ci-npm-inputs/registry-licenses/registry/libm-0.2.16-c19b7c6f923b/src/math/generic/rint.rs",
+      "sha256": "deec183fd0da6c0a47ab272a256990cea4f9231db7faff314697886457d6841a"
+    },
+    {
+      "path": "offset-ci-npm-inputs/registry-licenses/registry/libm-0.2.16-c19b7c6f923b/src/math/generic/sqrt.rs",
+      "sha256": "c58e48ec07404d618109ad45332efe46c5246f42a2ddefdf5b25ba19e4ca9a0f"
+    },
+    {
+      "path": "offset-ci-npm-inputs/registry-licenses/registry/libm-0.2.16-c19b7c6f923b/src/math/generic/trunc.rs",
+      "sha256": "46dd2cc35f6da25099ea2202264d8da3330b5ff1a962a8afb671b54b6ef6002d"
+    },
+    {
+      "path": "offset-ci-npm-inputs/registry-licenses/registry/libm-0.2.16-c19b7c6f923b/src/math/support/modular.rs",
+      "sha256": "cf6a562d6bdf16336f31d41c59e828ad47f85388849d20d6d3b59fc1c3e388a2"
+    },
+    {
+      "path": "offset-ci-npm-inputs/registry-licenses/registry/libm-0.2.16-c19b7c6f923b/src/math/support/int_traits/narrowing_div.rs",
+      "sha256": "5f5378e33f1da56090d0dce2514926ab465dce65b89ad4ee2f7da07a92f8d5de"
+    },
+    {
+      "path": "offset-ci-npm-inputs/registry-licenses/registry/bumpalo-3.20.4-c19b7c6f923b/src/alloc.rs",
+      "sha256": "3a9645d9e8db1f2a8549ee928cafa5263a828f25c88ce4d2b07996ecc14bfa81"
+    },
+    {
+      "path": "offset-ci-npm-inputs/registry-licenses/registry/bumpalo-3.20.4-c19b7c6f923b/src/collections/mod.rs",
+      "sha256": "d58dc46eb4f9fcdde574f09bc5b8646f53e42d49c169561d98e0c23e5b36848a"
+    },
+    {
+      "path": "offset-ci-npm-inputs/registry-licenses/registry/bumpalo-3.20.4-c19b7c6f923b/src/collections/raw_vec.rs",
+      "sha256": "c045b13f3ac191f1c597f87a7385f59078a3d091f7888d8449d65b9e6f67e315"
+    },
+    {
+      "path": "offset-ci-npm-inputs/registry-licenses/registry/bumpalo-3.20.4-c19b7c6f923b/src/collections/string.rs",
+      "sha256": "9cbca6a0c6ae8b9c961d7a140d5146ba4c1f2e7a317c33e2e693911f2848044d"
+    },
+    {
+      "path": "offset-ci-npm-inputs/registry-licenses/registry/bumpalo-3.20.4-c19b7c6f923b/src/collections/vec.rs",
+      "sha256": "ebb91c051e92c00c192c7b25eea9a5961ff9895a4fe195b29a2d71d0422b4a8c"
+    },
+    {
+      "path": "offset-ci-npm-inputs/registry-licenses/registry/bumpalo-3.20.4-c19b7c6f923b/src/collections/str/lossy.rs",
+      "sha256": "c5d62b16e01071e2a574ae41ef6693ad12f1e6c786c5d38f7a13ebd6cb23c088"
+    },
+    {
+      "path": "offset-ci-npm-inputs/registry-licenses/registry/bumpalo-3.20.4-c19b7c6f923b/src/collections/str/mod.rs",
+      "sha256": "d82a8bd417fbf52a589d89a16ea2a0ac4f6ac920c3976ab1f5b6ac0c8493c4f2"
+    },
+    {
+      "path": "offset-ci-npm-inputs/examples/oss-rcmg-web/pkg/rcmg_ffi.d.ts",
+      "sha256": "bbef1f26f0bd76713f0400b2a3ff487cb9aa08c8f477b4e603d55ec36e212eaa"
+    },
+    {
+      "path": "offset-ci-npm-inputs/examples/oss-rcmg-web/pkg/rcmg_ffi.js",
+      "sha256": "56ae144ed8f3b524b4d8fe594073efdf4e24e7a83b39912004b7260fc2d1e3ec"
+    },
+    {
+      "path": "offset-ci-npm-inputs/examples/oss-rcmg-web/pkg/rcmg_ffi_bg.wasm",
+      "sha256": "2f57ab964d3f247710ce341a107dde2014f44a8217641315c90757b201484a40"
+    },
+    {
+      "path": "offset-ci-npm-inputs/examples/oss-rcmg-web/pkg/rcmg_ffi_bg.wasm.d.ts",
+      "sha256": "9d9f5f58e558a3ee1677ac8d671aa2d6f5640d06f064b70891fbde5bdc22b583"
+    },
+    {
+      "path": "offset-ci-npm-inputs/examples/oss-rcmg-web/pkg-node/rcmg_ffi.d.ts",
+      "sha256": "856c4ffef5ed27b5d325a2c043dd014d0e57175033ae1ec552a2bacf222573e5"
+    },
+    {
+      "path": "offset-ci-npm-inputs/examples/oss-rcmg-web/pkg-node/rcmg_ffi.js",
+      "sha256": "a8cf97bea225978e8228283ca3d8ff975dbeaad74c8e2e8cacbf986bc1836e3b"
+    },
+    {
+      "path": "offset-ci-npm-inputs/examples/oss-rcmg-web/pkg-node/rcmg_ffi_bg.wasm",
+      "sha256": "2f57ab964d3f247710ce341a107dde2014f44a8217641315c90757b201484a40"
+    },
+    {
+      "path": "offset-ci-npm-inputs/examples/oss-rcmg-web/pkg-node/rcmg_ffi_bg.wasm.d.ts",
+      "sha256": "9d9f5f58e558a3ee1677ac8d671aa2d6f5640d06f064b70891fbde5bdc22b583"
+    },
+    {
+      "path": "offset-ci-npm-inputs/crates/rcmg-curve/NOTICE",
+      "sha256": "eeaf4783b087e5738c27f0ebe8b7e6aca56849315b1ddc380772dc14faaf73ba"
+    },
+    {
+      "path": "offset-ci-npm-inputs/crates/rcmg-ffi/Cargo.toml",
+      "sha256": "cff815689b5c4385168e2884caa292595ccb1f924ee0b3fe8f2022eef0705253"
+    },
+    {
+      "path": "offset-ci-npm-inputs/crates/rcmg-geometry/NOTICE",
+      "sha256": "89b18c41d787d8683a30cb0e31d6d82b8339d867bcf748f6d2d30423f6dd28e8"
+    },
+    {
+      "path": "offset-ci-npm-inputs/crates/rcmg-topo/NOTICE",
+      "sha256": "38c0dd009ce0607e4100070f9330623d01706b837ae0d56e8a3852067217bd1e"
+    },
+    {
+      "path": "offset-ci-npm-inputs/crates/rcmg-topo/licenses/iOverlay-MIT.txt",
+      "sha256": "260cc580f53a756821a0f35475e2cd6da790f8fed0efc058252fe1bed8f2689e"
+    },
+    {
+      "path": "offset-ci-npm-inputs/crates/rcmg-mesh/src/isosurface/LICENSE-PyMCubes",
+      "sha256": "56937745ea87d1c578c3cea1bcf02d9c489a49abad17906fd6bd79daa4460f19"
+    },
+    {
+      "path": "offset-ci-npm-inputs/crates/rcmg-mesh/src/isosurface/NOTICE.md",
+      "sha256": "097943203a5c23937746a036f8507573767933cb03071541dd734e1fc20056db"
+    },
+    {
+      "path": "offset-ci-npm-inputs/crates/rcmg-geometry/licenses/iOverlay-MIT.txt",
+      "sha256": "260cc580f53a756821a0f35475e2cd6da790f8fed0efc058252fe1bed8f2689e"
+    },
+    {
+      "path": "offset-ci-npm-inputs/crates/rcmg-curve/licenses/Clipper2-Boost.txt",
+      "sha256": "c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566"
+    },
+    {
+      "path": "offset-ci-npm-inputs/crates/rcmg-curve/licenses/iOverlay-MIT.txt",
+      "sha256": "260cc580f53a756821a0f35475e2cd6da790f8fed0efc058252fe1bed8f2689e"
+    },
+    {
+      "path": "prepare-expanded-npm.py",
+      "sha256": "fd707833e85176107b494683f8d9156350d0774af125cf128c9599c7d8acf486"
+    },
+    {
+      "path": "npm-expanded-preparation.json",
+      "sha256": "7d7e92a200051ba3675118bc38c2f9f414580d7aced7b66ec976e1620ca472d7"
+    },
+    {
+      "path": "npm-expanded-all-recipe-tests.log",
+      "sha256": "71a00b84e258f11620a7a936b53552b371be265d4c59af08d8f344a4b48f285f"
+    },
+    {
+      "path": "npm-expanded-all-recipe-tests-qualified.log",
+      "sha256": "702d25330c9ccc794464e1acf18ce356ed2e8166476d09dd6c8675b4df0f66a9"
+    },
+    {
+      "path": "npm-expanded-final-boundaries.log",
+      "sha256": "8a0ee8113edbbb5211035039ff1713c16c3814252f15605d4556ca61eb4330f6"
+    },
+    {
+      "path": "npm-expanded-export-tests.log",
+      "sha256": "437013eda725ffe312f796cfbfcc38974270cb355d25d1326195c6430b602467"
+    },
+    {
+      "path": "npm-expanded-consumer-first.log",
+      "sha256": "ab6f20972f91c65cd1bb9bf272ed7115a76abe446d53ae08f053366e2dce562a"
+    },
+    {
+      "path": "npm-expanded-vite-worker.log",
+      "sha256": "92c5096b7deef29fb3b134f2c6898a8668b12413484fc16654ba7a3735f8a839"
+    },
+    {
+      "path": "npm-expanded-audit-check.log",
+      "sha256": "56cdeb2ff66cc96028ed873dadd938504a2ccda04bd7a5a5ee0095b1790ca7d1"
+    },
+    {
+      "path": "npm-readme-check.py",
+      "sha256": "b2b11b24de33d72e5f9a1e5bf624932d01fbd4fe9aa9d4fafedfdb75acfedd01"
+    },
+    {
+      "path": "npm-readme-report.json",
+      "sha256": "f727b8905206aaf180d211c52ea05093c0f04637e7c496f0d04e24e6c26a2bfd"
+    },
+    {
+      "path": "npm-readme-0.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "npm-readme-0.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "npm-readme-1.stdout.log",
+      "sha256": "8cfa42a58681c56ca95208f8d14da56d4878e6d9bf3d9d1f5fd36c646941bf2a"
+    },
+    {
+      "path": "npm-readme-1.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

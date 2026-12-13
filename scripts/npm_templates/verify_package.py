@@ -81,8 +81,13 @@ def verify(package: Path, output: Path, typescript: Path):
                  "--no-fund", "--package-lock=false", "--registry=http://127.0.0.1:9", tarball], consumer)
         # 消费代码只解析独立node_modules；不使用源码仓路径/别名或链接包。
         for filename in ("consumer.mjs", "consumer.mts", "consumer.cts", "browser.mts"):
-            text = (Path(__file__).parent / filename).read_text(encoding="utf-8").replace("@PACKAGE@", manifest["name"])
+            text = (Path(__file__).parent / filename).read_text(encoding="utf-8").replace("@API_NAMES@", json.dumps(provenance["api_coverage"]))
+            if provenance.get("api_profile")=="0.2" and filename.endswith((".mts",".cts")):
+                text += (Path(__file__).parent/"release2_types.txt").read_text(encoding="utf-8")
+                if filename!="browser.mts":text+='\ncheckExpandedSurface();\n'
+            text=text.replace("@PACKAGE@", manifest["name"])
             (consumer / filename).write_text(text, encoding="utf-8")
+        (consumer/"release2_checks.mjs").write_text((Path(__file__).parent/"release2_checks.mjs").read_text(encoding="utf-8"),encoding="utf-8")
         report["javascript"] = json.loads(command("javascript-consumer", [node, "consumer.mjs"], consumer))
         installed = consumer / "node_modules" / manifest["name"]
         if Path(report["javascript"]["package_json"]).resolve() != (installed / "package.json").resolve():
@@ -95,6 +100,7 @@ def verify(package: Path, output: Path, typescript: Path):
         # 编译结果复制到独立文件名，不覆盖原JS验收脚本。
         report["typescript_esm"] = json.loads(command("typescript-esm-runtime", [node, "compiled/consumer.mjs"], consumer))
         report["typescript_cjs"] = json.loads(command("typescript-cjs-runtime", [node, "compiled/consumer.cjs"], consumer))
+        report["expanded_types_and_runtime_checked"] = provenance.get("api_profile")=="0.2"
         report["build_provenance"] = provenance
         report["status"] = "passed"
     except Exception as error:

@@ -1,0 +1,31 @@
+
+// 附加0.2类型/运行消费者，ES2022无须自行补标准Disposable库。
+import * as release2 from '@PACKAGE@';
+function checkExpandedSurface(): void {
+  const options = new release2.DelaunayOptions();
+  const graph = new release2.DelaunayGraph(new Float64Array([-1,0,1,0]),new BigUint64Array([10n,20n]),options);
+  options.free();
+  const dual: release2.VoronoiResult = graph.voronoi(1048576);
+  const primal: release2.DelaunayResult = dual.takePrimal();
+  const ids: BigUint64Array = primal.sourceIds;
+  if(ids[0]!==10n)throw new Error('TypeScript bigint source contract');
+  primal.free(); dual.free();
+  const clip = new release2.VoronoiClipOptions();
+  const cell: release2.VoronoiCellResult = graph.clipVoronoiCell(10n,new Float64Array([-2,-2,2,-2,2,2,-2,2]),new Uint32Array([4]),clip);
+  const material: release2.PlanarRegionResult = cell.takeMaterial();
+  if(Math.abs(material.estimatedAreaM2-8)>1e-8)throw new Error('TypeScript real clipped material');
+  material.free(); cell.free(); clip.free();
+  if(false){
+    // @ts-expect-error 原身份须bigint，不能用Number。
+    graph.insert(10,0,0);
+    // @ts-expect-error 原坐标必须Float64Array，不能松成any或普通数组。
+    new release2.DelaunayGraph([-1,0,1,0],new BigUint64Array([1n,2n]),new release2.DelaunayOptions());
+  }
+  graph.free();
+  const offset = new release2.PlanarOffsetOptions(1e-9);
+  offset.join=release2.PlanarJoin.Miter;
+  const result: release2.PlanarOffsetResult = release2.polygonOffset(new Float64Array([0,0,2,0,2,2,0,2]),new Uint32Array([4]),1,offset);
+  const final=result.takeMaterial(),normalized=result.takeNormalizedInput();
+  if(Math.abs(final.estimatedAreaM2-16)>1e-8)throw new Error('TypeScript real offset material');
+  final.free();normalized.free();result.free();offset.free();
+}

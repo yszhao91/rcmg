@@ -57,6 +57,13 @@ async function verify(name,path,width,wasmHash) {
     await page.waitForFunction(()=>document.documentElement.dataset.state);
     assert.equal(await page.locator('html').getAttribute('data-state'),'passed',await page.locator('#status').innerText());
     const initial=await result(); entry.steps.push(initial); assert.equal(initial.api_count,7); assert.equal(initial.value,7);
+    if(report.installed.provenance.api_profile==='0.2') {
+      assert.equal(initial.release2.material_union,7);assert.equal(initial.release2.offset,96);
+      assert.equal(initial.release2.stroke,24);assert.equal(initial.release2.clipped_cell,7.5);
+      assert.equal(initial.release2.original_bigint,'18446744073709551615');
+      assert.deepEqual(initial.worker.release2,initial.release2);
+    }
+    assert.equal(initial.worker.status,'passed');assert.equal(initial.worker.value,7);
     const before=await capture(page,entry,'initial');assert.ok(before.differingPixels>100);
     await page.locator('#parameter').fill('-3');await page.locator('#run').click();
     const changed=await result();entry.steps.push(changed);assert.equal(changed.value,-5);
@@ -68,9 +75,11 @@ async function verify(name,path,width,wasmHash) {
     const recovered=await result();entry.steps.push(recovered);assert.equal(recovered.status,'passed');assert.equal(recovered.value,-5);
     entry.layout=await page.evaluate(()=>({viewport:innerWidth,width:document.documentElement.scrollWidth}));
     assert.ok(entry.layout.width<=width+1);
-    await Promise.all(pending);assert.equal(entry.wasm.length,1,'默认初始化应通过HTTP加载单个wasm');
-    assert.equal(entry.wasm[0].sha256,wasmHash);assert.equal(entry.wasm[0].mime,'application/wasm');
-    assert.ok(new URL(entry.wasm[0].url).pathname.startsWith(path));
+    await Promise.all(pending);assert.equal(entry.wasm.length,2,'主线程和独立Worker各初始化一次同源wasm');
+    for(const resource of entry.wasm){
+      assert.equal(resource.sha256,wasmHash);assert.equal(resource.mime,'application/wasm');
+      assert.ok(new URL(resource.url).pathname.startsWith(path));
+    }
     entry.status='passed';
   }catch(error){entry.status='failed';entry.error=String(error.stack??error);}
   finally {
@@ -83,7 +92,7 @@ try {
   await writeFile(resolve(consumer,'package.json'),JSON.stringify({name:'rcmg-vite-consumer',private:true,type:'module'})+'\n','utf8');
   await command('npm-install-offline',[options.npmCli,'install','--offline','--ignore-scripts','--no-audit','--no-fund',
     '--package-lock=false','--registry=http://127.0.0.1:9',options.tarball],consumer);
-  for (const [source,destination] of [['browser_consumer.html','index.html'],['browser_consumer.mjs','app.mjs']]) {
+  for (const [source,destination] of [['browser_consumer.html','index.html'],['browser_consumer.mjs','app.mjs'],['browser_worker.mjs','browser_worker.mjs'],['release2_checks.mjs','release2_checks.mjs']]) {
     await writeFile(resolve(consumer,destination),(await readFile(resolve(here,source),'utf8')).replaceAll('@PACKAGE@',options.name),'utf8');
   }
   const installed=resolve(consumer,'node_modules',options.name);
@@ -96,7 +105,7 @@ try {
     const logs=[]; const outDir=resolve(site,'.'+path);
     const logger={hasWarned:false,info:message=>logs.push({level:'info',message}),warn:message=>logs.push({level:'warn',message}),
       warnOnce:message=>logs.push({level:'warn',message}),error:message=>logs.push({level:'error',message}),clearScreen(){},hasErrorLogged(){return false;}};
-    const built=await build({root:consumer,base:path,configFile:false,customLogger:logger,publicDir:false,
+    const built=await build({root:consumer,base:path,configFile:false,customLogger:logger,publicDir:false,worker:{format:'es'},
       build:{outDir,emptyOutDir:false,target:'es2022',assetsInlineLimit:0,minify:false}});
     const outputs=(Array.isArray(built)?built:[built]).flatMap(value=>value.output);
     const assets=outputs.filter(value=>value.fileName.endsWith('.wasm'));

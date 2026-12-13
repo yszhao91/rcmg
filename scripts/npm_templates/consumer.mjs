@@ -5,10 +5,10 @@ import { readFileSync } from 'node:fs';
 import * as esm from '@PACKAGE@';
 import * as explicitNode from '@PACKAGE@/node';
 import init, * as web from '@PACKAGE@/web';
+import {verifyRelease2} from './release2_checks.mjs';
 const require = createRequire(import.meta.url), cjs = require('@PACKAGE@');
 const f = values => new Float64Array(values);
-const names = ['segmentClosestPair', 'triangulatePolygon', 'transformPoints4', 'sampleBezier3',
-  'queryBvh', 'isolatePolynomialRoots', 'samplePolynomial'];
+const names = @API_NAMES@;
 for (const name of names) {
   assert.equal(esm[name], cjs[name], 'ESM/CJS必须复用同一函数和WASM实例');
   assert.equal(esm[name], explicitNode[name]);
@@ -32,5 +32,6 @@ function verify(api) {
   assert.deepEqual([...api.samplePolynomial(f([1,2]), f([-3]), 32)], [-5]);
 }
 verify(esm); verify(cjs); verify(web);
+const release2=names.includes('DelaunayGraph')?[esm,cjs,web].map(verifyRelease2):[];
 console.log(JSON.stringify({status:'passed', apis:names.length, modes:['node-esm','node-cjs','web-explicit-bytes'],
-  package_json:require.resolve('@PACKAGE@/package.json'), wasm:require.resolve('@PACKAGE@/web/rcmg_ffi_bg.wasm')}));
+  release2,package_json:require.resolve('@PACKAGE@/package.json'), wasm:require.resolve('@PACKAGE@/web/rcmg_ffi_bg.wasm')}));

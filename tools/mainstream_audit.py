@@ -70,6 +70,7 @@ def render(data):
     """同一JSON生成紧凑入口和折叠详表，避免另维护相互矛盾的进度。"""
     items = data["items"]
     counts = Counter(item["status"] for item in items)
+    by_id = {item["id"]: item for item in items}
     # 合同中的泛型、比较符是文字，不能让Markdown/Vue把它们当HTML标签。
     literal = lambda value: escape(value, quote=False).replace("|", r"\|")
     rows = ["# 主流能力、缺口与接口设计 / Mainstream capability audit", "",
@@ -84,8 +85,8 @@ def render(data):
              "", "## 先看这些结论", "",
              "- 经典MC、二维CDT、BVH/KD、QEM、线段距离、稀疏线代和前向一/二阶AD已有，不能重复列为全部缺失。",
              "- 体积密度ray march已有；通用SDF构建/安全步长命中、MC歧义处理、DC/DMC/Surface Nets及LOD缝合未交付。",
-             "- 普通点集DT与Voronoi的公共对偶合同未交付；既有Spade CDT与宿主破碎体算法不能代替。",
-             f"- {next(item for item in items if item['id']=='G09')['findings']}；轮廓偏移和公共Curve AD继续按各自条目保留未完成范围。",
+             f"- 普通点集DT（T02）：{LABELS[by_id['T02']['status']]}；同源Voronoi（T03）：{LABELS[by_id['T03']['status']]}。具体合同/验收见原条目，不能从CDT或宿主算法推断。",
+             f"- 平面材料布尔（G09）：{LABELS[by_id['G09']['status']]}；偏移/笔划（G10）：{LABELS[by_id['G10']['status']]}。原边/孔/来源、数值域和性能限制分别见条目；Curve AD按独立条目核对。",
              "- 首批P0的修复与残留分别按B03/S01/P04/N11/S08记录；局部修复不关闭整族性能、平台、绑定或产品验收。",
              "", "## 目录与使用", "",
              "下面按问题展开；每项只指定一个主Owner。完整输入/结果/错误/预算/单位/寿命与宿主关系见",

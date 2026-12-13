@@ -4,11 +4,11 @@
   "scope": "主流能力合同反向审查，不是每一公开函数等价性或全行业穷尽证明",
   "implementation_phase": "审计/11组合同基线保留；G09/G10按本文件后续有限实现和验收更新，不把实现存在当生产/性能成熟。",
   "execution_policy": {
-    "current": "0.1.0已发行；R2-01/02/03/04已有限签收。普通DT、同源Voronoi/凹孔域裁剪通过公开三CI/Pages与真实线上交互；R2-05剩余偏移绑定/外部消费、R2-06产品/尾部/注册发行仍开放。",
+    "current": "0.1.0已发行；R2-01/02/03/04已有限签收。正式偏移/笔划公开三CI/Pages与真实线上验证通过；完整0.2 npm候选真实安装/JS/TS/Vite/Worker通过，配方公开验收待完成。R2-05/06两包仍开放。",
     "delivery": "每节点分别记录Owner、规范数据、真实消费者、独立oracle、native/WASM、复杂输入/预设/随机种子、复制代码及性能；Git/CI/Pages/注册包分开签收",
     "p0": "产品非预期错误优先；相关P0优先修复，不把无关P0全量清理作为高收益功能的前置",
     "reuse": "优先直接吸收成熟开源实现：固定源码/版本，保规范原类型与唯一Owner，来源许可、退化域、性能差分和同源demo同节点验证。",
-    "next_node": "Complete R2-05 formal offset/stroke bindings and external package consumers, then R2-06 real Xor adaptation, tails and registry release. Preserve fixed six-package scope.",
+    "next_node": "Verify committed expanded npm recipe public closure, then R2-06 real Xor adaptation, performance tails and final registry release. Preserve fixed six-package scope.",
     "release_0_2": {
       "version": "0.2.0",
       "status": "in_progress",
@@ -93,7 +93,9 @@
             "R2-03",
             "R2-04"
           ],
-          "status": "in_progress"
+          "status": "in_progress",
+          "local_consumer_evidence": "../examples/evidence/release2-sdk-consumer-20261213.json",
+          "remaining": "Public source/CI acceptance of expanded SDK recipe; registry delivery remains R2-06."
         },
         {
           "id": "R2-06",

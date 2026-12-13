@@ -14,7 +14,7 @@
 | `algorithm` | 原几何依赖、通用算法、空间查询、碰撞和约束；独立 Rust 示例选择此项 |
 | `cad` / 其他领域 | 领域适配层仍公开；Rust WASM 编译与每项 API 的浏览器可运行性分别检查 |
 | `platform-*` | GPU、SIMD、外部语言扩展，按 feature 选入；不由 Web 示例自动启用 |
-| `rcmg-ffi/javascript` | 7 个显式 JavaScript 接口，覆盖最近点、三角化、矩阵、Bezier、BVH 和多项式；不是全库自动绑定 |
+| `rcmg-ffi/javascript` | 已发行0.1为7函数；0.2候选另含正式区域布尔/偏移/笔划、点集及同源对偶图。完整出站面归FFI的`wasm-api.json`，不是全库自动绑定 |
 
 原数学公开类型、边界检查、来源身份、数值错误、取消与预算合同不因平台变化而放宽。宿主负责把业务单位统一后传入，算法和 JS 桥不偷偷把米、厘米互换。
 
@@ -41,9 +41,21 @@ rcmg = { path = "../../rcmg", default-features = false, features = ["algorithm"]
 
 ## JavaScript 入口
 
+### 0.2开发候选与正式0.1的区别
+
+0.2候选包含10函数、11个拥有型结果/选项/图类和5枚举；这些是出站符号分类，不是26种算法。
+唯一清单为[FFI出站合同](../crates/rcmg-ffi/wasm-api.json)。npm装配器同时检查Web/Node生成声明，
+拒绝遗漏类、枚举或暗增未审核导出。ESM/CJS转发同一Node实例；Web仍须异步初始化。
+候选真实tgz已离线安装，Node三入口、严格ES2022 TypeScript及编译后运行、Vite根/子路径与
+390px浏览器主线程/独立Worker通过。拥有型对象用`free`释放，`take*`只转移一次，getter复制。
+生成声明原字节保留；包类型入口引入标准Disposable库，实测TypeScript5.9.3，不自造类声明。
+正式安装版仍为0.1.0；0.2最终版本、注册发布和产品/尾部性能验收继续按[版本计划](releases/0.2.0.md)推进。
+
+### 已发行0.1的接入方式
+
 正式 npm 包已发布：`npm install @xort/rcmg@0.1.0`。注册站制品已独立安装并核对全部153文件，Node ESM/CJS、严格TypeScript和编译后运行通过。浏览器/Vite初始化代码见[中英文README](../README.md#npm)；此包仍仅包含下列七接口，不把演示ABI当通用SDK。
 
-`rcmg-ffi` 使用可选 `wasm-bindgen = 0.2.118`，由 `javascript` feature 选入；具体计算依赖以该 crate 的 manifest 为准，Python 与 NumPy feature 不被连带启用。绑定只把数组变成原公共类型，调用原内核，再把结果或错误交回 JavaScript。当前全部 7 个命名导出如下；参数顺序、输出布局和异常准入的权威入口是 [javascript.rs](../crates/rcmg-ffi/src/javascript.rs)。
+`rcmg-ffi` 使用可选 `wasm-bindgen = 0.2.118`，由 `javascript` feature 选入；具体计算依赖以该 crate 的 manifest 为准，Python 与 NumPy feature 不被连带启用。绑定只把数组变成原公共类型，调用原内核，再把结果或错误交回 JavaScript。已发行0.1的7个命名导出如下；当前源码新增合同另见上节，参数顺序、输出布局和异常准入的权威入口是 [javascript.rs](../crates/rcmg-ffi/src/javascript.rs)。
 
 - `segmentClosestPair`：12 个 f64 端点分量和 4 个容差分量，返回两个参数、两个原坐标最近点、真实平方距离保守区间及坐标误差界。数值域/精度拒绝会抛异常，不能按未相交处理。
 - `triangulatePolygon`：平铺 f64 XY、累计环末索引、长度容差和工作预算。外环在先，后续为孔；返回原点索引三元组。原内核的错误和停止继续传出，不返回空网格伪装成功。

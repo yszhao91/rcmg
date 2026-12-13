@@ -1,7 +1,7 @@
 {
   "source_state": "committed",
-  "source_commit": "614496f7dd2ff5369ba32519f5288dc7eb86408e",
-  "base_commit": "614496f7dd2ff5369ba32519f5288dc7eb86408e",
+  "source_commit": "63bc13bb202e72a05aa095fe891661461909e52e",
+  "base_commit": "63bc13bb202e72a05aa095fe891661461909e52e",
   "recipe": {
     "inputs": [
       {
@@ -235,9 +235,14 @@
         "sha256": "e858e76e59855344e502dcbae86962e33ed40c3f7cce7732bf9b18470bc30115"
       },
       {
+        "path": "scripts/oss_release/npm_api.py",
+        "kind": "generator",
+        "sha256": "f4f24c14a26c1409882e7e0661b1a12001f7147304223b836ccf8509634f52b3"
+      },
+      {
         "path": "scripts/oss_release/npm_package.py",
         "kind": "generator",
-        "sha256": "7f566409dc34c39a19e9692f1fe3533b2bfd1f48394faa3af2735fd6ce19bec6"
+        "sha256": "c2dc2111749fe39fa7a5f9c711d34996ebb67e227f4710f2f0d507ac2ff69bc6"
       },
       {
         "path": "scripts/oss_release/npm_templates/browser.mts",
@@ -247,17 +252,22 @@
       {
         "path": "scripts/oss_release/npm_templates/browser_consumer.check.mjs",
         "kind": "generator",
-        "sha256": "417ac8e4e6d99f379bdf7176274261457410f2085371a771c4eb8c75c7ce1628"
+        "sha256": "b1f1efc6c37770cadc7a46d9f7e2be0cb9fdfa2e6ebc9c670b13a0ab4d443c14"
       },
       {
         "path": "scripts/oss_release/npm_templates/browser_consumer.html",
         "kind": "generator",
-        "sha256": "82d04f53a0d4efe467f6824dc1cf285da432d6b9eb5e02dd9659f64aec2c9026"
+        "sha256": "ad4344af29f053c3bb72bb0a2aa2b87240c401f814ced71cf224e8fb3075e9a5"
       },
       {
         "path": "scripts/oss_release/npm_templates/browser_consumer.mjs",
         "kind": "generator",
-        "sha256": "d95d431daaad68a01bbe68d8e79cec798bc23c37416251ab6c4742a42317c28a"
+        "sha256": "e2104464da7cd27f92998ea481e28a87b2f63a4fe694614250dc118d5f001f6c"
+      },
+      {
+        "path": "scripts/oss_release/npm_templates/browser_worker.mjs",
+        "kind": "generator",
+        "sha256": "e937a6bd13bce967a68a8a8b3999b0cd024b045d44085b1205165f66e9daab01"
       },
       {
         "path": "scripts/oss_release/npm_templates/consumer.cts",
@@ -267,7 +277,7 @@
       {
         "path": "scripts/oss_release/npm_templates/consumer.mjs",
         "kind": "generator",
-        "sha256": "217f2d880235f5c718cccd31d144156ec0a3c6e3bd460337d4efaae98b24bd0b"
+        "sha256": "8dfad1dca25c8973777075aafe6f2580d1ea750b6ef4423f4cc568799b9410ac"
       },
       {
         "path": "scripts/oss_release/npm_templates/consumer.mts",
@@ -277,12 +287,27 @@
       {
         "path": "scripts/oss_release/npm_templates/README.md",
         "kind": "generator",
-        "sha256": "75b99961cc2c110cbdbc82a019165222c542d60a8828279748e793d6d4ee32ea"
+        "sha256": "174405b3e7dfcf6a8b586bd37b14085a4ec3ea20d1739b97c56723729ee2fe91"
+      },
+      {
+        "path": "scripts/oss_release/npm_templates/README.release2.md",
+        "kind": "generator",
+        "sha256": "db3bb0b3f45044f7f299188f23b0a85ed3b1b75250e6bebfb306e007289f03f3"
+      },
+      {
+        "path": "scripts/oss_release/npm_templates/release2_checks.mjs",
+        "kind": "generator",
+        "sha256": "c5c7212e974cd6ec21ca35786094d21c17f936889d4b3f3237365c2ea5c4f9d6"
+      },
+      {
+        "path": "scripts/oss_release/npm_templates/release2_types.txt",
+        "kind": "generator",
+        "sha256": "eda5203645b73a1dbac2c3572fdae35172f7ee00e9f1862e74d7efd0070ee921"
       },
       {
         "path": "scripts/oss_release/npm_templates/verify_package.py",
         "kind": "generator",
-        "sha256": "31655ef355d557f32ec7670b26f5a65ff44f51bd0329ab3a868c58e48b741915"
+        "sha256": "4496279155d6663be6d3dbafdd3d2117bf428699c881c2899146fe5cbd87981e"
       },
       {
         "path": "scripts/oss_release/npm_workflow.py",
@@ -307,7 +332,7 @@
       {
         "path": "scripts/oss_release/publishing.py",
         "kind": "generator",
-        "sha256": "ea4c8d241d1a0fba04c3402db80c55e352641db282f9ed6b695889673b55c6b8"
+        "sha256": "b4fb52cbc7f19380563d962daf01de110ea0ade09f677af8a510e2d0821c09c6"
       },
       {
         "path": "scripts/oss_release/registry.py",
@@ -371,7 +396,7 @@
       "dependency_revisions": {},
       "distribution": "crates-io"
     },
-    "sha256": "2cbe8e6cd2366cd8013c124d674044e1054ad37b5e7c48232272a9209a00cffc"
+    "sha256": "aee50c0551444eec73be58ead20eb474455e220d7db361305a5e852dedba5c77"
   },
   "repository": "rcmg",
   "mode": "release",
@@ -407,7 +432,7 @@
     "rcmg-topo",
     "rcmg-traits"
   ],
-  "files": 3584,
+  "files": 3587,
   "resources": [
     {
       "source": "rcmg/crates/rcmg-algo/examples/delaunay_backend_probe.rs",
@@ -14583,6 +14608,13 @@
       "transformed": false
     },
     {
+      "source": "rcmg/crates/rcmg-ffi/wasm-api.json",
+      "path": "crates/rcmg-ffi/wasm-api.json",
+      "source_sha256": "b3d94980cd30a0c33bee2273bcdb702752949bdc906f221c558324d658b6bf59",
+      "sha256": "b3d94980cd30a0c33bee2273bcdb702752949bdc906f221c558324d658b6bf59",
+      "transformed": false
+    },
+    {
       "source": "rcmg/crates/rcmg-game/Cargo.toml",
       "path": "crates/rcmg-game/Cargo.toml",
       "source_sha256": "845f6cc2108e36e4723cc48ee203f13f9673233809046fff5a8d392d12644b03",
@@ -23944,15 +23976,15 @@
     {
       "source": "rcmg/docs/architecture/mainstream-audit.json",
       "path": "docs/architecture/mainstream-audit.json",
-      "source_sha256": "8e170f659b7e0d09a36389271767c61ba7d164bb6b00469e19b2f2808d52b70d",
-      "sha256": "8e170f659b7e0d09a36389271767c61ba7d164bb6b00469e19b2f2808d52b70d",
+      "source_sha256": "89b952a5bc2b8cdf121c550dccea9c3de799b0e23d3e94d5b699fbd26e7f47b9",
+      "sha256": "89b952a5bc2b8cdf121c550dccea9c3de799b0e23d3e94d5b699fbd26e7f47b9",
       "transformed": false
     },
     {
       "source": "rcmg/docs/architecture/mainstream-audit.md",
       "path": "docs/architecture/mainstream-audit.md",
-      "source_sha256": "758d49fa863e4a25896302c37db1f091ca9fa67456844f6315c19d01127ffc0f",
-      "sha256": "758d49fa863e4a25896302c37db1f091ca9fa67456844f6315c19d01127ffc0f",
+      "source_sha256": "b671ae677de4c6cd4c28618207fa9749b47af73a8850369efad6baf892caebc9",
+      "sha256": "b671ae677de4c6cd4c28618207fa9749b47af73a8850369efad6baf892caebc9",
       "transformed": false
     },
     {
@@ -24271,6 +24303,13 @@
       "transformed": false
     },
     {
+      "source": "rcmg/docs/examples/evidence/release2-offset-publication-20261213.json",
+      "path": "docs/examples/evidence/release2-offset-publication-20261213.json",
+      "source_sha256": "7a79dc0386cdad7f8e624b8ca45ff0450298abd7027484ff1cd08419f4c000d6",
+      "sha256": "7a79dc0386cdad7f8e624b8ca45ff0450298abd7027484ff1cd08419f4c000d6",
+      "transformed": false
+    },
+    {
       "source": "rcmg/docs/examples/evidence/release2-planar-20261213.json",
       "path": "docs/examples/evidence/release2-planar-20261213.json",
       "source_sha256": "14a9eb3b59a98778b253fc251ea9368f881e488daf571ee6de12fb14a682e12f",
@@ -24289,6 +24328,13 @@
       "path": "docs/examples/evidence/release2-runtime-dispatch-20261213.json",
       "source_sha256": "5c8c0709e38ae1c1097230a6dccca2548a4aa4cd15e9fe9f0e5dfa1e62d3a761",
       "sha256": "5c8c0709e38ae1c1097230a6dccca2548a4aa4cd15e9fe9f0e5dfa1e62d3a761",
+      "transformed": false
+    },
+    {
+      "source": "rcmg/docs/examples/evidence/release2-sdk-consumer-20261213.json",
+      "path": "docs/examples/evidence/release2-sdk-consumer-20261213.json",
+      "source_sha256": "1cb3d566990f807501cb73ceda2eb4fc91cc13c4bbee3ff8779145b98b40c276",
+      "sha256": "1cb3d566990f807501cb73ceda2eb4fc91cc13c4bbee3ff8779145b98b40c276",
       "transformed": false
     },
     {
@@ -24581,8 +24627,8 @@
     {
       "source": "rcmg/docs/releases/0.2.0.md",
       "path": "docs/releases/0.2.0.md",
-      "source_sha256": "233a5aece0df6847a426c97d2e4f949dbe2034ec0d841e69ec5c764be8e576f1",
-      "sha256": "233a5aece0df6847a426c97d2e4f949dbe2034ec0d841e69ec5c764be8e576f1",
+      "source_sha256": "c953b8c74fe484681d3fdee9290c38e61f170ea232dbdbe903819b9e7af4c496",
+      "sha256": "c953b8c74fe484681d3fdee9290c38e61f170ea232dbdbe903819b9e7af4c496",
       "transformed": false
     },
     {
@@ -24595,8 +24641,8 @@
     {
       "source": "rcmg/docs/WEB_AND_RUST_USAGE.md",
       "path": "docs/WEB_AND_RUST_USAGE.md",
-      "source_sha256": "1c23e5fa8767259cca09a3ba58843e4921431b7ec91a3bc1dab6fabbd072ac6f",
-      "sha256": "1c23e5fa8767259cca09a3ba58843e4921431b7ec91a3bc1dab6fabbd072ac6f",
+      "source_sha256": "0d491bed05142c1b77f1bc0c27aa62b92131e8a9161f6c18c09f661f1f0a3cf0",
+      "sha256": "0d491bed05142c1b77f1bc0c27aa62b92131e8a9161f6c18c09f661f1f0a3cf0",
       "transformed": false
     },
     {
@@ -26128,15 +26174,15 @@
     {
       "source": "rcmg/README.en.md",
       "path": "README.en.md",
-      "source_sha256": "4114324d40fd4e2f17994912698c6134f71e5318f3799d04406ed2a8679aa93d",
-      "sha256": "4114324d40fd4e2f17994912698c6134f71e5318f3799d04406ed2a8679aa93d",
+      "source_sha256": "b023a3496adb572fd064c440e63eda45b3a01e7d9bd34a13e0bde255691c9371",
+      "sha256": "b023a3496adb572fd064c440e63eda45b3a01e7d9bd34a13e0bde255691c9371",
       "transformed": false
     },
     {
       "source": "rcmg/README.md",
       "path": "README.md",
-      "source_sha256": "45dc453e3974b63563e7f212d2eae4d89887394d78f2646f874f138c963ae722",
-      "sha256": "45dc453e3974b63563e7f212d2eae4d89887394d78f2646f874f138c963ae722",
+      "source_sha256": "24499ec8b8cb2d2a81c38749f2ce98bb10ac008d0ffd5acfb75c9822c8c2e07e",
+      "sha256": "24499ec8b8cb2d2a81c38749f2ce98bb10ac008d0ffd5acfb75c9822c8c2e07e",
       "transformed": false
     },
     {
@@ -26632,8 +26678,8 @@
     {
       "source": "rcmg/tools/mainstream_audit.py",
       "path": "tools/mainstream_audit.py",
-      "source_sha256": "da7c33cf67990352b5728059607a98f694fe8dc8419e425f35c5fa3615f711b9",
-      "sha256": "da7c33cf67990352b5728059607a98f694fe8dc8419e425f35c5fa3615f711b9",
+      "source_sha256": "46715b04cfa75a28ecd7021529d6b6723cd72219a0839897b8791cf682ebac23",
+      "sha256": "46715b04cfa75a28ecd7021529d6b6723cd72219a0839897b8791cf682ebac23",
       "transformed": false
     },
     {
@@ -26746,7 +26792,13 @@
     {
       "source": null,
       "path": "scripts/npm_package.py",
-      "sha256": "7f566409dc34c39a19e9692f1fe3533b2bfd1f48394faa3af2735fd6ce19bec6",
+      "sha256": "c2dc2111749fe39fa7a5f9c711d34996ebb67e227f4710f2f0d507ac2ff69bc6",
+      "transformed": true
+    },
+    {
+      "source": null,
+      "path": "scripts/npm_api.py",
+      "sha256": "f4f24c14a26c1409882e7e0661b1a12001f7147304223b836ccf8509634f52b3",
       "transformed": true
     },
     {
@@ -26776,7 +26828,7 @@
     {
       "source": null,
       "path": "scripts/npm_templates/README.md",
-      "sha256": "75b99961cc2c110cbdbc82a019165222c542d60a8828279748e793d6d4ee32ea",
+      "sha256": "174405b3e7dfcf6a8b586bd37b14085a4ec3ea20d1739b97c56723729ee2fe91",
       "transformed": true
     },
     {
@@ -26788,7 +26840,7 @@
     {
       "source": null,
       "path": "scripts/npm_templates/consumer.mjs",
-      "sha256": "217f2d880235f5c718cccd31d144156ec0a3c6e3bd460337d4efaae98b24bd0b",
+      "sha256": "8dfad1dca25c8973777075aafe6f2580d1ea750b6ef4423f4cc568799b9410ac",
       "transformed": true
     },
     {
@@ -26806,25 +26858,49 @@
     {
       "source": null,
       "path": "scripts/npm_templates/browser_consumer.mjs",
-      "sha256": "d95d431daaad68a01bbe68d8e79cec798bc23c37416251ab6c4742a42317c28a",
+      "sha256": "e2104464da7cd27f92998ea481e28a87b2f63a4fe694614250dc118d5f001f6c",
       "transformed": true
     },
     {
       "source": null,
       "path": "scripts/npm_templates/browser_consumer.html",
-      "sha256": "82d04f53a0d4efe467f6824dc1cf285da432d6b9eb5e02dd9659f64aec2c9026",
+      "sha256": "ad4344af29f053c3bb72bb0a2aa2b87240c401f814ced71cf224e8fb3075e9a5",
       "transformed": true
     },
     {
       "source": null,
       "path": "scripts/npm_templates/browser_consumer.check.mjs",
-      "sha256": "417ac8e4e6d99f379bdf7176274261457410f2085371a771c4eb8c75c7ce1628",
+      "sha256": "b1f1efc6c37770cadc7a46d9f7e2be0cb9fdfa2e6ebc9c670b13a0ab4d443c14",
       "transformed": true
     },
     {
       "source": null,
       "path": "scripts/npm_templates/verify_package.py",
-      "sha256": "31655ef355d557f32ec7670b26f5a65ff44f51bd0329ab3a868c58e48b741915",
+      "sha256": "4496279155d6663be6d3dbafdd3d2117bf428699c881c2899146fe5cbd87981e",
+      "transformed": true
+    },
+    {
+      "source": null,
+      "path": "scripts/npm_templates/README.release2.md",
+      "sha256": "db3bb0b3f45044f7f299188f23b0a85ed3b1b75250e6bebfb306e007289f03f3",
+      "transformed": true
+    },
+    {
+      "source": null,
+      "path": "scripts/npm_templates/release2_checks.mjs",
+      "sha256": "c5c7212e974cd6ec21ca35786094d21c17f936889d4b3f3237365c2ea5c4f9d6",
+      "transformed": true
+    },
+    {
+      "source": null,
+      "path": "scripts/npm_templates/release2_types.txt",
+      "sha256": "eda5203645b73a1dbac2c3572fdae35172f7ee00e9f1862e74d7efd0070ee921",
+      "transformed": true
+    },
+    {
+      "source": null,
+      "path": "scripts/npm_templates/browser_worker.mjs",
+      "sha256": "e937a6bd13bce967a68a8a8b3999b0cd024b045d44085b1205165f66e9daab01",
       "transformed": true
     },
     {

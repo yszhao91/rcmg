@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "owner": "rcmg-ffi",
+  "scope": "Reviewed runtime export surface by package minor version, not full Rust capability coverage or algorithm counts",
+  "binding_generator": "wasm-bindgen0.2.118",
+  "profiles": {
+    "0.1": {
+      "functions": ["segmentClosestPair", "triangulatePolygon", "transformPoints4", "sampleBezier3", "queryBvh", "isolatePolynomialRoots", "samplePolynomial"],
+      "classes": [],
+      "enums": [],
+      "description_cn": "七项API（0.1有限函数面）",
+      "description_en": "Seven explicitly supported functions (0.1 bounded surface)"
+    },
+    "0.2": {
+      "functions": ["segmentClosestPair", "triangulatePolygon", "transformPoints4", "sampleBezier3", "queryBvh", "isolatePolynomialRoots", "samplePolynomial", "polygonBoolean", "polygonOffset", "polylineStroke"],
+      "classes": ["DelaunayGraph", "DelaunayOptions", "DelaunayResult", "DelaunayUpdate", "PlanarBooleanOptions", "PlanarOffsetOptions", "PlanarOffsetResult", "PlanarRegionResult", "VoronoiCellResult", "VoronoiClipOptions", "VoronoiResult"],
+      "enums": ["DelaunayStrategy", "PlanarBooleanOperation", "PlanarCap", "PlanarFillRule", "PlanarJoin"],
+      "description_cn": "10个函数、11个拥有型/选项类、5个枚举（不是26个算法，也不是全部Rust能力）",
+      "description_en": "10 functions, 11 owning/options classes and 5 enums (not 26 algorithms or the entire Rust API)"
+    }
+  },
+  "initialization": {
+    "node": "Synchronous CommonJS/WASM initialization; root ESM forwards exactly the same class/function instances",
+    "web": "Explicit asynchronous default init; initSync is generated initialization support, not counted as a computational API"
+  },
+  "ownership": "TypedArray getters copy; owning results free explicitly; takePrimal/takeMaterial/takeNormalizedInput transfer once; graph edits take original bigint IDs, not snapshot indices",
+  "references": ["https://nodejs.org/api/packages.html#conditional-exports", "https://docs.npmjs.com/cli/v11/configuring-npm/package-json/#exports"]
+}

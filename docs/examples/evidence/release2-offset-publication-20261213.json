@@ -1,0 +1,494 @@
+{
+  "status": "public_CI_Pages_and_bounded_online_verified",
+  "private_source": "614496f7dd2ff5369ba32519f5288dc7eb86408e",
+  "public_source": "d82473b47a53c3009a25bbb66658146f24c60553",
+  "public_tree_files_verified": 3661,
+  "CI": [
+    {
+      "id": 49106319431,
+      "name": "rcmg documentation and browser demos",
+      "conclusion": "success"
+    },
+    {
+      "id": 49106319322,
+      "name": "Prepare verified RCMG npm inputs",
+      "conclusion": "success"
+    },
+    {
+      "id": 49106319294,
+      "name": "Independent Rust and Web",
+      "conclusion": "success"
+    }
+  ],
+  "online": {
+    "independent_scenarios": 9,
+    "actual_copied_JS": 13,
+    "strict_copied_TS": 13,
+    "menu_entries": 197,
+    "menu_routes": 681,
+    "critical_files_and_retired_404": 248,
+    "real_parameters_seed_Worker_stop_and_recovery": true
+  },
+  "official_pages": {
+    "source_public": "d82473b47a53c3009a25bbb66658146f24c60553",
+    "ci_run": 49106319431,
+    "artifact": 16673098147,
+    "official_zip_sha256": "0e02a0187a9c68cf9cd69c4de65f1425b1a4bf125132bca2a9d375596b7ccde2",
+    "clean_api_members": 10058,
+    "old_planar_prototype_absent": true
+  },
+  "limitations": [
+    "Bounded raw generated APIs and focused pages. Full npm recipe/installed SDK is a separate node. R2-05/06 and registry0.2 remain open.",
+    "Public CI and browser group counts are not algorithm counts."
+  ],
+  "raw_files": [
+    {
+      "path": "offset-public-ci/workflow-runs.json",
+      "sha256": "08902b8290cfc2e939d8c15dede6d482a9895742ef2b3fe55a1cab640084855d"
+    },
+    {
+      "path": "offset-public-ci/extraction.json",
+      "sha256": "85b6a1e5e04dd0b1ea2b5944ca144068b4e716d60d165b0c294f2ecbc4d604d7"
+    },
+    {
+      "path": "offset-public-ci/online-critical.json",
+      "sha256": "0b4ee2d525fd74e3cb1a155c49f5ce8e9c3013fd3efac29a53c0866550cbc1c6"
+    },
+    {
+      "path": "online-offset-d824/browser.json",
+      "sha256": "eb5b79e9f0545f6a0032c1e0a40d61f1227cc18a9d543f73bb5164b4a6e7d0bc"
+    },
+    {
+      "path": "online-offset-d824/browser_adaptive.mjs",
+      "sha256": "1968343a1f6ca6bfacb7777b75b9bfe4e94342d2d2521c07518365e98ab55b73"
+    },
+    {
+      "path": "online-offset-d824/browser_atan2.mjs",
+      "sha256": "ea7b1534a44ffc14217f03b68746ff9954821f8a05175fdc86dffc1c1029eea5"
+    },
+    {
+      "path": "online-offset-d824/browser_boolean.mjs",
+      "sha256": "f6d3835ffb0196752bcd73d62f281316f0376fb45198754e73132d6c01a62c54"
+    },
+    {
+      "path": "online-offset-d824/browser_clarity.mjs",
+      "sha256": "2939a494b45af6157174dbe387fe584eac93c77a013820e1c7cca3175a439d46"
+    },
+    {
+      "path": "online-offset-d824/browser_cubic_offset.mjs",
+      "sha256": "6c9f48fc8ffe33f3973a8eb903976104e08de7990a980bc5aec5e0ef7d43886a"
+    },
+    {
+      "path": "online-offset-d824/browser_curve_ad.mjs",
+      "sha256": "71490de4b5a11ba1382ae22f78cf3bad616684f0a932ab4298cd500e87b560dd"
+    },
+    {
+      "path": "online-offset-d824/browser_curve_certificates.mjs",
+      "sha256": "5f618c689c1f14c0f2b957ea84a072dc3ef3f9c65f262bd56d579f6bc8c6eca2"
+    },
+    {
+      "path": "online-offset-d824/browser_curve_edit.mjs",
+      "sha256": "b9b480c71d144a6fc394a090ccb98c57971233b5871ebf5883e45763e0561216"
+    },
+    {
+      "path": "online-offset-d824/browser_curve_offset.mjs",
+      "sha256": "584b5aa7a0106c4084ae60fbdc1cdbf01df4310678ed07ae087b108e48cb2f54"
+    },
+    {
+      "path": "online-offset-d824/browser_curve_plane.mjs",
+      "sha256": "a8865a20d03cd46d958dfe1ca77731b47d272ff567df4bf2844612d4c9798430"
+    },
+    {
+      "path": "online-offset-d824/browser_displacement.mjs",
+      "sha256": "4069c2f11c7a8d0f62dc934f63f38d7e13e2c18353962aa7324bd874b50dfb4f"
+    },
+    {
+      "path": "online-offset-d824/browser_engine.mjs",
+      "sha256": "4fb8ef580f483e569f65405b89f660b06bc3ef83fd417d6e1e353b82fa0caa50"
+    },
+    {
+      "path": "online-offset-d824/browser_euler.mjs",
+      "sha256": "8e641599e664d3c49358ea7782e2ead7ddf01e4b3b19875b07bb7088ff15c9bf"
+    },
+    {
+      "path": "online-offset-d824/browser_fillet.mjs",
+      "sha256": "530ae2a423e2554321ae0eeec613e54b39afe702bbd2a8e05c1b11b77cac8850"
+    },
+    {
+      "path": "online-offset-d824/browser_fixed_quadrature.mjs",
+      "sha256": "2577ce5652bc039873a719dc45209a16ca42d8ea48bd93da23a238d52ade0af0"
+    },
+    {
+      "path": "online-offset-d824/browser_geometry.mjs",
+      "sha256": "d2acee50c68d70e1652a42996be72ea2bad17a5f741bf9340a5957be9579b090"
+    },
+    {
+      "path": "online-offset-d824/browser_gjk.mjs",
+      "sha256": "b238941cb9ab75183ed627a9cbbce7cb4389df65192493ea8ea2f568395dc779"
+    },
+    {
+      "path": "online-offset-d824/browser_housing.mjs",
+      "sha256": "53cdded47ab9b1ea85afd4812f358fe1417c6ff1b2c84c5fa42e3248c8a13d49"
+    },
+    {
+      "path": "online-offset-d824/browser_hydration.mjs",
+      "sha256": "ab9652b3f03891ee2b9b3b190bc424f50bada980fa03321b4a6223321aa0e391"
+    },
+    {
+      "path": "online-offset-d824/browser_independent.mjs",
+      "sha256": "df3e9f71dc4c3fbcf0e6cbc7de040f667c9c0357822d71aff94832c1b24b9466"
+    },
+    {
+      "path": "online-offset-d824/browser_interface.mjs",
+      "sha256": "36af07f00a573dcdc71de5dac6eba78db47d2e416803f84957ca7841fe319825"
+    },
+    {
+      "path": "online-offset-d824/browser_measurement.mjs",
+      "sha256": "d9d9e78bcb29844c2aa722c829edb3b405e2419f89d72b947e0c8b42151b8c8e"
+    },
+    {
+      "path": "online-offset-d824/browser_menu.mjs",
+      "sha256": "f630b67be3856a28b916e60a10b522681611870b9aad728ea522970b2a4e8a49"
+    },
+    {
+      "path": "online-offset-d824/browser_native_domain.mjs",
+      "sha256": "fc8be4c32914e7bc73cec66f833f70bf8ef123c392224afa2b311f5936dd7e4b"
+    },
+    {
+      "path": "online-offset-d824/browser_normal.mjs",
+      "sha256": "9f986b43b225e487ac45f98f147557d2812e4ee1ce3b927515b0ef3835e8c8fc"
+    },
+    {
+      "path": "online-offset-d824/browser_offset.mjs",
+      "sha256": "451d6331849f3be7fdfd26d072c093e5423ae17200368400cd8e0748b5c85275"
+    },
+    {
+      "path": "online-offset-d824/browser_polygon.mjs",
+      "sha256": "e9b791848a411536e9a119eefb01298ea1b569c5badf9704ea1c959813866e5c"
+    },
+    {
+      "path": "online-offset-d824/browser_registration.mjs",
+      "sha256": "ef62a3dc00c3d456b9369a352a67c91aec729d60e9fed4e9d096531dec9814ff"
+    },
+    {
+      "path": "online-offset-d824/browser_robot_ik.mjs",
+      "sha256": "43ae609943dd0f70d00b5aa0651eba0604e8b7bb2c5489e098ec2abcef812eb5"
+    },
+    {
+      "path": "online-offset-d824/browser_sample_estimates.mjs",
+      "sha256": "8f61681713b7dcd17c97f83043325de07f6c86594cee43ac82774cf460d1206f"
+    },
+    {
+      "path": "online-offset-d824/browser_sampling.mjs",
+      "sha256": "beedb1f516db375dee811f45275ae7fea463882f8157ee94f38c7c8bdc20420d"
+    },
+    {
+      "path": "online-offset-d824/browser_seam.mjs",
+      "sha256": "86962640aa7d74ac2f2ed606f3bf05d94f89fce82a91941c1d0dc33d032dab3a"
+    },
+    {
+      "path": "online-offset-d824/browser_select.mjs",
+      "sha256": "dd0c9fe35d27592c8a8a54966f4ec051387792f87b36ae57d74a0789b0dfa6c0"
+    },
+    {
+      "path": "online-offset-d824/browser_showcase.mjs",
+      "sha256": "919eab8b734fe6f6fb8040843a847028f719709b3070cc5827050c6c400fe3ff"
+    },
+    {
+      "path": "online-offset-d824/browser_sobol.mjs",
+      "sha256": "89083ce6ca3e6a507c5032ddc3645322818bcdb9d1e7b28495cf467dd2c4bfd6"
+    },
+    {
+      "path": "online-offset-d824/browser_topology_validation.mjs",
+      "sha256": "f2e67244c5fa27208f1e682f285d1e2a268db63ec7161e5e1c3d6392676263aa"
+    },
+    {
+      "path": "online-offset-d824/formal-closed-band.png",
+      "sha256": "cd7bbec2cd9a335bf97d071a419c26953b59446eed6848fe534e5abee9a9286c"
+    },
+    {
+      "path": "online-offset-d824/formal-crossing.png",
+      "sha256": "3b7853cd44736244607717c0ac46f729cb2e80f79a0a38e0c2eadf96e10a22d2"
+    },
+    {
+      "path": "online-offset-d824/formal-holes.png",
+      "sha256": "a980b54b14383727f6ad8a57edb5ca3daefc532cd2f5bece06610694b36b4abc"
+    },
+    {
+      "path": "online-offset-d824/formal-neck-split.png",
+      "sha256": "6cd4aff265279e347c6a69542312fd602329486045cfc9b3892b09417e3f5d07"
+    },
+    {
+      "path": "online-offset-d824/formal-offset-mobile.png",
+      "sha256": "484b1743abd2c260f56aa0eecd34f7aef79a85b41e3ca0a68c569b174c3e73a5"
+    },
+    {
+      "path": "online-offset-d824/offset-copied-code.json",
+      "sha256": "f5a166acc465b30d5e5ea2ca79368fc35cbec1734def4996785a2d9e6fce7496"
+    },
+    {
+      "path": "online-offset-d824/runner.mjs",
+      "sha256": "52011c185f03698194d1a1fa5d1b4cd4b6489cf6ee39df270a6a1e005f1e1fac"
+    },
+    {
+      "path": "online-offset-d824/tsconfig.json",
+      "sha256": "ea861d3ca20966fec7468ee556757c1593692b6b96801e6247ef41b146e7edae"
+    },
+    {
+      "path": "online-offset-d824/offset-copies/copy-0.mts",
+      "sha256": "88be544d383892e6655b0ba2818bc1af61ce7503b4cfca4b8463ed025081c916"
+    },
+    {
+      "path": "online-offset-d824/offset-copies/copy-1.mts",
+      "sha256": "801f899e69bc3e3c81f2e5bb1d3afd149542532b3e5ab463e9af3d08c8fe3006"
+    },
+    {
+      "path": "online-offset-d824/offset-copies/copy-10.mts",
+      "sha256": "00996c0784e72b711ec1b4c0d4051fcd77e198fa4920ce6ffdb28f5edcd74590"
+    },
+    {
+      "path": "online-offset-d824/offset-copies/copy-11.mts",
+      "sha256": "39483436e3582a61bd63e92a5f758c8e395f1e532a9b2930c01cfc1a1b62049c"
+    },
+    {
+      "path": "online-offset-d824/offset-copies/copy-12.mts",
+      "sha256": "c407c72a9785901782c49052f98232cc9f132a5e156d579b17035ba05b68de36"
+    },
+    {
+      "path": "online-offset-d824/offset-copies/copy-2.mts",
+      "sha256": "0346d8994d275bc7cc51a3ff492edf6af148051b525e6f26eaac87513113f7e7"
+    },
+    {
+      "path": "online-offset-d824/offset-copies/copy-3.mts",
+      "sha256": "52ddd3b177ef192e60a65b4a02e32cbbe755034aeaa68246b856d7e5381ce2c2"
+    },
+    {
+      "path": "online-offset-d824/offset-copies/copy-4.mts",
+      "sha256": "99c4244456389ea6b8f3dacc33bd3ffd1d50d47e287e9e31985c55e0f80e0e52"
+    },
+    {
+      "path": "online-offset-d824/offset-copies/copy-5.mts",
+      "sha256": "6633482580c77850e622050ae21176740a9f7d86a3f9fa0fd1e1b46462dd32eb"
+    },
+    {
+      "path": "online-offset-d824/offset-copies/copy-6.mts",
+      "sha256": "562c2b74bc85d9044434f41d2a40fac03ed3f2bacf6df16e35b4b50ff10016ab"
+    },
+    {
+      "path": "online-offset-d824/offset-copies/copy-7.mts",
+      "sha256": "062eaace7fb188475dc921c3c6d846f4ee357a18ce5f26b183e7b831313f4614"
+    },
+    {
+      "path": "online-offset-d824/offset-copies/copy-8.mts",
+      "sha256": "ab4911f01e7d22541917b11897923178bd8b958283e5a8ff1f11b1f6dab9f357"
+    },
+    {
+      "path": "online-offset-d824/offset-copies/copy-9.mts",
+      "sha256": "812b2f805cf12a4d44a5e236377365b5336581531f9eecf51611b4e737481a36"
+    },
+    {
+      "path": "online-offset-d824/offset-copies/pkg/rcmg_ffi.d.ts",
+      "sha256": "bbef1f26f0bd76713f0400b2a3ff487cb9aa08c8f477b4e603d55ec36e212eaa"
+    },
+    {
+      "path": "online-offset-d824/offset-copies/pkg/rcmg_ffi_bg.wasm.d.ts",
+      "sha256": "9d9f5f58e558a3ee1677ac8d671aa2d6f5640d06f064b70891fbde5bdc22b583"
+    },
+    {
+      "path": "online-offset-menu-d824/browser.json",
+      "sha256": "58f97b57ae82aee77bf875a8457a7f4af5fa2ecfb5a3788bbbff659456ba795e"
+    },
+    {
+      "path": "online-offset-menu-d824/browser_adaptive.mjs",
+      "sha256": "1968343a1f6ca6bfacb7777b75b9bfe4e94342d2d2521c07518365e98ab55b73"
+    },
+    {
+      "path": "online-offset-menu-d824/browser_atan2.mjs",
+      "sha256": "ea7b1534a44ffc14217f03b68746ff9954821f8a05175fdc86dffc1c1029eea5"
+    },
+    {
+      "path": "online-offset-menu-d824/browser_boolean.mjs",
+      "sha256": "f6d3835ffb0196752bcd73d62f281316f0376fb45198754e73132d6c01a62c54"
+    },
+    {
+      "path": "online-offset-menu-d824/browser_clarity.mjs",
+      "sha256": "2939a494b45af6157174dbe387fe584eac93c77a013820e1c7cca3175a439d46"
+    },
+    {
+      "path": "online-offset-menu-d824/browser_cubic_offset.mjs",
+      "sha256": "6c9f48fc8ffe33f3973a8eb903976104e08de7990a980bc5aec5e0ef7d43886a"
+    },
+    {
+      "path": "online-offset-menu-d824/browser_curve_ad.mjs",
+      "sha256": "71490de4b5a11ba1382ae22f78cf3bad616684f0a932ab4298cd500e87b560dd"
+    },
+    {
+      "path": "online-offset-menu-d824/browser_curve_certificates.mjs",
+      "sha256": "5f618c689c1f14c0f2b957ea84a072dc3ef3f9c65f262bd56d579f6bc8c6eca2"
+    },
+    {
+      "path": "online-offset-menu-d824/browser_curve_edit.mjs",
+      "sha256": "b9b480c71d144a6fc394a090ccb98c57971233b5871ebf5883e45763e0561216"
+    },
+    {
+      "path": "online-offset-menu-d824/browser_curve_offset.mjs",
+      "sha256": "584b5aa7a0106c4084ae60fbdc1cdbf01df4310678ed07ae087b108e48cb2f54"
+    },
+    {
+      "path": "online-offset-menu-d824/browser_curve_plane.mjs",
+      "sha256": "a8865a20d03cd46d958dfe1ca77731b47d272ff567df4bf2844612d4c9798430"
+    },
+    {
+      "path": "online-offset-menu-d824/browser_displacement.mjs",
+      "sha256": "4069c2f11c7a8d0f62dc934f63f38d7e13e2c18353962aa7324bd874b50dfb4f"
+    },
+    {
+      "path": "online-offset-menu-d824/browser_engine.mjs",
+      "sha256": "4fb8ef580f483e569f65405b89f660b06bc3ef83fd417d6e1e353b82fa0caa50"
+    },
+    {
+      "path": "online-offset-menu-d824/browser_euler.mjs",
+      "sha256": "8e641599e664d3c49358ea7782e2ead7ddf01e4b3b19875b07bb7088ff15c9bf"
+    },
+    {
+      "path": "online-offset-menu-d824/browser_fillet.mjs",
+      "sha256": "530ae2a423e2554321ae0eeec613e54b39afe702bbd2a8e05c1b11b77cac8850"
+    },
+    {
+      "path": "online-offset-menu-d824/browser_fixed_quadrature.mjs",
+      "sha256": "2577ce5652bc039873a719dc45209a16ca42d8ea48bd93da23a238d52ade0af0"
+    },
+    {
+      "path": "online-offset-menu-d824/browser_geometry.mjs",
+      "sha256": "d2acee50c68d70e1652a42996be72ea2bad17a5f741bf9340a5957be9579b090"
+    },
+    {
+      "path": "online-offset-menu-d824/browser_gjk.mjs",
+      "sha256": "b238941cb9ab75183ed627a9cbbce7cb4389df65192493ea8ea2f568395dc779"
+    },
+    {
+      "path": "online-offset-menu-d824/browser_housing.mjs",
+      "sha256": "53cdded47ab9b1ea85afd4812f358fe1417c6ff1b2c84c5fa42e3248c8a13d49"
+    },
+    {
+      "path": "online-offset-menu-d824/browser_hydration.mjs",
+      "sha256": "ab9652b3f03891ee2b9b3b190bc424f50bada980fa03321b4a6223321aa0e391"
+    },
+    {
+      "path": "online-offset-menu-d824/browser_independent.mjs",
+      "sha256": "df3e9f71dc4c3fbcf0e6cbc7de040f667c9c0357822d71aff94832c1b24b9466"
+    },
+    {
+      "path": "online-offset-menu-d824/browser_interface.mjs",
+      "sha256": "36af07f00a573dcdc71de5dac6eba78db47d2e416803f84957ca7841fe319825"
+    },
+    {
+      "path": "online-offset-menu-d824/browser_measurement.mjs",
+      "sha256": "d9d9e78bcb29844c2aa722c829edb3b405e2419f89d72b947e0c8b42151b8c8e"
+    },
+    {
+      "path": "online-offset-menu-d824/browser_menu.mjs",
+      "sha256": "f630b67be3856a28b916e60a10b522681611870b9aad728ea522970b2a4e8a49"
+    },
+    {
+      "path": "online-offset-menu-d824/browser_native_domain.mjs",
+      "sha256": "fc8be4c32914e7bc73cec66f833f70bf8ef123c392224afa2b311f5936dd7e4b"
+    },
+    {
+      "path": "online-offset-menu-d824/browser_normal.mjs",
+      "sha256": "9f986b43b225e487ac45f98f147557d2812e4ee1ce3b927515b0ef3835e8c8fc"
+    },
+    {
+      "path": "online-offset-menu-d824/browser_offset.mjs",
+      "sha256": "451d6331849f3be7fdfd26d072c093e5423ae17200368400cd8e0748b5c85275"
+    },
+    {
+      "path": "online-offset-menu-d824/browser_polygon.mjs",
+      "sha256": "e9b791848a411536e9a119eefb01298ea1b569c5badf9704ea1c959813866e5c"
+    },
+    {
+      "path": "online-offset-menu-d824/browser_registration.mjs",
+      "sha256": "ef62a3dc00c3d456b9369a352a67c91aec729d60e9fed4e9d096531dec9814ff"
+    },
+    {
+      "path": "online-offset-menu-d824/browser_robot_ik.mjs",
+      "sha256": "43ae609943dd0f70d00b5aa0651eba0604e8b7bb2c5489e098ec2abcef812eb5"
+    },
+    {
+      "path": "online-offset-menu-d824/browser_sample_estimates.mjs",
+      "sha256": "8f61681713b7dcd17c97f83043325de07f6c86594cee43ac82774cf460d1206f"
+    },
+    {
+      "path": "online-offset-menu-d824/browser_sampling.mjs",
+      "sha256": "beedb1f516db375dee811f45275ae7fea463882f8157ee94f38c7c8bdc20420d"
+    },
+    {
+      "path": "online-offset-menu-d824/browser_seam.mjs",
+      "sha256": "86962640aa7d74ac2f2ed606f3bf05d94f89fce82a91941c1d0dc33d032dab3a"
+    },
+    {
+      "path": "online-offset-menu-d824/browser_select.mjs",
+      "sha256": "dd0c9fe35d27592c8a8a54966f4ec051387792f87b36ae57d74a0789b0dfa6c0"
+    },
+    {
+      "path": "online-offset-menu-d824/browser_showcase.mjs",
+      "sha256": "919eab8b734fe6f6fb8040843a847028f719709b3070cc5827050c6c400fe3ff"
+    },
+    {
+      "path": "online-offset-menu-d824/browser_sobol.mjs",
+      "sha256": "89083ce6ca3e6a507c5032ddc3645322818bcdb9d1e7b28495cf467dd2c4bfd6"
+    },
+    {
+      "path": "online-offset-menu-d824/browser_topology_validation.mjs",
+      "sha256": "f2e67244c5fa27208f1e682f285d1e2a268db63ec7161e5e1c3d6392676263aa"
+    },
+    {
+      "path": "online-offset-menu-d824/dark-example-menu.png",
+      "sha256": "c401fea4f8698e38e67c30fb9c5affbc73ee445eeee5d87808f12a482e9b16d5"
+    },
+    {
+      "path": "online-offset-menu-d824/example-menu-current.png",
+      "sha256": "43e4212aba81eeb1a3f9aeaa22b8d2e6fd12afae8b24823b298ab67752bdb225"
+    },
+    {
+      "path": "online-offset-menu-d824/homepage-categories.png",
+      "sha256": "2377749e6277630da315bd883f16b19fb7dfab18c7167334b7b02af4402ff8b4"
+    },
+    {
+      "path": "online-offset-menu-d824/homepage-english-menu.png",
+      "sha256": "c101b5f62f3522569893aff2ef483654c88cfd44b5b24ae62c095a52f1831a68"
+    },
+    {
+      "path": "online-offset-menu-d824/mobile-example-menu.png",
+      "sha256": "a73878bf42323c141e8f7ab6ad027313b350a8a888145bdaf4630df341241f55"
+    },
+    {
+      "path": "online-offset-menu-d824/runner.mjs",
+      "sha256": "52011c185f03698194d1a1fa5d1b4cd4b6489cf6ee39df270a6a1e005f1e1fac"
+    },
+    {
+      "path": "online-offset-d824.log",
+      "sha256": "db2a4fe16f102d70d154af683b3b2e45266aaaeffa06936c1beedb7a7b8cab94"
+    },
+    {
+      "path": "online-offset-menu-d824.log",
+      "sha256": "2b681bbecfaa623b1bffe33760749311a5277cb6ee94efa5de5d77dda2252dd5"
+    },
+    {
+      "path": "online-offset-types-d824.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "offset-public-critical-qualified.log",
+      "sha256": "3b9ecfed34658ffdcd0dfbfd364d9fe69d23d656fc45b0cf9d0fed77455122e2"
+    },
+    {
+      "path": "check-offset-publication.mjs",
+      "sha256": "d0d71dd57f0abccc80c7cb9f1b5b245e7c01928b96c38de9d5df3d27ba512c5d"
+    },
+    {
+      "path": "offset-download-pages.log",
+      "sha256": "449756f5a55c870a9190e4986858dfc5f5cbd14509947bc0bc7818021a34c221"
+    }
+  ]
+}

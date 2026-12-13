@@ -4,7 +4,7 @@
 
 ## 中文
 
-RCMG 的 Rust / WebAssembly 数学与几何绑定，供 Node.js、浏览器和 TypeScript 调用。**当前为 7 个显式 API，不是完整 RCMG JavaScript API**。27 个 Rust 子库的公开数据结构不会自动成为 JS 导出。算法仍由原 Rust 内核实现；本包不依赖 Xor App，没有 npm 运行时依赖，链接的 Rust 依赖许可仍需保留。
+RCMG 的 Rust / WebAssembly 数学与几何绑定，供 Node.js、浏览器和 TypeScript 调用。**当前包含 @API_SCOPE_CN@，不是完整 RCMG JavaScript API**。27 个 Rust 子库的公开数据结构不会自动成为 JS 导出。算法仍由原 Rust 内核实现；本包不依赖 Xor App，没有 npm 运行时依赖，链接的 Rust 依赖许可仍需保留。
 
 ### 安装与调用方式
 
@@ -56,11 +56,11 @@ void main();
 
 所有绑定同步计算，非法输入或预算拒绝会抛错，不转换为空结果。数组跨 WASM 有复制；`maxWork` 是高层工作项，不是毫秒、指令数或完整内存上限。BVH 构建是有输入上限的同步步骤，查询预算不限制构建；求根另有展开式容量及 2000000 分量操作上限。宿主应将大任务放入 Worker，本包不暗中创建线程。
 
-输入坐标与长度容差使用同一单位，平方距离用单位²。完整数组布局见[返回布局](#result-layouts)和随包 `.d.ts`。六类在线实验只覆盖这七个接口；未导出的曲面、拓扑、一般布尔/偏置、领域与 GPU 功能不能据此视为 JS 已支持。
+输入坐标与长度容差使用同一单位，平方距离用单位²。完整数组布局见[返回布局](#result-layouts)和随包 `.d.ts`，当前版本的函数/类/枚举清单见 `API_SURFACE.json`。未列入显式出站面的曲面、三维CAD操作、领域与GPU功能不能据此视为JS已支持。
 
 ## English
 
-RCMG provides Rust/WebAssembly mathematics and geometry bindings for Node.js, browsers and TypeScript. **There are currently 7 explicit APIs, not a complete RCMG JavaScript API.** Public data structures in the 27 Rust crates are not automatically exported to JS. Algorithms use their original Rust kernels. This package does not depend on the Xor App and has no npm runtime dependencies; linked Rust dependency licenses still apply.
+RCMG provides Rust/WebAssembly mathematics and geometry bindings for Node.js, browsers and TypeScript. **The current surface contains @API_SCOPE_EN@, not a complete RCMG JavaScript API.** Public data structures in the 27 Rust crates are not automatically exported to JS. Algorithms use their original Rust kernels. This package does not depend on the Xor App and has no npm runtime dependencies; linked Rust dependency licenses still apply.
 
 ### Installation and entry points
 
@@ -112,7 +112,9 @@ void main();
 
 Bindings compute synchronously. Invalid inputs and budget failures throw rather than become empty results. WASM boundaries copy arrays. `maxWork` counts high-level work, not milliseconds, instructions or total memory. BVH construction is an input-bounded synchronous step; query budgets do not bound construction. Root isolation also has expansion-capacity and 2000000 component-operation limits. Use a host-managed Worker for large jobs; the package creates no hidden threads.
 
-Coordinates and length tolerances share one unit; squared distance uses unit². See [result layouts](#result-layouts) and the included `.d.ts` for array contracts. Six online labs cover these seven interfaces only. Unexported surfaces, topology, general Booleans/offsets, domains and GPU functionality are not thereby available to JS.
+Coordinates and length tolerances share one unit; squared distance uses unit². See [result layouts](#result-layouts), the included `.d.ts` and `API_SURFACE.json` for this version's explicit surface. Unlisted surfaces, 3D CAD operations, domains and GPU functionality are not thereby available to JS.
+
+@RELEASE2_GUIDE@
 
 ## Seven API examples
 

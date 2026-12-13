@@ -7,11 +7,11 @@ from pathlib import Path
 
 if __package__:
     from .legal import npm_materials
+    from .npm_api import surface, validate_declaration
 else:
     from legal import npm_materials
+    from npm_api import surface, validate_declaration
 
-APIS = ("segmentClosestPair", "triangulatePolygon", "transformPoints4", "sampleBezier3",
-        "queryBvh", "isolatePolynomialRoots", "samplePolynomial")
 TEMPLATES = Path(__file__).with_name("npm_templates")
 DEFAULT_VERSION = "0.1.0"
 
@@ -33,10 +33,11 @@ def identity(name, version):
 
 
 def entrypoints():
-    node = {"types": "./node/rcmg_ffi.d.ts", "import": "./node/index.mjs", "require": "./node/rcmg_ffi.js"}
-    web = {"types": "./web/rcmg_ffi.d.ts", "default": "./web/rcmg_ffi.js"}
+    node = {"types": "./node/index.d.ts", "import": "./node/index.mjs", "require": "./node/rcmg_ffi.js"}
+    web = {"types": "./web/index.d.ts", "default": "./web/rcmg_ffi.js"}
     return {".": {"node": node, "default": web}, "./node": node, "./web": web,
-            "./web/rcmg_ffi_bg.wasm": "./web/rcmg_ffi_bg.wasm", "./package.json": "./package.json"}
+            "./web/rcmg_ffi_bg.wasm": "./web/rcmg_ffi_bg.wasm", "./package.json": "./package.json",
+            "./api-surface.json": "./API_SURFACE.json"}
 
 
 def prepare(web: Path, node: Path, legal: Path, output: Path, *, name="@xort/rcmg",
@@ -44,6 +45,7 @@ def prepare(web: Path, node: Path, legal: Path, output: Path, *, name="@xort/rcm
             registry_report_sha256: str, expected_lock_sha256: str, extra_legal=()):
     """可供导出器/CI调用；新目录只写白名单字节，并保留各生成产物独立SHA。"""
     identity(name, version)
+    api = surface(version)
     if output.exists():
         raise ValueError("输出必须为尚不存在的新目录，禁止覆盖旧候选")
     if not build_note.strip():
@@ -51,9 +53,7 @@ def prepare(web: Path, node: Path, legal: Path, output: Path, *, name="@xort/rcm
     payloads, inputs = {}, []
     for target, directory in (("web", web), ("node", node)):
         declaration = (directory / "rcmg_ffi.d.ts").read_text(encoding="utf-8")
-        declared = set(re.findall(r"export function (\w+)\(", declaration)) - {"initSync"}
-        if declared != set(APIS):
-            raise ValueError(f"{target} 声明并非本包明确支持的七项API：{sorted(declared)}")
+        validate_declaration(declaration, api, target)
         for suffix in (".js", ".d.ts", "_bg.wasm", "_bg.wasm.d.ts"):
             source = directory / ("rcmg_ffi" + suffix)
             data = source.read_bytes()
@@ -66,21 +66,31 @@ def prepare(web: Path, node: Path, legal: Path, output: Path, *, name="@xort/rcm
     # 原生CommonJS文件保持原字节/文件名，仅用子目录package类型声明限定解析。
     payloads["node/package.json"] = json_bytes({"type": "commonjs"})
     payloads["node/index.mjs"] = ("// 仅复用同一 CommonJS/WASM 实例，不复制计算或初始化。\n"
-                                 "export { " + ", ".join(APIS) + " } from './rcmg_ffi.js';\n").encode("utf-8")
+                                 "export { " + ", ".join(api["exports"]) + " } from './rcmg_ffi.js';\n").encode("utf-8")
+    # 保留原生成d.ts字节，只用类型入口引入标准Disposable库，不让ES2022消费者
+    # 因新拥有型对象的Symbol.dispose声明报错；不手写另一套类/方法类型。
+    types='/// <reference lib="esnext.disposable" />\nexport * from "./rcmg_ffi.js";\n'
+    payloads["node/index.d.ts"] = types.encode("utf-8")
+    payloads["web/index.d.ts"] = (types+'export { default } from "./rcmg_ffi.js";\n').encode("utf-8")
+    payloads["API_SURFACE.json"] = json_bytes({"owner":"rcmg-ffi","profile":api["profile"],
+        **{k:api[k] for k in ("functions","classes","enums")},
+        "owner_manifest_sha256":sha(api["contract_path"].read_bytes())})
     legal_payloads, legal_inputs, legal_evidence = npm_materials(
         legal, registry_report, registry_report_sha256, expected_lock_sha256, extra_legal)
     payloads.update(legal_payloads)
     inputs.extend(legal_inputs)
-    payloads["README.md"] = (TEMPLATES / "README.md").read_text(encoding="utf-8").replace("@PACKAGE@", name).replace("@VERSION@", version).encode("utf-8")
+    guide = (TEMPLATES / "README.release2.md").read_text(encoding="utf-8") if api["profile"]=="0.2" else ""
+    readme=(TEMPLATES / "README.md").read_text(encoding="utf-8").replace("@RELEASE2_GUIDE@",guide)
+    payloads["README.md"] = readme.replace("@PACKAGE@", name).replace("@VERSION@", version).replace("@API_SCOPE_CN@",api["description_cn"]).replace("@API_SCOPE_EN@",api["description_en"]).encode("utf-8")
     payloads["package.json"] = json_bytes({
-        "name": name, "version": version, "description": "RCMG 七项有限 Rust/WASM 数学与几何接口",
+        "name": name, "version": version, "description": "RCMG Rust/WASM 数学与几何接口：" + api["description_cn"],
         "type": "module", "private": True, "license": "MIT OR Apache-2.0",
-        "main": "./node/rcmg_ffi.js", "module": "./web/rcmg_ffi.js", "types": "./web/rcmg_ffi.d.ts",
-        "exports": entrypoints(), "files": ["web/", "node/", "licenses/", "README.md", "LICENSE-MIT", "LICENSE-APACHE", "PROVENANCE.json"],
+        "main": "./node/rcmg_ffi.js", "module": "./web/rcmg_ffi.js", "types": "./web/index.d.ts",
+        "exports": entrypoints(), "files": ["web/", "node/", "licenses/", "README.md", "LICENSE-MIT", "LICENSE-APACHE", "PROVENANCE.json", "API_SURFACE.json"],
         "repository": {"type": "git", "url": "https://github.com/yszhao91/rcmg.git"}})
     # 原材料与输入身份可复验；法律批准、账号权限及最终构建仍由发布门禁核定。
     payloads["PROVENANCE.json"] = json_bytes({"schema_version": 1, "package": name, "version": version,
-        "build_note": build_note, "api_coverage": list(APIS), "source_artifacts": inputs,
+        "build_note": build_note, "api_coverage": api["exports"], "api_categories": {k:api[k] for k in ("functions","classes","enums")}, "api_profile":api["profile"], "source_artifacts": inputs,
         "legal_evidence": legal_evidence, "scope_ownership_verified": False, "publication_ready": False,
         "remaining_release_checks": ["核验npm名称/scope归属与版本", "审阅已封装的原许可与闭包局限", "对齐最终提交、构建及消费者证据"],
         "files": [{"path": path, "bytes": len(data), "sha256": sha(data)} for path, data in sorted(payloads.items())]})
