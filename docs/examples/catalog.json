@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "title": "RCMG 示例与数据/算法入口目录",
-  "updated": "2026-12-11",
+  "updated": "2026-12-13",
   "roots": {
     "rcmg": "独立 RCMG 根；Xor 源树为 rcmg/",
     "xor": "Xor 源树根，仅 --layout xor 访问；standalone 只将 examples/oss-rcmg-* 映射到包内同路径，验收原件标 recorded_external"
@@ -635,6 +635,7 @@
         "showcase-constraint-system-four-bar",
         "showcase-project-parametric-plate",
         "showcase-boolean-copy-array",
+        "showcase-boolean-housing",
         "showcase-boolean-precision"
       ],
       "gap": "仅所列入口的有限合同；源码/原生/WASM/网页验收分别记录，不表示该库全部算法已展示。",
@@ -28459,6 +28460,220 @@
         {
           "id": "rectangular-nine",
           "preset": "九个方孔 / Nine rectangular holes"
+        }
+      ]
+    },
+    {
+      "id": "showcase-boolean-housing",
+      "title": "三维布尔：多孔壳体再求交、差、并",
+      "category": "algorithms",
+      "kind": "web_lab",
+      "source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/cases/boolean_housing.rs"
+      },
+      "source_present": true,
+      "entry_selector": "boolean-housing",
+      "modules": [
+        "rcmg-cad"
+      ],
+      "support_modules": [
+        "rcmg-core",
+        "rcmg-topo",
+        "rcmg-geometry",
+        "rcmg-curve",
+        "rcmg-surface",
+        "rcmg-mesh"
+      ],
+      "visual_url": "labs.html#showcase-boolean-housing",
+      "checks": {
+        "rust_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/release2-housing-20261213.json"
+            }
+          ],
+          "scope": "本轮真实复合壳体及独立体积/拓扑oracle；原生/WASM、Chrome参数/种子/停止/JS/严格浏览器TS。不是任意工业模型、正式npm API或生产性能认证。"
+        },
+        "rust_native": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/release2-housing-20261213.json"
+            }
+          ],
+          "scope": "本轮真实复合壳体及独立体积/拓扑oracle；原生/WASM、Chrome参数/种子/停止/JS/严格浏览器TS。不是任意工业模型、正式npm API或生产性能认证。"
+        },
+        "wasm_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/release2-housing-20261213.json"
+            }
+          ],
+          "scope": "本轮真实复合壳体及独立体积/拓扑oracle；原生/WASM、Chrome参数/种子/停止/JS/严格浏览器TS。不是任意工业模型、正式npm API或生产性能认证。"
+        },
+        "wasm_run": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/release2-housing-20261213.json"
+            }
+          ],
+          "scope": "本轮真实复合壳体及独立体积/拓扑oracle；原生/WASM、Chrome参数/种子/停止/JS/严格浏览器TS。不是任意工业模型、正式npm API或生产性能认证。"
+        },
+        "visual_interaction": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "rcmg",
+              "path": "docs/examples/evidence/release2-housing-20261213.json"
+            }
+          ],
+          "scope": "本轮真实复合壳体及独立体积/拓扑oracle；原生/WASM、Chrome参数/种子/停止/JS/严格浏览器TS。不是任意工业模型、正式npm API或生产性能认证。"
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "新复合壳体消费者，各阶段独立验收；不继承旧案例或原生测试来代替网页。"
+        }
+      },
+      "description": "先切内腔、底孔和贯穿侧壁，再对真实复合实体求交/差/并。每步读取上一结果，不用网格假切割。",
+      "units": "基准长度m，整体scale无量纲；结果长度m、体积m³。f32 BRep与f64边界积分，不是任意精度CAD。",
+      "web_adaptation": "CAD唯一布尔入口；Topo连接边界分量并继续分面，空间接点与UV分类预算分开。Web Worker执行，Three.js只显示原回执。",
+      "capability_ids": [
+        "GeometryAlgorithms"
+      ],
+      "runtime": {
+        "kind": "showcase",
+        "case_id": "boolean-housing",
+        "execution": "worker",
+        "presets": {
+          "连续加工 / Machining": {
+            "scale": 1,
+            "wall_m": 0.2,
+            "radius_m": 0.15,
+            "rows": 2,
+            "columns": 3,
+            "side_ports": true,
+            "finish": "none",
+            "geometric_tolerance_m": 1e-06
+          },
+          "壳体求交 / Intersection": {
+            "scale": 1,
+            "wall_m": 0.2,
+            "radius_m": 0.15,
+            "rows": 2,
+            "columns": 3,
+            "side_ports": true,
+            "finish": "intersection",
+            "geometric_tolerance_m": 1e-06
+          },
+          "壳体切除 / Difference": {
+            "scale": 1,
+            "wall_m": 0.2,
+            "radius_m": 0.15,
+            "rows": 2,
+            "columns": 3,
+            "side_ports": true,
+            "finish": "difference",
+            "geometric_tolerance_m": 1e-06
+          },
+          "壳体合并 / Union": {
+            "scale": 1,
+            "wall_m": 0.2,
+            "radius_m": 0.15,
+            "rows": 2,
+            "columns": 3,
+            "side_ports": true,
+            "finish": "union",
+            "geometric_tolerance_m": 1e-06
+          },
+          "薄壁九孔 / Thin nine holes": {
+            "scale": 0.5,
+            "wall_m": 0.15,
+            "radius_m": 0.08,
+            "rows": 3,
+            "columns": 3,
+            "side_ports": true,
+            "finish": "none",
+            "geometric_tolerance_m": 1e-06
+          },
+          "厚壁单孔 / Thick one hole": {
+            "scale": 2,
+            "wall_m": 0.35,
+            "radius_m": 0.25,
+            "rows": 1,
+            "columns": 1,
+            "side_ports": false,
+            "finish": "none",
+            "geometric_tolerance_m": 1e-06
+          }
+        }
+      },
+      "rust_command": "cargo run --manifest-path examples/showcase/Cargo.toml --bin rcmg-showcase-cli -- boolean-housing '<JSON>'",
+      "title_en": "3D Boolean: machined hollow housing",
+      "binding_source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/runtime.rs"
+      },
+      "kernel_sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-cad/src/exact_brep_boolean.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-topo/src/face_split_open/join.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-topo/src/pcurve_domain/continuity.rs"
+        }
+      ],
+      "rustdoc_paths": [
+        "domain/cad/api/kernel/boolean/fn.execute_brep_boolean.html"
+      ],
+      "structure_ids": [],
+      "constraint_variants": [],
+      "scenario_group": "boolean-exact",
+      "view_up_axis": "z",
+      "navigation_group": "modeling",
+      "input_scenarios": [
+        {
+          "id": "none",
+          "preset": "连续加工 / Machining",
+          "goal": "观察内腔、六个底孔和两侧壁开孔，每一步都改变原生BRep。"
+        },
+        {
+          "id": "intersection",
+          "preset": "壳体求交 / Intersection",
+          "goal": "截面穿过已有孔；观察孔变开口、圆柱壁保留以及材料体积减半。"
+        },
+        {
+          "id": "difference",
+          "preset": "壳体切除 / Difference",
+          "goal": "切除右半壳体；观察底孔被打开，左半材料与侧孔保留。"
+        },
+        {
+          "id": "union",
+          "preset": "壳体合并 / Union",
+          "goal": "把已加工壳体与大体合并；右半空腔填充，左半细节保留。"
+        },
+        {
+          "id": "thin-nine",
+          "preset": "薄壁九孔 / Thin nine holes",
+          "goal": "比较壁厚、孔布局和实际尺寸变化；切换步骤，核对原体积、真实面和来源。"
+        },
+        {
+          "id": "thick-one",
+          "preset": "厚壁单孔 / Thick one hole",
+          "goal": "比较壁厚、孔布局和实际尺寸变化；切换步骤，核对原体积、真实面和来源。"
         }
       ]
     },

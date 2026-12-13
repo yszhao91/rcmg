@@ -5,7 +5,10 @@ use rcmg_cad::api::{analysis::measurement::*, kernel::boolean::ExactBrepBooleanR
 use rcmg_topo::{BRepTopology, SurfaceGeometry};
 use serde_json::{Value, json};
 
-pub(super) fn operands(target: &BRepTopology, tools: &[BRepTopology]) -> Result<Scene, String> {
+pub(super) fn operands<'a>(
+    target: &BRepTopology,
+    tools: impl IntoIterator<Item = &'a BRepTopology>,
+) -> Result<Scene, String> {
     let mut scene = brep_feature_scene(target)?;
     for tool in tools {
         let mut extra = brep_feature_scene(tool)?;

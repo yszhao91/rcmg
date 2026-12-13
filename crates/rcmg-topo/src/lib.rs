@@ -115,14 +115,15 @@ pub use face_split::{
     FaceSplitError, FaceSplitOccurrence, FaceSplitResult, split_brep_face_by_closed_loop,
 };
 pub use face_split_open::{
-    OpenFaceSplitError, OpenFaceSplitResult, split_brep_face_by_open_chain,
+    FaceBoundaryJoinError, FaceBoundaryJoinResult, OpenFaceSplitError, OpenFaceSplitResult,
+    join_brep_face_boundary_loops_in_place, split_brep_face_by_open_chain,
     split_brep_face_by_open_chain_in_place, split_brep_face_by_periodic_chain,
     split_brep_face_by_periodic_chain_in_place,
 };
 pub use pcurve::PCurveError;
 pub use pcurve_domain::{
-    ExactParameterFaceDomain, ExactParameterLoop, OrientedPCurveSegment, PCurveDomainError,
-    PCurveDomainOptions, ParameterFaceLocation, ParameterInteriorOverlapError,
+    ExactParameterFaceDomain, ExactParameterLoop, OrientedPCurveSegment, PCurveContinuityBudget,
+    PCurveDomainError, PCurveDomainOptions, ParameterFaceLocation, ParameterInteriorOverlapError,
     PreparedParameterLoop, TessellatedParameterFace, classify_parameter_loop, surface_u_period,
 };
 pub use radial_edge::{

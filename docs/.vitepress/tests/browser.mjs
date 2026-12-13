@@ -23,6 +23,7 @@ import {checkRegistration} from './browser_registration.mjs';
 import {checkExampleMenu} from './browser_menu.mjs';
 import {checkSampling} from './browser_sampling.mjs';
 import {checkBoolean} from './browser_boolean.mjs';
+import {checkHousing} from './browser_housing.mjs';
 import {checkPolylineFillet} from './browser_fillet.mjs';
 import {checkInterface} from './browser_interface.mjs';
 import {checkIndependent} from './browser_independent.mjs';
@@ -69,6 +70,7 @@ await writeFile(resolve(output,'browser_registration.mjs'),await readFile(new UR
 await writeFile(resolve(output,'browser_menu.mjs'),await readFile(new URL('./browser_menu.mjs',import.meta.url)));
 await writeFile(resolve(output,'browser_sampling.mjs'),await readFile(new URL('./browser_sampling.mjs',import.meta.url)));
 await writeFile(resolve(output,'browser_boolean.mjs'),await readFile(new URL('./browser_boolean.mjs',import.meta.url)));
+await writeFile(resolve(output,'browser_housing.mjs'),await readFile(new URL('./browser_housing.mjs',import.meta.url)));
 await writeFile(resolve(output,'browser_fillet.mjs'),await readFile(new URL('./browser_fillet.mjs',import.meta.url)));
 await writeFile(resolve(output,'browser_curve_offset.mjs'),await readFile(new URL('./browser_curve_offset.mjs',import.meta.url)));
 await writeFile(resolve(output,'runner.mjs'),await readFile(fileURLToPath(import.meta.url)));
@@ -167,6 +169,7 @@ try {
   else if(args.checks==='menu') {await checkExampleMenu({page,url,run,returned,output,catalog,directory});}
   else if(args.checks==='sampling') {await checkSampling({page,url,run,returned,pixels,output,catalog});}
   else if(args.checks==='boolean') {await checkBoolean({page,url,run,returned,pixels,output,catalog});}
+  else if(args.checks==='housing') {await checkHousing({page,url,run,returned,pixels,output,catalog,directory});}
   else if(args.checks==='fixed-quadrature') {await checkFixedQuadrature({page,url,run,returned,pixels,output,catalog});}
   else if(args.checks==='displacement') {await checkDisplacements({page,url,run,returned,pixels,output,catalog});}
   else if(args.checks==='sample-displacement') {await checkSampleDisplacement({page,url,run,returned,pixels,output,catalog});}

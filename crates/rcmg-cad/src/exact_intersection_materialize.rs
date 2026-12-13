@@ -97,6 +97,8 @@ pub enum IntersectionMaterializeError {
     UnsupportedBoundaryTopology,
     /// 开放链拓扑面分裂失败。
     OpenFaceSplit(rcmg_topo::OpenFaceSplitError),
+    /// 不同边界分量的事务连接失败，保留Topo原始错误。
+    BoundaryJoin(rcmg_topo::FaceBoundaryJoinError),
     /// 开放链分裂后的参数域无法建立，保留具体面与底层诊断。
     OpenPartitionDomain {
         /// 无法建立参数域的分区面。
@@ -128,6 +130,7 @@ impl fmt::Display for IntersectionMaterializeError {
             Self::BoundaryResidualExceeded(_) => "交线开放链端点超出有界边界恢复带",
             Self::UnsupportedBoundaryTopology => "交线开放链当前只支持外环到外环分裂",
             Self::OpenFaceSplit(_) => "交线开放链拓扑面分裂失败",
+            Self::BoundaryJoin(_) => "交线开放链边界分量连接失败",
             Self::OpenPartitionDomain { .. } => "交线开放链分区参数域无效",
             Self::DegenerateOpenPartition(_) => "交线开放链产生零测度分区",
             Self::LoopAssignment(_) => "交线闭环孔环归属规划失败",
@@ -154,6 +157,7 @@ impl fmt::Display for IntersectionMaterializeError {
                 diagnostic::format_boundary_residual(formatter, message, diagnostic)
             }
             Self::OpenFaceSplit(error) => write!(formatter, "{message}: {error}"),
+            Self::BoundaryJoin(error) => write!(formatter, "{message}: {error}"),
             Self::OpenPartitionDomain { face, error } => {
                 write!(formatter, "{message}: 面 {face:?}: {error}")
             }

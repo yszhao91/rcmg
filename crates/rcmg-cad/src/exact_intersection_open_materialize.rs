@@ -2,9 +2,9 @@
 
 extern crate alloc;
 
-mod tolerance;
 mod parameterized;
 mod timing;
+mod tolerance;
 
 use alloc::vec::Vec;
 use rcmg_topo::{AnchoredBoundaryPoint, BRepTopology, OpenFaceSplitResult};
@@ -90,6 +90,7 @@ fn materialize_open_chain_impl(
         options,
         parameterized::OpenMaterializeMode::Atomic(supplied_second_inner_loops),
     )
+    .and_then(parameterized::OpenFaceChange::into_split)
 }
 
 /// 在谱系路由指定的后代面上实体化开放链，并手工指定第二面孔环。
@@ -131,6 +132,7 @@ pub(crate) fn materialize_open_face_chain_on_face_parameterized(
         options,
         parameterized::OpenMaterializeMode::Atomic(Some(second_inner_loops)),
     )
+    .and_then(parameterized::OpenFaceChange::into_split)
 }
 
 /// 自动规划孔环归属，并在谱系路由指定的后代面上实体化开放链。
@@ -169,6 +171,7 @@ pub(crate) fn materialize_open_face_chain_on_face_auto_parameterized(
         options,
         parameterized::OpenMaterializeMode::Atomic(None),
     )
+    .and_then(parameterized::OpenFaceChange::into_split)
 }
 
 /// 操作数批量事务使用的延迟全局校验入口。
@@ -179,7 +182,7 @@ pub(crate) fn materialize_open_face_chain_on_face_auto_parameterized_batch(
     target_face: rcmg_topo::FaceId,
     surface: FaceParameterization<'_>,
     options: IntersectionMaterializeOptions,
-) -> Result<MaterializedOpenFaceSplit, IntersectionMaterializeError> {
+) -> Result<parameterized::OpenFaceChange, IntersectionMaterializeError> {
     parameterized::materialize_open_face_chain(
         topology,
         graph,

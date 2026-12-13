@@ -9,11 +9,9 @@ pub(crate) use preparation::{
     prepare_operand_intersections,
 };
 
-use diagnostics::{
-    boundary_reuse_error, trace_boundary_refinement_ranges,
-};
-use helpers::*;
 use super::*;
+use diagnostics::{boundary_reuse_error, trace_boundary_refinement_ranges};
+use helpers::*;
 
 /// 消费事务候选并尝试物化一个操作数；需要切边时丢弃候选，只返回新图。
 pub(crate) fn attempt_materialize_operand_intersections_owned(
@@ -23,16 +21,11 @@ pub(crate) fn attempt_materialize_operand_intersections_owned(
     options: IntersectionMaterializeOptions,
     allow_boundary_reuse: bool,
 ) -> Result<OwnedOperandIntersectionMaterializeAttempt, OperandIntersectionMaterializeError> {
-    match prepare_operand_intersections(
-        &candidate,
-        graph,
-        operand,
-        options,
-        allow_boundary_reuse,
-    )? {
-        OperandIntersectionPreparation::RefinedGraph(refined) => {
-            Ok(OwnedOperandIntersectionMaterializeAttempt::RefinedGraph(refined))
-        }
+    match prepare_operand_intersections(&candidate, graph, operand, options, allow_boundary_reuse)?
+    {
+        OperandIntersectionPreparation::RefinedGraph(refined) => Ok(
+            OwnedOperandIntersectionMaterializeAttempt::RefinedGraph(refined),
+        ),
         OperandIntersectionPreparation::Prepared(prepared) => {
             materialize_prepared_operand_intersections_owned(
                 candidate,
@@ -86,10 +79,10 @@ pub(crate) fn materialize_prepared_operand_intersections_owned(
             timing
                 .measure(OperandMaterializeStage::RefreshPlans, || {
                     mapping_registry.refresh_plans(
-                    &candidate,
-                    graph,
-                    &lineages,
-                    options.geometric_tolerance,
+                        &candidate,
+                        graph,
+                        &lineages,
+                        options.geometric_tolerance,
                     )
                 })
                 .map_err(OperandIntersectionMaterializeError::Routing)?;
@@ -100,9 +93,14 @@ pub(crate) fn materialize_prepared_operand_intersections_owned(
             .ok_or(OperandIntersectionMaterializeError::MissingLineage(
                 chain.face,
             ))?;
-        let source_geometry = candidate.faces.get(chain.face.face_id.0).ok_or(
-            OperandIntersectionMaterializeError::UnsupportedSurface(chain.face.face_id),
-        )?.surface.clone();
+        let source_geometry = candidate
+            .faces
+            .get(chain.face.face_id.0)
+            .ok_or(OperandIntersectionMaterializeError::UnsupportedSurface(
+                chain.face.face_id,
+            ))?
+            .surface
+            .clone();
         let parameterization = FaceParameterization::from_geometry(&source_geometry).ok_or(
             OperandIntersectionMaterializeError::UnsupportedSurface(chain.face.face_id),
         )?;
@@ -150,7 +148,9 @@ pub(crate) fn materialize_prepared_operand_intersections_owned(
                         options,
                         refined,
                     )?;
-                    return Ok(OwnedOperandIntersectionMaterializeAttempt::RefinedGraph(refined));
+                    return Ok(OwnedOperandIntersectionMaterializeAttempt::RefinedGraph(
+                        refined,
+                    ));
                 }
                 BoundaryReuseResolution::PartitionChain => {
                     replace_with_singletons(&mut pending, chain_index, graph, &chain)?;
@@ -173,7 +173,9 @@ pub(crate) fn materialize_prepared_operand_intersections_owned(
                             graph.edges.len(),
                             refined.edges.len(),
                         );
-                        return Ok(OwnedOperandIntersectionMaterializeAttempt::RefinedGraph(refined));
+                        return Ok(OwnedOperandIntersectionMaterializeAttempt::RefinedGraph(
+                            refined,
+                        ));
                     }
                     let target_face = reused[0].leaf_face;
                     let edges = reused.clone();
@@ -203,13 +205,7 @@ pub(crate) fn materialize_prepared_operand_intersections_owned(
             "route-chain",
         );
         let route_result = timing.measure(OperandMaterializeStage::RouteChain, || {
-            lineage.route_chain_parameterized(
-                &candidate,
-                graph,
-                &chain,
-                parameterization,
-                options,
-            )
+            lineage.route_chain_parameterized(&candidate, graph, &chain, parameterization, options)
         });
         drop(route_trace);
         let target_face = match route_result {
@@ -237,13 +233,13 @@ pub(crate) fn materialize_prepared_operand_intersections_owned(
             }
             Err(FaceFragmentLineageError::CrossesDescendants) => {
                 match lineage.refine_graph_for_chain_parameterized(
-                        &candidate,
-                        graph,
-                        &chain,
-                        parameterization,
-                        mapping_registry.mappings(),
-                        options,
-                    ) {
+                    &candidate,
+                    graph,
+                    &chain,
+                    parameterization,
+                    mapping_registry.mappings(),
+                    options,
+                ) {
                     Ok(refined) => {
                         trace_refinement_request(
                             "cross-descendants",
@@ -252,21 +248,29 @@ pub(crate) fn materialize_prepared_operand_intersections_owned(
                             graph.edges.len(),
                             refined.edges.len(),
                         );
-                        return Ok(OwnedOperandIntersectionMaterializeAttempt::RefinedGraph(refined));
+                        return Ok(OwnedOperandIntersectionMaterializeAttempt::RefinedGraph(
+                            refined,
+                        ));
                     }
                     Err(FaceFragmentLineageError::MissingBoundaryCut(diagnostic)) => {
-                        let unresolved_boundary = |partitioned_chain_count, partition_graph_edge| {
-                            overlap_diagnostic.clone().map_or_else(
-                                || FaceFragmentLineageError::MissingBoundaryCut(diagnostic.clone()),
-                                |overlap| FaceFragmentLineageError::BoundaryRoutingUnresolved {
-                                    cut: diagnostic.clone(),
-                                    overlap,
-                                    partitioned_chain_count,
-                                    partition_graph_edge,
-                                },
-                            )
-                        };
-                        let local_chains = match lineage.partition_chain_by_descendant_parameterized(
+                        let unresolved_boundary =
+                            |partitioned_chain_count, partition_graph_edge| {
+                                overlap_diagnostic.clone().map_or_else(
+                                    || {
+                                        FaceFragmentLineageError::MissingBoundaryCut(
+                                            diagnostic.clone(),
+                                        )
+                                    },
+                                    |overlap| FaceFragmentLineageError::BoundaryRoutingUnresolved {
+                                        cut: diagnostic.clone(),
+                                        overlap,
+                                        partitioned_chain_count,
+                                        partition_graph_edge,
+                                    },
+                                )
+                            };
+                        let local_chains = match lineage
+                            .partition_chain_by_descendant_parameterized(
                                 &candidate,
                                 graph,
                                 &chain,
@@ -279,7 +283,9 @@ pub(crate) fn materialize_prepared_operand_intersections_owned(
                                     unresolved_boundary(None, None),
                                 ));
                             }
-                            Err(FaceFragmentLineageError::PartitionEdgeCrossesDescendants(edge)) => {
+                            Err(FaceFragmentLineageError::PartitionEdgeCrossesDescendants(
+                                edge,
+                            )) => {
                                 return Err(OperandIntersectionMaterializeError::Routing(
                                     unresolved_boundary(None, Some(edge)),
                                 ));
@@ -355,6 +361,7 @@ pub(crate) fn materialize_prepared_operand_intersections_owned(
             chain.ordered_edges.len(),
             "materialize-chain",
         );
+        let mut joined_boundaries = false;
         let edges = match chain.kind {
             IntersectionComponentKind::ClosedLoop => {
                 let periodic = match surface {
@@ -371,28 +378,27 @@ pub(crate) fn materialize_prepared_operand_intersections_owned(
                 };
                 match periodic {
                     Some(edges) => edges,
-                    None => {
-                        match try_materialize_closed_face_chain_on_face_auto_parameterized(
-                            &mut candidate,
-                            graph,
-                            &chain,
-                            target_face,
-                            parameterization,
-                            options,
-                        )
-                        .map_err(materialize_error)? {
-                            Some(split) => split.edges,
-                            None => {
-                                chain_index += 1;
-                                continue;
-                            }
+                    None => match try_materialize_closed_face_chain_on_face_auto_parameterized(
+                        &mut candidate,
+                        graph,
+                        &chain,
+                        target_face,
+                        parameterization,
+                        options,
+                    )
+                    .map_err(materialize_error)?
+                    {
+                        Some(split) => split.edges,
+                        None => {
+                            chain_index += 1;
+                            continue;
                         }
-                    }
+                    },
                 }
             }
             IntersectionComponentKind::OpenChain => {
                 requires_final_validation = true;
-                materialize_open_face_chain_on_face_auto_parameterized_batch(
+                let change = materialize_open_face_chain_on_face_auto_parameterized_batch(
                     &mut candidate,
                     graph,
                     &chain,
@@ -400,8 +406,9 @@ pub(crate) fn materialize_prepared_operand_intersections_owned(
                     parameterization,
                     options,
                 )
-                .map_err(materialize_error)?
-                .edges
+                .map_err(materialize_error)?;
+                joined_boundaries = change.split.is_none();
+                change.edges
             }
             _ => {
                 return Err(OperandIntersectionMaterializeError::UnsupportedChain(
@@ -417,15 +424,16 @@ pub(crate) fn materialize_prepared_operand_intersections_owned(
             chain.ordered_edges.len(),
             "audit-stale-mappings",
         );
-        let stale_refinement = timing.measure(OperandMaterializeStage::AuditMappings, || {
-            crate::exact_face_fragment_lineage::refine_active_mappings(
-                &candidate,
-                graph,
-                mapping_registry.mappings(),
-                mapping_registry.active_mask(),
-            )
-        })
-        .map_err(OperandIntersectionMaterializeError::Routing)?;
+        let stale_refinement = timing
+            .measure(OperandMaterializeStage::AuditMappings, || {
+                crate::exact_face_fragment_lineage::refine_active_mappings(
+                    &candidate,
+                    graph,
+                    mapping_registry.mappings(),
+                    mapping_registry.active_mask(),
+                )
+            })
+            .map_err(OperandIntersectionMaterializeError::Routing)?;
         drop(stale_trace);
         if let Some(refined) = stale_refinement {
             trace_refinement_request(
@@ -435,13 +443,24 @@ pub(crate) fn materialize_prepared_operand_intersections_owned(
                 graph.edges.len(),
                 refined.edges.len(),
             );
-            return Ok(OwnedOperandIntersectionMaterializeAttempt::RefinedGraph(refined));
+            return Ok(OwnedOperandIntersectionMaterializeAttempt::RefinedGraph(
+                refined,
+            ));
         }
-        let result_faces =
-            replacement_faces(target_face, previous_face_count, candidate.faces.len())?;
-        lineage
-            .replace_descendant(target_face, &result_faces)
-            .map_err(OperandIntersectionMaterializeError::Routing)?;
+        let result_faces = if joined_boundaries {
+            if candidate.faces.len() != previous_face_count {
+                return Err(OperandIntersectionMaterializeError::InvalidSplitResult);
+            }
+            alloc::vec![target_face]
+        } else {
+            replacement_faces(target_face, previous_face_count, candidate.faces.len())?
+        };
+        // 边界分量连接未产生新面片，不能调用要求至少两个子面的分裂谱系接口。
+        if !joined_boundaries {
+            lineage
+                .replace_descendant(target_face, &result_faces)
+                .map_err(OperandIntersectionMaterializeError::Routing)?;
+        }
         mapping_registry.append_active(edges.iter().cloned());
         records.push(MaterializedOperandFaceChain {
             source_face: chain.face,

@@ -20,6 +20,7 @@ import {selectCases} from './case-selection.mjs';
 import {assertRegistration} from './registration-oracle.mjs';
 import {assertSampling,samplingCases} from './sampling-oracle.mjs';
 import {assertBoolean} from './boolean-oracle.mjs';
+import {assertHousing} from './housing-oracle.mjs';
 import {assertPolylineFillet} from './fillet-oracle.mjs';
 import {assertGjk} from './gjk-oracle.mjs';
 import {assertEuler} from './euler-oracle.mjs';
@@ -87,6 +88,7 @@ for (const entry of selectCases(catalog.examples.filter(entry => entry.runtime?.
     if(entry.runtime.case_id.startsWith('registration-')||entry.runtime.case_id==='odometry-rigid')assertRegistration(actual,input,entry.runtime.case_id);
     if(samplingCases.includes(entry.runtime.case_id))assertSampling(actual,input,entry.runtime.case_id);
     if(['boolean-copy-array','boolean-precision'].includes(entry.runtime.case_id))assertBoolean(actual,input,entry.runtime.case_id);
+    if(entry.runtime.case_id==='boolean-housing')assertHousing(actual,input);
     if (entry.runtime.case_id === 'inner-boundary-assignment') {
       const summary = actual.summary;
       assert.deepEqual(summary.captured_loop_ids, input.separator_uv[0] < input.point_uv[0] ? [1,2] : [1]);

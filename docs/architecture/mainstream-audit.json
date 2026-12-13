@@ -100,7 +100,7 @@
           "completion_depends_on": [
             "R2-05"
           ],
-          "status": "planned"
+          "status": "in_progress"
         }
       ],
       "demo_baseline": {
@@ -108,8 +108,12 @@
         "web_entries": 175,
         "source_entries_not_reexecuted": 14,
         "complex_2d": "local_verified_online_pending",
-        "complex_3d": "not_implemented",
-        "new_DT_Voronoi": "not_implemented"
+        "complex_3d": "local_verified_ci_online_pending",
+        "new_DT_Voronoi": "not_implemented",
+        "current_catalog_entries": 190,
+        "current_web_entries": 176,
+        "current_routes": 641,
+        "current_receipt": "../examples/evidence/release2-housing-20261213.json"
       }
     }
   },

@@ -6,14 +6,13 @@ use alloc::vec::Vec;
 use rcmg_core::XYZ;
 use rcmg_topo::{
     BRepTopology, EdgeProjectionOptions, FaceSplitOccurrence, OrientedEdge, PCurveDomainOptions,
-    VertexId,
-    anchor_face_boundary_point,
+    VertexId, anchor_face_boundary_point,
 };
 
 use super::{
-    MaterializedOpenFaceSplit, validate_options,
     timing::{OpenMaterializeStage, OpenMaterializeTiming},
     tolerance::{BoundaryRecoveryContext, boundary_projection_options},
+    validate_options,
 };
 use crate::{
     ExactIntersectionGraph, IntersectionComponentKind, IntersectionMaterializeError,
@@ -33,6 +32,9 @@ pub(super) enum OpenMaterializeMode<'a> {
     Batch,
 }
 
+mod change;
+pub(super) use change::OpenFaceChange;
+
 pub(super) fn materialize_open_face_chain(
     topology: &mut BRepTopology,
     graph: &ExactIntersectionGraph,
@@ -41,7 +43,7 @@ pub(super) fn materialize_open_face_chain(
     surface: FaceParameterization<'_>,
     options: IntersectionMaterializeOptions,
     mode: OpenMaterializeMode<'_>,
-) -> Result<MaterializedOpenFaceSplit, IntersectionMaterializeError> {
+) -> Result<OpenFaceChange, IntersectionMaterializeError> {
     let defer_topology_validation = matches!(mode, OpenMaterializeMode::Batch);
     let supplied_second_inner_loops = match mode {
         OpenMaterializeMode::Atomic(loops) => loops,
@@ -74,23 +76,24 @@ pub(super) fn materialize_open_face_chain(
         .get(chain_end.0)
         .ok_or(IntersectionMaterializeError::InvalidComponent)?
         .point;
-    let start_projection_options = timing.measure(OpenMaterializeStage::ProjectionOptions, || {
-        boundary_projection_options(
-            &candidate,
-            BoundaryRecoveryContext {
-                source_face: chain.face,
-                target_face,
-                node: chain_start,
-                endpoint: crate::OpenChainEndpoint::Start,
-                surface,
-                inward_points: endpoint_inward_points(graph, &chain.ordered_edges[0], true)?,
-            },
-            start_point,
-            graph.tolerance,
-            options,
-            base_projection_options,
-        )
-    })?;
+    let start_projection_options =
+        timing.measure(OpenMaterializeStage::ProjectionOptions, || {
+            boundary_projection_options(
+                &candidate,
+                BoundaryRecoveryContext {
+                    source_face: chain.face,
+                    target_face,
+                    node: chain_start,
+                    endpoint: crate::OpenChainEndpoint::Start,
+                    surface,
+                    inward_points: endpoint_inward_points(graph, &chain.ordered_edges[0], true)?,
+                },
+                start_point,
+                graph.tolerance,
+                options,
+                base_projection_options,
+            )
+        })?;
     let end_projection_options = timing.measure(OpenMaterializeStage::ProjectionOptions, || {
         boundary_projection_options(
             &candidate,
@@ -131,8 +134,7 @@ pub(super) fn materialize_open_face_chain(
                 start_projection_options,
             )
         };
-        anchor
-        .map_err(IntersectionMaterializeError::BoundaryAnchor)
+        anchor.map_err(IntersectionMaterializeError::BoundaryAnchor)
     })?;
     let mut end_anchor = timing.measure(OpenMaterializeStage::BoundaryAnchor, || {
         let anchor = if defer_topology_validation {
@@ -150,8 +152,7 @@ pub(super) fn materialize_open_face_chain(
                 end_projection_options,
             )
         };
-        anchor
-        .map_err(IntersectionMaterializeError::BoundaryAnchor)
+        anchor.map_err(IntersectionMaterializeError::BoundaryAnchor)
     })?;
     let start_recovery_distance = start_anchor.boundary.distance;
     start_anchor.boundary = timing.measure(OpenMaterializeStage::BoundaryRelocate, || {
@@ -194,11 +195,16 @@ pub(super) fn materialize_open_face_chain(
         .get(target_face.0)
         .ok_or(IntersectionMaterializeError::InvalidComponent)?
         .outer_loop;
-    if start_anchor.boundary.loop_id != outer_loop || end_anchor.boundary.loop_id != outer_loop {
+    let joining = start_anchor.boundary.loop_id != end_anchor.boundary.loop_id;
+    if (joining && !defer_topology_validation)
+        || (!joining && start_anchor.boundary.loop_id != outer_loop)
+    {
         return Err(IntersectionMaterializeError::UnsupportedBoundaryTopology);
     }
     let planned_inner_loops;
-    let second_inner_loops = if let Some(value) = supplied_second_inner_loops {
+    let second_inner_loops = if joining {
+        &[]
+    } else if let Some(value) = supplied_second_inner_loops {
         value
     } else {
         planned_inner_loops = timing.measure(OpenMaterializeStage::LoopAssignment, || {
@@ -249,15 +255,30 @@ pub(super) fn materialize_open_face_chain(
             .get(end_vertex.0)
             .ok_or(IntersectionMaterializeError::InvalidComponent)?
             .point;
-        let pcurve = crate::exact_intersection_pcurve::projected_pcurve_with_endpoints_parameterized(
-            &candidate.edges[edge_id.0].curve,
-            range,
-            surface,
-            endpoint_anchor(graph_edge.start, start_point, chain_start, start_uv, chain_end, end_uv),
-            endpoint_anchor(graph_edge.end, end_point, chain_start, start_uv, chain_end, end_uv),
-            vertex_context.tolerance,
-            options,
-        )?;
+        let pcurve =
+            crate::exact_intersection_pcurve::projected_pcurve_with_endpoints_parameterized(
+                &candidate.edges[edge_id.0].curve,
+                range,
+                surface,
+                endpoint_anchor(
+                    graph_edge.start,
+                    start_point,
+                    chain_start,
+                    start_uv,
+                    chain_end,
+                    end_uv,
+                ),
+                endpoint_anchor(
+                    graph_edge.end,
+                    end_point,
+                    chain_start,
+                    start_uv,
+                    chain_end,
+                    end_uv,
+                ),
+                vertex_context.tolerance,
+                options,
+            )?;
         occurrences.push(FaceSplitOccurrence {
             edge: if ordered_edge.forward {
                 OrientedEdge::forward(edge_id)
@@ -277,6 +298,24 @@ pub(super) fn materialize_open_face_chain(
             target_face,
         ));
     }
+    if joining {
+        rcmg_topo::join_brep_face_boundary_loops_in_place(
+            &mut candidate,
+            target_face,
+            start_anchor.boundary.loop_id,
+            end_anchor.boundary.loop_id,
+            &occurrences,
+            1_048_576,
+        )
+        .map_err(IntersectionMaterializeError::BoundaryJoin)?;
+        *topology = candidate;
+        return Ok(OpenFaceChange {
+            split: None,
+            edges: mappings,
+            start_anchor,
+            end_anchor,
+        });
+    }
     let split = timing.measure(OpenMaterializeStage::FaceSplit, || {
         let split = if defer_topology_validation {
             rcmg_topo::split_brep_face_by_open_chain_in_place(
@@ -293,15 +332,14 @@ pub(super) fn materialize_open_face_chain(
                 second_inner_loops,
             )
         };
-        split
-        .map_err(IntersectionMaterializeError::OpenFaceSplit)
+        split.map_err(IntersectionMaterializeError::OpenFaceSplit)
     })?;
     timing.measure(OpenMaterializeStage::AreaValidation, || {
         validate_partition_area(&candidate, split, options)
     })?;
     *topology = candidate;
-    Ok(MaterializedOpenFaceSplit {
-        split,
+    Ok(OpenFaceChange {
+        split: Some(split),
         edges: mappings,
         start_anchor,
         end_anchor,
@@ -321,11 +359,9 @@ fn validate_partition_area(
     for face_id in [split.first_face, split.second_face] {
         let domain = cache
             .prepare_domain(topology, face_id, domain_options)
-            .map_err(|error| {
-                IntersectionMaterializeError::OpenPartitionDomain {
-                    face: face_id,
-                    error,
-                }
+            .map_err(|error| IntersectionMaterializeError::OpenPartitionDomain {
+                face: face_id,
+                error,
             })?;
         if domain.interior_point().is_none()
             && crate::exact_face_probe::roundoff_degenerate_polygon(domain.outer_points())
@@ -450,4 +486,3 @@ fn vertex(topology: &mut BRepTopology, point: XYZ<f32>, tolerance: f32) -> Verte
         id
     }
 }
-

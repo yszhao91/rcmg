@@ -20,6 +20,22 @@ An independent example consumer. Native Rust and WebAssembly share the same case
 按问题浏览数值计算、几何查询、布尔、曲面、网格、求解、物理和领域适配；能力表还显示没有交互示例的注册能力。
 一个示例只证明所列合同，不代表同类全部算法或整个库已经达到生产标准。
 
+### 复杂布尔 / Complex Boolean
+
+| 独立演示 / Focused demo | 直接观察 / What to inspect |
+|---|---|
+| [2D多孔板](https://yszhao91.github.io/rcmg/examples/showcase-polygon-material/perforated-difference.html) | 24孔与交错刀具的并/交/差/XOR；孔转开口、区域分裂、独立面积。 / Perforated material, fragmentation and area. |
+| [3D连续加工壳体](https://yszhao91.github.io/rcmg/examples/showcase-boolean-housing/none.html) | 内腔、底孔与贯穿两侧壁；每一步消费上一份真实BRep。 / Cavity, floor holes and cross-wall ports on the previous result. |
+| [复合壳体再切除](https://yszhao91.github.io/rcmg/examples/showcase-boolean-housing/difference.html) | 已有孔被剖切打开；相邻独立页分别做求交、合并、薄壁九孔和厚壁单孔。 / Further cuts, intersections, unions and wall variants. |
+
+修改行列、壁厚、孔径、尺度及高级绝对容差，切换操作步骤；灰色是材料、蓝色是原生边、橙色是刀具。
+界面比较解析体积与边界积分，原始诊断保留请求容差、顶点f32间距和每步来源。参数缝保留在拓扑中，仅默认隐藏显示。
+这些是0.2开发中的main示例与修复，不能视为已经加入0.1.0注册包；以[版本队列](../../docs/releases/0.2.0.md)为准。
+
+*Edit real dimensions, hole counts and absolute tolerance, then inspect each machining step.
+The native BRep remains f32; f64 boundary integration does not turn it into exact arithmetic.
+These main-branch examples are part of the unreleased 0.2 work, not new APIs in the 0.1.0 npm/crates packages.*
+
 The [single catalog](../../docs/examples/catalog.json) owns case metadata, presets and verification status. The web explorer displays the same catalog, original Rust code, runnable JavaScript/TypeScript and explicit missing examples. Registration and representative demos are not full implementation coverage.
 
 ## 几何重点案例 / Geometry workflows

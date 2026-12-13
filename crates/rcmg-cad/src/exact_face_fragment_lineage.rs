@@ -149,6 +149,7 @@ impl FaceFragmentLineage {
                 options.geometric_tolerance,
             ),
             options,
+            surface,
         )?;
         let mut candidates = self.descendants.clone();
         let mut route_samples = Vec::new();

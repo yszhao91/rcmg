@@ -102,6 +102,7 @@ pub(super) fn build_domains(
     u_period: f32,
     parameter_tolerance: f32,
     options: IntersectionMaterializeOptions,
+    surface: crate::exact_intersection_trim::FaceParameterization<'_>,
 ) -> Result<Vec<(FaceId, TessellatedParameterFace)>, FaceFragmentLineageError> {
     let domain_options = PCurveDomainOptions {
         tolerance: parameter_tolerance,
@@ -112,8 +113,34 @@ pub(super) fn build_domains(
         .copied()
         .map(|face| {
             let domain = ExactParameterFaceDomain::from_topology(topology, face)
-                .and_then(|domain| domain.tessellate_periodic(domain_options, u_period))
-                .map_err(|error| FaceFragmentLineageError::ParameterDomain(face, error))?;
+                .and_then(|domain| {
+                    let result=domain.tessellate_periodic(domain_options,u_period);
+                    match result {
+                        Err(error @ rcmg_topo::PCurveDomainError::OpenLoop{..})=>match surface.certified_continuity_budget(topology,face,options.geometric_tolerance) {
+                            Some(budget)=>domain.tessellate_periodic_with_continuity(domain_options,u_period,budget),
+                            None=>Err(error),
+                        },
+                        other=>other,
+                    }
+                })
+                .map_err(|error| {
+                    #[cfg(feature = "std")]
+                    if crate::exact_boolean_trace::enabled() {
+                        let loops = core::iter::once(topology.faces[face.0].outer_loop)
+                            .chain(topology.faces[face.0].inner_loops.iter().copied())
+                            .take(8).collect::<Vec<_>>();
+                        for ring in loops {
+                            for p in topology.pcurves.iter().filter(|p|p.face_id==face&&p.loop_id==ring&&p.edge_index<3) {
+                                let details=match &p.curve {
+                                    rcmg_topo::ParametricCurve2D::Line{..}|rcmg_topo::ParametricCurve2D::CircularArc{..}|rcmg_topo::ParametricCurve2D::EllipseArc{..}=>alloc::format!("{:?}",p.curve),
+                                    _=>"nonlinear coefficients omitted".into(),
+                                };
+                                eprintln!("RCMG domain junction: face={face:?}, loop={ring:?}, at={}, edge={:?}, range={:?}, endpoints={:?}/{:?}, curve={details}",p.edge_index,p.edge_id,p.parameter_range,p.curve.evaluate(p.parameter_range.0),p.curve.evaluate(p.parameter_range.1));
+                            }
+                        }
+                    }
+                    FaceFragmentLineageError::ParameterDomain(face, error)
+                })?;
             Ok((face, domain))
         })
         .collect()

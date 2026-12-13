@@ -178,6 +178,7 @@ pub fn run(id: &str, input: &Value) -> Result<Output, String> {
         "boolean-exact-cavity" => exact_boolean::run("cavity", input),
         "boolean-exact-cylinder" => exact_boolean::run("cylinder", input),
         "boolean-copy-array" => boolean_copy_array::run(input),
+        "boolean-housing" => super::boolean_housing::run(input),
         "boolean-precision" => boolean_precision::run(input),
         _ => Err(format!("Unknown example: {id}")),
     }

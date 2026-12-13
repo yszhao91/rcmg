@@ -5,6 +5,7 @@ mod analytic_precision;
 mod atan2_differentiation;
 mod boolean_copy_array;
 mod boolean_details;
+mod boolean_housing;
 mod boolean_precision;
 mod constraints;
 mod cubic_offset;

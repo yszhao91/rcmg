@@ -53,6 +53,9 @@ const specific = {
   'polyline-fillet':guide('怎样用真实切圆替代折线尖角，并限制整个输出的点数？ / Rounded polyline',
     '灰线是原点片，蓝线完全来自Curve原恒半径圆角。首尾端点保留，不补闭环或消解自交；空间折线也可比较。',
     '调点坐标、半径、弦高和总点预算。预算不足或相邻圆角重叠会明确拒绝并保留原折线，不能将空输出当作成功。'),
+  'boolean-housing':guide('已经有内腔和多方向圆孔的壳体，还能继续求交、切除和合并吗？ / Boolean on a compound solid',
+    '灰色是真实材料，蓝线是原生边，橙色是刀具。先看加工步骤，再看复合体最终运算；圆孔接缝默认隐藏。回执保留每步来源、面/孔和体积。',
+    '修改壁厚、半径、行列、整体尺度和最后操作；改变真实输入而非镜头。长度m，体积m³；f32几何/f64积分，不能把微小积分差当作精确算术。'),
   'boolean-copy-array':guide('一个刀具复制多份，能否真正加工出闭合多孔实体？ / Copied cutter array',
     '蓝线是底板，橙线是同一原型的刚体几何复制。每一步都执行原CAD差集；圆孔内壁是一张周期曲面，侧栏记录孔环、来源和真实体积。',
     '调行列、孔半径比例、间距与板厚，切换加工步骤；比较解析体积与边界积分误差。可停止重算，原型定义实例化属于App作者层，不由此例冒充。'),
@@ -243,6 +246,10 @@ export function resultFacts(summary) {
     {label:'输出点数 / Points',value:`${summary.output_points}/${summary.max_output_points}`},
     {label:'半径 m / Radius',value:summary.radius_m},{label:'弦高 m / Chord tolerance',value:summary.chord_tolerance_m}];
   const precise=value=>Number(value.toPrecision(6));
+  if(summary.demo==='boolean-housing')return [
+    {label:'底孔 / Floor holes',value:summary.floor_holes},{label:'原生面 / Faces',value:summary.final.faces},
+    {label:'实际体积 m³ / Volume',value:precise(summary.final.volume_m3)},{label:'积分与解析差 m³ / Difference',value:precise(summary.final.volume_error_m3)},
+    {label:'请求容差 m / Tolerance',value:precise(summary.geometric_tolerance_m)},{label:'顶点f32间距 m / Spacing',value:precise(summary.f32_vertex_spacing_m)}];
   if(summary.demo==='boolean-copy-array')return [
     {label:'实际复制数 / Copies',value:summary.copy_count},{label:'圆柱内壁面 / Cylindrical faces',value:summary.final.cylindrical_faces},
     {label:'体积 m³ / Volume',value:precise(summary.final.volume_m3)},{label:'积分与解析差 m³ / Difference',value:precise(summary.final.volume_error_m3)}];

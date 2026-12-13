@@ -9,6 +9,8 @@ use crate::{PCurveError, ParametricCurve2D};
 
 mod tessellation;
 use tessellation::{resolved_options, tessellate_loop};
+mod continuity;
+pub use continuity::PCurveContinuityBudget;
 
 pub(crate) mod collapsed_boundary;
 mod inner_boundaries;

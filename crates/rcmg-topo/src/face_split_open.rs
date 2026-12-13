@@ -1,6 +1,10 @@
 //! B-Rep 面沿连接外环两个已有顶点的开放交线链事务化分裂。
 
 extern crate alloc;
+mod join;
+pub use join::{
+    FaceBoundaryJoinError, FaceBoundaryJoinResult, join_brep_face_boundary_loops_in_place,
+};
 
 use alloc::{
     string::{String, ToString},

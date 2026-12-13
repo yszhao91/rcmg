@@ -57,9 +57,22 @@ pub(super) fn tessellate_loop(
     options: PCurveDomainOptions,
     u_period: f32,
 ) -> Result<Vec<[f32; 2]>, PCurveDomainError> {
+    tessellate_loop_with_continuity(loop_item, options, u_period, None)
+}
+
+pub(super) fn tessellate_loop_with_continuity(
+    loop_item: &ExactParameterLoop,
+    options: PCurveDomainOptions,
+    u_period: f32,
+    continuity: Option<super::PCurveContinuityBudget>,
+) -> Result<Vec<[f32; 2]>, PCurveDomainError> {
     let options = resolved_options(loop_item, options);
     let mut points = Vec::<[f32; 2]>::new();
-    let first_endpoint_error = endpoint_error(&loop_item.segments[0]);
+    let first_segment = loop_item
+        .segments
+        .first()
+        .ok_or_else(|| open_loop(0, None, None, f32::INFINITY, options.tolerance))?;
+    let first_endpoint_error = endpoint_error(first_segment);
     let mut previous_endpoint_error = first_endpoint_error;
     for (segment_index, segment) in loop_item.segments.iter().enumerate() {
         let current_endpoint_error = endpoint_error(segment);
@@ -83,7 +96,9 @@ pub(super) fn tessellate_loop(
                 previous_endpoint_error,
                 current_endpoint_error,
             );
-            if gap > tolerance {
+            if gap > tolerance
+                && !continuity.is_some_and(|budget| budget.certifies_gap(*previous, start_point))
+            {
                 return Err(open_loop(
                     segment_index - 1,
                     Some(*previous),
@@ -143,7 +158,10 @@ pub(super) fn tessellate_loop(
         previous_endpoint_error,
         first_endpoint_error,
     );
-    if closure_gap > closure_tolerance {
+    if closure_gap > closure_tolerance
+        && !continuity
+            .is_some_and(|budget| budget.certifies_gap(points[0], points[points.len() - 1]))
+    {
         return Err(open_loop(
             loop_item.segments.len() - 1,
             Some(points[points.len() - 1]),

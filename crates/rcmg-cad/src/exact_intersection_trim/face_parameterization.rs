@@ -3,6 +3,8 @@
 #[cfg(test)]
 mod tests;
 
+mod continuity;
+
 use rcmg_core::XYZ;
 use rcmg_topo::{CurveGeometry, SurfaceGeometry};
 

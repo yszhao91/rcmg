@@ -1,0 +1,99 @@
+{
+  "status": "local_verified_ci_and_online_pending_release2_open",
+  "scope": "Actual CAD/Topo Boolean owner plus native and WASM consumer; f32 BRep, f64 approximate mass. No second JS Boolean kernel; no0.2 registry publishing.",
+  "new_demo": {
+    "entry": "showcase-boolean-housing",
+    "independent_scenarios": 6,
+    "operations": [
+      "sequential_difference",
+      "intersection",
+      "difference",
+      "union"
+    ],
+    "features": [
+      "open-top cavity",
+      "floor holes",
+      "two-wall ports",
+      "cutting existing holes open",
+      "thin and thick walls"
+    ],
+    "controls": [
+      "scale",
+      "wall_m",
+      "radius_m",
+      "rows",
+      "columns",
+      "side_ports",
+      "finish",
+      "geometric_tolerance_m"
+    ],
+    "native_sources": {
+      "default_faces": 19,
+      "default_edges": 68,
+      "default_cylindrical_patches": 8
+    },
+    "oracle": "Independent cavity/cylinder volume and symmetry; source identities, one solid, original face boundaries and periodic seams.",
+    "browser_groups": 3,
+    "copied_js_executed": 6,
+    "copied_browser_typescript": 6
+  },
+  "regressions": {
+    "topo_tests": 365,
+    "topo_existing_ignored": 1,
+    "cad_metric_tests": 2,
+    "prior_boolean_contract_tests": 10,
+    "showcase_consumer_tests": 2,
+    "xor_command_tests": 3,
+    "native_wasm_cases": 170,
+    "native_wasm_presets": 502,
+    "web_cases": 176,
+    "generated_inputs": 880,
+    "random_copied_js": 176,
+    "independent_pages_computed": 508,
+    "independent_copied_js": 508,
+    "catalog_entries": 190,
+    "menu_routes": 641,
+    "node_unit_tests": 59,
+    "strict_typescript": {
+      "status": "passed",
+      "compiler": "TypeScript5.9.3",
+      "target": "Browser ES module, strict/ESNext/Bundler; not a NodeNext package test",
+      "batches": {
+        "housing": 6,
+        "random": 176,
+        "independent": 508
+      },
+      "samples": 690,
+      "counting": "Compilation samples overlap by algorithm/page; not algorithm coverage count",
+      "config_sha256": "16c2211dc943bc5e1ff839e98298db52b3937123953c94c1c69fa4bd2bfd3830"
+    }
+  },
+  "fixes": [
+    {
+      "owner": "Topo",
+      "contract": "Join different boundary components while retaining one material face; later intersection splits it. Same-loop splitting remains a separate existing contract."
+    },
+    {
+      "owner": "Topo + CAD adapter + Geometry/Scalar",
+      "contract": "Certify endpoint continuity using original surface metrics, vertex identity and original point-distance/projection budgets; classification tolerance unchanged."
+    },
+    {
+      "owner": "Topo",
+      "contract": "Empty public parameter loops return structured rejection rather than index panic; expected invalid-input regression isolated."
+    }
+  ],
+  "reference": "https://doc.cgal.org/latest/Arrangement_on_surface_2/",
+  "limits": [
+    "14 non-web source entries not reexecuted by this node",
+    "Finite planar/cylindrical housing is not arbitrary industrial CAD Boolean certification",
+    "Full BRep authoring remains f32; no arbitrary precision claim",
+    "No kernel-only performance or full App interaction claim",
+    "R2-01 contracts/DT pilot and R2-02..06 closure still open; ordinary DT/Voronoi not implemented"
+  ],
+  "local_runtime_hashes": {
+    "demos/pkg/rcmg_ffi.js": "aa54ce3e85a02d171447272db95a7e436e1a47e5b8484c038f4e78d8e6acd21c",
+    "demos/pkg/rcmg_ffi_bg.wasm": "216212fc2119d8a992f6c0ab5372c1ac67d44ef50c12c0fffd632f7d253ba950",
+    "demos/showcase/rcmg_showcase.js": "22e66436c69b26e1d5bd5b5c21586733adeeb84f624cd28236a947798540b129",
+    "demos/showcase/rcmg_showcase_bg.wasm": "99caf91740ef3699068a6f7bd9e6dc198472fc507f56146b7422c3936ee2b995"
+  }
+}

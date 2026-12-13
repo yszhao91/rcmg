@@ -94,6 +94,11 @@ export async function randomInput(id, seed, template, preserveScenario=false) {
   }
   if(id.startsWith('constraint-'))return constraintInput(id,value,real,integer);
   if(id.startsWith('model-')) {value.scale=real(.5,2);value.distance=real(.15,1.2);return modelingInput(id,value,real);}
+  if(id==='boolean-housing') {
+    value.scale=real(.6,1.6);value.wall_m=real(.18,.28);value.radius_m=real(.1,.18);
+    if(!preserveScenario){value.rows=integer(1,3);value.columns=integer(1,3);value.side_ports=Boolean(integer(0,1));value.finish=['none','intersection','difference','union'][integer(0,3)];}
+    return value;
+  }
   if(id.startsWith('boolean-exact-')) {
     value.scale=real(.5,2);value.angle=real(.2,.8);value.radius=real(.2,.45);
     if(id.endsWith('-relations')) {value.relation=['overlap','disjoint','contained','equal','touching'][integer(0,4)];value.operation=['union','intersection','difference'][integer(0,2)];}
