@@ -4,6 +4,7 @@ import {mkdir,writeFile,copyFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import {selectExample,choosePreset,presetOptions} from './browser_select.mjs';
 import {executeCopiedJS} from './browser_showcase.mjs';
+import {assertPerforatedMaterial} from '../../../examples/showcase/perforated-oracle.mjs';
 export async function checkPolygonMaterial({page,url,catalog,run,returned,pixels,output,directory}) {
   const entry=catalog.examples.find(e=>e.id==='showcase-polygon-material');
   assert.ok(entry,'Missing real polygon material example');
@@ -14,10 +15,12 @@ export async function checkPolygonMaterial({page,url,catalog,run,returned,pixels
   const receipt=async()=>{await returned(lab);return JSON.parse(await lab.locator('.rcmg-result').textContent());};
   await run('材料域全部预设、孔/自交/空集、真实前后快照及复制JS/TS',async item=>{
     const expected=[1.75,56,8,8,8,68,0,9,8.477192982456142,12.238596491228071,9,156,1232,
-      60*32*Math.sin(Math.PI/32)];let index=0;
+      60*32*Math.sin(Math.PI/32),909,179,685,730];let index=0;
+    assert.equal(expected.length,Object.keys(entry.runtime.presets).length,'每个预设必须有独立面积预期');
     for(const name of Object.keys(entry.runtime.presets)) {
       await choosePreset(lab,name);
       const data=await receipt();assert.ok(Math.abs(data.output.summary.area_m2-expected[index])<1e-8);
+      if(index>=14)assertPerforatedMaterial(data.output,data.input);
       assert.equal(data.output.frames.length,2);
       const steps=lab.getByRole('combobox',{name:'操作步骤 / Operation step',exact:true});
       await steps.selectOption('0');const before=await pixels(lab);
@@ -32,6 +35,7 @@ export async function checkPolygonMaterial({page,url,catalog,run,returned,pixels
       await lab.getByRole('tab',{name:'预览 / Preview',exact:true}).click();
       if(index===1||index===6)await lab.screenshot({path:resolve(output,index===1?'polygon-hole-split.png':'polygon-empty-xor.png')});
       if(index===5||index===12)await lab.screenshot({path:resolve(output,index===5?'polygon-nested-hole.png':'polygon-four-holes.png')});
+      if(index>=14)await lab.screenshot({path:resolve(output,`polygon-perforated-${data.input.operation}.png`)});
       index++;
     }
     item.presets=records.length;item.copied_js_executed=records.length;item.typescript_files=samples;

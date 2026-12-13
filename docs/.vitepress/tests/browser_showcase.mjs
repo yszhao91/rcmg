@@ -53,10 +53,12 @@ export async function checkShowcase({ page, url, catalog, run, returned, pixels,
     await page.goto(url + 'labs.html?debug=1');
     const entries = catalog.examples.filter(entry => entry.kind === 'web_lab');
     for (const entry of entries) {
+      item.active_entry=entry.id;
       await selectExample(page,entry.id);
       const id = entry.visual_url.split('#')[1], lab = page.locator(`[data-lab="${id}"]`);
       await returned(lab);
       for (const presetName of await presetOptions(lab)) {
+        item.active_preset=presetName;
         await choosePreset(lab,presetName); await returned(lab);
         const receipt = JSON.parse(await lab.locator('.rcmg-result').textContent());
         if(entry.runtime?.case_id?.startsWith('constraint-'))assert.equal(receipt.output.summary.converged,receipt.input.expected_converged??true,`${entry.id}: preset feasibility`);
@@ -92,7 +94,8 @@ export async function checkShowcase({ page, url, catalog, run, returned, pixels,
         assert.ok(await lab.getByText('全部原生诊断 / All native diagnostics',{exact:true}).isVisible());
         assert.ok((await lab.locator('.rcmg-code-pane').textContent()).includes('--manifest-path'));
         await lab.locator('.rcmg-code-language select').selectOption('rust');
-        await page.waitForFunction(id => document.querySelector(`[data-lab="${id}"] .rcmg-code pre`)?.textContent.includes('pub fn '), id);
+        // 原计算叶可使用pub(super)/pub(crate)；不能把合法可见性当成源码加载失败。
+        await page.waitForFunction(id => /\bpub(?:\([^)]*\))?\s+fn\s/.test(document.querySelector(`[data-lab="${id}"] .rcmg-code pre`)?.textContent||''), id);
       }
       if(entry.id==='showcase-disjoint-set') {
         assert.equal(await lab.locator('.rcmg-point-labels span').count(),6);
@@ -101,6 +104,7 @@ export async function checkShowcase({ page, url, catalog, run, returned, pixels,
       }
     }
     item.cases = entries.length; item.presets = jsRecords.length; item.actual_copied_js_executions = jsRecords.length;
+    delete item.active_entry;delete item.active_preset;
     await writeFile(resolve(output, 'copied-code-results.json'), JSON.stringify(jsRecords, null, 2) + '\n', 'utf8');
     const copied = resolve(output, 'copied-typescript'); await mkdir(copied, { recursive: true });
     for (const folder of ['pkg', 'showcase']) {

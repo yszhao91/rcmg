@@ -11,12 +11,12 @@
     "next_node": "Plan only: R2-01 defines baseline, ownership/binding boundaries, canonical contracts, candidate disposition and benchmark thresholds. No missing algorithms implemented by this planning node.",
     "release_0_2": {
       "version": "0.2.0",
-      "status": "planned_not_implemented",
+      "status": "in_progress",
       "scope_document": "../releases/0.2.0.md",
       "base_release": "0.1.0",
       "base_public_commit": "2b3b8d5ba939803cd3ae93b0b63a6a4ab182ff6b",
       "counting": "Six work packages, not six algorithms or a maturity percentage",
-      "execution": "Single primary agent; algorithm and focused demo delivered together; no new implementation authorized by planning alone",
+      "execution": "User authorized implementation on 2026-12-13. Single primary agent; R2-01 baseline and all-demo audit in progress; algorithms and focused demos delivered together. Complex 2D/3D Boolean models required by scope document.",
       "packages": [
         {
           "id": "R2-01",
@@ -32,7 +32,7 @@
           ],
           "goal": "Baseline, contracts, candidate inventory, binding boundary and measured budgets",
           "completion_depends_on": [],
-          "status": "planned"
+          "status": "in_progress"
         },
         {
           "id": "R2-02",

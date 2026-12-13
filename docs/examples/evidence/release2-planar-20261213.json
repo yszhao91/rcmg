@@ -1,0 +1,23 @@
+{
+  "status": "local_demo_baseline_and_complex_planar_verified_release2_open",
+  "base_public": "2b3b8d5ba939803cd3ae93b0b63a6a4ab182ff6b",
+  "baseline": {
+    "catalog_entries": 189,
+    "web_entries": 175,
+    "source_entries": 14,
+    "interactive_scenarios": 498,
+    "copied_js_executed": 498,
+    "source_examples_reexecuted": false
+  },
+  "current": {
+    "catalog_entries": 189,
+    "routes": 634,
+    "showcase_native_wasm_cases": 169,
+    "showcase_native_wasm_presets": 496,
+    "complex_polygon_presets": 18,
+    "unit_tests": 58,
+    "strict_typescript_samples": 516
+  },
+  "runtime_random_browser": "in_progress_not_accepted",
+  "scope": "Local Chrome on original release runtime; new frontend/presets do not change Rust kernel. Browser preset parity does not prove every algorithm correct. No Cargo rebuild, 3D complex models not implemented, R2-01 contracts/performance still open, no0.2 package publishing. Independent rectangle-cell oracle verifies four complex Boolean areas909/179/685/730 m²;29 XOR regions. Raw evidence remains in private Xor; this receipt is not online acceptance."
+}

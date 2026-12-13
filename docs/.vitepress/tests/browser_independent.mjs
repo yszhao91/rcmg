@@ -16,8 +16,11 @@ export async function checkIndependent({page,url,catalog,run,returned,pixels,out
   assert.equal(await page.getByLabel('示例类型',{exact:true}).inputValue(),'atomic');
   assert.equal(await page.locator('[data-directory-entry]').count(),web.filter(e=>e.presentation_tier!=='workflow').length);
   assert.equal(await page.locator('[data-lab]').count(),0);assert.equal(wasm.length,0);page.off('request',observe);
-  await page.getByLabel('示例类型',{exact:true}).selectOption('workflow');assert.equal(await page.locator('[data-directory-entry]').count(),6);
-  await page.getByLabel('示例类型',{exact:true}).selectOption('source');assert.equal(await page.locator('[data-directory-entry]').count(),13);
+  // 目录沿唯一catalog增长；仍逐项核对身份，不能靠固定数量漏掉新增源码示例。
+  for(const [kind,expected] of [['workflow',web.filter(e=>e.presentation_tier==='workflow')],['source',catalog.examples.filter(e=>e.kind!=='web_lab')]]) {
+   await page.getByLabel('示例类型',{exact:true}).selectOption(kind);
+   assert.deepEqual((await page.locator('[data-directory-entry]').evaluateAll(rows=>rows.map(r=>r.dataset.directoryEntry))).sort(),expected.map(e=>e.id).sort());
+  }
   await page.getByLabel('示例类型',{exact:true}).selectOption('all');assert.equal(await page.locator('[data-directory-entry]').count(),catalog.examples.length);
   await page.locator('.rcmg-directory input').fill('窄颈');await page.locator('.rcmg-directory details[open] a').first().waitFor();assert.ok(await page.locator('.rcmg-directory details[open] a').count()>0);
   await page.screenshot({path:resolve(output,'independent-directory.png'),fullPage:true});item.entry_count=catalog.examples.length;
@@ -95,7 +98,7 @@ export async function checkIndependent({page,url,catalog,run,returned,pixels,out
   const copied=await executeCopiedJS(page,lab);assertMidpoint(copied.actual,data.input);await lab.getByRole('tab',{name:'预览 / Preview',exact:true}).click();
   await page.screenshot({path:resolve(output,'independent-midpoint.png'),fullPage:true});item.midpoint=data;
   await page.goto(url+'labs.html#showcase-polygon-offset');await page.waitForURL('**/examples/showcase-polygon-offset.html');
-  assert.equal(await page.locator('.scenario-links a').count(),18);assert.equal(await page.locator('[data-lab]').count(),0);
+  assert.equal(await page.locator('.scenario-links a').count(),scenarios(catalog.examples.find(e=>e.runtime?.case_id==='polygon-offset')).length);assert.equal(await page.locator('[data-lab]').count(),0);
   await page.locator('.scenario-links a').first().click();await returned(page.locator('[data-lab]'));
   await page.setViewportSize({width:390,height:844});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
   await page.screenshot({path:resolve(output,'independent-mobile.png'),fullPage:true});await page.setViewportSize({width:1400,height:1000});
