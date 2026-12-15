@@ -127,6 +127,11 @@ export function inputControls(experiment, input) {
       {...number('chord_tolerance_m','样点弦差 m（非连续证书） / Sample tolerance',1e-6,.02,.0001),advanced:false},{...number('initial_segments','初始段数 / Seed segments',1,32,1),advanced:true},{...number('max_depth','最大细分深度 / Depth',0,32,1),advanced:true}]),
     {...number('max_output_points','累计输出点预算 / Output budget',0,8192,1),advanced:true},{...number('max_evaluations','累计求值预算 / Evaluation budget',0,65536,1),advanced:true}];
   if(id==='polyline-fillet')return [number('radius_m','圆角半径 m / Radius',0,1,.01),number('chord_tolerance_m','弦高 m / Chord tolerance',1e-6,.02,.0001),number('max_output_points','总输出点预算 / Point budget',0,8192,1)];
+  if(id==='boolean-flange')return [
+    select('operation','集合操作 / Operation',['difference','intersection','union']),
+    number('teeth','法兰齿数 / Teeth',8,24,1),number('holes','环形阵列孔数 / Bolts',3,10,1),
+    number('bolt_radius_m','螺栓孔半径 m / Bolt radius',.04,.13,.005),
+    number('thickness_m','法兰厚度 m / Thickness',.15,.5,.01)];
   if(id==='boolean-housing')return [number('scale','整体尺度 / Scale',.5,2,.05),
     number('wall_m','基准壁厚 m（乘scale） / Wall',.15,.35,.01),number('radius_m','基准孔半径 m（乘scale） / Radius',.08,.25,.01),
     number('rows','底孔行数 / Rows',1,3,1),number('columns','底孔列数 / Columns',1,3,1),

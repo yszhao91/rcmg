@@ -30,6 +30,7 @@ RCMG 是以 Rust 实现的通用数学与几何内核：同时提供**数据结�
 | 区间同一性与完整 XY 退化 | [重合证明](https://yszhao91.github.io/rcmg/examples/showcase-curve-coincidence-proof.html) · [XY 退化](https://yszhao91.github.io/rcmg/examples/showcase-curve-planar-degeneracy.html) | 双方参数范围、尺度、容差与舍入别名反例 |
 | 极端尺度下方向角的真实导数 | [方向角自动微分](https://yszhao91.github.io/rcmg/examples/showcase-atan2-differentiation.html) | 方向、十进制尺度、求导变量和阶数 |
 | 几何约束如何共同作用 | [矩形约束系统](https://yszhao91.github.io/rcmg/examples/showcase-constraint-system-rectangle.html) | 目标尺寸与初始几何；更多约束见侧栏 |
+| 复杂 3D 布尔 | [齿形法兰与复合刀具](https://yszhao91.github.io/rcmg/examples/showcase-boolean-flange.html) | 调整外齿、孔数、孔径和厚度，切换差集通孔、交集芯料与并集凸台 |
 | 复制后逐孔布尔与周期曲面 | [三维复制阵列](https://yszhao91.github.io/rcmg/examples/showcase-boolean-copy-array.html) | 数量、间距、尺寸和操作步骤 |
 | 微小交体与数值表示的限制 | [三维布尔精度](https://yszhao91.github.io/rcmg/examples/showcase-boolean-precision.html) | 模型尺度、薄交体与存储精度情形 |
 

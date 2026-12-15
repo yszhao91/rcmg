@@ -21,8 +21,10 @@ const experiment=computed(()=>{
  <article class="rcmg-single-example" :data-example-page="entryId" :data-input-scenario="scenarioId||''">
   <nav class="example-breadcrumb" aria-label="示例路径"><a :href="withBase('/examples.html')">算法示例</a><template v-if="selected"> / <a :href="withBase(examplePath(entry))">{{entry.title}}</a></template></nav>
   <h1>{{scenarioTitle(entry,selected)}}</h1>
+  <p v-if="entry.runtime?.case_id==='solid-boolean'" class="flange-link"><a :href="withBase('/examples/showcase-boolean-flange.html')">复杂 3D 布尔 · 齿形法兰与复合刀具 →</a></p>
+  <AlgorithmLab v-if="!selected&&entry.runtime?.case_id==='boolean-flange'" :key="experiment.id" :experiment="experiment" standalone />
   <template v-if="!selected&&choices.length">
-   <p>{{entry.description}}</p><p class="scenario-note">选择一个具体例子。下面是同一算法入口的不同输入情形，各自独立打开；不计作新增算法。</p>
+   <p>{{entry.description}}</p><p v-if="entry.runtime?.case_id!=='boolean-flange'" class="scenario-note">选择一个具体例子。下面是同一算法入口的不同输入情形，各自独立打开；不计作新增算法。</p>
    <ul class="scenario-links"><li v-for="scenario in choices" :key="scenario.id"><a :href="withBase(examplePath(entry,scenario))">{{scenario.preset}}</a><p v-if="scenario.goal">{{scenario.goal}}</p></li></ul>
   </template>
   <AlgorithmLab v-else-if="experiment" :key="experiment.id" :experiment="experiment" standalone />

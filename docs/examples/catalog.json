@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "title": "RCMG 示例与数据/算法入口目录",
-  "updated": "2026-12-13",
+  "updated": "2026-12-15",
   "roots": {
     "rcmg": "独立 RCMG 根；Xor 源树为 rcmg/",
     "xor": "Xor 源树根，仅 --layout xor 访问；standalone 只将 examples/oss-rcmg-* 映射到包内同路径，验收原件标 recorded_external"
@@ -576,6 +576,7 @@
       "data_structures": "Profile；api 专业子域与 structure_catalog",
       "algorithm_entrypoints": "api / extrude / 精确特征、布尔、装配与交换格式",
       "example_ids": [
+        "showcase-boolean-flange",
         "cad_features",
         "showcase-cad-extrusion",
         "showcase-constraint-distance",
@@ -730,6 +731,166 @@
     }
   ],
   "examples": [
+    {
+      "id": "showcase-boolean-flange",
+      "title": "复杂 3D 布尔 · 齿形法兰与复合刀具",
+      "category": "algorithms",
+      "kind": "web_lab",
+      "source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/cases/boolean_flange.rs"
+      },
+      "source_present": true,
+      "entry_selector": "boolean-flange",
+      "modules": [
+        "rcmg-cad"
+      ],
+      "support_modules": [
+        "rcmg-core",
+        "rcmg-topo",
+        "rcmg-geometry",
+        "rcmg-curve",
+        "rcmg-surface",
+        "rcmg-mesh"
+      ],
+      "visual_url": "labs.html#showcase-boolean-flange",
+      "checks": {
+        "rust_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-flange-20261215/clippy.log"
+            }
+          ],
+          "scope": "独立 showcase 全目标 Clippy 零警告。"
+        },
+        "rust_native": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-flange-20261215/test.log"
+            }
+          ],
+          "scope": "三档齿数、孔数和厚度 × 并交差，核对体积、面来源、壳与圆柱面。另验五个非法输入。"
+        },
+        "wasm_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-flange-20261215/wasm.log"
+            }
+          ],
+          "scope": "wasm32-unknown-unknown release，wasm-bindgen 0.2.118。"
+        },
+        "wasm_run": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-flange-20261215/random.json"
+            },
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-flange-20261215/compare.log"
+            }
+          ],
+          "scope": "三预设与八个随机输入逐项对照原生输出。"
+        },
+        "visual_interaction": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-flange-20261215/browser2.log"
+            }
+          ],
+          "scope": "本机 Chrome 双盒跳转、四阶段、五个参数控件与移动端差集页面。"
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "独立齿形法兰示例，单独验收。"
+        }
+      },
+      "description": "梯形外齿毛坯与六角星形芯、环形圆柱阵列一次求差、交或并。切换步骤查看两个操作数与真实 B-Rep 结果。示意齿形不用于传动设计。",
+      "units": "长度 m，体积 m³，齿数与孔数为整数。齿根半径 1 m，齿顶 1.18 m，孔心分布圆半径 0.70 m。",
+      "web_adaptation": "Worker 调用原 CAD 实体布尔和边界积分，Three.js 仅显示派生三角形与拓扑边。",
+      "capability_ids": [
+        "GeometryAlgorithms"
+      ],
+      "runtime": {
+        "kind": "showcase",
+        "case_id": "boolean-flange",
+        "execution": "worker",
+        "presets": {
+          "差集 · 星形通孔与螺栓孔 / Difference": {
+            "operation": "difference",
+            "teeth": 16,
+            "holes": 6,
+            "bolt_radius_m": 0.1,
+            "thickness_m": 0.32
+          },
+          "交集 · 切下的芯料 / Intersection": {
+            "operation": "intersection",
+            "teeth": 16,
+            "holes": 6,
+            "bolt_radius_m": 0.1,
+            "thickness_m": 0.32
+          },
+          "并集 · 双面凸台 / Union": {
+            "operation": "union",
+            "teeth": 16,
+            "holes": 6,
+            "bolt_radius_m": 0.1,
+            "thickness_m": 0.32
+          }
+        }
+      },
+      "rust_command": "cargo run --manifest-path examples/showcase/Cargo.toml --bin rcmg-showcase-cli -- boolean-flange '<JSON>'",
+      "title_en": "3D Boolean · Toothed flange and compound tool",
+      "binding_source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/runtime.rs"
+      },
+      "kernel_sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-cad/src/exact_brep_boolean.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-cad/src/exact_extrude/operation.rs"
+        }
+      ],
+      "rustdoc_paths": [
+        "domain/cad/api/kernel/boolean/fn.execute_brep_boolean.html"
+      ],
+      "structure_ids": [],
+      "constraint_variants": [],
+      "scenario_group": "boolean-exact",
+      "view_up_axis": "z",
+      "navigation_group": "modeling",
+      "input_scenarios": [
+        {
+          "id": "difference",
+          "preset": "差集 · 星形通孔与螺栓孔 / Difference",
+          "goal": "沿轴向看穿星形孔和环形螺栓孔，旋转查看孔壁。"
+        },
+        {
+          "id": "intersection",
+          "preset": "交集 · 切下的芯料 / Intersection",
+          "goal": "保留与毛坯重叠的星形芯和各根圆柱，对照结果实体数。"
+        },
+        {
+          "id": "union",
+          "preset": "并集 · 双面凸台 / Union",
+          "goal": "旋转查看正反面的星形和圆柱凸台。"
+        }
+      ]
+    },
     {
       "id": "cad_features",
       "title": "轮廓拉伸与网格输出",

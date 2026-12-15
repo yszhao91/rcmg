@@ -62,6 +62,10 @@ export function resultFacts(summary) {
     {label:'输出点数 / Points',value:`${summary.output_points}/${summary.max_output_points}`},
     {label:'半径 m / Radius',value:summary.radius_m},{label:'弦高 m / Chord tolerance',value:summary.chord_tolerance_m}];
   const precise=value=>Number(value.toPrecision(6));
+  if(summary.demo==='boolean-flange')return [
+    {label:'刀具实体 / Tools',value:summary.tool_solids},{label:'结果实体 / Solids',value:summary.final.solids},
+    {label:'原生面 / Faces',value:summary.final.faces},{label:'圆柱面 / Cylinders',value:summary.final.cylindrical_faces},
+    {label:'体积 m³ / Volume',value:precise(summary.final.volume_m3)}];
   if(summary.demo==='boolean-housing')return [
     {label:'底孔 / Floor holes',value:summary.floor_holes},{label:'原生面 / Faces',value:summary.final.faces},
     {label:'实际体积 m³ / Volume',value:precise(summary.final.volume_m3)},{label:'积分与解析差 m³ / Difference',value:precise(summary.final.volume_error_m3)},

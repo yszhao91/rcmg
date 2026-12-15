@@ -1,7 +1,7 @@
 import {randomCurveInput} from './random_curve.mjs';
 // 仅生成调试输入；不求解、不计算几何结果。种子展开使用平台 WebCrypto，避免自建随机算法内核。
 import { constraintInput } from './random_constraints.mjs';
-import { modelingInput } from './random_modeling.mjs';
+import { modelingInput, booleanInput } from './random_modeling.mjs';
 import {seedWords} from './seed_words.mjs';
 export async function randomInput(id, seed, template, preserveScenario=false) {
   if (!Number.isInteger(seed) || seed < 0 || seed > 0xffffffff) throw new Error('种子须为0–4294967295整数 / Seed must be a u32');
@@ -78,8 +78,6 @@ export async function randomInput(id, seed, template, preserveScenario=false) {
     value.chord_tolerance_m*=factor*real(.5,1.5);return value;
   }
     if(id==='polyline-fillet'){const factor=real(.7,1.4);value.points_m=value.points_m.map(p=>p.map(x=>x*factor+real(-.03,.03)*factor));value.radius_m*=factor*real(.9,1.1);value.chord_tolerance_m*=factor;return value;}
-    if(id==='boolean-copy-array'){value.pitch_m=real(.6,1.5);value.thickness_m=real(.1,.4);value.radius_fraction=real(.12,.28);return value;}
-    if(id==='boolean-precision'){value.scale_m=real(.75,1.5);if(value.gap_m!==0)value.gap_m=Math.sign(value.gap_m)*real(.00005,.01);return value;}
   if(['radical-inverse','halton-2d','halton-3d','hammersley-2d','hammersley-hemisphere'].includes(id)){
     value.count=integer(8,256);
     if(value.start_index<4294967295)value.start_index=integer(0,id.startsWith('hammersley-')?32:1000000);
@@ -111,37 +109,9 @@ export async function randomInput(id, seed, template, preserveScenario=false) {
   }
   if(id.startsWith('constraint-'))return constraintInput(id,value,real,integer);
   if(id.startsWith('model-')) {value.scale=real(.5,2);value.distance=real(.15,1.2);return modelingInput(id,value,real);}
-  if(id==='boolean-housing') {
-    value.scale=real(.6,1.6);value.wall_m=real(.18,.28);value.radius_m=real(.1,.18);
-    if(!preserveScenario){value.rows=integer(1,3);value.columns=integer(1,3);value.side_ports=Boolean(integer(0,1));value.finish=['none','intersection','difference','union'][integer(0,3)];}
-    return value;
-  }
-  if(id.startsWith('boolean-exact-')) {
-    value.scale=real(.5,2);value.angle=real(.2,.8);value.radius=real(.2,.45);
-    if(id.endsWith('-relations')) {value.relation=['overlap','disjoint','contained','equal','touching'][integer(0,4)];value.operation=['union','intersection','difference'][integer(0,2)];}
-    if(id.endsWith('-cutters'))value.cutters=integer(1,3);
-    return value;
-  }
+  const boolean=booleanInput(id,value,{real,integer,preserveScenario});
+  if(boolean)return boolean;
   switch (id) {
-    case 'polygon-offset': {
-      const w=real(3,8),h=real(3,8),x=real(-2,2),y=real(-2,2);
-      const rect=(a,b,c,d)=>[[a,b],[a+c,b],[a+c,b+d],[a,b+d]];
-      value.mode=['offset','open-stroke','closed-stroke'][integer(0,2)];
-      value.paths_m=value.mode==='offset'?[rect(x,y,w,h),rect(x+w*.25,y+h*.25,w*.5,h*.5)]:[
-        [[x,y],[x+w,y+h],[x,y+h],[x+w,y]]];
-      value.distance_m=value.mode==='offset'?real(-1,1):real(.1,.9);
-      value.join=['miter','bevel','square','round'][integer(0,3)];
-      value.cap=['butt','square','round'][integer(0,2)];value.miter_limit=real(1.5,4);break;
-    }
-    case 'polygon-material': {
-      const rect=(x,y,w,h)=>[[x,y],[x+w,y],[x+w,y+h],[x,y+h]];
-      const w=real(2,8),h=real(2,8),x=real(-2,2),y=real(-2,2);
-      value.subject=[rect(x,y,w,h)];
-      if(integer(0,1))value.subject.push(rect(x+w*.25,y+h*.25,w*.5,h*.5));
-      value.clip=[rect(real(x-w*.5,x+w*.8),real(y-h*.5,y+h*.8),real(w*.2,w*.9),real(h*.2,h*.9))];
-      value.operation=['union','intersection','difference','xor'][integer(0,3)];
-      value.fill_rule='evenodd';break;
-    }
     case 'parametric-native': {
       value.family=['line','circle','circular-arc','parabola','hyperbola','rational-quadratic','ellipse','elliptic-arc','bezier','bspline'][integer(0,9)];
       value.origin_m=integer(0,1)?16777216:real(-10,10);
@@ -205,11 +175,6 @@ export async function randomInput(id, seed, template, preserveScenario=false) {
     case 'optimization': value.start = xyz(); value.target = xyz(); value.rate = real(.05,.4); value.iterations = integer(40,160); break;
     case 'bounded-lcp': value.bias = vector(2,-5,3); value.upper = real(.5,5); value.iterations = integer(20,120); break;
     case 'sat-collision': value.offset = vector(2,-3,3); value.size = real(.5,3); break;
-    case 'solid-boolean': {
-      value.side = integer(2,8)/4;
-      value.offset = Array.from({length:3}, () => integer(1,6)*value.side/8);
-      value.operation = ['union','intersection','difference','xor'][integer(0,3)]; break;
-    }
     case 'noise-field': value.seed = integer(0,1000000); value.frequency = real(.2,8); value.size = integer(6,24); break;
     case 'noise-texture': value.width = integer(6,24); value.height = integer(6,24); value.seed = integer(0,1000000); value.frequency = real(.25,8); value.octaves = integer(1,6); value.lacunarity = real(1,3); value.persistence = real(.2,.8); break;
     case 'ray-batch': value.aabb_near = real(2,10); value.sphere_center_z = real(2,10); value.sphere_radius = real(.25,1.5); value.triangle_z = real(3,14); value.plane_z = real(2,12); value.direction_scale = real(.25,4); value.max_targets = integer(4,32); break;

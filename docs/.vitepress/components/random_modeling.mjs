@@ -21,3 +21,54 @@ export function modelingInput(id,value,real) {
   }
   return value;
 }
+
+// 仅生成有界建模输入。独立情形重放时保留其集合操作。
+export function booleanInput(id,value,{real,integer,preserveScenario}){
+    if(id==='boolean-copy-array'){value.pitch_m=real(.6,1.5);value.thickness_m=real(.1,.4);value.radius_fraction=real(.12,.28);return value;}
+    if(id==='boolean-precision'){value.scale_m=real(.75,1.5);if(value.gap_m!==0)value.gap_m=Math.sign(value.gap_m)*real(.00005,.01);return value;}
+  if(id==='boolean-flange'){
+    value.teeth=integer(8,24);value.holes=integer(3,10);
+    value.bolt_radius_m=integer(4,13)/100;value.thickness_m=integer(15,50)/100;
+    if(!preserveScenario)value.operation=['difference','intersection','union'][integer(0,2)];
+    return value;
+  }
+  if(id==='boolean-housing') {
+    value.scale=real(.6,1.6);value.wall_m=real(.18,.28);value.radius_m=real(.1,.18);
+    if(!preserveScenario){value.rows=integer(1,3);value.columns=integer(1,3);value.side_ports=Boolean(integer(0,1));value.finish=['none','intersection','difference','union'][integer(0,3)];}
+    return value;
+  }
+  if(id.startsWith('boolean-exact-')) {
+    value.scale=real(.5,2);value.angle=real(.2,.8);value.radius=real(.2,.45);
+    if(id.endsWith('-relations')) {value.relation=['overlap','disjoint','contained','equal','touching'][integer(0,4)];value.operation=['union','intersection','difference'][integer(0,2)];}
+    if(id.endsWith('-cutters'))value.cutters=integer(1,3);
+    return value;
+  }
+  switch (id) {
+    case 'polygon-offset': {
+      const w=real(3,8),h=real(3,8),x=real(-2,2),y=real(-2,2);
+      const rect=(a,b,c,d)=>[[a,b],[a+c,b],[a+c,b+d],[a,b+d]];
+      value.mode=['offset','open-stroke','closed-stroke'][integer(0,2)];
+      value.paths_m=value.mode==='offset'?[rect(x,y,w,h),rect(x+w*.25,y+h*.25,w*.5,h*.5)]:[
+        [[x,y],[x+w,y+h],[x,y+h],[x+w,y]]];
+      value.distance_m=value.mode==='offset'?real(-1,1):real(.1,.9);
+      value.join=['miter','bevel','square','round'][integer(0,3)];
+      value.cap=['butt','square','round'][integer(0,2)];value.miter_limit=real(1.5,4);break;
+    }
+    case 'polygon-material': {
+      const rect=(x,y,w,h)=>[[x,y],[x+w,y],[x+w,y+h],[x,y+h]];
+      const w=real(2,8),h=real(2,8),x=real(-2,2),y=real(-2,2);
+      value.subject=[rect(x,y,w,h)];
+      if(integer(0,1))value.subject.push(rect(x+w*.25,y+h*.25,w*.5,h*.5));
+      value.clip=[rect(real(x-w*.5,x+w*.8),real(y-h*.5,y+h*.8),real(w*.2,w*.9),real(h*.2,h*.9))];
+      value.operation=['union','intersection','difference','xor'][integer(0,3)];
+      value.fill_rule='evenodd';break;
+    }
+    case 'solid-boolean': {
+      value.side = integer(2,8)/4;
+      value.offset = Array.from({length:3}, () => integer(1,6)*value.side/8);
+      value.operation = ['union','intersection','difference','xor'][integer(0,3)]; break;
+    }
+    default:return undefined;
+  }
+  return value;
+}

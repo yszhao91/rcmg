@@ -67,6 +67,7 @@ pub fn run(id: &str, input: &Value) -> Result<Output, String> {
         "optimization" => numerics::optimization(input),
         "bounded-lcp" => constraints::lcp(input),
         "sat-collision" => constraints::sat(input),
+        "boolean-flange" => super::boolean_flange::run(input),
         "solid-boolean" => solids::boolean(input),
         "noise-field" => procedural::noise(input),
         "noise-texture" => procedural::noise_texture(input),
