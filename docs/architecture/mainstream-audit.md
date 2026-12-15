@@ -106,7 +106,7 @@ P0是下阶段算法修复顺序，本轮不靠修掉少量错误冒充全面补
 | G02 · `rcmg-geometry` | [射线、解析曲线和曲面求交](../../crates/rcmg-geometry/src/intersection) | 部分/有缺口 | P1 · 分支/重合/切触、环面与尺度边界仍需专项；非空接口不证明全覆盖 原两点定义的线段/射线/整线关系已进入原Release候选：复用同次精确参数和存储投影，连续重合/无界边界不当空集；本片验收与公开发行尚未完成，不改原状态分类。 |
 | G03 · `rcmg-geometry` | [2D/3D凸包构造](../../crates/rcmg-geometry/src/lib.rs) | 未定位公共实现 | P1 · 未定位RCMG通用构造API；控制凸包界及宿主ConvexHull形状不能算构造器 |
 | G04 · `rcmg-curve` | [原十族参数曲线原生f32/f64](../../crates/rcmg-curve/src/parametric/definition.rs) | 实现存在 | P1 · 同一ParametricCurve十族原生f32/f64求值/Jet、切分/截取、采样及可编辑Bezier偏移已有有限合同；支持原生域、完整区间同一性/XY退化、NURBS向外界和有界平面搜索。解析XY保型偏移公开4a9e434，原二维pair检查报告公开98684aa已有限签收。原XY self改共同Result/Report，复用同一精化，保原生双参数和SelfIntersectionCoverage；只在原XY单射证书成立时完整空结果，本片本地2802项不重复通过、64项原有未执行，公开另验。隐式线/宿主无界代数正在原Release节点迁移：Geometry域证据、N=1Curve报告与两独立演示已为候选，固定源完整验证尚未签收；完整自交/全域根数或材料证书、完整f64 CAD作者、全族精度和生产峰值/长尾仍开放。源码存在或这些演示不等于整族成熟。 |
-| G05 · `rcmg-curve` | [十族公共Curve AD与借用状态投影](../../crates/rcmg-curve/src/operations/curve.rs) | 部分/有缺口 | P1 · 局部样条共享已验；其余私有Bezier/Jet/积分仍在，公共Curve仍FloatScalar约束 |
+| G05 · `rcmg-curve` | [十族公共Curve AD与借用状态投影](../../crates/rcmg-curve/src/operations/curve.rs) | 部分/有缺口 | P1 · 公共 Curve 已使用 DifferentiableScalar，有限圆弧有 f32/f64 有界投影。投影的分支选择仍限 FloatScalar，十族借用状态及导数覆盖需分别验证 |
 | G06 · `rcmg-surface` | [NURBS/解析曲面与微分](../../crates/rcmg-surface/src/nurbs_differential) | 实现存在 | P1 · 已有原生域/Jet/曲率；参数曲面曲率不等于离散网格曲率场 |
 | G07 · `rcmg-surface` | [全局曲线/曲面求交与逆投影](../../crates/rcmg-surface/src/intersection) | 部分/有缺口 | P1 · 局部追踪及有限搜索存在；全分支发现/周期接缝/重合域未整体认证 曲线平面旧同侧漏根和预算静默丢失已在原Curve Owner修正，按一/二原生域复用同一报告，法向尺度不改距离。新搜索/五情形demo公开68b3355f三CI及2060在线文件验收通过；不是根数/重根/重合拓扑认证，曲面全分支和旧二维候选仍开放。 |
 | G08 · `rcmg-curve` | [拟合、插值、节点和次数编辑](../../crates/rcmg-curve/src/fitting.rs) | 部分/有缺口 | P2 · 有若干入口；拟合误差/权重/节点升降阶不能从求值接口推断齐全 |
@@ -175,7 +175,7 @@ P0是下阶段算法修复顺序，本轮不靠修掉少量错误冒充全面补
 | B05 · `rcmg-surface` | [真正等距曲面/实体壳偏移](../../crates/rcmg-surface/src/operations/editing.rs) | 部分/有缺口 | P1 · 真正等距曲面/实体壳仍partial：凹部/相交/裁剪/拓扑重建未完整。旧Algo点列平移、转角加权与网格位移按Core/Curve/Mesh真实语义迁移，不将顶点变形冒充壳偏移；本轮候选待全验。Surface采样行位移也不是连续等距曲面。 |
 | B06 · `rcmg-curve` | [恒半径圆角和倒角](../../crates/rcmg-curve/src/fillet) | 实现存在 | P1 · 恒半径两直边及有限实体特征保留；开放折线圆角归集fillet_polyline，f32/f64原点片、Result及全局点预算；不是一般实体滚边或闭合材料修复 |
 | B07 · `rcmg-surface` | [变半径、滚动球与角部过渡](../../crates/rcmg-algo/src/fillet.rs) | 部分/有缺口 | P2 · 变半径旧入口只采若干半径族点；blend/交汇/裁剪不是完整实体过渡 |
-| B08 · `rcmg-constraints` | [通用约束求解、秩与冲突诊断](../../crates/rcmg-constraints/src/region_solver.rs) | 部分/有缺口 | P1 · 真实求解/50变体和组合案例已有；公共数据/曲线AD及所有退化情景未整体完成 |
+| B08 · `rcmg-constraints` | [通用约束求解、秩与冲突诊断](../../crates/rcmg-constraints/src/region_solver.rs) | 部分/有缺口 | P1 · 50 种约束变体已有原生入口，新增线弧和弧弧接头、有限弧附着及长圆槽尺寸组合。新增情形沿用既有变体，完整冲突定位与连续拖动仍待验收 |
 | B09 · `rcmg-cad` | [装配实例、接头与运动学](../../crates/rcmg-cad/src/assembly) | 部分/有缺口 | P2 · 规范层次/机构入口存在；完整生产装配接触、求解效率与各交互需分项验收 |
 | B10 · `rcmg-cad` | [CAD交换与作者几何转换框架](../../crates/rcmg-cad/src/lib.rs) | 部分/有缺口 | P2 · STEP/IGES等已有入口，完整模式、来源/精度及真实文件兼容需独立审核，不从导出名推断完备 |
 
@@ -256,7 +256,7 @@ P0是下阶段算法修复顺序，本轮不靠修掉少量错误冒充全面补
 | --- | --- | --- | --- |
 | X01 · `rcmg-bim` | [BIM/IFC与数量、空间计算](../../crates/rcmg-bim/src/lib.rs) | 部分/有缺口 | P2 · IFC Parser明确只提墙柱梁板名称/GUID；输出零位置/单位旋转且不解几何/placement引用，数量计算与完整IFC支持分开 |
 | X02 · `rcmg-gpu` | [GPU计算及CPU/GPU一致合同](../../crates/rcmg-gpu/src/backend.rs) | 部分/有缺口 | P2 · 既有CUDA/CANN假成功已修为明确不可用，默认描述不伪造硬件，失败不写主机切片；零block返回错误，无消费者空WGPU facade退役。真实wgpu数值/性能和Web安全异步仍分别验，整族保持partial。 |
-| X03 · `rcmg-ffi` | [Rust/WASM/Python/TS绑定与示例覆盖](../../crates/rcmg-ffi/src/lib.rs) | 部分/有缺口 | P1 · Rust/实际WASM与TS已有；119Showcase/136目录条目不是几百种算法逐项绑定/验证 |
+| X03 · `rcmg-ffi` | [Rust/WASM/Python/TS绑定与示例覆盖](../../crates/rcmg-ffi/src/lib.rs) | 部分/有缺口 | P1 · 2026-12-15 目录有 199 个入口、184 个网页实验，其中 173 个 Showcase。不同预设共享算法入口，Rust、WASM、TS 与 Python 仍按实际导出分别验收 |
 | X04 · `rcmg-geometry` | [建模/拾取/框选的真实消费路径](../../crates/rcmg-geometry/src/ray_query) | 部分/有缺口 | P1 · 同一数学Owner需要产品Controller实际调用；资源参考查询不自动关闭普通CPU选择缺口 |
 | X05 · `rcmg-ffi` | [逐算法强类型TS/脚本API](../../crates/rcmg-ffi/src/javascript) | 部分/有缺口 | P2 · 已有部分强类型FFI及runExample JSON入口；后者不是每个算法的TS Input/Result类型覆盖 |
 

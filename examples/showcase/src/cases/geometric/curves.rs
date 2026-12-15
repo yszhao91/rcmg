@@ -77,7 +77,7 @@ pub fn curve(name: &str, s: f32) -> Result<Curve, String> {
         }
     })
 }
-fn parameter(f: &mut Fixture, value: f32) -> rcmg_cad::constraints::EntityId {
+pub(super) fn parameter(f: &mut Fixture, value: f32) -> rcmg_cad::constraints::EntityId {
     f.entity(
         GeometricEntity::Parameter(CurveParameter {
             value,
@@ -102,7 +102,13 @@ pub fn build(
     let mut f = Fixture::new();
     let c = match kind {
         "PointOnCurve" | "PointCurveDistance" | "CurveControlPoint" => {
-            let curve = if kind == "PointCurveDistance" {
+            let curve = if kind == "PointCurveDistance"
+                && !matches!(input.shape, "arc" | "elliptic-arc" | "line")
+            {
+                // 历史无曲线选项的输入使用默认占位 bezier，保留原直线。
+                if input.shape != "bezier" {
+                    return Err("Expected line, arc or elliptic-arc".into());
+                }
                 curve("line", s)?
             } else {
                 curve(input.shape, s)?
@@ -173,6 +179,20 @@ pub fn build(
             }
         }
         "CurveCoincident" | "CurveTangent" | "CurveContinuity" => {
+            if matches!(input.shape, "arc-line" | "arc-arc") {
+                if kind != "CurveTangent" {
+                    return Err("Arc joins require CurveTangent".into());
+                }
+                return Ok(Some(super::arcs::join(
+                    s,
+                    j,
+                    input.shape == "arc-arc",
+                    alignment,
+                )));
+            }
+            if kind == "CurveTangent" && input.shape != "bezier" {
+                return Err("Expected bezier, arc-line or arc-arc".into());
+            }
             let a = f.curve(
                 Curve::Line {
                     start: XYZ::new(-s, 0., 0.),

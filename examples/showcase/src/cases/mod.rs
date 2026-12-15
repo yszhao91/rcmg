@@ -18,6 +18,7 @@ mod curve_plane;
 mod direct_owners;
 mod domains;
 mod exact_boolean;
+mod flange_slot;
 mod geometric;
 mod geometry;
 mod gjk_proximity;

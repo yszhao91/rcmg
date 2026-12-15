@@ -71,7 +71,7 @@ pub fn scene(entities: &[E], color: &'static str) -> Scene {
         labels,
     }
 }
-fn sample(curve: &Curve) -> Vec<[f64; 3]> {
+pub(super) fn sample(curve: &Curve) -> Vec<[f64; 3]> {
     let (lo, hi) = curve.domain();
     (0..=64)
         .map(|i| xyz(curve.point_at(lo + (hi - lo) * i as f32 / 64.)))
@@ -183,7 +183,15 @@ pub fn constraints(
             normal: XYZ::new(0., 0., 1.),
         };
         let curves = match *c {
-            C::PointOnCirclePoints { center, rim, .. } => vec![circle(center, rim)],
+            C::PointOnCirclePoints { center, rim, point } => {
+                // 三点弧的等半径条件只显示两条半径，不能把支承圆误画成可附着域。
+                if constraints.iter().any(|other| matches!(*other,
+                    C::ArcLengthPoints {center:c,start,end,..} | C::ArcSweepAnglePoints {center:c,start,end,..}
+                    if (c,start,end)==(center,rim,point))) {
+                    scene.lines.push(line(vec![xyz(p(rim)),xyz(p(center)),xyz(p(point))],color));
+                    vec![]
+                }else{vec![circle(center,rim)]}
+            }
             C::TangentLineCirclePoints {
                 line_start,
                 line_end,
@@ -221,7 +229,14 @@ pub fn constraints(
                 start: p(start),
                 end: p(end),
                 normal: XYZ::new(0., 0., 1.),
-                clockwise: matches!(branch, AngleBranch::Reflex | AngleBranch::Clockwise),
+                clockwise: match branch {
+                    AngleBranch::Clockwise => true,
+                    AngleBranch::CounterClockwise => false,
+                    AngleBranch::Minor | AngleBranch::Reflex => {
+                        let cross = (p(start) - p(center)).cross(p(end) - p(center));
+                        (cross.z < 0.) != (branch == AngleBranch::Reflex)
+                    }
+                },
             }],
             _ => vec![],
         };

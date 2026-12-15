@@ -62,7 +62,15 @@ export function resultFacts(summary) {
     {label:'输出点数 / Points',value:`${summary.output_points}/${summary.max_output_points}`},
     {label:'半径 m / Radius',value:summary.radius_m},{label:'弦高 m / Chord tolerance',value:summary.chord_tolerance_m}];
   const precise=value=>Number(value.toPrecision(6));
+  if(summary.constraint==='ChordSagitta'&&summary.arc){
+    const arc=summary.arc,locations={Interior:'弧内',Start:'起点',End:'终点',BothEndpoints:'两端等距',Axis:'整弧等距'};
+    return [{label:'半径 m / Radius',value:precise(arc.radius_m)},{label:'最近点 / Location',value:locations[arc.location]},
+      {label:'原生参数 / Parameter',value:precise(arc.parameter)},{label:'距离 m / Distance',value:precise(arc.distance_m)},
+      {label:'剩余自由度 / DOF',value:summary.parameter_dof.remaining}];
+  }
   if(summary.demo==='boolean-flange')return [
+    ...(summary.slot?[{label:'槽总长 m / Overall length',value:precise(summary.slot.length_m)},
+      {label:'槽草图剩余自由度 / DOF',value:summary.slot.remaining_dof}]:[]),
     {label:'刀具实体 / Tools',value:summary.tool_solids},{label:'结果实体 / Solids',value:summary.final.solids},
     {label:'原生面 / Faces',value:summary.final.faces},{label:'圆柱面 / Cylinders',value:summary.final.cylindrical_faces},
     {label:'体积 m³ / Volume',value:precise(summary.final.volume_m3)}];

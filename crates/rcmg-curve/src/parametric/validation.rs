@@ -102,7 +102,7 @@ impl<T: FloatScalar> ParametricCurve<T> {
     }
 }
 
-fn finite<T: FloatScalar>(value: XYZ<T>) -> bool {
+pub(super) fn finite<T: FloatScalar>(value: XYZ<T>) -> bool {
     crate::scalar::is_finite(value.x)
         && crate::scalar::is_finite(value.y)
         && crate::scalar::is_finite(value.z)

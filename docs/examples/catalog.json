@@ -629,6 +629,7 @@
         "showcase-constraint-curve-continuity",
         "showcase-constraint-curve-length",
         "showcase-constraint-curve-control-point",
+        "showcase-constraint-system-chord-sagitta",
         "showcase-constraint-system-rectangle",
         "showcase-constraint-system-local-region",
         "showcase-constraint-system-drag",
@@ -815,7 +816,7 @@
           "scope": "独立齿形法兰示例，单独验收。"
         }
       },
-      "description": "梯形外齿毛坯与六角星形芯、环形圆柱阵列一次求差、交或并。切换步骤查看两个操作数与真实 B-Rep 结果。示意齿形不用于传动设计。",
+      "description": "梯形外齿毛坯与星形芯或参数化长圆槽、环形圆柱阵列一次求差、交或并。切换步骤查看操作数与 B-Rep 结果。齿形仅用于建模示意。",
       "units": "长度 m，体积 m³，齿数与孔数为整数。齿根半径 1 m，齿顶 1.18 m，孔心分布圆半径 0.70 m。",
       "web_adaptation": "Worker 调用原 CAD 实体布尔和边界积分，Three.js 仅显示派生三角形与拓扑边。",
       "capability_ids": [
@@ -846,6 +847,15 @@
             "holes": 6,
             "bolt_radius_m": 0.1,
             "thickness_m": 0.32
+          },
+          "约束长圆槽 · 调宽度和圆心距 / Slot": {
+            "operation": "difference",
+            "teeth": 16,
+            "holes": 6,
+            "bolt_radius_m": 0.1,
+            "thickness_m": 0.32,
+            "slot_width_m": 0.28,
+            "slot_pitch_m": 0.54
           }
         }
       },
@@ -888,6 +898,11 @@
           "id": "union",
           "preset": "并集 · 双面凸台 / Union",
           "goal": "旋转查看正反面的星形和圆柱凸台。"
+        },
+        {
+          "id": "slot",
+          "preset": "约束长圆槽 · 调宽度和圆心距 / Slot",
+          "goal": "调节槽宽和两圆心距，观察两端半圆与直边共同重建。切换集合操作核对槽芯和体积。"
         }
       ]
     },
@@ -15597,6 +15612,51 @@
             "alignment": "same",
             "fraction": 0.63,
             "solve_for": "parameter"
+          },
+          "有限弧中点 / Arc midpoint": {
+            "scale": 1,
+            "perturbation": 0.15,
+            "angle": 0.8,
+            "iterations": 200,
+            "method": "auto",
+            "branch": "minor",
+            "side": "left",
+            "mode": "external",
+            "curve": "arc",
+            "continuity": "G1",
+            "alignment": "same",
+            "fraction": 0.5,
+            "solve_for": "point"
+          },
+          "反求弧上位置 / Solve arc parameter": {
+            "scale": 1,
+            "perturbation": 0.15,
+            "angle": 0.8,
+            "iterations": 200,
+            "method": "auto",
+            "branch": "minor",
+            "side": "left",
+            "mode": "external",
+            "curve": "arc",
+            "continuity": "G1",
+            "alignment": "same",
+            "fraction": 0.8,
+            "solve_for": "parameter"
+          },
+          "椭圆弧上点 / Elliptic arc": {
+            "scale": 1,
+            "perturbation": 0.15,
+            "angle": 0.8,
+            "iterations": 200,
+            "method": "auto",
+            "branch": "minor",
+            "side": "left",
+            "mode": "external",
+            "curve": "elliptic-arc",
+            "continuity": "G1",
+            "alignment": "same",
+            "fraction": 0.55,
+            "solve_for": "point"
           }
         }
       },
@@ -15646,6 +15706,21 @@
         {
           "id": "active-span-64-controls",
           "preset": "active-span-64-controls"
+        },
+        {
+          "id": "arc-midpoint",
+          "preset": "有限弧中点 / Arc midpoint",
+          "goal": "固定原弧参数 0.5，区分弧中点与弦中点。"
+        },
+        {
+          "id": "arc-parameter",
+          "preset": "反求弧上位置 / Solve arc parameter",
+          "goal": "固定目标点，反求闭区间内的弧参数，可切换端点。"
+        },
+        {
+          "id": "elliptic-arc",
+          "preset": "椭圆弧上点 / Elliptic arc",
+          "goal": "沿椭圆弧的原生参数取点，参数比例不代表弧长比例。"
         }
       ]
     },
@@ -15751,9 +15826,38 @@
             "branch": "minor",
             "side": "left",
             "mode": "external",
-            "curve": "bezier",
+            "curve": "line",
             "continuity": "G1",
-            "alignment": "same"
+            "alignment": "same",
+            "fraction": 0.4
+          },
+          "点到弧上指定点 / Circular arc": {
+            "scale": 1,
+            "perturbation": 0.15,
+            "angle": 0.8,
+            "iterations": 200,
+            "method": "auto",
+            "branch": "minor",
+            "side": "left",
+            "mode": "external",
+            "curve": "arc",
+            "continuity": "G1",
+            "alignment": "same",
+            "fraction": 0.5
+          },
+          "点到椭圆弧指定点 / Elliptic arc": {
+            "scale": 1,
+            "perturbation": 0.15,
+            "angle": 0.8,
+            "iterations": 200,
+            "method": "auto",
+            "branch": "minor",
+            "side": "left",
+            "mode": "external",
+            "curve": "elliptic-arc",
+            "continuity": "G1",
+            "alignment": "same",
+            "fraction": 0.7
           }
         }
       },
@@ -15782,7 +15886,23 @@
         "PointCurveDistance"
       ],
       "scenario_group": "constraint-curves",
-      "navigation_group": "constraints"
+      "navigation_group": "constraints",
+      "input_scenarios": [
+        {
+          "id": "perturbed",
+          "preset": "扰动后重解 / Perturbed"
+        },
+        {
+          "id": "arc-distance",
+          "preset": "点到弧上指定点 / Circular arc",
+          "goal": "改变取样参数，约束点到指定弧点的距离，不表示全局最短距离。"
+        },
+        {
+          "id": "elliptic-distance",
+          "preset": "点到椭圆弧指定点 / Elliptic arc",
+          "goal": "检查椭圆弧参数对应位置与距离约束。"
+        }
+      ]
     },
     {
       "id": "showcase-constraint-curve-coincident",
@@ -16037,6 +16157,45 @@
             "curve": "bezier",
             "continuity": "G1",
             "alignment": "opposite"
+          },
+          "圆弧接直线 / Arc to line": {
+            "scale": 1,
+            "perturbation": 0.15,
+            "angle": 0.8,
+            "iterations": 200,
+            "method": "auto",
+            "branch": "minor",
+            "side": "left",
+            "mode": "external",
+            "curve": "arc-line",
+            "continuity": "G1",
+            "alignment": "same"
+          },
+          "双圆弧同向相切 / Arc pair": {
+            "scale": 1,
+            "perturbation": 0.15,
+            "angle": 0.8,
+            "iterations": 200,
+            "method": "auto",
+            "branch": "minor",
+            "side": "left",
+            "mode": "external",
+            "curve": "arc-arc",
+            "continuity": "G1",
+            "alignment": "same"
+          },
+          "双圆弧反向相切 / Opposite arcs": {
+            "scale": 1,
+            "perturbation": 0.15,
+            "angle": 0.8,
+            "iterations": 200,
+            "method": "auto",
+            "branch": "minor",
+            "side": "left",
+            "mode": "external",
+            "curve": "arc-arc",
+            "continuity": "G1",
+            "alignment": "opposite"
           }
         }
       },
@@ -16074,6 +16233,21 @@
         {
           "id": "opposite",
           "preset": "反向切线 / Opposite"
+        },
+        {
+          "id": "arc-line",
+          "preset": "圆弧接直线 / Arc to line",
+          "goal": "固定第一段圆弧，在弧终点求直线的同向相切接头。"
+        },
+        {
+          "id": "arc-arc",
+          "preset": "双圆弧同向相切 / Arc pair",
+          "goal": "两段曲率方向相反的圆弧在接头处共享切线。"
+        },
+        {
+          "id": "arc-arc-reverse",
+          "preset": "双圆弧反向相切 / Opposite arcs",
+          "goal": "保留两段弧的方向，核对反向切线与位置重合。"
         }
       ]
     },
@@ -16605,6 +16779,110 @@
         "CurveControlPoint"
       ],
       "scenario_group": "constraint-curves",
+      "navigation_group": "constraints"
+    },
+    {
+      "id": "showcase-constraint-system-chord-sagitta",
+      "title": "弦长与弓高约束 · 有限弧投影",
+      "category": "algorithms",
+      "kind": "web_lab",
+      "source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/cases/geometric/chord.rs"
+      },
+      "source_present": true,
+      "entry_selector": "constraint-system-chord-sagitta",
+      "modules": [
+        "rcmg-cad"
+      ],
+      "support_modules": [
+        "rcmg-core",
+        "rcmg-constraints",
+        "rcmg-optim",
+        "rcmg-linalg",
+        "rcmg-curve"
+      ],
+      "visual_url": "labs.html#showcase-constraint-system-chord-sagitta",
+      "checks": {
+        "rust_compile": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "Release 3 新增情形，按实际执行记录登记。"
+        },
+        "rust_native": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "Release 3 新增情形，按实际执行记录登记。"
+        },
+        "wasm_compile": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "Release 3 新增情形，按实际执行记录登记。"
+        },
+        "wasm_run": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "Release 3 新增情形，按实际执行记录登记。"
+        },
+        "visual_interaction": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "Release 3 新增情形，按实际执行记录登记。"
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "Release 3 新增情形，按实际执行记录登记。"
+        }
+      },
+      "description": "由弦端与弧中点的等距条件求圆心。移动 P，查看有限弧上的最近点 Q、参数及端点多解。",
+      "units": "位置和尺寸m，角度rad；残差与参数自由度按原求解器合同 / lengths m, angles rad; residuals and parameter DOF follow the original solver",
+      "web_adaptation": "原算法在WASM计算；Three.js只消费显示回执。",
+      "capability_ids": [
+        "ConstraintModeling"
+      ],
+      "runtime": {
+        "kind": "showcase",
+        "case_id": "constraint-system-chord-sagitta",
+        "presets": {
+          "弓高驱动 / Sagitta": {
+            "chord_m": 1.6,
+            "sagitta_m": 0.55,
+            "bulge": "up",
+            "probe_x_m": 0.42,
+            "probe_y_m": 1.1,
+            "method": "auto",
+            "iterations": 200
+          }
+        }
+      },
+      "rust_command": "cargo run --manifest-path examples/showcase/Cargo.toml --bin rcmg-showcase-cli -- constraint-system-chord-sagitta '<JSON>'",
+      "title_en": "Chord, sagitta and bounded arc projection",
+      "binding_source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/runtime.rs"
+      },
+      "kernel_sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-cad/src/constraints/solver/engine.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-cad/src/constraints/types/constraint.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-curve/src/parametric/arc_projection.rs"
+        }
+      ],
+      "rustdoc_paths": [
+        "domain/cad/constraints/struct.ConstraintSolver.html",
+        "domain/cad/constraints/enum.Constraint.html"
+      ],
+      "structure_ids": [],
+      "constraint_variants": [],
+      "scenario_group": "constraint-systems",
       "navigation_group": "constraints"
     },
     {

@@ -27,6 +27,7 @@ export function booleanInput(id,value,{real,integer,preserveScenario}){
     if(id==='boolean-copy-array'){value.pitch_m=real(.6,1.5);value.thickness_m=real(.1,.4);value.radius_fraction=real(.12,.28);return value;}
     if(id==='boolean-precision'){value.scale_m=real(.75,1.5);if(value.gap_m!==0)value.gap_m=Math.sign(value.gap_m)*real(.00005,.01);return value;}
   if(id==='boolean-flange'){
+    if(Object.hasOwn(value,'slot_width_m')){value.slot_width_m=integer(12,38)/100;value.slot_pitch_m=integer(24,64)/100;}
     value.teeth=integer(8,24);value.holes=integer(3,10);
     value.bolt_radius_m=integer(4,13)/100;value.thickness_m=integer(15,50)/100;
     if(!preserveScenario)value.operation=['difference','intersection','union'][integer(0,2)];

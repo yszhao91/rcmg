@@ -2,6 +2,7 @@
 
 extern crate alloc;
 
+mod arc_strip;
 mod extrusion;
 mod segmented_rectangle;
 
@@ -27,6 +28,12 @@ pub(super) fn tessellate(
             crate::surface_u_period(surface),
         )
         .map_err(|_| TessellationError::InvalidTrim("解析曲面 p-curve 离散失败"))?;
+    // 有限弧侧壁的两个裁剪区间可能略有错位。先保留各自的端点，不能作 UV 共线清理。
+    if domain.hole_points().next().is_none()
+        && let Some(strip) = arc_strip::tessellate(surface, domain.outer_points(), options)?
+    {
+        return Ok(strip);
+    }
     if domain.hole_points().next().is_none()
         && let Some((u_range, v_range)) = rectangular_ranges(domain.outer_points())
     {

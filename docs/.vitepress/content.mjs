@@ -12,6 +12,7 @@ export async function prepareContent(paths) {
     ['docs/START_HERE.md', 'start.md'],
     ['docs/EXAMPLE_DIRECTORY.md', 'examples.md'],
     ['docs/architecture/mainstream-audit.md', 'capabilities.md'],
+    ['docs/releases/0.3.0.md', 'releases/0.3.0.md'],
     ['docs/releases/0.2.0.md', 'releases/0.2.0.md'],
     ['docs/releases/0.2.0-performance.md', 'releases/0.2.0-performance.md'],
   ];

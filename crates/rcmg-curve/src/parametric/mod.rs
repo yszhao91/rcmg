@@ -1,5 +1,7 @@
 //! 原生参数曲线的唯一数据与数学Owner；位置m，角度rad，参数域见各表示。
 mod analytic_offset;
+mod arc_projection;
+pub use arc_projection::{ArcProjection, ArcProjectionError, ArcProjectionLocation};
 pub(crate) mod bounds;
 mod certification;
 mod circular;

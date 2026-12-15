@@ -128,6 +128,9 @@ export function inputControls(experiment, input) {
     {...number('max_output_points','累计输出点预算 / Output budget',0,8192,1),advanced:true},{...number('max_evaluations','累计求值预算 / Evaluation budget',0,65536,1),advanced:true}];
   if(id==='polyline-fillet')return [number('radius_m','圆角半径 m / Radius',0,1,.01),number('chord_tolerance_m','弦高 m / Chord tolerance',1e-6,.02,.0001),number('max_output_points','总输出点预算 / Point budget',0,8192,1)];
   if(id==='boolean-flange')return [
+    ...(Object.hasOwn(input,'slot_width_m')?[
+      number('slot_width_m','槽宽 m / Slot width',.12,.38,.01),
+      number('slot_pitch_m','两圆心距 m / Center distance',.24,.64,.01)]:[]),
     select('operation','集合操作 / Operation',['difference','intersection','union']),
     number('teeth','法兰齿数 / Teeth',8,24,1),number('holes','环形阵列孔数 / Bolts',3,10,1),
     number('bolt_radius_m','螺栓孔半径 m / Bolt radius',.04,.13,.005),
@@ -225,6 +228,11 @@ export function inputControls(experiment, input) {
   if(id==='project-parametric-plate')return [number('width_m','底板宽 m / Width',.4,2,.01),number('height_m','底板高 m / Height',.3,1.5,.01),
     number('thickness_m','厚度 m / Thickness',.01,.1,.001),number('slot_count','加工槽数 / Slots',1,4,1),
     number('border_fraction','边框比例 / Border',.1,.25,.01),number('slot_width_fraction','槽宽比例 / Slot width',.03,.08,.01)];
+  if(id==='constraint-system-chord-sagitta')return [
+    number('chord_m','弦长 m / Chord',.6,2,.01),number('sagitta_m','弓高 m / Sagitta',.25,1.5,.01),
+    {...select('bulge','凸向 / Bulge',['up','down']),optionLabels:{up:'向上',down:'向下'}},
+    number('probe_x_m','查询点 X m / Probe X',-1.5,1.5,.01),number('probe_y_m','查询点 Y m / Probe Y',-1.5,1.5,.01),
+    ...controls.filter(c=>['method','iterations'].includes(c.key))];
   if(id==='constraint-system-four-bar')return [{...number('drive_angle_rad','驱动角 rad / Drive angle',.3,1.3,.01),type:'range'},
     number('coupler_ratio','连杆长度比例 / Coupler ratio',2.5,3.8,.01),number('scale','基准长度 m / Base length',.25,4,.05)];
   if(id === 'integration') return [number('a','区间起点 / Start',-100,100,.1),number('b','区间终点 / End',-100,100,.1),
@@ -243,9 +251,15 @@ export function inputControls(experiment, input) {
     && (control.key !== 'side' || ['constraint-point-line-distance-points','constraint-parallel-distance-points','constraint-point-on-line-points','constraint-point-on-ray-points','constraint-midpoint-points'].includes(id))
     && (control.key !== 'mode' || ['constraint-circle-tangent','constraint-tangent-circles-points','constraint-equal-radius','constraint-concentric'].includes(id))
     && (control.key !== 'alignment' || ['constraint-curve-coincident','constraint-curve-tangent','constraint-curve-continuity'].includes(id))
-    && (!['curve','fraction','solve_for'].includes(control.key) || id === 'constraint-point-on-curve')
+    && (!['curve','fraction','solve_for'].includes(control.key) || id === 'constraint-point-on-curve'
+      || (id==='constraint-curve-tangent' && control.key==='curve')
+      || (id==='constraint-point-curve-distance' && control.key!=='solve_for'))
     && (control.key !== 'distance' || ['model-line-loop','model-patch-pull','model-scene-scope'].includes(id)))
     .map(control => control.key==='scale' && id==='constraint-system-rectangle' ? {...control,label:'初值尺度 / Initial scale'}
+      : control.key==='curve' && id==='constraint-curve-tangent' ? {...control,label:'接头 / Join',options:['bezier','arc-line','arc-arc'],optionLabels:{bezier:'直线接贝塞尔','arc-line':'圆弧接直线','arc-arc':'圆弧接圆弧'}}
+      : control.key==='curve' && id==='constraint-point-curve-distance' ? {...control,options:['line','arc','elliptic-arc']}
+      : control.key==='angle' && id.startsWith('constraint-arc-') && input.branch==='minor' ? {...control,max:Math.PI,step:.01}
+      : control.key==='angle' && id.startsWith('constraint-arc-') && input.branch==='reflex' ? {...control,min:Math.PI,step:.01}
       : control.key==='angle' && id==='boolean-exact-rotated' ? {...control,max:1}
       : control.key==='scale' && id.startsWith('boolean-exact-') ? {...control,min:.5,max:2} : control);
 }

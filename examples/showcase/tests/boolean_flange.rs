@@ -56,3 +56,60 @@ fn invalid_flange_inputs_are_rejected() {
         assert!(run_example("boolean-flange", &input.to_string()).is_err());
     }
 }
+
+#[test]
+fn driven_slot_rebuilds_with_analytic_volume_and_closed_shells() {
+    let step = PI / 8.;
+    let blank = 8.
+        * (2. * 1.18 * (0.16 * step).sin()
+            + 1.18 * 1.18 * (0.36 * step).sin()
+            + (0.32 * step).sin());
+    let bolts = 6. * PI * 0.1 * 0.1;
+    for (width, pitch) in [(0.12, 0.24), (0.28, 0.54), (0.38, 0.64)] {
+        let slot = width * pitch + PI * width * width / 4.;
+        for (op, volume, solids) in [
+            ("difference", (blank - slot - bolts) * 0.32, 1),
+            ("intersection", (slot + bolts) * 0.32, 7),
+            ("union", blank * 0.32 + slot * 0.24 + bolts * 0.16, 1),
+        ] {
+            let v = json!({"operation":op,"teeth":16,"holes":6,"bolt_radius_m":0.1,"thickness_m":0.32,
+                "slot_width_m":width,"slot_pitch_m":pitch});
+            let raw = run_example("boolean-flange", &v.to_string())
+                .unwrap_or_else(|error| panic!("{v} {error}"));
+            let output: Value = serde_json::from_str(&raw).unwrap();
+            let slot = &output["summary"]["slot"];
+            assert_eq!(slot["remaining_dof"], 0);
+            assert!((slot["length_m"].as_f64().unwrap() - width - pitch).abs() < 2e-6);
+            let result = &output["summary"]["final"];
+            assert_eq!(result["solids"], solids);
+            assert_eq!(result["shells"], solids);
+            assert!(
+                result["face_sources"]
+                    .as_array()
+                    .unwrap()
+                    .iter()
+                    .all(|s| !s.as_array().unwrap().is_empty())
+            );
+            assert!(
+                (result["volume_m3"].as_f64().unwrap() - volume).abs() < 2e-4,
+                "{v}: {} vs {volume}",
+                result["volume_m3"]
+            );
+        }
+    }
+}
+
+#[test]
+fn partial_or_oversize_slot_must_not_silently_produce_a_star() {
+    for bad in [
+        json!({"slot_width_m":0.2}),
+        json!({"slot_pitch_m":0.6}),
+        json!({"slot_pitch_m":0.6,"slot_width_m":0.45}),
+    ] {
+        let mut v = json!({"operation":"difference","teeth":16,"holes":6,"bolt_radius_m":0.1,"thickness_m":0.32});
+        v.as_object_mut()
+            .unwrap()
+            .extend(bad.as_object().unwrap().clone());
+        assert!(run_example("boolean-flange", &v.to_string()).is_err());
+    }
+}

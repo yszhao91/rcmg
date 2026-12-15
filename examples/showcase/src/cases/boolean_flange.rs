@@ -73,7 +73,15 @@ pub fn run(v: &Value) -> Result<Output, String> {
         0.,
         height,
     )?;
-    let mut tools = prism("star", 6, &[(0., 0.42), (0.5, 0.26)], -0.12, height + 0.24)?;
+    let (mut tools, slot) = if v.get("slot_width_m").is_some() || v.get("slot_pitch_m").is_some() {
+        let (tool, receipt) = super::flange_slot::tool(v, height)?;
+        (tool, Some(receipt))
+    } else {
+        (
+            prism("star", 6, &[(0., 0.42), (0.5, 0.26)], -0.12, height + 0.24)?,
+            None,
+        )
+    };
     for i in 0..holes {
         let (sin, cos) = (TAU * i as f64 / holes as f64).sin_cos();
         let bolt = ExactPrimitiveFactory::cylinder(
@@ -86,13 +94,13 @@ pub fn run(v: &Value) -> Result<Output, String> {
         .map_err(|e| format!("Bolt {i}: {e:?}"))?;
         append_brep(&mut tools, &bolt);
     }
-    let result = execute_brep_boolean(
-        &blank,
-        &tools,
-        operation,
-        ExactAnalyticBooleanPipelineOptions::default(),
-    )
-    .map_err(|e| format!("Flange: {e:?}"))?;
+    let mut options = ExactAnalyticBooleanPipelineOptions::default();
+    if slot.is_some() {
+        // 直边和弧边分别裁剪，各占 1e-6 m 闭合预算的一半。
+        options.geometric_tolerance = 5e-7;
+    }
+    let result = execute_brep_boolean(&blank, &tools, operation, options)
+        .map_err(|e| format!("Flange: {e:?}"))?;
     let (receipt, scene) = boolean_details::describe(&result)?;
     let frames = vec![
         Frame {
@@ -101,7 +109,12 @@ pub fn run(v: &Value) -> Result<Output, String> {
             scene: boolean_details::operands(&blank, [])?,
         },
         Frame {
-            title: "星形芯与圆柱阵列 / Tools".into(),
+            title: if slot.is_some() {
+                "长圆槽与圆柱阵列 / Slot and bolts"
+            } else {
+                "星形芯与圆柱阵列 / Tools"
+            }
+            .into(),
             summary: json!({"solids":tools.solids.len()}),
             scene: boolean_details::operands(&tools, [])?,
         },
@@ -116,9 +129,13 @@ pub fn run(v: &Value) -> Result<Output, String> {
             scene: scene.clone(),
         },
     ];
+    let mut summary = json!({"demo":"boolean-flange","operation":v["operation"],"teeth":teeth,"holes":holes,"tool_solids":tools.solids.len(),"final":receipt});
+    if let Some(slot) = slot {
+        summary["slot"] = slot;
+    }
     Ok(Output {
         scene,
         frames,
-        summary: json!({"demo":"boolean-flange","operation":v["operation"],"teeth":teeth,"holes":holes,"tool_solids":tools.solids.len(),"final":receipt}),
+        summary,
     })
 }

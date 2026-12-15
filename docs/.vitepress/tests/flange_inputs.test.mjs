@@ -13,7 +13,9 @@ test('复杂法兰在建模目录首位，独立入口可调参数并按原操�
  assert.equal(entry.runtime.execution,'worker');
  assert.ok(group.entries.some(e=>e.runtime?.case_id==='solid-boolean'));
  const templates=Object.values(entry.runtime.presets);
- assert.deepEqual(templates.map(x=>x.operation),['difference','intersection','union']);
+ assert.deepEqual(templates.map(x=>[x.operation,'slot_width_m' in x]),[
+  ['difference',false],['intersection',false],['union',false],['difference',true]
+ ]);
  for(const input of templates){
   const controls=inputControls({entry},input);
   assert.deepEqual(controls.map(x=>x.key).sort(),Object.keys(input).sort());

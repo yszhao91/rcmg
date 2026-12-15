@@ -54,7 +54,7 @@ let current;
 try {
   for (const entry of selectShowcaseCases(catalog.examples,args.case)) {
     const booleanCase=['boolean-copy-array','boolean-precision'].includes(entry.runtime?.case_id);
-    const preserveScenario=['boolean-housing','robot-position-ik'].includes(entry.runtime?.case_id);
+    const preserveScenario=['boolean-housing','boolean-flange','constraint-curve-tangent','constraint-point-curve-distance','robot-position-ik'].includes(entry.runtime?.case_id);
     const allVariants=topologyValidationCases.includes(entry.runtime?.case_id)||measurementCases.includes(entry.runtime?.case_id)||['linear-domains','curve-linear-query','planar-self-query','planar-line-query','planar-bezier-query','analytic-line-offset','analytic-circular-offset','native-domain-mapping','curve-plane-search','curve-coincidence-proof','curve-planar-degeneracy','atan2-differentiation','cubic-offset-fit','curve-split','curve-trim','curve-differentiation','constraint-curve-length','sampled-integral','pi-estimate','integration','polyline-turns','mesh-displacement','sample-displacement'].includes(entry.runtime?.case_id)||booleanCase||entry.runtime?.case_id==='polygon-offset'||entry.runtime?.case_id?.startsWith('curve-offset-');
     const templates = Object.entries(entry.runtime?.presets || {});
     // 正式六类由真实浏览器使用原 preset/适配核验，这里只执行原生共用消费者。

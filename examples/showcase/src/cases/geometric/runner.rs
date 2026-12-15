@@ -20,6 +20,16 @@ pub fn run(kind: &str, v: &Value) -> Result<Output, String> {
         "cw" => AngleBranch::Clockwise,
         _ => return Err("Unknown angle branch".into()),
     };
+    if matches!(
+        kind,
+        "ArcLength" | "ArcLengthPoints" | "ArcSweepAnglePoints"
+    ) && ((branch == AngleBranch::Minor && angle > core::f32::consts::PI)
+        || (branch == AngleBranch::Reflex && angle < core::f32::consts::PI))
+    {
+        return Err(
+            "圆弧分支与扫角不符 / Minor requires angle ≤ π, reflex requires angle ≥ π".into(),
+        );
+    }
     let side = match v["side"].as_str().unwrap_or("left") {
         "left" => DistanceSide::Left,
         "right" => DistanceSide::Right,
@@ -215,6 +225,9 @@ pub(super) fn solve_fixture(
             .collect::<Vec<_>>()
     );
     summary["region_count"] = json!(result.region_count);
+    if kind == "ChordSagitta" {
+        super::chord::append(&mut scene, &mut summary, &after, v)?;
+    }
     let frames = vec![
         Frame {
             title: "求解前 / Before solve".into(),

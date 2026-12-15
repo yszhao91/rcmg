@@ -1,4 +1,4 @@
-//! 既有64段Simpson弧长与64种子/12步Newton投影；不是全局最近点证明。
+//! 既有 Simpson 弧长、有限圆弧解析投影与一般曲线数值投影。
 use super::ParametricCurve;
 use rcmg_core::{FloatScalar, XYZ};
 use rcmg_traits::DifferentiableScalar;
@@ -18,8 +18,13 @@ impl<T: DifferentiableScalar> ParametricCurve<T> {
 }
 
 impl<T: FloatScalar> ParametricCurve<T> {
-    /// 64种子/12步Newton的最近参数候选；不保证一般非凸曲线的全局最优。
+    /// 有效圆弧用有界投影。其他表示和求解中的非圆中间态保留 64 种子、12 步 Newton 候选。
     pub fn nearest_parameter(&self, target: XYZ<T>) -> T {
+        if let Self::CircularArc { .. } = self
+            && let Ok(hit) = self.project_circular_arc(target)
+        {
+            return hit.parameter;
+        }
         let (start, end) = self.domain();
         let mut best = start;
         let mut best_distance = T::ONE / T::ZERO;

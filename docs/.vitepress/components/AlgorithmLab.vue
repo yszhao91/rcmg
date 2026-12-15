@@ -35,7 +35,7 @@ const guide=computed(()=>labGuide(props.experiment));
 const parameters=computed(()=>{try{return JSON.parse(input.value);}catch{return visual.value?.input||Object.values(props.experiment.presets)[0];}});
 function schedule(){if(busy.value&&props.experiment.cancel)cancelActive(false);clearTimeout(timer);if(automatic.value){state.value='pending';status.value='正在更新…';timer=setTimeout(run,180);}}
 function editField(path,value){
- try{input.value=JSON.stringify(replaceField(JSON.parse(input.value),path,value),null,2);invalidFields.value.delete(path.join('.'));schedule();}
+ try{input.value=JSON.stringify(replaceField(JSON.parse(input.value),path,value,props.experiment),null,2);invalidFields.value.delete(path.join('.'));schedule();}
  catch(error){status.value=String(error);state.value='error';}
 }
 function invalidField(path){if(busy.value&&props.experiment.cancel)cancelActive(false);invalidFields.value.add(path.join('.'));clearTimeout(timer);state.value='error';status.value='请补全数值，图形保留上次有效结果。';}

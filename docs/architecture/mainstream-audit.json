@@ -1759,7 +1759,7 @@
           "path": "crates/rcmg-cad/src/constraints/solver/analytic_residual/curve"
         }
       ],
-      "findings": "局部样条共享已验；其余私有Bezier/Jet/积分仍在，公共Curve仍FloatScalar约束",
+      "findings": "公共 Curve 已使用 DifferentiableScalar，有限圆弧有 f32/f64 有界投影。投影的分支选择仍限 FloatScalar，十族借用状态及导数覆盖需分别验证",
       "implementation_verification": "source_contract_review_only",
       "native": "not_rerun_in_this_audit",
       "wasm": "not_rerun_in_this_audit",
@@ -3424,7 +3424,7 @@
           "path": "crates/rcmg-cad/src/assembly/mechanism"
         }
       ],
-      "findings": "真实求解/50变体和组合案例已有；公共数据/曲线AD及所有退化情景未整体完成",
+      "findings": "50 种约束变体已有原生入口，新增线弧和弧弧接头、有限弧附着及长圆槽尺寸组合。新增情形沿用既有变体，完整冲突定位与连续拖动仍待验收",
       "implementation_verification": "source_contract_review_only",
       "native": "not_rerun_in_this_audit",
       "wasm": "not_rerun_in_this_audit",
@@ -4787,7 +4787,7 @@
           "path": "crates/rcmg-ffi/src/javascript"
         }
       ],
-      "findings": "Rust/实际WASM与TS已有；119Showcase/136目录条目不是几百种算法逐项绑定/验证",
+      "findings": "2026-12-15 目录有 199 个入口、184 个网页实验，其中 173 个 Showcase。不同预设共享算法入口，Rust、WASM、TS 与 Python 仍按实际导出分别验收",
       "implementation_verification": "source_contract_review_only",
       "native": "not_rerun_in_this_audit",
       "wasm": "not_rerun_in_this_audit",

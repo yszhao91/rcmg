@@ -9,11 +9,17 @@ pub(super) fn append(
     constraint: &Constraint,
     color: &'static str,
 ) {
-    let Constraint::PointOnCurve {
+    let (Constraint::PointOnCurve {
         point,
         curve,
         parameter,
-    } = constraint
+    }
+    | Constraint::PointCurveDistance {
+        point,
+        curve,
+        parameter,
+        ..
+    }) = constraint
     else {
         return;
     };

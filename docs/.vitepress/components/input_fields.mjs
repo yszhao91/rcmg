@@ -31,10 +31,17 @@ export function sliderBounds(control,value){
  const step=control.step||((max-min)/100);
  return {min:Math.min(min,value),max:Math.max(max,value),step};
 }
-export function replaceField(input,path,value){
+export function replaceField(input,path,value,experiment){
  const copy=structuredClone(input);let node=copy;
  for(const key of path.slice(0,-1))node=node[key];
- node[path.at(-1)]=value;return copy;
+ node[path.at(-1)]=value;
+ // 仅在手动切换大小弧时同步合法的互补扫角。直接提交 JSON 仍由原核拒绝非法组合。
+ const id=experiment?.entry?.runtime?.case_id||experiment?.id;
+ if(id?.startsWith('constraint-arc-') && path.length===1 && path[0]==='branch'
+   && ((value==='minor'&&copy.angle>Math.PI)||(value==='reflex'&&copy.angle<Math.PI))){
+  copy.angle=Math.min(6.1,Math.max(.15,2*Math.PI-copy.angle));
+ }
+ return copy;
 }
 export function inputChanges(before,after,path=[],rows=[]){
  if(Object.is(before,after))return rows;
