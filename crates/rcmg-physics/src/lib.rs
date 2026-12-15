@@ -12,6 +12,11 @@
 
 extern crate alloc;
 
+// 测试框架在主机上保留世界步进诊断，仅导入日志宏，运行库仍使用 no_std。
+#[cfg(all(test, not(feature = "std")))]
+#[macro_use(println)]
+extern crate std;
+
 /// RCMG 自有碰撞形状合同与包围盒计算。
 pub mod collider;
 /// 刚体状态、稳定身份和物理事件合同。

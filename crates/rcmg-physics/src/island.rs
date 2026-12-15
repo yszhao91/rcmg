@@ -1,4 +1,12 @@
-/// Represents a group of connected bodies
+//! 岛屿按并查集的根索引分组。调用方只使用组成员，不依赖不同组的迭代顺序。
+use alloc::{vec, vec::Vec};
+// 标准库沿用原有哈希分组，无标准库时仅使用 alloc 提供的映射。
+#[cfg(not(feature = "std"))]
+use alloc::collections::BTreeMap as IslandMap;
+#[cfg(feature = "std")]
+use std::collections::HashMap as IslandMap;
+
+/// 一组相互连接的刚体。
 #[derive(Debug, Clone)]
 pub struct Island {
     /// Indices of bodies in this island
@@ -75,19 +83,16 @@ impl IslandBuilder {
         }
     }
 
-    /// Build islands from the union-find structure
+    /// 解析前 num_bodies 个刚体的连通分量。数量不得超过创建时登记的容量。
     pub fn build_islands(&mut self, num_bodies: usize) -> Vec<Island> {
-        use std::collections::HashMap;
+        let mut island_map: IslandMap<usize, Vec<usize>> = IslandMap::new();
 
-        let mut island_map: HashMap<usize, Vec<usize>> = HashMap::new();
-
-        // Group bodies by their root
+        // 同根刚体按原始索引顺序加入同一组。
         for i in 0..num_bodies {
             let root = self.find(i);
             island_map.entry(root).or_default().push(i);
         }
 
-        // Convert to Island structs
         island_map
             .into_values()
             .map(|body_indices| Island {
@@ -101,6 +106,24 @@ impl IslandBuilder {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn island_members_are_stable_across_backends_and_path_compression() {
+        let mut builder = IslandBuilder::new(7);
+        for (a, b) in [(4, 1), (6, 2), (1, 5), (5, 4)] {
+            builder.union(a, b);
+        }
+        for _ in 0..2 {
+            let mut groups = builder
+                .build_islands(7)
+                .into_iter()
+                .map(|i| i.body_indices)
+                .collect::<Vec<_>>();
+            groups.sort();
+            assert_eq!(groups, [vec![0], vec![1, 4, 5], vec![2, 6], vec![3]]);
+        }
+        assert!(builder.build_islands(0).is_empty());
+    }
 
     #[test]
     fn test_island_builder_single_island() {
