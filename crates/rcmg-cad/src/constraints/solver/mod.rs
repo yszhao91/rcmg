@@ -8,6 +8,7 @@ mod conflict;
 mod curve_residual;
 mod diagnostics;
 mod dimensional_residual;
+mod dimension_edits;
 mod engine;
 mod graph;
 mod guidance;

@@ -3,5 +3,6 @@ mod cases;
 mod model;
 mod runtime;
 mod structure_index;
+pub use cases::SlotSketch;
 pub use runtime::{capability_catalog, run_example};
 pub use structure_index::structure_catalog;

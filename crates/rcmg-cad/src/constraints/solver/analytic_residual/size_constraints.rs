@@ -39,6 +39,16 @@ pub(super) fn one<S: DifferentiableScalar>(
             scalar(coordinate - constant(*value))
         }
         Constraint::Fixed { .. } => Vec::new(),
+        Constraint::ArcSagittaPoints { center, start, end, sagitta_m, branch, plane_normal } => {
+            let center = view.point(*center)?;
+            let start = view.point(*start)?;
+            let end = view.point(*end)?;
+            let normal = XYZ::new(constant(plane_normal.x),constant(plane_normal.y),constant(plane_normal.z));
+            let radius = distance(center.clone(),start.clone());
+            let sweep = branch_angle(start.sub(center.clone()), end.sub(center), normal, *branch);
+            let sin = (sweep * constant(0.25)).sin();
+            scalar(radius * (constant(2.) * sin.clone() * sin) - constant(*sagitta_m))
+        }
         Constraint::ArcLengthPoints {
             center,
             start,

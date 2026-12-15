@@ -23,7 +23,8 @@ impl Constraint {
             Self::Horizontal { line } | Self::Vertical { line } => alloc::vec![*line],
             Self::Collinear { point_a, point_b, point_c } => alloc::vec![*point_a, *point_b, *point_c],
             Self::Symmetric { entity_a, entity_b, axis } => alloc::vec![*entity_a, *entity_b, *axis],
-            Self::EqualDistance { entity_a, entity_b, entity_c, entity_d } => alloc::vec![*entity_a, *entity_b, *entity_c, *entity_d],
+            Self::DistanceRelationPoints { entity_a, entity_b, entity_c, entity_d, .. }
+            | Self::EqualDistance { entity_a, entity_b, entity_c, entity_d } => alloc::vec![*entity_a, *entity_b, *entity_c, *entity_d],
             Self::Radius { circle, .. } | Self::Diameter { circle, .. } => alloc::vec![*circle],
             Self::ArcLength { arc, .. } => alloc::vec![*arc],
             Self::LockCoordinate { entity, .. } | Self::Fixed { entity } => alloc::vec![*entity],
@@ -38,7 +39,8 @@ impl Constraint {
             | Self::PlanarSymmetricPoints { a, b, axis_start, axis_end, .. } => alloc::vec![*a, *b, *axis_start, *axis_end],
             Self::TangentLineCirclePoints { line_start, line_end, center, rim, .. } => alloc::vec![*line_start, *line_end, *center, *rim],
             Self::TangentCirclesPoints { center_a, rim_a, center_b, rim_b, .. } => alloc::vec![*center_a, *rim_a, *center_b, *rim_b],
-            Self::ArcLengthPoints { center, start, end, .. }
+            Self::ArcSagittaPoints { center, start, end, .. }
+            | Self::ArcLengthPoints { center, start, end, .. }
             | Self::ArcSweepAnglePoints { center, start, end, .. } => {
                 alloc::vec![*center, *start, *end]
             }
@@ -70,6 +72,8 @@ impl Constraint {
             Self::TangentLineCirclePoints { .. } => "TangentLineCirclePoints",
             Self::TangentCirclesPoints { .. } => "TangentCirclesPoints", Self::ArcLengthPoints { .. } => "ArcLengthPoints",
             Self::ArcSweepAnglePoints { .. } => "ArcSweepAnglePoints",
+            Self::ArcSagittaPoints { .. } => "ArcSagittaPoints",
+            Self::DistanceRelationPoints { .. } => "DistanceRelationPoints",
             Self::PointOnCurve { .. } => "PointOnCurve", Self::CurveCoincident { .. } => "CurveCoincident", Self::CurveTangent { .. } => "CurveTangent",
             Self::PointCurveDistance { .. } => "PointCurveDistance",
             Self::CurveContinuity { .. } => "CurveContinuity", Self::CurveLength { .. } => "CurveLength",

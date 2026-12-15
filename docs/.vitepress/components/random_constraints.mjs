@@ -1,7 +1,11 @@
 // 只生成原求解器的输入。所有约束计算、曲线求值与诊断留在 Rust/WASM。
 export function constraintInput(id, value, real, integer) {
-  if(id==='constraint-system-chord-sagitta'){
+  if(id==='constraint-distance-relation-points'){
+    value.base_m=real(.6,1.5);value.ratio=real(.5,2);value.offset_m=real(-.25,.5);return value;
+  }
+  if(id==='constraint-arc-sagitta-points'||id==='constraint-system-chord-sagitta'){
     value.chord_m=real(.6,2);value.sagitta_m=real(.25,1.5);value.bulge=integer(0,1)?'up':'down';
+    if(id==='constraint-arc-sagitta-points')return value;
     value.probe_x_m=real(-1.5,1.5);value.probe_y_m=real(-1.5,1.5);return value;
   }
   if(id==='constraint-curve-length'){

@@ -600,6 +600,7 @@
         "showcase-constraint-equal-length",
         "showcase-constraint-equal-radius",
         "showcase-constraint-equal-distance",
+        "showcase-constraint-distance-relation-points",
         "showcase-constraint-radius",
         "showcase-constraint-diameter",
         "showcase-constraint-arc-length",
@@ -622,6 +623,7 @@
         "showcase-constraint-tangent-circles-points",
         "showcase-constraint-arc-length-points",
         "showcase-constraint-arc-sweep-angle-points",
+        "showcase-constraint-arc-sagitta-points",
         "showcase-constraint-point-on-curve",
         "showcase-constraint-point-curve-distance",
         "showcase-constraint-curve-coincident",
@@ -12297,6 +12299,137 @@
       "navigation_group": "constraints"
     },
     {
+      "id": "showcase-constraint-distance-relation-points",
+      "title": "几何约束 · 长度比与长度差",
+      "category": "algorithms",
+      "kind": "web_lab",
+      "source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/cases/geometric/dimensions.rs"
+      },
+      "source_present": true,
+      "entry_selector": "constraint-distance-relation-points",
+      "modules": [
+        "rcmg-cad"
+      ],
+      "support_modules": [
+        "rcmg-core",
+        "rcmg-constraints",
+        "rcmg-optim",
+        "rcmg-linalg"
+      ],
+      "visual_url": "labs.html#showcase-constraint-distance-relation-points",
+      "checks": {
+        "rust_compile": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "Release 3 新增情形，按实际执行记录登记。"
+        },
+        "rust_native": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "Release 3 新增情形，按实际执行记录登记。"
+        },
+        "wasm_compile": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "Release 3 新增情形，按实际执行记录登记。"
+        },
+        "wasm_run": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "Release 3 新增情形，按实际执行记录登记。"
+        },
+        "visual_interaction": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "Release 3 新增情形，按实际执行记录登记。"
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "Release 3 新增情形，按实际执行记录登记。"
+        }
+      },
+      "description": "原几何约束求解：前后几何、实际残差、剩余参数自由度、原算法与终止原因。 / Real geometric solve: before/after geometry, residuals, parameter DOF, actual methods and termination.",
+      "units": "长度、弦长、弓高和差值使用 m，比例无量纲 / lengths in m, dimensionless ratio",
+      "web_adaptation": "原算法在WASM计算；Three.js只消费显示回执。",
+      "capability_ids": [
+        "ConstraintModeling"
+      ],
+      "runtime": {
+        "kind": "showcase",
+        "case_id": "constraint-distance-relation-points",
+        "presets": {
+          "ratio": {
+            "base_m": 1.0,
+            "ratio": 1.5,
+            "offset_m": 0.0,
+            "iterations": 200,
+            "method": "auto"
+          },
+          "difference": {
+            "base_m": 1.0,
+            "ratio": 1.0,
+            "offset_m": -0.2,
+            "iterations": 200,
+            "method": "auto"
+          },
+          "combined": {
+            "base_m": 1.0,
+            "ratio": 1.35,
+            "offset_m": 0.25,
+            "iterations": 200,
+            "method": "auto"
+          }
+        }
+      },
+      "rust_command": "cargo run --manifest-path examples/showcase/Cargo.toml --bin rcmg-showcase-cli -- constraint-distance-relation-points '<JSON>'",
+      "title_en": "Geometric constraint: DistanceRelationPoints",
+      "binding_source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/runtime.rs"
+      },
+      "kernel_sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-cad/src/constraints/solver/engine.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-cad/src/constraints/types/constraint.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-cad/src/constraints/solver/dimensional_residual.rs"
+        }
+      ],
+      "rustdoc_paths": [
+        "domain/cad/constraints/struct.ConstraintSolver.html",
+        "domain/cad/constraints/enum.Constraint.html"
+      ],
+      "structure_ids": [],
+      "constraint_variants": [
+        "DistanceRelationPoints"
+      ],
+      "scenario_group": "constraint-points",
+      "navigation_group": "constraints",
+      "input_scenarios": [
+        {
+          "id": "ratio",
+          "preset": "ratio"
+        },
+        {
+          "id": "difference",
+          "preset": "difference"
+        },
+        {
+          "id": "combined",
+          "preset": "combined"
+        }
+      ]
+    },
+    {
       "id": "showcase-constraint-radius",
       "title": "几何约束 · 半径",
       "category": "algorithms",
@@ -15457,6 +15590,148 @@
         {
           "id": "cw",
           "preset": "cw"
+        }
+      ]
+    },
+    {
+      "id": "showcase-constraint-arc-sagitta-points",
+      "title": "几何约束 · 圆弧弓高驱动",
+      "category": "algorithms",
+      "kind": "web_lab",
+      "source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/cases/geometric/dimensions.rs"
+      },
+      "source_present": true,
+      "entry_selector": "constraint-arc-sagitta-points",
+      "modules": [
+        "rcmg-cad"
+      ],
+      "support_modules": [
+        "rcmg-core",
+        "rcmg-constraints",
+        "rcmg-optim",
+        "rcmg-linalg"
+      ],
+      "visual_url": "labs.html#showcase-constraint-arc-sagitta-points",
+      "checks": {
+        "rust_compile": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "Release 3 新增情形，按实际执行记录登记。"
+        },
+        "rust_native": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "Release 3 新增情形，按实际执行记录登记。"
+        },
+        "wasm_compile": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "Release 3 新增情形，按实际执行记录登记。"
+        },
+        "wasm_run": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "Release 3 新增情形，按实际执行记录登记。"
+        },
+        "visual_interaction": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "Release 3 新增情形，按实际执行记录登记。"
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "Release 3 新增情形，按实际执行记录登记。"
+        }
+      },
+      "description": "原几何约束求解：前后几何、实际残差、剩余参数自由度、原算法与终止原因。 / Real geometric solve: before/after geometry, residuals, parameter DOF, actual methods and termination.",
+      "units": "长度、弦长、弓高和差值使用 m，比例无量纲 / lengths in m, dimensionless ratio",
+      "web_adaptation": "原算法在WASM计算；Three.js只消费显示回执。",
+      "capability_ids": [
+        "ConstraintModeling"
+      ],
+      "runtime": {
+        "kind": "showcase",
+        "case_id": "constraint-arc-sagitta-points",
+        "presets": {
+          "minor": {
+            "chord_m": 1.6,
+            "sagitta_m": 0.42,
+            "bulge": "up",
+            "iterations": 200,
+            "method": "auto"
+          },
+          "semicircle": {
+            "chord_m": 1.6,
+            "sagitta_m": 0.8,
+            "bulge": "up",
+            "iterations": 200,
+            "method": "auto"
+          },
+          "reflex": {
+            "chord_m": 1.6,
+            "sagitta_m": 1.22,
+            "bulge": "up",
+            "iterations": 200,
+            "method": "auto"
+          },
+          "down": {
+            "chord_m": 1.6,
+            "sagitta_m": 0.55,
+            "bulge": "down",
+            "iterations": 200,
+            "method": "auto"
+          }
+        }
+      },
+      "rust_command": "cargo run --manifest-path examples/showcase/Cargo.toml --bin rcmg-showcase-cli -- constraint-arc-sagitta-points '<JSON>'",
+      "title_en": "Geometric constraint: ArcSagittaPoints",
+      "binding_source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/runtime.rs"
+      },
+      "kernel_sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-cad/src/constraints/solver/engine.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-cad/src/constraints/types/constraint.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-cad/src/constraints/solver/dimensional_residual.rs"
+        }
+      ],
+      "rustdoc_paths": [
+        "domain/cad/constraints/struct.ConstraintSolver.html",
+        "domain/cad/constraints/enum.Constraint.html"
+      ],
+      "structure_ids": [],
+      "constraint_variants": [
+        "ArcSagittaPoints"
+      ],
+      "scenario_group": "constraint-circles",
+      "navigation_group": "constraints",
+      "input_scenarios": [
+        {
+          "id": "minor",
+          "preset": "minor"
+        },
+        {
+          "id": "semicircle",
+          "preset": "semicircle"
+        },
+        {
+          "id": "reflex",
+          "preset": "reflex"
+        },
+        {
+          "id": "down",
+          "preset": "down"
         }
       ]
     },

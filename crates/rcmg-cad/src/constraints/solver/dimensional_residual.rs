@@ -79,6 +79,17 @@ pub(super) fn one(
             let sweep = branch_angle(start - center, end - center, *plane_normal, *branch);
             scalar(distance(center, start) * sweep - length)
         }
+        Constraint::ArcSagittaPoints { center, start, end, sagitta_m, branch, plane_normal } => {
+            let center = point(entities, *center)?;
+            let start = point(entities, *start)?;
+            let end = point(entities, *end)?;
+            let sweep = branch_angle(start - center, end - center, *plane_normal, *branch);
+            scalar(crate::constraints::measurement::sagitta(distance(center, start), sweep) - sagitta_m)
+        }
+        Constraint::DistanceRelationPoints { entity_a, entity_b, entity_c, entity_d, ratio, offset_m } => scalar(
+            distance(point(entities, *entity_a)?, point(entities, *entity_b)?)
+                - ratio * distance(point(entities, *entity_c)?, point(entities, *entity_d)?) - offset_m,
+        ),
         Constraint::ArcSweepAnglePoints {
             center,
             start,

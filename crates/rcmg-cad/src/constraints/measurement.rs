@@ -60,6 +60,23 @@ pub fn arc_length_2d(radius: f32, sweep_radians: f32) -> Result<f32, Measurement
     Ok(radius * sweep_radians.abs())
 }
 
+/// 有向圆弧弓高（m）。扫角绝对值介于 0 与 2π rad 之间，优弧的弓高大于半径。
+pub fn arc_sagitta_2d(radius_m: f32, sweep_radians: f32) -> Result<f32, MeasurementError> {
+    finite(&[radius_m, sweep_radians])?;
+    if radius_m <= 0. || sweep_radians == 0. || sweep_radians.abs() >= core::f32::consts::TAU {
+        return Err(MeasurementError::InvalidArc);
+    }
+    let value = sagitta(radius_m, sweep_radians);
+    finite(&[value])?;
+    Ok(value)
+}
+
+/// 使用半角恒等式，避免小扫角直接相减损失有效数字。
+pub(super) fn sagitta(radius_m: f32, sweep_radians: f32) -> f32 {
+    let sin = (sweep_radians * 0.25).sin();
+    radius_m * (2. * sin * sin)
+}
+
 fn finite(values: &[f32]) -> Result<(), MeasurementError> {
     if values.iter().all(|value| value.is_finite()) { Ok(()) } else { Err(MeasurementError::NonFiniteInput) }
 }

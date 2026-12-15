@@ -215,6 +215,13 @@ impl Constraint {
                 rim_b,
                 ..
             } => all_points([*center_a, *rim_a, *center_b, *rim_b], &exact_point),
+            Self::DistanceRelationPoints { entity_a, entity_b, entity_c, entity_d, ratio, offset_m } =>
+                all_points([*entity_a, *entity_b, *entity_c, *entity_d], &exact_point)
+                    && positive(*ratio) && finite(*offset_m),
+            Self::ArcSagittaPoints {center, start, end, sagitta_m, branch, plane_normal} =>
+                all_points([*center, *start, *end], &exact_point)
+                    && center != start && start != end && center != end
+                    && positive(*sagitta_m) && valid_angle_branch(*branch, *plane_normal),
             Self::ArcLengthPoints {
                 center,
                 start,

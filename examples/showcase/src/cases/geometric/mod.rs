@@ -6,6 +6,7 @@ mod curve_options;
 mod curve_splines;
 mod curves;
 mod derivative_diagnostics;
+pub(super) mod dimensions;
 mod draw;
 mod draw_curve_probe;
 mod fixture;

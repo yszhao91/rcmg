@@ -28,10 +28,12 @@ pub(crate) fn one(
         | Constraint::AnglePoints { .. }
         | Constraint::EqualLength { .. }
         | Constraint::EqualRadius { .. }
+        | Constraint::DistanceRelationPoints { .. }
         | Constraint::EqualDistance { .. }
         | Constraint::Radius { .. }
         | Constraint::Diameter { .. }
         | Constraint::ArcLength { .. }
+        | Constraint::ArcSagittaPoints { .. }
         | Constraint::ArcLengthPoints { .. }
         | Constraint::ArcSweepAnglePoints { .. }
         | Constraint::LockCoordinate { .. } => dimensional_residual::one(constraint, entities),

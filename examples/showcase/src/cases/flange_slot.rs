@@ -3,6 +3,7 @@ use crate::model::number;
 use rcmg_cad::constraints::{
     Constraint as C, ConstraintAxis, ConstraintSolver, GeometricEntity as E, SolverParams,
 };
+use rcmg_cad::constraints::{EntityId, solver::ConstraintSolveWorkspace};
 use rcmg_cad::{ExactProfileEdge, ExactProfileLoop, ExactProfileRegion, extrude_exact_regions};
 use rcmg_core::XYZ;
 use rcmg_topo::{BRepTopology, CurveGeometry};
@@ -13,79 +14,139 @@ pub(super) fn tool(input: &Value, height: f32) -> Result<(BRepTopology, Value), 
     // 最大半长 0.32 + 0.19 = 0.51 m，距最内侧螺栓孔边缘至少 0.06 m。
     let width = number(input, "slot_width_m", 0.12, 0.38)? as f32;
     let pitch = number(input, "slot_pitch_m", 0.24, 0.64)? as f32;
-    let mut solver = ConstraintSolver::new().with_params(SolverParams {
-        tolerance: 1e-7,
-        ..Default::default()
-    });
-    let origin = solver.add_entity(E::Point(XYZ::ZERO));
-    solver.fix_entity(origin);
-    let center = solver.add_entity(E::Point(XYZ::new(0.21, 0., 0.)));
-    let top = solver.add_entity(E::Point(XYZ::new(0.21, 0.12, 0.)));
-    let bottom = solver.add_entity(E::Point(XYZ::new(0.21, -0.12, 0.)));
-    // 右侧直径的中点落在槽的水平轴线上。左侧由同一尺寸镜像构造。
-    for constraint in [
-        C::LockCoordinate {
-            entity: center,
-            axis: ConstraintAxis::Z,
-            value: 0.,
-        },
-        C::LockCoordinate {
-            entity: top,
-            axis: ConstraintAxis::Z,
-            value: 0.,
-        },
-        C::HorizontalPoints {
-            point_a: origin,
-            point_b: center,
-        },
-        C::Distance {
-            entity_a: origin,
-            entity_b: center,
-            distance: pitch * 0.5,
-        },
-        C::MidpointPoints {
-            point: center,
-            start: bottom,
-            end: top,
-        },
-        C::VerticalPoints {
-            point_a: bottom,
-            point_b: top,
-        },
-        C::Distance {
-            entity_a: bottom,
-            entity_b: top,
-            distance: width,
-        },
-    ] {
-        solver
-            .add_constraint(constraint)
-            .map_err(|e| format!("Slot constraint: {e:?}"))?;
+    let (half, radius, receipt) = SlotSketch::new()?.solve(width, pitch)?;
+    Ok((extrude(half, radius, height)?, receipt))
+}
+
+/// 仅为长圆槽实例保存一次编辑期间的原生约束图和数值工作区，不缓存实体布尔。
+#[cfg_attr(target_arch = "wasm32", wasm_bindgen::prelude::wasm_bindgen)]
+pub struct SlotSketch {
+    solver: ConstraintSolver,
+    workspace: ConstraintSolveWorkspace,
+    center: EntityId,
+    top: EntityId,
+    bottom: EntityId,
+    drives: [usize; 2],
+}
+
+#[cfg_attr(target_arch = "wasm32", wasm_bindgen::prelude::wasm_bindgen)]
+impl SlotSketch {
+    /// 创建对称草图。驱动顺序由两条原生距离约束的登记顺序确定。
+    #[cfg_attr(
+        target_arch = "wasm32",
+        wasm_bindgen::prelude::wasm_bindgen(constructor)
+    )]
+    pub fn new() -> Result<Self, String> {
+        let mut solver = ConstraintSolver::new().with_params(SolverParams {
+            tolerance: 1e-7,
+            ..Default::default()
+        });
+        let origin = solver.add_entity(E::Point(XYZ::ZERO));
+        solver.fix_entity(origin);
+        let center = solver.add_entity(E::Point(XYZ::new(0.21, 0., 0.)));
+        let top = solver.add_entity(E::Point(XYZ::new(0.21, 0.12, 0.)));
+        let bottom = solver.add_entity(E::Point(XYZ::new(0.21, -0.12, 0.)));
+        // 右侧直径的中点落在槽的水平轴线上。左侧由同一尺寸镜像构造。
+        let mut drives = Vec::new();
+        for constraint in [
+            C::LockCoordinate {
+                entity: center,
+                axis: ConstraintAxis::Z,
+                value: 0.,
+            },
+            C::LockCoordinate {
+                entity: top,
+                axis: ConstraintAxis::Z,
+                value: 0.,
+            },
+            C::HorizontalPoints {
+                point_a: origin,
+                point_b: center,
+            },
+            C::Distance {
+                entity_a: origin,
+                entity_b: center,
+                distance: 0.21,
+            },
+            C::MidpointPoints {
+                point: center,
+                start: bottom,
+                end: top,
+            },
+            C::VerticalPoints {
+                point_a: bottom,
+                point_b: top,
+            },
+            C::Distance {
+                entity_a: bottom,
+                entity_b: top,
+                distance: 0.24,
+            },
+        ] {
+            if matches!(constraint, C::Distance { .. }) {
+                drives.push(solver.constraint_count());
+            }
+            solver
+                .add_constraint(constraint)
+                .map_err(|e| format!("Slot constraint: {e:?}"))?;
+        }
+        Ok(Self {
+            solver,
+            workspace: ConstraintSolveWorkspace::default(),
+            center,
+            top,
+            bottom,
+            drives: drives.try_into().map_err(|_| "Slot drives unavailable")?,
+        })
     }
-    let report = solver.solve().map_err(|e| format!("Slot solver: {e:?}"))?;
-    if !report.converged || report.dof_analysis.remaining_dof != 0 {
-        return Err(format!(
-            "Slot solve: {:?}, residual {}",
-            report.termination, report.residual
-        ));
+
+    /// 按槽宽和两圆心距预览二维轮廓（m），不拉伸、不提交历史。
+    pub fn preview(&mut self, width_m: f64, pitch_m: f64) -> Result<String, String> {
+        if !(0.12..=0.38).contains(&width_m) {
+            return Err("槽宽须在 0.12–0.38 m 之间".into());
+        }
+        if !(0.24..=0.64).contains(&pitch_m) {
+            return Err("圆心距须在 0.24–0.64 m 之间".into());
+        }
+        let (_, _, receipt) = self.solve(width_m as f32, pitch_m as f32)?;
+        Ok(receipt.to_string())
     }
-    let point = |id| match solver.get_entity(id) {
-        Some(E::Point(p)) => Ok(*p),
-        _ => Err("Slot point unavailable"),
-    };
-    let half = point(center)?.x;
-    let radius = (point(top)?.y - point(bottom)?.y) * 0.5;
-    if !half.is_finite()
-        || !radius.is_finite()
-        || (2. * half - pitch).abs() > 1e-6
-        || (2. * radius - width).abs() > 1e-6
-    {
-        return Err("Slot solution outside positive dimension branch".into());
-    }
-    let receipt = json!({"width_m":radius*2.,"pitch_m":half*2.,"length_m":2.*(half+radius),
+}
+
+impl SlotSketch {
+    fn solve(&mut self, width: f32, pitch: f32) -> Result<(f32, f32, Value), String> {
+        let [pitch_index, width_index] = self.drives;
+        let report = self
+            .solver
+            .solve_length_edits(
+                &[(pitch_index, pitch * 0.5), (width_index, width)],
+                &mut self.workspace,
+            )
+            .map_err(|e| format!("Slot solver: {e:?}"))?;
+        if !report.converged || report.dof_analysis.remaining_dof != 0 {
+            return Err(format!(
+                "Slot solve: {:?}, residual {}",
+                report.termination, report.residual
+            ));
+        }
+        let point = |id| match self.solver.get_entity(id) {
+            Some(E::Point(p)) => Ok(*p),
+            _ => Err("Slot point unavailable"),
+        };
+        let half = point(self.center)?.x;
+        let radius = (point(self.top)?.y - point(self.bottom)?.y) * 0.5;
+        if !half.is_finite()
+            || !radius.is_finite()
+            || (2. * half - pitch).abs() > 1e-6
+            || (2. * radius - width).abs() > 1e-6
+        {
+            return Err("Slot solution outside positive dimension branch".into());
+        }
+        let receipt = json!({"width_m":radius*2.,"pitch_m":half*2.,"length_m":2.*(half+radius),
         "remaining_dof":report.dof_analysis.remaining_dof,"normalized_residual":report.residual,
         "iterations":report.iterations,"edges":["bottom","right-low","right-high","top","left-high","left-low"]});
-    Ok((extrude(half, radius, height)?, receipt))
+        Ok((half, radius, receipt))
+    }
 }
 
 fn extrude(half: f32, radius: f32, height: f32) -> Result<BRepTopology, String> {

@@ -175,7 +175,7 @@ P0是下阶段算法修复顺序，本轮不靠修掉少量错误冒充全面补
 | B05 · `rcmg-surface` | [真正等距曲面/实体壳偏移](../../crates/rcmg-surface/src/operations/editing.rs) | 部分/有缺口 | P1 · 真正等距曲面/实体壳仍partial：凹部/相交/裁剪/拓扑重建未完整。旧Algo点列平移、转角加权与网格位移按Core/Curve/Mesh真实语义迁移，不将顶点变形冒充壳偏移；本轮候选待全验。Surface采样行位移也不是连续等距曲面。 |
 | B06 · `rcmg-curve` | [恒半径圆角和倒角](../../crates/rcmg-curve/src/fillet) | 实现存在 | P1 · 恒半径两直边及有限实体特征保留；开放折线圆角归集fillet_polyline，f32/f64原点片、Result及全局点预算；不是一般实体滚边或闭合材料修复 |
 | B07 · `rcmg-surface` | [变半径、滚动球与角部过渡](../../crates/rcmg-algo/src/fillet.rs) | 部分/有缺口 | P2 · 变半径旧入口只采若干半径族点；blend/交汇/裁剪不是完整实体过渡 |
-| B08 · `rcmg-constraints` | [通用约束求解、秩与冲突诊断](../../crates/rcmg-constraints/src/region_solver.rs) | 部分/有缺口 | P1 · 50 种约束变体已有原生入口，新增线弧和弧弧接头、有限弧附着及长圆槽尺寸组合。新增情形沿用既有变体，完整冲突定位与连续拖动仍待验收 |
+| B08 · `rcmg-constraints` | [通用约束求解、秩与冲突诊断](../../crates/rcmg-constraints/src/region_solver.rs) | 部分/有缺口 | P1 · 52 种约束变体已有原生入口，包括有向弓高及两段距离比例与差值。长度事务支持区域求解与失败回滚，任意曲线配对、完整冲突定位与连续拖动性能仍待验收 |
 | B09 · `rcmg-cad` | [装配实例、接头与运动学](../../crates/rcmg-cad/src/assembly) | 部分/有缺口 | P2 · 规范层次/机构入口存在；完整生产装配接触、求解效率与各交互需分项验收 |
 | B10 · `rcmg-cad` | [CAD交换与作者几何转换框架](../../crates/rcmg-cad/src/lib.rs) | 部分/有缺口 | P2 · STEP/IGES等已有入口，完整模式、来源/精度及真实文件兼容需独立审核，不从导出名推断完备 |
 

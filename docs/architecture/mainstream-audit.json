@@ -3424,7 +3424,7 @@
           "path": "crates/rcmg-cad/src/assembly/mechanism"
         }
       ],
-      "findings": "50 种约束变体已有原生入口，新增线弧和弧弧接头、有限弧附着及长圆槽尺寸组合。新增情形沿用既有变体，完整冲突定位与连续拖动仍待验收",
+      "findings": "52 种约束变体已有原生入口，包括有向弓高及两段距离比例与差值。长度事务支持区域求解与失败回滚，任意曲线配对、完整冲突定位与连续拖动性能仍待验收",
       "implementation_verification": "source_contract_review_only",
       "native": "not_rerun_in_this_audit",
       "wasm": "not_rerun_in_this_audit",

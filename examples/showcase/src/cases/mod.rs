@@ -19,6 +19,7 @@ mod direct_owners;
 mod domains;
 mod exact_boolean;
 mod flange_slot;
+pub use flange_slot::SlotSketch;
 mod geometric;
 mod geometry;
 mod gjk_proximity;

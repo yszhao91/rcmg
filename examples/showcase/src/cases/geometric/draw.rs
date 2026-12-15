@@ -148,7 +148,14 @@ pub fn constraints(
                 segment(a0, a1);
                 segment(b0, b1);
             }
-            C::EqualDistance {
+            C::DistanceRelationPoints {
+                entity_a: a,
+                entity_b: b,
+                entity_c: c,
+                entity_d: d,
+                ..
+            }
+            | C::EqualDistance {
                 entity_a: a,
                 entity_b: b,
                 entity_c: c,
@@ -186,7 +193,7 @@ pub fn constraints(
             C::PointOnCirclePoints { center, rim, point } => {
                 // 三点弧的等半径条件只显示两条半径，不能把支承圆误画成可附着域。
                 if constraints.iter().any(|other| matches!(*other,
-                    C::ArcLengthPoints {center:c,start,end,..} | C::ArcSweepAnglePoints {center:c,start,end,..}
+                    C::ArcSagittaPoints {center:c,start,end,..} | C::ArcLengthPoints {center:c,start,end,..} | C::ArcSweepAnglePoints {center:c,start,end,..}
                     if (c,start,end)==(center,rim,point))) {
                     scene.lines.push(line(vec![xyz(p(rim)),xyz(p(center)),xyz(p(point))],color));
                     vec![]
@@ -218,6 +225,13 @@ pub fn constraints(
                 branch,
                 ..
             }
+            | C::ArcSagittaPoints {
+                center,
+                start,
+                end,
+                branch,
+                ..
+            }
             | C::ArcSweepAnglePoints {
                 center,
                 start,
@@ -241,6 +255,15 @@ pub fn constraints(
             _ => vec![],
         };
         for curve in curves {
+            if let C::ArcSagittaPoints { start, end, .. } = *c {
+                let midpoint = (p(start) + p(end)) * 0.5;
+                scene
+                    .lines
+                    .push(line(vec![xyz(p(start)), xyz(p(end))], color));
+                scene
+                    .lines
+                    .push(line(vec![xyz(midpoint), xyz(curve.point_at(0.5))], color));
+            }
             scene.lines.push(line(sample(&curve), color));
         }
         super::draw_curve_probe::append(scene, entities, c, color);

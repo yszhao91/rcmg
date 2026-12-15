@@ -70,6 +70,11 @@ pub(super) fn one<S: DifferentiableScalar>(
             );
             values
         }
+        Constraint::DistanceRelationPoints { entity_a, entity_b, entity_c, entity_d, ratio, offset_m } => scalar(
+            distance(view.point(*entity_a)?, view.point(*entity_b)?)
+                - constant(*ratio) * distance(view.point(*entity_c)?, view.point(*entity_d)?)
+                - constant(*offset_m),
+        ),
         Constraint::EqualDistance {
             entity_a,
             entity_b,

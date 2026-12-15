@@ -8,6 +8,8 @@ import ScenarioPreview from './ScenarioPreview.vue';
 import sources from '../generated/example_sources.json';
 import { labGuide } from './lab_guides.mjs';
 import {recallInput,rememberInput} from './lab_memory.mjs';
+import {slotHistory} from './slot_history.mjs';
+import SlotSketch from './SlotSketch.vue';
 import LabParameters from './LabParameters.vue';
 import ChangeFeedback from './ChangeFeedback.vue';
 import {replaceField} from './input_fields.mjs';
@@ -33,7 +35,46 @@ function cancelActive(showStatus=true){
 }
 const guide=computed(()=>labGuide(props.experiment));
 const parameters=computed(()=>{try{return JSON.parse(input.value);}catch{return visual.value?.input||Object.values(props.experiment.presets)[0];}});
-function schedule(){if(busy.value&&props.experiment.cancel)cancelActive(false);clearTimeout(timer);if(automatic.value){state.value='pending';status.value='正在更新…';timer=setTimeout(run,180);}}
+// 只有返回成功的三维结果可推进历史，草图拖动期间没有三维请求。
+const slot=computed(()=>props.experiment.entry?.runtime?.case_id==='boolean-flange'&&Object.hasOwn(parameters.value,'slot_width_m'));
+const history=slotHistory(), historyTick=ref(0), draft=ref(null);
+const canUndo=computed(()=>historyTick.value>0&&history.undo);
+const canRedo=computed(()=>historyTick.value>0&&history.redo);
+let sliderId;
+function beginSlot(){
+ if(draft.value!==null)return;
+ clearTimeout(timer);
+ if(busy.value)cancelActive(false);
+ draft.value=input.value;state.value='preview';
+}
+function finishSlot(commit){
+ if(draft.value===null)return;
+ const origin=draft.value;
+ draft.value=null;sliderId=undefined;
+ if(!commit)input.value=origin;
+ state.value=input.value===submitted.value?'returned':'pending';
+ if(state.value==='pending'&&automatic.value&&commit)run();
+}
+function startSlider(event){
+ if(!slot.value||event.target?.dataset?.slider===undefined||draft.value!==null||!event.isPrimary||event.button!==0)return;
+ sliderId=event.pointerId;beginSlot();
+}
+function releaseSlider(event){
+ if(sliderId!==undefined&&sliderId===event.pointerId)finishSlot(event.type==='pointerup');
+}
+function resetSlider(event){
+ if(sliderId!==undefined&&(event.key==='Escape'||event.type==='blur'))finishSlot(false);
+}
+function restoreSlot(){
+ if(!submitted.value)return;
+ clearTimeout(timer);invalidFields.value.clear();input.value=submitted.value;state.value='returned';
+}
+function goSlot(direction){
+ const target=history.adjacent(direction);
+ if(!target||busy.value)return;
+ clearTimeout(timer);invalidFields.value.clear();input.value=target;run(direction);
+}
+function schedule(){if(draft.value!==null)return;if(busy.value&&props.experiment.cancel)cancelActive(false);clearTimeout(timer);if(automatic.value){state.value='pending';status.value='正在更新…';timer=setTimeout(run,180);}}
 function editField(path,value){
  try{input.value=JSON.stringify(replaceField(JSON.parse(input.value),path,value,props.experiment),null,2);invalidFields.value.delete(path.join('.'));schedule();}
  catch(error){status.value=String(error);state.value='error';}
@@ -55,7 +96,9 @@ const code = computed(() => {
   } catch (error) { return `// 请先修正输入 / Fix input before copying a runnable example.\n// ${String(error)}`; }
 });
 
-async function run() {
+async function run(step=0) {
+  if(draft.value!==null)return;
+  if(step!==1&&step!==-1)step=0;
   clearTimeout(timer);
   if (!ready.value||!active) return;
   if(busy.value){queued=true;return;}
@@ -76,10 +119,14 @@ async function run() {
     const elapsedMs = performance.now() - start;
     if(!active||epoch!==runEpoch)return;
     if(snapshot!==input.value){queued=automatic.value;state.value='pending';status.value='输入已修改，请更新结果 / Input changed';return;}
+    const serialized=JSON.stringify({ input: value, output: result, elapsedMs }, null, 2);
     if(!visual.value||JSON.stringify(visual.value.input)!==snapshot)previous.value=visual.value;
     const presented=props.experiment.present?props.experiment.present(api,value,result):result;
+    // 两个尺寸例子的方向与长度可跨越初始显示范围，成功返回后按完整几何重新取景。
+    if(['constraint-arc-sagitta-points','constraint-distance-relation-points'].includes(props.experiment.entry?.runtime?.case_id))framing.value++;
     visual.value = { input: value, output: presented,frameRevision:framing.value };
-    output.value = JSON.stringify({ input: value, output: result, elapsedMs }, null, 2);
+    if(slot.value){history.accept(snapshot,step);historyTick.value++;}
+    output.value = serialized;
     status.value = `原核返回 / Returned · ${elapsedMs.toFixed(3)} ms · 单次调用，不是性能认证 / not a benchmark`;
     submitted.value = snapshot;
     state.value = 'returned';
@@ -87,7 +134,10 @@ async function run() {
     if(!active||epoch!==runEpoch)return;
     state.value = 'error';
     status.value = `本次失败，可修改重试 / Failed, edit and retry: ${error}`;
-    output.value = JSON.stringify({ error: String(error) }, null, 2);
+    if(slot.value&&submitted.value){
+      input.value=submitted.value;invalidFields.value.clear();
+      status.value='重建失败，已还原上次提交。'+String(error);
+    }else output.value = JSON.stringify({ error: String(error) }, null, 2);
   } finally { if(epoch===runEpoch){busy.value = false;if(queued)timer=setTimeout(run,0);} }
 }
 function preset(name){if(busy.value&&props.experiment.cancel)cancelActive(false);presetName.value=name;invalidFields.value.clear();framing.value++;input.value=JSON.stringify(props.experiment.presets[name],null,2);run();}
@@ -119,8 +169,19 @@ function tabKey(event) {
   event.preventDefault(); view.value = keys[next];
   event.currentTarget.querySelectorAll('[role=tab]')[next].focus();
 }
-onMounted(() => { ready.value = true; run(); });
-onDeactivated(()=>{active=false;queued=false;cancelActive(false);clearTimeout(timer);});
+onMounted(() => {
+ if(props.experiment.entry?.runtime?.case_id==='boolean-flange'){
+  for(const e of ['pointerup','pointercancel'])window.addEventListener(e,releaseSlider);
+  for(const e of ['blur','keydown'])window.addEventListener(e,resetSlider);
+ }
+ ready.value = true; run();
+});
+onBeforeUnmount(()=>{
+ for(const e of ['pointerup','pointercancel'])window.removeEventListener(e,releaseSlider);
+ for(const e of ['blur','keydown'])window.removeEventListener(e,resetSlider);
+ finishSlot(false);
+});
+onDeactivated(()=>{finishSlot(false);active=false;queued=false;cancelActive(false);clearTimeout(timer);});
 onActivated(()=>{if(!active){active=true;if(!busy.value&&ready.value&&automatic.value&&(!visual.value||dirty.value))schedule();}});
 onBeforeUnmount(()=>{active=false;queued=false;cancelActive(false);clearTimeout(timer);rememberInput(props.experiment.id,{input:input.value,seed:seed.value,presetName:presetName.value});});
 </script>
@@ -130,7 +191,7 @@ onBeforeUnmount(()=>{active=false;queued=false;cancelActive(false);clearTimeout(
     <header v-if="!standalone" class="rcmg-lab-title"><div><h2>{{ experiment.title }}</h2><small v-if="experiment.entry?.title_en">{{ experiment.entry.title_en }}</small></div></header>
     <p class="rcmg-observation">{{ experiment.scenario?.goal||guide.question.split(' / ')[0] }}</p>
 
-    <div class="rcmg-lab-workspace"><LabParameters :experiment="experiment" :input="parameters" :preset-name="presetName" :automatic="automatic" :busy="busy" :ready="ready" :error="state==='error'?status:''"
+    <div class="rcmg-lab-workspace" @pointerdown.capture="startSlider"><LabParameters :experiment="experiment" :input="parameters" :preset-name="presetName" :automatic="automatic" :busy="busy" :ready="ready" :error="state==='error'?status:''"
       @edit="editField" @invalid="invalidField" @preset="preset" @randomize="randomize(true)" @reset="preset(presetName)" @run="run" @automatic="automatic=$event;automatic&&schedule()">
       <button v-if="busy&&experiment.cancel" type="button" class="rcmg-stop" @click="cancelActive(true)">停止 / Stop</button>
       <details class="rcmg-seed-replay"><summary>按种子重放</summary>
@@ -140,8 +201,12 @@ onBeforeUnmount(()=>{active=false;queued=false;cancelActive(false);clearTimeout(
       <details class="rcmg-input"><summary>JSON 与高级输入</summary><label :for="`input-${experiment.id}`">完整输入 / Complete input</label>
        <textarea :id="`input-${experiment.id}`" v-model="input" :disabled="busy" spellcheck="false" @input="invalidFields.clear();schedule()" /></details>
     </LabParameters><div class="rcmg-lab-output">
+    <SlotSketch v-if="slot" :input="parameters" :disabled="busy" :incomplete="invalidFields.size>0" :dirty="dirty||invalidFields.size>0"
+      :automatic="automatic" :can-undo="canUndo" :can-redo="canRedo"
+      @begin="beginSlot" @edit="editField" @finish="finishSlot" @restore="restoreSlot" @history="goSlot"/>
     <ChangeFeedback :current="visual" :previous="previous" />
-    <p v-if="dirty" class="rcmg-dirty" role="status">输入已修改；预览仍对应上次运行 / Input changed; preview shows the last run.</p>
+    <p v-if="dirty&&slot" class="rcmg-dirty" role="status">三维视图保留上次提交。</p>
+    <p v-else-if="dirty" class="rcmg-dirty" role="status">输入已修改；预览仍对应上次运行 / Input changed; preview shows the last run.</p>
     <div class="rcmg-view-tabs" role="tablist" aria-label="案例视图 / Example views" @keydown="tabKey">
       <button v-for="(label, key) in views" :id="`tab-${experiment.id}-${key}`" :key="key" type="button" role="tab"
         :data-view-tab="key"

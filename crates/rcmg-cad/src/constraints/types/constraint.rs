@@ -295,4 +295,22 @@ pub enum Constraint {
         control: CurveControl,
         point: EntityId,
     },
+    /// 有向弧中点到弦中点的距离（m）。共面和等半径由建弧方程独立保证。
+    ArcSagittaPoints {
+        center: EntityId,
+        start: EntityId,
+        end: EntityId,
+        sagitta_m: f32,
+        branch: AngleBranch,
+        plane_normal: XYZ<f32>,
+    },
+    /// 两段距离的驱动关系 |AB| = ratio × |CD| + offset_m。比例为正，差值用 m。
+    DistanceRelationPoints {
+        entity_a: EntityId,
+        entity_b: EntityId,
+        entity_c: EntityId,
+        entity_d: EntityId,
+        ratio: f32,
+        offset_m: f32,
+    },
 }

@@ -228,10 +228,13 @@ export function inputControls(experiment, input) {
   if(id==='project-parametric-plate')return [number('width_m','底板宽 m / Width',.4,2,.01),number('height_m','底板高 m / Height',.3,1.5,.01),
     number('thickness_m','厚度 m / Thickness',.01,.1,.001),number('slot_count','加工槽数 / Slots',1,4,1),
     number('border_fraction','边框比例 / Border',.1,.25,.01),number('slot_width_fraction','槽宽比例 / Slot width',.03,.08,.01)];
-  if(id==='constraint-system-chord-sagitta')return [
+  if(id==='constraint-distance-relation-points')return [
+    number('base_m','基准长度 m / Base',.6,1.5,.01),number('ratio','长度比 / Ratio',.5,2,.01),
+    number('offset_m','长度差 m / Offset',-.25,.5,.01),...controls.filter(c=>['method','iterations'].includes(c.key))];
+  if(id==='constraint-arc-sagitta-points'||id==='constraint-system-chord-sagitta')return [
     number('chord_m','弦长 m / Chord',.6,2,.01),number('sagitta_m','弓高 m / Sagitta',.25,1.5,.01),
     {...select('bulge','凸向 / Bulge',['up','down']),optionLabels:{up:'向上',down:'向下'}},
-    number('probe_x_m','查询点 X m / Probe X',-1.5,1.5,.01),number('probe_y_m','查询点 Y m / Probe Y',-1.5,1.5,.01),
+    ...(id==='constraint-arc-sagitta-points'?[]:[number('probe_x_m','查询点 X m / Probe X',-1.5,1.5,.01),number('probe_y_m','查询点 Y m / Probe Y',-1.5,1.5,.01)]),
     ...controls.filter(c=>['method','iterations'].includes(c.key))];
   if(id==='constraint-system-four-bar')return [{...number('drive_angle_rad','驱动角 rad / Drive angle',.3,1.3,.01),type:'range'},
     number('coupler_ratio','连杆长度比例 / Coupler ratio',2.5,3.8,.01),number('scale','基准长度 m / Base length',.25,4,.05)];

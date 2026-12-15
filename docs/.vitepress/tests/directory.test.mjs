@@ -15,10 +15,11 @@ test('专用曲线说明不被通用约束说明覆盖',()=>{
   const fallback=catalog.examples.find(e=>e.id==='showcase-constraint-parallel');
   if(fallback) assert.match(labGuide({entry:fallback}).observe,/平行/);
 });
-test('50 种原生约束均有专属观察说明，组合系统不冒充单个约束',()=>{
+test('52 种原生约束均有专属观察说明，组合系统不冒充单个约束',()=>{
   const entries=catalog.examples.filter(e=>e.constraint_variants?.length===1);
   const variants=new Set(entries.flatMap(e=>e.constraint_variants));
-  assert.equal(Object.keys(constraintObservations).length,50);
+  assert.equal(variants.size,52);
+  assert.deepEqual(new Set(Object.keys(constraintObservations)),variants);
   for(const key of variants) assert.ok(constraintObservations[key],key);
 });
 test('全部示例按任务唯一归类，分类无空壳，过滤仍保留原归属',()=>{

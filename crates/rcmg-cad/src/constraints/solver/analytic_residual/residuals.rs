@@ -11,6 +11,7 @@ pub(super) fn one<S: DifferentiableScalar>(
         | Constraint::DistanceZ { .. }
         | Constraint::PointLineDistancePoints { .. }
         | Constraint::ParallelDistancePoints { .. }
+        | Constraint::DistanceRelationPoints { .. }
         | Constraint::EqualDistance { .. } => distance_constraints::one(constraint, view),
         Constraint::Angle { .. }
         | Constraint::Parallel { .. }
@@ -43,6 +44,7 @@ pub(super) fn one<S: DifferentiableScalar>(
         | Constraint::ArcLength { .. }
         | Constraint::LockCoordinate { .. }
         | Constraint::Fixed { .. }
+        | Constraint::ArcSagittaPoints { .. }
         | Constraint::ArcLengthPoints { .. } => size_constraints::one(constraint, view),
         Constraint::Tangent { .. }
         | Constraint::CircleTangent { .. }

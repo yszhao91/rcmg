@@ -1,14 +1,17 @@
 import {perspectiveDistance,viewDirection} from './view_framing.mjs';
 // Three.js文档展示层；只读取原回执，坐标、法线和参考网格均不写回算法。
 import {Scene,Color,PerspectiveCamera,OrthographicCamera,WebGLRenderer,BufferGeometry,Float32BufferAttribute,
- Points,PointsMaterial,Box3,Box3Helper,Vector3,MOUSE,ACESFilmicToneMapping,SRGBColorSpace,PCFShadowMap} from 'three';
+ Line,LineBasicMaterial,Points,PointsMaterial,Box3,Box3Helper,Vector3,MOUSE,ACESFilmicToneMapping,SRGBColorSpace,PCFShadowMap} from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
-import {Line2} from 'three/addons/lines/Line2.js';
-import {LineGeometry} from 'three/addons/lines/LineGeometry.js';
 import {ViewHelper} from 'three/addons/helpers/ViewHelper.js';
-import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 import {spatialData,displayCoordinates} from './view_data.mjs';
 import {environment,resultMesh,studio} from './three_studio.mjs';
+// 原生 LINE_STRIP。每个采样点只上传一次，线不带宽度网格或端帽。
+export function continuousLine(positions,color){
+ const geometry=new BufferGeometry();
+ geometry.setAttribute('position',new Float32BufferAttribute(positions,3));
+ return new Line(geometry,new LineBasicMaterial({color,toneMapped:false}));
+}
 export function createThreeView(canvas,host,upAxis='y',viewFrame,onFrame,initialDirection){
  const scene=new Scene(),perspective=new PerspectiveCamera(38,1,.01,1000),orthographic=new OrthographicCamera(-1,1,1,-1,.001,1000);
  if(upAxis==='z')perspective.up.set(0,0,1);
@@ -19,7 +22,7 @@ export function createThreeView(canvas,host,upAxis='y',viewFrame,onFrame,initial
  let controls=new OrbitControls(camera,canvas);controls.enableDamping=false;
  let disposed=false,dimension=3,center=new Vector3(),radius=1,extent=new Box3();
  let anchor,identity,revision,lastArgs,environmentTarget,displayPosition;
- let labels=[],lineMaterials=[],visibleCorners=[],surfaces=[],surfaceMode='solid';
+ let labels=[],visibleCorners=[],surfaces=[],surfaceMode='solid';
  const helper=new ViewHelper(camera,canvas);
  const overlay=document.createElement('div');overlay.className='rcmg-point-labels';host.append(overlay);
  function draw(){
@@ -36,11 +39,11 @@ export function createThreeView(canvas,host,upAxis='y',viewFrame,onFrame,initial
   renderer.setSize(width,height,false);
   if(camera.isPerspectiveCamera)camera.aspect=width/height;
   else{const half=(camera.top-camera.bottom)/2;camera.left=-half*width/height;camera.right=half*width/height;}
-  camera.updateProjectionMatrix();for(const m of lineMaterials)m.resolution.set(width,height);draw();
+  camera.updateProjectionMatrix();draw();
  }
  function clear(){
   scene.traverse(object=>{object.geometry?.dispose();object.shadow?.dispose();for(const material of [object.material].flat().filter(Boolean))material.dispose();});
-  scene.clear();labels=[];lineMaterials=[];surfaces=[];overlay.replaceChildren();
+  scene.clear();labels=[];surfaces=[];overlay.replaceChildren();
  }
  function fit(){
   const aspect=(host.clientWidth||720)/(host.clientHeight||400),size=extent.getSize(new Vector3());
@@ -73,10 +76,7 @@ export function createThreeView(canvas,host,upAxis='y',viewFrame,onFrame,initial
   for(const item of data.lines){
    const positions=item.points.flatMap(position);
    if(!item.points_only&&item.points.length>1){
-    const geometry=new LineGeometry();geometry.setPositions(positions);
-    const material=new LineMaterial({color:item.color,linewidth:item.color==='#b5bdcc'?1.2:dimension===3&&data.triangles?.length?1.15:2.2,toneMapped:false,alphaToCoverage:true});
-    material.resolution.set(host.clientWidth||720,host.clientHeight||400);lineMaterials.push(material);
-    const line=new Line2(geometry,material);line.computeLineDistances();scene.add(line);
+    scene.add(continuousLine(positions,item.color));
    }
    if(item.dots!==false){const geometry=new BufferGeometry();geometry.setAttribute('position',new Float32BufferAttribute(positions,3));scene.add(new Points(geometry,new PointsMaterial({color:item.color,size:6,sizeAttenuation:false,toneMapped:false})));}
   }
