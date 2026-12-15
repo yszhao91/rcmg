@@ -49,6 +49,8 @@ impl Constraint {
             Self::CurveCoincident { curve_a, parameter_a, curve_b, parameter_b }
             | Self::CurveTangent { curve_a, parameter_a, curve_b, parameter_b, .. }
             | Self::CurveContinuity { curve_a, parameter_a, curve_b, parameter_b, .. } => alloc::vec![*curve_a, *parameter_a, *curve_b, *parameter_b],
+            Self::EqualAnglePoints {a0,apex_a,a1,b0,apex_b,b1,..} => alloc::vec![*a0,*apex_a,*a1,*b0,*apex_b,*b1],
+            Self::CurveLengthRelation {curve_a,curve_b,..} => alloc::vec![*curve_a,*curve_b],
             Self::CurveLength { curve, .. } => alloc::vec![*curve],
             Self::CurveControlPoint { curve, point, .. } => alloc::vec![*curve, *point],
         }
@@ -66,6 +68,8 @@ impl Constraint {
             Self::EqualLength { .. } => "EqualLength", Self::EqualRadius { .. } => "EqualRadius", Self::EqualDistance { .. } => "EqualDistance", Self::Radius { .. } => "Radius",
             Self::Diameter { .. } => "Diameter", Self::ArcLength { .. } => "ArcLength", Self::LockCoordinate { .. } => "LockCoordinate", Self::Fixed { .. } => "Fixed",
             Self::PointOnLine { .. } => "PointOnLine", Self::PointOnCircle { .. } => "PointOnCircle", Self::Midpoint { .. } => "Midpoint", Self::Concentric { .. } => "Concentric",
+            Self::EqualAnglePoints { .. } => "EqualAnglePoints",
+            Self::CurveLengthRelation { .. } => "CurveLengthRelation",
             Self::AnglePoints { .. } => "AnglePoints", Self::ParallelPoints { .. } => "ParallelPoints", Self::PerpendicularPoints { .. } => "PerpendicularPoints",
             Self::PointOnLinePoints { .. } => "PointOnLinePoints", Self::PointOnRayPoints { .. } => "PointOnRayPoints", Self::PointOnCirclePoints { .. } => "PointOnCirclePoints", Self::MidpointPoints { .. } => "MidpointPoints",
             Self::SymmetricPoints { .. } => "SymmetricPoints", Self::PlanarSymmetricPoints { .. } => "PlanarSymmetricPoints",

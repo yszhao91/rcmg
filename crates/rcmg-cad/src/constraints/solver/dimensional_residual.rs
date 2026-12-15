@@ -44,6 +44,19 @@ pub(super) fn one(
                 *plane_normal, *branch,
             ) - angle,
         ),
+        Constraint::EqualAnglePoints {a0,apex_a,a1,b0,apex_b,b1,branch_a,branch_b,plane_normal} => {
+            let measure=|origin,start,end,branch| {
+                let u=point_direction(entities,origin,start)?;
+                let v=point_direction(entities,origin,end)?;
+                if u.length_squared()<=1e-16 || v.length_squared()<=1e-16 {
+                    return Err(ConstraintError::InvalidConstraint("等角约束的射线长度必须大于 1e-8 m"));
+                }
+                Ok(branch_angle(u,v,*plane_normal,branch))
+            };
+            let a=measure(*apex_a,*a0,*a1,*branch_a)?;
+            let b=measure(*apex_b,*b0,*b1,*branch_b)?;
+            scalar(a-b)
+        }
         Constraint::AnglePoints { a0, a1, b0, b1, angle, branch, plane_normal } => scalar(
             branch_angle(
                 point_direction(entities, *a0, *a1)?, point_direction(entities, *b0, *b1)?,

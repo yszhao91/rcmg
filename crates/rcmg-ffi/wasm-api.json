@@ -24,6 +24,13 @@
       "enums": ["DelaunayStrategy", "PlanarBooleanOperation", "PlanarCap", "PlanarFillRule", "PlanarJoin"],
       "description_cn": "14 个函数、13 个拥有型或选项类、5 个枚举，含有向弧及平面约束事务",
       "description_en": "14 functions, 13 owning or options classes and 5 enums including directed arcs and planar constraints"
+    },
+    "0.4": {
+      "functions": ["segmentClosestPair", "triangulatePolygon", "transformPoints4", "sampleBezier3", "queryBvh", "isolatePolynomialRoots", "samplePolynomial", "polygonBoolean", "polygonOffset", "polylineStroke", "projectCircularArc", "trimCircularArc", "splitCircularArc", "intersectCircularArcLine"],
+      "classes": ["DelaunayGraph", "DelaunayOptions", "DelaunayResult", "DelaunayUpdate", "PlanarBooleanOptions", "PlanarOffsetOptions", "PlanarOffsetResult", "PlanarRegionResult", "VoronoiCellResult", "VoronoiClipOptions", "VoronoiResult", "ConstraintSketch", "SketchSolveResult"],
+      "enums": ["DelaunayStrategy", "PlanarBooleanOperation", "PlanarCap", "PlanarFillRule", "PlanarJoin"],
+      "description_cn": "14 个函数、13 个拥有型或选项类、5 个枚举，含有向弧及平面约束事务",
+      "description_en": "14 functions, 13 owning or options classes and 5 enums including directed arcs and planar constraints"
     }
   },
   "initialization": {

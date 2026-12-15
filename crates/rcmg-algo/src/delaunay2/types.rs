@@ -17,7 +17,7 @@ pub enum DelaunayDimension {
 /// 构建策略明确可选；不把单一语料最快模式伪装成自动最优策略。
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum DelaunayBuildStrategy {
-    /// Hierarchy hint逐点插入，允许在插入之间检查累计工作/取消。
+    /// 按输入顺序逐点插入，至少 128 个站点时预计算空间邻点提示。插入之间可取消。
     Incremental,
     /// 沿较大轴排序后插入；排序计入成本，旋转细长集不由AABB比值猜分类。
     AxisSorted,

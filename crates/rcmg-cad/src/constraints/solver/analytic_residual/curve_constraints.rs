@@ -103,6 +103,16 @@ pub(super) fn one<S: DifferentiableScalar>(
             }
             values
         }
+        Constraint::CurveLengthRelation {
+            curve_a,
+            curve_b,
+            ratio,
+            offset_m,
+        } => alloc::vec![
+            curve::length(view, *curve_a)?
+                - S::constant(f64::from(*ratio)) * curve::length(view, *curve_b)?
+                - S::constant(f64::from(*offset_m))
+        ],
         Constraint::CurveLength {
             curve: curve_id,
             length,

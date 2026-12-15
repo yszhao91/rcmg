@@ -12,12 +12,13 @@ export async function prepareContent(paths) {
     ['docs/START_HERE.md', 'start.md'],
     ['docs/EXAMPLE_DIRECTORY.md', 'examples.md'],
     ['docs/architecture/mainstream-audit.md', 'capabilities.md'],
+    ['docs/releases/0.4.0.md', 'releases/0.4.0.md'],
     ['docs/releases/0.3.0.md', 'releases/0.3.0.md'],
     ['docs/releases/0.2.0.md', 'releases/0.2.0.md'],
     ['docs/releases/0.2.0-performance.md', 'releases/0.2.0-performance.md'],
   ];
   const catalog = JSON.parse(await readFile(resolve(paths.docs, 'examples/catalog.json'), 'utf8'));
-  validateRoutes(catalog);
+  const exampleRoutes = validateRoutes(catalog);
   for (const module of catalog.capability_groups) pages.push([module.module_doc, `reference/${module.id}.md`]);
   const names = new Map(pages.map(([source, output]) => [resolve(paths.library, source), `/${output.replace(/\.md$/, '')}`]));
   names.set(resolve(paths.library, 'docs/examples/catalog.json'), '/catalog');
@@ -43,6 +44,11 @@ export async function prepareContent(paths) {
   for (const [source, output] of sources) {
     let body = await readFile(source, 'utf8');
     body = body.replace(/(\]\()([^\s)]+)\)/g, (all, start, href) => {
+      // 仓库正文使用公开示例地址，离线预览与子路径部署使用本站同一条已登记路由。
+      const site = 'https://yszhao91.github.io/rcmg';
+      if (href.startsWith(site + '/examples/') && exampleRoutes.has(href.slice(site.length))) {
+        return start + href.slice(site.length) + ')';
+      }
       if (href.startsWith('#') || /^[a-z]+:/i.test(href) || href.startsWith('/')) return all;
       const [path, fragment] = href.split('#');
       const absolute = resolve(dirname(source), path);

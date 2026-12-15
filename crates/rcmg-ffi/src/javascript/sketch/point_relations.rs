@@ -153,6 +153,30 @@ impl ConstraintSketch {
             plane_normal: entities::vector(plane_normal)?,
         })
     }
+    /// 两组三点角等大。各按起点、顶点、终点传入，角度分支分别指定。
+    #[wasm_bindgen(js_name=equalAnglePoints)]
+    pub fn equal_angle_points(
+        &mut self,
+        points: &[u32],
+        branch_a: &str,
+        branch_b: &str,
+        plane_normal: &[f32],
+    ) -> Result<usize, JsValue> {
+        let [a0, apex_a, a1, b0, apex_b, b1] = points else {
+            return Err(error("ExpectedTwoAngleTriples"));
+        };
+        self.add(C::EqualAnglePoints {
+            a0: Id(*a0 as usize),
+            apex_a: Id(*apex_a as usize),
+            a1: Id(*a1 as usize),
+            b0: Id(*b0 as usize),
+            apex_b: Id(*apex_b as usize),
+            b1: Id(*b1 as usize),
+            branch_a: primitives::angle_branch(branch_a)?,
+            branch_b: primitives::angle_branch(branch_b)?,
+            plane_normal: entities::vector(plane_normal)?,
+        })
+    }
     /// 两点对平行。
     #[wasm_bindgen(js_name=parallelPoints)]
     pub fn parallel_points(

@@ -6,6 +6,7 @@ mod cohort;
 mod contract_tests;
 mod edit;
 mod edit_types;
+mod hints;
 mod model;
 mod prepare;
 mod queries;

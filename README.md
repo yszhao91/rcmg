@@ -8,9 +8,9 @@ RCMG 是以 Rust 实现的通用数学与几何内核：同时提供**数据结�
 
 **快速接入：** [Rust / Cargo](#rust-快速接入) · [npm / Node / 浏览器 TypeScript](#npm)
 
-> **[0.3.0-rc.1 开发候选](docs/releases/0.3.0.md)** 增加有限弧编辑、平面约束求解、长圆槽法兰的结果面追踪和 Web 入口。Release 3 与 4 均完成后再正式发行。下方注册包命令仍使用 0.2.0。
+> **[0.4.0 · Release 3 + 4](docs/releases/0.4.0.md)** 提供有限弧与草图编辑、实体面追踪、54 种几何关系、桥梁和洞门三维演示、原生 MCP。下方安装命令适用于 0.4.0 完成注册后。
 
-> **RCMG 0.2.0。** 本版提供正式f64材料布尔、偏移/笔划、普通二维Delaunay及同源Voronoi凹/孔域裁剪。Rust与npm/TypeScript调用同一Owner，保原u64身份、重复点来源、邻接和原子编辑。npm公开10函数、11类、5枚举，不是26种算法。
+> **历史版本 0.2.0。** 提供正式f64材料布尔、偏移/笔划、普通二维Delaunay及同源Voronoi凹/孔域裁剪。Rust与npm/TypeScript调用同一Owner，保原u64身份、重复点来源、邻接和原子编辑。npm公开10函数、11类、5枚举，不是26种算法。
 > 源码/CI/Pages、注册安装与GitHub Release分别验收；当前渠道和限制见[版本台账](docs/releases/0.2.0.md)；请按台账核对各发行渠道。[接口与接入合同](docs/WEB_AND_RUST_USAGE.md)。
 
 ## 先看效果
@@ -56,20 +56,20 @@ RCMG 是以 Rust 实现的通用数学与几何内核：同时提供**数据结�
 
 ## Rust 快速接入
 
-需要 **Rust 1.94+**。以下为0.2.0的crates.io接入方式；渠道状态以版本台账为准。固定源码接入方式另列于下方：
+需要 **Rust 1.94+**。以下为0.4.0的crates.io接入方式；渠道状态以版本台账为准。固定源码接入方式另列于下方：
 
 ```toml
 [dependencies]
-rcmg = { version = "=0.2.0", default-features = false, features = ["algorithm"] }
+rcmg = { version = "=0.4.0", default-features = false, features = ["algorithm"] }
 ```
 
 也可在自己的 Cargo 项目中直接运行：
 
 ```sh
-cargo add rcmg@0.2.0 --no-default-features --features algorithm
+cargo add rcmg@0.4.0 --no-default-features --features algorithm
 ```
 
-需要固定Git源码时，可将依赖替换为 `rcmg = { git = "https://github.com/yszhao91/rcmg", tag = "v0.2.0", default-features = false, features = ["algorithm"] }`。共享RCMG类型应统一来源/提交；注册包和Git包具有不同类型身份。
+需要固定Git源码时，可将依赖替换为 `rcmg = { git = "https://github.com/yszhao91/rcmg", tag = "v0.4.0", default-features = false, features = ["algorithm"] }`。共享RCMG类型应统一来源/提交；注册包和Git包具有不同类型身份。
 
 将下面完整程序放入 `src/main.rs`，执行 `cargo run`。它计算两条平行线段的最近点与平方距离区间：
 
@@ -103,10 +103,10 @@ fn main() -> Result<(), String> {
 ## npm
 
 ```sh
-npm install @xort/rcmg@0.2.0
+npm install @xort/rcmg@0.4.0
 ```
 
-`0.2.0` 包包含 `.d.ts`、Node 入口和浏览器入口。Node 从 `@xort/rcmg` 导入，自动同步初始化；浏览器从 `@xort/rcmg/web` 导入，先 `await init()`。它们的初始化方式不同。
+`0.4.0` 包包含 `.d.ts`、Node 入口和浏览器入口。Node 从 `@xort/rcmg` 导入，自动同步初始化；浏览器从 `@xort/rcmg/web` 导入，先 `await init()`。它们的初始化方式不同。
 
 **Node.js：** 保存为 `demo.mjs`，执行 `node demo.mjs`；根入口不调用 `init()`。
 
@@ -143,7 +143,7 @@ Vite 的 TS 项目须包含 `vite/client` 类型。包内已有 `.d.ts`，不需
 | --- | --- |
 | Rust 原生 | 按 crate/feature 使用结构与算法；平台与输入域逐项验收 |
 | Rust 编译到 WASM | 继续使用 Rust API；文件、线程、Python、GPU 等需要宿主适配，不由编译成功自动获得 |
-| npm 0.2.0 | 十函数及拥有型结果/选项/图类、枚举；保留七个原函数：`segmentClosestPair`、`triangulatePolygon`、`transformPoints4`、`sampleBezier3`、`queryBvh`、`isolatePolynomialRoots`、`samplePolynomial` |
+| npm 0.4.0 | 14 个函数及拥有型结果/选项/图类、枚举；保留七个原函数：`segmentClosestPair`、`triangulatePolygon`、`transformPoints4`、`sampleBezier3`、`queryBvh`、`isolatePolynomialRoots`、`samplePolynomial` |
 | 网页演示消费者 | 使用同一内核的独立 `runExample` 演示 ABI；不是新增的稳定 npm 通用 API |
 
 跨 WASM 的数组有复制成本；预算通常为工作项/点数，不是毫秒或进程峰值内存。大计算由宿主放入 Worker。正式绑定、演示 ABI、平台编译与实际运行分开记录。

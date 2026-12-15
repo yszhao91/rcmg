@@ -141,6 +141,20 @@ pub fn constraints(
                 segment(a, b);
                 segment(b, c);
             }
+            C::EqualAnglePoints {
+                a0,
+                apex_a,
+                a1,
+                b0,
+                apex_b,
+                b1,
+                ..
+            } => {
+                segment(apex_a, a0);
+                segment(apex_a, a1);
+                segment(apex_b, b0);
+                segment(apex_b, b1);
+            }
             C::AnglePoints { a0, a1, b0, b1, .. }
             | C::ParallelPoints { a0, a1, b0, b1 }
             | C::PerpendicularPoints { a0, a1, b0, b1 }

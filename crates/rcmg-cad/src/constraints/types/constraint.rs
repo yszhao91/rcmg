@@ -146,6 +146,16 @@ super::declaration::declare_constraints! {
         circle_a: EntityId,
         circle_b: EntityId,
     },
+    /// 两组三点角等大。顶点分别是 apex_a、apex_b。分支独立，法向共用，角度单位 rad。
+    EqualAnglePoints {
+        a0: EntityId, apex_a: EntityId, a1: EntityId,
+        b0: EntityId, apex_b: EntityId, b1: EntityId,
+        branch_a: AngleBranch, branch_b: AngleBranch, plane_normal: XYZ<f32>,
+    },
+    /// 两条有限参数曲线的原生弧长关系。左长 = ratio × 右长 + offset_m，长度 m。
+    CurveLengthRelation {
+        curve_a: EntityId, curve_b: EntityId, ratio: f32, offset_m: f32,
+    },
     AnglePoints {
         a0: EntityId,
         a1: EntityId,

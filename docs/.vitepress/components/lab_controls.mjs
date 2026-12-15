@@ -234,6 +234,12 @@ export function inputControls(experiment, input) {
   if(id==='project-parametric-plate')return [number('width_m','底板宽 m / Width',.4,2,.01),number('height_m','底板高 m / Height',.3,1.5,.01),
     number('thickness_m','厚度 m / Thickness',.01,.1,.001),number('slot_count','加工槽数 / Slots',1,4,1),
     number('border_fraction','边框比例 / Border',.1,.25,.01),number('slot_width_fraction','槽宽比例 / Slot width',.03,.08,.01)];
+  if(id==='constraint-equal-angle-points')return [
+    number('reference_rad','基准夹角 rad / Reference',.3,2.5,.01),
+    {key:'mirror',type:'checkbox',label:'镜像 / Mirror'},...controls.filter(c=>['method','iterations'].includes(c.key))];
+  if(id==='constraint-curve-length-relation')return [
+    number('radius_m','参考弧半径 m / Radius',.5,1.5,.01),number('ratio','弧长倍率 / Ratio',.5,2,.01),
+    number('offset_m','长度差 m / Offset',-.25,.5,.01),...controls.filter(c=>['method','iterations'].includes(c.key))];
   if(id==='constraint-distance-relation-points')return [
     number('base_m','基准长度 m / Base',.6,1.5,.01),number('ratio','长度比 / Ratio',.5,2,.01),
     number('offset_m','长度差 m / Offset',-.25,.5,.01),...controls.filter(c=>['method','iterations'].includes(c.key))];

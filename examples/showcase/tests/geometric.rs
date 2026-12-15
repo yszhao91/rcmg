@@ -77,7 +77,7 @@ fn every_current_constraint_variant_has_a_real_native_case_and_fixed_entities_st
         }
     }
     assert_eq!(covered, variants);
-    assert_eq!(variants.len(), 52);
+    assert_eq!(variants.len(), 54);
 }
 
 #[test]
@@ -241,6 +241,42 @@ fn invalid_scope_indices_cannot_wrap_into_valid_entities_on_wasm() {
         v["affected_entities"] = ids;
         assert!(
             rcmg_showcase::run_example("constraint-system-local-region", &v.to_string()).is_err()
+        );
+    }
+}
+
+#[test]
+fn angle_mirror_and_arc_to_segment_independent_values() {
+    for angle in [0.3_f64, 1.1, 2.5] {
+        for mirror in [true, false] {
+            let v = run(
+                "constraint-equal-angle-points",
+                &json!({"iterations":200,"reference_rad":angle,"mirror":mirror}),
+            );
+            assert_eq!(v["summary"]["converged"], true);
+            let p = parameters(&v);
+            assert_eq!(v["summary"]["parameter_dof"]["remaining"], 0);
+            near(p[5][0], 1.5 + angle.cos());
+            near(p[5][1], if mirror { -angle.sin() } else { angle.sin() });
+        }
+    }
+    for (r, ratio, offset) in [(0.5, 0.5, -0.25), (1., 1., 0.), (1.5, 2., 0.5)] {
+        let v = run(
+            "constraint-curve-length-relation",
+            &json!({"iterations":200,"radius_m":r,"ratio":ratio,"offset_m":offset}),
+        );
+        assert_eq!(v["summary"]["converged"], true);
+        let p = parameters(&v);
+        assert_eq!(v["summary"]["parameter_dof"]["remaining"], 0);
+        let half = (r * std::f64::consts::FRAC_PI_2 * ratio + offset) * 0.5;
+        for (i, x) in [(0, -half), (3, half)] {
+            near(p[0][i], x);
+            near(p[0][i + 1], -0.35);
+            near(p[0][i + 2], 0.);
+        }
+        near(
+            distance(&p[0][0..3], &p[0][3..6]),
+            r * std::f64::consts::FRAC_PI_2 * ratio + offset,
         );
     }
 }

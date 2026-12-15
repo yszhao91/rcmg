@@ -318,6 +318,31 @@ impl Constraint {
                 parameter_b,
                 ..
             } => parameter(*curve_a, *parameter_a) && parameter(*curve_b, *parameter_b),
+            Self::CurveLengthRelation {
+                curve_a,
+                curve_b,
+                ratio,
+                offset_m,
+            } => curve(*curve_a) && curve(*curve_b) && positive(*ratio) && finite(*offset_m),
+            Self::EqualAnglePoints {
+                a0,
+                apex_a,
+                a1,
+                b0,
+                apex_b,
+                b1,
+                branch_a,
+                branch_b,
+                plane_normal,
+            } => {
+                all_points([*a0, *apex_a, *a1, *b0, *apex_b, *b1], &exact_point)
+                    && a0 != apex_a
+                    && a1 != apex_a
+                    && b0 != apex_b
+                    && b1 != apex_b
+                    && valid_angle_branch(*branch_a, *plane_normal)
+                    && valid_angle_branch(*branch_b, *plane_normal)
+            }
             Self::CurveLength {
                 curve: value,
                 length,

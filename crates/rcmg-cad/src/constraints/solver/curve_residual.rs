@@ -94,6 +94,20 @@ pub(crate) fn one(
             }
             values
         }
+        Constraint::CurveLengthRelation {
+            curve_a,
+            curve_b,
+            ratio,
+            offset_m,
+        } => {
+            let a = curve(entities, *curve_a)?
+                .length()
+                .map_err(ConstraintError::CurveIntegration)?;
+            let b = curve(entities, *curve_b)?
+                .length()
+                .map_err(ConstraintError::CurveIntegration)?;
+            vec![f64::from(a) - f64::from(*ratio) * f64::from(b) - f64::from(*offset_m)]
+        }
         Constraint::CurveLength {
             curve: curve_id,
             length,

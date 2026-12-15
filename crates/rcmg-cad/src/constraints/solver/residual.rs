@@ -25,6 +25,7 @@ pub(crate) fn one(
         | Constraint::PointLineDistancePoints { .. }
         | Constraint::ParallelDistancePoints { .. }
         | Constraint::Angle { .. }
+        | Constraint::EqualAnglePoints { .. }
         | Constraint::AnglePoints { .. }
         | Constraint::EqualLength { .. }
         | Constraint::EqualRadius { .. }
@@ -42,6 +43,7 @@ pub(crate) fn one(
         | Constraint::CurveCoincident { .. }
         | Constraint::CurveTangent { .. }
         | Constraint::CurveContinuity { .. }
+        | Constraint::CurveLengthRelation { .. }
         | Constraint::CurveLength { .. }
         | Constraint::CurveControlPoint { .. } => curve_residual::one(constraint, entities),
         Constraint::Parallel { .. }

@@ -1,5 +1,7 @@
 // 只生成原求解器的输入。所有约束计算、曲线求值与诊断留在 Rust/WASM。
 export function constraintInput(id, value, real, integer) {
+  if(id==='constraint-equal-angle-points')return {...value,reference_rad:real(.3,2.5),mirror:!!integer(0,1)};
+  if(id==='constraint-curve-length-relation')return {...value,radius_m:real(.5,1.5),ratio:real(.5,2),offset_m:real(-.25,.5)};
   if(id==='constraint-distance-relation-points'){
     value.base_m=real(.6,1.5);value.ratio=real(.5,2);value.offset_m=real(-.25,.5);return value;
   }

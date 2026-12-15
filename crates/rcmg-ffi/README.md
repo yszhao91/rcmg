@@ -1,6 +1,6 @@
 # rcmg-ffi：C、Python 与有限 JavaScript 绑定
 
-[0.3.0-rc.1 开发候选](../../docs/WEB_AND_RUST_USAGE.md) 的 javascript 特性加入有限弧投影、裁剪、分割、线弧求交和二维草图。14 个函数、13 个类和 5 个枚举按版本核对。局部求解回执仅包含受影响区域。求解和几何分别由 rcmg-cad 与 rcmg-curve 实现。
+[0.4.0](../../docs/WEB_AND_RUST_USAGE.md) 的 javascript 特性加入有限弧投影、裁剪、分割、线弧求交和二维草图。14 个函数、13 个类和 5 个枚举按版本核对。局部求解回执仅包含受影响区域。求解和几何分别由 rcmg-cad 与 rcmg-curve 实现。
 
 更新于 2026-12-15。以下是当前源码入口与合同核对，不是全库完成率或本次重新运行测试的声明。
 

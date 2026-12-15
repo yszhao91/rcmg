@@ -13,7 +13,7 @@
 | `rcmg_run` | `{"id":"civil-railway","parameters":{"height_m":7,"transition_m":3.1,"pile_stub_m":2.8}}` | 读两向半径、垫石外角边距、桩位和每个闭壳的体积 |
 | `rcmg_describe` | `{"id":"civil-portal"}` | 读取单位、预设、可选字段范围和 Rust 来源 |
 | `rcmg_run` | `{"id":"civil-portal","parameters":{"portal_type":"oblique","shoulder_ratio":0.48,"cut_slope":0.62}}` | 用 input 重放，读 summary.compound、parts 和 volume_m3 |
-| `rcmg_constraint_help` | `{}` | 查询 52 种原生约束的字段，取 example 直接传给求解工具 |
+| `rcmg_constraint_help` | `{}` | 查询 54 种原生约束的字段，取 example 直接传给求解工具 |
 | `rcmg_solve` | 使用下方任意组合输入 | 检查 converged、remaining_dof、redundant_equations 和 residual，按零起索引读取 entities |
 
 ```json
@@ -38,7 +38,11 @@
 
 每个新增或修改的功能同时补齐 MCP 的发现、字段、合法域、单位、调用、诊断与重放测试。新增原生示例按目录自动进入工具，新增约束随原枚举生成字段表。独立 CI 执行 `cargo test --manifest-path examples/showcase/Cargo.toml --test mcp --test civil`，用真实进程逐预设验证搜索、描述和调用。未登记成原生示例的 Rust API、仅 Web 的入口和宿主写操作不计入此覆盖。
 
-## 0.3 候选版的有向弧和约束草图
+## 0.4.0 的有向弧和约束草图
+
+`ConstraintSketch.equalAnglePoints(ids, branchA, branchB, normal)` 使用六个点下标，每组三个依次为起点、顶点和终点。两组分支分别选 `cw`、`ccw`、`minor` 或 `reflex`。坐标以 m 计，法向无量纲。射线长度必须大于 1e-8 m。
+
+`ConstraintSketch.curveLengthRelation(a,b,ratio,offset_m)` 使用两个参数曲线下标，设定 A 的长度等于 B 的长度乘正比例再加差值（m）。比例 1 且差值 0 表示等长。直段使用 `addCurveLine`，有向圆弧使用 `addCircularArc`。MCP 中对应 `EqualAnglePoints` 与 `CurveLengthRelation`。
 
 `projectCircularArc`、`splitCircularArc` 和 `trimCircularArc` 读取 Float64Array 的 12 项。依次为圆心、起点、终点（m）、法向（无量纲）的 XYZ。方向由 clockwise 指定，原生参数为 [0,1]。投影结果依次为 t、XYZ、距离 m、位置码（0 起点、1 终点、2 内点、3 等距双端、4 圆轴）。裁剪保留两参数间的原方向，分割输出两个 12 项弧，方向沿用输入。非法弧或参数抛出异常。
 
@@ -66,7 +70,7 @@ try {
 
 ### Release 4 开发分支的曲线配对
 
-以下扩展使用当前源码构建的绑定。原 0.3.0-rc.1 快照仍是上一次测试的版本。
+以下扩展使用 0.4.0 绑定。合并发行的 [R3 与 R4 内容](releases/0.4.0.md)包含迁移说明。
 
 ```js
 import { ConstraintSketch } from '@xort/rcmg/node'
@@ -115,10 +119,10 @@ try {
 
 ```toml
 [dependencies]
-rcmg = { version = "=0.2.0", default-features = false, features = ["algorithm"] }
+rcmg = { version = "=0.4.0", default-features = false, features = ["algorithm"] }
 ```
 
-0.2.0对应28个RCMG自身包，复用已发布且源码未变的`rcmg-dxf@0.1.0`。渠道与实际安装状态见[版本台账](releases/0.2.0.md)。独立注册消费者不含path、git或patch；下文path示例仅用于源码仓库开发。
+0.4.0 包含 28 个 RCMG 自身包，复用已发布且源码未变的`rcmg-dxf@0.1.0`。上一版渠道与实际安装状态见[0.2.0 台账](releases/0.2.0.md)。独立注册消费者不含path、git或patch；下文path示例仅用于源码仓库开发。
 
 Xor 源码树中的 `examples/oss-rcmg-rust` 是独立 workspace，不继承 Xor 的依赖。它通过根 facade 调用原 checked 线段最近点和带孔三角化，核对真实平方距离 4、8 个三角形、材料面积 12。
 
@@ -144,7 +148,7 @@ rcmg = { path = "../../rcmg", default-features = false, features = ["algorithm"]
 
 ### 保留的七个基础函数
 
-正式 npm 包：`npm install @xort/rcmg@0.2.0`。实际注册站制品的159文件与上传原件一致，独立安装、Node ESM/CJS、严格TypeScript及运行、Vite根/子路径/390px和独立Worker通过。浏览器初始化见[中英文README](../README.md#npm)；下列是保留的七个基础函数，新增材料域与对偶接口见后文，不把演示ABI当通用SDK。
+0.4.0 注册后使用 `npm install @xort/rcmg@0.4.0`。上版 0.2.0 注册站制品的159文件与上传原件一致，独立安装、Node ESM/CJS、严格TypeScript及运行、Vite根/子路径/390px和独立Worker通过。浏览器初始化见[中英文README](../README.md#npm)；下列是保留的七个基础函数，新增材料域与对偶接口见后文，不把演示ABI当通用SDK。
 
 `rcmg-ffi` 使用可选 `wasm-bindgen = 0.2.118`，由 `javascript` feature 选入；具体计算依赖以该 crate 的 manifest 为准，Python 与 NumPy feature 不被连带启用。绑定只把数组变成原公共类型，调用原内核，再把结果或错误交回 JavaScript。已发行0.1的7个命名导出如下；当前源码新增合同另见上节，参数顺序、输出布局和异常准入的权威入口是 [javascript.rs](../crates/rcmg-ffi/src/javascript.rs)。
 

@@ -8,9 +8,9 @@ RCMG is a reusable Rust mathematics and geometry kernel, combining **data struct
 
 **Quick start:** [Rust / Cargo](#rust-quick-start) · [npm / Node / browser TypeScript](#npm)
 
-> **[0.3.0-rc.1 development candidate](docs/releases/0.3.0.md)** adds directed arc editing, planar sketch transactions, flange face history and Web bindings. Publication is on hold until both Releases 3 and 4 are complete. Registry commands below still use 0.2.0.
+> **[0.4.0 · Release 3 + 4](docs/releases/0.4.0.md)** adds directed arc editing, face history, 54 geometric relations, parametric engineering models and native MCP. Use the installation commands below once 0.4.0 is available on both registries.
 
-> **RCMG 0.2.0.** This version adds formal f64 material Booleans, offsets/strokes, ordinary 2D Delaunay and its same-graph Voronoi dual with concave/holed clipping. Rust and npm/TypeScript call the same Owners; original u64 identities, duplicate cohorts, adjacency and atomic edits are preserved. The npm surface has 10 functions, 11 classes and 5 enums, not 26 algorithms.
+> **Previous release 0.2.0.** This version added formal f64 material Booleans, offsets/strokes, ordinary 2D Delaunay and its same-graph Voronoi dual with concave/holed clipping. Rust and npm/TypeScript call the same Owners; original u64 identities, duplicate cohorts, adjacency and atomic edits are preserved. The npm surface has 10 functions, 11 classes and 5 enums, not 26 algorithms.
 > Source/CI/Pages, registry installation and GitHub Release are separate gates. Current channel status and limitations are recorded in [the release ledger](docs/releases/0.2.0.md); check each distribution channel in that ledger. [Contracts and integration](docs/WEB_AND_RUST_USAGE.md).
 
 ## See the algorithms
@@ -59,16 +59,16 @@ Requires **Rust 1.94+**. This is the crates.io declaration for this version. Fir
 
 ```toml
 [dependencies]
-rcmg = { version = "=0.2.0", default-features = false, features = ["algorithm"] }
+rcmg = { version = "=0.4.0", default-features = false, features = ["algorithm"] }
 ```
 
 Alternatively, run this inside your Cargo project:
 
 ```sh
-cargo add rcmg@0.2.0 --no-default-features --features algorithm
+cargo add rcmg@0.4.0 --no-default-features --features algorithm
 ```
 
-For a fixed Git source, replace the dependency with `rcmg = { git = "https://github.com/yszhao91/rcmg", tag = "v0.2.0", default-features = false, features = ["algorithm"] }`. Use one consistent source/revision for shared RCMG types; a registry package and a Git package have distinct identities.
+For a fixed Git source, replace the dependency with `rcmg = { git = "https://github.com/yszhao91/rcmg", tag = "v0.4.0", default-features = false, features = ["algorithm"] }`. Use one consistent source/revision for shared RCMG types; a registry package and a Git package have distinct identities.
 
 Save this complete program as `src/main.rs` and run `cargo run`. It finds closest points and a squared-distance interval for two parallel segments:
 
@@ -102,10 +102,10 @@ Commit your application's `Cargo.lock`. When combining with `xor-render`/`xor-ui
 ## npm
 
 ```sh
-npm install @xort/rcmg@0.2.0
+npm install @xort/rcmg@0.4.0
 ```
 
-The `0.2.0` package includes `.d.ts`, Node and browser entries. Node imports from `@xort/rcmg` and initializes synchronously. Browsers import from `@xort/rcmg/web` and first `await init()`. Their initialization paths differ.
+The `0.4.0` package includes `.d.ts`, Node and browser entries. Node imports from `@xort/rcmg` and initializes synchronously. Browsers import from `@xort/rcmg/web` and first `await init()`. Their initialization paths differ.
 
 **Node.js:** save as `demo.mjs` and run `node demo.mjs`. The root entry does not call `init()`.
 
@@ -142,7 +142,7 @@ The Vite TS project must include `vite/client` types. The package includes `.d.t
 | --- | --- |
 | Native Rust | Structures and algorithms selected by crate/feature; platform and input domains verified individually |
 | Rust compiled to WASM | The Rust APIs remain available; files, threads, Python and GPU integration require host support, beyond compilation |
-| npm 0.2.0 | Ten functions plus owned result/options/graph classes and enums; the seven existing functions remain: `segmentClosestPair`, `triangulatePolygon`, `transformPoints4`, `sampleBezier3`, `queryBvh`, `isolatePolynomialRoots`, `samplePolynomial` |
+| npm 0.4.0 | Fourteen functions plus owned result/options/graph classes and enums; the seven existing functions remain: `segmentClosestPair`, `triangulatePolygon`, `transformPoints4`, `sampleBezier3`, `queryBvh`, `isolatePolynomialRoots`, `samplePolynomial` |
 | Web example consumers | Independent `runExample` demonstration ABI using the same kernels; not additional stable general-purpose npm APIs |
 
 Arrays incur copies across the WASM boundary. Budgets usually count work items or points, rather than milliseconds or process peak memory. Hosts should put large computations in Workers. Stable bindings, example ABIs, target compilation and runtime acceptance are recorded separately.

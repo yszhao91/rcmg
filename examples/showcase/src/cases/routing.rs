@@ -164,6 +164,8 @@ pub fn run(id: &str, input: &Value) -> Result<Output, String> {
         "constraint-curve-length" => geometric::run("CurveLength", input),
         "constraint-curve-control-point" => geometric::run("CurveControlPoint", input),
         "constraint-arc-sagitta-points" => geometric::dimensions::sagitta(input),
+        "constraint-equal-angle-points" => geometric::dimensions::equal_angle(input),
+        "constraint-curve-length-relation" => geometric::dimensions::curve_relation(input),
         "constraint-distance-relation-points" => geometric::dimensions::relation(input),
         "constraint-system-chord-sagitta" => geometric::chord::run(input),
         "constraint-system-rectangle" => geometric::system("rectangle", input),

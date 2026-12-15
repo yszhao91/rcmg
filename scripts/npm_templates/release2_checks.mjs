@@ -74,7 +74,7 @@ function verifySketch(api,check){
  }finally{s.free()}
 }
 
-// 原生 52 种约束在同一几何上分别写入，检查全局索引与实际求解。
+// 原生 54 种约束在同一几何上分别写入，检查全局索引与实际求解。
 // 下标由各构造器返回，混合实体不得以稠密点序号替代全局标识。
 function verifyConstraintFamilies(api,check,rejected){
  const s=new api.ConstraintSketch();
@@ -105,10 +105,12 @@ function verifyConstraintFamilies(api,check,rejected){
    s.circleTangent(a,b,e,b,false),s.arcLength(a,b,c,false,quarter),s.arcSweep(a,b,c,false,quarter),
    s.pointOnCurve(a,line,t),s.pointCurveDistance(c,line,t,1),s.curveCoincident(line,t,bez,u),
    s.curveTangent(line,t,bez,u,'same',true),s.curveContinuity(line,t,bez,u,'G2','same'),
+   s.equalAnglePoints(Uint32Array.of(b,a,c,c,a,b),'ccw','cw',z),
+   s.curveLengthRelation(line,bez,1,0),
    s.curveLength(line,1),s.curveControlPoint(bez,'control',1,mid),
    s.arcSagitta(a,b,c,false,1-Math.SQRT1_2),s.lengthRelation(a,b,c,d,1,0)
   ];
-  check(cases.length===52 && cases.every((id,i)=>id===i),'constraint indices');
+  check(cases.length===54 && cases.every((id,i)=>id===i),'constraint indices');
   check(s.pointIds()[1]===b && s.pointsM()[2]===1 && s.entityState(top)[2]===1,'mixed point order');
   const result=s.solve();
   try{check(result.converged,'family residuals '+Array.from(result.diagnostics()).join(','))}finally{result.free()}

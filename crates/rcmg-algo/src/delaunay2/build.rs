@@ -75,11 +75,27 @@ impl Delaunay2 {
                 let n = sites.len();
                 let mut backend =
                     Backend::with_capacity(n, n.saturating_mul(3), n.saturating_mul(2));
-                for site in sites {
+                // 对已完成归组的批输入只改变搜索起点。轴序策略及小批仍沿用层次定位。
+                let hints = if strategy == DelaunayBuildStrategy::Incremental {
+                    super::hints::predecessors(&sites)
+                } else {
+                    alloc::vec::Vec::new()
+                };
+                for (index, site) in sites.into_iter().enumerate() {
                     work.add(1)?;
-                    backend
-                        .insert(site)
-                        .map_err(|_| DelaunayError::NumericRange)?;
+                    let result = if index == 0 || hints.is_empty() {
+                        backend.insert(site)
+                    } else {
+                        backend.insert_with_hint(
+                            site,
+                            spade::handles::FixedVertexHandle::from_index(hints[index]),
+                        )
+                    };
+                    let id = result.map_err(|_| DelaunayError::NumericRange)?;
+                    // 后续提示引用已经插入的唯一点。拒绝假设不成立的后端状态。
+                    if id.index() != index {
+                        return Err(DelaunayError::InconsistentState);
+                    }
                 }
                 work.add(0)?;
                 backend

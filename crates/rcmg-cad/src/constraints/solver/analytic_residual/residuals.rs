@@ -20,6 +20,7 @@ pub(super) fn one<S: DifferentiableScalar>(
         | Constraint::Vertical { .. }
         | Constraint::HorizontalPoints { .. }
         | Constraint::VerticalPoints { .. }
+        | Constraint::EqualAnglePoints { .. }
         | Constraint::AnglePoints { .. }
         | Constraint::ParallelPoints { .. }
         | Constraint::PerpendicularPoints { .. }
@@ -53,6 +54,7 @@ pub(super) fn one<S: DifferentiableScalar>(
         Constraint::CurveCoincident { .. }
         | Constraint::CurveContinuity { .. }
         | Constraint::CurveControlPoint { .. }
+        | Constraint::CurveLengthRelation { .. }
         | Constraint::CurveLength { .. }
         | Constraint::CurveTangent { .. }
         | Constraint::PointCurveDistance { .. }

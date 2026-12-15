@@ -61,6 +61,37 @@ pub(super) fn one<S: DifferentiableScalar>(
         Constraint::VerticalPoints { point_a, point_b } => {
             scalar(view.point(*point_a)?.x - view.point(*point_b)?.x)
         }
+        Constraint::EqualAnglePoints {
+            a0,
+            apex_a,
+            a1,
+            b0,
+            apex_b,
+            b1,
+            branch_a,
+            branch_b,
+            plane_normal,
+        } => {
+            let n = XYZ::new(
+                constant(plane_normal.x),
+                constant(plane_normal.y),
+                constant(plane_normal.z),
+            );
+            let measure = |origin, start, end, branch| {
+                let p = view.point(origin)?;
+                let u = view.point(start)?.sub(p.clone());
+                let v = view.point(end)?.sub(p);
+                if u.clone().length_squared().value() <= 1e-16
+                    || v.clone().length_squared().value() <= 1e-16
+                {
+                    return Err(ConstraintError::InvalidConstraint(
+                        "等角约束的射线长度必须大于 1e-8 m",
+                    ));
+                }
+                Ok(branch_angle(u, v, n.clone(), branch))
+            };
+            scalar(measure(*apex_a, *a0, *a1, *branch_a)? - measure(*apex_b, *b0, *b1, *branch_b)?)
+        }
         Constraint::AnglePoints {
             a0,
             a1,

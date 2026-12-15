@@ -138,4 +138,20 @@ impl ConstraintSketch {
             point: Id(point),
         })
     }
+    /// 约束两条曲线的弧长。ratio 无量纲，offset_m 为带符号的 m。
+    #[wasm_bindgen(js_name=curveLengthRelation)]
+    pub fn curve_length_relation(
+        &mut self,
+        a: usize,
+        b: usize,
+        ratio: f32,
+        offset_m: f32,
+    ) -> Result<usize, JsValue> {
+        self.add(C::CurveLengthRelation {
+            curve_a: Id(a),
+            curve_b: Id(b),
+            ratio,
+            offset_m,
+        })
+    }
 }

@@ -604,6 +604,8 @@
         "showcase-constraint-equal-length",
         "showcase-constraint-equal-radius",
         "showcase-constraint-equal-distance",
+        "showcase-constraint-equal-angle-points",
+        "showcase-constraint-curve-length-relation",
         "showcase-constraint-distance-relation-points",
         "showcase-constraint-radius",
         "showcase-constraint-diameter",
@@ -13110,6 +13112,322 @@
       ],
       "scenario_group": "constraint-points",
       "navigation_group": "constraints"
+    },
+    {
+      "id": "showcase-constraint-equal-angle-points",
+      "title": "几何约束 · 两组三点等角",
+      "category": "algorithms",
+      "kind": "web_lab",
+      "source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/cases/geometric/dimensions.rs"
+      },
+      "source_present": true,
+      "entry_selector": "constraint-equal-angle-points",
+      "modules": [
+        "rcmg-cad"
+      ],
+      "support_modules": [
+        "rcmg-core",
+        "rcmg-constraints",
+        "rcmg-optim",
+        "rcmg-linalg"
+      ],
+      "visual_url": "labs.html#showcase-constraint-equal-angle-points",
+      "checks": {
+        "rust_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-040-20261215/r34-v4slint.log"
+            }
+          ],
+          "scope": "Rust 示例库与全部测试按锁文件执行严格 Clippy。"
+        },
+        "rust_native": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-040-20261215/r34-v4geo2.log"
+            }
+          ],
+          "scope": "用独立解析值验证两角镜像、线段端点坐标与弧长比例，剩余自由度为零。MCP 按目录执行原生预设。"
+        },
+        "wasm_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-040-20261215/r34-v4wasm2.log"
+            }
+          ],
+          "scope": "按相同源码构建示例 wasm32-unknown-unknown release。"
+        },
+        "wasm_run": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-040-20261215/r34-v4pairs.log"
+            }
+          ],
+          "scope": "两类关系各两个预设及固定种子随机输入，原生与 WASM 同输入对照。"
+        },
+        "visual_interaction": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-040-20261215/r34-v4browser.log"
+            }
+          ],
+          "scope": "Chrome 1440 px 和 390 px 下修改角度、镜像、半径、比例和负偏移，检查原生线绘制、收敛及自由度。"
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "0.4 关联尺寸，独立验收。"
+        }
+      },
+      "description": "固定左侧角，驱动另一顶点处的射线绕顶点旋转，可选同向和镜像。",
+      "units": "长度与差值 m，角度 rad，比例无量纲。",
+      "web_adaptation": "原算法在WASM计算；Three.js只消费显示回执。",
+      "capability_ids": [
+        "ConstraintModeling"
+      ],
+      "runtime": {
+        "kind": "showcase",
+        "case_id": "constraint-equal-angle-points",
+        "presets": {
+          "aligned": {
+            "reference_rad": 1.2,
+            "mirror": false,
+            "iterations": 200,
+            "method": "auto"
+          },
+          "mirrored": {
+            "reference_rad": 0.8,
+            "mirror": true,
+            "iterations": 200,
+            "method": "auto"
+          }
+        },
+        "parameters": {
+          "reference_rad": {
+            "type": "number",
+            "minimum": 0.3,
+            "maximum": 2.5
+          },
+          "mirror": {
+            "type": "boolean"
+          }
+        }
+      },
+      "rust_command": "cargo run --manifest-path examples/showcase/Cargo.toml --bin rcmg-showcase-cli -- constraint-equal-angle-points '<JSON>'",
+      "title_en": "Geometric constraint: EqualAnglePoints",
+      "binding_source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/runtime.rs"
+      },
+      "kernel_sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-cad/src/constraints/solver/engine.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-cad/src/constraints/types/constraint.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-cad/src/constraints/solver/dimensional_residual.rs"
+        }
+      ],
+      "rustdoc_paths": [
+        "domain/cad/constraints/struct.ConstraintSolver.html",
+        "domain/cad/constraints/enum.Constraint.html"
+      ],
+      "structure_ids": [],
+      "constraint_variants": [
+        "EqualAnglePoints"
+      ],
+      "scenario_group": "constraint-points",
+      "navigation_group": "constraints",
+      "input_scenarios": [
+        {
+          "id": "aligned",
+          "preset": "aligned"
+        },
+        {
+          "id": "mirrored",
+          "preset": "mirrored"
+        }
+      ]
+    },
+    {
+      "id": "showcase-constraint-curve-length-relation",
+      "title": "几何约束 · 线弧等长、比例与差值",
+      "category": "algorithms",
+      "kind": "web_lab",
+      "source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/cases/geometric/dimensions.rs"
+      },
+      "source_present": true,
+      "entry_selector": "constraint-curve-length-relation",
+      "modules": [
+        "rcmg-cad"
+      ],
+      "support_modules": [
+        "rcmg-core",
+        "rcmg-constraints",
+        "rcmg-optim",
+        "rcmg-linalg",
+        "rcmg-curve"
+      ],
+      "visual_url": "labs.html#showcase-constraint-curve-length-relation",
+      "checks": {
+        "rust_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-040-20261215/r34-v4slint.log"
+            }
+          ],
+          "scope": "Rust 示例库与全部测试按锁文件执行严格 Clippy。"
+        },
+        "rust_native": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-040-20261215/r34-v4geo2.log"
+            }
+          ],
+          "scope": "用独立解析值验证两角镜像、线段端点坐标与弧长比例，剩余自由度为零。MCP 按目录执行原生预设。"
+        },
+        "wasm_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-040-20261215/r34-v4wasm2.log"
+            }
+          ],
+          "scope": "按相同源码构建示例 wasm32-unknown-unknown release。"
+        },
+        "wasm_run": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-040-20261215/r34-v4pairs.log"
+            }
+          ],
+          "scope": "两类关系各两个预设及固定种子随机输入，原生与 WASM 同输入对照。"
+        },
+        "visual_interaction": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-040-20261215/r34-v4browser.log"
+            }
+          ],
+          "scope": "Chrome 1440 px 和 390 px 下修改角度、镜像、半径、比例和负偏移，检查原生线绘制、收敛及自由度。"
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "0.4 关联尺寸，独立验收。"
+        }
+      },
+      "description": "固定四分之一圆弧，按弧长驱动直段长度。可设置等长、比例或带符号差值。",
+      "units": "长度与差值 m，角度 rad，比例无量纲。",
+      "web_adaptation": "原算法在WASM计算；Three.js只消费显示回执。",
+      "capability_ids": [
+        "ConstraintModeling"
+      ],
+      "runtime": {
+        "kind": "showcase",
+        "case_id": "constraint-curve-length-relation",
+        "presets": {
+          "equal": {
+            "radius_m": 1.0,
+            "ratio": 1.0,
+            "offset_m": 0.0,
+            "iterations": 200,
+            "method": "auto"
+          },
+          "scaled": {
+            "radius_m": 0.7,
+            "ratio": 1.4,
+            "offset_m": -0.1,
+            "iterations": 200,
+            "method": "auto"
+          }
+        },
+        "parameters": {
+          "radius_m": {
+            "type": "number",
+            "minimum": 0.5,
+            "maximum": 1.5
+          },
+          "ratio": {
+            "type": "number",
+            "minimum": 0.5,
+            "maximum": 2
+          },
+          "offset_m": {
+            "type": "number",
+            "minimum": -0.25,
+            "maximum": 0.5
+          }
+        }
+      },
+      "rust_command": "cargo run --manifest-path examples/showcase/Cargo.toml --bin rcmg-showcase-cli -- constraint-curve-length-relation '<JSON>'",
+      "title_en": "Geometric constraint: CurveLengthRelation",
+      "binding_source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/runtime.rs"
+      },
+      "kernel_sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-cad/src/constraints/solver/engine.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-cad/src/constraints/types/constraint.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-cad/src/constraints/solver/curve_residual.rs"
+        }
+      ],
+      "rustdoc_paths": [
+        "domain/cad/constraints/struct.ConstraintSolver.html",
+        "domain/cad/constraints/enum.Constraint.html"
+      ],
+      "structure_ids": [],
+      "constraint_variants": [
+        "CurveLengthRelation"
+      ],
+      "scenario_group": "constraint-points",
+      "navigation_group": "constraints",
+      "input_scenarios": [
+        {
+          "id": "equal",
+          "preset": "equal"
+        },
+        {
+          "id": "scaled",
+          "preset": "scaled"
+        }
+      ]
     },
     {
       "id": "showcase-constraint-distance-relation-points",

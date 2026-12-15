@@ -57,8 +57,8 @@ async function verify(name,path,width,wasmHash) {
     await page.waitForFunction(()=>document.documentElement.dataset.state);
     assert.equal(await page.locator('html').getAttribute('data-state'),'passed',await page.locator('#status').innerText());
     const initial=await result(); entry.steps.push(initial); assert.equal(initial.api_count,7); assert.equal(initial.value,7);
-    if(['0.2','0.3'].includes(report.installed.provenance.api_profile)) {
-      if(report.installed.provenance.api_profile==='0.3') assert.equal(initial.release2.sketch.edits,5);
+    if(['0.2','0.3','0.4'].includes(report.installed.provenance.api_profile)) {
+      if(['0.3','0.4'].includes(report.installed.provenance.api_profile)) assert.equal(initial.release2.sketch.edits,5);
       assert.equal(initial.release2.material_union,7);assert.equal(initial.release2.offset,96);
       assert.equal(initial.release2.stroke,24);assert.equal(initial.release2.clipped_cell,7.5);
       assert.equal(initial.release2.original_bigint,'18446744073709551615');

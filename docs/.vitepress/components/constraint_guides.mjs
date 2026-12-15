@@ -21,6 +21,8 @@ export const constraintObservations = {
   EqualLength:'比较两段长度同时满足相等，而非要求方向相同。 / Equal lengths do not constrain the two directions.',
   EqualRadius:'两圆半径变得一致，圆心仍可不同。 / Equal radii do not imply concentric circles.',
   ArcSagittaPoints:'固定两弦端，拖动弓高。弓高等于半弦长时得到半圆，再增大就进入优弧。 / Drive sagitta across a semicircle.',
+  EqualAnglePoints:'左侧固定夹角驱动右侧射线。在镜像模式下，相反的旋转方向具有相同的扫角。 / Compare two directed angles.',
+  CurveLengthRelation:'下方水平线段的中点固定，两端对称移动。线段长度等于四分之一圆弧的弧长乘比例再加差值。等长时比较弧长和弦长。 / Compare segment and arc lengths.',
   DistanceRelationPoints:'上方线长等于下方线长乘以比例再加长度差。将比例设为 1 可直接控制长短差。 / Set AB = ratio × CD + offset.',
   EqualDistance:'比较两组点距，要求二者相等，并非直接锁定某个绝对尺寸。 / Match two distances rather than one fixed length.',
   Radius:'圆的半径恢复到目标；直径是它的两倍。 / Inspect the target radius, not the diameter.',
