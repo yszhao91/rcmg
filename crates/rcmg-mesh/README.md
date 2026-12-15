@@ -4,6 +4,12 @@
 
 [设计职责导航](https://github.com/yszhao91/rcmg/blob/HEAD/docs/modules/L3-geometry/rcmg-mesh.md) · [源码入口](src/lib.rs) · [RCMG 安装与平台说明](https://yszhao91.github.io/rcmg/guide.html)
 
+## 同格网挖填测量
+
+[EarthworkGrid](src/measurement/earthwork.rs) 借用两张同配准、同拓扑的局部正交高度面。规则格网传采样数和实际 XZ 跨距，不等距格网传严格递增的 X、Z 米制坐标。高度按行存放，X 变化最快。两面共用高度倍率和从 (x+1,z) 至 (x,z+1) 的对角线。每片按零高差线分别积分，输出原地挖方、填方 m³。选区外不扫描，支持预算及按格取消。源地形精度、配准、不同三角网的叠合和地下空洞须由输入方另行处理。
+
+[独立示例](../../examples/showcase/src/cases/earthwork.rs) 与 MCP 案例 `terrain-earthwork` 共用实现。先用 `rcmg_describe` 取参数，再用 `rcmg_run` 选择 `benched-hillside`。该预设为 100 m 等截面直线段，解析挖方 5,250 m³、填方 3,600 m³。工具限制每轴 2 至 256 点，合计至多 4,096 点。示例 JSON 另受 64 KiB 限制。
+
 ## 最小调用
 
 ```rust

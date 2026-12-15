@@ -8,7 +8,7 @@ use super::{
 use core::convert::Infallible;
 use rcmg_core::{FloatScalar, Mat3, XYZ};
 
-fn unwrap_infallible<T>(result: Result<T, Failure<Infallible>>) -> Result<T, Error> {
+pub(super) fn unwrap_infallible<T>(result: Result<T, Failure<Infallible>>) -> Result<T, Error> {
     result.map_err(|e| match e {
         Failure::Measure(e) => e,
         Failure::Work(e) => match e {},

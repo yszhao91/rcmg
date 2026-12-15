@@ -2,7 +2,9 @@
 import {curveFacts} from './curve_guides.mjs';
 import {robotFacts} from './robot_guide.mjs';
 import {normalFacts} from './normal_guide.mjs';
-const names = { normalized_residual:'归一残差 / Residual', residual:'残差 / Residual', error:'误差 / Error', iterations:'迭代次数 / Iterations',
+const names = {
+  cut_m3:'挖方 m³ / Cut',fill_m3:'填方 m³ / Fill',net_cut_m3:'净挖 m³ / Net cut',cells:'格元数 / Cells',
+  normalized_residual:'归一残差 / Residual', residual:'残差 / Residual', error:'误差 / Error', iterations:'迭代次数 / Iterations',
   dof_status:'自由度状态 / DOF', termination:'终止原因 / Termination', region_count:'求解区域 / Regions',
   volume:'体积 / Volume', volume_m3:'体积 m³ / Volume', faces:'面 / Faces', solids:'实体 / Solids', shells:'壳 / Shells',
   vertices:'顶点 / Vertices', edges:'边 / Edges', area_m2:'面积 m² / Area', converged:'收敛 / Converged' };

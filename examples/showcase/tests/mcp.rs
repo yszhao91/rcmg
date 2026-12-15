@@ -77,6 +77,28 @@ impl Client {
 }
 
 #[test]
+fn cut_fill_terrain_through_stdio() {
+    let mut c = Client::new();
+    let hits = c.call("rcmg_search", json!({"query":"挖填"}));
+    assert!(
+        hits["items"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .any(|v| v["id"] == "terrain-earthwork")
+    );
+    let error = c.request("tools/call",json!({"name":"rcmg_run","arguments":{"id":"terrain-earthwork","parameters":{"z_m":[0.,0.]}}}));
+    assert_eq!(error["result"]["isError"], true);
+    let bench = c.call(
+        "rcmg_run",
+        json!({"id":"terrain-earthwork","preset":"benched-hillside"}),
+    );
+    assert_eq!(bench["summary"]["cut_m3"].as_f64(), Some(5250.));
+    assert_eq!(bench["summary"]["fill_m3"].as_f64(), Some(3600.));
+    c.finish();
+}
+
+#[test]
 fn discover_edit_and_recover() {
     let mut c = Client::new();
     let page = c.call("rcmg_search", json!({"query":"双洞"}));

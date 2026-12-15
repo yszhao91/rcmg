@@ -18,6 +18,7 @@ mod curve_edit;
 mod curve_plane;
 mod direct_owners;
 mod domains;
+mod earthwork;
 mod exact_boolean;
 mod flange_slot;
 pub use flange_slot::SlotSketch;

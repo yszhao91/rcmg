@@ -57,6 +57,8 @@ pub const IMPLEMENTATION_SURFACE_BOUNDARIES: &[ImplementationSurfaceBoundary] = 
     owned("PackedRTree", "rcmg-spatial"),
     owned("RStarTree", "rcmg-spatial"),
     owned("UniformGridIndex", "rcmg-spatial"),
+    owned("EarthworkGrid", "rcmg-mesh"),
+    owned("HeightfieldEarthwork", "rcmg-mesh"),
     owned("SweepAndPruneIndex", "rcmg-spatial"),
     owned("SweptBvhIndex", "rcmg-spatial"),
     owned("TemporalIntervalIndex", "rcmg-spatial"),

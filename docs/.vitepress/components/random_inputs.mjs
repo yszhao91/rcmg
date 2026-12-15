@@ -14,6 +14,10 @@ export async function randomInput(id, seed, template, preserveScenario=false) {
   const integer = (low, high) => Math.floor(real(low, high + 1));
   const vector = (count, low, high) => Array.from({ length: count }, () => Math.round(real(low, high) * 1000) / 1000);
   const value = structuredClone(template), xyz = () => vector(3, -5, 5);
+  if(id==='terrain-earthwork'){
+    const stretch=real(.5,2), raise=real(-2,2);
+    return {...value,z_m:value.z_m.map(z=>z*stretch),design_m:value.design_m.map(y=>y+raise)};
+  }
   if(['planar-offset-api','planar-stroke-api'].includes(id)){
     const factor=real(.8,1.25);
     for(const key of ['width_m','height_m','neck_width_m','hole_width_m','gap_m','half_width_m'])if(key in value)value[key]*=factor;

@@ -7,11 +7,13 @@
 //! `integrate_triangle_boundary` 只验证数值、索引和预算。物理解释要求调用方
 //! 已证明闭合、相容绕序、无自交和空腔方向；不提供拓扑或嵌入证书。
 //! CAD 负责原作者认证，Topo 负责派生壳的关联和定向。
+mod earthwork;
 mod integration;
 mod moments;
 mod types;
 mod validation;
 
+pub use earthwork::{EarthworkGrid, HeightfieldEarthwork};
 pub use integration::{
     integrate_triangle_boundary, integrate_triangle_boundary_with_work, measure_triangle_surface,
     measure_triangle_surface_with_work,

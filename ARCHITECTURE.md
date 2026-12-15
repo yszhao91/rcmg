@@ -98,6 +98,7 @@ RCMG 采用“实现唯一归属、稳定门面访问、领域只做适配、边
 - 通用图存储与通用连通性内核归 `rcmg-core`；约束二部投影、DM 分解、DOF 和冲突解释归 `rcmg-constraints`。
   后者复用通用图能力，只增加约束语义。归属规则不证明旧实现已经全部完成归并。
 - CAD 特征、B-Rep 文档、装配和制造语义只属于 `rcmg-cad`。
+- 地形复用原有分层。参考体与局部框架的几何运算归 Geometry，层次索引和层次选择归 Spatial，三角网之间的同格网挖填积分归 Mesh 的 `measurement`，组合计算在 Algorithm 层。CAD 提供设计几何，BIM 记录工程语义，由消费者分别调用。设备、资源和文件调度属于宿主。这里的分工不表示星球地形计算已实现。
 
 ### 按“表示”和“操作”分别分类 / Representations and operations
 
