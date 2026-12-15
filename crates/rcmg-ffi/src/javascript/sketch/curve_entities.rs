@@ -6,7 +6,7 @@ use super::{
 use rcmg_curve::ParametricCurve as Curve;
 #[wasm_bindgen]
 impl ConstraintSketch {
-    /// 有限线段，端点 xyz（m），参数 [0,1]。
+    /// 有限线段，端点 xyz（m），参数 `[0,1]`。
     #[wasm_bindgen(js_name=addCurveLine)]
     pub fn add_curve_line(
         &mut self,
@@ -40,7 +40,7 @@ impl ConstraintSketch {
             fixed,
         )
     }
-    /// 有向弧。端点和圆心 xyz（m），参数 [0,1]。建弧时检查端点及平面。
+    /// 有向弧。端点和圆心 xyz（m），参数 `[0,1]`。建弧时检查端点及平面。
     #[wasm_bindgen(js_name=addCircularArc)]
     pub fn add_circular_arc(
         &mut self,
@@ -79,7 +79,7 @@ impl ConstraintSketch {
             fixed,
         )
     }
-    /// 椭圆弧。中心和半轴向量用 m，起止角 rad，参数 [0,1]。
+    /// 椭圆弧。中心和半轴向量用 m，起止角 rad，参数 `[0,1]`。
     #[wasm_bindgen(js_name=addEllipticArc)]
     pub fn add_elliptic_arc(
         &mut self,
@@ -105,7 +105,7 @@ impl ConstraintSketch {
             fixed,
         )
     }
-    /// 抛物线。顶点、二次和一次方向向量用 m，原生域 [min,max]。
+    /// 抛物线。顶点、二次和一次方向向量用 m，原生域 `[min,max]`。
     #[wasm_bindgen(js_name=addParabola)]
     pub fn add_parabola(
         &mut self,

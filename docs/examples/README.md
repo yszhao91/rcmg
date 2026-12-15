@@ -26,7 +26,7 @@
 | Rust 运行 | 193 | 7 | 0 | 0 | 11 |
 | WASM 编译 | 190 | 17 | 0 | 0 | 4 |
 | WASM 实际运行 | 190 | 17 | 0 | 0 | 4 |
-| 可视化交互 | 189 | 18 | 0 | 0 | 4 |
+| 可视化交互 | 190 | 17 | 0 | 0 | 4 |
 | 线上 | 149 | 60 | 0 | 0 | 2 |
 
 ## 共享构建与验收边界
@@ -121,7 +121,7 @@
 | `showcase-polyline-stationing` · 三维折线站位、截段与等弧长采样 | `web_lab` | rcmg-curve | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
 | `showcase-graph-path` · 图搜索与路径代价 | `web_lab` | rcmg-core | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
 | `showcase-loop-subdivision` · 网格Loop细分 | `web_lab` | rcmg-mesh | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
-| `showcase-terrain-earthwork` · 地形挖填方与分级边坡 | `web_lab` | rcmg-mesh | 通过 / 通过 / 通过 / 通过 / 未验 / 未验 |
+| `showcase-terrain-earthwork` · 地形挖填方与分级边坡 | `web_lab` | rcmg-mesh | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
 | `showcase-nurbs-surface` · 参数曲面与控制网 | `web_lab` | rcmg-surface | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
 | `showcase-simd-lanes` · SIMD数据与逐Lane计算 | `web_lab` | rcmg-simd | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
 | `showcase-pointcloud-normal` · 点云PCA法线 | `web_lab` | rcmg-algo | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
