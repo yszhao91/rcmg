@@ -68,6 +68,28 @@ export function resultFacts(summary) {
       {label:'原生参数 / Parameter',value:precise(arc.parameter)},{label:'距离 m / Distance',value:precise(arc.distance_m)},
       {label:'剩余自由度 / DOF',value:summary.parameter_dof.remaining}];
   }
+  if(summary.demo?.startsWith('civil-'))return [
+    ...(summary.demo==='civil-portal'?[
+      {label:'洞孔数 / Bores',value:summary.bore_centers_m.length},
+      ...(summary.compound?[
+        {label:'肩弧半径 m / Shoulder',value:precise(summary.compound.shoulder_radius_m)},
+        {label:'顶弧半径 m / Crown',value:precise(summary.compound.crown_radius_m)},
+        {label:'拱顶退距 m / Setback',value:precise(summary.compound.toe_m-summary.compound.crown_z_m)}
+      ]:[{label:'内拱半径 m / Radius',value:precise(summary.radius_m)}]),
+      {label:'拱顶净高 m / Clearance',value:precise(summary.clear_height_m)},
+      {label:'开口面积 m² / Opening',value:precise(summary.opening_m2)}]:summary.demo==='civil-railway'?[
+        {label:'墩顶标高 m',value:precise(summary.height_m)},
+        {label:'正面弧半径 m',value:precise(summary.front_radius_m)},
+        {label:'侧面弧半径 m',value:precise(summary.side_radius_m)},
+        {label:'垫石外角至帽缘 m',value:precise(summary.pad_edge_clearance_m)}]:[
+      {label:'盖梁宽度 m / Cap width',value:precise(summary.cap_width_m)},
+      {label:'盖梁顶标高 m / Cap top',value:precise(summary.cap_top_m)},
+      ...(summary.arch?[{label:'主拱矢高 m / Rise',value:precise(summary.arch.rise_m)},{label:'拱肋半径 m / Radius',value:precise(summary.arch.radius_m)}]:[]),
+      ...(summary.span_count?[{label:'支点数 / Supports',value:summary.support_count},
+        {label:'总跨长 m / Span length',value:precise(summary.length_m)}]:[])]),
+    {label:'截面剩余自由度 / DOF',value:summary.section.remaining_dof},
+    {label:'构件数 / Parts',value:summary.components},
+    {label:'构件总体积 m³ / Volume',value:precise(summary.volume_m3)}];
   if(summary.demo==='boolean-flange')return [
     ...(summary.slot?[{label:'槽总长 m / Overall length',value:precise(summary.slot.length_m)},
       {label:'槽草图剩余自由度 / DOF',value:summary.slot.remaining_dof},

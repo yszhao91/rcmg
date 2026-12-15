@@ -53,20 +53,50 @@ pub fn frame(source: &DirectBodySource, title: &str, operation: Value) -> Result
 }
 /// 仅提取原拓扑的派生显示数据；精确布尔例子不伪造直接作者身份。
 pub fn brep_scene(topology: &rcmg_topo::BRepTopology) -> Result<Scene, String> {
-    snapshot(topology, false)
+    snapshot(topology, false, TessellationOptions::default())
 }
 /// 布尔消费者显示外形棱线，同时保留全部原始拓扑边供诊断；显式作者分割仍用brep_scene。
 pub fn brep_feature_scene(topology: &rcmg_topo::BRepTopology) -> Result<Scene, String> {
-    snapshot(topology, true)
+    snapshot(topology, true, TessellationOptions::default())
+}
+/// 约 400 像素高的工程装配预览，曲面显示弦高目标为墩高的 1/1000。
+/// 保留三维精确实体、工程量积分和边界线的原始精度。
+pub fn pier_scene(topology: &rcmg_topo::BRepTopology, h: f32) -> Result<Scene, String> {
+    let mut scene = snapshot(
+        topology,
+        true,
+        TessellationOptions {
+            chord_tolerance: h / 1000.,
+            ..Default::default()
+        },
+    )?;
+    // 此入口只消费 RoundLoft 的圆端墩身。两封盖的边都是棱线，六个相切
+    // 侧片的公共母线只用于检查放样。用原始环区分，不按采样位置猜测。
+    let mut rim = vec![false; topology.edges.len()];
+    for face in &topology.faces {
+        if matches!(face.surface, rcmg_topo::SurfaceGeometry::Plane(_)) {
+            for edge in &topology.loops[face.outer_loop.0].edges {
+                rim[edge.edge_id.0] = true;
+            }
+        }
+    }
+    if rim.len() == 18 && rim.iter().filter(|&&v| v).count() == 12 {
+        for (line, edge) in scene.lines.iter_mut().zip(rim) {
+            line.tangent_join = !edge;
+        }
+    }
+    Ok(scene)
 }
 fn snapshot(
     topology: &rcmg_topo::BRepTopology,
     classify_partitions: bool,
+    surface_options: TessellationOptions,
 ) -> Result<Scene, String> {
     let options = TessellationOptions::default();
     let partitions = classify_partitions.then(|| topology.planar_partition_edges());
     let seams = classify_partitions.then(|| topology.periodic_seam_edges());
-    let mesh = tessellate_brep(topology, options).map_err(|e| format!("BRep display: {e:?}"))?;
+    let mesh =
+        tessellate_brep(topology, surface_options).map_err(|e| format!("BRep display: {e:?}"))?;
     let triangles = mesh
         .triangles
         .iter()

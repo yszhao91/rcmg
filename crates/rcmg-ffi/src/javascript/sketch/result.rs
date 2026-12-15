@@ -47,7 +47,7 @@ impl SketchSolveResult {
             })
             .collect()
     }
-    /// 参与的稳定点索引和区域索引二元组。
+    /// 参与的稳定实体索引和区域索引二元组。
     #[wasm_bindgen(js_name=pointRegions)]
     pub fn point_regions(&self) -> Vec<u32> {
         self.0

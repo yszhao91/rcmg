@@ -54,25 +54,24 @@ fn main() -> Result<(), Box<dyn Error>> {
         .transpose()?
         .unwrap_or(5);
     let diagnostic = args.next();
+    let tails = matches!(diagnostic.as_deref(), Some("--tails" | "--build-tails"));
     if !["grid", "clustered", "near-line", "rotated-line", "circle"]
         .contains(&family.strip_suffix("-shuffled").unwrap_or(&family))
         || !(3..=100000).contains(&n)
-        || !(1..=if diagnostic.as_deref() == Some("--tails") {
-            201
-        } else {
-            9
+        || !(1..=if tails { 201 } else { 9 }).contains(&repeats)
+        || diagnostic.as_deref().is_some_and(|s| {
+            !["--diagnose-updates", "--owner", "--tails", "--build-tails"].contains(&s)
         })
-            .contains(&repeats)
-        || diagnostic
-            .as_deref()
-            .is_some_and(|s| !["--diagnose-updates", "--owner", "--tails"].contains(&s))
         || args.next().is_some()
     {
-        return Err("Use grid|clustered|near-line|rotated-line|circle[-shuffled] <3..100000 points> <1..9 repeats; tails1..201> [--diagnose-updates|--owner|--tails]".into());
+        return Err("Use grid|clustered|near-line|rotated-line|circle[-shuffled] <3..100000 points> <1..9 repeats; tails1..201> [--diagnose-updates|--owner|--tails|--build-tails]".into());
     }
     contracts()?;
     dual_contract()?;
     let nodes = input(&family, n);
+    if diagnostic.as_deref() == Some("--build-tails") {
+        return tails::build_only(&nodes, &family, repeats);
+    }
     if diagnostic.as_deref() == Some("--tails") {
         return tails::measure(&nodes, &family, repeats);
     }

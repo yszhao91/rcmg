@@ -131,7 +131,7 @@ pub fn run(v: &Value) -> Result<Output, String> {
     ];
     let mut summary = json!({"demo":"boolean-flange","operation":v["operation"],"teeth":teeth,"holes":holes,"tool_solids":tools.solids.len(),"final":receipt});
     if let Some((mut slot, edges)) = slot {
-        slot["face_references"] = super::flange_slot::references(&edges, &result)?;
+        slot["face_references"] = super::flange_slot::references(&blank, &tools, &edges, &result)?;
         summary["slot"] = slot;
     }
     Ok(Output {

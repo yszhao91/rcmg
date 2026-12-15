@@ -10,6 +10,11 @@ use rcmg_core::XYZ;
 /// normal/branch/clockwise/closed无量纲；major/minor/axis/lateral是m向量，
 /// 不是世界控制点。数学合法性先调用is_valid；热路径不重复检查。
 /// 本类型不承诺序列化ABI，宿主存档仍由各自作者边界负责。
+#[cfg_attr(
+    feature = "serde",
+    derive(serde::Serialize, serde::Deserialize),
+    serde(deny_unknown_fields)
+)]
 #[derive(Debug, Clone, PartialEq)]
 pub enum ParametricCurve<T = f32> {
     /// 直线闭段，原生参数`[0,1]`。

@@ -4,6 +4,7 @@
 
 mod constraint;
 mod curve_solver;
+mod declaration;
 mod entity;
 mod metadata;
 mod policy;

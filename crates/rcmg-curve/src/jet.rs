@@ -19,3 +19,37 @@ pub struct CurveJet<T = f32> {
     /// 关于同一原生参数的二阶导数。
     pub second: XYZ<T>,
 }
+
+impl<T: rcmg_traits::DifferentiableScalar> CurveJet<T> {
+    /// 正则点的单位切向及曲率向量（1/m）。反向仅翻转切向。
+    /// 先按一阶导数最大分量缩放，避免速度的四次方溢出。奇点不猜测切向。
+    pub fn differential_frame(&self) -> Option<(XYZ<T>, XYZ<T>)> {
+        use core::ops::Mul;
+        let v = &self.first;
+        let scale =
+            v.x.value()
+                .abs()
+                .max(v.y.value().abs())
+                .max(v.z.value().abs());
+        if !scale.is_finite() || scale == 0.0 {
+            return None;
+        }
+        let inv = T::constant(1.0 / scale);
+        let scaled = v.clone().mul(inv.clone());
+        let norm = scaled.clone().length_squared().sqrt();
+        let unit = scaled.mul(T::constant(1.0) / norm.clone());
+        let accel = self
+            .second
+            .clone()
+            .mul(inv.clone())
+            .mul(inv)
+            .mul(T::constant(1.0) / (norm.clone() * norm));
+        let k = unit.clone().cross(accel).cross(unit.clone());
+        if [&unit, &k].iter().any(|v| {
+            !v.x.value().is_finite() || !v.y.value().is_finite() || !v.z.value().is_finite()
+        }) {
+            return None;
+        }
+        Some((unit, k))
+    }
+}

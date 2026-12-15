@@ -25,6 +25,8 @@ jobs:
           python tools/examples_catalog.py check --layout standalone
           python tools/test_examples_runtime.py
           node --test examples/showcase/case-selection.test.mjs
+      - name: Validate native MCP discovery, execution and engineering models
+        run: cargo test --manifest-path examples/showcase/Cargo.toml --test mcp --test civil
       - name: Resolve each independent workspace once
         run: |
           cargo generate-lockfile

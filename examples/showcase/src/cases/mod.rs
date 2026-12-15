@@ -8,6 +8,7 @@ mod boolean_details;
 mod boolean_flange;
 mod boolean_housing;
 mod boolean_precision;
+mod civil;
 mod constraints;
 mod cubic_offset;
 mod curve_coincidence;

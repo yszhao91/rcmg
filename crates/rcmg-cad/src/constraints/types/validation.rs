@@ -19,7 +19,24 @@ impl Constraint {
         };
         let arc = |id| matches!(entity(id), Some(GeometricEntity::Arc { .. }));
         let curve = |id| matches!(entity(id), Some(GeometricEntity::Curve(_)));
-        let parameter = |id| matches!(entity(id), Some(GeometricEntity::Parameter(_)));
+        // 子域可固定某个解分支。周期回绕只对完整的周期曲线域成立。
+        let parameter = |id, at| {
+            let (Some(GeometricEntity::Curve(c)), Some(GeometricEntity::Parameter(p))) =
+                (entity(id), entity(at))
+            else {
+                return false;
+            };
+            let Some(native) = super::CurveParameter::for_curve(c, p.value) else {
+                return false;
+            };
+            p.minimum >= native.minimum
+                && p.maximum <= native.maximum
+                && p.minimum < p.maximum
+                && (!p.periodic
+                    || (native.periodic
+                        && p.minimum == native.minimum
+                        && p.maximum == native.maximum))
+        };
         let valid = match self {
             Self::Distance {
                 entity_a,
@@ -215,13 +232,33 @@ impl Constraint {
                 rim_b,
                 ..
             } => all_points([*center_a, *rim_a, *center_b, *rim_b], &exact_point),
-            Self::DistanceRelationPoints { entity_a, entity_b, entity_c, entity_d, ratio, offset_m } =>
+            Self::DistanceRelationPoints {
+                entity_a,
+                entity_b,
+                entity_c,
+                entity_d,
+                ratio,
+                offset_m,
+            } => {
                 all_points([*entity_a, *entity_b, *entity_c, *entity_d], &exact_point)
-                    && positive(*ratio) && finite(*offset_m),
-            Self::ArcSagittaPoints {center, start, end, sagitta_m, branch, plane_normal} =>
+                    && positive(*ratio)
+                    && finite(*offset_m)
+            }
+            Self::ArcSagittaPoints {
+                center,
+                start,
+                end,
+                sagitta_m,
+                branch,
+                plane_normal,
+            } => {
                 all_points([*center, *start, *end], &exact_point)
-                    && center != start && start != end && center != end
-                    && positive(*sagitta_m) && valid_angle_branch(*branch, *plane_normal),
+                    && center != start
+                    && start != end
+                    && center != end
+                    && positive(*sagitta_m)
+                    && valid_angle_branch(*branch, *plane_normal)
+            }
             Self::ArcLengthPoints {
                 center,
                 start,
@@ -249,7 +286,7 @@ impl Constraint {
                 point: value,
                 curve: target,
                 parameter: at,
-            } => exact_point(*value) && curve(*target) && parameter(*at),
+            } => exact_point(*value) && parameter(*target, *at),
             Self::PointCurveDistance {
                 point: value,
                 curve: target,
@@ -257,8 +294,7 @@ impl Constraint {
                 distance,
             } => {
                 exact_point(*value)
-                    && curve(*target)
-                    && parameter(*at)
+                    && parameter(*target, *at)
                     && finite(*distance)
                     && *distance >= 0.0
             }
@@ -281,12 +317,7 @@ impl Constraint {
                 curve_b,
                 parameter_b,
                 ..
-            } => {
-                curve(*curve_a)
-                    && parameter(*parameter_a)
-                    && curve(*curve_b)
-                    && parameter(*parameter_b)
-            }
+            } => parameter(*curve_a, *parameter_a) && parameter(*curve_b, *parameter_b),
             Self::CurveLength {
                 curve: value,
                 length,

@@ -39,9 +39,13 @@
 extern crate alloc;
 
 pub mod measurement;
+#[cfg(feature = "std")]
+mod request;
 pub mod sketch;
 pub mod solver;
 pub mod types;
+#[cfg(feature = "std")]
+pub use request::{ConstraintSolution, ConstraintSystem};
 
 pub use sketch::{Sketch, SketchEntity, SketchError, SketchPlane};
 pub use solver::{

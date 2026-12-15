@@ -9,6 +9,7 @@ import sources from '../generated/example_sources.json';
 import { labGuide } from './lab_guides.mjs';
 import {recallInput,rememberInput} from './lab_memory.mjs';
 import {slotHistory} from './slot_history.mjs';
+import CivilSection from './CivilSection.vue';
 import SlotSketch from './SlotSketch.vue';
 import LabParameters from './LabParameters.vue';
 import ChangeFeedback from './ChangeFeedback.vue';
@@ -123,7 +124,7 @@ async function run(step=0) {
     if(!visual.value||JSON.stringify(visual.value.input)!==snapshot)previous.value=visual.value;
     const presented=props.experiment.present?props.experiment.present(api,value,result):result;
     // 两个尺寸例子的方向与长度可跨越初始显示范围，成功返回后按完整几何重新取景。
-    if(['constraint-arc-sagitta-points','constraint-distance-relation-points'].includes(props.experiment.entry?.runtime?.case_id))framing.value++;
+    if(props.experiment.entry?.runtime?.case_id?.startsWith('civil-')||['constraint-arc-sagitta-points','constraint-distance-relation-points'].includes(props.experiment.entry?.runtime?.case_id))framing.value++;
     visual.value = { input: value, output: presented,frameRevision:framing.value };
     if(slot.value){history.accept(snapshot,step);historyTick.value++;}
     output.value = serialized;
@@ -217,7 +218,8 @@ onBeforeUnmount(()=>{active=false;queued=false;cancelActive(false);clearTimeout(
       <div v-show="view === 'preview' || view === 'compare'" class="rcmg-preview">
         <MatrixReceipt :experiment="experiment" :value="visual" />
         <RasterReceipt :summary="visual?.output?.summary" />
-        <ScenarioPreview :experiment="experiment" :value="visual" /><p class="lab-reading" :title="guide.observe">{{guide.observe.split('。')[0]}}</p></div>
+        <ScenarioPreview :experiment="experiment" :value="visual" /><p class="lab-reading" :title="guide.observe">{{guide.observe.split('。')[0]}}</p>
+        <CivilSection v-if="visual?.output?.summary?.demo?.startsWith('civil-')" :value="visual" /></div>
       <div v-if="view === 'code' || view === 'compare'" class="rcmg-code-pane">
         <label class="rcmg-code-language">调用语言 / Language <select v-model="language" :disabled="!ready"><option value="ts">TypeScript</option><option value="js">JavaScript</option><option v-if="experiment.kind === 'showcase'" value="rust">Rust · 原计算源码</option></select></label>
         <SourceCode :code="code" :language="language" :label="language === 'rust' ? '原示例源码 / Original example source' : '完整调用 / Complete example'" />

@@ -15,3 +15,16 @@ function checkSketchSurface(): void {
   const cut:Float64Array=release2.splitCircularArc(arc,false,.5);
   if(cut.length!==24)throw new Error('arc split failed');
 }
+
+function checkCurveTypes(): void {
+  const model = new release2.ConstraintSketch();
+  const o=Float32Array.of(0,0,0), x=Float32Array.of(1,0,0);
+  const a:number=model.addCurveLine(o,x,true);
+  const b:number=model.addBezier(Float32Array.of(0,0,0,1,0,0),true);
+  const p=model.addParameter(a,0,true), q=model.addParameter(b,.1,false);
+  const id:number=model.curveContinuity(a,p,b,q,'G2','same');
+  const state:Float32Array=model.entityState(p),frame:Float32Array=model.curveFrame(b,model.parameterValue(q));
+  const ids:Uint32Array=model.pointIds();
+  if (id!==0 || state.length!==1 || frame.length!==9 || ids.length) throw new Error('curve contract');
+  model.free();
+}

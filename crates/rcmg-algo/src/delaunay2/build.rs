@@ -71,7 +71,10 @@ impl Delaunay2 {
                         a.0.total_cmp(&b.0).then_with(|| a.1.total_cmp(&b.1))
                     });
                 }
-                let mut backend = Backend::new();
+                // 平面三角网有至多 3n 条无向边、2n 个面，按实际唯一点数一次预留。
+                let n = sites.len();
+                let mut backend =
+                    Backend::with_capacity(n, n.saturating_mul(3), n.saturating_mul(2));
                 for site in sites {
                     work.add(1)?;
                     backend

@@ -8,7 +8,7 @@ pub(super) struct Input<'a> {
     pub solve_parameter: bool,
 }
 
-pub(super) fn parse(value: &Value) -> Result<Input<'_>, String> {
+pub(super) fn parse<'a>(value: &'a Value, kind: &str) -> Result<Input<'a>, String> {
     let fraction = value
         .get("fraction")
         .map(|_| number(value, "fraction", 0.0, 1.0))
@@ -29,7 +29,11 @@ pub(super) fn parse(value: &Value) -> Result<Input<'_>, String> {
             .get("curve")
             .map(|v| v.as_str().ok_or("curve must be a string"))
             .transpose()?
-            .unwrap_or("bezier"),
+            .unwrap_or(if kind == "PointCurveDistance" {
+                "line"
+            } else {
+                "bezier"
+            }),
         fraction,
         solve_parameter,
     })

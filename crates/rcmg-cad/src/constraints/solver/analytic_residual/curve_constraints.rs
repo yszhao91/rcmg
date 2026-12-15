@@ -1,5 +1,5 @@
 //! 参数曲线约束的可微残差。
-use core::ops::{Add, Mul, Sub};
+use core::ops::{Add, Sub};
 use rcmg_core::XYZ;
 
 use alloc::vec::Vec;
@@ -76,12 +76,30 @@ pub(super) fn one<S: DifferentiableScalar>(
         } => {
             let a = curve::sample(view, *curve_a, *parameter_a)?;
             let b = curve::sample(view, *curve_b, *parameter_b)?;
-            let mut values = a.point.sub(b.point).into_iter().collect::<Vec<_>>();
+            let mut values = a
+                .point
+                .clone()
+                .sub(b.point.clone())
+                .into_iter()
+                .collect::<Vec<_>>();
             if matches!(order, ContinuityOrder::G1 | ContinuityOrder::G2) {
                 values.extend(tangent(a.first.clone(), b.first.clone(), *alignment)?);
             }
             if *order == ContinuityOrder::G2 {
-                values.extend(curvature(a.first, a.second)?.sub(curvature(b.first, b.second)?));
+                values.extend(
+                    a.differential_frame()
+                        .ok_or(ConstraintError::InvalidConstraint(
+                            "第一条曲线在接点没有有效曲率",
+                        ))?
+                        .1
+                        .sub(
+                            b.differential_frame()
+                                .ok_or(ConstraintError::InvalidConstraint(
+                                    "第二条曲线在接点没有有效曲率",
+                                ))?
+                                .1,
+                        ),
+                );
             }
             values
         }
@@ -115,20 +133,6 @@ fn tangent<S: DifferentiableScalar>(
         TangentAlignment::Same => first.sub(second).into_iter().collect::<Vec<_>>(),
         TangentAlignment::Opposite => first.add(second).into_iter().collect::<Vec<_>>(),
     })
-}
-fn curvature<S: DifferentiableScalar>(
-    first: XYZ<S>,
-    second: XYZ<S>,
-) -> Result<XYZ<S>, ConstraintError> {
-    let speed = first.clone().length_squared();
-    if speed.value() <= 1.0e-12 {
-        return Err(ConstraintError::InvalidConstraint("曲线在约束参数处退化"));
-    }
-    Ok(first
-        .clone()
-        .cross(second)
-        .cross(first)
-        .mul(S::constant(1.0) / (speed.clone() * speed)))
 }
 fn unit<S: DifferentiableScalar>(value: XYZ<S>) -> Result<XYZ<S>, ConstraintError> {
     if value.clone().length_squared().sqrt().value() <= 1.0e-8 {

@@ -47,7 +47,7 @@ watch(() => props.value, render, { flush: 'post' });
       <span>{{value?.output?.scene?.dimension===2?'拖动平移 · 滚轮缩放':'拖动旋转 · 滚轮缩放'}}</span><span v-if="clipped" class="view-clipped">部分几何超出画面，可适配视角</span>
       <button type="button" :disabled="!value" @click="view?.reset()" aria-label="重置视角 / Reset view">适配画面</button>
       <button v-if="value?.output?.scene?.dimension===3&&value?.output?.scene?.triangles?.length" type="button" :aria-pressed="surfaceMode==='topology'" @click="surfaceMode=surfaceMode==='solid'?'topology':'solid';view?.surface(surfaceMode)">{{surfaceMode==='solid'?'查看拓扑线框':'显示实体表面'}}</button>
-      <details v-if="value?.output?.scene?.dimension!==2"><summary>视图方向</summary><button type="button" @click="view?.orient('iso')">立体</button><button type="button" @click="view?.orient('top')">俯视</button><button type="button" @click="view?.orient('front')">正视</button></details>
+      <details v-if="value?.output?.scene?.dimension!==2"><summary>视图方向</summary><button type="button" @click="view?.orient('iso')">立体</button><button type="button" @click="view?.orient('top')">俯视</button><button type="button" @click="view?.orient('front')">正视</button><button type="button" @click="view?.orient([1,0,0])">侧视</button></details>
       <details><summary>图形说明 / About this view</summary><small>Three.js 仅显示；中性色面用于辨认形体，彩色线表达本例数据；坐标归一不改写原结果。<br />Display only. Neutral surfaces and native line data; original coordinates and results remain unchanged.</small></details>
     </div>
   </div>

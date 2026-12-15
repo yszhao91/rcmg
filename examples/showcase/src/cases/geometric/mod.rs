@@ -3,10 +3,13 @@ mod arcs;
 pub(super) mod chord;
 mod circles;
 mod curve_options;
+mod curve_pair;
 mod curve_splines;
 mod curves;
 mod derivative_diagnostics;
 pub(super) mod dimensions;
+#[cfg(test)]
+mod distance_tests;
 mod draw;
 mod draw_curve_probe;
 mod fixture;

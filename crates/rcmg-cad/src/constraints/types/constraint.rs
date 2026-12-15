@@ -9,9 +9,7 @@ use super::{
 use rcmg_core::XYZ;
 use rcmg_curve::CurveControl;
 
-/// 尺寸、几何关系、曲线关系和定位约束的统一枚举。
-#[derive(Debug, Clone)]
-pub enum Constraint {
+super::declaration::declare_constraints! {
     Distance {
         entity_a: EntityId,
         entity_b: EntityId,
@@ -80,12 +78,8 @@ pub enum Constraint {
         circle_b: EntityId,
         mode: TangentMode,
     },
-    Horizontal {
-        line: EntityId,
-    },
-    Vertical {
-        line: EntityId,
-    },
+    Horizontal { line: EntityId },
+    Vertical { line: EntityId },
     HorizontalPoints {
         point_a: EntityId,
         point_b: EntityId,
@@ -135,9 +129,7 @@ pub enum Constraint {
         axis: ConstraintAxis,
         value: f32,
     },
-    Fixed {
-        entity: EntityId,
-    },
+    Fixed { entity: EntityId },
     PointOnLine {
         point: EntityId,
         line: EntityId,

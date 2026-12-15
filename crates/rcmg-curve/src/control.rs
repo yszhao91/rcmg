@@ -4,6 +4,11 @@
 ///
 /// `Major/Minor`表示轴端点，不是轴向量；`Control(index)`为从零开始的
 /// 原控制数组索引。某种表示没有对应元素或索引越界时，由原曲线接口返回None。
+#[cfg_attr(
+    feature = "serde",
+    derive(serde::Serialize, serde::Deserialize),
+    serde(deny_unknown_fields)
+)]
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum CurveControl {
     /// 有向曲线的起点。

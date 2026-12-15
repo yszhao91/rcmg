@@ -37,6 +37,20 @@ export function replaceField(input,path,value,experiment){
  node[path.at(-1)]=value;
  // 仅在手动切换大小弧时同步合法的互补扫角。直接提交 JSON 仍由原核拒绝非法组合。
  const id=experiment?.entry?.runtime?.case_id||experiment?.id;
+ if((id==='civil-viaduct'||id==='civil-pier')&&path.length===1&&path[0]==='pier_type'){
+  if(value==='hammerhead'){copy.shaft_flat_m??=1.6;copy.flare_m??=1.08;}
+  else {delete copy.shaft_flat_m;delete copy.flare_m;}
+ }
+ if(id==='civil-portal'&&path.length===1&&path[0]==='portal_type'){
+  if(['oblique','three_center'].includes(value))copy.shoulder_ratio??=.48;
+  else delete copy.shoulder_ratio;
+  if(value==='oblique')copy.cut_slope??=.62;
+  else delete copy.cut_slope;
+ }
+ if(id==='civil-viaduct'&&path[0]==='bridge_type'){
+  if(['through_arch','truss'].includes(value))copy.rise_ratio??=.24;
+  else delete copy.rise_ratio;
+ }
  if(id?.startsWith('constraint-arc-') && path.length===1 && path[0]==='branch'
    && ((value==='minor'&&copy.angle>Math.PI)||(value==='reflex'&&copy.angle<Math.PI))){
   copy.angle=Math.min(6.1,Math.max(.15,2*Math.PI-copy.angle));

@@ -3,6 +3,41 @@
 本页说明接入合同与复验方法；示例入口、完成度、待验项和实际运行证据统一维护在[示例目录](examples/catalog.json)，不从本页的命令推断已通过。
 
 
+## 大模型调用与 MCP 回归
+
+在 RCMG 源码根构建一次 `cargo build --manifest-path examples/showcase/Cargo.toml --bin rcmg-showcase-cli`。将构建所得可执行文件的绝对路径作为 MCP 客户端的 `command`，参数为 `["mcp"]`。默认独立构建的路径位于 `examples/showcase/target/debug`。如果定义了 `CARGO_TARGET_DIR`，使用该目录下的 `debug`。协议使用 [MCP 2025-06-18 stdio](https://modelcontextprotocol.io/specification/2025-06-18/basic/transports) 与 [tools](https://modelcontextprotocol.io/specification/2025-06-18/server/tools)。每行一条 JSON-RPC，先 initialize 和 notifications/initialized，再 tools/list 与 tools/call。工具只读，每次重新计算，不接受文件路径或脚本。
+
+| 工具 | 参数样例 | 如何使用返回值 |
+| --- | --- | --- |
+| `rcmg_search` | `{"query":"三心拱"}` | 用 id 定位案例。空关键词列出所有原生案例，每页 12 条，按 next_offset 继续 |
+| `rcmg_run` | `{"id":"civil-railway","parameters":{"height_m":7,"transition_m":3.1,"pile_stub_m":2.8}}` | 读两向半径、垫石外角边距、桩位和每个闭壳的体积 |
+| `rcmg_describe` | `{"id":"civil-portal"}` | 读取单位、预设、可选字段范围和 Rust 来源 |
+| `rcmg_run` | `{"id":"civil-portal","parameters":{"portal_type":"oblique","shoulder_ratio":0.48,"cut_slope":0.62}}` | 用 input 重放，读 summary.compound、parts 和 volume_m3 |
+| `rcmg_constraint_help` | `{}` | 查询 52 种原生约束的字段，取 example 直接传给求解工具 |
+| `rcmg_solve` | 使用下方任意组合输入 | 检查 converged、remaining_dof、redundant_equations 和 residual，按零起索引读取 entities |
+
+```json
+{
+  "entities": [
+    {"Point":{"x":4,"y":0,"z":0}},
+    {"Point":{"x":-4,"y":0,"z":0}},
+    {"Point":{"x":0,"y":-2,"z":0}}
+  ],
+  "fixed":[0,1],
+  "constraints":[
+    {"LockCoordinate":{"entity":2,"axis":"X","value":0}},
+    {"LockCoordinate":{"entity":2,"axis":"Z","value":0}},
+    {"ArcSagittaPoints":{"center":2,"start":0,"end":1,"sagitta_m":2,"branch":"Minor","plane_normal":{"x":0,"y":0,"z":1}}}
+  ]
+}
+```
+
+本例的弦长为 8 m，圆心纵坐标应为 −3 m。关系引用按实体数组从零编号。坐标、距离、半径用 m，角度用 rad，参数按原生域。自定义求解限 128 个实体、384 个标量、256 条约束，单曲线最多 128 个控制点，B 样条次数不超过 32。工具参数错误返回 isError，未收敛候选只用于诊断。传输限 128 KiB 一行，示例输入限 64 KiB，摘要限 256 KiB。需要显示网格时将返回的 id 和 input 传给原生 CLI。
+
+[铁路圆端形实体墩](./examples/showcase-civil-railway.html) 可以用 `rcmg_search` 查询“铁路”，以 `rcmg_describe` 获取 `civil-railway` 的输入域和三个预设。`rcmg_run` 支持仅覆盖部分字段。墩身下部横宽和纵厚分别为 `body_width_m`、`body_depth_m`，`transition_m` 是内凹过渡的垂直高度，`pad_spacing_m` 量两块垫石中心的横向距离，`pile_stub_m` 是单根桩的展示长度，均以 m 计。垫石外角与圆端帽缘之间的平面最短距离为 `pad_edge_clearance_m`，单位 m。`geometry.tangent_joins` 统计实体模式默认隐藏的相切分界线。原始路径保留，页面可打开“显示相切分界线”查看。用返回的 `input` 补入 `"family":"railway"` 即可反序列化为 Rust 的 `CivilDesign`。
+
+每个新增或修改的功能同时补齐 MCP 的发现、字段、合法域、单位、调用、诊断与重放测试。新增原生示例按目录自动进入工具，新增约束随原枚举生成字段表。独立 CI 执行 `cargo test --manifest-path examples/showcase/Cargo.toml --test mcp --test civil`，用真实进程逐预设验证搜索、描述和调用。未登记成原生示例的 Rust API、仅 Web 的入口和宿主写操作不计入此覆盖。
+
 ## 0.3 候选版的有向弧和约束草图
 
 `projectCircularArc`、`splitCircularArc` 和 `trimCircularArc` 读取 Float64Array 的 12 项。依次为圆心、起点、终点（m）、法向（无量纲）的 XYZ。方向由 clockwise 指定，原生参数为 [0,1]。投影结果依次为 t、XYZ、距离 m、位置码（0 起点、1 终点、2 内点、3 等距双端、4 圆轴）。裁剪保留两参数间的原方向，分割输出两个 12 项弧，方向沿用输入。非法弧或参数抛出异常。
@@ -25,9 +60,38 @@ try {
 } finally { s.free() }
 ```
 
-平面草图采用 f32，长度 m，角度 rad，比例无量纲。每图最多 128 点和 512 条约束（含非固定点的平面锁）。建立等半径关系后再添加弧尺寸。弦长使用 distance。lineCircleTangent 和 circleTangent 为支撑线与支撑圆关系。fork 独立保存当前分支，返回值也由调用方释放。完整求解失败不改点，编辑失败整批回滚。diagnostics 每行给出全局约束索引、区域、方程数及残差，pointRegions 返回点与区域索引对。局部报告只覆盖受影响区域。TypedArray 均为副本。
+草图求解采用 f32，长度 m，角度 rad，比例无量纲。每图最多 128 点、256 个实体、768 个原生标量和 512 条约束（含非固定点的平面锁）。建立等半径关系后再添加弧尺寸。弦长使用 distance。lineCircleTangent 和 circleTangent 为支撑线与支撑圆关系。fork 独立保存当前分支，返回值也由调用方释放。完整求解失败不改点，编辑失败整批回滚。diagnostics 每行给出全局约束索引、区域、方程数及残差，pointRegions 返回实体与区域索引对。局部报告只覆盖受影响区域。TypedArray 均为副本。
 
 完整接口由版本化的 `wasm-api.json` 和随包声明核对。用本地生成的 tgz 执行 `npm install --offline ./xort-rcmg-0.3.0-rc.1.tgz`。Node 使用上面的同步入口，浏览器和模块 Worker 分别初始化 `@xort/rcmg/web` 后再调用。
+
+### Release 4 开发分支的曲线配对
+
+以下扩展使用当前源码构建的绑定。原 0.3.0-rc.1 快照仍是上一次测试的版本。
+
+```js
+import { ConstraintSketch } from '@xort/rcmg/node'
+const s = new ConstraintSketch()
+const v = (...xyz) => Float32Array.of(...xyz)
+try {
+  const arc = s.addCircularArc(v(0,1,0), v(-1,1,0), v(0,0,0), v(0,0,1), false, true)
+  const spline = s.addBSpline(2, v(0,0,0, 1,0,0, 1,.5,0), v(2,2,2,5,5,5), v(1,.5,1), false, true)
+  const a = s.addParameter(arc, 1, true)
+  const b = s.addParameter(spline, 2.15, false)
+  s.curveContinuity(arc, a, spline, b, 'G2', 'same')
+  const result = s.solve()
+  try {
+    if (!result.converged) throw new Error(String(result.diagnostics()))
+    const u = s.parameterValue(b)
+    console.log(u, s.curveFrame(spline, u))
+  } finally { result.free() }
+} finally { s.free() }
+```
+
+- 上例 B 样条原生域是 [2,5]，求解后接点参数为 2。返回的三个 XYZ 分别表示位置 m、单位切向和曲率向量 1/m。法向和权重无量纲。奇点没有唯一的常规切向，查询会拒绝。
+- `addPoint` 保持原平面策略，`addPoint3` 接受空间坐标。`pointsM()` 仅返回各点的 XY，与 `pointIds()` 一一对应。混合图只能用方法返回的全局索引引用实体，查询原参数使用 `entityState(id)`。所有索引必须是当前图返回的非负整数。
+- 直接尺寸实体使用 `addLine/addCircle/addArc`。有限参数求值和连续性使用 `addCurveLine/addCurveCircle/addCircularArc/addEllipse/addEllipticArc/addParabola/addHyperbola/addRationalQuadratic/addBezier/addBSpline`。控制点按 XYZ 交错，每条样条最多 128 个。向量都用 Float32Array，平行距与两点对夹角的四个端点按 a0、a1、b0、b1 放在 Uint32Array。
+- `curveContinuity` 支持 G0、G1、G2，切向可选 same、opposite、any。G0 只约束位置。G2 对比曲率向量，反向不翻转曲率。两条固定曲线即使可以相切也可能无法达到 G2。检查收敛状态后再提交。
+- `curveControlPoint` 的选择器支持 start、end、center、rim、major、minor 和 control。仅 control 接受零以外的索引。权重和节点是固定元数据。
 
 ## 架构与能力选择
 

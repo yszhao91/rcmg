@@ -19,7 +19,7 @@ test('切换大小弧联动扫角并保留原输入，方向分支不改扫角',
  }
 });
 test('接头与距离控件只提供可求解的曲线组合',()=>{
- for(const [id,options] of [['constraint-curve-tangent',['bezier','arc-line','arc-arc']],['constraint-point-curve-distance',['line','arc','elliptic-arc']]]){
+ for(const [id,options] of [['constraint-curve-tangent',['bezier','arc-line','arc-arc']],['constraint-point-curve-distance',['line','circle','arc','ellipse','elliptic-arc','parabola','hyperbola','bezier','rational','bspline']]]){
   const exp=experiment(id);
   for(const input of Object.values(exp.presets)){
    const controls=parameterControls(exp,input);
@@ -43,4 +43,19 @@ test('弦长弓高与空间查询使用独立的米制输入',()=>{
  const keys=parameterControls(exp,input).map(c=>c.key);
  assert.deepEqual(keys.sort(),Object.keys(input).sort());
  for(const key of ['chord_m','sagitta_m','probe_x_m','probe_y_m'])assert.ok(keys.includes(key));
+});
+
+test('自由配对预设同时开放十种原生曲线，编辑不改动原预设',()=>{
+ const exp=experiment('constraint-curve-continuity');
+ const input=Object.values(exp.presets).find(v=>v.curve_a==='arc' && v.curve_b==='bspline');
+ const controls=parameterControls(exp,input);
+ const visible=controls.filter(c=>!c.advanced&&c.key!=='iterations').slice(0,6).map(c=>c.key);
+ for(const key of ['curve_a','curve_b','alignment','continuity'])assert.ok(visible.includes(key));
+ for(const key of ['curve_a','curve_b']){
+   const options=controls.find(c=>c.key===key).options;
+   assert.equal(new Set(options).size,10);
+   for(const curve of options)assert.equal(replaceField(input,[key],curve,exp)[key],curve);
+ }
+ assert.equal(input.curve_a,'arc');
+ assert.equal(input.curve_b,'bspline');
 });

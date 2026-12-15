@@ -102,17 +102,7 @@ pub fn build(
     let mut f = Fixture::new();
     let c = match kind {
         "PointOnCurve" | "PointCurveDistance" | "CurveControlPoint" => {
-            let curve = if kind == "PointCurveDistance"
-                && !matches!(input.shape, "arc" | "elliptic-arc" | "line")
-            {
-                // 历史无曲线选项的输入使用默认占位 bezier，保留原直线。
-                if input.shape != "bezier" {
-                    return Err("Expected line, arc or elliptic-arc".into());
-                }
-                curve("line", s)?
-            } else {
-                curve(input.shape, s)?
-            };
+            let curve = curve(input.shape, s)?;
             let (lo, hi) = curve.domain();
             let t = lo + (hi - lo) * input.fraction;
             let control = if matches!(&curve, Curve::Bezier { .. } | Curve::BSpline { .. }) {
@@ -126,6 +116,18 @@ pub fn build(
                     .ok_or("Selected curve has no requested control")?
             } else {
                 curve.point_at(t)
+            };
+            // 在法线一侧设置有切向扰动的初值。固定的 +Y 偏移在竖直切向处会与切线共线。
+            let guess = if input.solve_parameter {
+                target
+            } else if kind == "PointCurveDistance" {
+                let (tangent, _) = curve
+                    .jet(t)
+                    .differential_frame()
+                    .ok_or("Singular distance parameter")?;
+                target + XYZ::Z.cross(tangent) * (s + j) + tangent * j
+            } else {
+                target + XYZ::new(j, j, 0.)
             };
             let id = f.curve(curve, true);
             let param = (kind != "CurveControlPoint").then(|| {
@@ -146,19 +148,7 @@ pub fn build(
                     !input.solve_parameter,
                 )
             });
-            let p = f.point(
-                target.x + if input.solve_parameter { 0.0 } else { j },
-                target.y
-                    + if input.solve_parameter {
-                        0.0
-                    } else if kind == "PointCurveDistance" {
-                        s + j
-                    } else {
-                        j
-                    },
-                target.z,
-                input.solve_parameter,
-            );
+            let p = f.point(guess.x, guess.y, guess.z, input.solve_parameter);
             match kind {
                 "PointOnCurve" => C::PointOnCurve {
                     point: p,

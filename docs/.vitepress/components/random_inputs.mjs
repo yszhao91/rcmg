@@ -108,6 +108,16 @@ export async function randomInput(id, seed, template, preserveScenario=false) {
     return value;
   }
   if(id.startsWith('constraint-'))return constraintInput(id,value,real,integer);
+  if(id==='civil-railway')return {
+    height_m:real(5,14),body_width_m:real(5.6,6.6),body_depth_m:real(1.8,2.4),
+    transition_m:real(2.4,4.3),pad_spacing_m:real(4.2,5),pile_stub_m:value.pile_stub_m?real(.1,5):0};
+  if(id==='civil-portal')return {portal_type:value.portal_type,
+    ...('shoulder_ratio' in value?{shoulder_ratio:real(.35,.8)}:{}),...('cut_slope' in value?{cut_slope:real(.15,.85)}:{}),clear_width_m:real(5,14),wall_height_m:real(2,6),lining_m:real(.25,.85),
+    length_m:real(3,12),collar_m:real(.2,.7)};
+  if(id==='civil-pier'||id==='civil-viaduct')return {
+    ...('shaft_flat_m' in value?{shaft_flat_m:real(.5,1.8),flare_m:real(.35,1.02)}:{}),
+    pier_type:value.pier_type,...(id==='civil-viaduct'?{bridge_type:value.bridge_type,...('rise_ratio' in value?{rise_ratio:real(.16,.35)}:{}),span_count:integer(1,3),span_m:real(8,22)}:{}),
+    column_spacing_m:real(3,7),height_m:real(3,10),shaft_m:real(.7,1.5),overhang_m:real(1.4,3),cap_depth_m:real(.7,1.6)};
   if(id.startsWith('model-')) {value.scale=real(.5,2);value.distance=real(.15,1.2);return modelingInput(id,value,real);}
   const boolean=booleanInput(id,value,{real,integer,preserveScenario});
   if(boolean)return boolean;

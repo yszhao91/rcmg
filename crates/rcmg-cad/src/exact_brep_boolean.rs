@@ -2,6 +2,8 @@
 
 extern crate alloc;
 mod entry;
+mod history;
+pub use history::{ExactFaceHistory, FaceHistoryError};
 mod planar_merge;
 pub(crate) mod retained;
 pub use entry::{execute_brep_boolean, execute_brep_boolean_preserving_partitions};

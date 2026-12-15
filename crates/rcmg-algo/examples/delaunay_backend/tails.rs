@@ -45,3 +45,43 @@ pub(super) fn measure(
     }
     Ok(())
 }
+
+/// 单独测构建，并在每对观测后重跑同一个未包装后端。A/A 量化同进程计时波动，
+/// 不从 A/B 扣除，不删除慢样本，也不替代包含快照、查询、编辑的 --tails。
+pub(super) fn build_only(
+    source: &[Sample],
+    family: &str,
+    repeats: usize,
+) -> Result<(), Box<dyn Error>> {
+    let points = source
+        .iter()
+        .map(|s| (s.source as u64, s.point_m))
+        .collect::<Vec<_>>();
+    let build = || -> Result<Metric, Box<dyn Error>> {
+        let stamp = Stamp::start();
+        let graph = rcmg_algo::delaunay2::Delaunay2::from_points(&points, Default::default())?;
+        black_box(&graph);
+        let metric = stamp.finish();
+        drop(graph);
+        Ok(metric)
+    };
+    for repeat in 0..repeats {
+        let (reference, owner, order) = if repeat.is_multiple_of(2) {
+            (raw(source)?, build()?, "raw_then_owner")
+        } else {
+            let owner = build()?;
+            (raw(source)?, owner, "owner_then_raw")
+        };
+        let control = raw(source)?;
+        println!(
+            r#"{{"family":"{family}","points":{},"repeat":{repeat},"order":"{order}","raw":{},"owner":{},"control":{},"overhead":{},"control_delta":{}}}"#,
+            source.len(),
+            reference.json(),
+            owner.json(),
+            control.json(),
+            owner.ms / reference.ms - 1.,
+            control.ms / reference.ms - 1.
+        );
+    }
+    Ok(())
+}

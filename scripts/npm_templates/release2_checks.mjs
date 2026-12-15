@@ -70,6 +70,69 @@ function verifySketch(api,check){
    try {check(!r.converged && r.diagnostics().length>0 && r.pointRegions().length>0,'conflict')} finally {r.free()}
    close(old.pointsM()[5],-.75);
   }finally {old.free()}
-  return {edits:5,conflict:true,arc_t:project[0],ray_t:hits[2]};
+  return {constraints:verifyConstraintFamilies(api,check,rejected),edits:5,conflict:true,arc_t:project[0],ray_t:hits[2]};
+ }finally{s.free()}
+}
+
+// 原生 52 种约束在同一几何上分别写入，检查全局索引与实际求解。
+// 下标由各构造器返回，混合实体不得以稠密点序号替代全局标识。
+function verifyConstraintFamilies(api,check,rejected){
+ const s=new api.ConstraintSketch();
+ const v=(...values)=>Float32Array.of(...values);
+ const o=v(0,0,0),x=v(1,0,0),y=v(0,1,0),z=v(0,0,1),xy=v(1,1,0);
+ try{
+  const a=s.addPoint(0,0,true),lx=s.addLine(o,x,true),b=s.addPoint(1,0,true);
+  const ly=s.addLine(o,y,true),l2=s.addLine(y,xy,true);
+  const c=s.addPoint(0,1,true),d=s.addPoint(1,1,true),e=s.addPoint(2,0,true);
+  const mid=s.addPoint(.5,0,true),minus=s.addPoint(-1,0,true),dup=s.addPoint(0,0,true);
+  const top=s.addPoint3(z,true),circle=s.addCircle(o,1,z,true),other=s.addCircle(v(2,0,0),1,z,true);
+  const quarter=Math.PI/2,arc=s.addArc(o,1,0,quarter,z,true);
+  const line=s.addCurveLine(o,x,true),bez=s.addBezier(v(0,0,0,.5,0,0,1,0,0),true);
+  const t=s.addParameter(line,0,true),u=s.addParameter(bez,0,true);
+  const cases=[
+   s.distance(a,b,1),s.distanceX(a,b,1),s.distanceY(a,c,1),s.distanceZ(a,top,1),
+   s.pointLineDistancePoints(c,a,b,1,'left',z),s.parallelDistancePoints(Uint32Array.of(a,b,c,d),1,'left',z),
+   s.angle(lx,ly,quarter,'ccw',z),s.parallel(lx,l2),s.perpendicular(lx,ly),
+   s.coincident(a,dup),s.tangent(l2,circle,c),s.entityCircleTangent(circle,other,false),
+   s.lineHorizontal(lx),s.lineVertical(ly),s.horizontal(a,b),s.vertical(a,c),
+   s.collinear(a,b,e),s.symmetric(b,minus,ly),s.equalLength(lx,ly),s.equalRadius(circle,other),
+   s.equalDistance(a,b,c,d),s.radius(circle,1),s.diameter(circle,2),s.entityArcLength(arc,quarter),
+   s.lockCoordinate(b,'x',1),s.fixed(mid),s.pointOnLine(mid,lx),s.pointOnCircle(b,circle),
+   s.lineMidpoint(mid,lx),s.concentric(circle,arc),s.anglePoints(Uint32Array.of(a,b,a,c),quarter,'minor',z),
+   s.parallelPoints(a,b,c,d),s.perpendicularPoints(a,b,a,c),s.pointOnLinePoints(mid,a,b),
+   s.pointOnRayPoints(e,a,b),s.arcRadii(a,b,c),s.midpoint(mid,a,b),s.symmetricPoints(b,minus,a,c),
+   s.planarSymmetricPoints(b,minus,a,c,z),s.lineCircleTangent(c,d,a,b,false),
+   s.circleTangent(a,b,e,b,false),s.arcLength(a,b,c,false,quarter),s.arcSweep(a,b,c,false,quarter),
+   s.pointOnCurve(a,line,t),s.pointCurveDistance(c,line,t,1),s.curveCoincident(line,t,bez,u),
+   s.curveTangent(line,t,bez,u,'same',true),s.curveContinuity(line,t,bez,u,'G2','same'),
+   s.curveLength(line,1),s.curveControlPoint(bez,'control',1,mid),
+   s.arcSagitta(a,b,c,false,1-Math.SQRT1_2),s.lengthRelation(a,b,c,d,1,0)
+  ];
+  check(cases.length===52 && cases.every((id,i)=>id===i),'constraint indices');
+  check(s.pointIds()[1]===b && s.pointsM()[2]===1 && s.entityState(top)[2]===1,'mixed point order');
+  const result=s.solve();
+  try{check(result.converged,'family residuals '+Array.from(result.diagnostics()).join(','))}finally{result.free()}
+  rejected(()=>s.addParameter(line,1.1,true),'OutsideCurve');
+  rejected(()=>s.curveContinuity(line,t,bez,u,'G3','same'),'InvalidContinuity');
+  rejected(()=>s.addCircularArc(o,x,v(0,2,0),z,false,true),'InconsistentRadius');
+  rejected(()=>s.addBSpline(2,v(0,0,0,1,1,1),v(),v(),false,true),'InvalidSpline');
+  const pair=new api.ConstraintSketch();
+  try{
+   const ca=pair.addCircularArc(y,v(-1,1,0),o,z,false,true);
+   const cb=pair.addBSpline(2,v(0,0,0,1,0,0,1,.5,0),v(2,2,2,5,5,5),v(1,.5,1),false,true);
+   const pa=pair.addParameter(ca,1,true),pb=pair.addParameter(cb,2.15,false);
+   pair.curveContinuity(ca,pa,cb,pb,'G2','same');
+   const r=pair.solve();
+   try{
+    check(r.converged && Math.abs(pair.parameterValue(pb)-2)<1e-4,'G2 arc/NURBS');
+    check(Math.abs(pair.curveFrame(cb,2)[7]-1)<1e-5,'analytic curvature');
+   }finally{r.free()}
+   for(const id of [pair.addCurveCircle(y,o,z,true),pair.addEllipse(y,x,y,true),
+     pair.addEllipticArc(o,x,y,v(0,quarter),false,true),pair.addParabola(o,y,x,v(-1,1),true),
+     pair.addHyperbola(o,y,x,false,v(-1,1),true),pair.addRationalQuadratic(o,x,xy,.5,true)]){
+      check(pair.curveFrame(id,.25).every(Number.isFinite),'finite frame');
+   }
+  }finally{pair.free()}
+  return cases.length;
  }finally{s.free()}
 }

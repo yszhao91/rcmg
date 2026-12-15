@@ -1,4 +1,9 @@
 //! 正式 JS 平面草图。约束定义、求解、诊断与局部回滚统一使用 rcmg-cad。
+mod curve_entities;
+mod curve_relations;
+mod entities;
+mod point_relations;
+mod primitives;
 mod relations;
 mod result;
 use rcmg_cad::constraints::{
@@ -23,13 +28,15 @@ fn error(e: impl core::fmt::Debug) -> JsValue {
     JsValue::from_str(&format!("{e:?}"))
 }
 
-/// XY 平面草图，长度 m、角度 rad。最多 128 个点、512 条约束（含自由点的 Z 锁定）。
+/// 几何草图，长度 m、角度 rad。最多 128 个点、256 个实体、768 个标量及 512 条约束。
 #[wasm_bindgen]
 #[derive(Default)]
 pub struct ConstraintSketch {
     owner: ConstraintSolver,
     workspace: ConstraintSolveWorkspace,
     solved: bool,
+    points: Vec<u32>,
+    variables: usize,
 }
 
 impl ConstraintSketch {
@@ -58,6 +65,8 @@ impl ConstraintSketch {
             owner: self.owner.clone(),
             workspace: Default::default(),
             solved: self.solved,
+            points: self.points.clone(),
+            variables: self.variables,
         }
     }
 
@@ -67,33 +76,28 @@ impl ConstraintSketch {
         if !x_m.is_finite() || !y_m.is_finite() {
             return Err(JsValue::from_str("NonFinitePoint"));
         }
-        if self.owner.entity_count() >= POINT_LIMIT {
-            return Err(JsValue::from_str("PointLimit"));
-        }
         if !fixed && self.owner.constraint_count() >= CONSTRAINT_LIMIT {
             return Err(JsValue::from_str("ConstraintLimit"));
         }
-        let id = self.owner.add_entity(E::Point(XYZ::new(x_m, y_m, 0.)));
-        if fixed {
-            self.owner.fix_entity(id);
-        } else {
+        let id = self.insert(E::Point(XYZ::new(x_m, y_m, 0.)), fixed)?;
+        if !fixed {
             self.add(C::LockCoordinate {
-                entity: id,
+                entity: Id(id),
                 axis: ConstraintAxis::Z,
                 value: 0.,
             })?;
         }
-        self.solved = false;
-        Ok(id.0)
+        Ok(id)
     }
 
-    /// 原索引顺序的 XY 副本，单位 m。
+    /// 所有点按 pointIds 顺序的 XY 副本，单位 m。三维点的 Z 可从 entityState 读取。
     #[wasm_bindgen(js_name=pointsM)]
     pub fn points_m(&self) -> Vec<f32> {
-        (0..self.owner.entity_count())
-            .flat_map(|i| match self.owner.get_entity(Id(i)) {
+        self.points
+            .iter()
+            .flat_map(|&i| match self.owner.get_entity(Id(i as usize)) {
                 Some(E::Point(p)) => [p.x, p.y],
-                _ => unreachable!("绑定只能创建点"),
+                _ => unreachable!("点索引必须引用点"),
             })
             .collect()
     }

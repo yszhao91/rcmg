@@ -53,7 +53,11 @@ pub fn run(kind: &str, v: &Value) -> Result<Output, String> {
         "any" => TangentAlignment::Any,
         _ => return Err("Unknown tangent alignment".into()),
     };
-    let f = if kind == "CurveLength" {
+    let f = if kind == "CurveContinuity"
+        && (v.get("curve_a").is_some() || v.get("curve_b").is_some())
+    {
+        Some(super::curve_pair::build(v, s, j, order, alignment)?)
+    } else if kind == "CurveLength" {
         Some(super::length_fixture::build(v, s, j)?)
     } else {
         points::build(kind, s, j, side)
@@ -67,7 +71,7 @@ pub fn run(kind: &str, v: &Value) -> Result<Output, String> {
             kind,
             s,
             j,
-            super::curve_options::parse(v)?,
+            super::curve_options::parse(v, kind)?,
             order,
             alignment,
         )?
@@ -227,6 +231,11 @@ pub(super) fn solve_fixture(
     summary["region_count"] = json!(result.region_count);
     if kind == "ChordSagitta" {
         super::chord::append(&mut scene, &mut summary, &after, v)?;
+    }
+    if kind == "CurveContinuity" && v.get("curve_a").is_some() {
+        let scale = v["scale"].as_f64().ok_or("Missing scale")? as f32;
+        summary["before_join"] = super::curve_pair::inspect(&mut before, &f.entities, scale)?;
+        summary["join"] = super::curve_pair::inspect(&mut scene, &after, scale)?;
     }
     let frames = vec![
         Frame {

@@ -49,7 +49,7 @@ export const constraintObservations = {
   PointCurveDistance:'检查点到参数曲线目标位置的距离，不把图示采样段当成原曲线。 / Inspect native curve distance rather than a sampled display polyline.',
   CurveCoincident:'曲线接点的位置连续不代表切向连续；与相切、G1 对照。 / Shared endpoint position alone does not establish tangent continuity.',
   CurveTangent:'接点切向需要按同向或反向分支匹配，而非仅位置重合。 / Inspect the selected tangent alignment at the join.',
-  CurveContinuity:'G0 检查位置，G1 再检查切向，G2 进一步检查曲率；切换预设比较。 / Compare positional, tangent and curvature continuity.',
+  CurveContinuity:'选“圆弧接有理 B 样条”可更换两条曲线。G0 检查接点，G1 再检查切向，G2 还要求曲率一致。固定直线和圆弧的 G2 无解。 / Switch both curves in Arc to NURBS. A fixed line and circular arc cannot meet at G2.',
   CurveLength:'约束原参数曲线的长度，不把采样折线长度当成精确结果。 / Constrain the native curve length, not the displayed polyline length.',
   CurveControlPoint:'约束的是原曲线的控制点，不一定是曲线上插值通过的点。 / A control point need not be an interpolated point on the curve.',
 };

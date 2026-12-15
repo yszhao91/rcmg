@@ -1,10 +1,20 @@
 //! CAD约束的实体索引与关系策略；保留原公共路径及求解含义。
 
 /// 求解器内部实体 ID。
+#[cfg_attr(
+    feature = "std",
+    derive(serde::Serialize, serde::Deserialize),
+    serde(deny_unknown_fields)
+)]
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub struct EntityId(pub usize);
 
 /// 笛卡尔坐标轴。
+#[cfg_attr(
+    feature = "std",
+    derive(serde::Serialize, serde::Deserialize),
+    serde(deny_unknown_fields)
+)]
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum ConstraintAxis {
     X,
@@ -13,6 +23,11 @@ pub enum ConstraintAxis {
 }
 
 /// 角度尺寸的稳定多解分支。
+#[cfg_attr(
+    feature = "std",
+    derive(serde::Serialize, serde::Deserialize),
+    serde(deny_unknown_fields)
+)]
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
 pub enum AngleBranch {
     /// 两方向之间位于 `[0, π]` 的最小夹角。
@@ -27,6 +42,11 @@ pub enum AngleBranch {
 }
 
 /// 尺寸相对于有向支撑直线的稳定侧向分支。
+#[cfg_attr(
+    feature = "std",
+    derive(serde::Serialize, serde::Deserialize),
+    serde(deny_unknown_fields)
+)]
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
 pub enum DistanceSide {
     /// 仅约束绝对距离，兼容不区分侧向的模型。
@@ -39,6 +59,11 @@ pub enum DistanceSide {
 }
 
 /// 圆间相切模式。
+#[cfg_attr(
+    feature = "std",
+    derive(serde::Serialize, serde::Deserialize),
+    serde(deny_unknown_fields)
+)]
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum TangentMode {
     External,
@@ -46,6 +71,11 @@ pub enum TangentMode {
 }
 
 /// 曲线切向的方向关系。
+#[cfg_attr(
+    feature = "std",
+    derive(serde::Serialize, serde::Deserialize),
+    serde(deny_unknown_fields)
+)]
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum TangentAlignment {
     Any,
@@ -54,6 +84,11 @@ pub enum TangentAlignment {
 }
 
 /// 参数曲线连续阶次。
+#[cfg_attr(
+    feature = "std",
+    derive(serde::Serialize, serde::Deserialize),
+    serde(deny_unknown_fields)
+)]
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum ContinuityOrder {
     G0,

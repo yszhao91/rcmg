@@ -10,13 +10,15 @@ const overlay = ref(props.experiment.entry?.navigation_group === 'constraints'
   || ['polygon-offset','planar-offset-api','planar-stroke-api'].includes(props.experiment.entry?.runtime?.case_id));
 const showPartitions = ref(false);
 const showSeams = ref(false);
+const showJoins = ref(false);
 watch(() => props.value, () => { selected.value = Math.max(0, frames.value.length - 1); }, { immediate: true });
 const active = computed(() => frames.value[selected.value]);
 const scene = computed(() => active.value?.scene || props.value?.output?.scene);
 const partitionCount = computed(() => scene.value?.lines.filter(line => line.surface_partition).length || 0);
 const seamCount = computed(() => scene.value?.lines.filter(line => line.parameter_seam).length || 0);
-const featureCount = computed(() => scene.value?.lines.filter(line => !line.parameter_seam&&!line.surface_partition).length || 0);
-const displayed=scene=>displayedScene(scene,{partitions:showPartitions.value,seams:showSeams.value});
+const joinCount = computed(() => scene.value?.lines.filter(line => line.tangent_join).length || 0);
+const featureCount = computed(() => scene.value?.lines.filter(line => !line.parameter_seam&&!line.surface_partition&&!line.tangent_join).length || 0);
+const displayed=scene=>displayedScene(scene,{partitions:showPartitions.value,seams:showSeams.value,joins:showJoins.value});
 // 只选择同一份原回执中的快照；完整输入、结果及复制代码始终保持原值。
 const visual = computed(() => scene.value ? { ...props.value, input: props.value.input,
   output: { ...props.value.output, scene: displayed(scene.value),
@@ -24,6 +26,9 @@ const visual = computed(() => scene.value ? { ...props.value, input: props.value
 </script>
 <template>
   <AlgorithmPreview :experiment="experiment" :value="visual" />
+  <div v-if="joinCount" class="rcmg-edge-presentation">
+    <label><input v-model="showJoins" type="checkbox" data-tangent-joins />显示相切分界线（{{joinCount}}）</label>
+  </div>
   <details v-if="seamCount" class="rcmg-edge-presentation"><summary>周期曲面拓扑诊断</summary>
     <label><input v-model="showSeams" type="checkbox" />显示参数接缝（诊断）</label><p>{{seamCount}} 条参数接缝属于同一周期面，不是实体棱线。切换只影响显示，不删除原拓扑边。</p>
   </details>

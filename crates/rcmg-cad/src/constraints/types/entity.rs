@@ -9,6 +9,11 @@ use alloc::vec::Vec;
 use rcmg_core::XYZ;
 
 /// 参数曲线上的可优化参数。
+#[cfg_attr(
+    feature = "std",
+    derive(serde::Serialize, serde::Deserialize),
+    serde(deny_unknown_fields)
+)]
 #[derive(Debug, Clone, Copy)]
 pub struct CurveParameter {
     pub value: f32,
@@ -18,10 +23,31 @@ pub struct CurveParameter {
 }
 
 impl CurveParameter {
+    /// 从原生曲线导出参数范围及周期策略。输入为原生参数，圆和椭圆用 rad。
+    /// 非周期域是否允许端点附近的初值误差由调用方决定，迭代中保留原始值。
+    pub fn for_curve(curve: &ParametricCurve, value: f32) -> Option<Self> {
+        if !curve.is_valid() || !value.is_finite() {
+            return None;
+        }
+        let (minimum, maximum) = curve.domain();
+        let periodic = matches!(
+            curve,
+            ParametricCurve::Circle { .. }
+                | ParametricCurve::Ellipse { .. }
+                | ParametricCurve::BSpline { closed: true, .. }
+        );
+        Some(Self {
+            value,
+            minimum,
+            maximum,
+            periodic,
+        })
+    }
+
     /// 将参数稳定映射到声明域。
     pub fn resolved(self) -> f32 {
         let span = self.maximum - self.minimum;
-        if self.periodic && span > 1.0e-8 {
+        if self.periodic && span > 0.0 {
             self.minimum + (self.value - self.minimum).rem_euclid(span)
         } else {
             self.value.clamp(self.minimum, self.maximum)
@@ -30,6 +56,11 @@ impl CurveParameter {
 }
 
 /// 可参与约束求解的几何实体。
+#[cfg_attr(
+    feature = "std",
+    derive(serde::Serialize, serde::Deserialize),
+    serde(deny_unknown_fields)
+)]
 #[derive(Debug, Clone)]
 pub enum GeometricEntity {
     Point(XYZ<f32>),

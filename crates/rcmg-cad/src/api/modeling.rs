@@ -1,5 +1,8 @@
 //! 参数化实体、原生直接几何与曲面建模。
 
+#[cfg(feature = "std")]
+pub mod civil;
+
 /// 无特征图的原生直接作者源、稳定引用与原子几何修改。
 pub mod direct {
     pub use crate::direct_body_source::*;

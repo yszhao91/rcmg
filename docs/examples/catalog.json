@@ -577,6 +577,10 @@
       "algorithm_entrypoints": "api / extrude / 精确特征、布尔、装配与交换格式",
       "example_ids": [
         "showcase-boolean-flange",
+        "showcase-civil-portal",
+        "showcase-civil-railway",
+        "showcase-civil-pier",
+        "showcase-civil-viaduct",
         "cad_features",
         "showcase-cad-extrusion",
         "showcase-constraint-distance",
@@ -906,6 +910,815 @@
           "preset": "约束长圆槽 · 调宽度和圆心距 / Slot",
           "goal": "调节槽宽和两圆心距，观察两端半圆与直边共同重建。切换集合操作核对槽芯和体积。"
         }
+      ]
+    },
+    {
+      "id": "showcase-civil-portal",
+      "title": "隧道洞门 · 斜切式三心拱与双洞端墙",
+      "category": "algorithms",
+      "kind": "web_lab",
+      "source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/cases/civil/mod.rs"
+      },
+      "source_present": true,
+      "entry_selector": "civil-portal",
+      "modules": [
+        "rcmg-cad"
+      ],
+      "support_modules": [
+        "rcmg-core",
+        "rcmg-topo",
+        "rcmg-geometry",
+        "rcmg-curve",
+        "rcmg-surface",
+        "rcmg-mesh"
+      ],
+      "visual_url": "labs.html#showcase-civil-portal",
+      "checks": {
+        "rust_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-r34-20261215/r34-smoothlint.log"
+            }
+          ],
+          "scope": "独立 Rust 工程示例库与测试严格 Clippy，底层 CAD 另行验收。"
+        },
+        "rust_native": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-r34-20261215/r34-smoothcivil.log"
+            }
+          ],
+          "scope": "铁路圆端实体墩、托盘、长垫石、群桩，原生工程装配，三心拱与斜切，双向内凹圆端墩身，四种墩型与四种桥型组合。"
+        },
+        "wasm_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-r34-20261215/r34-smoothwasm.log"
+            }
+          ],
+          "scope": "工程示例消费者 wasm32-unknown-unknown release 构建。"
+        },
+        "wasm_run": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-r34-20261215/r34-solidcompare.log"
+            }
+          ],
+          "scope": "四类工程装配的六个预设及各类 8 组随机输入与原生结果对照。"
+        },
+        "visual_interaction": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-r34-20261215/r34-solidbrowser.log"
+            }
+          ],
+          "scope": "Chrome 实际核对铁路墩身与顶帽剖切、相切分界线切换，切换洞门、桥墩和上部结构，检查尺寸定位、三维预览与手机宽度。"
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "工程几何示例，单独验收。"
+        }
+      },
+      "description": "六种洞门。三心拱用两段肩弧和大半径顶弧相切，斜切口保留有理曲边。调节退距比、肩弧半径比和衬砌厚度，比较不同截面与多孔端墙。仅作几何示例。",
+      "units": "长度 m，面积 m²，构件体积之和 m³。Y 向上，纵向沿 Z。起拱高度从底板顶面量起。肩弧半径比 shoulder_ratio 用于 three_center 和 oblique。纵向退距比 cut_slope 仅用于 oblique，均无量纲。",
+      "web_adaptation": "Worker 运行约束求解、精确轮廓拉伸、闭壳审计与边界积分。三维视图显示各构件的三角面与拓扑线。",
+      "capability_ids": [
+        "GeometryAlgorithms"
+      ],
+      "runtime": {
+        "kind": "showcase",
+        "case_id": "civil-portal",
+        "execution": "worker",
+        "presets": {
+          "斜切式三心拱 / Oblique portal": {
+            "clear_width_m": 10,
+            "wall_height_m": 3.5,
+            "lining_m": 0.5,
+            "length_m": 8,
+            "collar_m": 0.4,
+            "portal_type": "oblique",
+            "shoulder_ratio": 0.48,
+            "cut_slope": 0.62
+          }
+        },
+        "parameters": {
+          "portal_type": {
+            "enum": [
+              "twin",
+              "facade",
+              "wing",
+              "ribbed",
+              "three_center",
+              "oblique"
+            ]
+          },
+          "clear_width_m": {
+            "minimum": 5,
+            "maximum": 14,
+            "type": "number"
+          },
+          "wall_height_m": {
+            "minimum": 2,
+            "maximum": 6,
+            "type": "number"
+          },
+          "lining_m": {
+            "minimum": 0.25,
+            "maximum": 0.85,
+            "type": "number"
+          },
+          "length_m": {
+            "minimum": 3,
+            "maximum": 12,
+            "type": "number"
+          },
+          "collar_m": {
+            "minimum": 0.2,
+            "maximum": 0.7,
+            "type": "number"
+          },
+          "shoulder_ratio": {
+            "type": "number",
+            "minimum": 0.35,
+            "maximum": 0.8
+          },
+          "cut_slope": {
+            "type": "number",
+            "minimum": 0.15,
+            "maximum": 0.85
+          }
+        }
+      },
+      "rust_command": "cargo run --manifest-path examples/showcase/Cargo.toml --bin rcmg-showcase-cli -- civil-portal '<JSON>'",
+      "title_en": "Tunnel portals · Oblique three-centred arch and twin bores",
+      "binding_source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/runtime.rs"
+      },
+      "kernel_sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-cad/src/constraints/solver/model.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-cad/src/exact_extrude/operation.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-cad/src/api/modeling/civil/section.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-cad/src/api/modeling/civil/portal.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-cad/src/api/modeling/civil/compound.rs"
+        }
+      ],
+      "rustdoc_paths": [
+        "domain/cad/constraints/struct.ConstraintSolver.html"
+      ],
+      "structure_ids": [],
+      "constraint_variants": [],
+      "navigation_group": "modeling",
+      "view_direction": [
+        0.94,
+        0.38,
+        1.35
+      ]
+    },
+    {
+      "id": "showcase-civil-railway",
+      "title": "铁路圆端形实体墩 · 双向圆弧、顶帽与支承垫石",
+      "category": "algorithms",
+      "kind": "web_lab",
+      "source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/cases/civil/mod.rs"
+      },
+      "source_present": true,
+      "entry_selector": "civil-railway",
+      "modules": [
+        "rcmg-cad"
+      ],
+      "support_modules": [
+        "rcmg-core",
+        "rcmg-topo",
+        "rcmg-geometry",
+        "rcmg-curve",
+        "rcmg-surface",
+        "rcmg-mesh"
+      ],
+      "visual_url": "labs.html#showcase-civil-railway",
+      "checks": {
+        "rust_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-r34-20261215/r34-smoothlint.log"
+            }
+          ],
+          "scope": "独立 Rust 工程示例库与测试严格 Clippy，底层 CAD 另行验收。"
+        },
+        "rust_native": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-r34-20261215/r34-smoothcivil.log"
+            }
+          ],
+          "scope": "铁路圆端实体墩、托盘、长垫石、群桩，原生工程装配，三心拱与斜切，双向内凹圆端墩身，四种墩型与四种桥型组合。"
+        },
+        "wasm_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-r34-20261215/r34-smoothwasm.log"
+            }
+          ],
+          "scope": "工程示例消费者 wasm32-unknown-unknown release 构建。"
+        },
+        "wasm_run": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-r34-20261215/r34-solidcompare.log"
+            }
+          ],
+          "scope": "四类工程装配的六个预设及各类 8 组随机输入与原生结果对照。"
+        },
+        "visual_interaction": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-r34-20261215/r34-solidbrowser.log"
+            }
+          ],
+          "scope": "Chrome 实际核对铁路墩身与顶帽剖切、相切分界线切换，切换洞门、桥墩和上部结构，检查尺寸定位、三维预览与手机宽度。"
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "铁路圆端形实体墩，单独验收。"
+        }
+      },
+      "description": "参照黄冈至黄梅铁路桥墩断面图 4.3-6。宽墩身经两向不同半径的内凹圆弧过渡至圆端顶帽，中央留槽，左右布置长垫石。含可选的 4 × 2 展示桩段。仅供几何建模。",
+      "units": "长度 m，面积 m²，体积 m³。X 横桥向，Z 顺桥向，Y 从承台顶向上。墩高至顶帽顶，垫石另高 0.35 m。pile_stub_m 是展示长度，0 隐藏桩段，非零至少 0.05 m。",
+      "web_adaptation": "Rust 求解对称轴距和标高，按两条立面圆弧构建变截面实体，输出独立闭壳及垫石边距。可切换身部横断面和帽顶平面。",
+      "capability_ids": [
+        "GeometryAlgorithms"
+      ],
+      "runtime": {
+        "kind": "showcase",
+        "case_id": "civil-railway",
+        "execution": "worker",
+        "presets": {
+          "01  流线型圆端墩 / Railway pier": {
+            "height_m": 7,
+            "body_width_m": 6,
+            "body_depth_m": 2,
+            "transition_m": 3.1,
+            "pad_spacing_m": 5,
+            "pile_stub_m": 0
+          },
+          "02  承台与群桩 / Pile group": {
+            "height_m": 7,
+            "body_width_m": 6,
+            "body_depth_m": 2,
+            "transition_m": 3.1,
+            "pad_spacing_m": 5,
+            "pile_stub_m": 2.8
+          },
+          "03  高墩身 / Taller pier": {
+            "height_m": 11,
+            "body_width_m": 6.4,
+            "body_depth_m": 2.4,
+            "transition_m": 3.6,
+            "pad_spacing_m": 4.6,
+            "pile_stub_m": 0
+          }
+        },
+        "parameters": {
+          "height_m": {
+            "type": "number",
+            "minimum": 5,
+            "maximum": 14
+          },
+          "body_width_m": {
+            "type": "number",
+            "minimum": 5.6,
+            "maximum": 6.6
+          },
+          "body_depth_m": {
+            "type": "number",
+            "minimum": 1.8,
+            "maximum": 2.4
+          },
+          "transition_m": {
+            "type": "number",
+            "minimum": 2.4,
+            "maximum": 4.3
+          },
+          "pad_spacing_m": {
+            "type": "number",
+            "minimum": 4.2,
+            "maximum": 5
+          },
+          "pile_stub_m": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 5
+          }
+        }
+      },
+      "rust_command": "cargo run --manifest-path examples/showcase/Cargo.toml --bin rcmg-showcase-cli -- civil-railway '<JSON>'",
+      "title_en": "Solid railway pier · Round ends and recessed cap",
+      "binding_source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/runtime.rs"
+      },
+      "kernel_sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-cad/src/constraints/solver/model.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-cad/src/exact_extrude/operation.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-cad/src/api/modeling/civil/section.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-cad/src/api/modeling/civil/railway.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-cad/src/api/modeling/civil/railway/crown.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-cad/src/api/modeling/civil/flared.rs"
+        }
+      ],
+      "rustdoc_paths": [
+        "domain/cad/constraints/struct.ConstraintSolver.html"
+      ],
+      "structure_ids": [],
+      "constraint_variants": [],
+      "navigation_group": "modeling",
+      "view_direction": [
+        0.82,
+        0.63,
+        1.65
+      ],
+      "input_scenarios": [
+        {
+          "id": "streamlined",
+          "preset": "01  流线型圆端墩 / Railway pier",
+          "goal": "从正面、侧面和水平剖面对照不同的圆弧半径。"
+        },
+        {
+          "id": "pile-group",
+          "preset": "02  承台与群桩 / Pile group",
+          "goal": "查看承台下两排桩的阵列与标高。"
+        },
+        {
+          "id": "tall",
+          "preset": "03  高墩身 / Taller pier",
+          "goal": "改变墩身宽厚和垫石轴距，核对顶帽边距。"
+        }
+      ]
+    },
+    {
+      "id": "showcase-civil-pier",
+      "title": "公路桥墩 · 圆端独柱、双柱、系梁与斜腿",
+      "category": "algorithms",
+      "kind": "web_lab",
+      "source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/cases/civil/mod.rs"
+      },
+      "source_present": true,
+      "entry_selector": "civil-pier",
+      "modules": [
+        "rcmg-cad"
+      ],
+      "support_modules": [
+        "rcmg-core",
+        "rcmg-topo",
+        "rcmg-geometry",
+        "rcmg-curve",
+        "rcmg-surface",
+        "rcmg-mesh"
+      ],
+      "visual_url": "labs.html#showcase-civil-pier",
+      "checks": {
+        "rust_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-r34-20261215/r34-smoothlint.log"
+            }
+          ],
+          "scope": "独立 Rust 工程示例库与测试严格 Clippy，底层 CAD 另行验收。"
+        },
+        "rust_native": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-r34-20261215/r34-smoothcivil.log"
+            }
+          ],
+          "scope": "铁路圆端实体墩、托盘、长垫石、群桩，原生工程装配，三心拱与斜切，双向内凹圆端墩身，四种墩型与四种桥型组合。"
+        },
+        "wasm_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-r34-20261215/r34-smoothwasm.log"
+            }
+          ],
+          "scope": "工程示例消费者 wasm32-unknown-unknown release 构建。"
+        },
+        "wasm_run": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-r34-20261215/r34-solidcompare.log"
+            }
+          ],
+          "scope": "四类工程装配的六个预设及各类 8 组随机输入与原生结果对照。"
+        },
+        "visual_interaction": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-r34-20261215/r34-solidbrowser.log"
+            }
+          ],
+          "scope": "Chrome 实际核对铁路墩身与顶帽剖切、相切分界线切换，切换洞门、桥墩和上部结构，检查尺寸定位、三维预览与手机宽度。"
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "工程几何示例，单独验收。"
+        }
+      },
+      "description": "横截面由中间矩形与两个半圆组成。柱身从颈部起沿内凹圆弧向上展开，正面和侧面保持竖直相切。切换柱身和墩顶剖面核对各自尺寸。仅作几何示例。",
+      "units": "长度 m，面积 m²，构件体积之和 m³。Y 向上，纵向沿 Z。墩高从承台顶量至盖梁底。圆端柱 shaft_m 为端部半圆直径，独柱可另设中间矩形长度 shaft_flat_m 与每侧展开量 flare_m。",
+      "web_adaptation": "Worker 运行约束求解、精确轮廓拉伸、闭壳审计与边界积分。三维视图显示各构件的三角面与拓扑线。",
+      "capability_ids": [
+        "GeometryAlgorithms"
+      ],
+      "runtime": {
+        "kind": "showcase",
+        "case_id": "civil-pier",
+        "execution": "worker",
+        "presets": {
+          "圆端独柱墩 / Round-ended pier": {
+            "column_spacing_m": 5,
+            "height_m": 7,
+            "shaft_m": 1.1,
+            "overhang_m": 1.6,
+            "cap_depth_m": 1.2,
+            "pier_type": "hammerhead",
+            "shaft_flat_m": 1.6,
+            "flare_m": 1.08
+          }
+        },
+        "parameters": {
+          "pier_type": {
+            "enum": [
+              "trestle",
+              "twin",
+              "hammerhead",
+              "v_frame"
+            ]
+          },
+          "column_spacing_m": {
+            "minimum": 3,
+            "maximum": 7,
+            "type": "number"
+          },
+          "height_m": {
+            "minimum": 3,
+            "maximum": 10,
+            "type": "number"
+          },
+          "shaft_m": {
+            "minimum": 0.7,
+            "maximum": 1.5,
+            "type": "number"
+          },
+          "overhang_m": {
+            "minimum": 1.4,
+            "maximum": 3,
+            "type": "number"
+          },
+          "cap_depth_m": {
+            "minimum": 0.7,
+            "maximum": 1.6,
+            "type": "number"
+          },
+          "shaft_flat_m": {
+            "type": "number",
+            "minimum": 0.5,
+            "maximum": 1.8
+          },
+          "flare_m": {
+            "type": "number",
+            "minimum": 0.35,
+            "maximum": 1.2
+          }
+        }
+      },
+      "rust_command": "cargo run --manifest-path examples/showcase/Cargo.toml --bin rcmg-showcase-cli -- civil-pier '<JSON>'",
+      "title_en": "Round-ended pier · Concave flares in two directions",
+      "binding_source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/runtime.rs"
+      },
+      "kernel_sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-cad/src/constraints/solver/model.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-cad/src/exact_extrude/operation.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-cad/src/api/modeling/civil/section.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-cad/src/api/modeling/civil/pier.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-cad/src/api/modeling/civil/flared.rs"
+        }
+      ],
+      "rustdoc_paths": [
+        "domain/cad/constraints/struct.ConstraintSolver.html"
+      ],
+      "structure_ids": [],
+      "constraint_variants": [],
+      "navigation_group": "modeling",
+      "view_direction": [
+        1.02,
+        0.49,
+        1.46
+      ]
+    },
+    {
+      "id": "showcase-civil-viaduct",
+      "title": "参数化桥梁 · 下承拱、桁架与箱梁",
+      "category": "algorithms",
+      "kind": "web_lab",
+      "source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/cases/civil/mod.rs"
+      },
+      "source_present": true,
+      "entry_selector": "civil-viaduct",
+      "modules": [
+        "rcmg-cad"
+      ],
+      "support_modules": [
+        "rcmg-core",
+        "rcmg-topo",
+        "rcmg-geometry",
+        "rcmg-curve",
+        "rcmg-surface",
+        "rcmg-mesh"
+      ],
+      "visual_url": "labs.html#showcase-civil-viaduct",
+      "checks": {
+        "rust_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-r34-20261215/r34-smoothlint.log"
+            }
+          ],
+          "scope": "独立 Rust 工程示例库与测试严格 Clippy，底层 CAD 另行验收。"
+        },
+        "rust_native": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-r34-20261215/r34-smoothcivil.log"
+            }
+          ],
+          "scope": "铁路圆端实体墩、托盘、长垫石、群桩，原生工程装配，三心拱与斜切，双向内凹圆端墩身，四种墩型与四种桥型组合。"
+        },
+        "wasm_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-r34-20261215/r34-smoothwasm.log"
+            }
+          ],
+          "scope": "工程示例消费者 wasm32-unknown-unknown release 构建。"
+        },
+        "wasm_run": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-r34-20261215/r34-solidcompare.log"
+            }
+          ],
+          "scope": "四类工程装配的六个预设及各类 8 组随机输入与原生结果对照。"
+        },
+        "visual_interaction": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/rcmg-r34-20261215/r34-solidbrowser.log"
+            }
+          ],
+          "scope": "Chrome 实际核对铁路墩身与顶帽剖切、相切分界线切换，切换洞门、桥墩和上部结构，检查尺寸定位、三维预览与手机宽度。"
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "工程几何示例，单独验收。"
+        }
+      },
+      "description": "自由搭配四种桥墩和四种上部结构。按矢跨比和跨径约束求拱肋圆心，生成吊杆曲面接头。箱梁保留两个贯通内腔，桁架逐格开孔。仅作几何示例。",
+      "units": "长度 m，面积 m²，构件体积之和 m³。Y 向上，纵向沿 Z。墩高从承台顶量至盖梁底。矢跨比或桁高跨比 rise_ratio 无量纲，仅用于 through_arch 和 truss。切换至其余梁型时移除该字段。圆端柱 shaft_m 为端部半圆直径，独柱可另设中间矩形长度 shaft_flat_m 与每侧展开量 flare_m。",
+      "web_adaptation": "Worker 运行约束求解、精确轮廓拉伸、闭壳审计与边界积分。三维视图显示各构件的三角面与拓扑线。",
+      "capability_ids": [
+        "GeometryAlgorithms"
+      ],
+      "runtime": {
+        "kind": "showcase",
+        "case_id": "civil-viaduct",
+        "execution": "worker",
+        "presets": {
+          "双跨下承拱 / Through arch": {
+            "column_spacing_m": 5,
+            "height_m": 6,
+            "shaft_m": 1.1,
+            "overhang_m": 1.6,
+            "cap_depth_m": 1.2,
+            "span_m": 16,
+            "span_count": 2,
+            "pier_type": "v_frame",
+            "bridge_type": "through_arch",
+            "rise_ratio": 0.24
+          }
+        },
+        "parameters": {
+          "pier_type": {
+            "enum": [
+              "trestle",
+              "twin",
+              "hammerhead",
+              "v_frame"
+            ]
+          },
+          "column_spacing_m": {
+            "minimum": 3,
+            "maximum": 7,
+            "type": "number"
+          },
+          "height_m": {
+            "minimum": 3,
+            "maximum": 10,
+            "type": "number"
+          },
+          "shaft_m": {
+            "minimum": 0.7,
+            "maximum": 1.5,
+            "type": "number"
+          },
+          "overhang_m": {
+            "minimum": 1.4,
+            "maximum": 3,
+            "type": "number"
+          },
+          "cap_depth_m": {
+            "minimum": 0.7,
+            "maximum": 1.6,
+            "type": "number"
+          },
+          "bridge_type": {
+            "enum": [
+              "through_arch",
+              "truss",
+              "box_girder",
+              "girder"
+            ]
+          },
+          "rise_ratio": {
+            "minimum": 0.16,
+            "maximum": 0.35,
+            "type": "number"
+          },
+          "span_count": {
+            "minimum": 1,
+            "maximum": 3,
+            "type": "integer"
+          },
+          "span_m": {
+            "minimum": 8,
+            "maximum": 22,
+            "type": "number"
+          },
+          "shaft_flat_m": {
+            "type": "number",
+            "minimum": 0.5,
+            "maximum": 1.8
+          },
+          "flare_m": {
+            "type": "number",
+            "minimum": 0.35,
+            "maximum": 1.2
+          }
+        }
+      },
+      "rust_command": "cargo run --manifest-path examples/showcase/Cargo.toml --bin rcmg-showcase-cli -- civil-viaduct '<JSON>'",
+      "title_en": "Parametric bridge · Arch, truss and box girder",
+      "binding_source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/runtime.rs"
+      },
+      "kernel_sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-cad/src/constraints/solver/model.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-cad/src/exact_extrude/operation.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-cad/src/api/modeling/civil/section.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-cad/src/api/modeling/civil/pier.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-cad/src/api/modeling/civil/span.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-cad/src/api/modeling/civil/flared.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-cad/src/api/modeling/civil/flared.rs"
+        }
+      ],
+      "rustdoc_paths": [
+        "domain/cad/constraints/struct.ConstraintSolver.html"
+      ],
+      "structure_ids": [],
+      "constraint_variants": [],
+      "navigation_group": "modeling",
+      "view_direction": [
+        1.65,
+        0.5,
+        0.72
       ]
     },
     {
@@ -16658,6 +17471,20 @@
             "continuity": "G2",
             "alignment": "same"
           },
+          "圆弧接有理 B 样条 / Arc to NURBS": {
+            "scale": 1,
+            "perturbation": 0.15,
+            "angle": 0.8,
+            "iterations": 200,
+            "method": "auto",
+            "branch": "minor",
+            "side": "left",
+            "mode": "external",
+            "curve_a": "arc",
+            "curve_b": "bspline",
+            "continuity": "G2",
+            "alignment": "same"
+          },
           "反向切线 / Opposite": {
             "scale": 1,
             "perturbation": 0.15,
@@ -16711,6 +17538,10 @@
         {
           "id": "g2",
           "preset": "G2"
+        },
+        {
+          "id": "curve-pairs",
+          "preset": "圆弧接有理 B 样条 / Arc to NURBS"
         },
         {
           "id": "opposite",

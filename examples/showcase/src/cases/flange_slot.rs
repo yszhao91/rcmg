@@ -1,8 +1,6 @@
 //! 法兰实例的对称长圆槽。尺寸通过原约束求解器确定，实体保留直线和半圆的原生参数。
 use crate::model::number;
-use rcmg_cad::api::kernel::boolean::{
-    BooleanOperandSide, ExactBrepBooleanResult, ExactBrepFaceSource,
-};
+use rcmg_cad::api::kernel::boolean::{ExactBrepBooleanResult, ExactFaceHistory};
 use rcmg_cad::constraints::{
     Constraint as C, ConstraintAxis, ConstraintSolver, GeometricEntity as E, SolverParams,
 };
@@ -208,29 +206,39 @@ fn extrude(half: f32, radius: f32, height: f32) -> Result<ExactExtrudeResult, St
 
 /// 从草图名称经本轮拉伸侧面追到布尔结果面。后续螺栓只追加到工具体，不改变槽面索引。
 pub(super) fn references(
+    blank: &rcmg_topo::BRepTopology,
+    tools: &rcmg_topo::BRepTopology,
     edges: &[ExtrudedEdgeProvenance],
     result: &ExactBrepBooleanResult,
 ) -> Result<Value, String> {
+    // 一次性追踪两侧命名来源，按本轮面源表预算限定展开量。
+    let limit = 8192;
+    let target = ExactFaceHistory::bind(blank, [], limit).map_err(|e| format!("{e:?}"))?;
+    let tool = ExactFaceHistory::bind(
+        tools,
+        edges.iter().map(|e| (e.source_name.as_str(), e.side_face)),
+        limit,
+    )
+    .map_err(|e| format!("{e:?}"))?;
+    let history = result
+        .trace_faces(&target, &tool, limit)
+        .map_err(|e| format!("Face history: {e:?}"))?;
     let mut names = serde_json::Map::new();
     for edge in edges {
-        let source = ExactBrepFaceSource {
-            operand: BooleanOperandSide::Tool,
-            face: edge.side_face,
-        };
-        let faces = result.faces_from(source).map(|id| id.0).collect::<Vec<_>>();
-        if names
-            .insert(
-                edge.source_name.clone(),
-                json!({
-                    "tool_face":edge.side_face.0,
-                    "status":match faces.len(){0=>"removed",1=>"unique",_=>"split"},
-                    "result_faces":faces
-                }),
-            )
-            .is_some()
-        {
-            return Err(format!("Duplicate slot reference: {}", edge.source_name));
-        }
+        let faces = history
+            .resolve(&edge.source_name.as_str())
+            .ok_or("Unknown slot edge")?
+            .iter()
+            .map(|id| id.0)
+            .collect::<Vec<_>>();
+        names.insert(
+            edge.source_name.clone(),
+            json!({
+                "tool_face":edge.side_face.0,
+                "status":match faces.len(){0=>"removed",1=>"unique",_=>"split"},
+                "result_faces":faces
+            }),
+        );
     }
     Ok(Value::Object(names))
 }

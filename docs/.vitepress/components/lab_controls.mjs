@@ -1,8 +1,13 @@
+import {civilControls} from './civil_controls.mjs';
 // 控件只修改真实输入字段；不在浏览器实现求解或几何运算。
 import {robotControls} from './robot_guide.mjs';
 const number = (key,label,min,max,step) => ({key,label,min,max,step,type:'number'});
 const select = (key,label,options) => ({key,label,options,type:'select'});
+const joinFamilies=['line','circle','arc','ellipse','elliptic-arc','parabola','hyperbola','bezier','rational','bspline'];
+const joinNames={line:'直线段',circle:'圆',arc:'圆弧',ellipse:'椭圆','elliptic-arc':'椭圆弧',parabola:'抛物线',hyperbola:'双曲线',bezier:'贝塞尔',rational:'有理二次曲线',bspline:'有理 B 样条'};
 const controls = [
+  {...select('curve_a','基准曲线 / A',joinFamilies),optionLabels:joinNames},
+  {...select('curve_b','移动接点 / B',joinFamilies),optionLabels:joinNames},
   number('scale','整体尺度 / Scale',.25,4,.05),
   number('target_width_m','矩形宽 m / Width',.25,8,.1), number('target_height_m','矩形高 m / Height',.25,8,.1),
   number('perturbation','初值扰动比例 / Perturbation',.01,.35,.01),
@@ -127,6 +132,7 @@ export function inputControls(experiment, input) {
       {...number('chord_tolerance_m','样点弦差 m（非连续证书） / Sample tolerance',1e-6,.02,.0001),advanced:false},{...number('initial_segments','初始段数 / Seed segments',1,32,1),advanced:true},{...number('max_depth','最大细分深度 / Depth',0,32,1),advanced:true}]),
     {...number('max_output_points','累计输出点预算 / Output budget',0,8192,1),advanced:true},{...number('max_evaluations','累计求值预算 / Evaluation budget',0,65536,1),advanced:true}];
   if(id==='polyline-fillet')return [number('radius_m','圆角半径 m / Radius',0,1,.01),number('chord_tolerance_m','弦高 m / Chord tolerance',1e-6,.02,.0001),number('max_output_points','总输出点预算 / Point budget',0,8192,1)];
+  if(id.startsWith('civil-'))return civilControls(id,input,number,select);
   if(id==='boolean-flange')return [
     ...(Object.hasOwn(input,'slot_width_m')?[
       number('slot_width_m','槽宽 m / Slot width',.12,.38,.01),
@@ -242,7 +248,10 @@ export function inputControls(experiment, input) {
     number('intervals','梯形/Simpson 分区数（偶数） / Intervals',2,4096,2)];
   // 同名字段在不同内核具有不同预算，不能把通用上限硬套给无关案例。
   if (!id.startsWith('constraint-') && !id.startsWith('model-') && !id.startsWith('boolean-exact-')) return [];
-  return controls.filter(control => Object.hasOwn(input,control.key)
+  // 自由配对的两个曲线、连续阶次和切向关系必须能在同一组直接切换。
+  const active=id==='constraint-curve-continuity' && input.curve_a
+    ? controls.map(c=>c.key==='method'?{...c,advanced:true}:c) : controls;
+  return active.filter(control => Object.hasOwn(input,control.key)
     && (control.key !== 'angle' || /(?:^|-)angle(?:-|$)|-arc-|rotated/.test(id))
     && (control.key !== 'method' || id.startsWith('constraint-'))
     && (control.key !== 'iterations' || id.startsWith('constraint-'))
@@ -250,6 +259,7 @@ export function inputControls(experiment, input) {
     && (control.key !== 'radius' || id === 'boolean-exact-cylinder')
     && (control.key !== 'relation' || id === 'boolean-exact-relations')
     && (control.key !== 'branch' || /(?:^|-)angle(?:-|$)|-arc-/.test(id))
+    && (!['curve_a','curve_b'].includes(control.key) || id==='constraint-curve-continuity')
     && (control.key !== 'continuity' || id === 'constraint-curve-continuity')
     && (control.key !== 'side' || ['constraint-point-line-distance-points','constraint-parallel-distance-points','constraint-point-on-line-points','constraint-point-on-ray-points','constraint-midpoint-points'].includes(id))
     && (control.key !== 'mode' || ['constraint-circle-tangent','constraint-tangent-circles-points','constraint-equal-radius','constraint-concentric'].includes(id))
@@ -260,7 +270,7 @@ export function inputControls(experiment, input) {
     && (control.key !== 'distance' || ['model-line-loop','model-patch-pull','model-scene-scope'].includes(id)))
     .map(control => control.key==='scale' && id==='constraint-system-rectangle' ? {...control,label:'初值尺度 / Initial scale'}
       : control.key==='curve' && id==='constraint-curve-tangent' ? {...control,label:'接头 / Join',options:['bezier','arc-line','arc-arc'],optionLabels:{bezier:'直线接贝塞尔','arc-line':'圆弧接直线','arc-arc':'圆弧接圆弧'}}
-      : control.key==='curve' && id==='constraint-point-curve-distance' ? {...control,options:['line','arc','elliptic-arc']}
+      : control.key==='curve' && id==='constraint-point-curve-distance' ? {...control,options:joinFamilies,optionLabels:joinNames}
       : control.key==='angle' && id.startsWith('constraint-arc-') && input.branch==='minor' ? {...control,max:Math.PI,step:.01}
       : control.key==='angle' && id.startsWith('constraint-arc-') && input.branch==='reflex' ? {...control,min:Math.PI,step:.01}
       : control.key==='angle' && id==='boolean-exact-rotated' ? {...control,max:1}

@@ -80,7 +80,16 @@ pub(crate) fn one(
             }
             if *order == ContinuityOrder::G2 {
                 values.extend(vector(
-                    curvature(a.first, a.second)? - curvature(b.first, b.second)?,
+                    a.differential_frame()
+                        .ok_or(ConstraintError::InvalidConstraint(
+                            "第一条曲线在接点没有有效曲率",
+                        ))?
+                        .1
+                        - b.differential_frame()
+                            .ok_or(ConstraintError::InvalidConstraint(
+                                "第二条曲线在接点没有有效曲率",
+                            ))?
+                            .1,
                 ));
             }
             values
@@ -162,14 +171,6 @@ fn tangent_residual(
         TangentAlignment::Same => vector(a - b),
         TangentAlignment::Opposite => vector(a + b),
     })
-}
-
-fn curvature(first: XYZ<f32>, second: XYZ<f32>) -> Result<XYZ<f32>, ConstraintError> {
-    let speed_squared = first.dot(first);
-    if speed_squared <= 1.0e-12 {
-        return Err(ConstraintError::InvalidConstraint("曲线在约束参数处退化"));
-    }
-    Ok(first.cross(second).cross(first) / (speed_squared * speed_squared))
 }
 
 fn unit(value: XYZ<f32>) -> Result<XYZ<f32>, ConstraintError> {
