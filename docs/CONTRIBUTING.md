@@ -101,7 +101,7 @@ cargo test -p rcmg-ffi --features javascript --lib
 cargo doc --no-deps -p rcmg
 ```
 
-**FFI 依赖边界：** `rcmg-ffi` 可消费 Geometry 公共核，GPU 不享有这个例外，所有登记层不得反向依赖 FFI；详见 [ARCHITECTURE.md](../ARCHITECTURE.md)。新增正负控已纳入发布前工作流，结果以实际日志为准。这些检查命令不是“当前门禁已通过”的声明，不得通过关闭真实绑定或复制算法使检查变绿。
+**FFI 依赖边界：** `rcmg-ffi` 可消费 Geometry 公共核、点名的 Algo 点集和 CAD 约束，GPU 不享有这个例外，所有登记层不得反向依赖 FFI；详见 [ARCHITECTURE.md](../ARCHITECTURE.md)。新增正负控已纳入发布前工作流，结果以实际日志为准。这些检查命令不是“当前门禁已通过”的声明，不得通过关闭真实绑定或复制算法使检查变绿。
 
 基准从所属包已有 bench/example 入口选择；不要假定存在 `mat4_bench` 之类未核实目标。操作系统性能工具和额外覆盖率工具按实际平台配置，不作为所有贡献者必装项。
 

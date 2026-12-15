@@ -205,7 +205,7 @@ pub fn crate_boundary(package: &str) -> Option<&'static CrateBoundary> {
 /// 判断一条内部依赖是否符合单向分层规则。
 ///
 /// 同层依赖允许存在并由依赖图门禁阻止环。领域 crate 之间禁止直接依赖。
-/// FFI 出站绑定可消费 Geometry，及点名的 Algo 公共核；其它 Algorithm/Domain 仍禁止。
+/// FFI 出站绑定可消费 Geometry、Algo 点集和 CAD 约束。其它 Algorithm/Domain 仍禁止。
 /// GPU 等其他集成后端保持原限制。所有登记层均不得反向依赖 FFI。
 pub fn dependency_allowed(source: &str, dependency: &str) -> bool {
     let (Some(source), Some(dependency)) = (crate_boundary(source), crate_boundary(dependency))
@@ -217,7 +217,8 @@ pub fn dependency_allowed(source: &str, dependency: &str) -> bool {
     }
     // 只扩语言绑定的消费方向；不将 GPU 或整个 Integration 放开到几何层。
     if source.package == "rcmg-ffi"
-        && (dependency.layer == Layer::Geometry || dependency.package == "rcmg-algo")
+        && (dependency.layer == Layer::Geometry
+            || matches!(dependency.package, "rcmg-algo" | "rcmg-cad"))
     {
         return true;
     }

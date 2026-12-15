@@ -1,7 +1,7 @@
 {
   "source_state": "committed",
-  "source_commit": "718e03d4e5e3f31b1813b7326fee0c8faf0d7581",
-  "base_commit": "718e03d4e5e3f31b1813b7326fee0c8faf0d7581",
+  "source_commit": "efbab6111a5c7804a3955ecb2cca3ee1025af3d3",
+  "base_commit": "efbab6111a5c7804a3955ecb2cca3ee1025af3d3",
   "recipe": {
     "inputs": [
       {
@@ -1891,8 +1891,8 @@
     {
       "source": "rcmg/ARCHITECTURE.md",
       "path": "ARCHITECTURE.md",
-      "source_sha256": "290083bd685d282ae83b14f5d2e3e7d3b522058ad06c3dd264fc2c76b1c3fffe",
-      "sha256": "290083bd685d282ae83b14f5d2e3e7d3b522058ad06c3dd264fc2c76b1c3fffe",
+      "source_sha256": "84b513cd6866d1381f37d904a51f6c92e213dd035f7915278598743c41b76658",
+      "sha256": "84b513cd6866d1381f37d904a51f6c92e213dd035f7915278598743c41b76658",
       "transformed": false
     },
     {
@@ -24242,8 +24242,8 @@
     {
       "source": "rcmg/docs/CONTRIBUTING.md",
       "path": "docs/CONTRIBUTING.md",
-      "source_sha256": "3ef7cf746a2ba47ca59b119977ef1629e12d098cbe010b1b75b6c3c8c1909177",
-      "sha256": "3ef7cf746a2ba47ca59b119977ef1629e12d098cbe010b1b75b6c3c8c1909177",
+      "source_sha256": "c19c7d457adefa22c76517229bda5096c2b3221fa687f22e759866d2c452e178",
+      "sha256": "c19c7d457adefa22c76517229bda5096c2b3221fa687f22e759866d2c452e178",
       "transformed": false
     },
     {
@@ -26517,8 +26517,8 @@
     {
       "source": "rcmg/RCMG_PROFESSIONAL_MATH_ARCHITECTURE.md",
       "path": "RCMG_PROFESSIONAL_MATH_ARCHITECTURE.md",
-      "source_sha256": "09886428139c71d8b71e7c7d27840a080cf33e5b6640ca71bd9102d20216841c",
-      "sha256": "09886428139c71d8b71e7c7d27840a080cf33e5b6640ca71bd9102d20216841c",
+      "source_sha256": "2aa764a733c6f137876c911bee838293f4b5747cfad60eb451545f7d43c93de3",
+      "sha256": "2aa764a733c6f137876c911bee838293f4b5747cfad60eb451545f7d43c93de3",
       "transformed": false
     },
     {
@@ -26573,8 +26573,8 @@
     {
       "source": "rcmg/src/architecture/boundary.rs",
       "path": "src/architecture/boundary.rs",
-      "source_sha256": "e49580d0617a8330db1a804e32f9d03ec0cfdaa8b20bebef35cd4119d9b86fc5",
-      "sha256": "e49580d0617a8330db1a804e32f9d03ec0cfdaa8b20bebef35cd4119d9b86fc5",
+      "source_sha256": "3f93b4cbcb279079a73d01ec6473f00b5953915b70979580b939951edc808c2e",
+      "sha256": "3f93b4cbcb279079a73d01ec6473f00b5953915b70979580b939951edc808c2e",
       "transformed": false
     },
     {
@@ -26951,8 +26951,8 @@
     {
       "source": "rcmg/tests/architecture_boundaries.rs",
       "path": "tests/architecture_boundaries.rs",
-      "source_sha256": "54bd48e1353ba297260ec8cab025abf96bd1ffff9b7bf3dc51ebddde456e11f9",
-      "sha256": "54bd48e1353ba297260ec8cab025abf96bd1ffff9b7bf3dc51ebddde456e11f9",
+      "source_sha256": "497cff4cee8bc6d216aeb60fbaeb8430f9ca52ba73b73b53acf083f988466377",
+      "sha256": "497cff4cee8bc6d216aeb60fbaeb8430f9ca52ba73b73b53acf083f988466377",
       "transformed": false
     },
     {

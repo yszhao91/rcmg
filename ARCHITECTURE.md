@@ -68,15 +68,15 @@ RCMG 采用“实现唯一归属、稳定门面访问、领域只做适配、边
 | Geometry | 图元、曲线、曲面、网格、拓扑、空间索引 | 仅 Foundation 至 Geometry |
 | Algorithm | 约束、碰撞、通用几何算法 | 仅 Foundation 至 Algorithm |
 | Domain | CAD、物理、机器人、BIM 等语义适配 | 仅 Foundation 至 Algorithm，禁止领域之间直接依赖 |
-| Integration | GPU、FFI 外围集成 | 默认仅 Foundation/Core/Mathematics/Integration；仅 FFI 可额外消费 Geometry 及点名的 rcmg-algo。任何登记层均不可依赖 FFI |
+| Integration | GPU、FFI 外围集成 | 默认仅 Foundation/Core/Mathematics/Integration；仅 FFI 可额外消费 Geometry、rcmg-algo 和 rcmg-cad。任何登记层均不可依赖 FFI |
 
 ### FFI 是出站绑定，GPU 保持原依赖限制
 
-`rcmg-ffi` 仍登记为 Integration，其 [Cargo 清单](crates/rcmg-ffi/Cargo.toml) 的 `javascript` feature 实际启用 `rcmg-geometry`、`rcmg-mesh`、`rcmg-curve`、`rcmg-spatial`、`rcmg-topo`，转换外部数组后调用原 Geometry 内核。为表达这一职责，`dependency_allowed` 仅对来源为 `rcmg-ffi` 的 Geometry 消费开放，并为0.2的普通DT/Voronoi准许点名的 `rcmg-algo` Owner；仍禁止其它 Algorithm、Domain 或未登记的 App/编辑器包。这是依赖准入，不是已实现正式绑定的声明；此节点尚未新增 Algo 可选依赖或导出。
+`rcmg-ffi` 是末端 Integration 消费者。[Cargo 清单](crates/rcmg-ffi/Cargo.toml)的 `javascript` 特性按需启用几何、网格、曲线、空间、拓扑，以及 0.2 的 `rcmg-algo` 点集和 0.3 的 `rcmg-cad` 平面约束。后两项各自点名登记。CAD 提供原约束图、局部尺寸事务和诊断，FFI 仅负责索引、数组和生命周期。默认特性、C 和 Python 不因此启用草图求解器。
 
 `rcmg-gpu` 和其他 Integration 包没有该例外，仍不能依赖 Geometry/Algorithm/Domain。所有已登记 crate 都禁止反向依赖 `rcmg-ffi`；根 facade 的可选装配不属于这里的子 crate 层级。规则防止算法内核反过来依赖绑定，不要求删掉真实绑定、复制算法或新增无意义适配层。
 
-[依赖集成测试](tests/architecture_boundaries.rs)既扫描 manifest 声明，也核对 FFI→五个实际 Geometry 依赖、GPU→相同依赖的拒绝、FFI→Algo 的点名许可及其它 Algorithm/Domain 的拒绝及所有登记层→FFI 的拒绝。manifest 扫描包含可选依赖，不因 feature 未启用而忽略。[check_deps 工具](scripts/check_deps/src/main.rs)复用同一规则。该有限修复的测试已纳入发布前工作流，实际执行结果须查对应日志；写入规则和加入测试不代表全库门禁、算法迁移或产品消费者已经全部通过。
+[依赖集成测试](tests/architecture_boundaries.rs)扫描实际清单，核对 FFI 消费几何层、Algo 和 CAD 的正向路径。负控遍历其它算法和领域库，禁止 GPU 借用相同例外，禁止所有子库反向依赖 FFI。
 
 ## 唯一能力归属
 
@@ -186,7 +186,7 @@ RCMG 的定位是可独立使用的数据结构、数学、计算几何、物理
 - `push/pull`、草图偏置、参数化重建和装配求解分别按实际合同审查。原生可调用、WASM 编译、JS/Python 可调用、交互示例和性能通过分别记录；接口名称不证明全部场景支持。
 - 通用能力按原 Owner 单一实现，语义不同的精确 B-Rep、网格操作与近似方法保留不同合同。迁移核对精度/单位、退化/未知、预算/取消、稳定 ID、版本失效、借用/分配及真实消费者，不用同名包装掩盖成本。
 
-完整 SDK 的语言绑定目标是按 feature 作为末端消费者，能调用需要暴露的数学、Geometry、Algorithm 和 Domain API；算法/领域库继续禁止反向依赖绑定。**现行 `rcmg-ffi` 规则额外开放 Geometry 和点名 Algo，未放开其它 Algorithm/Domain**，因此约束/建模绑定保持未接通，不以 Rust 接口存在推导已可在 JS/Python 调用。点名许可与正反依赖门禁已落在原 `boundary.rs`；实际绑定仍须同步可选依赖、发布闭包及具体语言消费者。其它 Owner 的准入须另行审核原规则和正反依赖测试，不能借此泛化。`rcmg-gpu` 的原依赖限制独立维护，不随语言绑定放宽。
+完整 SDK 通过特性选择语言接口。0.3 候选的约束能力限于[有向弧与平面草图接口](docs/WEB_AND_RUST_USAGE.md)。新增 Owner 必须同步审查依赖方向、可选特性、独立打包和真实语言消费者。现有许可不扩展到其它算法或领域库。
 
 ### 对外按能力和工作流展示
 

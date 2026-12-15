@@ -127,7 +127,7 @@ rcmg::numerics::tensor
 | ALG-07/09 | 原Xor R8 Perlin fBm纹理配置、采样/量化与预算已移到`rcmg-game::noise_texture`，Xor旧入口已删除，工具直达Game。 | 正文与原提交一致，Owner2/宿主2及真实CLI/MCP9组通过；保留行优先、种子、单轴中心、f64累积和原f32噪声核，非无缝。二维灰度图与三维样本视图只消费原结果，Vue3输入及15前端通过；独立113例219预设/904随机及公开c7d0969有限网页/原始R8字节通过。GPU纹理/资产链及其它噪声合同仍开放。 |
 | ALG-04/05/06/07 | XDM 直接建模已调用 `rcmg-cad::api::modeling::direct`；`xor-cad/src/sketch/curve_offset.rs` 同时包含原参数曲线偏移适配、解析图元计算和宿主 SketchGeometry/ID 写入。 | 模型修改/参数化/装配在 RCMG 领域 API 完整暴露；混合文件按计算与作者事务拆解。通用偏置计算继续下沉原 Curve/Geometry 内核，保留类型/身份、精度、退化和原作者历史，不能整体搬 UI/项目文档。 |
 | ALG-01/02/04/07 | 原Game通用图搜索已归Core，原Frustum归Geometry；Xor-culling不再转发基础类型。 | 原Graph/WeightedGraph、深度范围/退化错误和算法测试整体迁移；Xor仅保领域身份批处理/可见性调度。Owner与工具首轮通过，真实渲染/发行见[本轮](../process/reviews/RCMG_DIRECT_MIGRATION_2026-12-05.md)；未关闭全部可见性能力。 |
-| ALG-08 | 原 `boundary.rs` 及5项集成测试只允许 FFI 额外消费 Geometry，Algorithm/Domain 依赖目前被拒绝。 | 完整约束/建模 SDK 的按需语言绑定应作为末端消费者；先同步原依赖规则、反向依赖负控、feature/发布闭包和真实语言消费者，再扩展，不能笼统放宽 GPU 后端或提前计绑定可用。 |
+| ALG-08 | `boundary.rs` 对 FFI 额外开放 Geometry、点名的 Algo 点集和 CAD 平面约束。其它算法和领域库仍被拒绝。 | 语言绑定按需作为末端消费者。变更同时核对反向依赖负控、feature、独立发行闭包和实际消费者。GPU 限制保持不变。 |
 
 实施按“纯合同/已有核复用 → 通用批量/有状态查询 → 建模/求解混合职责 → 生成与领域消费者”串行推进。每片先独立 RCMG 消费者和两个有意义的输入/适配情景，再验原 Xor 调用链，检查精度/失败、稳定身份/历史、分配/冷暖与长尾。文档方案先登记；编译、性能和迁移状态按实际证据回写，不能提前签已下沉。
 
