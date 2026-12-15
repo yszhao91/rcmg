@@ -70,7 +70,9 @@ export function resultFacts(summary) {
   }
   if(summary.demo==='boolean-flange')return [
     ...(summary.slot?[{label:'槽总长 m / Overall length',value:precise(summary.slot.length_m)},
-      {label:'槽草图剩余自由度 / DOF',value:summary.slot.remaining_dof}]:[]),
+      {label:'槽草图剩余自由度 / DOF',value:summary.slot.remaining_dof},
+      ...(summary.slot.face_references?[{label:'已追踪槽边 / Traced edges',
+        value:Object.values(summary.slot.face_references).filter(r=>r.result_faces.length).length+' / '+summary.slot.edges.length}]:[])]:[]),
     {label:'刀具实体 / Tools',value:summary.tool_solids},{label:'结果实体 / Solids',value:summary.final.solids},
     {label:'原生面 / Faces',value:summary.final.faces},{label:'圆柱面 / Cylinders',value:summary.final.cylindrical_faces},
     {label:'体积 m³ / Volume',value:precise(summary.final.volume_m3)}];

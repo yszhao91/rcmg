@@ -74,7 +74,7 @@ impl ConstraintSolver {
         }
         let result = self
             .solve_selected_regions(&regions, workspace, &[])
-            .map(|solved| self.aggregate_regions(solved));
+            .map(super::region_results::aggregate_regions);
         if !matches!(&result, Ok(report) if report.converged) {
             for (i, original) in replacements {
                 self.constraints[i] = original;
@@ -173,5 +173,30 @@ mod tests {
             assert!(s.solve().unwrap().converged);
             assert_eq!(x(&s, a), 1.);
         }
+    }
+
+    #[test]
+    fn local_rank_and_fixed_counts_exclude_other_free_regions() {
+        let mut s = ConstraintSolver::new();
+        let first = pair(&mut s, false);
+        pair(&mut s, false);
+        let all = s.solve().unwrap().dof_analysis;
+        assert_eq!(
+            (all.total_dof, all.fixed_dof, all.remaining_dof),
+            (12, 6, 4)
+        );
+        let mut w = ConstraintSolveWorkspace::default();
+        for local in [
+            s.solve_length_edits(&[(0, 1.2)], &mut w).unwrap(),
+            s.solve_affected(&[first]).unwrap(),
+        ] {
+            let r = local.dof_analysis;
+            assert_eq!(
+                (r.total_dof, r.fixed_dof, r.jacobian_rank, r.remaining_dof),
+                (6, 3, 1, 2)
+            );
+            assert_eq!(local.region_count, 1);
+        }
+        assert_eq!(s.solve().unwrap().dof_analysis, all);
     }
 }

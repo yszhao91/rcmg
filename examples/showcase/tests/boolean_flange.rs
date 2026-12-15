@@ -83,6 +83,28 @@ fn driven_slot_rebuilds_with_analytic_volume_and_closed_shells() {
             let result = &output["summary"]["final"];
             assert_eq!(result["solids"], solids);
             assert_eq!(result["shells"], solids);
+            assert_eq!(result["audit_present"], true);
+            let references = slot["face_references"].as_object().unwrap();
+            assert_eq!(references.len(), 6);
+            for edge in slot["edges"].as_array().unwrap() {
+                let r = &references[&format!("slot/{}", edge.as_str().unwrap())];
+                let faces = r["result_faces"].as_array().unwrap();
+                assert!(!faces.is_empty(), "{op} {edge}: {r}");
+                assert_eq!(
+                    r["status"],
+                    if faces.len() == 1 { "unique" } else { "split" }
+                );
+                for face in faces {
+                    let inputs = result["face_sources"][face.as_u64().unwrap() as usize]
+                        .as_array()
+                        .unwrap();
+                    assert!(
+                        inputs
+                            .iter()
+                            .any(|s| s["operand"] == "Tool" && s["face"] == r["tool_face"])
+                    );
+                }
+            }
             assert!(
                 result["face_sources"]
                     .as_array()

@@ -8,6 +8,8 @@ RCMG is a reusable Rust mathematics and geometry kernel, combining **data struct
 
 **Quick start:** [Rust / Cargo](#rust-quick-start) · [npm / Node / browser TypeScript](#npm)
 
+> **[0.3.0-rc.1 development candidate](docs/releases/0.3.0.md)** adds directed arc editing, planar sketch transactions, flange face history and Web bindings. Publication is on hold until both Releases 3 and 4 are complete. Registry commands below still use 0.2.0.
+
 > **RCMG 0.2.0.** This version adds formal f64 material Booleans, offsets/strokes, ordinary 2D Delaunay and its same-graph Voronoi dual with concave/holed clipping. Rust and npm/TypeScript call the same Owners; original u64 identities, duplicate cohorts, adjacency and atomic edits are preserved. The npm surface has 10 functions, 11 classes and 5 enums, not 26 algorithms.
 > Source/CI/Pages, registry installation and GitHub Release are separate gates. Current channel status and limitations are recorded in [the release ledger](docs/releases/0.2.0.md); check each distribution channel in that ledger. [Contracts and integration](docs/WEB_AND_RUST_USAGE.md).
 

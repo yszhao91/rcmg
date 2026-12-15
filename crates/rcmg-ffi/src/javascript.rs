@@ -1,12 +1,14 @@
 //! JavaScript 只负责数组合同和错误传递，不持有第二套几何算法。
+pub mod arcs;
 mod batch;
 mod curves;
+pub mod delaunay;
 mod geometry;
 mod limits;
-pub mod delaunay;
 mod matrix;
 pub mod planar;
 mod polynomial;
+pub mod sketch;
 mod spatial;
 
 #[cfg(test)]

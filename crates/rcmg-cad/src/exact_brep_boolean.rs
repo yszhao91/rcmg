@@ -52,6 +52,18 @@ pub struct ExactBrepBooleanResult {
     pub audit: Option<ExactSolidAuditReport>,
 }
 
+impl ExactBrepBooleanResult {
+    /// 按本轮操作数和来源面查询全部后代。迭代器按结果面索引递增，不分配。
+    /// 空集表示没有来自该面的结果；有多个后代时调用者不得擅自认领第一项。
+    /// 来源面索引只在本轮有效，跨重建须先由原特征的持久名称解出本轮来源。
+    pub fn faces_from(&self, source: ExactBrepFaceSource) -> impl Iterator<Item = FaceId> + '_ {
+        self.face_sources
+            .iter()
+            .enumerate()
+            .filter_map(move |(i, sources)| sources.contains(&source).then_some(FaceId(i)))
+    }
+}
+
 /// 精确布尔分派失败；不会把内核失败隐藏成显示网格。
 #[derive(Debug, Clone)]
 pub enum ExactBrepBooleanError {

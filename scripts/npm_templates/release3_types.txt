@@ -1,0 +1,17 @@
+
+function checkSketchSurface(): void {
+  const s = new release2.ConstraintSketch();
+  const a = s.addPoint(-1,0,true), b=s.addPoint(1,0,true), c=s.addPoint(0,0,false);
+  s.arcRadii(c,a,b);
+  const h:number=s.arcSagitta(c,a,b,true,.5);
+  const first:release2.SketchSolveResult=s.solve();
+  if(!first.converged) throw new Error('initial solve failed');
+  first.free();
+  const r=s.editLengths(Uint32Array.of(h),Float32Array.of(1.25));
+  const xy:Float32Array=s.pointsM(), diagnostics:Float64Array=r.diagnostics();
+  if (!r.converged || r.remainingDof!==0 || xy.length!==6 || !diagnostics.length) throw new Error('edit failed');
+  r.free();s.free();
+  const arc=Float64Array.of(0,0,0,1,0,0,0,1,0,0,0,1);
+  const cut:Float64Array=release2.splitCircularArc(arc,false,.5);
+  if(cut.length!==24)throw new Error('arc split failed');
+}

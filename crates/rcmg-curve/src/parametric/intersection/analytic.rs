@@ -10,16 +10,16 @@ pub(super) fn intersections(
     first: &ParametricCurve,
     second: &ParametricCurve,
     tolerance: f32,
-) -> Option<Vec<[f32; 2]>> {
-    match (first, second) {
+) -> Result<Option<Vec<[f32; 2]>>, crate::CurveIntersectionError> {
+    Ok(match (first, second) {
         (ParametricCurve::Line { start, end }, curve) if circle(curve).is_some() => {
-            Some(line_circle(*start, *end, curve, tolerance))
+            Some(line_circle(*start, *end, curve, tolerance)?)
         }
         (curve, ParametricCurve::Line { start, end }) if circle(curve).is_some() => {
-            Some(swapped(line_circle(*start, *end, curve, tolerance)))
+            Some(swapped(line_circle(*start, *end, curve, tolerance)?))
         }
         (first, second) if circle(first).is_some() && circle(second).is_some() => {
-            Some(circle_circle(first, second, tolerance))
+            Some(circle_circle(first, second, tolerance)?)
         }
         (ParametricCurve::Line { start, end }, curve) if ellipse(curve).is_some() => {
             Some(line_ellipse(*start, *end, curve, tolerance))
@@ -28,7 +28,7 @@ pub(super) fn intersections(
             Some(swapped(line_ellipse(*start, *end, curve, tolerance)))
         }
         _ => None,
-    }
+    })
 }
 
 fn line_circle(
@@ -36,59 +36,69 @@ fn line_circle(
     end: XYZ<f32>,
     curve: &ParametricCurve,
     tolerance: f32,
-) -> Vec<[f32; 2]> {
-    let (center, radius) = circle(curve).expect("解析分派已确认圆曲线");
-    let direction = end - start;
-    let relative = start - center;
-    let a = dot2(direction, direction);
-    let b = 2.0 * dot2(relative, direction);
-    let c = dot2(relative, relative) - radius * radius;
-    roots(a, b, c, tolerance)
-        .into_iter()
-        .filter_map(|line_parameter| {
-            if !in_unit_domain(line_parameter, tolerance, direction.length()) {
-                return None;
-            }
-            let point = start + direction * line_parameter;
-            let curve_parameter = accepted_parameter(curve, point, tolerance)?;
-            Some([line_parameter.clamp(0.0, 1.0), curve_parameter])
-        })
-        .collect()
+) -> Result<Vec<[f32; 2]>, crate::CurveIntersectionError> {
+    use rcmg_geometry::line_incidence::LineParameterDomain;
+    Ok(super::round_line::query(
+        curve,
+        [[start.x, start.y], [end.x, end.y]],
+        LineParameterDomain::Segment,
+        tolerance,
+    )?
+    .intersections
+    .into_iter()
+    .filter_map(|hit| Some([hit.t2?, hit.t1]))
+    .collect())
 }
 
 fn circle_circle(
     first: &ParametricCurve,
     second: &ParametricCurve,
     tolerance: f32,
-) -> Vec<[f32; 2]> {
-    let (a, radius_a) = circle(first).expect("解析分派已确认第一条圆曲线");
-    let (b, radius_b) = circle(second).expect("解析分派已确认第二条圆曲线");
-    let delta = b - a;
-    let distance = (delta.x * delta.x + delta.y * delta.y).sqrt();
-    if distance <= tolerance
-        || distance > radius_a + radius_b + tolerance
-        || distance < (radius_a - radius_b).abs() - tolerance
-    {
-        return Vec::new();
+) -> Result<Vec<[f32; 2]>, crate::CurveIntersectionError> {
+    use crate::CurveIntersectionError as Error;
+    for curve in [first, second] {
+        if let ParametricCurve::CircularArc { start, .. } = curve {
+            curve
+                .project_circular_arc(*start)
+                .map_err(|_| Error::InvalidInput)?;
+        }
     }
-    let along =
-        (radius_a * radius_a - radius_b * radius_b + distance * distance) / (2.0 * distance);
-    let height_squared = (radius_a * radius_a - along * along).max(0.0);
-    let height = height_squared.sqrt();
-    let unit = XYZ::new(delta.x / distance, delta.y / distance, 0.0);
-    let base = a + unit * along;
-    let normal = XYZ::new(-unit.y, unit.x, 0.0);
-    let count = if height <= tolerance { 1 } else { 2 };
-    (0..count)
-        .filter_map(|index| {
-            let sign = if index == 0 { 1.0 } else { -1.0 };
-            let point = base + normal * (height * sign);
-            Some([
-                accepted_parameter(first, point, tolerance)?,
-                accepted_parameter(second, point, tolerance)?,
-            ])
-        })
-        .collect()
+    let (a, ra) = circle(first).ok_or(Error::InvalidInput)?;
+    let (b, rb) = circle(second).ok_or(Error::InvalidInput)?;
+    let dx = f64::from(b.x) - f64::from(a.x);
+    let dy = f64::from(b.y) - f64::from(a.y);
+    let d = dx.hypot(dy);
+    let tol = f64::from(tolerance);
+    let (sum, diff) = (ra + rb, ra - rb);
+    if d == 0. || d > sum + tol || d < diff.abs() - tol {
+        return Ok(Vec::new());
+    }
+    // 公共弦高用海伦公式的四个线性因子。接近内切或外切时保留小量，单位 m。
+    let along = (diff * sum + d * d) / (2. * d);
+    let height = ((sum - d) * (sum + d) * (d - diff) * (d + diff))
+        .max(0.)
+        .sqrt()
+        / (2. * d);
+    let (ux, uy) = (dx / d, dy / d);
+    let mut hits = Vec::with_capacity(2);
+    for offset in [height, -height]
+        .into_iter()
+        .take(if height == 0. { 1 } else { 2 })
+    {
+        let x = (f64::from(a.x) + ux * along - uy * offset) as f32;
+        let y = (f64::from(a.y) + uy * along + ux * offset) as f32;
+        if !x.is_finite() || !y.is_finite() {
+            return Err(Error::NumericalRange);
+        }
+        let point = XYZ::new(x, y, 0.);
+        if let (Some(u), Some(v)) = (
+            accepted_parameter(first, point, tolerance),
+            accepted_parameter(second, point, tolerance),
+        ) {
+            hits.push([u, v]);
+        }
+    }
+    Ok(hits)
 }
 
 fn line_ellipse(
@@ -131,14 +141,17 @@ fn line_ellipse(
         .collect()
 }
 
-fn circle(curve: &ParametricCurve) -> Option<(XYZ<f32>, f32)> {
+pub(super) fn circle(curve: &ParametricCurve) -> Option<(XYZ<f32>, f64)> {
+    let radius = |center: &XYZ<f32>, rim: &XYZ<f32>| {
+        (f64::from(rim.x) - f64::from(center.x)).hypot(f64::from(rim.y) - f64::from(center.y))
+    };
     match curve {
         ParametricCurve::Circle {
             center,
             rim,
             normal,
         } if normal.x == 0. && normal.y == 0. && rim.z == center.z => {
-            Some((*center, (*rim - *center).length()))
+            Some((*center, radius(center, rim)))
         }
         ParametricCurve::CircularArc {
             center,
@@ -147,7 +160,7 @@ fn circle(curve: &ParametricCurve) -> Option<(XYZ<f32>, f32)> {
             normal,
             ..
         } if normal.x == 0. && normal.y == 0. && start.z == center.z && end.z == center.z => {
-            Some((*center, (*start - *center).length()))
+            Some((*center, radius(center, start)))
         }
         _ => None,
     }
@@ -173,7 +186,10 @@ fn ellipse(curve: &ParametricCurve) -> Option<(XYZ<f32>, XYZ<f32>, XYZ<f32>)> {
 fn accepted_parameter(curve: &ParametricCurve, point: XYZ<f32>, tolerance: f32) -> Option<f32> {
     // 已确认XY支持面的解析分派；原Z仅验证有限，不能把投影求交当3D距离。
     let point = XYZ::new(point.x, point.y, curve.point_at(curve.domain().0).z);
-    let parameter = curve.nearest_parameter(point);
+    let parameter = match curve {
+        ParametricCurve::CircularArc { .. } => curve.project_circular_arc(point).ok()?.parameter,
+        _ => curve.nearest_parameter(point),
+    };
     let delta = curve.point_at(parameter) - point;
     (rcmg_core::reduction::norm([delta.x, delta.y].into_iter()) <= tolerance * 4.0)
         .then_some(parameter)
@@ -205,7 +221,4 @@ fn swapped(values: Vec<[f32; 2]>) -> Vec<[f32; 2]> {
 fn in_unit_domain(value: f32, tolerance: f32, length: f32) -> bool {
     let parameter_tolerance = tolerance / length.max(tolerance);
     (-parameter_tolerance..=1.0 + parameter_tolerance).contains(&value)
-}
-fn dot2(a: XYZ<f32>, b: XYZ<f32>) -> f32 {
-    a.x * b.x + a.y * b.y
 }

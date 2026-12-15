@@ -82,8 +82,11 @@ def verify(package: Path, output: Path, typescript: Path):
         # 消费代码只解析独立node_modules；不使用源码仓路径/别名或链接包。
         for filename in ("consumer.mjs", "consumer.mts", "consumer.cts", "browser.mts"):
             text = (Path(__file__).parent / filename).read_text(encoding="utf-8").replace("@API_NAMES@", json.dumps(provenance["api_coverage"]))
-            if provenance.get("api_profile")=="0.2" and filename.endswith((".mts",".cts")):
+            if provenance.get("api_profile") in ("0.2", "0.3") and filename.endswith((".mts",".cts")):
                 text += (Path(__file__).parent/"release2_types.txt").read_text(encoding="utf-8")
+                if provenance["api_profile"] == "0.3":
+                    text += (Path(__file__).parent/"release3_types.txt").read_text(encoding="utf-8")
+                    if filename!="browser.mts":text+='\ncheckSketchSurface();\n'
                 if filename!="browser.mts":text+='\ncheckExpandedSurface();\n'
             text=text.replace("@PACKAGE@", manifest["name"])
             (consumer / filename).write_text(text, encoding="utf-8")
@@ -100,7 +103,7 @@ def verify(package: Path, output: Path, typescript: Path):
         # 编译结果复制到独立文件名，不覆盖原JS验收脚本。
         report["typescript_esm"] = json.loads(command("typescript-esm-runtime", [node, "compiled/consumer.mjs"], consumer))
         report["typescript_cjs"] = json.loads(command("typescript-cjs-runtime", [node, "compiled/consumer.cjs"], consumer))
-        report["expanded_types_and_runtime_checked"] = provenance.get("api_profile")=="0.2"
+        report["expanded_types_and_runtime_checked"] = provenance.get("api_profile") in ("0.2", "0.3")
         report["build_provenance"] = provenance
         report["status"] = "passed"
     except Exception as error:

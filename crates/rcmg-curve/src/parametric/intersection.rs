@@ -6,6 +6,7 @@ mod analytic;
 mod implicit_line;
 mod line_projection;
 mod planar_pair;
+mod round_line;
 mod self_intersection;
 
 use alloc::vec::Vec;

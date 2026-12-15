@@ -28,7 +28,7 @@ impl ParametricCurve {
         let b = samples(other)?;
         let mut seeds = Vec::new();
         let visited_regions;
-        if let Some(hits) = analytic::intersections(self, other, tolerance) {
+        if let Some(hits) = analytic::intersections(self, other, tolerance)? {
             seeds.extend(hits);
             visited_regions = 1;
         } else {

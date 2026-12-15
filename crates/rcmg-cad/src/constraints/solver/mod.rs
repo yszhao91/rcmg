@@ -17,6 +17,7 @@ mod hierarchical_objective;
 mod model;
 mod objective;
 mod problem;
+mod region_results;
 mod relation_residual;
 mod residual;
 mod residual_geometry;

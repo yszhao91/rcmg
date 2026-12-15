@@ -75,7 +75,7 @@ pub fn run(v: &Value) -> Result<Output, String> {
     )?;
     let (mut tools, slot) = if v.get("slot_width_m").is_some() || v.get("slot_pitch_m").is_some() {
         let (tool, receipt) = super::flange_slot::tool(v, height)?;
-        (tool, Some(receipt))
+        (tool.topology, Some((receipt, tool.edges)))
     } else {
         (
             prism("star", 6, &[(0., 0.42), (0.5, 0.26)], -0.12, height + 0.24)?,
@@ -130,7 +130,8 @@ pub fn run(v: &Value) -> Result<Output, String> {
         },
     ];
     let mut summary = json!({"demo":"boolean-flange","operation":v["operation"],"teeth":teeth,"holes":holes,"tool_solids":tools.solids.len(),"final":receipt});
-    if let Some(slot) = slot {
+    if let Some((mut slot, edges)) = slot {
+        slot["face_references"] = super::flange_slot::references(&edges, &result)?;
         summary["slot"] = slot;
     }
     Ok(Output {

@@ -28,5 +28,48 @@ export function verifyRelease2(api){
  const cell=two.clipVoronoiCell(10n,f([-2,-2,2,-2,2,2,-2,2,-.5,-.5,.5,-.5,.5,.5,-.5,.5]),u([4,8]),clip),region=cell.takeMaterial();
  try{near(region.estimatedAreaM2,7.5);require_(cell.neighborSources[0]===20n,'邻域身份错误');require_(cell.constructionError<=clip.tolerance_m,'构造误差超限');}
  finally{region.free();cell.free();clip.free();two.free();}
- return {material_union:7,offset:96,stroke:24,clipped_cell:7.5,original_bigint:String(huge),ownership:'copied arrays survive free; take transfers once'};
+ return {...(api.ConstraintSketch ? {sketch:verifySketch(api,require_)}:{}), material_union:7,offset:96,stroke:24,clipped_cell:7.5,original_bigint:String(huge),ownership:'copied arrays survive free; take transfers once'};
+}
+
+// 0.3 同时核验原 0.2 出站面。Node、浏览器主线程与 Worker 从各自的已安装入口调用。
+function verifySketch(api,check){
+ const data=Float64Array.of(0,0,0,0,-1,0,0,1,0,0,0,1);
+ const close=(x,y)=>check(Math.abs(x-y)<1e-4,`unexpected value ${x} vs ${y}`);
+ const project=api.projectCircularArc(data,false,Float64Array.of(2,0,0));
+ close(project[0],.5);close(project[4],1);
+ const cut=api.splitCircularArc(data,false,.5);
+ check(cut.length===24,'split');close(cut[6],1);close(cut[15],1);
+ const part=api.trimCircularArc(data,true,.25,.75);close(part[3],-Math.SQRT1_2);
+ const line=Float32Array.of(1,-2,1,-1);
+ const hits=api.intersectCircularArcLine(new Float32Array(data),false,line,1,1e-5);
+ check(hits.length===6 && hits[5]===1,'ray tangency');close(hits[2],2);
+ const rejected=(f,reason)=>{try{f()}catch(e){check(String(e).includes(reason),String(e));return}throw Error('expected '+reason)};
+ rejected(()=>api.splitCircularArc(data,false,0),'ParameterOutside');
+ rejected(()=>api.trimCircularArc(new Float64Array(12),false,.2,.8),'Degenerate');
+ const s=new api.ConstraintSketch();
+ try {
+  const a=s.addPoint(-1,0,true),b=s.addPoint(1,0,true),c=s.addPoint(0,0,false);
+  s.arcRadii(c,a,b);
+  const h=s.arcSagitta(c,a,b,true,.5);
+  // 第二个独立弧保持固定尺寸。局部编辑的自由度、秩和残差都只应统计第一弧。
+  const d=s.addPoint(3,0,true),e=s.addPoint(5,0,true),f=s.addPoint(4,0,false);
+  s.arcRadii(f,d,e);s.arcSagitta(f,d,e,true,.5);
+  let r=s.solve();
+  try {check(r.converged && r.remainingDof===0 && r.regionCount===2,'initial solve');close(s.pointsM()[5],-.75)} finally {r.free()}
+  const old=s.fork();
+  try {
+   for(const value of [.8,1.,1.25,1.5,.5]){
+    r=s.editLengths(Uint32Array.of(h),Float32Array.of(value));
+    try {check(r.converged && r.regionCount===1 && r.remainingDof===0,'edit');close(s.pointsM()[5],(value-1/value)*.5);close(s.pointsM()[11],-.75)} finally {r.free()}
+   }
+   const before=s.pointsM();
+   rejected(()=>s.editLengths(Uint32Array.of(h,h),Float32Array.of(.6,.7)),'InvalidInput');
+   check(s.pointsM().every((v,i)=>v===before[i]),'partial batch');
+   old.distance(a,b,3);
+   r=old.solve();
+   try {check(!r.converged && r.diagnostics().length>0 && r.pointRegions().length>0,'conflict')} finally {r.free()}
+   close(old.pointsM()[5],-.75);
+  }finally {old.free()}
+  return {edits:5,conflict:true,arc_t:project[0],ray_t:hits[2]};
+ }finally{s.free()}
 }

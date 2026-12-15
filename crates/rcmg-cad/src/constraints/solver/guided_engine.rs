@@ -31,7 +31,7 @@ impl ConstraintSolver {
             .cloned()
             .collect::<Vec<_>>();
         let solved_regions = self.solve_selected_regions(&regions, workspace, goals)?;
-        let mut result = self.aggregate_regions(solved_regions);
+        let mut result = super::region_results::aggregate_regions(solved_regions);
         result.transient_goal_residuals = transient_goal_residuals(goals, &self.entities)?;
         Ok(result)
     }

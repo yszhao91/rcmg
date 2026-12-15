@@ -1,16 +1,20 @@
 //! 法兰实例的对称长圆槽。尺寸通过原约束求解器确定，实体保留直线和半圆的原生参数。
 use crate::model::number;
+use rcmg_cad::api::kernel::boolean::{
+    BooleanOperandSide, ExactBrepBooleanResult, ExactBrepFaceSource,
+};
 use rcmg_cad::constraints::{
     Constraint as C, ConstraintAxis, ConstraintSolver, GeometricEntity as E, SolverParams,
 };
 use rcmg_cad::constraints::{EntityId, solver::ConstraintSolveWorkspace};
+use rcmg_cad::{ExactExtrudeResult, ExtrudedEdgeProvenance};
 use rcmg_cad::{ExactProfileEdge, ExactProfileLoop, ExactProfileRegion, extrude_exact_regions};
 use rcmg_core::XYZ;
-use rcmg_topo::{BRepTopology, CurveGeometry};
+use rcmg_topo::CurveGeometry;
 use serde_json::{Value, json};
 use std::f32::consts::FRAC_PI_2;
 
-pub(super) fn tool(input: &Value, height: f32) -> Result<(BRepTopology, Value), String> {
+pub(super) fn tool(input: &Value, height: f32) -> Result<(ExactExtrudeResult, Value), String> {
     // 最大半长 0.32 + 0.19 = 0.51 m，距最内侧螺栓孔边缘至少 0.06 m。
     let width = number(input, "slot_width_m", 0.12, 0.38)? as f32;
     let pitch = number(input, "slot_pitch_m", 0.24, 0.64)? as f32;
@@ -149,7 +153,7 @@ impl SlotSketch {
     }
 }
 
-fn extrude(half: f32, radius: f32, height: f32) -> Result<BRepTopology, String> {
+fn extrude(half: f32, radius: f32, height: f32) -> Result<ExactExtrudeResult, String> {
     let base = XYZ::Z * -0.12;
     let right = base + XYZ::X * half;
     let left = base - XYZ::X * half;
@@ -191,13 +195,42 @@ fn extrude(half: f32, radius: f32, height: f32) -> Result<BRepTopology, String> 
             ],
         },
     };
-    Ok(extrude_exact_regions(
+    extrude_exact_regions(
         &[region],
         base,
         XYZ::X,
         XYZ::Y,
         XYZ::Z * (height + 0.24),
         1e-6,
-    )?
-    .topology)
+    )
+    .map_err(String::from)
+}
+
+/// 从草图名称经本轮拉伸侧面追到布尔结果面。后续螺栓只追加到工具体，不改变槽面索引。
+pub(super) fn references(
+    edges: &[ExtrudedEdgeProvenance],
+    result: &ExactBrepBooleanResult,
+) -> Result<Value, String> {
+    let mut names = serde_json::Map::new();
+    for edge in edges {
+        let source = ExactBrepFaceSource {
+            operand: BooleanOperandSide::Tool,
+            face: edge.side_face,
+        };
+        let faces = result.faces_from(source).map(|id| id.0).collect::<Vec<_>>();
+        if names
+            .insert(
+                edge.source_name.clone(),
+                json!({
+                    "tool_face":edge.side_face.0,
+                    "status":match faces.len(){0=>"removed",1=>"unique",_=>"split"},
+                    "result_faces":faces
+                }),
+            )
+            .is_some()
+        {
+            return Err(format!("Duplicate slot reference: {}", edge.source_name));
+        }
+    }
+    Ok(Value::Object(names))
 }

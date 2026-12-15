@@ -10,6 +10,7 @@ use rcmg_core::{FloatScalar, XYZ};
 impl<T: FloatScalar> ParametricCurve<T> {
     /// 在参数域内部精确打断一条开放曲线。
     pub fn split_at(&self, parameter: T) -> Result<(Self, Self), CurveEditError> {
+        super::validate_arc(self)?;
         if !self.is_valid() {
             return Err(CurveEditError::DegenerateCurve);
         }

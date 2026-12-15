@@ -32,6 +32,9 @@ pub(super) fn query(
             return linear(curve, source, points, domain, tolerance);
         }
     }
+    if super::analytic::circle(curve).is_some() {
+        return super::round_line::query(curve, points, domain, tolerance);
+    }
     nonlinear::query(curve, points, domain, tolerance)
 }
 fn linear(

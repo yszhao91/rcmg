@@ -13,7 +13,7 @@ else:
     from npm_api import surface, validate_declaration
 
 TEMPLATES = Path(__file__).with_name("npm_templates")
-DEFAULT_VERSION = "0.2.0"
+DEFAULT_VERSION = "0.3.0-rc.1"
 
 
 def sha(data):
@@ -79,7 +79,9 @@ def prepare(web: Path, node: Path, legal: Path, output: Path, *, name="@xort/rcm
         legal, registry_report, registry_report_sha256, expected_lock_sha256, extra_legal)
     payloads.update(legal_payloads)
     inputs.extend(legal_inputs)
-    guide = (TEMPLATES / "README.release2.md").read_text(encoding="utf-8") if api["profile"]=="0.2" else ""
+    guide = (TEMPLATES / "README.release2.md").read_text(encoding="utf-8") if api["profile"] in ("0.2","0.3") else ""
+    if api["profile"] == "0.3":
+        guide += (TEMPLATES / "README.release3.md").read_text(encoding="utf-8")
     readme=(TEMPLATES / "README.md").read_text(encoding="utf-8").replace("@RELEASE2_GUIDE@",guide)
     payloads["README.md"] = readme.replace("@PACKAGE@", name).replace("@VERSION@", version).replace("@API_SCOPE_CN@",api["description_cn"]).replace("@API_SCOPE_EN@",api["description_en"]).encode("utf-8")
     payloads["package.json"] = json_bytes({

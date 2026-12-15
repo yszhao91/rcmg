@@ -43,10 +43,24 @@ impl fmt::Display for CurveEditError {
     }
 }
 
+/// 求解器迭代中允许临时不等半径，精确编辑必须在提交前确认原弧确实存在。
+fn validate_arc<T: rcmg_core::FloatScalar>(
+    curve: &super::ParametricCurve<T>,
+) -> Result<(), CurveEditError> {
+    if let super::ParametricCurve::CircularArc { start, .. } = curve {
+        curve.project_circular_arc(*start).map_err(|e| match e {
+            super::ArcProjectionError::NumericRange => CurveEditError::NumericRange,
+            _ => CurveEditError::DegenerateCurve,
+        })?;
+    }
+    Ok(())
+}
+
 /// 编辑不改变作者；不能将非有限或非法新控制数据发布为成功。
 fn checked<T: rcmg_core::FloatScalar>(
     curve: super::ParametricCurve<T>,
 ) -> Result<super::ParametricCurve<T>, CurveEditError> {
+    validate_arc(&curve).map_err(|_| CurveEditError::NumericRange)?;
     if curve.is_valid() {
         Ok(curve)
     } else {

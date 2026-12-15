@@ -8,6 +8,7 @@ use rcmg_core::{FloatScalar, XYZ};
 impl<T: FloatScalar> ParametricCurve<T> {
     /// 精确保留两个参数之间的子曲线。
     pub fn segment_between(&self, first: T, second: T) -> Result<Self, CurveEditError> {
+        super::validate_arc(self)?;
         if !self.is_valid() {
             return Err(CurveEditError::DegenerateCurve);
         }
