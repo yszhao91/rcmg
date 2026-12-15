@@ -318,6 +318,17 @@ impl Constraint {
                 parameter_b,
                 ..
             } => parameter(*curve_a, *parameter_a) && parameter(*curve_b, *parameter_b),
+            Self::CurveWeight {curve, index, parameter} => {
+                let Some(GeometricEntity::Curve(source))=entity(*curve) else {return Some("权重需要参数曲线")};
+                // 维持有理二次的 CAD 准入下限，B 样条全部权重须严格为正。
+                let floor=if matches!(source,rcmg_curve::ParametricCurve::RationalQuadratic{..}){1e-6}else{0.};
+                super::curve_solver::weight(source,*index).is_some_and(|w| *w>floor)
+                    && matches!(entity(*parameter), Some(GeometricEntity::Parameter(p))
+                        if !p.periodic && p.minimum>floor && (p.minimum..=p.maximum).contains(&p.value))
+            }
+            Self::NormalAxis {entity:id,axis} =>
+                line(*axis) && entity(*id).and_then(super::curve_solver::normal).is_some(),
+            Self::CurveDirection {curve,parameter:at,axis,..} => line(*axis) && parameter(*curve,*at),
             Self::CurveLengthRelation {
                 curve_a,
                 curve_b,

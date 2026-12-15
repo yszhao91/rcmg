@@ -315,4 +315,10 @@ super::declaration::declare_constraints! {
         ratio: f32,
         offset_m: f32,
     },
+    /// 绑定有理曲线的正权重和无量纲标量实体。二次曲线只选中间极点（下标 1）。
+    CurveWeight { curve: EntityId, index: usize, parameter: EntityId },
+    /// 圆或弧的单位法向与线段从起点到终点的方向一致。
+    NormalAxis { entity: EntityId, axis: EntityId },
+    /// 原生参数处的切线方向与独立空间轴的关系，不要求切点落在轴上。
+    CurveDirection { curve: EntityId, parameter: EntityId, axis: EntityId, alignment: TangentAlignment },
 }

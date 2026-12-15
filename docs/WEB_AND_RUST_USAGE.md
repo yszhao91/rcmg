@@ -13,7 +13,7 @@
 | `rcmg_run` | `{"id":"civil-railway","parameters":{"height_m":7,"transition_m":3.1,"pile_stub_m":2.8}}` | 读两向半径、垫石外角边距、桩位和每个闭壳的体积 |
 | `rcmg_describe` | `{"id":"civil-portal"}` | 读取单位、预设、可选字段范围和 Rust 来源 |
 | `rcmg_run` | `{"id":"civil-portal","parameters":{"portal_type":"oblique","shoulder_ratio":0.48,"cut_slope":0.62}}` | 用 input 重放，读 summary.compound、parts 和 volume_m3 |
-| `rcmg_constraint_help` | `{}` | 查询 54 种原生约束的字段，取 example 直接传给求解工具 |
+| `rcmg_constraint_help` | `{}` | 查询 57 种原生约束的字段，取 example 直接传给求解工具 |
 | `rcmg_solve` | 使用下方任意组合输入 | 检查 converged、remaining_dof、redundant_equations 和 residual，按零起索引读取 entities |
 
 ```json
@@ -39,6 +39,10 @@
 每个新增或修改的功能同时补齐 MCP 的发现、字段、合法域、单位、调用、诊断与重放测试。新增原生示例按目录自动进入工具，新增约束随原枚举生成字段表。独立 CI 执行 `cargo test --manifest-path examples/showcase/Cargo.toml --test mcp --test civil`，用真实进程逐预设验证搜索、描述和调用。未登记成原生示例的 Rust API、仅 Web 的入口和宿主写操作不计入此覆盖。
 
 ## 0.4.0 的有向弧和约束草图
+
+`ConstraintSketch.addWeightParameter(value, minimum, maximum, fixed)` 新建正的无量纲标量。用 `curveWeight(curve, index, parameter)` 绑定有理二次曲线的中间权重（索引 1）或 NURBS 极点权重（索引从零起）。固定标量可驱动权重，释放标量可通过曲线上点反求。每个可动极点只占一个额外标量。用 `curveWeightValue(curve, index)` 读取结果。
+
+`normalAxis(entity, axis)` 将圆或圆弧的单位法向绑定到有向线段，修改位置与半径仍需各自约束。每个可动法向占三个额外标量。用 `curveNormal(entity)` 取回 xyz。`curveDirection(curve, parameter, axis, alignment)` 使原生参数处的切向与线段方向对齐，支持 `same`、`opposite` 和 `any`。两种轴都使用 `addLine` 创建的起点到终点，长度以 m 计，方向无量纲。
 
 `ConstraintSketch.equalAnglePoints(ids, branchA, branchB, normal)` 使用六个点下标，每组三个依次为起点、顶点和终点。两组分支分别选 `cw`、`ccw`、`minor` 或 `reflex`。坐标以 m 计，法向无量纲。射线长度必须大于 1e-8 m。
 
@@ -95,7 +99,7 @@ try {
 - `addPoint` 保持原平面策略，`addPoint3` 接受空间坐标。`pointsM()` 仅返回各点的 XY，与 `pointIds()` 一一对应。混合图只能用方法返回的全局索引引用实体，查询原参数使用 `entityState(id)`。所有索引必须是当前图返回的非负整数。
 - 直接尺寸实体使用 `addLine/addCircle/addArc`。有限参数求值和连续性使用 `addCurveLine/addCurveCircle/addCircularArc/addEllipse/addEllipticArc/addParabola/addHyperbola/addRationalQuadratic/addBezier/addBSpline`。控制点按 XYZ 交错，每条样条最多 128 个。向量都用 Float32Array，平行距与两点对夹角的四个端点按 a0、a1、b0、b1 放在 Uint32Array。
 - `curveContinuity` 支持 G0、G1、G2，切向可选 same、opposite、any。G0 只约束位置。G2 对比曲率向量，反向不翻转曲率。两条固定曲线即使可以相切也可能无法达到 G2。检查收敛状态后再提交。
-- `curveControlPoint` 的选择器支持 start、end、center、rim、major、minor 和 control。仅 control 接受零以外的索引。权重和节点是固定元数据。
+- `curveControlPoint` 的选择器支持 start、end、center、rim、major、minor 和 control。仅 control 接受零以外的索引。结点向量保持固定。未显式绑定的权重及法向保留作者值。
 
 ## 架构与能力选择
 

@@ -17,6 +17,39 @@ pub(super) fn one<S: DifferentiableScalar>(
     view: &EntityState<'_, S>,
 ) -> Result<Vec<S>, ConstraintError> {
     Ok(match constraint {
+        Constraint::CurveWeight {
+            curve,
+            index,
+            parameter,
+        } => {
+            let p = view.raw_parameter(*parameter)?;
+            // 分别约束实际权重和可行区间，避免初次超调时截断梯度。
+            alloc::vec![
+                view.weight(*curve, *index)? - p.clone(),
+                p - view.parameter(*parameter)?
+            ]
+        }
+        Constraint::NormalAxis { entity, axis } => {
+            let (a, b) = view.line(*axis)?;
+            // 三个分量共同确定方向与单位长度，避免法向模长成为虚假自由度。
+            view.normal(*entity)?
+                .sub(unit(b.sub(a))?)
+                .into_iter()
+                .collect()
+        }
+        Constraint::CurveDirection {
+            curve: source,
+            parameter,
+            axis,
+            alignment,
+        } => {
+            let (a, b) = view.line(*axis)?;
+            tangent(
+                curve::sample(view, *source, *parameter)?.first,
+                b.sub(a),
+                *alignment,
+            )?
+        }
         Constraint::PointOnCurve {
             point,
             curve: curve_id,

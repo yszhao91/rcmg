@@ -211,6 +211,7 @@ pub(super) fn solve_fixture(
         "before_parameters":f.entities.iter().map(|e|e.to_params()).collect::<Vec<_>>(),"after_parameters":after.iter().map(|e|e.to_params()).collect::<Vec<_>>(),
         "constraint_types":f.constraints.iter().map(|c|c.kind_name()).collect::<Vec<_>>(),"scope":"Native parameter DOF; one finite input is not proof of global solver completeness"});
     let mut summary = summary;
+    super::shape::append(&mut summary,&after,&f.constraints);
     super::length_fixture::append(&mut summary, &f.entities, &after, &f.constraints);
     super::derivative_diagnostics::append(&mut summary, &result);
     summary["fixed_entities"] = json!(f.fixed.iter().map(|id| id.0).collect::<Vec<_>>());

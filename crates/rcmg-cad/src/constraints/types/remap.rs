@@ -52,6 +52,11 @@ pub(crate) fn remap_constraint(value: &Constraint, map: &[Option<EntityId>]) -> 
         Constraint::CurveContinuity { curve_a, parameter_a, curve_b, parameter_b, order, alignment } => Constraint::CurveContinuity { curve_a: id(*curve_a)?, parameter_a: id(*parameter_a)?, curve_b: id(*curve_b)?, parameter_b: id(*parameter_b)?, order: *order, alignment: *alignment },
         Constraint::EqualAnglePoints {a0,apex_a,a1,b0,apex_b,b1,branch_a,branch_b,plane_normal} =>
             Constraint::EqualAnglePoints { a0: id(*a0)?, apex_a: id(*apex_a)?, a1: id(*a1)?, b0: id(*b0)?, apex_b: id(*apex_b)?, b1: id(*b1)?, branch_a:*branch_a, branch_b:*branch_b, plane_normal:*plane_normal },
+        Constraint::CurveWeight {curve,index,parameter} =>
+            Constraint::CurveWeight {curve:id(*curve)?,index:*index,parameter:id(*parameter)?},
+        Constraint::NormalAxis {entity,axis} => Constraint::NormalAxis {entity:id(*entity)?,axis:id(*axis)?},
+        Constraint::CurveDirection {curve,parameter,axis,alignment} =>
+            Constraint::CurveDirection {curve:id(*curve)?,parameter:id(*parameter)?,axis:id(*axis)?,alignment:*alignment},
         Constraint::CurveLengthRelation {curve_a,curve_b,ratio,offset_m} =>
             Constraint::CurveLengthRelation {curve_a:id(*curve_a)?,curve_b:id(*curve_b)?,ratio:*ratio,offset_m:*offset_m},
         Constraint::CurveLength { curve, length } => Constraint::CurveLength { curve: id(*curve)?, length: *length },

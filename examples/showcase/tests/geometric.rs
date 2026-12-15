@@ -77,7 +77,7 @@ fn every_current_constraint_variant_has_a_real_native_case_and_fixed_entities_st
         }
     }
     assert_eq!(covered, variants);
-    assert_eq!(variants.len(), 54);
+    assert_eq!(variants.len(), 57);
 }
 
 #[test]

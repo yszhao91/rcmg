@@ -33,6 +33,12 @@ function checkCurveTypes(): void {
   const p=model.addParameter(a,0,true), q=model.addParameter(b,.1,false);
   const id:number=model.curveContinuity(a,p,b,q,'G2','same');
   const state:Float32Array=model.entityState(p),frame:Float32Array=model.curveFrame(b,model.parameterValue(q));
+  const r=model.addRationalQuadratic(o,x,Float32Array.of(1,1,0),1,true);
+  const w:number=model.addWeightParameter(1,.01,10,true);
+  const axis=model.addLine(o,x,true), circle=model.addCircle(o,1,x,true);
+  model.curveWeight(r,1,w); model.normalAxis(circle,axis); model.curveDirection(a,p,axis,'same');
+  const normal:Float32Array=model.curveNormal(circle), weight:number=model.curveWeightValue(r,1);
+  if (weight!==1 || normal[0]!==1) throw new Error('shape contract');
   const ids:Uint32Array=model.pointIds();
   if (id!==0 || state.length!==1 || frame.length!==9 || ids.length) throw new Error('curve contract');
   model.free();

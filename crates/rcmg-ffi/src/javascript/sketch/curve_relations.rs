@@ -2,7 +2,7 @@
 use super::*;
 use rcmg_cad::constraints::{ContinuityOrder, TangentAlignment};
 use rcmg_curve::CurveControl;
-fn direction(value: &str) -> Result<TangentAlignment, JsValue> {
+pub(super) fn direction(value: &str) -> Result<TangentAlignment, JsValue> {
     match value {
         "same" => Ok(TangentAlignment::Same),
         "opposite" => Ok(TangentAlignment::Opposite),

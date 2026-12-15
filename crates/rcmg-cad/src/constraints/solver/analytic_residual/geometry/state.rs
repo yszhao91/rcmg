@@ -12,6 +12,7 @@ pub(in crate::constraints::solver::analytic_residual) struct EntityState<'a, S> 
     entities: &'a [GeometricEntity],
     state: &'a [S],
     offsets: Vec<usize>,
+    shapes: &'a [crate::constraints::types::Shape],
     // 原变量批次的派生快照；NURBS只持借用系数，不复制其完整控制网。
     curves: Vec<Option<ParametricCurve<S>>>,
     nurbs: Vec<Option<FrozenNurbsView<'a, f32>>>,
@@ -79,6 +80,36 @@ impl<'a, S: DifferentiableScalar> EntityState<'a, S> {
             return Err(ConstraintError::InvalidInput("曲线向量状态索引越界"));
         }
         Ok(self.xyz(offset))
+    }
+
+    pub fn normal(&self, id: EntityId) -> Result<XYZ<S>, ConstraintError> {
+        let e = self.entity(id)?;
+        if self.shapes[id.0].axis {
+            return self.vector_at(self.offset(id)? + e.dof_count());
+        }
+        let n = crate::constraints::types::normal(e)
+            .ok_or(ConstraintError::InvalidConstraint("期望带法向的圆或圆弧"))?;
+        let d = n.length();
+        let f = |v: f32| S::constant(f64::from(v / d));
+        Ok(XYZ::new(f(n.x), f(n.y), f(n.z)))
+    }
+
+    pub fn weight(&self, id: EntityId, index: usize) -> Result<S, ConstraintError> {
+        use crate::constraints::types::weight;
+        if let Some(Some(c)) = self.curves.get(id.0) {
+            if let Some(w) = weight(c, index) {
+                return Ok(w.clone());
+            }
+        } else if let GeometricEntity::Curve(source) = self.entity(id)?
+            && let Some(w) = weight(source, index)
+        {
+            return Ok(S::constant(f64::from(*w)));
+        }
+        Err(ConstraintError::InvalidConstraint("权重下标无效"))
+    }
+    /// 权重越界试探步保留原值，边界残差提供返回区间的梯度。
+    pub fn raw_parameter(&self, id: EntityId) -> Result<S, ConstraintError> {
+        Ok(self.state[self.offset(id)?].clone())
     }
 
     pub fn parameter(&self, id: EntityId) -> Result<S, ConstraintError> {

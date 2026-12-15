@@ -606,6 +606,9 @@
         "showcase-constraint-equal-distance",
         "showcase-constraint-equal-angle-points",
         "showcase-constraint-curve-length-relation",
+        "showcase-constraint-curve-weight",
+        "showcase-constraint-normal-axis",
+        "showcase-constraint-curve-direction",
         "showcase-constraint-distance-relation-points",
         "showcase-constraint-radius",
         "showcase-constraint-diameter",
@@ -13426,6 +13429,383 @@
         {
           "id": "scaled",
           "preset": "scaled"
+        }
+      ]
+    },
+    {
+      "id": "showcase-constraint-curve-weight",
+      "title": "几何约束 · 从曲线中点反求权重",
+      "category": "algorithms",
+      "kind": "web_lab",
+      "source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/cases/geometric/shape.rs"
+      },
+      "source_present": true,
+      "entry_selector": "constraint-curve-weight",
+      "modules": [
+        "rcmg-cad"
+      ],
+      "support_modules": [
+        "rcmg-core",
+        "rcmg-constraints",
+        "rcmg-optim",
+        "rcmg-linalg",
+        "rcmg-curve"
+      ],
+      "visual_url": "labs.html#showcase-constraint-curve-weight",
+      "checks": {
+        "rust_compile": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "0.4 曲线形状，独立验收。"
+        },
+        "rust_native": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "0.4 曲线形状，独立验收。"
+        },
+        "wasm_compile": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "0.4 曲线形状，独立验收。"
+        },
+        "wasm_run": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "0.4 曲线形状，独立验收。"
+        },
+        "visual_interaction": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "0.4 曲线形状，独立验收。"
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "0.4 曲线形状，独立验收。"
+        }
+      },
+      "description": "固定三个控制点和原生参数 0.5，改变指定点高度，对比有理二次曲线与二次 NURBS 的中间权重。",
+      "units": "长度与差值 m，角度 rad，比例无量纲。",
+      "web_adaptation": "原算法在WASM计算；Three.js只消费显示回执。",
+      "capability_ids": [
+        "ConstraintModeling"
+      ],
+      "runtime": {
+        "kind": "showcase",
+        "case_id": "constraint-curve-weight",
+        "presets": {
+          "rational": {
+            "rise_m": 0.65,
+            "spline": false,
+            "iterations": 200,
+            "method": "auto"
+          },
+          "nurbs": {
+            "rise_m": 1.4,
+            "spline": true,
+            "iterations": 200,
+            "method": "auto"
+          }
+        },
+        "parameters": {
+          "rise_m": {
+            "type": "number",
+            "minimum": 0.25,
+            "maximum": 1.6
+          },
+          "spline": {
+            "type": "boolean"
+          }
+        }
+      },
+      "rust_command": "cargo run --manifest-path examples/showcase/Cargo.toml --bin rcmg-showcase-cli -- constraint-curve-weight '<JSON>'",
+      "title_en": "Geometric constraint: CurveWeight",
+      "binding_source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/runtime.rs"
+      },
+      "kernel_sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-cad/src/constraints/solver/engine.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-cad/src/constraints/types/constraint.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-cad/src/constraints/solver/curve_residual.rs"
+        }
+      ],
+      "rustdoc_paths": [
+        "domain/cad/constraints/struct.ConstraintSolver.html",
+        "domain/cad/constraints/enum.Constraint.html"
+      ],
+      "structure_ids": [],
+      "constraint_variants": [
+        "CurveWeight"
+      ],
+      "scenario_group": "constraint-curves",
+      "navigation_group": "constraints",
+      "input_scenarios": [
+        {
+          "id": "rational",
+          "preset": "rational"
+        },
+        {
+          "id": "nurbs",
+          "preset": "nurbs"
+        }
+      ]
+    },
+    {
+      "id": "showcase-constraint-normal-axis",
+      "title": "几何约束 · 有向轴驱动圆平面",
+      "category": "algorithms",
+      "kind": "web_lab",
+      "source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/cases/geometric/shape.rs"
+      },
+      "source_present": true,
+      "entry_selector": "constraint-normal-axis",
+      "modules": [
+        "rcmg-cad"
+      ],
+      "support_modules": [
+        "rcmg-core",
+        "rcmg-constraints",
+        "rcmg-optim",
+        "rcmg-linalg",
+        "rcmg-curve"
+      ],
+      "visual_url": "labs.html#showcase-constraint-normal-axis",
+      "checks": {
+        "rust_compile": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "0.4 曲线形状，独立验收。"
+        },
+        "rust_native": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "0.4 曲线形状，独立验收。"
+        },
+        "wasm_compile": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "0.4 曲线形状，独立验收。"
+        },
+        "wasm_run": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "0.4 曲线形状，独立验收。"
+        },
+        "visual_interaction": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "0.4 曲线形状，独立验收。"
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "0.4 曲线形状，独立验收。"
+        }
+      },
+      "description": "固定圆心和圆周参考点，控制法向的方向与单位长度，旋转视图观察空间圆。",
+      "units": "长度与差值 m，角度 rad，比例无量纲。",
+      "web_adaptation": "原算法在WASM计算；Three.js只消费显示回执。",
+      "capability_ids": [
+        "ConstraintModeling"
+      ],
+      "runtime": {
+        "kind": "showcase",
+        "case_id": "constraint-normal-axis",
+        "presets": {
+          "forward": {
+            "tilt_rad": 0.8,
+            "iterations": 200,
+            "method": "auto"
+          },
+          "reverse": {
+            "tilt_rad": -0.65,
+            "iterations": 200,
+            "method": "auto"
+          }
+        },
+        "parameters": {
+          "tilt_rad": {
+            "type": "number",
+            "minimum": -1.45,
+            "maximum": 1.45
+          }
+        }
+      },
+      "rust_command": "cargo run --manifest-path examples/showcase/Cargo.toml --bin rcmg-showcase-cli -- constraint-normal-axis '<JSON>'",
+      "title_en": "Geometric constraint: NormalAxis",
+      "binding_source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/runtime.rs"
+      },
+      "kernel_sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-cad/src/constraints/solver/engine.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-cad/src/constraints/types/constraint.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-cad/src/constraints/solver/curve_residual.rs"
+        }
+      ],
+      "rustdoc_paths": [
+        "domain/cad/constraints/struct.ConstraintSolver.html",
+        "domain/cad/constraints/enum.Constraint.html"
+      ],
+      "structure_ids": [],
+      "constraint_variants": [
+        "NormalAxis"
+      ],
+      "scenario_group": "constraint-curves",
+      "navigation_group": "constraints",
+      "input_scenarios": [
+        {
+          "id": "forward",
+          "preset": "forward"
+        },
+        {
+          "id": "reverse",
+          "preset": "reverse"
+        }
+      ]
+    },
+    {
+      "id": "showcase-constraint-curve-direction",
+      "title": "几何约束 · 有向轴驱动曲线切线",
+      "category": "algorithms",
+      "kind": "web_lab",
+      "source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/cases/geometric/shape.rs"
+      },
+      "source_present": true,
+      "entry_selector": "constraint-curve-direction",
+      "modules": [
+        "rcmg-cad"
+      ],
+      "support_modules": [
+        "rcmg-core",
+        "rcmg-constraints",
+        "rcmg-optim",
+        "rcmg-linalg",
+        "rcmg-curve"
+      ],
+      "visual_url": "labs.html#showcase-constraint-curve-direction",
+      "checks": {
+        "rust_compile": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "0.4 曲线形状，独立验收。"
+        },
+        "rust_native": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "0.4 曲线形状，独立验收。"
+        },
+        "wasm_compile": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "0.4 曲线形状，独立验收。"
+        },
+        "wasm_run": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "0.4 曲线形状，独立验收。"
+        },
+        "visual_interaction": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "0.4 曲线形状，独立验收。"
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "0.4 曲线形状，独立验收。"
+        }
+      },
+      "description": "保持两端位置和手柄长度，以直线方向约束二次贝塞尔曲线的起始切向。",
+      "units": "长度与差值 m，角度 rad，比例无量纲。",
+      "web_adaptation": "原算法在WASM计算；Three.js只消费显示回执。",
+      "capability_ids": [
+        "ConstraintModeling"
+      ],
+      "runtime": {
+        "kind": "showcase",
+        "case_id": "constraint-curve-direction",
+        "presets": {
+          "shallow": {
+            "angle_rad": 0.4,
+            "iterations": 200,
+            "method": "auto"
+          },
+          "steep": {
+            "angle_rad": 1.22,
+            "iterations": 200,
+            "method": "auto"
+          }
+        },
+        "parameters": {
+          "angle_rad": {
+            "type": "number",
+            "minimum": 0.25,
+            "maximum": 1.35
+          }
+        }
+      },
+      "rust_command": "cargo run --manifest-path examples/showcase/Cargo.toml --bin rcmg-showcase-cli -- constraint-curve-direction '<JSON>'",
+      "title_en": "Geometric constraint: CurveDirection",
+      "binding_source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/runtime.rs"
+      },
+      "kernel_sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-cad/src/constraints/solver/engine.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-cad/src/constraints/types/constraint.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-cad/src/constraints/solver/curve_residual.rs"
+        }
+      ],
+      "rustdoc_paths": [
+        "domain/cad/constraints/struct.ConstraintSolver.html",
+        "domain/cad/constraints/enum.Constraint.html"
+      ],
+      "structure_ids": [],
+      "constraint_variants": [
+        "CurveDirection"
+      ],
+      "scenario_group": "constraint-curves",
+      "navigation_group": "constraints",
+      "input_scenarios": [
+        {
+          "id": "shallow",
+          "preset": "shallow"
+        },
+        {
+          "id": "steep",
+          "preset": "steep"
         }
       ]
     },

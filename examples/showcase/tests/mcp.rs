@@ -169,10 +169,17 @@ fn every_native_preset_is_discoverable_and_callable() {
 fn arbitrary_constraints_through_stdio() {
     let mut c = Client::new();
     let help = c.call("rcmg_constraint_help", json!({}));
-    assert_eq!(help["relations"].as_object().unwrap().len(), 54);
+    assert_eq!(help["relations"].as_object().unwrap().len(), 57);
     assert_eq!(help["relations"]["CurveLengthRelation"]["offset_m"], "f32");
     assert_eq!(help["relations"]["EqualAnglePoints"]["apex_a"], "EntityId");
+    for id in ["CurveWeight", "NormalAxis", "CurveDirection"] {
+        assert!(help["relations"][id].is_object());
+        assert!(help["shape_inputs"][id].as_str().unwrap().len() > 40);
+    }
     for id in [
+        "constraint-curve-weight",
+        "constraint-normal-axis",
+        "constraint-curve-direction",
         "constraint-curve-length-relation",
         "constraint-equal-angle-points",
     ] {

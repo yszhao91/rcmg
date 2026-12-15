@@ -13,7 +13,7 @@ mod validation;
 
 pub use constraint::Constraint;
 pub use curve_solver::CurveSolverState;
-pub(crate) use curve_solver::project_curve_state;
+pub(crate) use curve_solver::{Shape, normal, project_curve_state, weight};
 pub use entity::{CurveParameter, GeometricEntity};
 pub use policy::{
     AngleBranch, ConstraintAxis, ContinuityOrder, DistanceSide, EntityId, TangentAlignment,

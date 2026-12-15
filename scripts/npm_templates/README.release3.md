@@ -1,6 +1,10 @@
 
 ## 0.4.0 的有向弧和约束草图
 
+`ConstraintSketch.addWeightParameter(value, minimum, maximum, fixed)` 新建正的无量纲标量。用 `curveWeight(curve, index, parameter)` 绑定有理二次曲线的中间权重（索引 1）或 NURBS 极点权重（索引从零起）。固定标量可驱动权重，释放标量可通过曲线上点反求。每个可动极点只占一个额外标量。用 `curveWeightValue(curve, index)` 读取结果。
+
+`normalAxis(entity, axis)` 将圆或圆弧的单位法向绑定到有向线段，修改位置与半径仍需各自约束。每个可动法向占三个额外标量。用 `curveNormal(entity)` 取回 xyz。`curveDirection(curve, parameter, axis, alignment)` 使原生参数处的切向与线段方向对齐，支持 `same`、`opposite` 和 `any`。两种轴都使用 `addLine` 创建的起点到终点，长度以 m 计，方向无量纲。
+
 `ConstraintSketch.equalAnglePoints(ids, branchA, branchB, normal)` 使用六个点下标，每组三个依次为起点、顶点和终点。两组分支分别选 `cw`、`ccw`、`minor` 或 `reflex`。坐标以 m 计，法向无量纲。射线长度必须大于 1e-8 m。
 
 `ConstraintSketch.curveLengthRelation(a,b,ratio,offset_m)` 使用两个参数曲线下标，设定 A 的长度等于 B 的长度乘正比例再加差值（m）。比例 1 且差值 0 表示等长。直段使用 `addCurveLine`，有向圆弧使用 `addCircularArc`。MCP 中对应 `EqualAnglePoints` 与 `CurveLengthRelation`。

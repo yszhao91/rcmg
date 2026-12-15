@@ -2,7 +2,10 @@
 
 extern crate alloc;
 
-use alloc::{collections::{BTreeMap, BTreeSet}, vec::Vec};
+use alloc::{
+    collections::{BTreeMap, BTreeSet},
+    vec::Vec,
+};
 
 use rcmg_constraints::{
     ConstraintIncidenceGraph, ConstraintNodeId, DmNodeSet, VariableNodeId,
@@ -11,8 +14,8 @@ use rcmg_constraints::{
 
 use super::problem::ConstraintProblem;
 use super::structural_diagnostics::{
-    ConstraintStructuralDecomposition, ConstraintStructuralDof,
-    ConstraintStructuralEquation, ConstraintStructuralPartition,
+    ConstraintStructuralDecomposition, ConstraintStructuralDof, ConstraintStructuralEquation,
+    ConstraintStructuralPartition,
 };
 use super::{ConstraintError, ConstraintSolver};
 use crate::constraints::{Constraint, EntityId, GeometricEntity};
@@ -62,6 +65,8 @@ pub(super) fn analyze(
     }
 
     let fixed = fixed_entity_ids.iter().copied().collect::<BTreeSet<_>>();
+    let shapes =
+        crate::constraints::types::Shape::layout(entities.len(), constraints, fixed_entity_ids);
     let mut graph = ConstraintIncidenceGraph::new();
     let mut dofs = Vec::new();
     let mut variables_by_entity = BTreeMap::<EntityId, Vec<VariableNodeId>>::new();
@@ -70,12 +75,16 @@ pub(super) fn analyze(
         if fixed.contains(&entity_id) {
             continue;
         }
-        let mut variables = Vec::with_capacity(entity.dof_count());
-        for local_dof in 0..entity.dof_count() {
+        let width = entity.dof_count() + shapes[entity_index].count();
+        let mut variables = Vec::with_capacity(width);
+        for local_dof in 0..width {
             let node = VariableNodeId(node_id(dofs.len())?);
             graph.insert_variable(node);
             variables.push(node);
-            dofs.push(ConstraintStructuralDof { entity_id, local_dof });
+            dofs.push(ConstraintStructuralDof {
+                entity_id,
+                local_dof,
+            });
         }
         variables_by_entity.insert(entity_id, variables);
     }
@@ -113,21 +122,9 @@ pub(super) fn analyze(
         equation_count: equations.len(),
         unmatched_variable_count: decomposition.unmatched_variable_count(),
         unmatched_equation_count: decomposition.unmatched_constraint_count(),
-        underconstrained: map_partition(
-            &decomposition.underconstrained,
-            &dofs,
-            &equations,
-        )?,
-        well_constrained: map_partition(
-            &decomposition.well_constrained,
-            &dofs,
-            &equations,
-        )?,
-        overconstrained: map_partition(
-            &decomposition.overconstrained,
-            &dofs,
-            &equations,
-        )?,
+        underconstrained: map_partition(&decomposition.underconstrained, &dofs, &equations)?,
+        well_constrained: map_partition(&decomposition.well_constrained, &dofs, &equations)?,
+        overconstrained: map_partition(&decomposition.overconstrained, &dofs, &equations)?,
     })
 }
 

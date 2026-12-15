@@ -54,6 +54,9 @@ pub(super) fn one<S: DifferentiableScalar>(
         Constraint::CurveCoincident { .. }
         | Constraint::CurveContinuity { .. }
         | Constraint::CurveControlPoint { .. }
+        | Constraint::CurveWeight { .. }
+        | Constraint::NormalAxis { .. }
+        | Constraint::CurveDirection { .. }
         | Constraint::CurveLengthRelation { .. }
         | Constraint::CurveLength { .. }
         | Constraint::CurveTangent { .. }

@@ -25,7 +25,14 @@ fn actual_point_distance_preserves_gradient_and_cross_entity_hessian() {
     }];
     let result = try_evaluate_value_jacobian_hessians(
         &[1.0, 2.0, 3.0, 4.0, 6.0, 3.0],
-        |state: &[SecondOrderDual64]| all(&constraints, &entities, state),
+        |state: &[SecondOrderDual64]| {
+            all(
+                &constraints,
+                &entities,
+                state,
+                &crate::constraints::types::Shape::layout(entities.len(), &constraints, &[]),
+            )
+        },
     )
     .unwrap();
     close(result.values[0], 3.0);
@@ -71,7 +78,12 @@ fn actual_curve_point_preserves_control_parameter_mixed_hessian() {
     state.push(t);
     let result =
         try_evaluate_value_jacobian_hessians(&state, |variables: &[SecondOrderDual64]| {
-            all(&constraints, &entities, variables)
+            all(
+                &constraints,
+                &entities,
+                variables,
+                &crate::constraints::types::Shape::layout(entities.len(), &constraints, &[]),
+            )
         })
         .unwrap();
     let basis = [(1.0 - t) * (1.0 - t), 2.0 * t * (1.0 - t), t * t];

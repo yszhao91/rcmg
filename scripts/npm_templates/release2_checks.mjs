@@ -74,7 +74,7 @@ function verifySketch(api,check){
  }finally{s.free()}
 }
 
-// 原生 54 种约束在同一几何上分别写入，检查全局索引与实际求解。
+// 原生 57 种约束在同一几何上分别写入，检查全局索引与实际求解。
 // 下标由各构造器返回，混合实体不得以稠密点序号替代全局标识。
 function verifyConstraintFamilies(api,check,rejected){
  const s=new api.ConstraintSketch();
@@ -89,7 +89,10 @@ function verifyConstraintFamilies(api,check,rejected){
   const quarter=Math.PI/2,arc=s.addArc(o,1,0,quarter,z,true);
   const line=s.addCurveLine(o,x,true),bez=s.addBezier(v(0,0,0,.5,0,0,1,0,0),true);
   const t=s.addParameter(line,0,true),u=s.addParameter(bez,0,true);
+  const weight=s.addWeightParameter(1,.01,8,true),rat=s.addRationalQuadratic(o,x,xy,1,true),axis=s.addLine(o,z,true);
+  rejected(()=>s.addWeightParameter(1,0,8,false),'InvalidWeightRange');
   const cases=[
+   s.curveWeight(rat,1,weight),s.normalAxis(circle,axis),s.curveDirection(line,t,lx,'same'),
    s.distance(a,b,1),s.distanceX(a,b,1),s.distanceY(a,c,1),s.distanceZ(a,top,1),
    s.pointLineDistancePoints(c,a,b,1,'left',z),s.parallelDistancePoints(Uint32Array.of(a,b,c,d),1,'left',z),
    s.angle(lx,ly,quarter,'ccw',z),s.parallel(lx,l2),s.perpendicular(lx,ly),
@@ -110,10 +113,26 @@ function verifyConstraintFamilies(api,check,rejected){
    s.curveLength(line,1),s.curveControlPoint(bez,'control',1,mid),
    s.arcSagitta(a,b,c,false,1-Math.SQRT1_2),s.lengthRelation(a,b,c,d,1,0)
   ];
-  check(cases.length===54 && cases.every((id,i)=>id===i),'constraint indices');
+  check(s.curveWeightValue(rat,1)===1 && s.curveNormal(circle)[2]===1,'shape values');
+  check(cases.length===57 && cases.every((id,i)=>id===i),'constraint indices');
   check(s.pointIds()[1]===b && s.pointsM()[2]===1 && s.entityState(top)[2]===1,'mixed point order');
   const result=s.solve();
   try{check(result.converged,'family residuals '+Array.from(result.diagnostics()).join(','))}finally{result.free()}
+  rejected(()=>s.curveWeightValue(rat,0),'InvalidCurveWeight');
+  const driven=new api.ConstraintSketch();
+  try{
+    const curve=driven.addRationalQuadratic(o,x,xy,1,false), param=driven.addWeightParameter(2,.01,8,true);
+    const direction=driven.addLine(o,x,true), ring=driven.addCircle(o,2,z,false);
+    driven.curveWeight(curve,1,param); driven.normalAxis(ring,direction);
+    const branch=driven.fork();
+    try{
+      const solution=branch.solve();
+      try{
+        check(solution.converged && Math.abs(branch.curveWeightValue(curve,1)-2)<1e-4,'driven weight');
+        check(Math.abs(branch.curveNormal(ring)[0]-1)<1e-4 && driven.curveNormal(ring)[2]===1,'driven normal');
+      }finally{solution.free()}
+    }finally{branch.free()}
+  }finally{driven.free()}
   rejected(()=>s.addParameter(line,1.1,true),'OutsideCurve');
   rejected(()=>s.curveContinuity(line,t,bez,u,'G3','same'),'InvalidContinuity');
   rejected(()=>s.addCircularArc(o,x,v(0,2,0),z,false,true),'InconsistentRadius');

@@ -5,13 +5,17 @@ use super::{
 };
 
 impl<'a, S: DifferentiableScalar> EntityState<'a, S> {
-    pub fn new(entities: &'a [GeometricEntity], state: &'a [S]) -> Result<Self, ConstraintError> {
+    pub fn new(
+        entities: &'a [GeometricEntity],
+        state: &'a [S],
+        shapes: &'a [crate::constraints::types::Shape],
+    ) -> Result<Self, ConstraintError> {
         let mut offsets = Vec::with_capacity(entities.len());
         let mut offset = 0usize;
-        for entity in entities {
+        for (entity, shape) in entities.iter().zip(shapes) {
             offsets.push(offset);
             offset = offset
-                .checked_add(entity.dof_count())
+                .checked_add(entity.dof_count() + shape.count())
                 .ok_or(ConstraintError::InvalidInput("解析约束状态容量溢出"))?;
         }
         if offset != state.len() {
@@ -28,7 +32,7 @@ impl<'a, S: DifferentiableScalar> EntityState<'a, S> {
                     knots,
                     weights,
                     closed,
-                }) => {
+                }) if shapes[index].count() == 0 => {
                     prepared = Some(
                         FrozenNurbsView::new(
                             control_points.len(),
@@ -42,10 +46,14 @@ impl<'a, S: DifferentiableScalar> EntityState<'a, S> {
                     None
                 }
                 GeometricEntity::Curve(source) => {
-                    Some(crate::constraints::types::project_curve_state(
-                        source,
-                        &state[offsets[index]..offsets[index] + entity.dof_count()],
-                    ))
+                    let start = offsets[index];
+                    let mid = start + entity.dof_count();
+                    let mut curve =
+                        crate::constraints::types::project_curve_state(source, &state[start..mid]);
+                    // 仅权重可动时进入带微分权重的通用 NURBS 路径。固定权重仍借用系数。
+                    let shape = &shapes[index];
+                    shape.project(&mut curve, &state[mid..mid + shape.count()]);
+                    Some(curve)
                 }
                 _ => None,
             };
@@ -56,6 +64,7 @@ impl<'a, S: DifferentiableScalar> EntityState<'a, S> {
             entities,
             state,
             offsets,
+            shapes,
             curves,
             nurbs,
         })

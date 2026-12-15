@@ -1,6 +1,7 @@
 //! 几何实体与通用最小二乘接口之间的状态适配。
 
-use rcmg_curve::ParametricCurve;
+mod layout;
+use crate::constraints::types::Shape;
 
 extern crate alloc;
 
@@ -18,7 +19,7 @@ use rcmg_optim::least_squares::SparseJacobian;
 use super::diagnostics::{JacobianDegradationReason, JacobianDiagnostic, JacobianEvaluationSource};
 use super::guidance::TransientSolveGoal;
 use super::objective::TransientParameterGoal;
-use super::scaling::{characteristic_length, extend_scale};
+
 use super::{ConstraintError, analytic_residual, residual};
 use crate::constraints::types::{Constraint, EntityId, GeometricEntity};
 
@@ -37,6 +38,7 @@ struct JacobianStatistics {
 
 pub(crate) struct ConstraintProblem {
     entities: Vec<GeometricEntity>,
+    shapes: Vec<Shape>,
     pub(super) constraints: Vec<Constraint>,
     full_state: Vec<f64>,
     free_indices: Vec<usize>,
@@ -74,57 +76,6 @@ impl ConstraintProblem {
         }
     }
 
-    pub(crate) fn new(
-        entities: Vec<GeometricEntity>,
-        constraints: Vec<Constraint>,
-        fixed: &[EntityId],
-    ) -> Result<Self, ConstraintError> {
-        if entities.iter().any(|entity| !entity.is_valid()) {
-            return Err(ConstraintError::InvalidConstraint("实体包含非法参数"));
-        }
-        let full_state = entities
-            .iter()
-            .flat_map(GeometricEntity::to_params)
-            .map(f64::from)
-            .collect::<Vec<_>>();
-        let mut fixed_flags = vec![false; full_state.len()];
-        let mut column_partitions = vec![0];
-        let mut cursor = 0;
-        for (index, entity) in entities.iter().enumerate() {
-            let end = cursor + entity.dof_count();
-            let entity_fixed = fixed.contains(&EntityId(index));
-            if entity_fixed {
-                fixed_flags[cursor..end].fill(true);
-            } else {
-                let next = column_partitions.last().copied().unwrap_or(0) + entity.dof_count();
-                column_partitions.push(next);
-            }
-            cursor = end;
-        }
-        let free_indices = fixed_flags
-            .iter()
-            .enumerate()
-            .filter_map(|(index, fixed)| (!fixed).then_some(index))
-            .collect();
-        let mut row_partitions = vec![0];
-        for constraint in &constraints {
-            let equations = residual::one(constraint, &entities)?.len();
-            if equations > 0 {
-                let next = row_partitions.last().copied().unwrap_or(0) + equations;
-                row_partitions.push(next);
-            }
-        }
-        Ok(Self {
-            entities,
-            constraints,
-            full_state,
-            free_indices,
-            row_partitions,
-            column_partitions,
-            jacobian_statistics: Cell::new(JacobianStatistics::default()),
-        })
-    }
-
     pub(crate) fn initial(&self) -> Vec<f64> {
         self.free_indices
             .iter()
@@ -157,8 +108,9 @@ impl ConstraintProblem {
             let full_offset = self
                 .entities
                 .iter()
+                .zip(&self.shapes)
                 .take(point.0)
-                .map(GeometricEntity::dof_count)
+                .map(|(e, shape)| e.dof_count() + shape.count())
                 .sum::<usize>();
             for (component, target) in [target.x, target.y, target.z].into_iter().enumerate() {
                 let full_index = full_offset + component;
@@ -185,59 +137,15 @@ impl ConstraintProblem {
             for (value, index) in state.iter().zip(&self.free_indices) {
                 full[*index] = *value;
             }
-            if let Ok(values) = analytic_residual::all(&self.constraints, &self.entities, &full) {
+            if let Ok(values) =
+                analytic_residual::all(&self.constraints, &self.entities, &full, &self.shapes)
+            {
                 return values;
             }
         }
         self.entities_from(state)
             .and_then(|entities| residual::all(&self.constraints, &entities))
             .unwrap_or_else(|_| vec![f64::NAN])
-    }
-
-    /// 按区域几何范围与参数物理语义生成无量纲求解所需的参数尺度。
-    pub(crate) fn parameter_scales(&self) -> Vec<f64> {
-        let length = characteristic_length(&self.entities);
-        let mut full_scales = Vec::with_capacity(self.full_state.len());
-        for entity in &self.entities {
-            match entity {
-                GeometricEntity::Point(_) => extend_scale(&mut full_scales, length, 3),
-                GeometricEntity::Line { .. } => extend_scale(&mut full_scales, length, 6),
-                GeometricEntity::Circle { .. } => extend_scale(&mut full_scales, length, 4),
-                GeometricEntity::Arc { .. } => {
-                    extend_scale(&mut full_scales, length, 4);
-                    extend_scale(&mut full_scales, 1.0, 2);
-                }
-                GeometricEntity::Curve(curve) => match curve {
-                    ParametricCurve::Line { .. } | ParametricCurve::Circle { .. } => {
-                        extend_scale(&mut full_scales, length, 6);
-                    }
-                    ParametricCurve::CircularArc { .. }
-                    | ParametricCurve::RationalQuadratic { .. }
-                    | ParametricCurve::Ellipse { .. } => {
-                        extend_scale(&mut full_scales, length, 9);
-                    }
-                    ParametricCurve::Parabola { .. }
-                    | ParametricCurve::Hyperbola { .. }
-                    | ParametricCurve::EllipticArc { .. } => {
-                        extend_scale(&mut full_scales, length, 9);
-                        extend_scale(&mut full_scales, 1.0, 2);
-                    }
-                    ParametricCurve::Bezier { control_points }
-                    | ParametricCurve::BSpline { control_points, .. } => {
-                        extend_scale(&mut full_scales, length, control_points.len() * 3);
-                    }
-                },
-                GeometricEntity::Parameter(parameter) => full_scales.push(
-                    f64::from(parameter.maximum - parameter.minimum)
-                        .abs()
-                        .clamp(1.0e-6, 1.0e6),
-                ),
-            }
-        }
-        self.free_indices
-            .iter()
-            .map(|index| full_scales[*index])
-            .collect()
     }
 
     /// 依据缩放 Jacobian 的逐行范数统一长度、角度和高阶几何残差量纲。
@@ -324,7 +232,7 @@ impl ConstraintProblem {
             for (value, index) in variables.iter().zip(&self.free_indices) {
                 full[*index] = value.clone();
             }
-            analytic_residual::all(&self.constraints, &self.entities, &full)
+            analytic_residual::all(&self.constraints, &self.entities, &full, &self.shapes)
         })
         .map_err(|error| match error {
             AutoDiffEvaluationError::Evaluation(_) => {
@@ -350,7 +258,7 @@ impl ConstraintProblem {
             for (value, index) in variables.iter().zip(&self.free_indices) {
                 full[*index] = value.clone();
             }
-            analytic_residual::all(&self.constraints, &self.entities, &full)
+            analytic_residual::all(&self.constraints, &self.entities, &full, &self.shapes)
         })
         .map_err(|_| JacobianDegradationReason::AutomaticDifferentiationFailure)
     }
@@ -445,6 +353,14 @@ impl ConstraintProblem {
             return Err(ConstraintError::InvalidInput("实体数量不匹配"));
         }
         target.clone_from_slice(&solved);
+        // 仅将权重反求的边界舍入误差投影回可行域，普通曲线参数仍保留原值。
+        for relation in &self.constraints {
+            if let Constraint::CurveWeight { parameter, .. } = relation
+                && let GeometricEntity::Parameter(p) = &mut target[parameter.0]
+            {
+                p.value = p.resolved();
+            }
+        }
         Ok(())
     }
 
@@ -459,27 +375,5 @@ impl ConstraintProblem {
             .iter()
             .map(|constraint| residual::one(constraint, &entities).map(|values| values.len()))
             .collect()
-    }
-
-    fn entities_from(&self, state: &[f64]) -> Result<Vec<GeometricEntity>, ConstraintError> {
-        if state.len() != self.free_indices.len() {
-            return Err(ConstraintError::InvalidInput("自由参数数量不匹配"));
-        }
-        let mut full = self.full_state.clone();
-        for (value, index) in state.iter().zip(&self.free_indices) {
-            full[*index] = *value;
-        }
-        let mut entities = self.entities.clone();
-        let mut cursor = 0;
-        for entity in &mut entities {
-            let end = cursor + entity.dof_count();
-            let values = full[cursor..end]
-                .iter()
-                .map(|value| *value as f32)
-                .collect::<Vec<_>>();
-            entity.from_params(&values);
-            cursor = end;
-        }
-        Ok(entities)
     }
 }

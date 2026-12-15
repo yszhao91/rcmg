@@ -17,6 +17,17 @@ use super::region_results::{
 use super::workspace::ConstraintSolveWorkspace;
 
 impl ConstraintSolver {
+    /// 加入候选关系后的额外无量纲标量数，供外部协议在写入前核对总预算。
+    pub fn shape_columns_with(&self, next: Option<&crate::constraints::Constraint>) -> usize {
+        use crate::constraints::types::Shape;
+        let shapes = Shape::from_relations(
+            self.entities.len(),
+            self.constraints.iter().chain(next),
+            &self.fixed_entity_ids,
+        );
+        shapes.iter().map(Shape::count).sum()
+    }
+
     /// 使用雅可比秩分析自由度与冗余约束。
     pub fn analyze_dof(&self) -> DOFAnalysis {
         let total_dof = self
@@ -35,7 +46,7 @@ impl ConstraintSolver {
             self.constraints.clone(),
             &self.fixed_entity_ids,
         );
-        let (equations, rank, available) = problem
+        let (equations, rank, available, total_dof) = problem
             .map(|problem| {
                 let state = problem.initial();
                 let jacobian = problem.jacobian(&state, f64::from(self.params.finite_diff_step));
@@ -46,9 +57,14 @@ impl ConstraintSolver {
                     },
                 )
                 .map_or(0, |report| report.rank);
-                (jacobian.len(), rank, problem.free_parameter_count())
+                (
+                    jacobian.len(),
+                    rank,
+                    problem.free_parameter_count(),
+                    problem.scalar_count(),
+                )
             })
-            .unwrap_or((0, 0, total_dof.saturating_sub(fixed_dof)));
+            .unwrap_or((0, 0, total_dof.saturating_sub(fixed_dof), total_dof));
         dof_analysis(total_dof, fixed_dof, equations, rank, available)
     }
 
@@ -177,11 +193,7 @@ impl ConstraintSolver {
         let hard_residual_scales = linearization.residual_scales;
         let initial_jacobian = linearization.jacobian;
         config.parameter_scales = Some(parameter_scales.clone());
-        let dof_analysis = local_dof_analysis(
-            local_entities.iter().map(GeometricEntity::dof_count).sum(),
-            &problem,
-            &initial_jacobian,
-        );
+        let dof_analysis = local_dof_analysis(problem.scalar_count(), &problem, &initial_jacobian);
         // 欠约束分支使用弱状态偏好防止圆弧和曲线自由参数退化；最终成功、
         // 冲突与冗余仍只依据下方单独计算的硬约束残差。
         let state_preference_weight =

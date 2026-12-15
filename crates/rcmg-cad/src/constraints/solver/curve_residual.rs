@@ -18,6 +18,35 @@ pub(crate) fn one(
     entities: &[GeometricEntity],
 ) -> Result<Vec<f64>, ConstraintError> {
     Ok(match constraint {
+        Constraint::CurveWeight {
+            curve: id,
+            index,
+            parameter: at,
+        } => {
+            let w = crate::constraints::types::weight(curve(entities, *id)?, *index)
+                .ok_or(ConstraintError::InvalidConstraint("权重下标无效"))?;
+            let Some(GeometricEntity::Parameter(p)) = entities.get(at.0) else {
+                return Err(ConstraintError::InvalidEntity(*at));
+            };
+            vec![f64::from(w - p.value), f64::from(p.value - p.resolved())]
+        }
+        Constraint::NormalAxis { entity, axis } => {
+            let n = entities
+                .get(entity.0)
+                .and_then(crate::constraints::types::normal)
+                .ok_or(ConstraintError::InvalidConstraint("实体不具有圆法向"))?;
+            vector(unit(n)? - unit(direction(entities, *axis)?)?)
+        }
+        Constraint::CurveDirection {
+            curve,
+            parameter,
+            axis,
+            alignment,
+        } => tangent_residual(
+            sample(entities, *curve, *parameter)?.first,
+            direction(entities, *axis)?,
+            *alignment,
+        )?,
         Constraint::PointOnCurve {
             point: point_id,
             curve: curve_id,
@@ -168,6 +197,13 @@ fn point(entities: &[GeometricEntity], id: EntityId) -> Result<XYZ<f32>, Constra
     {
         GeometricEntity::Point(value) => Ok(*value),
         _ => Err(ConstraintError::InvalidConstraint("实体不是点")),
+    }
+}
+
+fn direction(entities: &[GeometricEntity], id: EntityId) -> Result<XYZ<f32>, ConstraintError> {
+    match entities.get(id.0) {
+        Some(GeometricEntity::Line { start, end }) => Ok(*end - *start),
+        _ => Err(ConstraintError::InvalidConstraint("方向轴必须为非退化线段")),
     }
 }
 

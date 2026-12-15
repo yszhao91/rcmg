@@ -5,7 +5,7 @@ pub(super) fn help() -> Value {
     let point = |x: f32, y: f32| json!({"Point":{"x":x,"y":y,"z":0.}});
     json!({
      "units":"m, rad. EntityId is a zero-based array index. XYZ = {x,y,z}. Normal vectors are dimensionless.",
-     "relations":Constraint::relation_fields(),
+     "relations":Constraint::relation_fields(),"shape_inputs":rcmg_cad::constraints::ConstraintSystem::shape_inputs(),
      "format":"One externally tagged object per entity and constraint. Optional references may be null. Use the example directly with rcmg_solve.",
      "entities":{"Point":"XYZ","Line":["start","end"],"Circle":["center","radius","normal"],"Arc":["center","radius","start_angle","end_angle","normal"],
      "Curve":["Line","Circle","CircularArc","Parabola","Hyperbola","RationalQuadratic","Ellipse","EllipticArc","Bezier","BSpline"],

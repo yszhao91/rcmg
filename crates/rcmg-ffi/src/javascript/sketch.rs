@@ -6,6 +6,7 @@ mod point_relations;
 mod primitives;
 mod relations;
 mod result;
+mod shape;
 use rcmg_cad::constraints::{
     AngleBranch, Constraint as C, ConstraintAxis, ConstraintSolver, EntityId as Id,
     GeometricEntity as E, TangentMode, solver::ConstraintSolveWorkspace,
@@ -37,6 +38,7 @@ pub struct ConstraintSketch {
     solved: bool,
     points: Vec<u32>,
     variables: usize,
+    shape_columns: usize,
 }
 
 impl ConstraintSketch {
@@ -45,7 +47,17 @@ impl ConstraintSketch {
         if index >= CONSTRAINT_LIMIT {
             return Err(JsValue::from_str("ConstraintLimit"));
         }
+        // 相同极点被多个关系引用时只占一列。失败不改变已有草图的预算。
+        let extra = if matches!(c, C::CurveWeight { .. } | C::NormalAxis { .. }) {
+            self.owner.shape_columns_with(Some(&c))
+        } else {
+            self.shape_columns
+        };
+        if self.variables + extra > 768 {
+            return Err(error("EntityLimit"));
+        }
         self.owner.add_constraint(c).map_err(error)?;
+        self.shape_columns = extra;
         self.solved = false;
         Ok(index)
     }
@@ -67,6 +79,7 @@ impl ConstraintSketch {
             solved: self.solved,
             points: self.points.clone(),
             variables: self.variables,
+            shape_columns: self.shape_columns,
         }
     }
 

@@ -126,7 +126,19 @@ impl GeometricEntity {
         }
     }
 
-    /// 返回当前参数化自由度数量。
+    /// 有理二次中间极点（索引 1）或 B 样条控制点的无量纲权重。
+    pub fn curve_weight(&self, index: usize) -> Option<f32> {
+        let Self::Curve(curve) = self else {
+            return None;
+        };
+        super::weight(curve, index).copied()
+    }
+    /// 圆和圆弧的作者法向，无量纲。未参与方向约束的法向可能不是单位向量。
+    pub fn curve_normal(&self) -> Option<XYZ<f32>> {
+        super::normal(self)
+    }
+
+    /// 返回基础自由度数量。关系按区域追加的形状变量由求解器统一计数。
     pub fn dof_count(&self) -> usize {
         match self {
             Self::Point(_) => 3,

@@ -124,7 +124,7 @@ async function run(step=0) {
     if(!visual.value||JSON.stringify(visual.value.input)!==snapshot)previous.value=visual.value;
     const presented=props.experiment.present?props.experiment.present(api,value,result):result;
     // 两个尺寸例子的方向与长度可跨越初始显示范围，成功返回后按完整几何重新取景。
-    if(props.experiment.entry?.runtime?.case_id?.startsWith('civil-')||['constraint-arc-sagitta-points','constraint-distance-relation-points','constraint-equal-angle-points','constraint-curve-length-relation'].includes(props.experiment.entry?.runtime?.case_id))framing.value++;
+    if(props.experiment.entry?.runtime?.case_id?.startsWith('civil-')||['constraint-arc-sagitta-points','constraint-distance-relation-points','constraint-curve-weight','constraint-normal-axis','constraint-curve-direction','constraint-equal-angle-points','constraint-curve-length-relation'].includes(props.experiment.entry?.runtime?.case_id))framing.value++;
     visual.value = { input: value, output: presented,frameRevision:framing.value };
     if(slot.value){history.accept(snapshot,step);historyTick.value++;}
     output.value = serialized;

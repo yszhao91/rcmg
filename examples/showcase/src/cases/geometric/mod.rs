@@ -17,6 +17,7 @@ mod length_fixture;
 mod lines;
 mod points;
 mod runner;
+pub(super) mod shape;
 mod systems;
 pub use runner::run;
 pub use systems::run as system;

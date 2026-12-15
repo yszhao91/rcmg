@@ -36,14 +36,38 @@ pub struct ConstraintSolution {
     pub equations: usize,
 }
 impl ConstraintSystem {
+    /// 给 CLI、MCP 和脚本共用的形状参数说明。字段和枚举从原关系表读取。
+    pub fn shape_inputs() -> std::collections::BTreeMap<&'static str, &'static str> {
+        std::collections::BTreeMap::from([
+            (
+                "CurveWeight",
+                "RationalQuadratic index 1 or zero-based BSpline weight. Use a positive non-periodic Parameter interval. Fix the parameter to drive a weight, or leave it free to recover the weight.",
+            ),
+            (
+                "NormalAxis",
+                "Circle, Arc, Curve.Circle or Curve.CircularArc. A Line from start to end specifies the unit normal. Its length does not set the radius.",
+            ),
+            (
+                "CurveDirection",
+                "Use the native curve Parameter. Align the tangent to a Line from start to end using Same, Opposite or Any. The line need not pass through the curve.",
+            ),
+        ])
+    }
+
     /// 在临时求解器中处理本次输入。未开始迭代时的错误附带原数组位置。
     pub fn solve(self) -> Result<ConstraintSolution, String> {
         let n = self.entities.len();
         if !(1..=128).contains(&n) || self.constraints.len() > 256 || self.fixed.len() > n {
-            return Err("Expected 1..128 entities, <=256 constraints and <=1 fix per entity".into());
+            return Err(
+                "Expected 1..128 entities, <=256 constraints and <=1 fix per entity".into(),
+            );
         }
         let mut solver = ConstraintSolver::new();
-        let mut scalars = 0;
+        // 关系激活的无量纲列也要占用同一请求的 384 标量预算。
+        let mut scalars: usize = super::types::Shape::layout(n, &self.constraints, &self.fixed)
+            .iter()
+            .map(super::types::Shape::count)
+            .sum();
         for (i, e) in self.entities.into_iter().enumerate() {
             let allowed = match &e {
                 GeometricEntity::Curve(ParametricCurve::BSpline {

@@ -8,7 +8,7 @@ RCMG 是以 Rust 实现的通用数学与几何内核：同时提供**数据结�
 
 **快速接入：** [Rust / Cargo](#rust-快速接入) · [npm / Node / 浏览器 TypeScript](#npm)
 
-> **[0.4.0 · Release 3 + 4](docs/releases/0.4.0.md)** 提供有限弧与草图编辑、实体面追踪、54 种几何关系、桥梁和洞门三维演示、原生 MCP。下方安装命令适用于 0.4.0 完成注册后。
+> **[0.4.0 · Release 3 + 4](docs/releases/0.4.0.md)** 提供有限弧与草图编辑、实体面追踪、57 种几何关系、桥梁和洞门三维演示、原生 MCP。下方安装命令适用于 0.4.0 完成注册后。
 
 > **历史版本 0.2.0。** 提供正式f64材料布尔、偏移/笔划、普通二维Delaunay及同源Voronoi凹/孔域裁剪。Rust与npm/TypeScript调用同一Owner，保原u64身份、重复点来源、邻接和原子编辑。npm公开10函数、11类、5枚举，不是26种算法。
 > 源码/CI/Pages、注册安装与GitHub Release分别验收；当前渠道和限制见[版本台账](docs/releases/0.2.0.md)；请按台账核对各发行渠道。[接口与接入合同](docs/WEB_AND_RUST_USAGE.md)。

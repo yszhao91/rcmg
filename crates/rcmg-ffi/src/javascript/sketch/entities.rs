@@ -29,7 +29,7 @@ impl ConstraintSketch {
         if !e.is_valid() {
             return Err(error("InvalidEntity"));
         }
-        if self.owner.entity_count() >= 256 || self.variables + e.dof_count() > 768 {
+        if self.owner.entity_count() >= 256 || self.variables + self.shape_columns + e.dof_count() > 768 {
             return Err(error("EntityLimit"));
         }
         if matches!(e, E::Point(_)) {

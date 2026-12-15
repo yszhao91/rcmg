@@ -43,6 +43,9 @@ pub(crate) fn one(
         | Constraint::CurveCoincident { .. }
         | Constraint::CurveTangent { .. }
         | Constraint::CurveContinuity { .. }
+        | Constraint::CurveWeight { .. }
+        | Constraint::NormalAxis { .. }
+        | Constraint::CurveDirection { .. }
         | Constraint::CurveLengthRelation { .. }
         | Constraint::CurveLength { .. }
         | Constraint::CurveControlPoint { .. } => curve_residual::one(constraint, entities),

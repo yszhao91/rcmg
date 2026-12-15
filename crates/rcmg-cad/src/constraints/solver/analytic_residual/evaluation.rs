@@ -9,8 +9,9 @@ pub(in crate::constraints::solver) fn all<S: DifferentiableScalar>(
     constraints: &[Constraint],
     entities: &[GeometricEntity],
     state: &[S],
+    shapes: &[crate::constraints::types::Shape],
 ) -> Result<Vec<S>, ConstraintError> {
-    let view = EntityState::new(entities, state)?;
+    let view = EntityState::new(entities, state, shapes)?;
     let mut result = Vec::new();
     for constraint in constraints {
         result.extend(one(constraint, &view)?);
