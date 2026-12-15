@@ -7,8 +7,8 @@ mod analytic_residual;
 mod conflict;
 mod curve_residual;
 mod diagnostics;
-mod dimensional_residual;
 mod dimension_edits;
+mod dimensional_residual;
 mod engine;
 mod graph;
 mod guidance;
@@ -35,8 +35,8 @@ pub use diagnostics::{
 pub use graph::{ConstraintGraph, ConstraintGraphEditError, ConstraintRegion};
 pub use guidance::{TransientGoalResidual, TransientSolveGoal};
 pub use model::{
-    ConstraintError, ConstraintSolver, DEFAULT_FEASIBILITY_TOLERANCE, DOFStatus,
-    RegionSolveResult, SolveResult, SolverParams,
+    ConstraintError, ConstraintSolver, DEFAULT_FEASIBILITY_TOLERANCE, DOFStatus, RegionSolveResult,
+    SolveResult, SolverParams,
 };
 pub use rcmg_optim::least_squares::{
     HessianEvaluationSource, LeastSquaresMethod as SolverMethod, TerminationReason,
