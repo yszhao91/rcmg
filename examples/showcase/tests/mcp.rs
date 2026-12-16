@@ -117,6 +117,8 @@ fn planet_hierarchy_through_stdio() {
     );
     assert_eq!(fine["summary"]["complete"], true);
     assert_eq!(fine["summary"]["coarse_tiles"], 0);
+    assert_eq!(pending["summary"]["requests"].as_array().unwrap().len(), 2);
+    assert_eq!(pending["summary"]["budget_limited"], true);
     assert_eq!(pending["summary"]["complete"], true);
     assert!(pending["summary"]["coarse_tiles"].as_u64().unwrap() > 0);
     let seam = c.call(

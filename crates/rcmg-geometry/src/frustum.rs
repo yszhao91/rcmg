@@ -152,18 +152,32 @@ fn plane_from_equation(equation: [f32; 4], plane_index: usize) -> Result<Plane, 
             code: "non_finite_equation",
         });
     }
-    let normal = Vec3::new(equation[0], equation[1], equation[2]);
-    let length = normal.length();
-    if length <= 1.0e-8 {
+    // 平面方程同乘正数不改变几何。星球反向深度的远面系数可能小于 1e-8。
+    // 用最强法线分量归一化，先消除数量级，避免平方下溢和上溢。
+    let scale = equation[0]
+        .abs()
+        .max(equation[1].abs())
+        .max(equation[2].abs());
+    if scale == 0.0 {
         return Err(FrustumBuildError {
             plane_index,
             code: "degenerate_normal",
         });
     }
-    Ok(Plane::from_normal_distance(
-        normal / length,
-        equation[3] / length,
-    ))
+    let normal = Vec3::new(
+        equation[0] / scale,
+        equation[1] / scale,
+        equation[2] / scale,
+    );
+    let length = normal.length();
+    let distance = (f64::from(equation[3]) / (f64::from(scale) * f64::from(length))) as f32;
+    if !distance.is_finite() {
+        return Err(FrustumBuildError {
+            plane_index,
+            code: "unrepresentable_distance",
+        });
+    }
+    Ok(Plane::from_normal_distance(normal / length, distance))
 }
 
 fn add(left: [f32; 4], right: [f32; 4]) -> [f32; 4] {

@@ -1,7 +1,11 @@
 use super::{
+    TileFocus,
+    priority::{PreparedFocus, Requests},
+};
+use super::{
     TileHierarchy, TileNode, TileProjection, TileSelection, TileSelectionBudget, TileView,
 };
-use alloc::string::String;
+use alloc::{string::String, vec::Vec};
 use rcmg_scalar::{Root, Trig};
 
 impl TileHierarchy {
@@ -12,6 +16,19 @@ impl TileHierarchy {
         &self,
         views: &[TileView],
         budget: TileSelectionBudget,
+        ready: impl FnMut(usize) -> bool,
+        visible: impl FnMut(usize, usize) -> bool,
+    ) -> Result<TileSelection, String> {
+        self.select_focused(views, &[], budget, ready, visible)
+    }
+
+    /// 关注范围只决定已访问缺块的请求次序，不改可绘集合。空切片表示全景等权。
+    /// visible 是独立的硬剔除证据，必须能证明整棵子树都无需参与该视图。
+    pub fn select_focused(
+        &self,
+        views: &[TileView],
+        focus: &[TileFocus],
+        budget: TileSelectionBudget,
         mut ready: impl FnMut(usize) -> bool,
         mut visible: impl FnMut(usize, usize) -> bool,
     ) -> Result<TileSelection, String> {
@@ -21,7 +38,17 @@ impl TileHierarchy {
         for view in views {
             view.validate()?;
         }
+        if !focus.is_empty() && focus.len() != views.len() {
+            return Err("加载关注范围必须与视图一一对应".into());
+        }
+        let prepared = focus
+            .iter()
+            .zip(views)
+            .map(|(f, v)| f.prepare(v))
+            .collect::<Result<Vec<_>, _>>()?;
         let mut traversal = Traversal {
+            focus: &prepared,
+            requests: Requests::default(),
             hierarchy: self,
             views,
             budget,
@@ -29,7 +56,8 @@ impl TileHierarchy {
             visible: &mut visible,
             result: TileSelection::default(),
         };
-        traversal.result.complete = traversal.visit(self.root, 0);
+        traversal.result.complete = traversal.visit(self.root, 0, 0);
+        traversal.result.requests = traversal.requests.finish();
         Ok(traversal.result)
     }
 }
@@ -37,6 +65,8 @@ impl TileHierarchy {
 struct Traversal<'a, R, V> {
     hierarchy: &'a TileHierarchy,
     views: &'a [TileView],
+    focus: &'a [PreparedFocus<'a>],
+    requests: Requests,
     budget: TileSelectionBudget,
     ready: &'a mut R,
     visible: &'a mut V,
@@ -44,7 +74,7 @@ struct Traversal<'a, R, V> {
 }
 
 impl<R: FnMut(usize) -> bool, V: FnMut(usize, usize) -> bool> Traversal<'_, R, V> {
-    fn visit(&mut self, index: usize, reserved_siblings: usize) -> bool {
+    fn visit(&mut self, index: usize, reserved_siblings: usize, depth: u8) -> bool {
         if self.result.visited >= self.budget.maximum_visited {
             self.result.budget_limited = true;
             return false;
@@ -52,23 +82,43 @@ impl<R: FnMut(usize) -> bool, V: FnMut(usize, usize) -> bool> Traversal<'_, R, V
         self.result.visited += 1;
         let node = &self.hierarchy.nodes[index];
         let mut visible = false;
+        let mut ready = false;
         let mut refine = false;
+        let mut foreground = false;
+        let mut worst = 0.0_f64;
         for (view_index, view) in self.views.iter().enumerate() {
             if (self.visible)(index, view_index) {
-                visible = true;
-                refine |= screen_error(node, view) > view.maximum_error_pixels;
+                if !visible {
+                    ready = node.content.is_some() && (self.ready)(index);
+                    visible = true;
+                }
+                let error = screen_error(node, view);
+                refine |= error > view.maximum_error_pixels;
+                if ready || node.content.is_none() {
+                    continue;
+                }
+                let primary = self.focus.is_empty() || self.focus[view_index].foreground(node);
+                // 屏外相机即使离得很近也不抬高另一台相机的前景请求。
+                if primary && !foreground {
+                    worst = 0.;
+                    foreground = true;
+                }
+                if primary == foreground {
+                    worst = worst.max(error / view.maximum_error_pixels);
+                }
             }
         }
         if !visible {
             return true;
         }
-        let ready = node.content.is_some() && (self.ready)(index);
         if node.content.is_some() && !ready {
-            if self.result.requests.len() < self.budget.maximum_requests {
-                self.result.requests.push(index);
-            } else {
-                self.result.budget_limited = true;
-            }
+            self.result.budget_limited |= self.requests.offer(
+                self.budget.maximum_requests,
+                index,
+                depth,
+                foreground,
+                worst,
+            );
         }
         if node.children.is_empty() {
             self.result.unresolved_leaves += usize::from(refine);
@@ -86,8 +136,11 @@ impl<R: FnMut(usize) -> bool, V: FnMut(usize, usize) -> bool> Traversal<'_, R, V
                 for (offset, child) in node.children.iter().enumerate() {
                     // 为每个尚未访问的兄弟保留一次访问，不能把预算全花在首个子树，
                     // 否则已有完整 Ready 树也会每帧退回最粗根块而无法细化。
-                    covered &=
-                        self.visit(*child, reserved_siblings + node.children.len() - offset - 1);
+                    covered &= self.visit(
+                        *child,
+                        reserved_siblings + node.children.len() - offset - 1,
+                        depth + 1,
+                    );
                 }
             }
             if covered {

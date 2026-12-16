@@ -1,0 +1,127 @@
+//! 在访问上限内决定请求次序。屏外降权只影响 IO 排程，不能丢掉阴影或碰撞内容。
+use super::{TileNode, TileProjection, TileView};
+use alloc::{collections::BinaryHeap, string::String, vec::Vec};
+use core::cmp::Reverse;
+use rcmg_geometry::Frustum;
+use rcmg_scalar::Root;
+
+/// 与视图一一对应的加载关注范围。视锥以相机为原点、坐标轴同世界、单位 m。
+/// 内球必须完全位于不透明实体内部，球心是固连原点，未提供时不推断。
+#[derive(Clone, Copy, Debug, Default)]
+pub struct TileFocus {
+    pub relative_frustum: Option<Frustum>,
+    pub opaque_radius_m: Option<f64>,
+}
+
+/// 透视相机相对于内球的切锥，沿视点到球心方向测量轴向距离。
+struct Horizon {
+    axis: [f64; 3],
+    sin: f64,
+    cos: f64,
+    tangent_m: f64,
+}
+
+pub(super) struct PreparedFocus<'a> {
+    eye: [f64; 3],
+    frustum: Option<&'a Frustum>,
+    horizon: Option<Horizon>,
+}
+
+impl TileFocus {
+    pub(super) fn prepare(&self, view: &TileView) -> Result<PreparedFocus<'_>, String> {
+        let eye = view.position;
+        let mut focus = PreparedFocus {
+            eye,
+            frustum: self.relative_frustum.as_ref(),
+            horizon: None,
+        };
+        if let Some(radius) = self.opaque_radius_m {
+            if !radius.is_finite() || radius <= 0.0 {
+                return Err("不透明内球半径必须为有限正数（m）".into());
+            }
+            let range = norm(eye);
+            // 正交射线没有共同锥顶。相机位于球内、球面或数值不可用时保守保留。
+            if matches!(view.projection, TileProjection::Perspective { .. })
+                && range.is_finite()
+                && range > radius
+            {
+                let sin = radius / range;
+                let cos = Root::sqrt((1. - sin) * (1. + sin));
+                focus.horizon = Some(Horizon {
+                    axis: eye.map(|x| -x / range),
+                    sin,
+                    cos,
+                    tangent_m: range * cos * cos,
+                });
+            }
+        }
+        Ok(focus)
+    }
+}
+
+fn norm(x: [f64; 3]) -> f64 {
+    Root::hypot(Root::hypot(x[0], x[1]), x[2])
+}
+
+impl PreparedFocus<'_> {
+    pub(super) fn foreground(&self, node: &TileNode) -> bool {
+        let v: [f64; 3] = core::array::from_fn(|i| node.center[i] - self.eye[i]);
+        let r = node.radius;
+        if let Some(frustum) = self.frustum {
+            // 先用 f64 相减，再与原渲染相机的 f32 平面比较。给边界留投影舍入余量。
+            let p = v.map(|x| x as f32);
+            let scale = p.iter().fold(r as f32, |s, x| s.max(x.abs()));
+            let padded = r as f32 + 32. * f32::EPSILON * scale.max(1.);
+            if padded.is_finite()
+                && !frustum.intersects_sphere(rcmg_core::XYZ::new(p[0], p[1], p[2]), padded)
+            {
+                return false;
+            }
+        }
+        if let Some(h) = &self.horizon {
+            let z = v[0] * h.axis[0] + v[1] * h.axis[1] + v[2] * h.axis[2];
+            let radial = norm(core::array::from_fn(|i| v[i] - z * h.axis[i]));
+            // 整个球都越过切点平面且完全在锥内，才能降为背景。擦边和非有限值保留。
+            let margin = r + 64. * f64::EPSILON * (z.abs() + radial + h.tangent_m);
+            if z - h.tangent_m > margin && z * h.sin - radial * h.cos > margin {
+                return false;
+            }
+        }
+        true
+    }
+}
+
+// 堆顶始终为当前最差项。非负 f64 的位序即数值序，无穷 SSE 优先。
+type Rank = (u8, bool, Reverse<u64>, usize);
+
+#[derive(Default)]
+pub(super) struct Requests(BinaryHeap<Rank>);
+
+impl Requests {
+    /// 返回是否有候选因名额不足被截掉。容量只随实际入堆数增长。
+    pub(super) fn offer(
+        &mut self,
+        limit: usize,
+        index: usize,
+        depth: u8,
+        foreground: bool,
+        error: f64,
+    ) -> bool {
+        let rank = (depth, !foreground, Reverse(error.to_bits()), index);
+        if self.0.len() < limit {
+            self.0.push(rank);
+            false
+        } else {
+            if let Some(mut worst) = self.0.peek_mut()
+                && rank < *worst
+            {
+                *worst = rank;
+            }
+            true
+        }
+    }
+
+    pub(super) fn finish(self) -> Vec<usize> {
+        self.0.into_sorted_vec().into_iter().map(|r| r.3).collect()
+    }
+}

@@ -53,7 +53,7 @@ impl Default for TileSelectionBudget {
 #[derive(Debug, Default, PartialEq, Eq)]
 pub struct TileSelection {
     pub selected: Vec<usize>,
-    /// 先祖先后后代，先保证冷启动覆盖；同次选择没有重复请求。
+    /// 按深度、视图关注、相对误差降序及节点号排定，先浅后深，同次无重复。
     pub requests: Vec<usize>,
     pub visited: usize,
     pub complete: bool,

@@ -4,6 +4,8 @@ mod geographic;
 #[cfg(test)]
 mod performance;
 pub use geographic::GeographicTile;
+mod priority;
+pub use priority::TileFocus;
 mod selection;
 #[cfg(test)]
 mod tests;

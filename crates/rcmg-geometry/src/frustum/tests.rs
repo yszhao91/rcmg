@@ -36,3 +36,18 @@ fn degenerate_matrix_returns_structured_error() {
     assert_eq!(error.plane_index, 0);
     assert_eq!(error.code, "degenerate_normal");
 }
+
+#[test]
+fn plane_classification_is_invariant_under_positive_scaling() {
+    for scale in [1.0e-30, 1.0e-9, 1.0, 1.0e30] {
+        let plane = plane_from_equation([0., 0., scale, 4.0e7 * scale], 4).unwrap();
+        assert!(plane.distance_to_point(Vec3::new(0., 0., -39_999_980.)) > 0.);
+        assert!(plane.distance_to_point(Vec3::new(0., 0., -40_000_020.)) < 0.);
+    }
+    assert_eq!(
+        plane_from_equation([f32::MIN_POSITIVE, 0., 0., f32::MAX], 3)
+            .unwrap_err()
+            .code,
+        "unrepresentable_distance"
+    );
+}

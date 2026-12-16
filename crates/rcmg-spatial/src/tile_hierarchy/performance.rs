@@ -29,38 +29,45 @@ fn selection_budget_scaling_probe() {
             vertical_fov_radians: 1.0,
         },
     };
-    for limit in [1, 8192, 100_000] {
-        let mut samples = Vec::new();
-        let mut last = TileSelection::default();
-        for iteration in 0..220 {
-            let start = Instant::now();
-            let result = tree
-                .select(
-                    black_box(&[view]),
-                    TileSelectionBudget {
-                        maximum_visited: limit,
-                        maximum_requests: 256,
-                    },
-                    |_| true,
-                    |_, _| true,
-                )
-                .unwrap();
-            let elapsed = start.elapsed().as_secs_f64() * 1000.;
-            assert!(result.complete && result.visited <= limit);
-            if iteration >= 20 {
-                samples.push(elapsed);
+    // 同树两种极端快照，冷态必须首先接纳根和全部浅层兄弟。
+    for ready in [true, false] {
+        for limit in [1, 8192, 100_000] {
+            let mut samples = Vec::new();
+            let mut last = TileSelection::default();
+            for iteration in 0..220 {
+                let start = Instant::now();
+                let result = tree
+                    .select(
+                        black_box(&[view]),
+                        TileSelectionBudget {
+                            maximum_visited: limit,
+                            maximum_requests: 256,
+                        },
+                        |_| ready,
+                        |_, _| true,
+                    )
+                    .unwrap();
+                let elapsed = start.elapsed().as_secs_f64() * 1000.;
+                assert!(result.complete == ready && result.visited <= limit);
+                if !ready && limit >= 8192 {
+                    assert_eq!(result.requests.len(), 256);
+                    assert_eq!(result.requests[..5], [0, 1, 2, 3, 4]);
+                }
+                if iteration >= 20 {
+                    samples.push(elapsed);
+                }
+                last = black_box(result);
             }
-            last = black_box(result);
+            samples.sort_by(f64::total_cmp);
+            println!(
+                "ready={ready}, nodes={count}, visit_budget={limit}, visited={}, selected={}, p50_ms={:.6}, p95_ms={:.6}, p99_ms={:.6}, max_ms={:.6}",
+                last.visited,
+                last.selected.len(),
+                samples[99],
+                samples[189],
+                samples[197],
+                samples[199]
+            );
         }
-        samples.sort_by(f64::total_cmp);
-        println!(
-            "nodes={count}, visit_budget={limit}, visited={}, selected={}, p50_ms={:.6}, p95_ms={:.6}, p99_ms={:.6}, max_ms={:.6}",
-            last.visited,
-            last.selected.len(),
-            samples[99],
-            samples[189],
-            samples[197],
-            samples[199]
-        );
     }
 }

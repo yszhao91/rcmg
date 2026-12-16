@@ -1,7 +1,9 @@
 //! 局部坐标绘制已选曲面边界，瓦片定位、包围体和选择均由公共库求值。
 use crate::model::{Output, line};
 use rcmg_geometry::geodesy::{GeodeticPosition, ReferenceEllipsoid};
-use rcmg_spatial::tile_hierarchy::{GeographicTile, TileProjection, TileSelectionBudget, TileView};
+use rcmg_spatial::tile_hierarchy::{
+    GeographicTile, TileFocus, TileProjection, TileSelectionBudget, TileView,
+};
 use serde::Deserialize;
 use serde_json::{Value, json};
 
@@ -17,6 +19,9 @@ struct Input {
     errors_m: Vec<f64>,
     missing: Vec<usize>,
     max_visited: usize,
+    max_requests: Option<usize>,
+    opaque_radius_m: Option<f64>,
+    relative_clip_columns: Option<[[f32; 4]; 4]>,
     max_error_pixels: f64,
     fov_rad: f64,
     height_pixels: u32,
@@ -52,11 +57,28 @@ pub(super) fn run(v: &Value) -> Result<Output, String> {
         },
         maximum_error_pixels: p.max_error_pixels,
     };
-    let result = tree.select(
+    let mut focus = TileFocus {
+        relative_frustum: None,
+        opaque_radius_m: p.opaque_radius_m,
+    };
+    if let Some(columns) = p.relative_clip_columns {
+        let [x, y, z, w] = columns.map(|[x, y, z, w]| rcmg_core::XYZW::new(x, y, z, w));
+        focus.relative_frustum = Some(
+            rcmg_geometry::Frustum::try_from_matrix_with_depth(
+                rcmg_core::Mat4::from_cols(x, y, z, w),
+                rcmg_geometry::ClipDepthRange::ZeroToOne,
+            )
+            .map_err(|e| e.to_string())?,
+        );
+    }
+    let result = tree.select_focused(
         &[view],
+        &[focus],
         TileSelectionBudget {
             maximum_visited: p.max_visited,
-            ..Default::default()
+            maximum_requests: p
+                .max_requests
+                .unwrap_or(TileSelectionBudget::default().maximum_requests),
         },
         |i| ready[i],
         |_, _| true,
