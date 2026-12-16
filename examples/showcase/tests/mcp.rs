@@ -121,6 +121,15 @@ fn planet_hierarchy_through_stdio() {
     assert_eq!(pending["summary"]["budget_limited"], true);
     assert_eq!(pending["summary"]["complete"], true);
     assert!(pending["summary"]["coarse_tiles"].as_u64().unwrap() > 0);
+    let visible = c.call(
+        "rcmg_run",
+        json!({"id":"planet-tiles","preset":"lunar-descent","parameters":{
+            "visible_keep_m":0,"opaque_radius_m":1729000,
+            "relative_clip_columns":[[1,0,0,0],[0,1,0,0],[0,0,1,0],[0,0,0,1]]
+        }}),
+    );
+    assert_eq!(visible["summary"]["complete"], true);
+    assert_eq!(visible["summary"]["selected_count"], 1);
     let seam = c.call(
         "rcmg_run",
         json!({"id":"planet-tiles","preset":"date-line"}),

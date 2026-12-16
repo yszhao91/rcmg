@@ -1,4 +1,4 @@
-//! 在访问上限内决定请求次序。屏外降权只影响 IO 排程，不能丢掉阴影或碰撞内容。
+//! 共享保守范围测试。默认只影响 IO 排程，显式可见切面另受近场保护。
 use super::{TileNode, TileProjection, TileView};
 use alloc::{collections::BinaryHeap, string::String, vec::Vec};
 use core::cmp::Reverse;
@@ -27,7 +27,41 @@ pub(super) struct PreparedFocus<'a> {
     horizon: Option<Horizon>,
 }
 
+/// 可见性查询借用相机视锥，供有额外依赖或多球覆盖的宿主配合 select_focused 使用。
+pub struct TileVisibility<'a> {
+    focus: PreparedFocus<'a>,
+    keep_near_m: f64,
+}
+
+impl TileVisibility<'_> {
+    /// 固连世界球心与半径均为 m。不合法的范围不能证明不可见，保守保留。
+    pub fn intersects(&self, center_m: [f64; 3], radius_m: f64) -> bool {
+        !radius_m.is_finite()
+            || radius_m < 0.
+            || center_m.iter().any(|x| !x.is_finite())
+            || self
+                .focus
+                .intersects(center_m, radius_m, Some(self.keep_near_m))
+    }
+}
+
 impl TileFocus {
+    /// 准备一次视锥、内球地平线和近场保护区查询。覆盖证明与多视图并集由调用方保证。
+    pub fn visibility(
+        &self,
+        view: &TileView,
+        keep_near_m: f64,
+    ) -> Result<TileVisibility<'_>, String> {
+        view.validate()?;
+        if !keep_near_m.is_finite() || keep_near_m < 0. {
+            return Err("保护距离必须为有限非负数（m）".into());
+        }
+        Ok(TileVisibility {
+            focus: self.prepare(view)?,
+            keep_near_m,
+        })
+    }
+
     pub(super) fn prepare(&self, view: &TileView) -> Result<PreparedFocus<'_>, String> {
         let eye = view.position;
         let mut focus = PreparedFocus {
@@ -65,8 +99,18 @@ fn norm(x: [f64; 3]) -> f64 {
 
 impl PreparedFocus<'_> {
     pub(super) fn foreground(&self, node: &TileNode) -> bool {
-        let v: [f64; 3] = core::array::from_fn(|i| node.center[i] - self.eye[i]);
-        let r = node.radius;
+        self.intersects(node.center, node.radius, None)
+    }
+
+    fn intersects(&self, center: [f64; 3], r: f64, keep_m: Option<f64>) -> bool {
+        let v: [f64; 3] = core::array::from_fn(|i| center[i] - self.eye[i]);
+        if let Some(keep) = keep_m {
+            // 在昂贵的距离计算之前先筛去保护区立方体以外的球。
+            let radius = (r + keep) * (1. + 16. * f64::EPSILON);
+            if v.iter().all(|x| x.abs() <= radius) && norm(v) <= radius {
+                return true;
+            }
+        }
         if let Some(frustum) = self.frustum {
             // 先用 f64 相减，再与原渲染相机的 f32 平面比较。给边界留投影舍入余量。
             let p = v.map(|x| x as f32);

@@ -9033,13 +9033,19 @@
       },
       "description": "输入赤道与极半径、相机东经和北纬（弧度）、相机椭球高、地形高度区间与逐级误差。显示相机下方根块内的替换式选择。missing 按先序编号，四子块按西南、东南、西北、东北排列。位置与视野均以同一参考体为准。 / Select a local geographic quadtree with an explicit reference ellipsoid and readiness snapshot.",
       "units": "长度 m，角度 rad，屏幕误差 px / metres, radians and pixels",
-      "web_adaptation": "Rust 求固连坐标、局部框架和瓦片选择。预览以参考椭球上的普通线描绘瓦片边界。请求按层、前景、相对误差与索引排定。max_requests 限制名额，opaque_radius_m 指固连原点内球，relative_clip_columns 可传相机相对的四列 WebGPU 矩阵，均不删除覆盖。",
+      "web_adaptation": "Rust 求固连坐标、局部框架和瓦片选择。预览以参考椭球上的普通线描绘瓦片边界。请求按层、前景、相对误差与索引排定。max_requests 限制名额，opaque_radius_m 指固连原点内球，relative_clip_columns 可传相机相对的四列 WebGPU 矩阵，默认仅排序。指定 visible_keep_m（非负，单位 m）才跳过视锥外或内球遮挡且在保护范围以外的子树。",
       "capability_ids": [
         "SpatialBoundsHierarchy"
       ],
       "runtime": {
         "kind": "showcase",
         "case_id": "planet-tiles",
+        "parameters": {
+          "max_requests": { "type": "integer", "minimum": 0 },
+          "visible_keep_m": { "type": "number", "minimum": 0, "description": "启用视觉剔除，并保留相机近场的距离（m）。省略时仅排序。" },
+          "opaque_radius_m": { "type": "number", "exclusiveMinimum": 0, "description": "固连原点不透明内球半径（m），须在全部地表以内。" },
+          "relative_clip_columns": { "type": "array", "minItems": 4, "maxItems": 4, "description": "相机相对 WebGPU 裁剪矩阵，四列，深度 0..1。", "items": { "type": "array", "minItems": 4, "maxItems": 4, "items": { "type": "number" } } }
+        },
         "presets": {
           "Lunar descent": {
             "axes_m": [

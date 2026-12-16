@@ -169,3 +169,73 @@ fn capped_heap_equals_global_sort_for_permuted_ties_and_all_capacities() {
         assert_eq!(out.requests, &expected[..cap]);
     }
 }
+
+#[test]
+fn visible_cut_keeps_tangents_near_and_all_views_without_waiting_for_hidden_siblings() {
+    let focus = TileFocus {
+        relative_frustum: Some(Frustum::from_matrix(Mat4::identity())),
+        opaque_radius_m: None,
+    };
+    let v = TileView {
+        position: [1e10, 0., 0.],
+        projection: TileProjection::Orthographic { vertical_size: 8. },
+        ..view()
+    };
+    let data = focused_tree(v.position);
+    let cut = |keep, missing| {
+        data.select_visible(&[v], &[focus], Default::default(), |i| i != missing, keep)
+    };
+    let visible = cut(0., 1).unwrap();
+    assert_eq!(visible.selected, [2, 3]);
+    assert!(visible.complete && visible.requests.is_empty());
+    let waiting = cut(2.75, 1).unwrap();
+    assert_eq!(waiting.requests, [1]);
+    assert_eq!(waiting.selected, [0]);
+    assert_eq!(cut(0., 3).unwrap().selected, [0]);
+    let other = TileView {
+        position: [1e10 + 3., 0., 0.],
+        ..v
+    };
+    for views in [[v, other], [other, v]] {
+        let both = data
+            .select_visible(&views, &[focus, focus], Default::default(), |_| true, 0.)
+            .unwrap();
+        assert_eq!(both.selected, [1, 2, 3]);
+    }
+    for bad in [-1., f64::NAN, f64::INFINITY] {
+        assert!(cut(bad, 0).is_err());
+    }
+    assert!(
+        data.select_visible(&[v], &[], Default::default(), |_| true, 0.)
+            .is_err()
+    );
+}
+
+#[test]
+fn occluded_subtree_does_not_touch_readiness_or_steal_a_request() {
+    let focus = TileFocus {
+        opaque_radius_m: Some(3.),
+        relative_frustum: None,
+    };
+    let mut root = node(0, vec![1, 2]);
+    root.radius = 6.;
+    let mut back = node(1, vec![]);
+    back.center[2] = -4.;
+    let mut front = node(2, vec![]);
+    front.center[2] = 4.;
+    let data = TileHierarchy::new(vec![root, back, front], 0).unwrap();
+    let cut = data
+        .select_visible(
+            &[view()],
+            &[focus],
+            Default::default(),
+            |i| {
+                assert_ne!(i, 1);
+                i == 0
+            },
+            0.,
+        )
+        .unwrap();
+    assert_eq!(cut.selected, [0]);
+    assert_eq!(cut.requests, [2]);
+}

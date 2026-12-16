@@ -22,6 +22,36 @@ impl TileHierarchy {
         self.select_focused(views, &[], budget, ready, visible)
     }
 
+    /// 仅查询相机需要的切面。显式提供每个视图的真实视锥或遮挡内球，
+    /// 并保证每个节点的世界包围球涵盖其完整子树（包括替换前的父内容）。
+    /// 所有视图均判定不可见才跳过。相机周围 keep_near_m 内保留屏外投影物等需求。
+    /// 未证明上述条件、需要独立碰撞或额外视图时，仍使用 select_focused。
+    pub fn select_visible(
+        &self,
+        views: &[TileView],
+        focus: &[TileFocus],
+        budget: TileSelectionBudget,
+        ready: impl FnMut(usize) -> bool,
+        keep_near_m: f64,
+    ) -> Result<TileSelection, String> {
+        if !keep_near_m.is_finite()
+            || keep_near_m < 0.
+            || views.len() > 64
+            || focus.len() != views.len()
+        {
+            return Err("可见切面需要逐视图范围与有限非负的保护距离（m）".into());
+        }
+        let cuts = focus
+            .iter()
+            .zip(views)
+            .map(|(f, v)| f.visibility(v, keep_near_m))
+            .collect::<Result<Vec<_>, _>>()?;
+        self.select_focused(views, focus, budget, ready, |i, j| {
+            let node = &self.nodes[i];
+            cuts[j].intersects(node.center, node.radius)
+        })
+    }
+
     /// 关注范围只决定已访问缺块的请求次序，不改可绘集合。空切片表示全景等权。
     /// visible 是独立的硬剔除证据，必须能证明整棵子树都无需参与该视图。
     pub fn select_focused(

@@ -21,6 +21,7 @@ struct Input {
     max_visited: usize,
     max_requests: Option<usize>,
     opaque_radius_m: Option<f64>,
+    visible_keep_m: Option<f64>,
     relative_clip_columns: Option<[[f32; 4]; 4]>,
     max_error_pixels: f64,
     fov_rad: f64,
@@ -71,18 +72,22 @@ pub(super) fn run(v: &Value) -> Result<Output, String> {
             .map_err(|e| e.to_string())?,
         );
     }
-    let result = tree.select_focused(
-        &[view],
-        &[focus],
-        TileSelectionBudget {
-            maximum_visited: p.max_visited,
-            maximum_requests: p
-                .max_requests
-                .unwrap_or(TileSelectionBudget::default().maximum_requests),
-        },
-        |i| ready[i],
-        |_, _| true,
-    )?;
+    let budget = TileSelectionBudget {
+        maximum_visited: p.max_visited,
+        maximum_requests: p
+            .max_requests
+            .unwrap_or(TileSelectionBudget::default().maximum_requests),
+    };
+    let result = if let Some(keep) = p.visible_keep_m {
+        if p.opaque_radius_m
+            .is_some_and(|radius| radius > p.axes_m[1] + p.heights_m[0])
+        {
+            return Err("内球超过极半径与最低高程之和".into());
+        }
+        tree.select_visible(&[view], &[focus], budget, |i| ready[i], keep)
+    } else {
+        tree.select_focused(&[view], &[focus], budget, |i| ready[i], |_, _| true)
+    }?;
     let mut lines = Vec::new();
     let mut draw = |tile: GeographicTile, color| -> Result<(), String> {
         let [w, s, e, n] = tile.bounds_rad();
