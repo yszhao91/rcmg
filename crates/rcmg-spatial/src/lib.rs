@@ -49,6 +49,8 @@ pub mod spatial_ordering;
 pub mod sweep_and_prune;
 pub mod swept_bvh;
 pub mod temporal_interval;
+/// 替换式层次瓦片选择与多视图屏幕误差。
+pub mod tile_hierarchy;
 /// Triangle splitting algorithm
 pub mod triangle_split;
 /// 无限均匀网格与空间哈希。

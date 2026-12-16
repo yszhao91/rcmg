@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "title": "RCMG 示例与数据/算法入口目录",
-  "updated": "2026-12-15",
+  "updated": "2026-12-16",
   "roots": {
     "rcmg": "独立 RCMG 根；Xor 源树为 rcmg/",
     "xor": "Xor 源树根，仅 --layout xor 访问；standalone 只将 examples/oss-rcmg-* 映射到包内同路径，验收原件标 recorded_external"
@@ -448,6 +448,7 @@
       "algorithm_entrypoints": "统一查询端口、构建、更新、遍历及工作预算 / BVH::try_build_with_options / query_aabb_intersections / refit_checked / median_build_capacity_bound",
       "example_ids": [
         "web-bvh",
+        "showcase-planet-tiles",
         "showcase-spatial-kd",
         "showcase-spatial-vp",
         "showcase-spatial-packed",
@@ -8462,6 +8463,248 @@
           "id": "ordinary",
           "preset": "普通区间 / Ordinary interval",
           "goal": "修改端点，核对中点在原区间内；极小数和极大值不能被错误舍入或溢出。"
+        }
+      ]
+    },
+    {
+      "id": "showcase-planet-tiles",
+      "title": "星球坐标与地形瓦片选择",
+      "category": "spatial",
+      "kind": "web_lab",
+      "source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/cases/planet.rs"
+      },
+      "source_present": true,
+      "entry_selector": "planet-tiles",
+      "modules": [
+        "rcmg-spatial"
+      ],
+      "support_modules": [
+        "rcmg-core",
+        "rcmg-geometry"
+      ],
+      "visual_url": "labs.html#showcase-planet-tiles",
+      "checks": {
+        "rust_compile": {
+          "status": "passed",
+          "scope": "四组预设与 32 个种子输入，独立原生和 WASM。Chrome 实测四页并将回退页访问预算改至 1。仅测子树选择与边线。",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/planet-tiles-20261216/checks.json"
+            }
+          ]
+        },
+        "rust_native": {
+          "status": "passed",
+          "scope": "四组预设与 32 个种子输入，独立原生和 WASM。Chrome 实测四页并将回退页访问预算改至 1。仅测子树选择与边线。",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/planet-tiles-20261216/checks.json"
+            }
+          ]
+        },
+        "wasm_compile": {
+          "status": "passed",
+          "scope": "四组预设与 32 个种子输入，独立原生和 WASM。Chrome 实测四页并将回退页访问预算改至 1。仅测子树选择与边线。",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/planet-tiles-20261216/checks.json"
+            }
+          ]
+        },
+        "wasm_run": {
+          "status": "passed",
+          "scope": "四组预设与 32 个种子输入，独立原生和 WASM。Chrome 实测四页并将回退页访问预算改至 1。仅测子树选择与边线。",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/planet-tiles-20261216/checks.json"
+            }
+          ]
+        },
+        "visual_interaction": {
+          "status": "passed",
+          "scope": "四组预设与 32 个种子输入，独立原生和 WASM。Chrome 实测四页并将回退页访问预算改至 1。仅测子树选择与边线。",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/planet-tiles-20261216/checks.json"
+            }
+          ]
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "scope": "按验收记录更新。",
+          "evidence": []
+        }
+      },
+      "description": "输入赤道与极半径、相机东经和北纬（弧度）、相机椭球高、地形高度区间与逐级误差。显示相机下方根块内的替换式选择。missing 按先序编号，四子块按西南、东南、西北、东北排列。位置与视野均以同一参考体为准。 / Select a local geographic quadtree with an explicit reference ellipsoid and readiness snapshot.",
+      "units": "长度 m，角度 rad，屏幕误差 px / metres, radians and pixels",
+      "web_adaptation": "Rust 求固连坐标、局部框架和瓦片选择。预览以参考椭球上的普通线描绘瓦片边界，所有块均视为可见。",
+      "capability_ids": [
+        "SpatialBoundsHierarchy"
+      ],
+      "runtime": {
+        "kind": "showcase",
+        "case_id": "planet-tiles",
+        "presets": {
+          "Lunar descent": {
+            "axes_m": [
+              1737400,
+              1737400
+            ],
+            "longitude_rad": 0.0003,
+            "latitude_rad": 0.0003,
+            "eye_height_m": 600,
+            "level": 8,
+            "heights_m": [
+              -60,
+              250
+            ],
+            "errors_m": [
+              96,
+              24,
+              6,
+              0
+            ],
+            "missing": [],
+            "max_visited": 128,
+            "max_error_pixels": 2,
+            "fov_rad": 1.05,
+            "height_pixels": 1080
+          },
+          "Parent fallback": {
+            "axes_m": [
+              1737400,
+              1737400
+            ],
+            "longitude_rad": 0.0003,
+            "latitude_rad": 0.0003,
+            "eye_height_m": 600,
+            "level": 8,
+            "heights_m": [
+              -60,
+              250
+            ],
+            "errors_m": [
+              96,
+              24,
+              6,
+              0
+            ],
+            "missing": [
+              3,
+              18,
+              23,
+              28,
+              54,
+              75
+            ],
+            "max_visited": 128,
+            "max_error_pixels": 2,
+            "fov_rad": 1.05,
+            "height_pixels": 1080
+          },
+          "Date line": {
+            "axes_m": [
+              6378137,
+              6356752.314245179
+            ],
+            "longitude_rad": 3.141592653589793,
+            "latitude_rad": 0.3,
+            "eye_height_m": 2000,
+            "level": 11,
+            "heights_m": [
+              -60,
+              250
+            ],
+            "errors_m": [
+              96,
+              24,
+              6,
+              0
+            ],
+            "missing": [],
+            "max_visited": 41,
+            "max_error_pixels": 2,
+            "fov_rad": 1.05,
+            "height_pixels": 1080
+          },
+          "Polar cap": {
+            "axes_m": [
+              1737400,
+              1737400
+            ],
+            "longitude_rad": 0,
+            "latitude_rad": 1.5707963267948966,
+            "eye_height_m": 120000,
+            "level": 1,
+            "heights_m": [
+              -8000,
+              11000
+            ],
+            "errors_m": [
+              20000,
+              5000,
+              800,
+              0
+            ],
+            "missing": [],
+            "max_visited": 57,
+            "max_error_pixels": 2,
+            "fov_rad": 1.05,
+            "height_pixels": 1080
+          }
+        }
+      },
+      "rust_command": "cargo run --manifest-path examples/showcase/Cargo.toml --bin rcmg-showcase-cli -- planet-tiles '<JSON>'",
+      "title_en": "Planetary coordinates and tile selection",
+      "binding_source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/runtime.rs"
+      },
+      "kernel_sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-geometry/src/geodesy.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-spatial/src/tile_hierarchy/geographic.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-spatial/src/tile_hierarchy/selection.rs"
+        }
+      ],
+      "rustdoc_paths": [
+        "algorithmic/spatial/tile_hierarchy/struct.GeographicTile.html",
+        "geometry/primitives/geodesy/struct.ReferenceEllipsoid.html"
+      ],
+      "structure_ids": [
+        "metric.kd_tree"
+      ],
+      "navigation_group": "spatial",
+      "input_scenarios": [
+        {
+          "id": "lunar-descent",
+          "preset": "Lunar descent"
+        },
+        {
+          "id": "parent-fallback",
+          "preset": "Parent fallback"
+        },
+        {
+          "id": "date-line",
+          "preset": "Date line"
+        },
+        {
+          "id": "polar-cap",
+          "preset": "Polar cap"
         }
       ]
     },

@@ -1,6 +1,7 @@
 // 仅编辑作者输入与解释参数，不在页面复制数学/几何内核。
 import {inputControls,conditionalParameter} from './lab_controls.mjs';
 const labels={
+  axes_m:'赤道和极半径（m）',longitude_rad:'东经（rad）',latitude_rad:'北纬（rad）',eye_height_m:'相机椭球高（m）',level:'根级别',heights_m:'地形高度范围（m）',errors_m:'各层几何误差（m）',missing:'未就绪节点',max_visited:'访问节点上限',max_error_pixels:'允许误差（px）',height_pixels:'画面高度（px）',fov_rad:'垂直视角（rad）',
   x_m:'列坐标 X（m）',z_m:'行坐标 Z（m）',existing_m:'原地面高程（m，X 最快）',design_m:'设计高程（m，X 最快）',
   vertices_m:'原顶点（m）',faces:'有向面环（原顶点索引）',turn_gain:'转角权重（无量纲）',normal_policy:'法向策略',positions_m:'原采样点行（m）',displacements_m:'逐点位移向量（m）',factor:'位移倍率（无量纲）',control_points_m:'原控制点（m）',native_domain:'原生参数域（非长度单位）',reference_direction:'参考方向（无量纲）',with_hole:'保留内孔',branch:'增加第三条支边（拒绝合并）',bend_ratio:'中点偏离比例',max_entries:'最大快照记录数',max_depth:'最大细分深度',max_evaluations:'最大函数求值次数',shift_x:'X维数字移位（u32）',shift_y:'Y维数字移位（u32）',bounds:'区间端点（下界、上界）',width_m:'宽度（m）',height_m:'高度（m）',thickness_m:'厚度（m）',target_width_m:'目标宽度（m）',target_height_m:'目标高度（m）',points:'点坐标',rings:'多边形轮廓',a_m:'轮廓 A（m）',b_m:'轮廓 B（m）',paths_m:'路径坐标（m）',
  lengths_m:'连杆长度（m）',initial_angles_rad:'关节初值（rad）',target:'查询点',radius:'半径',matrix:'矩阵',rhs:'目标向量',a:'输入 A',b:'输入 B',segments_m:'线段（m）',points_m:'点坐标（m）',

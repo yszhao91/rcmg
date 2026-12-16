@@ -15,6 +15,7 @@ mod convex_volume;
 mod coordinate_system;
 mod cylinder;
 mod direction;
+pub mod geodesy;
 mod obb;
 mod open_triangle_overlap;
 mod plane;

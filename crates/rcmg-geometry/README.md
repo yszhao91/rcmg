@@ -70,3 +70,7 @@ serde仍用原`inner`结构，只接受有限非零单位值（每分量32*Scala
 
 Checked construction shares Core normalization. Cross returns None when its direction is undefined.
 The existing serde wire shape remains unchanged; accepted unit values preserve their bits.
+
+## 星体固连与局部坐标
+
+`geodesy::ReferenceEllipsoid` 接受赤道和极半径（m）。`GeodeticPosition` 使用东经、北纬（rad）和椭球高（m）。正反算使用 f64，`enu_frame` 返回可直接用于 to_local 和 to_global 的 CoordinateSystem。两极法线确定，东向由输入锚点经度指定。反算旋转轴上的经度约定为 0。调用者保证参考系、历元和高程来源一致。未提供投影、地球与月球间的基准变换或大地水准面修正。

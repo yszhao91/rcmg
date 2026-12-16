@@ -14,6 +14,7 @@ export async function randomInput(id, seed, template, preserveScenario=false) {
   const integer = (low, high) => Math.floor(real(low, high + 1));
   const vector = (count, low, high) => Array.from({ length: count }, () => Math.round(real(low, high) * 1000) / 1000);
   const value = structuredClone(template), xyz = () => vector(3, -5, 5);
+  if(id==='planet-tiles')return {...value,eye_height_m:real(20,20000),max_error_pixels:real(.7,8),max_visited:integer(1,120)};
   if(id==='terrain-earthwork'){
     const stretch=real(.5,2), raise=real(-2,2);
     return {...value,z_m:value.z_m.map(z=>z*stretch),design_m:value.design_m.map(y=>y+raise)};

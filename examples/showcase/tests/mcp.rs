@@ -77,6 +77,34 @@ impl Client {
 }
 
 #[test]
+fn planet_hierarchy_through_stdio() {
+    let mut c = Client::new();
+    let bad = c.request(
+        "tools/call",
+        json!({"name":"rcmg_run","arguments":{"id":"planet-tiles","parameters":{"level":31}}}),
+    );
+    assert_eq!(bad["result"]["isError"], true);
+    let fine = c.call(
+        "rcmg_run",
+        json!({"id":"planet-tiles","preset":"lunar-descent"}),
+    );
+    let pending = c.call(
+        "rcmg_run",
+        json!({"id":"planet-tiles","preset":"parent-fallback"}),
+    );
+    assert_eq!(fine["summary"]["complete"], true);
+    assert_eq!(fine["summary"]["coarse_tiles"], 0);
+    assert_eq!(pending["summary"]["complete"], true);
+    assert!(pending["summary"]["coarse_tiles"].as_u64().unwrap() > 0);
+    let seam = c.call(
+        "rcmg_run",
+        json!({"id":"planet-tiles","preset":"date-line"}),
+    );
+    assert_eq!(seam["summary"]["root"][1], 0);
+    c.finish();
+}
+
+#[test]
 fn cut_fill_terrain_through_stdio() {
     let mut c = Client::new();
     let hits = c.call("rcmg_search", json!({"query":"挖填"}));

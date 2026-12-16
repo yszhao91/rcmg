@@ -83,3 +83,9 @@ crate 使用 `no_std + alloc`，当前没有名为 `parallel`/`rayon` 的 Cargo 
 ## 许可
 
 [MIT](https://github.com/yszhao91/rcmg/blob/HEAD/LICENSE-MIT) 或 [Apache-2.0](https://github.com/yszhao91/rcmg/blob/HEAD/LICENSE-APACHE)；第三方资料保留各自声明。
+
+## 地理瓦片
+
+`tile_hierarchy::GeographicTile` 在旋转椭球上按经纬度二分。0 级为西半球与东半球，南起行号，适用于同基准、同修订的经纬度数据。跨 ±π 查找归西侧第一列，极点查找也归第一列。分块边界与点归属分开，边界顶点可由相邻块共享。每棵局部子树按实际高程界和各层误差生成保守包围球，最多 8 层。由外部提供误差，不能用试验值替代源数据。
+
+`TileHierarchy::new` 也接收外部树。只支持 REPLACE，选中和请求均为当前树的节点下标。最多 100,000 节点、64 个视图。没有可靠的不可见证明时可见性回调返回 true。缺少任一必要子块则保留可用父块。complete 表示覆盖，coarse_tiles 表示未达到目标的已选内部块，unresolved_leaves 记录已访问且可见的精度不足叶块。三者不能互换。实际资源驻留和发布由调用者负责。
