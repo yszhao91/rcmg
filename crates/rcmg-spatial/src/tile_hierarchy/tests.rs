@@ -204,3 +204,69 @@ fn bounded_refinement_reserves_coarse_coverage_for_remaining_siblings() {
         "左侧已细化，右侧保留粗块，不能全树退回根"
     );
 }
+
+#[test]
+fn progressive_requests_stop_at_first_gap_with_branch_local_replacement() {
+    let tree = tree();
+    let run = |known: &[usize]| {
+        let mut touched = Vec::new();
+        let cut = tree
+            .select_progressive(
+                &[view(), view()],
+                &[],
+                Default::default(),
+                |i| {
+                    touched.push(i);
+                    known.contains(&i)
+                },
+                |_, _| true,
+            )
+            .unwrap();
+        (cut, touched)
+    };
+    let (cold, touched) = run(&[]);
+    assert!(!cold.complete);
+    assert_eq!(touched, [0]);
+    assert_eq!(cold.requests, [0]);
+    let (one, _) = run(&[0]);
+    assert_eq!(one.selected, [0]);
+    assert_eq!(one.requests, [1, 2]);
+    let (left, touched) = run(&[0, 1, 3, 4]);
+    assert_eq!(touched, [0, 1, 3, 4, 2]);
+    assert_eq!(left.selected, [0]);
+    assert_eq!(left.requests, [2]);
+    let (partial, _) = run(&[0, 1, 2, 3, 4, 5]);
+    assert_eq!(partial.selected, [3, 4, 2]);
+    assert_eq!(partial.requests, [6]);
+    assert!(partial.complete);
+    let (fine, _) = run(&[0, 1, 2, 3, 4, 5, 6]);
+    assert_eq!(fine.selected, [3, 4, 5, 6]);
+    assert!(fine.requests.is_empty());
+}
+
+#[test]
+fn structural_root_and_invisible_children_do_not_block_progressive_cuts() {
+    let mut root = node(0, vec![1, 2]);
+    root.content = None;
+    let tree = TileHierarchy::new(vec![root, node(1, vec![]), node(2, vec![])], 0).unwrap();
+    let select = |max, ready| {
+        tree.select_progressive(
+            &[view()],
+            &[],
+            TileSelectionBudget {
+                maximum_requests: max,
+                ..Default::default()
+            },
+            |i| {
+                assert_eq!(i, 2);
+                ready
+            },
+            |i, _| i != 1,
+        )
+        .unwrap()
+    };
+    let stalled = select(0, false);
+    assert!(!stalled.complete && stalled.requests.is_empty() && stalled.budget_limited);
+    assert_eq!(select(1, false).requests, [2]);
+    assert_eq!(select(1, true).selected, [2]);
+}

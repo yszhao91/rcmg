@@ -9041,6 +9041,7 @@
         "kind": "showcase",
         "case_id": "planet-tiles",
         "parameters": {
+          "progressive": { "type": "boolean", "default": false, "description": "每条分支只请求首个缺失内容，要求保留已提交切面的祖先。" },
           "max_requests": { "type": "integer", "minimum": 0 },
           "visible_keep_m": { "type": "number", "minimum": 0, "description": "启用视觉剔除，并保留相机近场的距离（m）。省略时仅排序。" },
           "opaque_radius_m": { "type": "number", "exclusiveMinimum": 0, "description": "固连原点不透明内球半径（m），须在全部地表以内。" },

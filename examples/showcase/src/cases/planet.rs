@@ -22,6 +22,8 @@ struct Input {
     max_requests: Option<usize>,
     opaque_radius_m: Option<f64>,
     visible_keep_m: Option<f64>,
+    #[serde(default)]
+    progressive: bool,
     relative_clip_columns: Option<[[f32; 4]; 4]>,
     max_error_pixels: f64,
     fov_rad: f64,
@@ -78,12 +80,29 @@ pub(super) fn run(v: &Value) -> Result<Output, String> {
             .max_requests
             .unwrap_or(TileSelectionBudget::default().maximum_requests),
     };
-    let result = if let Some(keep) = p.visible_keep_m {
-        if p.opaque_radius_m
+    if p.visible_keep_m.is_some()
+        && p.opaque_radius_m
             .is_some_and(|radius| radius > p.axes_m[1] + p.heights_m[0])
-        {
-            return Err("内球超过极半径与最低高程之和".into());
-        }
+    {
+        return Err("内球超过极半径与最低高程之和".into());
+    }
+    let result = if p.progressive {
+        let cut = p
+            .visible_keep_m
+            .map(|keep| focus.visibility(&view, keep))
+            .transpose()?;
+        tree.select_progressive(
+            &[view],
+            &[focus],
+            budget,
+            |i| ready[i],
+            |i, _| {
+                let n = &tree.nodes()[i];
+                cut.as_ref()
+                    .is_none_or(|f| f.intersects(n.center, n.radius))
+            },
+        )
+    } else if let Some(keep) = p.visible_keep_m {
         tree.select_visible(&[view], &[focus], budget, |i| ready[i], keep)
     } else {
         tree.select_focused(&[view], &[focus], budget, |i| ready[i], |_, _| true)

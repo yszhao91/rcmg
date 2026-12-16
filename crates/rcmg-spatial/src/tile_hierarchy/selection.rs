@@ -59,8 +59,35 @@ impl TileHierarchy {
         views: &[TileView],
         focus: &[TileFocus],
         budget: TileSelectionBudget,
+        ready: impl FnMut(usize) -> bool,
+        visible: impl FnMut(usize, usize) -> bool,
+    ) -> Result<TileSelection, String> {
+        self.traverse(views, focus, budget, ready, visible, false)
+    }
+
+    /// 逐层加载 REPLACE 树。每条可见分支只排队第一个未就绪内容，
+    /// 无内容的分组节点直接穿过。兄弟分支独立推进，缺少可见子块时保留完整父内容。
+    /// 宿主须固定已提交切面的内容祖先。若需跨过未驻留的父级复用子块，请用 select_focused。
+    /// 每个访问到的可见内容恰调用一次 ready，供宿主保护待细化的兄弟载荷。
+    pub fn select_progressive(
+        &self,
+        views: &[TileView],
+        focus: &[TileFocus],
+        budget: TileSelectionBudget,
+        ready: impl FnMut(usize) -> bool,
+        visible: impl FnMut(usize, usize) -> bool,
+    ) -> Result<TileSelection, String> {
+        self.traverse(views, focus, budget, ready, visible, true)
+    }
+
+    fn traverse(
+        &self,
+        views: &[TileView],
+        focus: &[TileFocus],
+        budget: TileSelectionBudget,
         mut ready: impl FnMut(usize) -> bool,
         mut visible: impl FnMut(usize, usize) -> bool,
+        progressive: bool,
     ) -> Result<TileSelection, String> {
         if views.is_empty() || views.len() > 64 || budget.maximum_visited == 0 {
             return Err("瓦片选择需要 1..64 个视图和非零遍历预算".into());
@@ -77,6 +104,7 @@ impl TileHierarchy {
             .map(|(f, v)| f.prepare(v))
             .collect::<Result<Vec<_>, _>>()?;
         let mut traversal = Traversal {
+            progressive,
             focus: &prepared,
             requests: Requests::default(),
             hierarchy: self,
@@ -93,6 +121,7 @@ impl TileHierarchy {
 }
 
 struct Traversal<'a, R, V> {
+    progressive: bool,
     hierarchy: &'a TileHierarchy,
     views: &'a [TileView],
     focus: &'a [PreparedFocus<'a>],
@@ -149,6 +178,10 @@ impl<R: FnMut(usize) -> bool, V: FnMut(usize, usize) -> bool> Traversal<'_, R, V
                 foreground,
                 worst,
             );
+            if self.progressive && !node.children.is_empty() {
+                // 不访问此缺块的后代，避免冷启动沿每个可见分支排到最深层。
+                return false;
+            }
         }
         if node.children.is_empty() {
             self.result.unresolved_leaves += usize::from(refine);

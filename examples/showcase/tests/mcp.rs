@@ -130,6 +130,13 @@ fn planet_hierarchy_through_stdio() {
     );
     assert_eq!(visible["summary"]["complete"], true);
     assert_eq!(visible["summary"]["selected_count"], 1);
+    let cold = c.call(
+        "rcmg_run",
+        json!({"id":"planet-tiles","preset":"lunar-descent",
+        "parameters":{"missing":[0],"progressive":true}}),
+    );
+    assert_eq!(cold["summary"]["visited"], 1);
+    assert_eq!(cold["summary"]["requests"], json!([0]));
     let seam = c.call(
         "rcmg_run",
         json!({"id":"planet-tiles","preset":"date-line"}),
