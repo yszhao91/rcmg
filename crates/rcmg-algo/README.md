@@ -151,3 +151,11 @@ clipped through the unique Topo kernel and may yield multiple pieces. Bounds, pr
 cumulative work are explicit; output precision must fit the caller's material tolerance.
 Eight independent editable Worker pages and formal TypedArray bindings share these owners.
 Local finite acceptance does not certify production maturity, all numeric ranges or tail latency.
+
+## 平面工程边界的矢量裁剪页
+
+`vector_tile::VectorClipTile::build` 使用同一局部 XZ 平面上的 f64 有向闭合轮廓和矩形范围（m）。外环逆时针，孔顺时针，裁剪取正绕数。输入应表示合法的面域，洞在所属外环内。重叠面域取并，页内面积单位 m²。调用者先用空间索引筛选本页相关区域，保留包围本页的轮廓和孔。不得仅按端点是否在页内过滤。
+
+每轴索引格数为 1 至 64 的二次幂。格头记录候选偏移、数量和已知奇偶性，精度取决于页覆盖范围和局部 f32 表达。单页至多 4,194,304 个 u32，分桶工作量上限为 16,777,216 次格边检查。超出预算、拓扑失败或非零边坍缩时返回错误。调用者可缩小页范围重建，并在同修订数据完整前保留上一版。边界采样使用半开射线，贴边值受量化影响。严禁用像素或页内探针代替工程测量。密集边界仍需继续实测。
+
+`words()` 提供只读页。设备实现见 rcmg-gpu 的 `kernels::VECTOR_TILE_WGSL`。Web/MCP 示例 `terrain-vector-clip` 可比较相邻页与修改索引密度后的查询。

@@ -10,6 +10,7 @@ use crate::model::Output;
 use serde_json::Value;
 pub fn run(id: &str, input: &Value) -> Result<Output, String> {
     match id {
+        "terrain-vector-clip" => super::vector_tile::run(input),
         "planet-tiles" => super::planet::run(input),
         "terrain-earthwork" => super::earthwork::run(input),
         "linear-domains" => super::linear_queries::run(input, true),

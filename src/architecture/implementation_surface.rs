@@ -67,6 +67,7 @@ pub const IMPLEMENTATION_SURFACE_BOUNDARIES: &[ImplementationSurfaceBoundary] = 
     owned("TileView", "rcmg-spatial"),
     owned("TileSelection", "rcmg-spatial"),
     owned("TileSelectionBudget", "rcmg-spatial"),
+    owned("VectorClipTile", "rcmg-algo"),
     owned("EarthworkGrid", "rcmg-mesh"),
     owned("HeightfieldEarthwork", "rcmg-mesh"),
     owned("SweepAndPruneIndex", "rcmg-spatial"),

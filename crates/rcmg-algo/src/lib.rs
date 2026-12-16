@@ -15,6 +15,7 @@ pub mod fillet;
 pub mod mesh_processing;
 pub mod pointcloud;
 pub mod structure_catalog;
+pub mod vector_tile;
 
 // 重新导出布尔运算模块
 pub use boolean::BooleanError;

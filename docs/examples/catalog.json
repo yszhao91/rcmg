@@ -412,6 +412,7 @@
       "algorithm_entrypoints": "boolean / fillet / mesh_processing / pointcloud",
       "example_ids": [
         "showcase-solid-boolean",
+        "showcase-terrain-vector-clip",
         "showcase-pointcloud-normal",
         "showcase-registration-icp",
         "showcase-registration-ndt",
@@ -5279,6 +5280,494 @@
         {
           "id": "three-iterations",
           "preset": "Three iterations"
+        }
+      ]
+    },
+    {
+      "id": "showcase-terrain-vector-clip",
+      "title": "矢量瓦片开挖边界",
+      "category": "geometry",
+      "kind": "web_lab",
+      "source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/cases/vector_tile.rs"
+      },
+      "source_present": true,
+      "entry_selector": "terrain-vector-clip",
+      "modules": [
+        "rcmg-algo"
+      ],
+      "support_modules": [
+        "rcmg-core",
+        "rcmg-geometry",
+        "rcmg-topo"
+      ],
+      "visual_url": "labs.html#showcase-terrain-vector-clip",
+      "checks": {
+        "rust_compile": {
+          "status": "passed",
+          "scope": "三组预设与 24 个种子输入。Chrome 复核相邻页、山路线、索引密度变更和窄屏。Web 仅使用 CPU 矢量页。",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/vector-tile-20261216/checks.json"
+            }
+          ]
+        },
+        "rust_native": {
+          "status": "passed",
+          "scope": "三组预设与 24 个种子输入。Chrome 复核相邻页、山路线、索引密度变更和窄屏。Web 仅使用 CPU 矢量页。",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/vector-tile-20261216/checks.json"
+            }
+          ]
+        },
+        "wasm_compile": {
+          "status": "passed",
+          "scope": "三组预设与 24 个种子输入。Chrome 复核相邻页、山路线、索引密度变更和窄屏。Web 仅使用 CPU 矢量页。",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/vector-tile-20261216/checks.json"
+            }
+          ]
+        },
+        "wasm_run": {
+          "status": "passed",
+          "scope": "三组预设与 24 个种子输入。Chrome 复核相邻页、山路线、索引密度变更和窄屏。Web 仅使用 CPU 矢量页。",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/vector-tile-20261216/checks.json"
+            }
+          ]
+        },
+        "visual_interaction": {
+          "status": "passed",
+          "scope": "三组预设与 24 个种子输入。Chrome 复核相邻页、山路线、索引密度变更和窄屏。Web 仅使用 CPU 矢量页。",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/vector-tile-20261216/checks.json"
+            }
+          ]
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "scope": "按验收记录更新。",
+          "evidence": []
+        }
+      },
+      "description": "在局部 XZ 平面按正绕数求挖方范围和瓦片的交集。外环逆时针、孔顺时针。side 为每轴索引格数，取 1 至 64 的二次幂。查询点按局部矢量显示精度判定，精确右上界归相邻页。 / Test oriented rings on a local vector clipping tile.",
+      "units": "坐标 m，面积 m²，缓存字节 / metres, square metres and bytes",
+      "web_adaptation": "显示原边界与 CPU 矢量页覆盖。浏览器示例不提交 GPU 命令。",
+      "capability_ids": [
+        "GeometryAlgorithms"
+      ],
+      "runtime": {
+        "kind": "showcase",
+        "case_id": "terrain-vector-clip",
+        "presets": {
+          "Mountain bend": {
+            "min_m": [
+              0,
+              0
+            ],
+            "max_m": [
+              64,
+              64
+            ],
+            "side": 8,
+            "rings_m": [
+              [
+                [
+                  -10,
+                  4
+                ],
+                [
+                  10,
+                  9
+                ],
+                [
+                  24,
+                  16
+                ],
+                [
+                  35,
+                  28
+                ],
+                [
+                  41,
+                  40
+                ],
+                [
+                  58,
+                  53
+                ],
+                [
+                  72,
+                  59
+                ],
+                [
+                  68,
+                  69
+                ],
+                [
+                  52,
+                  62
+                ],
+                [
+                  33,
+                  46
+                ],
+                [
+                  26,
+                  34
+                ],
+                [
+                  17,
+                  24
+                ],
+                [
+                  5,
+                  18
+                ],
+                [
+                  -10,
+                  16
+                ]
+              ],
+              [
+                [
+                  26,
+                  25
+                ],
+                [
+                  26,
+                  30
+                ],
+                [
+                  31,
+                  30
+                ],
+                [
+                  31,
+                  25
+                ]
+              ]
+            ],
+            "queries_m": [
+              [
+                0,
+                12
+              ],
+              [
+                22,
+                20
+              ],
+              [
+                30,
+                28
+              ],
+              [
+                48,
+                52
+              ],
+              [
+                55,
+                60
+              ],
+              [
+                58,
+                47
+              ],
+              [
+                30,
+                38
+              ]
+            ]
+          },
+          "West tile": {
+            "min_m": [
+              0,
+              0
+            ],
+            "max_m": [
+              32,
+              64
+            ],
+            "side": 16,
+            "rings_m": [
+              [
+                [
+                  -10,
+                  8
+                ],
+                [
+                  56,
+                  8
+                ],
+                [
+                  56,
+                  44
+                ],
+                [
+                  -10,
+                  44
+                ]
+              ],
+              [
+                [
+                  28,
+                  16
+                ],
+                [
+                  28,
+                  32
+                ],
+                [
+                  36,
+                  32
+                ],
+                [
+                  36,
+                  16
+                ]
+              ],
+              [
+                [
+                  32,
+                  24
+                ],
+                [
+                  72,
+                  24
+                ],
+                [
+                  72,
+                  46
+                ],
+                [
+                  32,
+                  46
+                ]
+              ],
+              [
+                [
+                  4,
+                  48
+                ],
+                [
+                  60,
+                  48
+                ],
+                [
+                  60,
+                  62
+                ]
+              ]
+            ],
+            "queries_m": [
+              [
+                1,
+                2
+              ],
+              [
+                4,
+                12
+              ],
+              [
+                30,
+                20
+              ],
+              [
+                31,
+                30
+              ],
+              [
+                32,
+                30
+              ],
+              [
+                34,
+                28
+              ],
+              [
+                12,
+                49
+              ],
+              [
+                18,
+                52
+              ],
+              [
+                40,
+                20
+              ],
+              [
+                56,
+                40
+              ]
+            ]
+          },
+          "East tile": {
+            "min_m": [
+              32,
+              0
+            ],
+            "max_m": [
+              64,
+              64
+            ],
+            "side": 16,
+            "rings_m": [
+              [
+                [
+                  -10,
+                  8
+                ],
+                [
+                  56,
+                  8
+                ],
+                [
+                  56,
+                  44
+                ],
+                [
+                  -10,
+                  44
+                ]
+              ],
+              [
+                [
+                  28,
+                  16
+                ],
+                [
+                  28,
+                  32
+                ],
+                [
+                  36,
+                  32
+                ],
+                [
+                  36,
+                  16
+                ]
+              ],
+              [
+                [
+                  32,
+                  24
+                ],
+                [
+                  72,
+                  24
+                ],
+                [
+                  72,
+                  46
+                ],
+                [
+                  32,
+                  46
+                ]
+              ],
+              [
+                [
+                  4,
+                  48
+                ],
+                [
+                  60,
+                  48
+                ],
+                [
+                  60,
+                  62
+                ]
+              ]
+            ],
+            "queries_m": [
+              [
+                1,
+                2
+              ],
+              [
+                4,
+                12
+              ],
+              [
+                30,
+                20
+              ],
+              [
+                31,
+                30
+              ],
+              [
+                32,
+                30
+              ],
+              [
+                34,
+                28
+              ],
+              [
+                12,
+                49
+              ],
+              [
+                18,
+                52
+              ],
+              [
+                40,
+                20
+              ],
+              [
+                56,
+                40
+              ]
+            ]
+          }
+        }
+      },
+      "rust_command": "cargo run --manifest-path examples/showcase/Cargo.toml --bin rcmg-showcase-cli -- terrain-vector-clip '<JSON>'",
+      "title_en": "Vector excavation tiles",
+      "binding_source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/runtime.rs"
+      },
+      "kernel_sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-algo/src/vector_tile.rs"
+        }
+      ],
+      "rustdoc_paths": [
+        "algorithmic/generic/vector_tile/struct.VectorClipTile.html"
+      ],
+      "structure_ids": [
+        "metric.kd_tree"
+      ],
+      "navigation_group": "meshes",
+      "input_scenarios": [
+        {
+          "id": "mountain-bend",
+          "preset": "Mountain bend"
+        },
+        {
+          "id": "west-tile",
+          "preset": "West tile"
+        },
+        {
+          "id": "east-tile",
+          "preset": "East tile"
         }
       ]
     },

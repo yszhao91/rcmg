@@ -77,6 +77,29 @@ impl Client {
 }
 
 #[test]
+fn adjacent_vector_pages_through_stdio() {
+    let mut c = Client::new();
+    let mut sum = 0.;
+    for name in ["west-tile", "east-tile"] {
+        let v = c.call(
+            "rcmg_run",
+            json!({"id":"terrain-vector-clip","preset":name}),
+        );
+        sum += v["summary"]["area_m2"].as_f64().unwrap();
+        assert_eq!(
+            v["summary"]["covers"][4],
+            if name == "west-tile" {
+                json!(null)
+            } else {
+                json!(true)
+            }
+        );
+    }
+    assert!((sum - 2536.).abs() < 1e-8);
+    c.finish();
+}
+
+#[test]
 fn planet_hierarchy_through_stdio() {
     let mut c = Client::new();
     let bad = c.request(

@@ -57,3 +57,9 @@ are not discovered hardware. Failed reads leave the destination unchanged. Check
 launch descriptions reject zero block extents, without claiming device admissibility.
 The empty duplicate WGPU facade has been removed; the real WGPU device remains the
 execution entry. This repair does not implement CUDA/CANN or certify browser GPU execution.*
+
+## 矢量裁剪 WGSL
+
+`kernels::VECTOR_TILE_WGSL` 是无设备依赖的 WGSL 函数。宿主声明只读存储数组 `clip_words: array<u32>`，上传同版本 rcmg-algo 的 `VectorClipTile::words()` 小端数据。单页调用 `vector_tile_covers(uv)`，拼接页使用 `vector_tile_covers_at(page, uv)`，page 为已校验的页首字索引，单位 u32。输入 UV 左下闭、右上开，返回 true 表示位于替换域。页首偏移、存储范围和版本一致性由提交方核验，禁止传入未经校验的外部缓冲。
+
+函数不创建队列，不做纹理采样，不执行数据上传。按需在片元阶段丢弃原地表，替换面的生成、混合 LOD 接缝、采样覆盖率和碰撞由各自的调用链验证。

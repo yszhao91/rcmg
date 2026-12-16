@@ -51,6 +51,7 @@ mod segment_distance;
 mod sobol;
 mod solids;
 mod spatial;
+mod vector_tile;
 mod structures;
 mod topology_edit;
 pub use routing::run;

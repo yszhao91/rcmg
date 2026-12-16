@@ -3,6 +3,7 @@ import {curveFacts} from './curve_guides.mjs';
 import {robotFacts} from './robot_guide.mjs';
 import {normalFacts} from './normal_guide.mjs';
 const names = {
+  buffer_bytes:'缓冲字节 / Bytes',max_edges:'单格最多边数 / Max edges',
   selected_count:'选中瓦片 / Selected',visited:'已访问 / Visited',coarse_tiles:'粗级回退 / Coarse',complete:'覆盖完整 / Complete',unresolved_leaves:'叶片精度不足 / Unresolved',budget_limited:'预算受限 / Limited',
   cut_m3:'挖方 m³ / Cut',fill_m3:'填方 m³ / Fill',net_cut_m3:'净挖 m³ / Net cut',cells:'格元数 / Cells',
   normalized_residual:'归一残差 / Residual', residual:'残差 / Residual', error:'误差 / Error', iterations:'迭代次数 / Iterations',

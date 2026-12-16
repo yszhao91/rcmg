@@ -2,6 +2,10 @@
 //!
 //! 提供常用的 GPU 计算内核实现
 
+/// 局部矢量瓦片判定。宿主绑定只读 clip_words（u32 数组），由
+/// rcmg-algo 的 VectorClipTile 生成。供片元和计算阶段共用，无设备或队列所有权。
+pub const VECTOR_TILE_WGSL: &str = include_str!("vector_tile.wgsl");
+
 /// 矩阵乘法着色器（WGSL）
 ///
 /// 计算 C = A * B，其中：
