@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "title": "RCMG 示例与数据/算法入口目录",
-  "updated": "2026-12-16",
+  "updated": "2026-12-17",
   "roots": {
     "rcmg": "独立 RCMG 根；Xor 源树为 rcmg/",
     "xor": "Xor 源树根，仅 --layout xor 访问；standalone 只将 examples/oss-rcmg-* 映射到包内同路径，验收原件标 recorded_external"
@@ -586,6 +586,7 @@
         "showcase-civil-viaduct",
         "cad_features",
         "showcase-cad-extrusion",
+        "showcase-cad-sweep",
         "showcase-constraint-distance",
         "showcase-constraint-distance-x",
         "showcase-constraint-distance-y",
@@ -7386,6 +7387,214 @@
         {
           "id": "negative",
           "preset": "Negative"
+        }
+      ]
+    },
+    {
+      "id": "showcase-cad-sweep",
+      "title": "双孔管廊 · 截面扫掠与折角",
+      "category": "domains",
+      "kind": "web_lab",
+      "source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/cases/domains/sweep.rs"
+      },
+      "source_present": true,
+      "entry_selector": "cad-sweep",
+      "modules": [
+        "rcmg-cad"
+      ],
+      "support_modules": [
+        "rcmg-core",
+        "rcmg-curve",
+        "rcmg-geometry",
+        "rcmg-mesh",
+        "rcmg-topo"
+      ],
+      "visual_url": "labs.html#showcase-cad-sweep",
+      "checks": {
+        "rust_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/joined-sweep-20261217/receipts.zip"
+            }
+          ],
+          "scope": "原生编译与 CAD、示例 Clippy 检查通过。"
+        },
+        "rust_native": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/joined-sweep-20261217/receipts.zip"
+            }
+          ],
+          "scope": "四种接法、受限尖角、多折点、反向和双孔净体积，含 MCP 子进程。"
+        },
+        "wasm_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/joined-sweep-20261217/receipts.zip"
+            }
+          ],
+          "scope": "wasm32-unknown-unknown release 与 wasm-bindgen 0.2.118。"
+        },
+        "wasm_run": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/joined-sweep-20261217/receipts.zip"
+            }
+          ],
+          "scope": "5 个预设和 8 组种子输入与原生结果一致。"
+        },
+        "visual_interaction": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/joined-sweep-20261217/browser.json"
+            }
+          ],
+          "scope": "本地 Chrome 测试四种接法、反向转弯、五个情形页与离线视图。"
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "本地验收不推断公网部署。"
+        }
+      },
+      "description": "沿两段各 8 m 的折线扫掠 6 × 3 m 双孔截面。Round 绕折点作外圆角，Square 等距方切，Bevel 直切，Miter 延伸求交，超限转 Square。内侧交接，孔洞贯通。调节转向角、壁厚、弦高及尖角比。 / Twin duct with two through holes. Turn angle, wall thickness, chord tolerance and miter limit control a planar polyline mesh sweep. Inner offsets intersect. A limited miter falls back to square.",
+      "units": "长度 m，转向角 °，尖角比无量纲，体积 m³ / m, degrees, ratio and m³",
+      "web_adaptation": "原算法在WASM计算；Three.js只消费显示回执。",
+      "capability_ids": [
+        "CadFeatureModeling"
+      ],
+      "runtime": {
+        "kind": "showcase",
+        "case_id": "cad-sweep",
+        "presets": {
+          "Round": {
+            "join": "round",
+            "turn_deg": 90,
+            "wall_m": 0.5,
+            "arc_tolerance_m": 0.002,
+            "miter_limit": 2
+          },
+          "Square": {
+            "join": "square",
+            "turn_deg": 90,
+            "wall_m": 0.5,
+            "arc_tolerance_m": 0.002,
+            "miter_limit": 2
+          },
+          "Bevel": {
+            "join": "bevel",
+            "turn_deg": 90,
+            "wall_m": 0.5,
+            "arc_tolerance_m": 0.002,
+            "miter_limit": 2
+          },
+          "Miter": {
+            "join": "miter",
+            "turn_deg": 90,
+            "wall_m": 0.5,
+            "arc_tolerance_m": 0.002,
+            "miter_limit": 2
+          },
+          "Miter limit": {
+            "join": "miter",
+            "turn_deg": 90,
+            "wall_m": 0.5,
+            "arc_tolerance_m": 0.002,
+            "miter_limit": 1.2
+          }
+        },
+        "parameters": {
+          "join": {
+            "enum": [
+              "round",
+              "square",
+              "bevel",
+              "miter"
+            ]
+          },
+          "turn_deg": {
+            "type": "number",
+            "minimum": -130,
+            "maximum": 130
+          },
+          "wall_m": {
+            "type": "number",
+            "minimum": 0.15,
+            "maximum": 0.9
+          },
+          "arc_tolerance_m": {
+            "type": "number",
+            "minimum": 0.0001,
+            "maximum": 0.1
+          },
+          "miter_limit": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 8
+          }
+        }
+      },
+      "rust_command": "cargo run --manifest-path examples/showcase/Cargo.toml --bin rcmg-showcase-cli -- cad-sweep '<JSON>'",
+      "title_en": "Twin duct sweep and corner joins",
+      "binding_source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/runtime.rs"
+      },
+      "kernel_sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-cad/src/sweep/joined.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-cad/src/sweep/joined/stations.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-cad/src/sweep/joined/section.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-curve/src/offset/stroke/corner.rs"
+        }
+      ],
+      "rustdoc_paths": [
+        "domain/cad/api/modeling/generated/fn.sweep_polyline_region.html",
+        "domain/cad/sweep/fn.sweep_polyline_region.html"
+      ],
+      "navigation_group": "modeling",
+      "input_scenarios": [
+        {
+          "id": "round",
+          "preset": "Round"
+        },
+        {
+          "id": "square",
+          "preset": "Square"
+        },
+        {
+          "id": "bevel",
+          "preset": "Bevel"
+        },
+        {
+          "id": "miter",
+          "preset": "Miter"
+        },
+        {
+          "id": "miter-limit",
+          "preset": "Miter limit"
         }
       ]
     },

@@ -38,6 +38,29 @@ These main-branch examples are part of the unreleased 0.2 work, not new APIs in 
 
 The [single catalog](../../docs/examples/catalog.json) owns case metadata, presets and verification status. The web explorer displays the same catalog, original Rust code, runnable JavaScript/TypeScript and explicit missing examples. Registration and representative demos are not full implementation coverage.
 
+## 双孔管廊转角对照 / Twin duct sweep
+
+[Round](https://yszhao91.github.io/rcmg/examples/showcase-cad-sweep/round.html) · [Square](https://yszhao91.github.io/rcmg/examples/showcase-cad-sweep/square.html) · [Bevel](https://yszhao91.github.io/rcmg/examples/showcase-cad-sweep/bevel.html) · [Miter](https://yszhao91.github.io/rcmg/examples/showcase-cad-sweep/miter.html) · [尖角超限](https://yszhao91.github.io/rcmg/examples/showcase-cad-sweep/miter-limit.html)
+
+两直段各 8 m，截面 6 × 3 m，默认壁厚及腹板宽 0.5 m。两个净孔各 2.25 × 2 m。调整转向角时可穿过 0° 从右转换到左转。转向角为 0° 时网格体积应为 144 m³。几何、量测和特征线都来自 Rust。离线页将同一 WASM 回执同步展示在四个视口中。
+
+从 RCMG 根运行单例，或用已经生成的 showcase Web 绑定和 docs 的 npm 依赖打包本地离线对照页。
+
+```sh
+cargo run --locked --manifest-path examples/showcase/Cargo.toml --bin rcmg-showcase-cli -- cad-sweep '{"join":"round","wall_m":0.5,"turn_deg":90,"arc_tolerance_m":0.002,"miter_limit":2}'
+node examples/showcase/sweep-comparison/bundle.mjs examples/showcase/pkg sweep.html
+```
+
+MCP 用 `rcmg_search` 搜索“双孔管廊”，用 `rcmg_describe` 查询 `cad-sweep` 的合法域。以下是 `rcmg_run` 的参数。响应中的 `summary.applied_join` 给出实际接法。把上限改为 1.2 可观察直角的 Miter 转 Square。
+
+```json
+{"id":"cad-sweep","preset":"miter","parameters":{"turn_deg":90,"miter_limit":2}}
+```
+
+Rust 入口为 `rcmg_cad::api::modeling::generated::sweep_polyline_region`。借用截面环、开放的 XZ 路径点、全程一种或逐拐点指定的 `OffsetJoin` 及最大外弧弦高（m），返回封口网格。截面坐标为向右的横距和向上的高度（m）。最大 10 万个路径点、10 万个原环顶点、100 万站点与截面点组合。原截面自交、倒退轨道、包络自交和超预算均拒绝。
+
+外侧复用 [Clipper2 JoinType](https://angusj.com/clipper2/Docs/Units/Clipper/Types/JoinType.htm) 对应的 Curve 偏移核。内侧延伸相交，端面平封，贯通孔单独成壁。距轴 3 m 的外轨在 90° 处，Round 半径与 Square 切边中点距均为 3 m，Bevel 中点距约 2.121 m，Miter 尖点距约 4.243 m。要控制中心线弯曲半径，需显式构造相切圆弧路径。这里的 Round 保持原折点。空间曲线精确扫掠另见 `rcmg-cad/tests/section_sweep.rs`。
+
 ## 几何重点案例 / Geometry workflows
 
 | 主题 / Topic | 原接口与实际展示 / Owner and visible result |

@@ -2,12 +2,40 @@
 use super::{build::Section, outline::Builder, types::*};
 use rcmg_core::XY;
 use rcmg_geometry::{PredicateSign, orient2d_sign};
+impl OffsetJoin {
+    /// 根据入、出两条单位方向的点积（无量纲）求实际外角样式。
+    /// 非法尖长比、非有限角度或方向折返均不构成可报告的连接。
+    pub fn effective(self, cos_turn: f64) -> Result<Self, StrokeError> {
+        if !cos_turn.is_finite() || cos_turn <= -1. || cos_turn > 1. {
+            return Err(StrokeError::InvalidInput);
+        }
+        if let Self::Miter { limit } = self {
+            if !limit.is_finite() || limit < 1. {
+                return Err(StrokeError::InvalidInput);
+            }
+            if rcmg_traits::DifferentiableScalar::sqrt(2. / (1. + cos_turn)) > limit {
+                return Ok(Self::Square);
+            }
+        }
+        Ok(self)
+    }
+}
 impl<F: FnMut(usize) -> bool> Builder<F> {
     pub fn corner(
         &mut self,
         incoming: Section,
         outgoing: Section,
         distance: f64,
+    ) -> Result<(), StrokeError> {
+        self.emit_join(incoming, outgoing, distance, false)
+    }
+
+    fn emit_join(
+        &mut self,
+        incoming: Section,
+        outgoing: Section,
+        distance: f64,
+        trim_at_intersection: bool,
     ) -> Result<(), StrokeError> {
         self.charge(1)?;
         let p = incoming.b;
@@ -40,7 +68,7 @@ impl<F: FnMut(usize) -> bool> Builder<F> {
                 self.radius * rcmg_traits::DifferentiableScalar::sqrt((1. - dot) / denominator);
             if denominator > 0.
                 && trim.is_finite()
-                && trim <= incoming.length.min(outgoing.length) * 0.25
+                && (trim_at_intersection || trim <= incoming.length.min(outgoing.length) * 0.25)
             {
                 return self.append(p + ((a - p) + (b - p)) / denominator, edge);
             }
@@ -48,9 +76,8 @@ impl<F: FnMut(usize) -> bool> Builder<F> {
             self.append(p, join)?;
             return self.append(b, join);
         }
-        if let OffsetJoin::Miter { limit } = self.options.join
-            && denominator > 0.
-            && rcmg_traits::DifferentiableScalar::sqrt(2. / denominator) <= limit
+        // 笔划允许原地回头，沿用原来的方切处理。扫掠调用方提前拒绝折返。
+        if denominator > 0. && matches!(self.options.join.effective(dot)?, OffsetJoin::Miter { .. })
         {
             return self.append(p + ((a - p) + (b - p)) / denominator, edge);
         }
@@ -117,4 +144,35 @@ impl<F: FnMut(usize) -> bool> Builder<F> {
         }
         self.append(b, source)
     }
+}
+
+/// 单个连续转角的偏移向量（m），相对中点，按入段到出段排列。正距取右侧。
+/// 凸侧与笔划完全共用连接核。凹侧只返回两偏移直线的交点，供需要保持截面
+/// 对应关系的调用方逐段检查剩余长度。拒绝零段及折返，不执行材料并集。
+pub fn offset_join_points(
+    [a, p, b]: [XY<f64>; 3],
+    distance_m: f64,
+    options: StrokeOptions,
+) -> Result<alloc::vec::Vec<XY<f64>>, StrokeError> {
+    if !distance_m.is_finite()
+        || distance_m == 0.
+        || a == p
+        || b == p
+        || ![a, p, b].into_iter().all(super::build::finite)
+    {
+        return Err(StrokeError::InvalidInput);
+    }
+    if options.max_input_vertices < 3 {
+        return Err(StrokeError::BudgetExceeded);
+    }
+    let zero = XY::new(0., 0.);
+    let radius = distance_m.abs();
+    let mut out = Builder::new(zero, radius, options, |_| true)?;
+    let incoming = Section::new(0, 1, a - p, zero, radius)?;
+    let outgoing = Section::new(1, 2, zero, b - p, radius)?;
+    if incoming.direction.dot(outgoing.direction) <= -1. {
+        return Err(StrokeError::NumericResolution);
+    }
+    out.emit_join(incoming, outgoing, distance_m, true)?;
+    Ok(out.vertices)
 }

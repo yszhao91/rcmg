@@ -5,4 +5,5 @@ mod corner;
 mod outline;
 mod types;
 pub use build::{offset_contour_pieces_with, stroke_pieces, stroke_pieces_with};
+pub use corner::offset_join_points;
 pub use types::*;

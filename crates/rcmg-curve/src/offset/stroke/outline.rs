@@ -10,7 +10,7 @@ pub(super) struct Builder<F> {
     pub options: StrokeOptions,
     control: F,
     origin: XY<f64>,
-    vertices: Vec<XY<f64>>,
+    pub(super) vertices: Vec<XY<f64>>,
     incoming: Vec<StrokePieceSource>,
     generated: usize,
 }

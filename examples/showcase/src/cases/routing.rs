@@ -94,6 +94,7 @@ pub fn run(id: &str, input: &Value) -> Result<Output, String> {
         "robot-position-ik" => super::robot_ik::run(input),
         "gravity-integration" => domains::gravity(input),
         "pid-control" => domains::pid(input),
+        "cad-sweep" => domains::sweep(input),
         "cad-extrusion" => domains::extrusion(input),
         "bim-quantities" => domains::bim(input),
         "disjoint-set" => structures::disjoint(input),

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>双孔管廊转角对照 · RCMG</title>
+<style>
+:root{color:#123547;background:#edf3f6;font:15px/1.45 'Segoe UI','Microsoft YaHei UI',sans-serif;font-variant-numeric:tabular-nums;--teal:#006762}
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;display:flex;flex-direction:column}
+header,#settings,footer{display:flex;align-items:center;padding:0 3vw;gap:28px;flex-wrap:wrap}
+header{background:white;padding-block:18px 15px}
+h1{font-size:clamp(21px,2vw,32px);letter-spacing:-.03em;margin:0}
+header small{color:var(--teal);font-weight:700;letter-spacing:1px;font-size:16px}
+nav{margin-left:auto;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+button{font:inherit;font-weight:600;border:1px solid #c3d4da;border-radius:6px;background:transparent;color:inherit;cursor:pointer;padding:7px 16px}
+button[aria-pressed=true]{background:#104257;border-color:#104257;color:white}
+button:hover{box-shadow:0 0 0 2px #85c5bc}
+:focus-visible{outline:3px solid #dc5600;outline-offset:3px}
+#settings{padding-block:14px;justify-content:space-between;gap:16px;background:white;border-top:1px solid #dfebef}
+label,.size{display:flex;align-items:center;gap:12px;white-space:nowrap}
+input{width:clamp(80px,10vw,190px);margin:0;accent-color:var(--teal);cursor:pointer}
+output{color:#005d58;font-weight:650;min-width:56px}
+#board{flex:auto;position:relative;display:grid;grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(2,minmax(274px,1fr));isolation:isolate}
+canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none}
+canvas:active{cursor:grabbing}
+section{min-width:0;z-index:1;pointer-events:none;display:flex;align-items:center;gap:4px;border-top:1px solid #c3d4da}
+section:nth-child(even){border-right:1px solid #c3d4da}
+article{width:36%;padding-left:3vw;flex-shrink:0}
+figure{margin:0;flex:auto;align-self:stretch}
+h2{margin:0;line-height:1.12;font-size:clamp(22px,2.2vw,38px);letter-spacing:-.03em}
+h2 span{display:block;font-weight:650;font-size:16px;color:#006762;letter-spacing:0;margin-top:7px}
+p{margin:16px 0 22px;color:#456171;max-width:13em;text-wrap:pretty}
+strong{display:block;font-size:clamp(17px,1.4vw,24px);font-weight:600}
+footer{justify-content:space-between;font-size:14px;padding-block:12px;background:#104257;color:white}
+#message{color:#a23700;position:absolute;inset:50% 0 auto;text-align:center;background:white;z-index:2}
+@media(max-width:960px){header{gap:12px}nav{margin-left:0}label{font-size:14px;gap:6px}p{font-size:13px}article{width:35%}#settings{justify-content:start}}
+@media(max-width:740px){header,#settings,footer{gap:10px 16px;padding:12px 4vw}#settings{display:grid;grid-template-columns:1fr 1fr}input{width:100%}label{display:grid;grid-template-columns:auto auto}output{min-width:0;text-align:right}input{grid-row:2;grid-column:1/-1}button{padding:5px 10px}.size{gap:6px;font-size:14px}#board{grid-template-columns:1fr;grid-template-rows:repeat(4,minmax(223px,32svh))}section:nth-child(even){border-right:0}article{padding-left:4vw}footer{font-size:12px}}
+</style>
+<header><small>RCMG</small><h1>双孔管廊转角对照</h1>
+<nav aria-label="共同视角"><button id="iso" aria-pressed="true">轴测</button><button id="top" aria-pressed="false">俯视</button>
+<button id="see" aria-pressed="false">透视孔道</button><button id="reset">重置</button></nav></header>
+<div id="settings">
+<div class="size"><svg width="56" height="28" viewBox="0 0 60 30" aria-label="双孔截面"><path fill="#167b76" fill-rule="evenodd" id="profile"/></svg>6 × 3 m</div>
+<label>转向角<input type="range" id="angle" min="-130" max="130" value="90"><output id="degrees"></output></label>
+<label>壁厚<input type="range" id="wall" min=".15" max=".9" step=".01" value=".5"><output id="metres"></output></label>
+<label>尖长比上限<input type="range" id="limit" min="1" max="4" step=".1" value="2"><output id="ratio"></output></label>
+</div>
+<main id="board"><canvas aria-label="拖动同步旋转四个模型，滚轮缩放" tabindex="0"></canvas>
+<section id="round"><article><h2>Round<span>圆角</span></h2><p>以折点为圆心，沿各自偏距转弯。</p><strong></strong></article><figure></figure></section>
+<section id="square"><article><h2>Square<span>等距方切</span></h2><p>切边中点到折点的距离等于偏距。</p><strong></strong></article><figure></figure></section>
+<section id="bevel"><article><h2>Bevel<span>直切</span></h2><p>连接两段偏移边的端点，切去更多材料。</p><strong></strong></article><figure></figure></section>
+<section id="miter"><article><h2>Miter<span>尖角</span></h2><p>延长两边至交点，超限后改用等距方切。</p><strong></strong></article><figure></figure></section>
+</main>
+<div id="message" role="status">正在计算四组截面…</div>
+<footer><span>拖动同步旋转，滚轮缩放。俯视时打开透视孔道，可检查内壁走向。</span><span>两直段各 8 m　外弧弦高 ≤ 0.002 m　数值为网格体积</span></footer>
+<script type="module">/* bundle */</script>
+</html>

@@ -156,7 +156,7 @@ pub(super) struct Section {
     pub right_b: XY<f64>,
 }
 impl Section {
-    fn new(
+    pub(super) fn new(
         index: usize,
         end_vertex: usize,
         a: XY<f64>,

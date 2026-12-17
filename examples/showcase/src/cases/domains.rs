@@ -7,6 +7,8 @@ mod gravity;
 pub use gravity::gravity;
 mod pid;
 pub use pid::pid;
+mod sweep;
+pub use sweep::sweep;
 mod extrusion;
 pub use extrusion::extrusion;
 mod bim;

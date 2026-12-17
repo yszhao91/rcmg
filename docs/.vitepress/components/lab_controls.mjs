@@ -29,6 +29,7 @@ const controls = [
 // 旧统一输入包含其它案例的字段；条件过滤后的无关字段不能被通用表单重新加入。
 export function conditionalParameter(experiment,key){
  const id=experiment.entry?.runtime?.case_id||experiment.id;
+ if(id==='cad-sweep'&&['arc_tolerance_m','miter_limit'].includes(key))return true;
  if(['planar-offset-api','planar-stroke-api'].includes(id)&&['shape','cap','miter_limit'].includes(key))return true;
  if(id==='analytic-circular-offset'&&['clockwise','end_angle_degrees'].includes(key))return true;
  if(['topo-manifold-check','topo-winding-check'].includes(id)&&['shape','scale_m','height_m','split_vertex','reverse_second','normal_length_m'].includes(key))return true;
@@ -38,6 +39,12 @@ export function conditionalParameter(experiment,key){
 }
 export function inputControls(experiment, input) {
   const formalId=experiment.entry?.runtime?.case_id||experiment.id;
+  if(formalId==='cad-sweep')return [
+    {...select('join','外角连接 / Join',['round','square','bevel','miter']),optionLabels:{round:'圆角 Round',square:'等距方切 Square',bevel:'直切 Bevel',miter:'尖角 Miter'}},
+    number('turn_deg','转向角（°） / Turn',-130,130,1),number('wall_m','壁厚（m） / Wall',.15,.9,.01),
+    ...(input.join==='round'?[number('arc_tolerance_m','外弧弦高（m） / Chord error',.0001,.1,.0001)]:[]),
+    ...(input.join==='miter'?[number('miter_limit','尖长比上限 / Miter limit',1,8,.1)]:[]),
+  ];
   if(['planar-offset-api','planar-stroke-api'].includes(formalId))return [
     number('distance_m','材料偏移 m',-2,2,.05),number('half_width_m','笔划半宽 m',.05,2,.05),
     {...select('join','拐角连接',[0,1,2,3]),optionLabels:{0:'尖角 Miter',1:'斜角 Bevel',2:'方角 Square',3:'圆角 Round'}},

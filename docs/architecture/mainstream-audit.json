@@ -3239,7 +3239,8 @@
       "wasm": "not_rerun_in_this_audit",
       "performance": "not_certified_by_presence",
       "demo_ids": [
-        "showcase-cad-extrusion"
+        "showcase-cad-extrusion",
+        "showcase-cad-sweep"
       ],
       "binding": "not_implied_by_module_or_demo",
       "owner_status": "existing_or_proposed_with_existing_capability_family",

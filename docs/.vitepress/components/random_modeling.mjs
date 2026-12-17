@@ -1,5 +1,7 @@
 // 输入轮廓由参数化作者数据组成，不在JS判定闭环、求交或修改几何。
 export function modelingInput(id,value,real) {
+  if(id==='cad-sweep')return {...value,turn_deg:real(-130,130),wall_m:real(.2,.85),arc_tolerance_m:real(.0005,.03)};
+  value.scale=real(.5,2);value.distance=real(.15,1.2);
   const s=value.scale;
   if(id==='model-patch-pull'||id==='model-scene-scope') {
     if(real(0,1)<.5)value.distance=-real(.15,.65);

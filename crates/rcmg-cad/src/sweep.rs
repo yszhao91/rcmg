@@ -4,8 +4,10 @@
 //! 接口。
 
 mod build;
+mod joined;
 mod model;
 mod pipe;
+pub use joined::{JoinedSweepError, sweep_polyline_region};
 
 pub use build::sweep;
 pub use model::{SweepError, SweepParams, SweepResult};

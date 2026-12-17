@@ -76,6 +76,8 @@ impl Client {
     }
 }
 
+#[path = "contracts/sweep_stdio.rs"]
+mod sweep_stdio;
 #[test]
 fn adjacent_vector_pages_through_stdio() {
     let mut c = Client::new();
