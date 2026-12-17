@@ -3,6 +3,11 @@ use rcmg_geometry::Polygon2;
 
 /// 外角连接；内角重叠由同一材料域并集消解。
 #[derive(Debug, Clone, Copy, PartialEq)]
+#[cfg_attr(
+    feature = "serde",
+    derive(serde::Serialize, serde::Deserialize),
+    serde(rename_all = "snake_case", deny_unknown_fields)
+)]
 pub enum OffsetJoin {
     /// 尖长/半宽比上限，有限且至少1；超限采用Square截角。
     Miter {

@@ -2,6 +2,8 @@
 
 extern crate alloc;
 mod placement;
+mod space;
+pub use space::{ExactPolylineSweepRequest, SweepCorner, sweep_exact_polyline};
 mod section;
 use crate::ExactProfileRegion;
 use alloc::{

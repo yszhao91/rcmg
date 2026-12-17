@@ -587,6 +587,7 @@
         "cad_features",
         "showcase-cad-extrusion",
         "showcase-cad-sweep",
+        "showcase-cad-space-sweep",
         "showcase-constraint-distance",
         "showcase-constraint-distance-x",
         "showcase-constraint-distance-y",
@@ -7595,6 +7596,243 @@
         {
           "id": "miter-limit",
           "preset": "Miter limit"
+        }
+      ]
+    },
+    {
+      "id": "showcase-cad-space-sweep",
+      "title": "双孔管廊 · 空间折线精确扫掠",
+      "category": "domains",
+      "kind": "web_lab",
+      "source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/cases/domains/space_sweep.rs"
+      },
+      "source_present": true,
+      "entry_selector": "cad-space-sweep",
+      "modules": [
+        "rcmg-cad"
+      ],
+      "support_modules": [
+        "rcmg-core",
+        "rcmg-curve",
+        "rcmg-geometry",
+        "rcmg-mesh",
+        "rcmg-topo"
+      ],
+      "visual_url": "labs.html#showcase-cad-space-sweep",
+      "checks": {
+        "rust_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/space-sweep-20261217/receipts.zip"
+            }
+          ],
+          "scope": "CAD 和展示程序的原生编译及 Clippy。"
+        },
+        "rust_native": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/space-sweep-20261217/receipts.zip"
+            }
+          ],
+          "scope": "非共面双孔实体、逐边方向与参数线、相切半径、闭合网格、体积及 MCP。"
+        },
+        "wasm_compile": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/space-sweep-20261217/receipts.zip"
+            }
+          ],
+          "scope": "wasm32-unknown-unknown release 与 wasm-bindgen 0.2.118。"
+        },
+        "wasm_run": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/space-sweep-20261217/receipts.zip"
+            }
+          ],
+          "scope": "六组预设及种子输入对照原生结果。"
+        },
+        "visual_interaction": {
+          "status": "passed",
+          "evidence": [
+            {
+              "root": "xor",
+              "path": "process/reviews/evidence/space-sweep-20261217/browser.json"
+            }
+          ],
+          "scope": "本地 Chrome 六组情形、参数调整与离线联动对照。"
+        },
+        "pages_online": {
+          "status": "not_verified",
+          "evidence": [],
+          "scope": "本地验收不推断公网部署。"
+        }
+      },
+      "description": "非共面折线上对比 Round Join 外圆角与 Fillet Sweep 相切弯道。圆角保留原折点并裁交内侧，弯道按中心线半径旋转整个双孔截面。支持逐点混用、等距方切、直切和受限尖角。可通过 MCP 指定路径、截面及接法。 / Exact spatial polyline sweep with two through holes, round, fillet, mixed, square, bevel and miter corners. The mesh volume is approximate.",
+      "units": "长度 m，体积 m³，尖长比和起始方向无量纲 / m, m³ and unitless ratio and direction",
+      "web_adaptation": "原算法在WASM计算；Three.js只消费显示回执。",
+      "capability_ids": [
+        "CadFeatureModeling"
+      ],
+      "runtime": {
+        "kind": "showcase",
+        "case_id": "cad-space-sweep",
+        "presets": {
+          "Round": {
+            "mode": "round",
+            "rise_m": 6,
+            "wall_m": 0.5,
+            "radius_m": 5,
+            "miter_limit": 2
+          },
+          "Fillet": {
+            "mode": "fillet",
+            "rise_m": 6,
+            "wall_m": 0.5,
+            "radius_m": 5,
+            "miter_limit": 2
+          },
+          "Mixed": {
+            "mode": "mixed",
+            "rise_m": 6,
+            "wall_m": 0.5,
+            "radius_m": 5,
+            "miter_limit": 2
+          },
+          "Square": {
+            "mode": "square",
+            "rise_m": 6,
+            "wall_m": 0.5,
+            "radius_m": 5,
+            "miter_limit": 2
+          },
+          "Bevel": {
+            "mode": "bevel",
+            "rise_m": 6,
+            "wall_m": 0.5,
+            "radius_m": 5,
+            "miter_limit": 2
+          },
+          "Miter": {
+            "mode": "miter",
+            "rise_m": 6,
+            "wall_m": 0.5,
+            "radius_m": 5,
+            "miter_limit": 2
+          }
+        },
+        "parameters": {
+          "mode": {
+            "enum": [
+              "round",
+              "fillet",
+              "mixed",
+              "square",
+              "bevel",
+              "miter"
+            ]
+          },
+          "rise_m": {
+            "type": "number",
+            "minimum": 3,
+            "maximum": 8
+          },
+          "wall_m": {
+            "type": "number",
+            "minimum": 0.15,
+            "maximum": 0.9
+          },
+          "radius_m": {
+            "type": "number",
+            "minimum": 4,
+            "maximum": 6
+          },
+          "miter_limit": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 8
+          },
+          "path_m": {
+            "type": "array",
+            "description": "可选，覆盖预设路线。按行给出 [x,y,z] (m)，2 至 2048 个点，不闭合。"
+          },
+          "profile_x": {
+            "type": "array",
+            "description": "可选，首段截面横轴 [x,y,z]，默认 [-1,0,0]，不可平行起始切向。"
+          },
+          "profile_m": {
+            "type": "array",
+            "description": "可选，覆盖双孔截面。首环外轮廓，随后各孔，环为 [x,y] (m) 数组，不重复首点。"
+          },
+          "corners": {
+            "type": "array",
+            "description": "可选，覆盖 mode。单项或每折点一项，例如 [{\"join\":\"round\"},{\"fillet\":{\"radius_m\":5}}]。join 可为 round、bevel、square 或 {\"miter\":{\"limit\":2}}。"
+          }
+        }
+      },
+      "rust_command": "cargo run --manifest-path examples/showcase/Cargo.toml --bin rcmg-showcase-cli -- cad-space-sweep '<JSON>'",
+      "title_en": "Spatial B-Rep sweep with round joins and tangent fillets",
+      "binding_source": {
+        "root": "rcmg",
+        "path": "examples/showcase/src/runtime.rs"
+      },
+      "kernel_sources": [
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-cad/src/exact_sweep/space.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-cad/src/exact_sweep/space/plan.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-cad/src/exact_sweep/space/assembly.rs"
+        },
+        {
+          "root": "rcmg",
+          "path": "crates/rcmg-cad/src/exact_sweep/space/patch.rs"
+        }
+      ],
+      "rustdoc_paths": [
+        "domain/cad/api/modeling/generated/fn.sweep_exact_polyline.html",
+        "domain/cad/exact_sweep/fn.sweep_exact_polyline.html"
+      ],
+      "navigation_group": "modeling",
+      "input_scenarios": [
+        {
+          "id": "round",
+          "preset": "Round"
+        },
+        {
+          "id": "fillet",
+          "preset": "Fillet"
+        },
+        {
+          "id": "mixed",
+          "preset": "Mixed"
+        },
+        {
+          "id": "square",
+          "preset": "Square"
+        },
+        {
+          "id": "bevel",
+          "preset": "Bevel"
+        },
+        {
+          "id": "miter",
+          "preset": "Miter"
         }
       ]
     },

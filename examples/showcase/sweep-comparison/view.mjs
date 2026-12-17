@@ -8,6 +8,30 @@ const board=get('board'),canvas=board.querySelector('canvas');
 const sections=[...board.querySelectorAll('section')];
 const angle=get('angle'),wall=get('wall'),limit=get('limit');
 const rad=Math.PI/180;
+let spatial=false;
+const planarLabels=sections.map(el=>[el.id,el.querySelector('h2').firstChild.data,el.querySelector('span').textContent,el.querySelector('p').textContent]);
+const spatialLabels=[
+  ['round','Round','外圆角','以折点为轴心，仅外侧转圆，内侧求交。'],
+  ['fillet','Fillet','相切弯道','直段裁至切点，整个截面沿圆弧转弯。'],
+  ['mixed','Mixed','逐点混用','首弯用 Round，抬升段用 Fillet。'],
+  ['miter','Miter','尖角','延长两侧直壁至交线，保留折角。'],
+];
+const flatNote=get('note').textContent;
+function configure(space){
+  spatial=space;
+  get('space').setAttribute('aria-pressed',space);
+  get('first').textContent=space?'末段抬升':'转向角';
+  get('last').textContent=space?'弯道半径':'尖长比上限';
+  get('note').textContent=space?'空间折线  ·  两处 90° 转向  ·  体积为网格近似值':flatNote;
+  Object.assign(angle,space?{min:3,max:8,step:.1,value:6}:{min:-130,max:130,step:1,value:90});
+  Object.assign(limit,space?{min:4,max:6,value:5}:{min:1,max:4,value:2});
+  (space?spatialLabels:planarLabels).forEach(([id,name,label,hint],i)=>{
+    const el=sections[i];el.id=id;
+    el.querySelector('h2').firstChild.data=name;
+    el.querySelector('span').textContent=label;
+    el.querySelector('p').textContent=hint;
+  });
+}
 let azimuth=28,elevation=39,zoom=1,see=false;
 const read=control=>control.valueAsNumber;
 const geometry=points=>{
@@ -73,20 +97,25 @@ async function main(){
   }
   function refresh(){
     const wall_m=read(wall),turn_deg=read(angle),miter_limit=read(limit);
-    get('degrees').textContent=turn_deg+'°';
+    get('degrees').textContent=turn_deg+(spatial?' m':'°');
     get('metres').textContent=wall_m.toFixed(2)+' m';
-    get('ratio').textContent=miter_limit.toFixed(1);
+    get('ratio').textContent=miter_limit.toFixed(1)+(spatial?' m':'');
     const s=wall_m*10;
     get('profile').setAttribute('d',`M0 0H60V30H0Z M${s} ${s}H${30-s/2}V${30-s}H${s}Z M${30+s/2} ${s}H${60-s}V${30-s}H${30+s/2}Z`);
     try {
-      const models=views.map(({element})=>JSON.parse(runExample('cad-sweep',
-        JSON.stringify({join:element.id,wall_m,turn_deg,miter_limit,arc_tolerance_m:.002}))));
+      const models=views.map(({element})=>JSON.parse(runExample(spatial?'cad-space-sweep':'cad-sweep',
+        JSON.stringify(spatial?{mode:element.id,wall_m,rise_m:turn_deg,radius_m:miter_limit,miter_limit:2}:{join:element.id,wall_m,turn_deg,miter_limit,arc_tolerance_m:.002}))));
       bounds.makeEmpty();
       views.forEach(({element,body,lines},i)=>{
         const {summary,scene}=models[i];
         element.querySelector('strong').textContent=summary.volume_m3.toFixed(3)+' m³';
-        element.dataset.applied=summary.applied_join;
-        if(element.id==='miter') element.querySelector('span').textContent=summary.applied_join==='square'?'超限，已方切':'尖角';
+        if(spatial){
+          const info=document.createElement('small');
+          info.textContent=summary.revolved_faces+' 个旋转面 · '+summary.arc_rails+' 条圆弧';
+          element.querySelector('strong').append(info);
+        }
+        element.dataset.applied=summary.applied_join??summary.mode;
+        if(!spatial&&element.id==='miter') element.querySelector('span').textContent=summary.applied_join==='square'?'超限，已方切':'尖角';
         body.geometry.dispose();lines.geometry.dispose();
         body.geometry=geometry(scene.triangles.flat(2));body.geometry.computeVertexNormals();
         body.geometry.computeBoundingBox();bounds.union(body.geometry.boundingBox);
@@ -118,9 +147,10 @@ async function main(){
   };
   for(const kind of ['iso','top'])get(kind).onclick=()=>orient(kind);
   get('see').onclick=()=>{see=!see;get('see').setAttribute('aria-pressed',see);draw();};
-  get('reset').onclick=()=>{angle.value=90;wall.value=.5;limit.value=2;see=false;refresh();orient('iso');};
+  get('space').onclick=()=>{configure(!spatial);refresh();orient('iso');};
+  get('reset').onclick=()=>{configure(spatial);wall.value=.5;see=false;refresh();orient('iso');};
   for(const input of [angle,wall,limit])input.oninput=refresh;
-  refresh();
+  configure(SPATIAL_DEFAULT);refresh();
   new ResizeObserver(draw).observe(board);
 }
 main().catch(e=>{message.textContent='无法加载离线演示，请在支持 WebGL 2 的新版浏览器中打开。'+String(e);});

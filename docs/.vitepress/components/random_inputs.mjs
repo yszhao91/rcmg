@@ -124,7 +124,7 @@ export async function randomInput(id, seed, template, preserveScenario=false) {
     ...('shaft_flat_m' in value?{shaft_flat_m:real(.5,1.8),flare_m:real(.35,1.02)}:{}),
     pier_type:value.pier_type,...(id==='civil-viaduct'?{bridge_type:value.bridge_type,...('rise_ratio' in value?{rise_ratio:real(.16,.35)}:{}),span_count:integer(1,3),span_m:real(8,22)}:{}),
     column_spacing_m:real(3,7),height_m:real(3,10),shaft_m:real(.7,1.5),overhang_m:real(1.4,3),cap_depth_m:real(.7,1.6)};
-  if(id.startsWith('model-')||id==='cad-sweep')return modelingInput(id,value,real);
+  if(id.startsWith('model-')||['cad-sweep','cad-space-sweep'].includes(id))return modelingInput(id,value,real);
   const boolean=booleanInput(id,value,{real,integer,preserveScenario});
   if(boolean)return boolean;
   switch (id) {

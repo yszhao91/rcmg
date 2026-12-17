@@ -6,7 +6,7 @@ use rcmg_geometry::Polygon2;
 use rcmg_mesh::{PlanarPolygonVertex, PolygonTriangulationOptions, triangulate_planar_polygon};
 use rcmg_topo::polygon::{PolygonError, PolygonOptions, PolygonRegion, normalize_polygons};
 
-pub(super) fn normalized(rings: &[Polygon2<f64>], invalid: Error) -> Result<PolygonRegion, Error> {
+pub(crate) fn normalized(rings: &[Polygon2<f64>], invalid: Error) -> Result<PolygonRegion, Error> {
     let mut set = normalize_polygons(
         rings,
         PolygonOptions {

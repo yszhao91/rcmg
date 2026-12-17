@@ -38,6 +38,37 @@ These main-branch examples are part of the unreleased 0.2 work, not new APIs in 
 
 The [single catalog](../../docs/examples/catalog.json) owns case metadata, presets and verification status. The web explorer displays the same catalog, original Rust code, runnable JavaScript/TypeScript and explicit missing examples. Registration and representative demos are not full implementation coverage.
 
+## 空间折线解析扫掠 / Spatial B-Rep sweep
+
+[Round Join](https://yszhao91.github.io/rcmg/examples/showcase-cad-space-sweep/round.html) · [Fillet Sweep](https://yszhao91.github.io/rcmg/examples/showcase-cad-space-sweep/fillet.html) · [逐点混合](https://yszhao91.github.io/rcmg/examples/showcase-cad-space-sweep/mixed.html) · [Square](https://yszhao91.github.io/rcmg/examples/showcase-cad-space-sweep/square.html) · [Bevel](https://yszhao91.github.io/rcmg/examples/showcase-cad-space-sweep/bevel.html) · [Miter](https://yszhao91.github.io/rcmg/examples/showcase-cad-space-sweep/miter.html)
+
+默认双孔截面为 6 × 3 m，壁厚和腹板宽均为 0.5 m，净材料面积 9 m²。四个路径点形成两处 90° 转角，第二处转弯平面随末段抬升变化。改变中心线半径，观察哪些接头会移动。显示三角形只用于预览和近似量测。原生接口返回一个有首尾端面、通孔和逐面参数线的精确实体。
+
+| 接法 | 旋转轴与截面 | 首弯实测判据 |
+|---|---|---|
+| Round Join | 转轴经过原折点，凸侧以各自偏距转动，凹侧相交，过轴处拆边 | 最外侧轨道半径 3 m，内侧有交线 |
+| Fillet Sweep | 两直段各裁去 R tan(θ/2)，绕新圆心转动整个截面 | R = 5 m 时两侧裁去 5 m，内外轨半径 2 m 和 8 m |
+| Mixed | 首弯 Round，第二弯 Fillet | 只改变第二弯的中心线半径 |
+
+接头旋转参考 [OCCT PipeShell 的转角约定](https://occt3d.com/dev/doc/refman/html/class_b_rep_offset_a_p_i___make_pipe_shell.html)。偏移端点与限长规则沿用 RCMG Curve 的 [JoinType 语义](https://angusj.com/clipper2/Docs/Units/Clipper/Types/JoinType.htm)。中心线弯道使用 Curve 相切圆弧。外圆角和弯道的边均为解析圆弧，与显示器的弦高设置无关。
+
+从 RCMG 根执行原生示例或打包可切换平面和空间的离线页。
+
+```sh
+cargo run --locked --manifest-path examples/showcase/Cargo.toml --bin rcmg-showcase-cli -- cad-space-sweep '{"mode":"mixed","rise_m":6,"wall_m":0.5,"radius_m":5,"miter_limit":2}'
+node examples/showcase/sweep-comparison/bundle.mjs examples/showcase/pkg space.html --space
+```
+
+通过 MCP 的 `rcmg_describe` 查看 `cad-space-sweep`。将下列对象交给 `rcmg_run` 可复现半径 12 m 的整段四分之一弯道，切点恰好在两端。检查 `summary.revolved_faces` 为 12，`faces` 为 14，体积应接近 54π m³。
+
+```json
+{"id":"cad-space-sweep","preset":"fillet","parameters":{"path_m":[[0,0,12],[0,0,0],[-12,0,0]],"profile_x":[-1,0,0],"corners":[{"fillet":{"radius_m":12}}]}}
+```
+
+`path_m` 覆盖演示路线，`profile_m` 覆盖默认双孔截面，`corners` 覆盖模式和演示半径，可传一项或按内点顺序逐项指定。例如 `[{"join":"round"},{"fillet":{"radius_m":5}}]`。横轴投影至起点法平面，纵轴取切向叉乘横轴，后续沿各折角做最小旋转。
+
+Rust 入口为 `rcmg_cad::api::modeling::generated::sweep_exact_polyline`。使用 m 制局部坐标和 f64 构造，在现有 f32 B-Rep 上按容差检查。限开放折线、单一连通的等截面直边多边形及贯通孔。最多 2048 个路线点、10 万个截面顶点与路径段组合、400 万次包络投影。折返、内轨退行、弯道半径不够、非邻接段无法证明分离或精度不足时返回错误。另见 `rcmg-cad/tests/space_sweep.rs`。
+
 ## 双孔管廊转角对照 / Twin duct sweep
 
 [Round](https://yszhao91.github.io/rcmg/examples/showcase-cad-sweep/round.html) · [Square](https://yszhao91.github.io/rcmg/examples/showcase-cad-sweep/square.html) · [Bevel](https://yszhao91.github.io/rcmg/examples/showcase-cad-sweep/bevel.html) · [Miter](https://yszhao91.github.io/rcmg/examples/showcase-cad-sweep/miter.html) · [尖角超限](https://yszhao91.github.io/rcmg/examples/showcase-cad-sweep/miter-limit.html)

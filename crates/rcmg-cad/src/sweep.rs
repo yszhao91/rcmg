@@ -7,6 +7,7 @@ mod build;
 mod joined;
 mod model;
 mod pipe;
+pub(crate) use joined::normalized;
 pub use joined::{JoinedSweepError, sweep_polyline_region};
 
 pub use build::sweep;

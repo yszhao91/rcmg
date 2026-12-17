@@ -1,5 +1,6 @@
 //! 开放平面折线的等截面扫掠。偏距连接归 Curve，净环归 Topo，封口归 Mesh。
 mod section;
+pub(crate) use section::normalized;
 mod stations;
 
 use super::SweepResult;

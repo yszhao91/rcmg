@@ -148,8 +148,35 @@ fn sample_loop_with_edges<P: PolygonBoundaryPolicy, E>(
             first_vertex.get_or_insert(start);
             previous_end = Some(end);
         }
-        let sample =
+        let mut sample =
             curve::sample_oriented_edge_with_work_and_boundary::<P, E>(brep, edge, options, work)?;
+        // 完整直线的 1 端以 a+(b-a) 求值可能损失一位。仅在两端与拓扑
+        // 精确对应、未退化且偏差在顶点容差内时，面边界复用已存端点。
+        if !P::CERTIFIED_F32
+            && sample.len() == 2
+            && sample[0] != sample[1]
+            && let Some(line) = brep.get_edge(edge.edge_id)
+            && line.parameter_range == (0., 1.)
+            && let crate::CurveGeometry::Line { start, end } = line.curve
+            && let (Some(a), Some(b)) = (
+                brep.get_vertex(line.start_vertex),
+                brep.get_vertex(line.end_vertex),
+            )
+            && a.point == start
+            && b.point == end
+        {
+            let [u, v] = if edge.orientation == crate::EdgeOrientation::Forward {
+                [a, b]
+            } else {
+                [b, a]
+            };
+            if (sample[0] - u.point).length() <= u.tolerance
+                && (sample[1] - v.point).length() <= v.tolerance
+            {
+                sample[0] = u.point;
+                sample[1] = v.point;
+            }
+        }
         if !output.is_empty()
             && let Some(last) = output.last_mut()
         {

@@ -81,11 +81,17 @@ pub fn tessellate_brep_with_work_and_boundary<P: PolygonBoundaryPolicy, E>(
         }
     }
     let mut output = TessellatedBRep::default();
+    let revolutions = revolution::Families::new(brep);
     for index in 0..brep.faces.len() {
         let face_id = FaceId(index);
-        let triangles =
-            tessellate_face_with_work_and_boundary::<P, E>(brep, face_id, options, work)
-                .map_err(|error| error.brep_face(face_id))?;
+        let triangles = tessellate_face_with_work_and_boundary::<P, E>(
+            brep,
+            face_id,
+            options,
+            work,
+            &revolutions,
+        )
+        .map_err(|error| error.brep_face(face_id))?;
         for triangle in triangles {
             let offset = output.vertices.len();
             output.vertices.extend(triangle.vertices);
@@ -131,12 +137,16 @@ pub fn tessellate_face_with_work<E>(
     options: TessellationOptions,
     work: &mut impl FnMut(usize) -> Result<(), E>,
 ) -> Result<Vec<[XYZ<f32>; 3]>, TessellationWorkError<E>> {
-    Ok(
-        tessellate_face_with_work_and_boundary::<MetricBoundary, E>(brep, face_id, options, work)?
-            .into_iter()
-            .map(|triangle| triangle.vertices)
-            .collect(),
-    )
+    Ok(tessellate_face_with_work_and_boundary::<MetricBoundary, E>(
+        brep,
+        face_id,
+        options,
+        work,
+        &revolution::Families::for_face(brep, face_id),
+    )?
+    .into_iter()
+    .map(|triangle| triangle.vertices)
+    .collect())
 }
 
 fn tessellate_face_with_work_and_boundary<P: PolygonBoundaryPolicy, E>(
@@ -144,6 +154,7 @@ fn tessellate_face_with_work_and_boundary<P: PolygonBoundaryPolicy, E>(
     face_id: FaceId,
     options: TessellationOptions,
     work: &mut impl FnMut(usize) -> Result<(), E>,
+    revolutions: &revolution::Families,
 ) -> Result<Vec<polygon::SourceTriangle>, TessellationWorkError<E>> {
     let _trace = rcmg_core::diagnostics::stage("topo-face-total");
     validate_options(options)?;
@@ -185,22 +196,9 @@ fn tessellate_face_with_work_and_boundary<P: PolygonBoundaryPolicy, E>(
         SurfaceGeometry::CurveExtrusion { .. } => {
             plain_sources(analytic::tessellate(brep, face_id, &face.surface, options)?)
         }
-        SurfaceGeometry::CurveRevolution {
-            profile,
-            profile_parameter_range,
-            axis_origin,
-            axis_direction,
-            start_angle,
-            end_angle,
-        } => plain_sources(revolution::tessellate(
-            profile,
-            *profile_parameter_range,
-            *axis_origin,
-            *axis_direction,
-            *start_angle,
-            *end_angle,
-            options,
-        )?),
+        SurfaceGeometry::CurveRevolution { .. } => {
+            plain_sources(revolution::tessellate(brep, face_id, revolutions, options)?)
+        }
         SurfaceGeometry::CurveSweep {
             profile,
             profile_parameter_range,
