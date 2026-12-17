@@ -4,6 +4,18 @@
 
 [设计职责导航](https://github.com/yszhao91/rcmg/blob/HEAD/docs/modules/L5-domains/rcmg-cad.md) · [源码入口](src/lib.rs) · [RCMG 安装与平台说明](https://yszhao91.github.io/rcmg/guide.html)
 
+## 双孔管廊转角对照
+
+[打开空间扫掠四视图](https://yszhao91.github.io/rcmg/examples/showcase-cad-space-sweep.html) · [单独查看平面接头](https://yszhao91.github.io/rcmg/examples/showcase-cad-sweep.html)
+
+`api::modeling::generated::sweep_exact_polyline` 沿开放空间折线扫掠带通孔的直边等截面。长度用 m。每处折点可以单独指定接法。
+
+- **Round Join** 以原折点为轴心，外侧形成旋转面，内侧裁交。外轨半径取决于截面相对转轴的偏距。
+- **Fillet Sweep** 按给定的中心线半径裁出相切弯道，让整个截面沿圆弧转动。半径过小或直段长度不足时会拒绝输入。
+- **Mixed** 让首弯使用 Round，抬升段使用 Fillet。**Miter** 延长两侧壁至交线，保留尖角。
+
+切到俯视并打开「透视孔道」，检查两条内壁在转角处的走向。网页中的体积以 m³ 表示，由显示网格估算。
+
 ## 最小调用
 
 ```rust

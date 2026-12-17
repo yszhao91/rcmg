@@ -25,3 +25,14 @@ test('搜索支持中文、英文、模块和单独情形，无结果不抛错�
  const none=exampleNavigation(catalog,{query:'no-such-example-91837'});assert.equal(none.matched,0);assert.equal(none.groups.length,0);
  assert.equal(JSON.stringify(catalog),snapshot);
 });
+
+test('管廊对照属于建模示例，四视图共用空间扫掠的入口与六个独立情形',()=>{
+ const path='/examples/showcase-cad-space-sweep.html';
+ for(const query of ['双孔管廊转角对照','空间折线精确扫掠','四视图','Round Join','Fillet Sweep','Twin duct']){
+  const nav=exampleNavigation(catalog,{path,query});
+  assert.equal(nav.activeGroup,'modeling');
+  const entry=nav.groups.find(g=>g.id==='modeling')?.entries.find(e=>examplePath(e)===path);
+  assert.equal(entry?.runtime.case_id,'cad-space-sweep',query);
+  assert.deepEqual(entry.variants.map(s=>s.id),['round','fillet','mixed','square','bevel','miter']);
+ }
+});

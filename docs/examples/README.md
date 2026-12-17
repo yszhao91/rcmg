@@ -133,7 +133,7 @@
 | `showcase-pid-control` · 反馈控制与原刚体响应 | `web_lab` | rcmg-autonomous, rcmg-physics | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
 | `showcase-cad-extrusion` · CAD轮廓拉伸 | `web_lab` | rcmg-cad | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
 | `showcase-cad-sweep` · 双孔管廊 · 截面扫掠与折角 | `web_lab` | rcmg-cad | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
-| `showcase-cad-space-sweep` · 双孔管廊 · 空间折线精确扫掠 | `web_lab` | rcmg-cad | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
+| `showcase-cad-space-sweep` · 双孔管廊转角对照 · 空间折线精确扫掠 | `web_lab` | rcmg-cad | 通过 / 通过 / 通过 / 通过 / 通过 / 未验 |
 | `showcase-bim-quantities` · BIM构件与工程量 | `web_lab` | rcmg-bim | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
 | `showcase-disjoint-set` · 并查集合并与分量 | `web_lab` | rcmg-core | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |
 | `showcase-rollback-set` · 回滚并查集与快照 | `web_lab` | rcmg-core | 通过 / 通过 / 通过 / 通过 / 通过 / 通过 |

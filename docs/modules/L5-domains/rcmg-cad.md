@@ -5,6 +5,7 @@
 Composes parametric/direct modeling, assembly and exchange while reusing the common mathematical owners.
 
 - [能力、数据结构、调用示例与限制 / Capabilities, data structures, examples and limits](../../../crates/rcmg-cad/README.md)
+- [双孔管廊转角对照 / Twin duct corner comparison](https://yszhao91.github.io/rcmg/examples/showcase-cad-space-sweep.html)
 - [公共源码入口 / Public source entry](../../../crates/rcmg-cad/src/lib.rs)
 - [依赖与 features / Dependencies and features](../../../crates/rcmg-cad/Cargo.toml)
 - [模块分类 / Module categories](../README.md)

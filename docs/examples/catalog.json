@@ -7601,7 +7601,7 @@
     },
     {
       "id": "showcase-cad-space-sweep",
-      "title": "双孔管廊 · 空间折线精确扫掠",
+      "title": "双孔管廊转角对照 · 空间折线精确扫掠",
       "category": "domains",
       "kind": "web_lab",
       "source": {
@@ -7678,7 +7678,7 @@
           "scope": "本地验收不推断公网部署。"
         }
       },
-      "description": "非共面折线上对比 Round Join 外圆角与 Fillet Sweep 相切弯道。圆角保留原折点并裁交内侧，弯道按中心线半径旋转整个双孔截面。支持逐点混用、等距方切、直切和受限尖角。可通过 MCP 指定路径、截面及接法。 / Exact spatial polyline sweep with two through holes, round, fillet, mixed, square, bevel and miter corners. The mesh volume is approximate.",
+      "description": "四视图联动对照同一条非共面折线上的 Round Join 外圆角、Fillet Sweep 相切弯道、Mixed 混合接头和 Miter 尖角。圆角保留原折点并裁交内侧，弯道按中心线半径旋转整个双孔截面。支持逐点混用、等距方切、直切和受限尖角。可通过 MCP 指定路径、截面及接法。 / Exact spatial polyline sweep with two through holes, round, fillet, mixed, square, bevel and miter corners. The mesh volume is approximate.",
       "units": "长度 m，体积 m³，尖长比和起始方向无量纲 / m, m³ and unitless ratio and direction",
       "web_adaptation": "原算法在WASM计算；Three.js只消费显示回执。",
       "capability_ids": [
@@ -7781,7 +7781,7 @@
         }
       },
       "rust_command": "cargo run --manifest-path examples/showcase/Cargo.toml --bin rcmg-showcase-cli -- cad-space-sweep '<JSON>'",
-      "title_en": "Spatial B-Rep sweep with round joins and tangent fillets",
+      "title_en": "Twin duct corner comparison · Spatial B-Rep sweep",
       "binding_source": {
         "root": "rcmg",
         "path": "examples/showcase/src/runtime.rs"
@@ -7812,27 +7812,33 @@
       "input_scenarios": [
         {
           "id": "round",
-          "preset": "Round"
+          "preset": "Round",
+          "goal": "俯视外圆角，检查内侧交线和两条贯通孔。"
         },
         {
           "id": "fillet",
-          "preset": "Fillet"
+          "preset": "Fillet",
+          "goal": "调整中心线半径，观察两处相切弯道的起止位置。"
         },
         {
           "id": "mixed",
-          "preset": "Mixed"
+          "preset": "Mixed",
+          "goal": "对照首弯外圆角与抬升段的相切弯道。"
         },
         {
           "id": "square",
-          "preset": "Square"
+          "preset": "Square",
+          "goal": "观察外侧方切面与原折点之间的距离。"
         },
         {
           "id": "bevel",
-          "preset": "Bevel"
+          "preset": "Bevel",
+          "goal": "用直切面连接偏移边端点，与 Square 比较切除量。"
         },
         {
           "id": "miter",
-          "preset": "Miter"
+          "preset": "Miter",
+          "goal": "观察两侧延长面的交线，调低尖长比上限检查方切。"
         }
       ]
     },
@@ -41382,8 +41388,8 @@
       "id": "modeling",
       "title": "建模、拓扑与布尔",
       "title_en": "Modeling, topology and Boolean",
-      "description": "画线成面、嵌套分割、推拉、精确实体布尔及壳体。",
-      "description_en": "Stroke arrangements, push/pull, exact solid Boolean operations and shells."
+      "description": "画线成面、嵌套分割、推拉、截面扫掠、精确实体布尔及壳体。",
+      "description_en": "Stroke arrangements, push/pull, section sweeps, exact solid Boolean operations and shells."
     },
     {
       "id": "spatial",

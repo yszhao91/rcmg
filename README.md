@@ -8,15 +8,7 @@ RCMG 用 Rust 提供数学、几何和空间计算。可以在浏览器里调整
 
 **快速接入**　 [Rust / Cargo](#rust-快速接入) · [npm / Node / 浏览器 TypeScript](#npm)
 
-## 先看效果
-
-### [双孔管廊 · 四视图联动对照](https://yszhao91.github.io/rcmg/demos/sweep-comparison/)
-
-[![双孔管廊 · 四视图联动对照](docs/gallery/sweep.png)](https://yszhao91.github.io/rcmg/demos/sweep-comparison/)
-
-拖动模型同步旋转，打开「透视孔道」检查两条内壁。将弯道半径从 5 m 调到 4 m，观察 Fillet 和 Mixed 的切点如何移动。Round 保留原折点，外侧半径由截面偏距决定。
-
-### 工程与建模 · 点图运行
+## 工程与建模 · 点图运行
 
 | [齿形法兰布尔](https://yszhao91.github.io/rcmg/examples/showcase-boolean-flange/difference.html) | [铁路圆端实体墩](https://yszhao91.github.io/rcmg/examples/showcase-civil-railway/streamlined.html) | [斜切式隧道洞门](https://yszhao91.github.io/rcmg/examples/showcase-civil-portal.html) |
 | :---: | :---: | :---: |
@@ -24,7 +16,6 @@ RCMG 用 Rust 提供数学、几何和空间计算。可以在浏览器里调整
 
 | 场景 | 直接运行 |
 | --- | --- |
-| 空间转角 | [外圆角](https://yszhao91.github.io/rcmg/examples/showcase-cad-space-sweep/round.html) · [相切弯道](https://yszhao91.github.io/rcmg/examples/showcase-cad-space-sweep/fillet.html) · [逐点混合](https://yszhao91.github.io/rcmg/examples/showcase-cad-space-sweep/mixed.html) · [方切](https://yszhao91.github.io/rcmg/examples/showcase-cad-space-sweep/square.html) · [直切](https://yszhao91.github.io/rcmg/examples/showcase-cad-space-sweep/bevel.html) · [尖角](https://yszhao91.github.io/rcmg/examples/showcase-cad-space-sweep/miter.html) |
 | 参数化建模 | [群桩基础](https://yszhao91.github.io/rcmg/examples/showcase-civil-railway/pile-group.html) · [多跨桥梁](https://yszhao91.github.io/rcmg/examples/showcase-civil-viaduct.html) · [九孔阵列](https://yszhao91.github.io/rcmg/examples/showcase-boolean-copy-array/nine.html) · [BIM 工程量](https://yszhao91.github.io/rcmg/examples/showcase-bim-quantities/wall.html) |
 | 圆弧与机构约束 | [优弧弓高](https://yszhao91.github.io/rcmg/examples/showcase-constraint-arc-sagitta-points/reflex.html) · [弦长与弓高联立](https://yszhao91.github.io/rcmg/examples/showcase-constraint-system-chord-sagitta.html) · [四杆机构](https://yszhao91.github.io/rcmg/examples/showcase-constraint-system-four-bar/raised.html) · [机械臂逆解](https://yszhao91.github.io/rcmg/examples/showcase-robot-position-ik/reach-diagonal.html) |
 | 地形与路线 | [台阶边坡填挖](https://yszhao91.github.io/rcmg/examples/showcase-terrain-earthwork/benched-hillside.html) · [变断面路基](https://yszhao91.github.io/rcmg/examples/showcase-terrain-earthwork/variable-formation.html) · [弯道跨瓦片裁剪](https://yszhao91.github.io/rcmg/examples/showcase-terrain-vector-clip/mountain-bend.html) |

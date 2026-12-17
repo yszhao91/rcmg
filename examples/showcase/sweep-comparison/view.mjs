@@ -3,6 +3,8 @@ import {WebGLRenderer,Scene,Vector3,Mesh,MeshStandardMaterial,LineSegments,LineB
   OrthographicCamera,BufferGeometry,Float32BufferAttribute,DirectionalLight,HemisphereLight,Box3} from 'three';
 import init,{runExample} from 'showcase';
 const get=id=>document.getElementById(id);
+const embedded=window.self!==window.top;
+if(embedded)document.documentElement.classList.add('embedded');
 const message=get('message');
 const board=get('board'),canvas=board.querySelector('canvas');
 const sections=[...board.querySelectorAll('section')];
@@ -16,6 +18,7 @@ const spatialLabels=[
   ['mixed','Mixed','逐点混用','首弯用 Round，抬升段用 Fillet。'],
   ['miter','Miter','尖角','延长两侧直壁至交线，保留折角。'],
 ];
+if(embedded)get('help').textContent='拖动同步旋转，Shift + 滚轮缩放。俯视时打开透视孔道，检查内壁走向。';
 const flatNote=get('note').textContent;
 function configure(space){
   spatial=space;
@@ -143,7 +146,11 @@ async function main(){
     elevation=Math.max(-89.99,Math.min(89.99,drag[3]+(e.clientY-drag[1])*.4));orient(null);
   };
   canvas.onlostpointercapture=()=>{drag=null;};
-  canvas.onwheel=e=>{e.preventDefault();zoom=Math.max(.55,Math.min(2.8,zoom*Math.exp(-e.deltaY*.001)));draw();};
+  // 内嵌视图让普通滚轮继续滚动文档，按住 Shift 才缩放。
+  canvas.onwheel=e=>{
+    if(embedded&&!e.shiftKey)return;
+    e.preventDefault();zoom=Math.max(.55,Math.min(2.8,zoom*Math.exp(-(e.deltaY||e.deltaX)*.001)));draw();
+  };
   canvas.onkeydown=e=>{
     if(!e.key.startsWith('Arrow'))return;
     e.preventDefault();azimuth+=e.key==='ArrowLeft'?-5:e.key==='ArrowRight'?5:0;

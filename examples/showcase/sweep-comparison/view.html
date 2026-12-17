@@ -36,6 +36,36 @@ article small{display:block;color:var(--teal);font-size:14px;margin-top:3px}foot
 #message{color:#a23700;position:absolute;inset:50% 0 auto;text-align:center;background:white;z-index:2}
 @media(max-width:960px){header{gap:12px}nav{margin-left:0}label{font-size:14px;gap:6px}p{font-size:13px}article{width:35%}#settings{justify-content:start}}
 @media(max-width:740px){header,#settings,footer{gap:10px 16px;padding:12px 4vw}#settings{display:grid;grid-template-columns:1fr 1fr}input{width:100%}label{display:grid;grid-template-columns:auto auto}output{min-width:0;text-align:right}input{grid-row:2;grid-column:1/-1}button{padding:5px 7px;font-size:13px}article small{font-size:12px;text-wrap:balance}.size{gap:6px;font-size:14px}#board{grid-template-columns:1fr;grid-template-rows:repeat(4,minmax(223px,32svh))}section:nth-child(even){border-right:0}article{padding-left:4vw}footer{font-size:12px}}
+/* 文档已有标题和导航。内嵌高度只随可用宽度变化，避免与父页相互撑高。 */
+.embedded body{min-height:0}
+.embedded header>:not(nav){display:none}
+.embedded header{padding-block:9px}
+.embedded nav{margin-left:0}
+.embedded #board{grid-template-rows:repeat(2,clamp(246px,24vw,330px))}
+.embedded canvas{touch-action:pan-y}
+.embedded footer{font-size:12px;gap:4px 16px}
+@media(max-width:960px){
+  .embedded #settings{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:16px}
+  .embedded label{display:grid;grid-template-columns:auto auto}
+  .embedded output{text-align:right}
+  .embedded input{width:100%;grid-row:2;grid-column:1/-1}
+  .embedded article{padding-left:2vw;width:39%}
+  .embedded article small{font-size:12px}
+}
+@media(min-width:600px) and (max-width:740px){
+  .embedded #board{grid-template-columns:repeat(2,1fr)}
+  .embedded section:nth-child(even){border-right:1px solid #c3d4da}
+  .embedded article{width:41%}
+  .embedded p{margin:10px 0 14px}
+  .embedded .size{flex-wrap:wrap}
+}
+@media(max-width:599px){
+  .embedded #board{grid-template-rows:repeat(4,clamp(238px,52vw,280px))}
+  .embedded #settings{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .embedded article{padding-left:4vw}
+  .embedded article small{white-space:pre-line;text-wrap:balance}
+  .embedded p{margin-block:12px}
+}
 </style>
 <header><small>RCMG</small><h1>双孔管廊转角对照</h1>
 <nav aria-label="共同视角"><button id="space" aria-pressed="false">空间 B-Rep</button><button id="iso" aria-pressed="true">轴测</button><button id="top" aria-pressed="false">俯视</button>
@@ -53,6 +83,6 @@ article small{display:block;color:var(--teal);font-size:14px;margin-top:3px}foot
 <section id="miter"><article><h2>Miter<span>尖角</span></h2><p>延长两边至交点，超限后改用等距方切。</p><strong></strong></article><figure></figure></section>
 </main>
 <div id="message" role="status">正在计算四组截面…</div>
-<footer><span>拖动同步旋转，滚轮缩放。俯视时打开透视孔道，可检查内壁走向。</span><span id="note">两直段各 8 m　外弧弦高 ≤ 0.002 m　数值为网格体积</span></footer>
+<footer><span id="help">拖动同步旋转，滚轮缩放。俯视时打开透视孔道，可检查内壁走向。</span><span id="note">两直段各 8 m　外弧弦高 ≤ 0.002 m　数值为网格体积</span></footer>
 <script type="module">/* bundle */</script>
 </html>

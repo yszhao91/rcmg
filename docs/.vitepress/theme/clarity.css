@@ -19,3 +19,10 @@
 .lab-parameters .rcmg-input{border:0;border-top:1px solid var(--vp-c-divider);border-radius:0;background:none;padding:10px 0 0;margin:10px 0 0}
 @media(max-width:1000px){.rcmg-lab-workspace{display:flex;flex-direction:column}.lab-parameters{order:0;width:100%;max-height:none;overflow:visible;position:static}.rcmg-lab-output{order:1;width:100%}.lab-parameters .primary-parameters{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:420px){.lab-parameters .primary-parameters{grid-template-columns:minmax(0,1fr)}}
+
+/* 中等宽度给导航菜单留出空间，搜索按钮保留图标和无障碍名称。 */
+@media(min-width:768px) and (max-width:1130px){
+ .VPNavBarSearch .DocSearch-Button-Keys,.VPNavBarSearch .DocSearch-Button-Placeholder{display:none}
+ .VPNavBar .VPNavBarSearch{padding-left:12px}
+ .VPNavBarSearch .DocSearch-Button{width:40px;padding:0;justify-content:center}
+}

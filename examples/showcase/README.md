@@ -40,7 +40,9 @@ The [single catalog](../../docs/examples/catalog.json) owns case metadata, prese
 
 ## 空间折线解析扫掠 / Spatial B-Rep sweep
 
-**[在线四视图联动对照 / Interactive comparison](https://yszhao91.github.io/rcmg/demos/sweep-comparison/)**
+[双孔管廊转角对照 / Interactive example](https://yszhao91.github.io/rcmg/examples/showcase-cad-space-sweep.html) · [全屏运行 / Full screen](https://yszhao91.github.io/rcmg/demos/sweep-comparison/)
+
+[![双孔管廊转角对照 / Twin duct corner comparison](../../docs/gallery/sweep.png)](https://yszhao91.github.io/rcmg/examples/showcase-cad-space-sweep.html)
 
 [Round Join](https://yszhao91.github.io/rcmg/examples/showcase-cad-space-sweep/round.html) · [Fillet Sweep](https://yszhao91.github.io/rcmg/examples/showcase-cad-space-sweep/fillet.html) · [逐点混合](https://yszhao91.github.io/rcmg/examples/showcase-cad-space-sweep/mixed.html) · [Square](https://yszhao91.github.io/rcmg/examples/showcase-cad-space-sweep/square.html) · [Bevel](https://yszhao91.github.io/rcmg/examples/showcase-cad-space-sweep/bevel.html) · [Miter](https://yszhao91.github.io/rcmg/examples/showcase-cad-space-sweep/miter.html)
 

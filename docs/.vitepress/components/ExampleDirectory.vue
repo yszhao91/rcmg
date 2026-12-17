@@ -2,8 +2,8 @@
 import { computed, onMounted, ref } from 'vue';
 import { withBase } from 'vitepress';
 import catalog from '../../examples/catalog.json';
-import { exampleDirectory } from './example_directory.mjs';
-import {examplePath,scenarios} from '../example_routes.mjs';
+import {exampleNavigation} from './example_navigation.mjs';
+import {examplePath} from '../example_routes.mjs';
 const props=defineProps({initialMode:{type:String,default:'atomic'}});
 const mode=ref(props.initialMode);
 const query = ref('');
@@ -11,10 +11,11 @@ const ready = ref(false);
 onMounted(()=>{ready.value=true;});
 const kind=entry=>entry.presentation_tier==='workflow'?'workflow':entry.kind==='web_lab'?'atomic':'source';
 const types=[{id:'atomic',title:'单项算法'},{id:'workflow',title:'综合流程'},{id:'source',title:'Rust源码'},{id:'all',title:'全部入口'}];
-const matches=entry=>`${entry.title} ${entry.title_en||''} ${entry.modules.join(' ')} ${scenarios(entry).map(s=>s.preset).join(' ')}`.toLowerCase().includes(query.value.trim().toLowerCase());
-const groups = computed(() => exampleDirectory(catalog, catalog.examples.filter(entry=>(mode.value==='all'||kind(entry)===mode.value)&&matches(entry))));
-const href = entry => withBase(examplePath(entry));
-const variants=entry=>scenarios(entry).filter(s=>!query.value||matches({...entry,input_scenarios:[]})||s.preset.toLowerCase().includes(query.value.toLowerCase()));
+// 搜索中文、英文和输入情形时与侧栏使用同一套关键词规则。
+const groups=computed(()=>exampleNavigation(catalog,{query:query.value}).groups
+  .map(group=>({...group,entries:group.entries.filter(entry=>mode.value==='all'||kind(entry)===mode.value)}))
+  .filter(group=>group.entries.length));
+const href=entry=>withBase(examplePath(entry));
 </script>
 <template>
   <div class="rcmg-directory">
@@ -27,7 +28,7 @@ const variants=entry=>scenarios(entry).filter(s=>!query.value||matches({...entry
       <h2>{{ group.title }} <small>{{ group.title_en }}</small></h2><p>{{ group.description }}</p>
       <ul><li v-for="entry in group.entries" :key="entry.id" :data-directory-entry="entry.id">
         <a :href="href(entry)">{{ entry.title }}<small>{{ entry.title_en }}</small></a>
-        <details v-if="variants(entry).length" :open="Boolean(query)"><summary>{{variants(entry).length}} 个具体输入情形</summary><a v-for="scenario in variants(entry)" :key="scenario.id" :href="withBase(examplePath(entry,scenario))">{{scenario.preset}}</a></details>
+        <details v-if="entry.variants.length" :open="Boolean(query)"><summary>{{entry.variants.length}} 个具体输入情形</summary><a v-for="scenario in entry.variants" :key="scenario.id" :href="withBase(examplePath(entry,scenario))">{{scenario.preset}}</a></details>
       </li></ul>
     </section>
     <p v-if="!groups.length" role="status">没有匹配案例 / No matches</p>

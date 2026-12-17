@@ -26,6 +26,16 @@ Workflows demonstrate a connected task; atomic labs explore individual contracts
 
 Read the observation guide, compare presets, then adjust parameters. Step-based examples preserve native snapshots. Constraint examples expose residual history and before/after overlays. Code and raw receipts remain available for integration and debugging.
 
+## 双孔管廊转角对照 / Twin duct corner comparison
+
+在「单项算法」的「建模、拓扑与布尔」中打开[双孔管廊转角对照](https://yszhao91.github.io/rcmg/examples/showcase-cad-space-sweep.html)，四个视图共用同一条空间折线和带两个通孔的 6 × 3 m 截面。
+
+1. 切到俯视，打开「透视孔道」，对比 Round Join 的内壁交线和 Fillet Sweep 的相切圆弧。
+2. 将弯道半径从 5 m 改到 4 m。Fillet 的两处切弯和 Mixed 的第二处切弯随之改变。Round 和 Miter 保留原折点。
+3. 关闭「空间 B-Rep」切到平面接头，比较 Round、Square、Bevel 和 Miter。重新打开即可返回空间扫掠。
+
+Open the [four synchronized views](https://yszhao91.github.io/rcmg/examples/showcase-cad-space-sweep.html) and change the centerline radius. Only Fillet and the second bend of Mixed follow this setting. Volumes are estimated from display meshes.
+
 ## 文档层次 / Reference levels
 
 - **模块说明**解释职责、数据结构、适用范围与限制。模块目录中的说明直接在本站阅读。

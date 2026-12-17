@@ -8,15 +8,7 @@ RCMG is a reusable Rust mathematics and geometry kernel, combining **data struct
 
 **Quick start**　 [Rust / Cargo](#rust-quick-start) · [npm / Node / browser TypeScript](#npm)
 
-## See the algorithms
-
-### [Twin duct · Four synchronized views](https://yszhao91.github.io/rcmg/demos/sweep-comparison/)
-
-[![Twin duct · Four synchronized views](docs/gallery/sweep.png)](https://yszhao91.github.io/rcmg/demos/sweep-comparison/)
-
-Drag to orbit all four views. Change the bend radius from 5 m to 4 m and watch the tangent points move in Fillet and Mixed. Round keeps the original corner and uses the profile offset as its outer radius. The transparency control reveals both ducts.
-
-### Engineering and modeling · Select an image to run
+## Engineering and modeling · Select an image to run
 
 | [Flange Boolean](https://yszhao91.github.io/rcmg/examples/showcase-boolean-flange/difference.html) | [Railway pier](https://yszhao91.github.io/rcmg/examples/showcase-civil-railway/streamlined.html) | [Tunnel portal](https://yszhao91.github.io/rcmg/examples/showcase-civil-portal.html) |
 | :---: | :---: | :---: |
@@ -24,7 +16,6 @@ Drag to orbit all four views. Change the bend radius from 5 m to 4 m and watch t
 
 | Topic | Run an example |
 | --- | --- |
-| Spatial corners | [Round Join](https://yszhao91.github.io/rcmg/examples/showcase-cad-space-sweep/round.html) · [Fillet Sweep](https://yszhao91.github.io/rcmg/examples/showcase-cad-space-sweep/fillet.html) · [Mixed](https://yszhao91.github.io/rcmg/examples/showcase-cad-space-sweep/mixed.html) · [Square](https://yszhao91.github.io/rcmg/examples/showcase-cad-space-sweep/square.html) · [Bevel](https://yszhao91.github.io/rcmg/examples/showcase-cad-space-sweep/bevel.html) · [Miter](https://yszhao91.github.io/rcmg/examples/showcase-cad-space-sweep/miter.html) |
 | Parametric modeling | [Pile group](https://yszhao91.github.io/rcmg/examples/showcase-civil-railway/pile-group.html) · [Viaduct](https://yszhao91.github.io/rcmg/examples/showcase-civil-viaduct.html) · [Hole array](https://yszhao91.github.io/rcmg/examples/showcase-boolean-copy-array/nine.html) · [BIM quantities](https://yszhao91.github.io/rcmg/examples/showcase-bim-quantities/wall.html) |
 | Arcs and linkages | [Major arc sagitta](https://yszhao91.github.io/rcmg/examples/showcase-constraint-arc-sagitta-points/reflex.html) · [Chord and sagitta](https://yszhao91.github.io/rcmg/examples/showcase-constraint-system-chord-sagitta.html) · [Four-bar linkage](https://yszhao91.github.io/rcmg/examples/showcase-constraint-system-four-bar/raised.html) · [Robot arm IK](https://yszhao91.github.io/rcmg/examples/showcase-robot-position-ik/reach-diagonal.html) |
 | Terrain and roads | [Benched cut and fill](https://yszhao91.github.io/rcmg/examples/showcase-terrain-earthwork/benched-hillside.html) · [Variable roadbed](https://yszhao91.github.io/rcmg/examples/showcase-terrain-earthwork/variable-formation.html) · [Route clipping](https://yszhao91.github.io/rcmg/examples/showcase-terrain-vector-clip/mountain-bend.html) |
