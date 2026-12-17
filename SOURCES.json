@@ -1,7 +1,7 @@
 {
   "source_state": "committed",
-  "source_commit": "01373dd509eff366fb88f0749332209441815851",
-  "base_commit": "01373dd509eff366fb88f0749332209441815851",
+  "source_commit": "d6ac6fdbd586ed4e4d231d5e8f39022c545d653f",
+  "base_commit": "d6ac6fdbd586ed4e4d231d5e8f39022c545d653f",
   "recipe": {
     "inputs": [
       {
@@ -442,7 +442,7 @@
     "rcmg-topo",
     "rcmg-traits"
   ],
-  "files": 3701,
+  "files": 3705,
   "resources": [
     {
       "source": "rcmg/crates/rcmg-algo/examples/delaunay_backend/tails.rs",
@@ -9567,10 +9567,31 @@
       "transformed": false
     },
     {
+      "source": "rcmg/crates/rcmg-cad/src/exact_sweep/compat.rs",
+      "path": "crates/rcmg-cad/src/exact_sweep/compat.rs",
+      "source_sha256": "c6143f814cbed833bf1d453533ca99c7128f27e3cfd451b97a1714bc13819aae",
+      "sha256": "c6143f814cbed833bf1d453533ca99c7128f27e3cfd451b97a1714bc13819aae",
+      "transformed": false
+    },
+    {
+      "source": "rcmg/crates/rcmg-cad/src/exact_sweep/placement.rs",
+      "path": "crates/rcmg-cad/src/exact_sweep/placement.rs",
+      "source_sha256": "7389321a4ae278a6b44fa712eab1c7b3bcfce4054c68b3a3144bf357415e8ed7",
+      "sha256": "7389321a4ae278a6b44fa712eab1c7b3bcfce4054c68b3a3144bf357415e8ed7",
+      "transformed": false
+    },
+    {
+      "source": "rcmg/crates/rcmg-cad/src/exact_sweep/section.rs",
+      "path": "crates/rcmg-cad/src/exact_sweep/section.rs",
+      "source_sha256": "e9b6a457341872f3de68fef54b11043c86f6c82cee22315aef21aa70fcd814ff",
+      "sha256": "e9b6a457341872f3de68fef54b11043c86f6c82cee22315aef21aa70fcd814ff",
+      "transformed": false
+    },
+    {
       "source": "rcmg/crates/rcmg-cad/src/exact_sweep.rs",
       "path": "crates/rcmg-cad/src/exact_sweep.rs",
-      "source_sha256": "ffd06bfe3ec9c700a5c2999e41aeccb52c3ea209e2c5c5fcaaf5902c97829c28",
-      "sha256": "ffd06bfe3ec9c700a5c2999e41aeccb52c3ea209e2c5c5fcaaf5902c97829c28",
+      "source_sha256": "9de1b6e4b1215cfe1620c83dc85f93d07e90e566e17f8688079a6397fdeecb3b",
+      "sha256": "9de1b6e4b1215cfe1620c83dc85f93d07e90e566e17f8688079a6397fdeecb3b",
       "transformed": false
     },
     {
@@ -11860,6 +11881,13 @@
       "path": "crates/rcmg-cad/tests/plane_common_kernel_contract.rs",
       "source_sha256": "aed6960bab2ce356f9145f4e76a653c37174b530b28509186c7821bd11401e5c",
       "sha256": "aed6960bab2ce356f9145f4e76a653c37174b530b28509186c7821bd11401e5c",
+      "transformed": false
+    },
+    {
+      "source": "rcmg/crates/rcmg-cad/tests/section_sweep.rs",
+      "path": "crates/rcmg-cad/tests/section_sweep.rs",
+      "source_sha256": "cb3b96dc262c468ad2392396e730873a90289bc363ecff86b5203cf04fdad173",
+      "sha256": "cb3b96dc262c468ad2392396e730873a90289bc363ecff86b5203cf04fdad173",
       "transformed": false
     },
     {
