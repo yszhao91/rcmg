@@ -40,6 +40,8 @@ The [single catalog](../../docs/examples/catalog.json) owns case metadata, prese
 
 ## 空间折线解析扫掠 / Spatial B-Rep sweep
 
+**[在线四视图联动对照 / Interactive comparison](https://yszhao91.github.io/rcmg/demos/sweep-comparison/)**
+
 [Round Join](https://yszhao91.github.io/rcmg/examples/showcase-cad-space-sweep/round.html) · [Fillet Sweep](https://yszhao91.github.io/rcmg/examples/showcase-cad-space-sweep/fillet.html) · [逐点混合](https://yszhao91.github.io/rcmg/examples/showcase-cad-space-sweep/mixed.html) · [Square](https://yszhao91.github.io/rcmg/examples/showcase-cad-space-sweep/square.html) · [Bevel](https://yszhao91.github.io/rcmg/examples/showcase-cad-space-sweep/bevel.html) · [Miter](https://yszhao91.github.io/rcmg/examples/showcase-cad-space-sweep/miter.html)
 
 默认双孔截面为 6 × 3 m，壁厚和腹板宽均为 0.5 m，净材料面积 9 m²。四个路径点形成两处 90° 转角，第二处转弯平面随末段抬升变化。改变中心线半径，观察哪些接头会移动。显示三角形只用于预览和近似量测。原生接口返回一个有首尾端面、通孔和逐面参数线的精确实体。

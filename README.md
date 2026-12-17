@@ -2,20 +2,38 @@
 
 **中文** · [English](README.en.md)
 
-RCMG 是以 Rust 实现的通用数学与几何内核：同时提供**数据结构、数值计算和几何操作**，供建模、CAD、仿真、机器人与游戏等系统复用。算法按职责归属唯一子库，原生程序与 WASM 使用同一 Rust 实现。
+RCMG 用 Rust 提供数学、几何和空间计算。可以在浏览器里调整桥墩截面、求解圆弧约束、切出齿形法兰，再打开示例源码查看原生与 WASM 共用的算法。
 
 [在线文档](https://yszhao91.github.io/rcmg/) · [分类示例](https://yszhao91.github.io/rcmg/examples.html) · [Rust API](https://yszhao91.github.io/rcmg/api/rcmg/index.html) · [模块目录](docs/modules/README.md) · [能力与缺口](docs/architecture/mainstream-audit.md) · [安全报告](https://github.com/yszhao91/rcmg/security/policy)
 
-**快速接入：** [Rust / Cargo](#rust-快速接入) · [npm / Node / 浏览器 TypeScript](#npm)
-
-> **[0.4.0 · Release 3 + 4](docs/releases/0.4.0.md)** 提供有限弧与草图编辑、实体面追踪、57 种几何关系、桥梁和洞门三维演示、原生 MCP。下方安装命令适用于 0.4.0 完成注册后。
-
-> **历史版本 0.2.0。** 提供正式f64材料布尔、偏移/笔划、普通二维Delaunay及同源Voronoi凹/孔域裁剪。Rust与npm/TypeScript调用同一Owner，保原u64身份、重复点来源、邻接和原子编辑。npm公开10函数、11类、5枚举，不是26种算法。
-> 源码/CI/Pages、注册安装与GitHub Release分别验收；当前渠道和限制见[版本台账](docs/releases/0.2.0.md)；请按台账核对各发行渠道。[接口与接入合同](docs/WEB_AND_RUST_USAGE.md)。
+**快速接入**　 [Rust / Cargo](#rust-快速接入) · [npm / Node / 浏览器 TypeScript](#npm)
 
 ## 先看效果
 
-从文档主页左侧的分类菜单进入；每个算法和输入情形均可直接定位，不必在一个大场景里寻找。
+### [双孔管廊 · 四视图联动对照](https://yszhao91.github.io/rcmg/demos/sweep-comparison/)
+
+[![双孔管廊 · 四视图联动对照](docs/gallery/sweep.png)](https://yszhao91.github.io/rcmg/demos/sweep-comparison/)
+
+拖动模型同步旋转，打开「透视孔道」检查两条内壁。将弯道半径从 5 m 调到 4 m，观察 Fillet 和 Mixed 的切点如何移动。Round 保留原折点，外侧半径由截面偏距决定。
+
+### 工程与建模 · 点图运行
+
+| [齿形法兰布尔](https://yszhao91.github.io/rcmg/examples/showcase-boolean-flange/difference.html) | [铁路圆端实体墩](https://yszhao91.github.io/rcmg/examples/showcase-civil-railway/streamlined.html) | [斜切式隧道洞门](https://yszhao91.github.io/rcmg/examples/showcase-civil-portal.html) |
+| :---: | :---: | :---: |
+| [![齿形法兰布尔](docs/gallery/flange.png)](https://yszhao91.github.io/rcmg/examples/showcase-boolean-flange/difference.html) | [![铁路圆端实体墩](docs/gallery/railway.png)](https://yszhao91.github.io/rcmg/examples/showcase-civil-railway/streamlined.html) | [![斜切式隧道洞门](docs/gallery/portal.png)](https://yszhao91.github.io/rcmg/examples/showcase-civil-portal.html) |
+
+| 场景 | 直接运行 |
+| --- | --- |
+| 空间转角 | [外圆角](https://yszhao91.github.io/rcmg/examples/showcase-cad-space-sweep/round.html) · [相切弯道](https://yszhao91.github.io/rcmg/examples/showcase-cad-space-sweep/fillet.html) · [逐点混合](https://yszhao91.github.io/rcmg/examples/showcase-cad-space-sweep/mixed.html) · [方切](https://yszhao91.github.io/rcmg/examples/showcase-cad-space-sweep/square.html) · [直切](https://yszhao91.github.io/rcmg/examples/showcase-cad-space-sweep/bevel.html) · [尖角](https://yszhao91.github.io/rcmg/examples/showcase-cad-space-sweep/miter.html) |
+| 参数化建模 | [群桩基础](https://yszhao91.github.io/rcmg/examples/showcase-civil-railway/pile-group.html) · [多跨桥梁](https://yszhao91.github.io/rcmg/examples/showcase-civil-viaduct.html) · [九孔阵列](https://yszhao91.github.io/rcmg/examples/showcase-boolean-copy-array/nine.html) · [BIM 工程量](https://yszhao91.github.io/rcmg/examples/showcase-bim-quantities/wall.html) |
+| 圆弧与机构约束 | [优弧弓高](https://yszhao91.github.io/rcmg/examples/showcase-constraint-arc-sagitta-points/reflex.html) · [弦长与弓高联立](https://yszhao91.github.io/rcmg/examples/showcase-constraint-system-chord-sagitta.html) · [四杆机构](https://yszhao91.github.io/rcmg/examples/showcase-constraint-system-four-bar/raised.html) · [机械臂逆解](https://yszhao91.github.io/rcmg/examples/showcase-robot-position-ik/reach-diagonal.html) |
+| 地形与路线 | [台阶边坡填挖](https://yszhao91.github.io/rcmg/examples/showcase-terrain-earthwork/benched-hillside.html) · [变断面路基](https://yszhao91.github.io/rcmg/examples/showcase-terrain-earthwork/variable-formation.html) · [弯道跨瓦片裁剪](https://yszhao91.github.io/rcmg/examples/showcase-terrain-vector-clip/mountain-bend.html) |
+| 星球调度 | [月面下降选层](https://yszhao91.github.io/rcmg/examples/showcase-planet-tiles/lunar-descent.html) · [缺块父级回退](https://yszhao91.github.io/rcmg/examples/showcase-planet-tiles/parent-fallback.html) · [极区覆盖](https://yszhao91.github.io/rcmg/examples/showcase-planet-tiles/polar-cap.html) |
+
+网页示例随 main 更新。使用注册包时请核对[版本说明](docs/releases/0.4.0.md)中的 API 范围。
+
+<details>
+<summary>更多布尔、偏移、曲线和精度示例</summary>
 
 | 想观察什么 | 独立演示 | 可以改变什么 |
 | --- | --- | --- |
@@ -37,6 +55,18 @@ RCMG 是以 Rust 实现的通用数学与几何内核：同时提供**数据结�
 | 微小交体与数值表示的限制 | [三维布尔精度](https://yszhao91.github.io/rcmg/examples/showcase-boolean-precision.html) | 模型尺度、薄交体与存储精度情形 |
 
 演示直接调用原生 Rust/WASM 内核，Three.js 只负责显示。参数编辑、预设、生成输入与种子重放用于测试不同情形；可查看原始回执、Rust 源码，复制并执行 JS/TS。预算拒绝、空结果与有效结果分别显示。完整覆盖和逐项验收见[示例目录](docs/examples/README.md)，一个成功案例不代表整个算法族已达标。
+
+</details>
+
+<details>
+<summary>发行记录与安装渠道</summary>
+
+> **[0.4.0 · Release 3 + 4](docs/releases/0.4.0.md)** 提供有限弧与草图编辑、实体面追踪、57 种几何关系、桥梁和洞门三维演示、原生 MCP。下方安装命令适用于 0.4.0 完成注册后。
+
+> **历史版本 0.2.0。** 提供正式f64材料布尔、偏移/笔划、普通二维Delaunay及同源Voronoi凹/孔域裁剪。Rust与npm/TypeScript调用同一Owner，保原u64身份、重复点来源、邻接和原子编辑。npm公开10函数、11类、5枚举，不是26种算法。
+> 源码/CI/Pages、注册安装与GitHub Release分别验收；当前渠道和限制见[版本台账](docs/releases/0.2.0.md)；请按台账核对各发行渠道。[接口与接入合同](docs/WEB_AND_RUST_USAGE.md)。
+
+</details>
 
 ## 能力分类
 

@@ -50,6 +50,15 @@ async function main() {
     child.on('exit', code => code === 0 ? accept() : reject(new Error(`VitePress 失败：${code}`)));
   });
   const artifacts = await copyResources(files, output);
+  // 对照页须在真实发布目录，且使用这次验收的同源 Web 绑定。
+  if (showcaseRoot) {
+    const path='demos/sweep-comparison/index.html';
+    const page=await readFile(resolve(output,path));
+    if (!page.includes('../showcase/rcmg_showcase.js') || page.includes('const WASM_GZIP=')) {
+      throw new Error('扫掠对照页未使用本站的 Showcase 资源');
+    }
+    artifacts.push({path,bytes:page.length,sha256:createHash('sha256').update(page).digest('hex')});
+  }
   const dependencies = await npmNotices(docs, output);
   await mkdir(resolve(output, 'docs/examples'), { recursive: true });
   await writeFile(resolve(output, 'docs/examples/catalog.json'), catalog);

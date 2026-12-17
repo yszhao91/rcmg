@@ -53,9 +53,13 @@ function makeScene(element){
   return {element,scene,body,lines,camera,figure:element.querySelector('figure')};
 }
 async function main(){
-  const bytes=Uint8Array.from(atob(WASM_GZIP),c=>c.charCodeAt(0));
-  const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
-  await init({module_or_path:await new Response(stream).arrayBuffer()});
+  if(OFFLINE){
+    const bytes=Uint8Array.from(atob(WASM_GZIP),c=>c.charCodeAt(0));
+    const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+    await init({module_or_path:await new Response(stream).arrayBuffer()});
+  } else {
+    await init();
+  }
   const renderer=new WebGLRenderer({canvas,antialias:true,alpha:true});
   const views=sections.map(makeScene);
   const bounds=new Box3(), center=new Vector3();
@@ -153,4 +157,4 @@ async function main(){
   configure(SPATIAL_DEFAULT);refresh();
   new ResizeObserver(draw).observe(board);
 }
-main().catch(e=>{message.textContent='无法加载离线演示，请在支持 WebGL 2 的新版浏览器中打开。'+String(e);});
+main().catch(e=>{message.textContent='无法加载演示，请在支持 WebGL 2 的新版浏览器中打开。'+String(e);});

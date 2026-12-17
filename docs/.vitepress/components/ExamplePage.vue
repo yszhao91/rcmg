@@ -21,6 +21,10 @@ const experiment=computed(()=>{
  <article class="rcmg-single-example" :data-example-page="entryId" :data-input-scenario="scenarioId||''">
   <nav class="example-breadcrumb" aria-label="示例路径"><a :href="withBase('/examples.html')">算法示例</a><template v-if="selected"> / <a :href="withBase(examplePath(entry))">{{entry.title}}</a></template></nav>
   <h1>{{scenarioTitle(entry,selected)}}</h1>
+  <p v-if="['showcase-cad-space-sweep','showcase-cad-sweep'].includes(entryId)">
+    <a :href="withBase('/demos/sweep-comparison/')" target="_blank" rel="noopener">打开四视图联动对照 ↗</a>
+    · 同步旋转，比较 Round、Fillet、Mixed 与 Miter。
+  </p>
   <p v-if="entry.runtime?.case_id==='solid-boolean'" class="flange-link"><a :href="withBase('/examples/showcase-boolean-flange.html')">复杂 3D 布尔 · 齿形法兰与复合刀具 →</a></p>
   <AlgorithmLab v-if="!selected&&entry.runtime?.case_id==='boolean-flange'" :key="experiment.id" :experiment="experiment" standalone />
   <template v-if="!selected&&choices.length">

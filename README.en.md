@@ -6,16 +6,34 @@ RCMG is a reusable Rust mathematics and geometry kernel, combining **data struct
 
 [Documentation](https://yszhao91.github.io/rcmg/) · [Categorized examples](https://yszhao91.github.io/rcmg/examples.html) · [Rust API](https://yszhao91.github.io/rcmg/api/rcmg/index.html) · [Module directory](docs/modules/README.md) · [Capabilities and gaps](docs/architecture/mainstream-audit.md) · [Security](https://github.com/yszhao91/rcmg/security/policy)
 
-**Quick start:** [Rust / Cargo](#rust-quick-start) · [npm / Node / browser TypeScript](#npm)
-
-> **[0.4.0 · Release 3 + 4](docs/releases/0.4.0.md)** adds directed arc editing, face history, 57 geometric relations, parametric engineering models and native MCP. Use the installation commands below once 0.4.0 is available on both registries.
-
-> **Previous release 0.2.0.** This version added formal f64 material Booleans, offsets/strokes, ordinary 2D Delaunay and its same-graph Voronoi dual with concave/holed clipping. Rust and npm/TypeScript call the same Owners; original u64 identities, duplicate cohorts, adjacency and atomic edits are preserved. The npm surface has 10 functions, 11 classes and 5 enums, not 26 algorithms.
-> Source/CI/Pages, registry installation and GitHub Release are separate gates. Current channel status and limitations are recorded in [the release ledger](docs/releases/0.2.0.md); check each distribution channel in that ledger. [Contracts and integration](docs/WEB_AND_RUST_USAGE.md).
+**Quick start**　 [Rust / Cargo](#rust-quick-start) · [npm / Node / browser TypeScript](#npm)
 
 ## See the algorithms
 
-Use the categorized sidebar on the documentation homepage. Individual algorithms and input scenarios have direct links, rather than being hidden inside one large scene.
+### [Twin duct · Four synchronized views](https://yszhao91.github.io/rcmg/demos/sweep-comparison/)
+
+[![Twin duct · Four synchronized views](docs/gallery/sweep.png)](https://yszhao91.github.io/rcmg/demos/sweep-comparison/)
+
+Drag to orbit all four views. Change the bend radius from 5 m to 4 m and watch the tangent points move in Fillet and Mixed. Round keeps the original corner and uses the profile offset as its outer radius. The transparency control reveals both ducts.
+
+### Engineering and modeling · Select an image to run
+
+| [Flange Boolean](https://yszhao91.github.io/rcmg/examples/showcase-boolean-flange/difference.html) | [Railway pier](https://yszhao91.github.io/rcmg/examples/showcase-civil-railway/streamlined.html) | [Tunnel portal](https://yszhao91.github.io/rcmg/examples/showcase-civil-portal.html) |
+| :---: | :---: | :---: |
+| [![Flange Boolean](docs/gallery/flange.png)](https://yszhao91.github.io/rcmg/examples/showcase-boolean-flange/difference.html) | [![Railway pier](docs/gallery/railway.png)](https://yszhao91.github.io/rcmg/examples/showcase-civil-railway/streamlined.html) | [![Tunnel portal](docs/gallery/portal.png)](https://yszhao91.github.io/rcmg/examples/showcase-civil-portal.html) |
+
+| Topic | Run an example |
+| --- | --- |
+| Spatial corners | [Round Join](https://yszhao91.github.io/rcmg/examples/showcase-cad-space-sweep/round.html) · [Fillet Sweep](https://yszhao91.github.io/rcmg/examples/showcase-cad-space-sweep/fillet.html) · [Mixed](https://yszhao91.github.io/rcmg/examples/showcase-cad-space-sweep/mixed.html) · [Square](https://yszhao91.github.io/rcmg/examples/showcase-cad-space-sweep/square.html) · [Bevel](https://yszhao91.github.io/rcmg/examples/showcase-cad-space-sweep/bevel.html) · [Miter](https://yszhao91.github.io/rcmg/examples/showcase-cad-space-sweep/miter.html) |
+| Parametric modeling | [Pile group](https://yszhao91.github.io/rcmg/examples/showcase-civil-railway/pile-group.html) · [Viaduct](https://yszhao91.github.io/rcmg/examples/showcase-civil-viaduct.html) · [Hole array](https://yszhao91.github.io/rcmg/examples/showcase-boolean-copy-array/nine.html) · [BIM quantities](https://yszhao91.github.io/rcmg/examples/showcase-bim-quantities/wall.html) |
+| Arcs and linkages | [Major arc sagitta](https://yszhao91.github.io/rcmg/examples/showcase-constraint-arc-sagitta-points/reflex.html) · [Chord and sagitta](https://yszhao91.github.io/rcmg/examples/showcase-constraint-system-chord-sagitta.html) · [Four-bar linkage](https://yszhao91.github.io/rcmg/examples/showcase-constraint-system-four-bar/raised.html) · [Robot arm IK](https://yszhao91.github.io/rcmg/examples/showcase-robot-position-ik/reach-diagonal.html) |
+| Terrain and roads | [Benched cut and fill](https://yszhao91.github.io/rcmg/examples/showcase-terrain-earthwork/benched-hillside.html) · [Variable roadbed](https://yszhao91.github.io/rcmg/examples/showcase-terrain-earthwork/variable-formation.html) · [Route clipping](https://yszhao91.github.io/rcmg/examples/showcase-terrain-vector-clip/mountain-bend.html) |
+| Planet tiles | [Lunar descent](https://yszhao91.github.io/rcmg/examples/showcase-planet-tiles/lunar-descent.html) · [Parent fallback](https://yszhao91.github.io/rcmg/examples/showcase-planet-tiles/parent-fallback.html) · [Polar coverage](https://yszhao91.github.io/rcmg/examples/showcase-planet-tiles/polar-cap.html) |
+
+Web demos track main. Check the [release notes](docs/releases/0.4.0.md) for the API in a published package.
+
+<details>
+<summary>More examples of Booleans, offsets, curves and precision</summary>
 
 | What to inspect | Independent demo | Editable inputs |
 | --- | --- | --- |
@@ -36,6 +54,18 @@ Use the categorized sidebar on the documentation homepage. Individual algorithms
 | Thin intersections and representation limits | [3D Boolean precision](https://yszhao91.github.io/rcmg/examples/showcase-boolean-precision.html) | Scale, thin intersections and storage-precision scenarios |
 
 Demos call the native Rust/WASM kernel; Three.js only displays its output. Edit parameters, select presets or replay generated inputs by seed; inspect original receipts and Rust source, or copy and execute JS/TS. Budget rejection, empty results and valid geometry remain distinct. The [example catalog](docs/examples/README.md) records coverage and verification separately; one successful example does not certify its entire algorithm family.
+
+</details>
+
+<details>
+<summary>Release and distribution notes</summary>
+
+> **[0.4.0 · Release 3 + 4](docs/releases/0.4.0.md)** adds directed arc editing, face history, 57 geometric relations, parametric engineering models and native MCP. Use the installation commands below once 0.4.0 is available on both registries.
+
+> **Previous release 0.2.0.** This version added formal f64 material Booleans, offsets/strokes, ordinary 2D Delaunay and its same-graph Voronoi dual with concave/holed clipping. Rust and npm/TypeScript call the same Owners; original u64 identities, duplicate cohorts, adjacency and atomic edits are preserved. The npm surface has 10 functions, 11 classes and 5 enums, not 26 algorithms.
+> Source/CI/Pages, registry installation and GitHub Release are separate gates. Current channel status and limitations are recorded in [the release ledger](docs/releases/0.2.0.md); check each distribution channel in that ledger. [Contracts and integration](docs/WEB_AND_RUST_USAGE.md).
+
+</details>
 
 ## Capability map
 

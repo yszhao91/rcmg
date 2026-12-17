@@ -33,6 +33,8 @@ watch(()=>route.path,()=>{query.value='';if(ready.value)locate();});
   <div class="example-menu-heading"><strong>示例 / Examples</strong><small>{{navigation.total}}</small></div>
   <label class="example-menu-search"><span class="visually-hidden">查找示例 / Find example</span><input v-model="query" :disabled="!ready" type="search" placeholder="搜索 / Search…" aria-label="查找示例 / Find example" /></label>
   <div class="example-menu-links"><a :href="withBase('/examples.html')">{{english?'Directory':'全部目录'}}</a><a :href="withBase('/workflows.html')">{{english?'Workflows':'综合流程'}}</a></div>
+  <a v-if="!query||/扫掠|管廊|转角|sweep|fillet|round/i.test(query)" class="sweep-compare"
+     :href="withBase('/demos/sweep-comparison/')" target="_blank" rel="noopener">{{english?'Sweep comparison ↗':'扫掠转角 · 四视图对照 ↗'}}</a>
   <p v-if="query" class="example-menu-count" role="status">找到 {{navigation.matched}} / {{navigation.total}} 个入口</p>
   </div>
   <details v-for="group in navigation.groups" :key="group.id" :open="!!query||openGroups.has(group.id)" class="example-menu-group" @toggle="toggleGroup(group.id,$event)">
@@ -53,6 +55,8 @@ watch(()=>route.path,()=>{query.value='';if(ready.value)locate();});
  </nav>
 </template>
 <style scoped>
+.sweep-compare{display:block;font-size:13px;font-weight:600;color:var(--vp-c-brand-1);line-height:28px}
+.sweep-compare:hover{text-decoration:underline}
 .rcmg-global-examples{font-size:13px;line-height:1.5;padding:4px 0 20px;border-bottom:1px solid var(--vp-c-divider);margin-bottom:16px}
 .example-menu-top{position:sticky;top:0;z-index:2;background:var(--vp-sidebar-bg-color);padding:4px 0 1px}
 @media(min-width:960px){.example-menu-top{top:var(--vp-nav-height)}}

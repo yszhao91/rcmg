@@ -1,3 +1,5 @@
+import { execFileSync } from 'node:child_process';
+import { resolve } from 'node:path';
 import { defineConfig } from 'vitepress';
 import { layoutPaths } from './paths.mjs';
 import { prepareContent } from './content.mjs';
@@ -15,6 +17,11 @@ const favicon = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://w
 export default defineConfig({
   lang: 'zh-CN', title: 'RCMG', description: 'Rust Common Math & Geometry · Rust 通用数学、几何与数据结构',
   base: paths.base, srcDir: './.vitepress/generated', publicDir: false,
+  // 四视口使用独立静态页，在线和离线模式共用同一组相机、控件和着色。
+  buildEnd({outDir}) {
+    execFileSync(process.execPath,[resolve(paths.library,'examples/showcase/sweep-comparison/bundle.mjs'),
+      '--online',resolve(outDir,'demos/sweep-comparison/index.html')],{stdio:'inherit'});
+  },
   cleanUrls: false, lastUpdated: false,
   head: [['link', { rel: 'icon', type: 'image/svg+xml', href: favicon }]],
   vite: { resolve: { alias: { '@rcmg-demo': paths.demo } } },

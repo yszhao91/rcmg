@@ -52,6 +52,11 @@ export async function prepareContent(paths) {
       if (href.startsWith('#') || /^[a-z]+:/i.test(href) || href.startsWith('/')) return all;
       const [path, fragment] = href.split('#');
       const absolute = resolve(dirname(source), path);
+      // 仓库 README 和文档主页共用原生案例截图。交给 Vite 生成带摘要的发布地址。
+      if (/^docs\/gallery\/[a-z0-9-]+\.png$/.test(path)) {
+        const parent=dirname(resolve(paths.generated,output));
+        return start+relative(parent,absolute).replaceAll('\\','/')+')';
+      }
       const local = names.get(absolute);
       let target = local;
       if (!target) {
